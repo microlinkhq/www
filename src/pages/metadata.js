@@ -25,7 +25,11 @@ import { Stack } from 'components/pages/metadata/stack'
 import { Timings } from 'components/pages/metadata/timings'
 import { useRequestTimings } from 'components/hook/use-request-timings'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
-import { STARTING_PRICE_EUR } from 'helpers/pro-plans'
+import {
+  DEFAULT_PLAN,
+  ENTRY_VOLUME,
+  STARTING_PRICE_EUR
+} from 'helpers/pro-plans'
 import { SAVED_METADATA } from 'helpers/saved-metadata'
 import { ORGANIZATION, WEBSITE } from 'helpers/schema-org'
 
@@ -106,7 +110,7 @@ export const Head = () => (
             '@type': 'Offer',
             price: '0',
             priceCurrency: 'EUR',
-            description: `Free API key with ${FREE_PLAN_REQUESTS_PER_DAY} requests per day. Pro plans start at ${STARTING_PRICE_EUR}/month for production workloads.`,
+            description: `Free API key with ${FREE_PLAN_REQUESTS_PER_DAY} requests per day. ${DEFAULT_PLAN.name} is ${STARTING_PRICE_EUR} a month for ${ENTRY_VOLUME} requests, with bigger plans for production workloads.`,
             url: 'https://microlink.io/pricing'
           },
           keywords: [

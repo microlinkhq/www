@@ -14,12 +14,10 @@ import { formatNumber } from 'helpers/format-number'
 import {
   FREE_PLAN_SCOPE,
   OFFICE_FIDELITY,
-  MICROLINK_PDF_OFFER,
-  MICROLINK_PDF_PER_THOUSAND,
-  MICROLINK_PDF_PRICE,
-  MICROLINK_PDF_VOLUME,
+  ENTRY_PDF_OFFER,
   PDF_HERO_EXAMPLES,
-  pdfComparisonRows
+  pdfComparisonRows,
+  pdfOfferFor
 } from 'components/pages/pdf/alternative'
 import { perThousand } from 'helpers/pro-plans'
 
@@ -45,15 +43,19 @@ const CHECKED_AT = '2026-12-03'
 export const LAST_VERIFIED = formatCheckedAt(CHECKED_AT)
 
 const COMPETITOR_PER_THOUSAND = perThousand(COMPETITOR_PRICE, COMPETITOR_VOLUME)
-const EXTRA_MONTHLY_COST = formatPrice(COMPETITOR_PRICE - MICROLINK_PDF_PRICE)
+const SAMPLE_REPORTS = Math.floor(COMPETITOR_VOLUME / SAMPLE_REPORT_CREDITS)
+const LIGHT_OFFER = pdfOfferFor(COMPETITOR_VOLUME)
+const HEAVY_OFFER = pdfOfferFor(SAMPLE_REPORTS)
+const LIGHT_EXTRA_COST = formatPrice(LIGHT_OFFER.price - COMPETITOR_PRICE)
+const HEAVY_SAVING = formatPrice(COMPETITOR_PRICE - HEAVY_OFFER.price)
 const COMPETITOR_OFFER = `${formatNumber(
   COMPETITOR_VOLUME
 )} credits for $${COMPETITOR_PRICE}`
 
 export const HERO = {
   competitor: 'PDFShift',
-  tagline: 'with one flat price per\u00a0PDF',
-  description: `PDFShift charges a credit for every ${COMPETITOR_MB_PER_CREDIT}\u00a0MB a document weighs. Microlink charges one request per PDF, whatever it weighs: ${MICROLINK_PDF_OFFER} a\u00a0month.`,
+  tagline: 'that counts PDFs, not\u00a0megabytes',
+  description: `PDFShift charges a credit for every ${COMPETITOR_MB_PER_CREDIT}\u00a0MB a document weighs. Microlink charges one request per PDF, whatever it weighs. ${ENTRY_PDF_OFFER.name} is ${ENTRY_PDF_OFFER.offer} a\u00a0month.`,
   cta: 'alternative-pdfshift:hero',
   ctaLabel: 'Get your free API key',
   secondaryHref: '/pdf',
@@ -67,7 +69,7 @@ export const WHY_SWITCH = {
   items: [
     {
       number: '01',
-      title: 'A heavy PDF costs the same as a light\u00a0one',
+      title: 'A heavy PDF counts the same as a light\u00a0one',
       description: (
         <>
           PDFShift counts{' '}
@@ -80,12 +82,16 @@ export const WHY_SWITCH = {
     },
     {
       number: '02',
-      title: `$${MICROLINK_PDF_PRICE} instead of $${COMPETITOR_PRICE} for nearly the same\u00a0volume`,
+      title: `$${HEAVY_OFFER.price} instead of $${COMPETITOR_PRICE} for heavy\u00a0reports`,
       description: (
         <>
-          PDFShift {COMPETITOR_PLAN} is <b>{COMPETITOR_OFFER}/month</b>.
-          Microlink Pro is <b>{MICROLINK_PDF_OFFER}/month</b>,{' '}
-          <b>{EXTRA_MONTHLY_COST} less a month</b> for a similar&nbsp;volume.
+          PDFShift {COMPETITOR_PLAN} is <b>{COMPETITOR_OFFER}/month</b>, which
+          covers {formatNumber(SAMPLE_REPORTS)} reports of {SAMPLE_REPORT_MB}
+          &nbsp;MB. Microlink {HEAVY_OFFER.name} is{' '}
+          <b>{HEAVY_OFFER.offer}/month</b>, <b>{HEAVY_SAVING} less a month</b>.
+          For {formatNumber(COMPETITOR_VOLUME)} PDFs of{' '}
+          {COMPETITOR_MB_PER_CREDIT}
+          &nbsp;MB or less, PDFShift costs {LIGHT_EXTRA_COST}&nbsp;less.
         </>
       )
     },
@@ -128,16 +134,19 @@ export const WHY_SWITCH = {
 export const PRICE_COMPARISON = {
   title: (
     <AlternativePricingTitle
-      lead={'Nearly the same\u00a0volume.'}
-      highlight={`${EXTRA_MONTHLY_COST} less per\u00a0month.`}
+      lead={'One request per\u00a0PDF.'}
+      highlight={`Not one credit per ${COMPETITOR_MB_PER_CREDIT}\u00a0MB.`}
     />
   ),
-  caption: `Microlink bills requests: ${formatNumber(
-    MICROLINK_PDF_VOLUME
-  )} for $${MICROLINK_PDF_PRICE}\u00a0per\u00a0month, one per PDF. PDFShift bills credits: ${formatNumber(
+  caption: `Microlink ${LIGHT_OFFER.name} bills requests: ${
+    LIGHT_OFFER.volumeLabel
+  } for $${
+    LIGHT_OFFER.price
+  }\u00a0per\u00a0month, one per PDF. PDFShift bills credits: ${formatNumber(
     COMPETITOR_VOLUME
   )} for $${COMPETITOR_PRICE}\u00a0per\u00a0month, one per ${COMPETITOR_MB_PER_CREDIT}\u00a0MB of\u00a0output.`,
   microlink: {
+    plan: LIGHT_OFFER.plan,
     cta: 'alternative-pdfshift:pricing',
     secondaryHref: '/pdf',
     secondaryLabel: 'Explore the PDF API',
@@ -158,7 +167,9 @@ export const PRICE_COMPARISON = {
     source: PRICING_URL,
     checkedAt: CHECKED_AT
   },
-  note: `Billed annually, ${COMPETITOR_PLAN} is ${formatPrice(
+  note: `For ${formatNumber(
+    COMPETITOR_VOLUME
+  )} PDFs of ${COMPETITOR_MB_PER_CREDIT}\u00a0MB or less a month, PDFShift costs ${LIGHT_EXTRA_COST} less. Billed annually, ${COMPETITOR_PLAN} is ${formatPrice(
     COMPETITOR_PRICE * ANNUAL_MONTHS_CHARGED
   )} a year, about ${formatPrice(
     Math.round((COMPETITOR_PRICE * ANNUAL_MONTHS_CHARGED) / MONTHS_PER_YEAR)
@@ -208,7 +219,7 @@ export const HONESTY = {
     </>
   ),
   caption:
-    'PDFShift wins on raw HTML input, watermarks and encryption, storage targets, a free sandbox and entry\u00a0price.',
+    'PDFShift wins on raw HTML input, watermarks and encryption, storage targets, a free sandbox and price for light\u00a0files.',
   items: [
     {
       title: 'Raw HTML\u00a0input',
@@ -230,14 +241,18 @@ export const HONESTY = {
       description: `${COMPETITOR_FREE_CREDITS} free credits a month, no card, and a sandbox mode that returns watermarked PDFs without spending\u00a0credits.`
     },
     {
-      title: 'A lower entry\u00a0price',
+      title: 'A lower price for light\u00a0files',
       description: `${ENTRY_PLAN} is ${formatPrice(
         ENTRY_PRICE
-      )}/month for ${formatNumber(
-        ENTRY_VOLUME
-      )} credits. Microlink Pro starts at $${MICROLINK_PDF_PRICE}/month for ${formatNumber(
-        MICROLINK_PDF_VOLUME
-      )}\u00a0requests.`
+      )}/month for ${formatNumber(ENTRY_VOLUME)} credits, and Microlink ${
+        ENTRY_PDF_OFFER.name
+      } is $${ENTRY_PDF_OFFER.price} for ${
+        ENTRY_PDF_OFFER.volumeLabel
+      } requests. For ${formatNumber(
+        COMPETITOR_VOLUME
+      )} PDFs of ${COMPETITOR_MB_PER_CREDIT}\u00a0MB or less, ${COMPETITOR_PLAN} is $${COMPETITOR_PRICE} and Microlink ${
+        LIGHT_OFFER.name
+      } is\u00a0$${LIGHT_OFFER.price}.`
     }
   ]
 }
@@ -264,32 +279,47 @@ export const FAQ_ITEMS = [
         </div>
         <div>
           Microlink counts <b>one request per PDF</b>, whatever it weighs, so a
-          report full of photos costs the same as a one-page&nbsp;receipt.
+          report full of photos counts the same as a one-page&nbsp;receipt.
         </div>
       </>
     )
   },
   {
     question: `What do ${formatNumber(
-      MICROLINK_PDF_VOLUME
+      COMPETITOR_VOLUME
     )} PDFs a month cost on each?`,
     text: `PDFShift ${COMPETITOR_PLAN} is $${COMPETITOR_PRICE} a month for ${formatNumber(
       COMPETITOR_VOLUME
-    )} credits, $${COMPETITOR_PER_THOUSAND} per 1,000. Microlink Pro is $${MICROLINK_PDF_PRICE} a month for ${formatNumber(
-      MICROLINK_PDF_VOLUME
-    )} requests, $${MICROLINK_PDF_PER_THOUSAND} per 1,000. PDFs over ${COMPETITOR_MB_PER_CREDIT} MB widen the gap, since each one takes more than one PDFShift credit.`,
+    )} credits, $${COMPETITOR_PER_THOUSAND} per 1,000. Microlink ${
+      LIGHT_OFFER.name
+    } is $${LIGHT_OFFER.price} a month for ${
+      LIGHT_OFFER.volumeLabel
+    } requests, $${
+      LIGHT_OFFER.perThousand
+    } per 1,000 if you use them all. So for ${formatNumber(
+      COMPETITOR_VOLUME
+    )} PDFs of ${COMPETITOR_MB_PER_CREDIT} MB or less, PDFShift costs ${LIGHT_EXTRA_COST} less. Heavier PDFs turn that around: at ${SAMPLE_REPORT_MB} MB each, ${COMPETITOR_PLAN} covers ${formatNumber(
+      SAMPLE_REPORTS
+    )} PDFs, and Microlink ${HEAVY_OFFER.name} covers ${
+      HEAVY_OFFER.volumeLabel
+    } for $${HEAVY_OFFER.price}.`,
     answer: (
       <>
         <div>
           PDFShift {COMPETITOR_PLAN} is <b>${COMPETITOR_PRICE}/month</b> for{' '}
           {formatNumber(COMPETITOR_VOLUME)} credits, ${COMPETITOR_PER_THOUSAND}{' '}
-          per 1,000. Microlink Pro is <b>${MICROLINK_PDF_PRICE}/month</b> for{' '}
-          {formatNumber(MICROLINK_PDF_VOLUME)} requests, $
-          {MICROLINK_PDF_PER_THOUSAND} per&nbsp;1,000.
+          per 1,000. Microlink {LIGHT_OFFER.name} is{' '}
+          <b>${LIGHT_OFFER.price}/month</b> for {LIGHT_OFFER.volumeLabel}{' '}
+          requests, ${LIGHT_OFFER.perThousand} per 1,000 if you use them all. So
+          for {formatNumber(COMPETITOR_VOLUME)} PDFs of{' '}
+          {COMPETITOR_MB_PER_CREDIT}&nbsp;MB or less, PDFShift costs{' '}
+          <b>{LIGHT_EXTRA_COST}&nbsp;less</b>.
         </div>
         <div>
-          PDFs over {COMPETITOR_MB_PER_CREDIT}&nbsp;MB widen the gap, since each
-          one takes more than one PDFShift&nbsp;credit.
+          Heavier PDFs turn that around: at {SAMPLE_REPORT_MB}&nbsp;MB each,{' '}
+          {COMPETITOR_PLAN} covers {formatNumber(SAMPLE_REPORTS)} PDFs, and
+          Microlink {HEAVY_OFFER.name} covers {HEAVY_OFFER.volumeLabel} for{' '}
+          <b>${HEAVY_OFFER.price}</b>.
         </div>
       </>
     )
@@ -399,13 +429,13 @@ export const CTA = {
 }
 
 export const META = {
-  title: 'PDFShift Alternative With One Flat Price per PDF',
-  description: `PDFShift bills a credit per ${COMPETITOR_MB_PER_CREDIT} MB of output. Microlink bills one request per PDF: ${MICROLINK_PDF_OFFER} a month, office documents included.`
+  title: 'PDFShift Alternative That Counts PDFs, Not Megabytes',
+  description: `PDFShift bills a credit per ${COMPETITOR_MB_PER_CREDIT} MB of output. Microlink bills one request per PDF: ${ENTRY_PDF_OFFER.name} is ${ENTRY_PDF_OFFER.offer} a month.`
 }
 
 export const STRUCTURED = alternativeStructured({
   slug: 'pdfshift',
-  name: 'PDFShift Alternative With One Flat Price per PDF |\u00a0Microlink',
+  name: 'PDFShift Alternative That Counts PDFs, Not Megabytes |\u00a0Microlink',
   description: META.description,
   currency: 'USD',
   faqItems: FAQ_ITEMS

@@ -11,9 +11,12 @@ import {
   KEYLESS_REQUESTS_PER_DAY
 } from 'helpers/free-tier'
 import {
+  DEFAULT_PLAN,
+  ENTRY_RATE_USD,
   ENTRY_VOLUME,
-  RATE_USD,
+  LOWEST_RATE_USD,
   STARTING_PRICE_USD,
+  TOP_PLAN,
   TOP_PRICE_USD,
   TOP_VOLUME
 } from 'helpers/pro-plans'
@@ -168,7 +171,7 @@ export const COMPARISON = {
       href: '/pricing',
       microlink: '1 request',
       playwright: 'Your servers',
-      note: `Microlink is ${RATE_USD} per 1,000 requests on every self-serve Pro plan, from ${STARTING_PRICE_USD} for ${ENTRY_VOLUME} to ${TOP_PRICE_USD} for ${TOP_VOLUME}. Playwright is free and open source; the cost is the compute, memory and time to keep it running.`
+      note: `Microlink runs from ${ENTRY_RATE_USD} per 1,000 requests on ${DEFAULT_PLAN.name} (${STARTING_PRICE_USD} for ${ENTRY_VOLUME}) to ${LOWEST_RATE_USD} on ${TOP_PLAN.name} (${TOP_PRICE_USD} for ${TOP_VOLUME}). Playwright is free and open source; the cost is the compute, memory and time to keep it running.`
     },
     {
       feature: 'Screenshot',
@@ -221,7 +224,7 @@ export const COMPARISON = {
     {
       feature: 'Requests in parallel',
       href: '/docs/api/basics/rate-limit',
-      microlink: 'Unthrottled on Pro',
+      microlink: 'Unthrottled on paid plans',
       playwright: 'As many as you host',
       note: `On a paid Microlink plan, parallelism is capped only by the requests left in the month. A free key handles ${FREE_PLAN_CONCURRENT_REQUESTS} in flight. With Playwright, the ceiling is the browsers your machines can hold.`
     },
@@ -280,11 +283,10 @@ export const COMPARISON = {
 
 export const PRICING_CAPTION = (
   <Text>
-    One price per 1,000 requests on every Pro tier, with the browser, the proxy
-    and the cache included. Spend the quota on{' '}
-    <Link href='/screenshot'>screenshots</Link>, <Link href='/pdf'>PDFs</Link>{' '}
-    or scraping in whatever mix the month needs, and stop sizing workers for the
-    busiest hour.
+    One request per call, with the browser, the proxy and the cache included.
+    Spend the quota on <Link href='/screenshot'>screenshots</Link>,{' '}
+    <Link href='/pdf'>PDFs</Link> or scraping in whatever mix the month needs,
+    and stop sizing workers for the busiest hour.
   </Text>
 )
 
@@ -334,7 +336,7 @@ export const HONESTY = {
     },
     {
       title: 'Millions of captures on a flat curve',
-      description: `At ${RATE_USD} per 1,000 requests, the API bill grows with every capture. A machine you already own and keep busy around the clock can undercut that per screenshot, as long as the hours spent on browser upgrades, crashes and Docker pins go on the same ledger.`
+      description: `Even at ${LOWEST_RATE_USD} per 1,000 requests on ${TOP_PLAN.name}, the API bill grows with volume. A machine you already own and keep busy around the clock can undercut that per screenshot, as long as the hours spent on browser upgrades, crashes and Docker pins go on the same ledger.`
     }
   ]
 }
@@ -406,11 +408,11 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What does it cost compared with hosting Playwright?',
-    text: `Pro starts at ${STARTING_PRICE_USD} for ${ENTRY_VOLUME} requests a month and tops out self-serve at ${TOP_PRICE_USD} for ${TOP_VOLUME}, the same ${RATE_USD} per 1,000 at every step, with the browser, proxy resolution and edge cache included. Playwright costs nothing to download; what you pay for is the machines, the memory each browser holds, the proxies, and the engineering time spent keeping browser builds and the Docker tag in step.`,
+    text: `${DEFAULT_PLAN.name} is ${STARTING_PRICE_USD} for ${ENTRY_VOLUME} requests a month, ${ENTRY_RATE_USD} per 1,000. The rate falls with each bigger plan, down to ${LOWEST_RATE_USD} on ${TOP_PLAN.name}, ${TOP_PRICE_USD} for ${TOP_VOLUME}, with the browser, proxy resolution and edge cache included. Playwright costs nothing to download; what you pay for is the machines, the memory each browser holds, the proxies, and the engineering time spent keeping browser builds and the Docker tag in step.`,
     answer: (
       <div>
-        <Link href='/pricing'>Pro</Link>
-        {` starts at ${STARTING_PRICE_USD} for ${ENTRY_VOLUME} requests a month and tops out self-serve at ${TOP_PRICE_USD} for ${TOP_VOLUME}, the same ${RATE_USD} per 1,000 at every step, with the browser, proxy resolution and edge cache included. Playwright costs nothing to download; what you pay for is the machines, the memory each browser holds, the proxies, and the engineering time spent keeping browser builds and the Docker tag in step.`}
+        <Link href='/pricing'>{DEFAULT_PLAN.name}</Link>
+        {` is ${STARTING_PRICE_USD} for ${ENTRY_VOLUME} requests a month, ${ENTRY_RATE_USD} per 1,000. The rate falls with each bigger plan, down to ${LOWEST_RATE_USD} on ${TOP_PLAN.name}, ${TOP_PRICE_USD} for ${TOP_VOLUME}, with the browser, proxy resolution and edge cache included. Playwright costs nothing to download; what you pay for is the machines, the memory each browser holds, the proxies, and the engineering time spent keeping browser builds and the Docker tag in step.`}
       </div>
     )
   },

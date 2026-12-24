@@ -6,7 +6,7 @@ exports[`alternative page structured data > apiflash 1`] = `
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "ApiFlash Alternative for Production Screenshot Workloads",
-    "description": "Compare Microlink and ApiFlash for production screenshot workloads. Microlink is 2.3× faster on average than ApiFlash in our benchmark and gives you 46,000 requests for $49 vs 10,000 screenshots for $35, and covers screenshots, PDF, metadata, previews, and remote JS from one API.",
+    "description": "Compare Microlink and ApiFlash for production screenshot workloads. Microlink is 2.3× faster on average than ApiFlash in our benchmark and costs $59 for 10,000 requests vs $35 for 10,000 screenshots. It covers screenshots, PDF, metadata, previews, and remote JS from one API.",
     "url": "https://microlink.io/alternative/apiflash",
     "mainEntity": {
       "@type": "SoftwareApplication",
@@ -45,10 +45,10 @@ exports[`alternative page structured data > apiflash 1`] = `
       },
       {
         "@type": "Question",
-        "name": "How does Microlink pricing compare to ApiFlash at higher volume?",
+        "name": "How does Microlink pricing compare to ApiFlash?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "ApiFlash Medium is $35/month for 10,000 screenshots. Microlink Pro is $49/month for 46,000 requests. That is 4.6× more volume for $14 more per month: $3.50 per 1,000 screenshots on ApiFlash Medium against $1.07 per 1,000 requests on Microlink Pro."
+          "text": "ApiFlash costs less for screenshots alone. ApiFlash Medium is $35/month for 10,000 screenshots. Microlink Plus is $59/month for 10,000 requests, $24 more per month: $3.50 per 1,000 screenshots on ApiFlash Medium against $5.90 per 1,000 requests on Microlink Plus. One Microlink request can return the screenshot, the PDF, and the metadata, so weigh the difference against paying for a second service."
         }
       },
       {
@@ -253,7 +253,7 @@ exports[`alternative page structured data > cloudflare 1`] = `
         "name": "How does Cloudflare Browser Run pricing compare to Microlink for screenshots?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The models are different shapes. Cloudflare bills browser time on top of a $5/month Workers Paid plan: 10 browser-hours included, then $0.09 per hour. Quick Actions such as the screenshot endpoint bill browser hours only. Browser Sessions (Puppeteer, Playwright, CDP) also bill $2 per concurrent browser beyond 10, measured on your daily peak, averaged over the month. At ~5 seconds of browser time per capture, 46,000 Quick Actions screenshots come to about 64 browser-hours, about $10/month including the $5 base, before storage, caching, and delivery, which are separate work. Microlink bills finished screenshots at a flat rate: $49/month covers 46,000 requests with adblock, proxy routing, CDN-hosted output, and caching included. A TTL of up to 31 days (any API key) means cache hits don’t spend your quota, and there is no rate limit on paid plans. A single request can even bundle the screenshot with the PDF, metadata, logo, and markdown. Cloudflare’s snapshot endpoint bundles HTML, a screenshot, and markdown, but a PDF is a separate call billed as separate browser time."
+          "text": "The models are different shapes. Cloudflare bills browser time on top of a $5/month Workers Paid plan: 10 browser-hours included, then $0.09 per hour. Quick Actions such as the screenshot endpoint bill browser hours only. Browser Sessions (Puppeteer, Playwright, CDP) also bill $2 per concurrent browser beyond 10, measured on your daily peak, averaged over the month. At ~5 seconds of browser time per capture, 10,000 Quick Actions screenshots come to about 14 browser-hours, about $5.36/month including the $5 base, before storage, caching, and delivery, which are separate work. Microlink costs more and bills finished screenshots: Plus is $59/month for 10,000 requests, with adblock, proxy routing, CDN-hosted output, and caching included. A TTL of up to 31 days (any API key) means cache hits don’t spend your quota, and there is no rate limit on paid plans. A single request can even bundle the screenshot with the PDF, metadata, logo, and markdown. Cloudflare’s snapshot endpoint bundles HTML, a screenshot, and markdown, but a PDF is a separate call billed as separate browser time."
         }
       },
       {
@@ -333,7 +333,7 @@ exports[`alternative page structured data > context-dev 1`] = `
         "name": "How does Microlink pricing compare to Context.dev credits?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Context.dev prices a menu: a scrape is 1 credit (markdown, metadata, and a screenshot can share that call), JSON extraction is 5, Retrieve Brand 10, Enrich Person 20. Plans run from $30/month for 20,000 credits to $650/month for 1,000,000, with extra credits at $2 per 1,000 and 60 to 400 concurrent requests depending on plan. Microlink prices requests: $49/month covers 46,000 of them, whatever each one returns, with no rate limit on paid plans and cache hits free. Plain scraping costs less per page on Context.dev only at higher volume: Pro is $0.90 per 1,000 pages at 100,000 pages a month. At 46,000 scrape-only pages, the cheapest Context.dev plan is Starter at $30 plus overage, $82/month against Microlink’s $49. Once brand data joins each URL, each one costs 11 credits across two calls, 506,000 credits per month: Growth at $350 plus overage, $362/month against Microlink’s $49."
+          "text": "Context.dev prices a menu: a scrape is 1 credit (markdown, metadata, and a screenshot can share that call), JSON extraction is 5, Retrieve Brand 10, Enrich Person 20. Plans run from $30/month for 20,000 credits to $650/month for 1,000,000, with extra credits at $2 per 1,000 and 60 to 400 concurrent requests depending on plan. Microlink prices requests: Pro is $99/month for 25,000 of them, whatever each one returns, with no rate limit on paid plans and cache hits free. Plain scraping costs less on Context.dev: at 25,000 scrape-only pages, its cheapest plan is Starter at $30 plus overage, $40/month against $99 on Microlink Pro. Once brand data joins each URL, each one costs 11 credits across two calls, 275,000 credits per month: Growth at $350/month against the same $99. Above 25,000 requests Microlink moves to Growth at $399, so from there to 47,636 URLs with brand data Context.dev costs less, and past that Microlink costs less again."
         }
       },
       {
@@ -394,8 +394,8 @@ exports[`alternative page structured data > convertapi 1`] = `
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "ConvertAPI Alternative at a Fraction of the Price per PDF | Microlink",
-    "description": "ConvertAPI Business costs $7.80 per 1,000 conversions. Microlink turns web pages and office files into PDFs at $1.07 per 1,000.",
+    "name": "ConvertAPI Alternative With 6x the Volume at a Similar Price | Microlink",
+    "description": "ConvertAPI Business is 50,000 conversions for $390 a month. Microlink Growth is 300,000 PDFs for $399, from web pages and office files.",
     "url": "https://microlink.io/alternative/convertapi",
     "mainEntity": {
       "@type": "SoftwareApplication",
@@ -426,10 +426,10 @@ exports[`alternative page structured data > convertapi 1`] = `
       },
       {
         "@type": "Question",
-        "name": "What do 46,000 PDFs a month cost on ConvertAPI and Microlink?",
+        "name": "What do 50,000 PDFs a month cost on ConvertAPI and Microlink?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "ConvertAPI Business is $390 a month for 50,000 conversions, $7.80 per 1,000, or $325 a month billed annually, $6.50 per 1,000. Microlink Pro is $49 a month for 46,000 requests, $1.07 per 1,000."
+          "text": "ConvertAPI Business is $390 a month for 50,000 conversions, $7.80 per 1,000, or $325 a month billed annually, $6.50 per 1,000. Microlink Growth is $399 a month for 300,000 requests, $1.33 per 1,000 if you use them all. At exactly 50,000 PDFs ConvertAPI costs $9 less, or $74 less billed annually. Its extra conversions cost $0.05 each, so on monthly billing Microlink costs less from 50,181 PDFs."
         }
       },
       {
@@ -461,7 +461,7 @@ exports[`alternative page structured data > convertapi 1`] = `
         "name": "Does Microlink limit how long a document can be?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "On Microlink a very long document can fail to render within the request timeout with an EPDFTOOLARGE error. The free plan stops at 30 seconds and Pro at 90, so a document that fails on the free plan can still pass on Pro. Adding detach does not lift this, because a detached request prints the document in one pass."
+          "text": "On Microlink a very long document can fail to render within the request timeout with an EPDFTOOLARGE error. The free plan stops at 30 seconds and paid plans at 90, so a document that fails on the free plan can still pass on a paid one. Adding detach does not lift this, because a detached request prints the document in one pass."
         }
       },
       {
@@ -483,7 +483,7 @@ exports[`alternative page structured data > docraptor 1`] = `
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "DocRaptor Alternative That Renders the Page a Browser Sees | Microlink",
-    "description": "DocRaptor prints with Prince, JavaScript opt-in. Microlink renders the live page in Chromium with scripts on: 46,000 PDFs for $49 a month.",
+    "description": "DocRaptor prints with Prince, JavaScript opt-in. Microlink renders the live page in Chromium with scripts on. Hobby is 2,000 PDFs for $19 a month.",
     "url": "https://microlink.io/alternative/docraptor",
     "mainEntity": {
       "@type": "SoftwareApplication",
@@ -517,7 +517,7 @@ exports[`alternative page structured data > docraptor 1`] = `
         "name": "What do 40,000 PDFs a month cost on each?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "DocRaptor Silver is $1,000 a month for 40,000 documents, $25.00 per 1,000. Microlink Pro is $49 a month for 46,000 requests, $1.07 per 1,000. Both charge one flat price per document, so the gap holds whatever the PDFs weigh."
+          "text": "DocRaptor Silver is $1,000 a month for 40,000 documents, $25.00 per 1,000. Microlink Growth is $399 a month for 300,000 requests, $1.33 per 1,000 if you use them all. Both count one unit per document, so the gap holds whatever the PDFs weigh."
         }
       },
       {
@@ -525,7 +525,7 @@ exports[`alternative page structured data > docraptor 1`] = `
         "name": "What about lower volumes?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "DocRaptor Basic is $15 a month for 125 documents ($120.00 per 1,000, $0.12 each after that), and Max is $149 for 5,000 ($29.80 per 1,000, $0.03 each after that). Microlink Pro starts at $49 a month for 46,000 requests, and its free plan gives 5 requests/day, renews daily, no credit card."
+          "text": "DocRaptor Basic is $15 a month for 125 documents ($120.00 per 1,000, $0.12 each after that), and Max is $149 for 5,000 ($29.80 per 1,000, $0.03 each after that). Microlink Hobby is $19 a month for 2,000 requests and Plus is $59 for 10,000, $90 less than Max. Up to 125 documents a month, DocRaptor Basic costs $4 less than Hobby. Microlink’s free plan gives 5 requests/day, renews daily, no credit card."
         }
       },
       {
@@ -549,7 +549,7 @@ exports[`alternative page structured data > docraptor 1`] = `
         "name": "Does Microlink limit how long a document can be?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "On Microlink a very long document can fail to render within the request timeout with an EPDFTOOLARGE error. The free plan stops at 30 seconds and Pro at 90, so a document that fails on the free plan can still pass on Pro. Adding detach does not lift this, because a detached request prints the document in one pass."
+          "text": "On Microlink a very long document can fail to render within the request timeout with an EPDFTOOLARGE error. The free plan stops at 30 seconds and paid plans at 90, so a document that fails on the free plan can still pass on a paid one. Adding detach does not lift this, because a detached request prints the document in one pass."
         }
       },
       {
@@ -578,8 +578,8 @@ exports[`alternative page structured data > embedly 1`] = `
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Embedly Alternative with Lower Per-URL Pricing | Microlink",
-    "description": "Embedly’s API plan starts at $119/month for 10,000 Embed URLs, with 10,000 Extract URLs and 25,000 Display images bundled, and caps every plan at 50 URLs/second. Microlink gives you 46,000 requests for $49 across every endpoint, no rate limit on paid plans, plus a built-in proxy on the same plan.",
+    "name": "Embedly Alternative with One Shared Request Quota | Microlink",
+    "description": "Embedly’s API plan starts at $119/month for 10,000 Embed URLs, with 10,000 Extract URLs and 25,000 Display images bundled, and caps every plan at 50 URLs/second. Microlink Plus is $59/month for 10,000 requests across every endpoint, with no rate limit on paid plans, plus a built-in proxy on the same plan.",
     "url": "https://microlink.io/alternative/embedly",
     "mainEntity": {
       "@type": "SoftwareApplication",
@@ -605,7 +605,7 @@ exports[`alternative page structured data > embedly 1`] = `
         "name": "How does Microlink compare to Embedly on per-URL cost?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Embedly’s API plan starts at $119/month for 10,000 Embed URLs, which works out to $11.90 per 1,000. Microlink is $49/month for 46,000 requests, or $1.07 per 1,000. Per Embed URL, Microlink is roughly 11× cheaper at the entry tier. Embedly’s plan also bundles 10,000 Extract URLs and 25,000 Display images in separate quotas, while Microlink uses one shared bucket across every endpoint. Past the quota, Embedly bills $0.95 per 1,000 extra URLs, which is lower than Microlink’s per-request rate, so the gap narrows at higher volume."
+          "text": "Embedly’s API plan starts at $119/month for 10,000 Embed URLs, which works out to $11.90 per 1,000. Microlink Plus is $59/month for 10,000 requests, or $5.90 per 1,000, about half per Embed URL at that volume. Embedly’s plan also bundles 10,000 Extract URLs and 25,000 Display images in separate quotas, while Microlink uses one shared bucket across every endpoint. Past the quota, Embedly bills $0.95 per 1,000 extra URLs, so between 25,000 and 670,000 URLs a month it is the cheaper one: 100,000 Embed URLs cost $204.50 on Embedly and $399 on Microlink Growth."
         }
       },
       {
@@ -653,7 +653,7 @@ exports[`alternative page structured data > embedly 1`] = `
         "name": "When does Embedly still make more sense than Microlink?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "When you depend on a long-tail publisher in Embedly’s catalog of thousands of providers that Microlink does not yet cover, the catalog gap is a real reason to stay. Embedly has been curating their provider list since 2010. When image transformation is in your critical path (resizing, cropping, or format converting), Embedly Display ships that as a first-class API while Microlink does not. And if you only need the drop-in Cards widget for a publisher site with no server-side API usage, the $19 Cards plan is the lower-priced entry."
+          "text": "When you depend on a long-tail publisher in Embedly’s catalog of thousands of providers that Microlink does not yet cover, the catalog gap is a real reason to stay. Embedly has been curating their provider list since 2010. When image transformation is in your critical path (resizing, cropping, or format converting), Embedly Display ships that as a first-class API while Microlink does not. If you embed between 25,000 and 670,000 URLs a month, Embedly’s overage rate makes it the lower bill: $204.50 against $399 at 100,000. And if you only need the drop-in Cards widget for a publisher site with no server-side API usage, the $19 Cards plan has no documented server-side quota."
         }
       },
       {
@@ -709,7 +709,7 @@ exports[`alternative page structured data > firecrawl 1`] = `
         "name": "Does Firecrawl’s enhanced proxy cost extra?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. Firecrawl’s docs bill an enhanced proxy request at the same 1 credit as a basic one, and an auto escalation from basic to enhanced is not charged twice. Credits still multiply with the output you ask for. If 30% of 46,000 monthly pages ask for a JSON, question, or highlights format, that is 32,200 + (13,800 × 5) = 101,200 credits, past the 100,000-credit Standard plan and into the $399 Growth tier. Every Microlink API key, free included, has the built-in proxy routing and antibot detection at the flat request price, and no output format changes what a request costs."
+          "text": "No. Firecrawl’s docs bill an enhanced proxy request at the same 1 credit as a basic one, and an auto escalation from basic to enhanced is not charged twice. Credits still multiply with the output you ask for. If 25,000 monthly pages all ask for a JSON, question, or highlights format, that is 25,000 × 5 = 125,000 credits, past the 100,000-credit Standard plan and into the $399 Growth tier, while Microlink Pro covers 25,000 requests for $99. For plain pages alone Firecrawl Standard costs less: 100,000 a month fit in it at $99, and on Microlink they take Growth at $399. Every Microlink API key, free included, has the built-in proxy routing and antibot detection at the flat request price, and no output format changes what a request costs."
         }
       },
       {
@@ -810,7 +810,7 @@ exports[`alternative page structured data > gotenberg 1`] = `
         "name": "How many PDFs can one Gotenberg container convert at once?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "6 Chromium conversions at a time, while LibreOffice converts one file at a time. Chromium restarts every 100 conversions by default, and the API times out after 30 seconds by default. More traffic means more containers to run and pay for. Microlink publishes no conversions-per-minute or concurrency figure. A request you wait for has a 90 second timeout on Pro and 30 seconds on the free plan, and one sent with detach gets 5 minutes in the background."
+          "text": "6 Chromium conversions at a time, while LibreOffice converts one file at a time. Chromium restarts every 100 conversions by default, and the API times out after 30 seconds by default. More traffic means more containers to run and pay for. Microlink publishes no conversions-per-minute or concurrency figure. A request you wait for has a 90 second timeout on paid plans and 30 seconds on the free plan, and one sent with detach gets 5 minutes in the background."
         }
       },
       {
@@ -850,7 +850,7 @@ exports[`alternative page structured data > gotenberg 1`] = `
         "name": "Does Microlink limit how long a document can be?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "On Microlink a very long document can fail to render within the request timeout with an EPDFTOOLARGE error. The free plan stops at 30 seconds and Pro at 90, so a document that fails on the free plan can still pass on Pro. Adding detach does not lift this, because a detached request prints the document in one pass."
+          "text": "On Microlink a very long document can fail to render within the request timeout with an EPDFTOOLARGE error. The free plan stops at 30 seconds and paid plans at 90, so a document that fails on the free plan can still pass on a paid one. Adding detach does not lift this, because a detached request prints the document in one pass."
         }
       },
       {
@@ -872,7 +872,7 @@ exports[`alternative page structured data > iframely 1`] = `
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Iframely Alternative for a Developer-First Embed API | Microlink",
-    "description": "Iframely bills in hits and caps all plans at 50 requests/second. For $49/month, Microlink gives you 46,000 requests against Iframely’s 25,000 hits for $49, transparent per-request pricing, no rate limit on paid plans, plus screenshots, PDF, and metadata from one API.",
+    "description": "Iframely bills in hits and caps all plans at 50 requests/second, with 25,000 hits for $49/month on Business. Microlink Pro is $99/month for 25,000 requests, with per-request billing, no rate limit on paid plans, plus screenshots, PDF, and metadata from one API.",
     "url": "https://microlink.io/alternative/iframely",
     "mainEntity": {
       "@type": "SoftwareApplication",
@@ -898,7 +898,7 @@ exports[`alternative page structured data > iframely 1`] = `
         "name": "How does Microlink compare to Iframely on pricing?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Iframely Business is $49/month for 25,000 “hits”. Microlink is $49/month for 46,000 API requests. That is about $1.07 per 1,000 requests for Microlink against $1.96 per 1,000 hits for Iframely Business. Iframely defines a “hit” as an hour of activity on one URL, typically 1 to 4 API calls, so repeat loads of the same URL inside that hour are absorbed. Microlink absorbs repeat loads too: responses served from cache don’t count against your quota. For the same money, the number of unique URLs decides the bill, and Microlink includes 1.8× more of them."
+          "text": "Iframely Business is $49/month for 25,000 “hits”. Microlink Pro is $99/month for 25,000 API requests. That is $3.96 per 1,000 requests for Microlink against $1.96 per 1,000 hits for Iframely Business, so at that volume Iframely costs less. Iframely defines a “hit” as an hour of activity on one URL, typically 1 to 4 API calls, so repeat loads of the same URL inside that hour are absorbed. Microlink absorbs repeat loads too: responses served from cache don’t count against your quota. For up to 2,000 requests a month, Microlink Hobby is $19."
         }
       },
       {
@@ -954,7 +954,7 @@ exports[`alternative page structured data > iframely 1`] = `
         "name": "When does Iframely still make more sense than Microlink?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "When your buying profile is editorial CMS work (WordPress, CKEditor, AMP, Shadow DOM widgets), Iframely’s out-of-the-box integrations remove real work. Microlink does not ship those integrations as first-class plugins. When you depend on a specific long-tail publisher that Iframely curates and Microlink does not yet cover, the catalog gap is a real reason to stay. And when you need a negotiated SLA, Iframely’s Custom tier offers one; its paid plans otherwise carry the same 99.9% uptime guarantee as Microlink’s SLA."
+          "text": "When embeds are all you need and price decides, Iframely Business costs less for the same volume. When your buying profile is editorial CMS work (WordPress, CKEditor, AMP, Shadow DOM widgets), Iframely’s out-of-the-box integrations remove real work. Microlink does not ship those integrations as first-class plugins. When you depend on a specific long-tail publisher that Iframely curates and Microlink does not yet cover, the catalog gap is a real reason to stay. And when you need a negotiated SLA, Iframely’s Custom tier offers one; its paid plans otherwise carry the same 99.9% uptime guarantee as Microlink’s SLA."
         }
       },
       {
@@ -1022,7 +1022,7 @@ exports[`alternative page structured data > jina-reader 1`] = `
         "name": "Does Microlink charge by tokens?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. Microlink bills one request per API call, at $1.07 per 1,000 requests on every self-serve Pro plan, from $49 for 46,000 to $450 for 420,000. A 200-word page and a 20,000-word page cost the same one request, and a cache hit costs nothing at all. Reader bills the tokens its response contains, so page length decides the invoice."
+          "text": "No. Microlink bills one request per API call, from $9.50 per 1,000 requests on Hobby ($19 for 2,000) to $1.00 on Scale ($749 for 750,000). A 200-word page and a 20,000-word page cost the same one request, and a cache hit costs nothing at all. Reader bills the tokens its response contains, so page length decides the invoice."
         }
       },
       {
@@ -1068,7 +1068,7 @@ exports[`alternative page structured data > linkpreview 1`] = `
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "LinkPreview.net Alternative With No Hourly Cap | Microlink",
-    "description": "Microlink vs LinkPreview.net: 46,000 requests a month for $49, no rate limit on paid plans, plus logo, oEmbed and JavaScript rendering.",
+    "description": "Microlink vs LinkPreview.net: 2,000 requests a month for $19, no rate limit on paid plans, plus logo, oEmbed and JavaScript rendering.",
     "url": "https://microlink.io/alternative/linkpreview",
     "mainEntity": {
       "@type": "SoftwareApplication",
@@ -1094,7 +1094,7 @@ exports[`alternative page structured data > linkpreview 1`] = `
         "name": "How do LinkPreview.net plans compare with Microlink?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "LinkPreview.net meters requests per hour: Free is 60/hour and Basic ($8/month) 200/hour, both for personal use only, then Pro at $25/month for 1,000/hour and Enterprise at $119/month for 100 requests per minute, both for commercial use. Microlink is $49/month for 46,000 requests, $1.07 per 1,000, with no rate limit on paid plans."
+          "text": "LinkPreview.net meters requests per hour: Free is 60/hour and Basic ($8/month) 200/hour, both for personal use only, then Pro at $25/month for 1,000/hour and Enterprise at $119/month for 100 requests per minute, both for commercial use. Microlink Hobby is $19/month for 2,000 requests, $9.50 per 1,000, with no rate limit on paid plans."
         }
       },
       {
@@ -1102,7 +1102,7 @@ exports[`alternative page structured data > linkpreview 1`] = `
         "name": "Is LinkPreview.net cheaper than Microlink?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "At a steady pace, yes. Pro allows 1,000 requests an hour for $25, up to 720,000 in a 30-day month, against Microlink’s 46,000 for $49. When links arrive in bursts, the hourly window and the limit of 1 request per second to one domain cap what you can actually use, and LinkPreview.net returns title, description, image and URL only, with the icon and image size on Pro and up."
+          "text": "Above 2,000 requests a month at a steady pace, yes. Pro allows 1,000 requests an hour for $25, up to 720,000 in a 30-day month. Microlink Hobby is $19 for 2,000, and matching that ceiling takes Scale at $749. When links arrive in bursts, the hourly window and the limit of 1 request per second to one domain cap what you can actually use, and LinkPreview.net returns title, description, image and URL only, with the icon and image size on Pro and up."
         }
       },
       {
@@ -1126,7 +1126,7 @@ exports[`alternative page structured data > linkpreview 1`] = `
         "name": "Can I use the free plan in a commercial product?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "LinkPreview.net lists its Free and Basic plans for personal use only, so commercial use starts at Pro, $25/month. Microlink’s free plan is 5 requests/day, renews daily, no credit card, and Pro starts at $49/month for 46,000 requests."
+          "text": "LinkPreview.net lists its Free and Basic plans for personal use only, so commercial use starts at Pro, $25/month. Microlink’s free plan is 5 requests/day, renews daily, no credit card, and Hobby is $19/month for 2,000 requests."
         }
       },
       {
@@ -1150,7 +1150,7 @@ exports[`alternative page structured data > linkpreview 1`] = `
         "name": "When is LinkPreview.net the better choice?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "When a title, description and image are all you need and your traffic is spread evenly: Pro fits up to 720,000 requests in $25. Basic at $8 is also the cheaper plan for a personal project. When you need the logo, the embed, JavaScript rendering, screenshots or bursts of traffic, Microlink covers them in one request."
+          "text": "When a title, description and image are all you need and your traffic is spread evenly: LinkPreview.net Pro fits up to 720,000 requests in $25. Basic at $8 is also the cheaper plan for a personal project. When you need the logo, the embed, JavaScript rendering, screenshots or bursts of traffic, Microlink covers them in one request."
         }
       }
     ]
@@ -1164,7 +1164,7 @@ exports[`alternative page structured data > opengraph 1`] = `
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "OpenGraph.io Alternative With One Price per Preview | Microlink",
-    "description": "Microlink vs OpenGraph.io: JavaScript rendering, proxy and screenshot at $1.07 per 1,000 requests, with no credit multipliers.",
+    "description": "Microlink vs OpenGraph.io: JavaScript rendering, proxy and screenshot count as one request, $59 for 10,000, with no credit multipliers.",
     "url": "https://microlink.io/alternative/opengraph",
     "mainEntity": {
       "@type": "SoftwareApplication",
@@ -1190,7 +1190,7 @@ exports[`alternative page structured data > opengraph 1`] = `
         "name": "How does OpenGraph.io pricing compare with Microlink?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "OpenGraph.io Developer is $25/month for 50,000 credits. A static unfurl is 1 credit ($0.50 per 1,000), JavaScript rendering 10 ($5.00 per 1,000) and a screenshot 20 ($10.00 per 1,000). Microlink is $49/month for 46,000 requests, $1.07 per 1,000, whatever the request does."
+          "text": "OpenGraph.io Developer is $25/month for 50,000 credits. A static unfurl is 1 credit ($0.50 per 1,000), JavaScript rendering 10 ($5.00 per 1,000) and a screenshot 20 ($10.00 per 1,000). Microlink Plus is $59/month for 10,000 requests, $5.90 per 1,000, whatever the request does. At those rates OpenGraph.io costs less for static and JavaScript-rendered pages, and Microlink costs less for screenshots."
         }
       },
       {
@@ -1246,7 +1246,7 @@ exports[`alternative page structured data > opengraph 1`] = `
         "name": "When is OpenGraph.io the better choice?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "When most of your links are static pages that do not block: 1 credit is $0.50 per 1,000 on Developer, under half of Microlink. Also when you would rather pay overage than have requests stop at the quota. When pages need JavaScript, a proxy or a screenshot, Microlink costs the same $1.07 per 1,000 and OpenGraph.io starts at $5.00."
+          "text": "When most of your links are static pages that do not block: 1 credit is $0.50 per 1,000 on Developer, against $5.90 on Microlink Plus. Also when you would rather pay overage than have requests stop at the quota. When pages need JavaScript, compare at your own volume: 10,000 previews a month cost $75 on Developer with overage and $59 on Microlink Plus, while 30,000 cost $275 against $399 on Growth."
         }
       }
     ]
@@ -1260,7 +1260,7 @@ exports[`alternative page structured data > pdfcrowd 1`] = `
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "PDFCrowd Alternative Billed per PDF, Not by Output Size | Microlink",
-    "description": "PDFCrowd bills a credit per 0.5 MB, so 1 MB PDFs cost $8.84 per 1,000 on Enterprise 50. Microlink is $1.07 per 1,000 PDFs.",
+    "description": "PDFCrowd bills a credit per 0.5 MB, so 1 MB PDFs cost $8.84 per 1,000 on Enterprise 50. Microlink Pro is $3.96 per 1,000.",
     "url": "https://microlink.io/alternative/pdfcrowd",
     "mainEntity": {
       "@type": "SoftwareApplication",
@@ -1286,7 +1286,7 @@ exports[`alternative page structured data > pdfcrowd 1`] = `
         "name": "What limits does PDFCrowd put on conversions?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "PDFCrowd’s pricing page lists 180 conversions per minute and a 60 second limit per conversion on Enterprise 50, and 15 per minute on Micro. Microlink publishes no conversions-per-minute or concurrency figure. A request you wait for has a 90 second timeout on Pro and 30 seconds on the free plan, and one sent with detach gets 5 minutes in the background."
+          "text": "PDFCrowd’s pricing page lists 180 conversions per minute and a 60 second limit per conversion on Enterprise 50, and 15 per minute on Micro. Microlink publishes no conversions-per-minute or concurrency figure. A request you wait for has a 90 second timeout on paid plans and 30 seconds on the free plan, and one sent with detach gets 5 minutes in the background."
         }
       },
       {
@@ -1302,7 +1302,7 @@ exports[`alternative page structured data > pdfcrowd 1`] = `
         "name": "What does Enterprise 50 buy against Microlink Pro?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "PDFCrowd Enterprise 50 is $221 a month for 50,000 credits, $4.42 per 1,000 credits. With 1 MB PDFs those credits cover 25,000 documents, $8.84 per 1,000 PDFs. Microlink Pro is $49 a month for 46,000 requests, $1.07 per 1,000 PDFs of any size."
+          "text": "PDFCrowd Enterprise 50 is $221 a month for 50,000 credits, $4.42 per 1,000 credits. With 1 MB PDFs those credits cover 25,000 documents, $8.84 per 1,000 PDFs. Microlink Pro is $99 a month for 25,000 requests, $3.96 per 1,000 PDFs of any size. If every PDF stays within 0.5 MB, the credits cover 50,000 documents, and Microlink needs Growth at $399, $178 more."
         }
       },
       {
@@ -1334,7 +1334,7 @@ exports[`alternative page structured data > pdfcrowd 1`] = `
         "name": "Does Microlink limit how long a document can be?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "On Microlink a very long document can fail to render within the request timeout with an EPDFTOOLARGE error. The free plan stops at 30 seconds and Pro at 90, so a document that fails on the free plan can still pass on Pro. Adding detach does not lift this, because a detached request prints the document in one pass."
+          "text": "On Microlink a very long document can fail to render within the request timeout with an EPDFTOOLARGE error. The free plan stops at 30 seconds and paid plans at 90, so a document that fails on the free plan can still pass on a paid one. Adding detach does not lift this, because a detached request prints the document in one pass."
         }
       },
       {
@@ -1363,8 +1363,8 @@ exports[`alternative page structured data > pdfshift 1`] = `
   {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "PDFShift Alternative With One Flat Price per PDF | Microlink",
-    "description": "PDFShift bills a credit per 5 MB of output. Microlink bills one request per PDF: 46,000 PDFs for $49 a month, office documents included.",
+    "name": "PDFShift Alternative That Counts PDFs, Not Megabytes | Microlink",
+    "description": "PDFShift bills a credit per 5 MB of output. Microlink bills one request per PDF: Hobby is 2,000 PDFs for $19 a month.",
     "url": "https://microlink.io/alternative/pdfshift",
     "mainEntity": {
       "@type": "SoftwareApplication",
@@ -1395,10 +1395,10 @@ exports[`alternative page structured data > pdfshift 1`] = `
       },
       {
         "@type": "Question",
-        "name": "What do 46,000 PDFs a month cost on each?",
+        "name": "What do 50,000 PDFs a month cost on each?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "PDFShift Shift 50k is $149 a month for 50,000 credits, $2.98 per 1,000. Microlink Pro is $49 a month for 46,000 requests, $1.07 per 1,000. PDFs over 5 MB widen the gap, since each one takes more than one PDFShift credit."
+          "text": "PDFShift Shift 50k is $149 a month for 50,000 credits, $2.98 per 1,000. Microlink Growth is $399 a month for 300,000 requests, $1.33 per 1,000 if you use them all. So for 50,000 PDFs of 5 MB or less, PDFShift costs $250 less. Heavier PDFs turn that around: at 12 MB each, Shift 50k covers 16,666 PDFs, and Microlink Pro covers 25,000 for $99."
         }
       },
       {
@@ -1430,7 +1430,7 @@ exports[`alternative page structured data > pdfshift 1`] = `
         "name": "Does Microlink limit how long a document can be?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "On Microlink a very long document can fail to render within the request timeout with an EPDFTOOLARGE error. The free plan stops at 30 seconds and Pro at 90, so a document that fails on the free plan can still pass on Pro. Adding detach does not lift this, because a detached request prints the document in one pass."
+          "text": "On Microlink a very long document can fail to render within the request timeout with an EPDFTOOLARGE error. The free plan stops at 30 seconds and paid plans at 90, so a document that fails on the free plan can still pass on a paid one. Adding detach does not lift this, because a detached request prints the document in one pass."
         }
       },
       {
@@ -1530,7 +1530,7 @@ exports[`alternative page structured data > playwright 1`] = `
         "name": "What does it cost compared with hosting Playwright?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Pro starts at $49 for 46,000 requests a month and tops out self-serve at $450 for 420,000, the same $1.07 per 1,000 at every step, with the browser, proxy resolution and edge cache included. Playwright costs nothing to download; what you pay for is the machines, the memory each browser holds, the proxies, and the engineering time spent keeping browser builds and the Docker tag in step."
+          "text": "Hobby is $19 for 2,000 requests a month, $9.50 per 1,000. The rate falls with each bigger plan, down to $1.00 on Scale, $749 for 750,000, with the browser, proxy resolution and edge cache included. Playwright costs nothing to download; what you pay for is the machines, the memory each browser holds, the proxies, and the engineering time spent keeping browser builds and the Docker tag in step."
         }
       },
       {
@@ -1638,7 +1638,7 @@ exports[`alternative page structured data > puppeteer 1`] = `
         "name": "How does pricing compare to running my own servers?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Every Pro tier works out to $1.07 per thousand calls: $49 buys 46,000 a month and $450 buys 420,000, with cache hits billed at zero. A server bills a fixed amount each month, and on top of it come the hours spent upgrading Chrome, fixing fonts and reaping processes. Low or spiky traffic usually favors the API; very high, steady traffic can favor your own box, once those hours are counted."
+          "text": "The bigger the plan, the lower the rate: Hobby is $19 for 2,000 calls a month, $9.50 per thousand, and Scale is $749 for 750,000, $1.00 per thousand, with cache hits billed at zero. A server bills a fixed amount each month, and on top of it come the hours spent upgrading Chrome, fixing fonts and reaping processes. Low or spiky traffic usually favors the API; very high, steady traffic can favor your own box, once those hours are counted."
         }
       },
       {
@@ -1660,7 +1660,7 @@ exports[`alternative page structured data > renderkit 1`] = `
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "RenderKit Alternative for Complete Link Previews | Microlink",
-    "description": "Microlink vs RenderKit: logo, oEmbed and color palette in every link preview, $1.07 per 1,000 requests with or without a screenshot.",
+    "description": "Microlink vs RenderKit: logo, oEmbed and color palette in every link preview, and one request with or without a screenshot.",
     "url": "https://microlink.io/alternative/renderkit",
     "mainEntity": {
       "@type": "SoftwareApplication",
@@ -1686,7 +1686,7 @@ exports[`alternative page structured data > renderkit 1`] = `
         "name": "How much does a link preview cost on RenderKit and on Microlink?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "RenderKit bills credits: an extract with the full metadata is 1 credit, and full metadata plus a screenshot is 2. A /v1/screenshot call with meta_og returns the image with the title and og:* tags for 1 credit, without the meta description. Per 1,000 metadata previews that is $1.80 on Hobby ($9/month), $1.16 on Growth ($29/month) and $0.53 on Business ($79/month). Microlink is $49/month for 46,000 requests, $1.07 per 1,000, and a screenshot in the same request does not cost more."
+          "text": "RenderKit bills credits: an extract with the full metadata is 1 credit, and full metadata plus a screenshot is 2. A /v1/screenshot call with meta_og returns the image with the title and og:* tags for 1 credit, without the meta description. Per 1,000 metadata previews that is $1.80 on Hobby ($9/month), $1.16 on Growth ($29/month) and $0.53 on Business ($79/month). Microlink Pro is $99/month for 25,000 requests, $3.96 per 1,000, and a screenshot in the same request does not cost more. RenderKit is the cheaper of the two, with or without the screenshot."
         }
       },
       {
@@ -1742,7 +1742,7 @@ exports[`alternative page structured data > renderkit 1`] = `
         "name": "When is RenderKit the better choice?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "When you need metadata at high volume and nothing else: Business costs $0.53 per 1,000 previews, about half of Microlink, and the same for an image card with og:* tags. Also when you want screenshots hosted on a CDN for a year. If your cards need a logo, an embed or brand colors, Microlink returns them in the same request."
+          "text": "When price decides and the title, description and og:* tags are enough: RenderKit Growth costs $1.16 per 1,000 previews against $3.96 on Microlink Pro, and the same for an image card with og:* tags. Also when you want screenshots hosted on a CDN for a year. If your cards need a logo, an embed or brand colors, Microlink returns them in the same request."
         }
       }
     ]
@@ -1791,7 +1791,7 @@ exports[`alternative page structured data > scraperapi 1`] = `
         "name": "How do credits compare to requests?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "A ScraperAPI credit is not a page. A flat fetch is 1 credit, an Amazon, Walmart or eBay page is 5, a Google or Bing page is 25, a LinkedIn page is 30, rendering is 10, an anti-bot bypass is 10, and an ultra premium proxy with rendering is 75. Microlink charges one request per API call whatever the call does, so the number on the plan is the number of pages. Compare by pages, not by the headline credit figure: while a ScraperAPI request stays under 2.17 credits it buys more pages than Microlink does for the same money."
+          "text": "A ScraperAPI credit is not a page. A flat fetch is 1 credit, an Amazon, Walmart or eBay page is 5, a Google or Bing page is 25, a LinkedIn page is 30, rendering is 10, an anti-bot bypass is 10, and an ultra premium proxy with rendering is 75. Microlink charges one request per API call whatever the call does, so the number on the plan is the number of pages. Compare by pages, not by the headline credit figure: for the pages the $49 plan buys at 1 to 30 credits each, the Microlink plan that covers them costs more. At 75 credits that plan buys 1,333 pages, and Hobby at $19 covers them."
         }
       },
       {
@@ -2040,7 +2040,7 @@ exports[`alternative page structured data > screenshotapi 1`] = `
         "name": "How does ScreenshotAPI pricing compare to Microlink?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "ScreenshotAPI sells credits: Essential is $15/month for 2,000, Startup $39 for 10,000, Growth $69 for 40,000, and Business $199 for 125,000. Overage starts at $7.69 per 1,000 extra credits on Startup, and premium proxies (+4) or the CAPTCHA solver (+3) spend extra credits per request. Microlink is $49/month for 46,000 requests ($1.07 per 1,000 requests), with no per-minute rate limit. That is 15% more volume than Growth for $20 less, 1.6× cheaper per request than Growth, 3.7× cheaper than Startup, and 7× cheaper than Essential. At Business volume the gap narrows to 1.5×."
+          "text": "ScreenshotAPI sells credits: Essential is $15/month for 2,000, Startup $39 for 10,000, Growth $69 for 40,000, and Business $199 for 125,000. Overage starts at $7.69 per 1,000 extra credits on Startup, and premium proxies (+4) or the CAPTCHA solver (+3) spend extra credits per request. On Microlink, Hobby is $19/month for 2,000 requests, Plus is $59/month for 10,000 requests, and Growth is $399/month for 300,000 requests ($1.33 per 1,000 requests), with no per-minute rate limit. ScreenshotAPI costs less at every one of those volumes: $4 a month at Essential, $20 at Startup, $330 at Growth, and $200 at Business. What the higher price adds is metadata, link previews, and remote JS on the same key."
         }
       },
       {
@@ -2078,7 +2078,7 @@ exports[`alternative page structured data > screenshotlayer 1`] = `
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Screenshotlayer Alternative for More Throughput | Microlink",
-    "description": "Compare Microlink and Screenshotlayer when bursty screenshot workloads start running into plan caps, overages, and slower cold starts. Microlink gives you 46,000 requests for $49 against Screenshotlayer 30,000 for $59.99, no rate limit on paid plans, and 2.0× faster on average on the 6 shared benchmark URLs.",
+    "description": "Compare Microlink and Screenshotlayer when bursty screenshot workloads start running into plan caps, overages, and slower cold starts. Microlink has no rate limit on paid plans, covers 300,000 requests on Growth for $399 a month, and was 2.0× faster on average on the 6 shared benchmark URLs.",
     "url": "https://microlink.io/alternative/screenshotlayer",
     "mainEntity": {
       "@type": "SoftwareApplication",
@@ -2128,7 +2128,7 @@ exports[`alternative page structured data > screenshotlayer 1`] = `
         "name": "How does pricing compare once I outgrow the free plan?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Screenshotlayer Professional is $59.99 per month for 30,000 snapshots. Microlink is $49 per month for 46,000 requests. That means Microlink gives you 53% more monthly volume for 18% less. Screenshotlayer’s published overage on Professional is $8 per 1,000 extra snapshots."
+          "text": "Screenshotlayer Professional is $59.99 per month for 30,000 snapshots. That is the lower price if you stay inside it. Microlink Growth is $399 per month for 300,000 requests, $1.33 per 1,000 against $2.00. Screenshotlayer’s published overage on Professional is $8 per 1,000 extra snapshots, so 80,000 snapshots come to $459.94."
         }
       },
       {
@@ -2160,7 +2160,7 @@ exports[`alternative page structured data > screenshotlayer 1`] = `
         "name": "Is Screenshotlayer still fine if I only need simple screenshot URLs?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. If your use case is strictly screenshot-first and you like a simple signed URL model, Screenshotlayer is still a reasonable option. Its lower-priced entry plan, dedicated worker model, and built-in S3 or FTP export can make sense for some teams. Microlink fits when screenshot capture starts touching metadata, PDFs, previews, anti-bot handling, or bursty traffic that runs into plan caps."
+          "text": "Yes. If your use case is strictly screenshot-first and you like a simple signed URL model, Screenshotlayer is still a reasonable option. Its lower price at 30,000 snapshots, dedicated worker model, and built-in S3 or FTP export can make sense for some teams. Microlink fits when screenshot capture starts touching metadata, PDFs, previews, anti-bot handling, or bursty traffic that runs into plan caps."
         }
       }
     ]
@@ -2240,7 +2240,7 @@ exports[`alternative page structured data > screenshotmachine 1`] = `
         "name": "How much does Screenshot Machine cost compared to Microlink?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Screenshot Machine Pro is listed at €59/month for 20,000 fresh screenshots, then €3 per 1,000 extra screenshots. Microlink Pro is €39/month for 46,000 requests."
+          "text": "Screenshot Machine Pro is listed at €59/month for 20,000 fresh screenshots, then €3 per 1,000 extra screenshots. That is the lower price for screenshots alone. Microlink Pro is €99/month for 25,000 requests, €40 more: €3.96 per 1,000 requests against €2.95 per 1,000 screenshots."
         }
       },
       {
@@ -2344,7 +2344,7 @@ exports[`alternative page structured data > screenshotone 1`] = `
         "name": "How much does ScreenshotOne cost compared to Microlink?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "ScreenshotOne’s recommended plan is $79/month for 10,000 screenshots, capped at 80 requests/minute. Microlink’s comparable plan is $49/month for 46,000 requests (4.6× more volume for 38% less) with no rate limit on paid plans."
+          "text": "ScreenshotOne’s recommended plan is $79/month for 10,000 screenshots, capped at 80 requests/minute. Microlink Plus is $59/month for 10,000 requests, 25% less for the same volume, with no rate limit on paid plans. At 50,000 screenshots ScreenshotOne costs less: Scale is $259, and Microlink Growth is $399 for 300,000 requests."
         }
       },
       {
@@ -2382,7 +2382,7 @@ exports[`alternative page structured data > serpapi 1`] = `
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "SerpApi Alternative Without Hourly Caps",
-    "description": "Compare SerpApi with Microlink Search: 10 Google surfaces as JSON, $1.07 per 1,000 requests on every Pro plan, and no hourly throughput limit to plan around.",
+    "description": "Compare SerpApi with Microlink Search: 10 Google surfaces as JSON, 2,000 requests a month for $19, and no hourly throughput limit to plan around.",
     "url": "https://microlink.io/alternative/serpapi",
     "about": {
       "@type": "Thing",
@@ -2405,7 +2405,7 @@ exports[`alternative page structured data > serpapi 1`] = `
       "url": "https://microlink.io/search",
       "offers": {
         "@type": "Offer",
-        "price": "39",
+        "price": "19",
         "priceCurrency": "EUR",
         "url": "https://microlink.io/pricing"
       }
@@ -2428,7 +2428,7 @@ exports[`alternative page structured data > serpapi 1`] = `
         "name": "Is Microlink Search cheaper than SerpApi?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Per unit, yes on every published paid plan. Microlink costs $1.07 per 1,000 requests on every self-serve Pro plan, from $49 for 46,000 to $450 for 420,000. SerpApi costs $25.00 per 1,000 on Starter, $9.17 on Big Data and $3.75 at a million searches a month. The units are not identical: a Microlink request also pays for screenshots, PDFs and page expansions, while SerpApi does not charge for errored searches or one-hour cache hits."
+          "text": "At most volumes, yes, comparing the smallest plan on each side that covers the month. For 1,000 searches, SerpApi Starter is $25 and Microlink Hobby is $19. For 15,000, Production is $150 and Microlink Pro is $99. For 100,000, Searcher is $725 and Microlink Growth is $399. Between 25,001 and 30,000 SerpApi is cheaper: Big Data is $275 and Microlink Growth is $399. Microlink self-serve stops at 750,000 requests a month. SerpApi keeps going, at $3.75 per 1,000 for a million searches. The units are not identical: a Microlink request also pays for screenshots, PDFs and page expansions, while SerpApi does not charge for errored searches or one-hour cache hits."
         }
       },
       {
@@ -2452,7 +2452,7 @@ exports[`alternative page structured data > serpapi 1`] = `
         "name": "Are there hourly rate limits to plan around?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. Microlink applies no throttling: you can run as many parallel requests as the quota allows, and the quota resets monthly on Pro. This applies to legitimate use: traffic that is fraudulent, illegal or aimed at third parties is restricted. Every response carries x-rate-limit-limit, x-rate-limit-remaining and x-rate-limit-reset, and requests return HTTP 429 once the quota is spent. SerpApi instead sets an hourly throughput limit on each plan, 20% of the monthly volume below a million searches."
+          "text": "No. Microlink applies no throttling: you can run as many parallel requests as the quota allows, and the quota resets monthly on paid plans. This applies to legitimate use: traffic that is fraudulent, illegal or aimed at third parties is restricted. Every response carries x-rate-limit-limit, x-rate-limit-remaining and x-rate-limit-reset, and requests return HTTP 429 once the quota is spent. SerpApi instead sets an hourly throughput limit on each plan, 20% of the monthly volume below a million searches."
         }
       },
       {
@@ -2556,7 +2556,7 @@ exports[`alternative page structured data > thumio 1`] = `
         "name": "How does pricing compare for simple thumbnail embeds?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Thum.io’s paid screenshot tier is priced at $0.10 per 1,000 screenshot hits with a $20 monthly minimum, built for embedded website preview images. Microlink is $49/month for 46,000 requests, and each request can also return metadata, run browser logic, and handle blocked pages."
+          "text": "Thum.io’s paid screenshot tier is priced at $0.10 per 1,000 screenshot hits with a $20 monthly minimum, built for embedded website preview images. At 300,000 a month that is $30, against $399 on Microlink Growth, so Thum.io costs far less for thumbnails. For smaller volumes, Microlink Hobby is $19/month for 2,000 requests. Each Microlink request can also return metadata, run browser logic, and handle blocked pages."
         }
       },
       {
@@ -2586,7 +2586,7 @@ exports[`alternative page structured data > url2png 1`] = `
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "URL2PNG Alternative for a More Modern Screenshot API | Microlink",
-    "description": "Compare Microlink and URL2PNG on documented browser capabilities and pricing. Microlink adds PDF, metadata, previews, and harder-page tooling while giving you 46,000 requests for $49 against URL2PNG’s 50,000 screenshots for $199.",
+    "description": "Compare Microlink and URL2PNG on documented browser capabilities and pricing. Microlink adds PDF, metadata, previews, and harder-page tooling and covers 300,000 requests for $399 a month against URL2PNG’s 50,000 screenshots for $199.",
     "url": "https://microlink.io/alternative/url2png",
     "mainEntity": {
       "@type": "SoftwareApplication",
@@ -2628,7 +2628,7 @@ exports[`alternative page structured data > url2png 1`] = `
         "name": "How different is the pricing once you get close to 50,000 screenshots?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "URL2PNG’s Killinit plan is $199 per month for 50,000 freshly generated screenshots. Microlink Pro is $49 per month for 46,000 requests. That gets you almost the same monthly volume for 75% less spend. Per 1,000 requests, Microlink lands at $1.07 against $3.98 on the URL2PNG plan."
+          "text": "URL2PNG’s Killinit plan is $199 per month for 50,000 freshly generated screenshots. Microlink Growth is $399 per month for 300,000 requests. At 50,000, URL2PNG costs $200 less. With overage, Killinit matches the Microlink price at 100,000 screenshots and would reach $1,199 at 300,000. Per 1,000 requests, a full Microlink Growth plan lands at $1.33 against $3.98 on the URL2PNG plan."
         }
       },
       {
@@ -2682,7 +2682,7 @@ exports[`alternative page structured data > urlbox 1`] = `
     "@context": "https://schema.org",
     "@type": "WebPage",
     "name": "Urlbox Alternative for Better Cost Per Render | Microlink",
-    "description": "Compare Microlink and Urlbox when cost per render and broader browser workflows matter. Microlink is 1.8× faster on average in our benchmark, includes 46,000 requests at $49, and adds screenshots, PDF generation, metadata extraction, and more in one API.",
+    "description": "Compare Microlink and Urlbox when cost per render and broader browser workflows matter. Microlink is 1.8× faster on average in our benchmark, includes 10,000 requests at $59 on Plus, and covers screenshots, PDF generation, metadata extraction, and more in one API.",
     "url": "https://microlink.io/alternative/urlbox",
     "mainEntity": {
       "@type": "SoftwareApplication",
@@ -2732,7 +2732,7 @@ exports[`alternative page structured data > urlbox 1`] = `
         "name": "When is Microlink the better value than Urlbox?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Urlbox is feature-rich and a strong fit when you need screenshot-first extras like SVG output, scrolling video, LLM analysis, or CaptureDeck. Microlink becomes the better value when you want lower cost per render plus screenshots, PDF generation, metadata/Open Graph extraction, link previews, remote JavaScript execution, and Lighthouse audits from one API key and one integration."
+          "text": "Urlbox is feature-rich and a strong fit when you need screenshot-first extras like SVG output, scrolling video, LLM analysis, or CaptureDeck. Microlink becomes the better value when you render more than 5,000 pages a month and want lower cost per render plus screenshots, PDF generation, metadata/Open Graph extraction, link previews, remote JavaScript execution, and Lighthouse audits from one API key and one integration."
         }
       },
       {
@@ -2748,7 +2748,7 @@ exports[`alternative page structured data > urlbox 1`] = `
         "name": "How much does Urlbox cost compared to Microlink?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Urlbox Hi-Fi is $49/month for 5,000 renders ($9.80 per 1,000). Urlbox Ultra is $99/month for 15,000 renders ($6.60 per 1,000). Microlink is $49/month for 46,000 requests ($1.07 per 1,000) with no rate limit on paid plans. For the same $49, Microlink delivers 9.2× more volume."
+          "text": "Urlbox Hi-Fi is $49/month for 5,000 renders ($9.80 per 1,000). Urlbox Ultra is $99/month for 15,000 renders ($6.60 per 1,000). Microlink Plus is $59/month for 10,000 requests ($5.90 per 1,000), and Pro is $99/month for 25,000 ($3.96 per 1,000), with no rate limit on paid plans. Against Hi-Fi that is $10 more for 2× the volume. Against Ultra it is 1.7× the volume for the same price."
         }
       },
       {

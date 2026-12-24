@@ -19,9 +19,9 @@ vi.mock('components/hook/use-error-modal-focus', () => ({
     globalThis.__openModalRef = error ? errorModalRef : undefined
   }
 }))
-vi.mock('components/pages/screenshot/loading-overlay', () => ({
-  LoadingOverlay: ({ dim }) => (
-    <div role='status' aria-label='Loading screenshot' data-dim={String(dim)} />
+vi.mock('components/patterns/LoadingOverlay', () => ({
+  LoadingOverlay: ({ dim, label }) => (
+    <div role='status' aria-label={label} data-dim={String(dim)} />
   )
 }))
 vi.mock('components/patterns/SignupLink', () => ({ SignupLink: () => null }))

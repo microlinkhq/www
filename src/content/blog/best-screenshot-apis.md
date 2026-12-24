@@ -8,7 +8,7 @@ authors:
 date: '2026-12-02'
 ---
 
-import { APIS_TESTED, COMPETITOR_PRICE_RANGE, FIELD, MEDIAN_RUNNER_UP, MICROLINK_WINS, OTHER_WINNERS, PRICES_CHECKED, PriceTable, SpeedTable } from 'components/pages/blog/best-screenshot-apis'
+import { APIS_TESTED, COMPARED_PLAN_NAMES, COMPETITOR_PRICE_RANGE, FIELD, MEDIAN_RUNNER_UP, MICROLINK_WINS, OTHER_WINNERS, PRICES_CHECKED, PriceTable, SpeedTable } from 'components/pages/blog/best-screenshot-apis'
 import { COMPETITOR_FREE_SCREENSHOTS as APIFLASH_FREE } from 'components/pages/apiflash/shared'
 import { FREE_CREDITS as SCREENSHOTAPI_FREE } from 'components/pages/screenshotapi/shared'
 import { COMPETITOR_FREE_VOLUME as SCREENSHOTMACHINE_FREE } from 'components/pages/screenshotmachine/shared'
@@ -50,7 +50,7 @@ Microlink was the fastest on {MICROLINK_WINS} of the {FIELD.urls} URLs, not all 
 
 <PriceTable />
 
-For each provider we used the plan its comparison page sets against Microlink Pro. Those plans range from {COMPETITOR_PRICE_RANGE.min} to {COMPETITOR_PRICE_RANGE.max} a month, against {COMPETITOR_PRICE_RANGE.microlink} for Microlink Pro, and larger plans usually cost less per unit. Dollar rows are sorted by price per 1,000. Screenshot Machine prices in euros, so its row comes last.
+For each provider we used the plan its comparison page sets against Microlink, from {COMPETITOR_PRICE_RANGE.min} to {COMPETITOR_PRICE_RANGE.max} a month in dollars. For Microlink we list the smallest plans that cover those volumes: {COMPARED_PLAN_NAMES}, from {COMPETITOR_PRICE_RANGE.microlink} a month. Larger plans usually cost less per unit, but only if you use the volume: at 10,000 captures a month ApiFlash costs less than Microlink, and at 40,000 ScreenshotAPI does. Dollar rows are sorted by price per 1,000. Screenshot Machine prices in euros, so its row comes last.
 
 Check what one unit buys before comparing rows:
 

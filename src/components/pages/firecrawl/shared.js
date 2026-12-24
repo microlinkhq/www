@@ -3,7 +3,6 @@ import React from 'react'
 import { Link } from 'components/elements/Link'
 import {
   GradientText,
-  MICROLINK_PLAN,
   alternativeStructured,
   formatCheckedAt
 } from 'components/patterns/ProductStory'
@@ -11,7 +10,7 @@ import { missing } from 'components/patterns/ProductStory/price-comparison'
 import { AlternativePricingTitle } from 'components/patterns/ProductStory/alternative-section'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { formatNumber } from 'helpers/format-number'
-import { DEFAULT_PLAN } from 'helpers/pro-plans'
+import { planForVolume } from 'helpers/pro-plans'
 
 const COMPETITOR_PRICE = 99
 const COMPETITOR_CREDITS = 100000
@@ -20,7 +19,6 @@ const COMPETITOR_CONCURRENCY = 25
 const COMPETITOR_FREE_CREDITS = 1000
 const LLM_FORMAT_SURCHARGE = 4
 const LLM_FORMAT_CREDITS = 1 + LLM_FORMAT_SURCHARGE
-const LLM_FORMAT_SHARE = 0.3
 const DAYS_PER_MONTH = 30
 const CHECKED_AT = '2026-12-19'
 
@@ -41,32 +39,37 @@ export const FIRECRAWL_CARD_FACTS = [
 export const FIRECRAWL_CARD_FOOTNOTE =
   'Below Scale, unused credits expire\u00a0monthly.'
 
-const MONTHLY_PAGES = DEFAULT_PLAN.reqsPerMonthTotal
-const LLM_FORMAT_PAGES = Math.round(MONTHLY_PAGES * LLM_FORMAT_SHARE)
-const BASIC_PAGES = MONTHLY_PAGES - LLM_FORMAT_PAGES
-const MIXED_CREDITS = BASIC_PAGES + LLM_FORMAT_PAGES * LLM_FORMAT_CREDITS
-const LLM_FORMAT_PERCENT = Math.round(LLM_FORMAT_SHARE * 100)
+const LLM_FORMAT_ONLY_PAGES = COMPETITOR_CREDITS / LLM_FORMAT_CREDITS
+export const PLAN = planForVolume(LLM_FORMAT_ONLY_PAGES)
+const PLAN_PRICE = `$${PLAN.monthlyPrice.USD}`
+const PLAIN_PLAN = planForVolume(COMPETITOR_CREDITS)
+const PLAIN_PLAN_PRICE = `$${PLAIN_PLAN.monthlyPrice.USD}`
+export const LLM_FORMAT_PLAN_CREDITS =
+  PLAN.reqsPerMonthTotal * LLM_FORMAT_CREDITS
 const FREE_REQUESTS_PER_MONTH = formatNumber(
   FREE_PLAN_REQUESTS_PER_DAY * DAYS_PER_MONTH
 )
-const PRICE_GAP = COMPETITOR_PRICE - MICROLINK_PLAN.price
-const CREDIT_RATIO = (COMPETITOR_CREDITS / MONTHLY_PAGES).toFixed(1)
-const LLM_FORMAT_ONLY_PAGES = COMPETITOR_CREDITS / LLM_FORMAT_CREDITS
 
 export const LAST_VERIFIED = formatCheckedAt(CHECKED_AT)
 export const FREE_CREDITS_LABEL = formatNumber(COMPETITOR_FREE_CREDITS)
 
-const CREDIT_MATH = `If ${LLM_FORMAT_PERCENT}% of ${formatNumber(
-  MONTHLY_PAGES
-)} monthly pages ask for a JSON, question, or highlights format, that is ${formatNumber(
-  BASIC_PAGES
-)} + (${formatNumber(
-  LLM_FORMAT_PAGES
-)} × ${LLM_FORMAT_CREDITS}) = ${formatNumber(
-  MIXED_CREDITS
+const PLAIN_MATH = `For plain pages alone Firecrawl Standard costs less: ${formatNumber(
+  COMPETITOR_CREDITS
+)} a month fit in it at $${COMPETITOR_PRICE}, and on Microlink they take ${
+  PLAIN_PLAN.name
+} at\u00a0${PLAIN_PLAN_PRICE}.`
+
+const CREDIT_MATH = `If ${
+  PLAN.reqsPerMonth
+} monthly pages all ask for a JSON, question, or highlights format, that is ${
+  PLAN.reqsPerMonth
+} × ${LLM_FORMAT_CREDITS} = ${formatNumber(
+  LLM_FORMAT_PLAN_CREDITS
 )} credits, past the ${formatNumber(
   COMPETITOR_CREDITS
-)}\u2011credit Standard plan and into the $${GROWTH_PRICE}\u00a0Growth\u00a0tier.`
+)}\u2011credit Standard plan and into the $${GROWTH_PRICE}\u00a0Growth\u00a0tier, while Microlink ${
+  PLAN.name
+} covers ${PLAN.reqsPerMonth} requests for ${PLAN_PRICE}. ${PLAIN_MATH}`
 
 export const PRICE_COMPARISON = {
   title: (
@@ -75,12 +78,13 @@ export const PRICE_COMPARISON = {
       highlight={'Same price for every\u00a0format.'}
     />
   ),
-  caption: `Microlink bills requests: ${formatNumber(MONTHLY_PAGES)} for $${
-    MICROLINK_PLAN.price
-  }\u00a0per\u00a0month. Firecrawl\u00a0Standard bills credits: ${formatNumber(
+  caption: `Microlink\u00a0${PLAN.name} bills requests: ${
+    PLAN.reqsPerMonth
+  } for ${PLAN_PRICE}\u00a0per\u00a0month. Firecrawl\u00a0Standard bills credits: ${formatNumber(
     COMPETITOR_CREDITS
   )} for $${COMPETITOR_PRICE}\u00a0per\u00a0month, and the output format sets the credits per\u00a0page.`,
   microlink: {
+    plan: PLAN,
     cta: 'alternative-firecrawl:pricing',
     secondaryHref: '/markdown',
     secondaryLabel: 'Explore the Markdown API',
@@ -99,19 +103,17 @@ export const PRICE_COMPARISON = {
       `${COMPETITOR_CONCURRENCY} concurrent requests on this\u00a0tier`,
       '1 credit per page, enhanced proxy\u00a0included',
       `JSON, question, and highlights formats: +${LLM_FORMAT_SURCHARGE}\u00a0credits per\u00a0page`,
-      `${formatNumber(
-        MONTHLY_PAGES
-      )} pages, ${LLM_FORMAT_PERCENT}% as JSON: ${formatNumber(
-        MIXED_CREDITS
+      `${PLAN.reqsPerMonth} pages as JSON: ${formatNumber(
+        LLM_FORMAT_PLAN_CREDITS
       )}\u00a0credits, the\u00a0$${GROWTH_PRICE}\u00a0tier`,
       missing('Unused credits don’t roll\u00a0over')
     ],
     source: 'https://www.firecrawl.dev/pricing',
     checkedAt: CHECKED_AT
   },
-  note: `Firecrawl Standard costs $${PRICE_GAP} more per month for ${CREDIT_RATIO}× the credits. At ${LLM_FORMAT_CREDITS} credits per JSON page, those cover ${formatNumber(
+  note: `At ${LLM_FORMAT_CREDITS} credits per JSON page, Firecrawl Standard covers ${formatNumber(
     LLM_FORMAT_ONLY_PAGES
-  )}\u00a0pages.`
+  )}\u00a0pages. ${PLAIN_MATH}`
 }
 
 export const CTA = {
@@ -459,6 +461,14 @@ const WHY_SWITCH_ITEMS = [
 
 const HONESTY_ITEMS = [
   {
+    title: 'Plain pages at\u00a0volume',
+    description: `A page with no LLM format is 1 credit, so $${COMPETITOR_PRICE} covers ${formatNumber(
+      COMPETITOR_CREDITS
+    )} of them on Standard. Microlink ${
+      PLAIN_PLAN.name
+    }, the plan for that volume, is ${PLAIN_PLAN_PRICE}. If you only need markdown from many pages, Firecrawl costs\u00a0less.`
+  },
+  {
     title: 'Discovery and change\u00a0monitoring',
     description:
       'Firecrawl bundles search\u2011and\u2011scrape in one call, crawls whole sites, maps URL structures, and watches pages for changes with webhook, email, and Slack alerts. Microlink assumes you already know which URLs you need, and leaves scheduling and diffing to\u00a0you.'
@@ -519,6 +529,6 @@ export const HONESTY = {
     </>
   ),
   caption:
-    'Firecrawl crawls, maps, and monitors whole sites. These are the jobs where that\u00a0wins.',
+    'Firecrawl crawls, maps, and monitors whole sites, and prices plain pages low. These are the jobs where that\u00a0wins.',
   items: HONESTY_ITEMS
 }

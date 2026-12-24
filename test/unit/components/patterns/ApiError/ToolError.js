@@ -18,7 +18,7 @@ describe('ToolError', () => {
   test('a Pro-fixable error renders the upgrade prompt, not the error', () => {
     const markup = render({ error: { code: 'EPROXYNEEDED' } })
     expect(markup).toContain('This site blocks bots')
-    expect(markup).toContain('Get Pro for')
+    expect(markup).toContain('Get Hobby for')
     expect(markup).toContain('redirect=/plans/create')
     expect(markup).not.toContain('Antibot detected')
     expect(markup).not.toMatch(/>Try again</)
@@ -32,10 +32,10 @@ describe('ToolError', () => {
     expect(markup).toContain('Get a free one')
     expect(markup).toContain(', no credit card asked.')
     expect(markup).toContain(
-      'dashboard.microlink.io/signup?from=/&amp;cta=efunction'
+      'dashboard.microlink.io/signup?from=/tools/website-to-pdf&amp;product=pdf&amp;cta=efunction'
     )
     expect(markup).not.toContain('raw api message')
-    expect(markup).not.toContain('Get Pro for')
+    expect(markup).not.toContain('Get Hobby for')
     expect(markup).not.toMatch(/>Try again</)
   })
 
@@ -50,10 +50,10 @@ describe('ToolError', () => {
     expect(markup).toContain('Get a free one')
     expect(markup).toContain(', no credit card asked.')
     expect(markup).toContain(
-      `dashboard.microlink.io/signup?from=/&amp;cta=${code.toLowerCase()}`
+      `dashboard.microlink.io/signup?from=/tools/website-to-pdf&amp;product=pdf&amp;cta=${code.toLowerCase()}`
     )
     expect(markup).not.toContain('raw api message')
-    expect(markup).not.toContain('Get Pro for')
+    expect(markup).not.toContain('Get Hobby for')
     expect(markup).not.toMatch(/>Try again</)
   })
 
@@ -74,7 +74,7 @@ describe('ToolError', () => {
     expect(markup).toContain('Rate limit reached')
     expect(markup).toContain('Try again once it resets')
     expect(markup).not.toContain('Daily limit reached')
-    expect(markup).not.toContain('Get Pro for')
+    expect(markup).not.toContain('Get Hobby for')
   })
 
   test('a string ERATE status with no code is the rate-limit upgrade', () => {

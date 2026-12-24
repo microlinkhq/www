@@ -14,12 +14,10 @@ import { formatNumber } from 'helpers/format-number'
 import {
   FREE_PLAN_SCOPE,
   OFFICE_FIDELITY,
-  MICROLINK_PDF_OFFER,
-  MICROLINK_PDF_PER_THOUSAND,
-  MICROLINK_PDF_PRICE,
-  MICROLINK_PDF_VOLUME,
+  ENTRY_PDF_OFFER,
   PDF_HERO_EXAMPLES,
-  pdfComparisonRows
+  pdfComparisonRows,
+  pdfOfferFor
 } from 'components/pages/pdf/alternative'
 import { perThousand } from 'helpers/pro-plans'
 
@@ -47,18 +45,23 @@ const COMPETITOR_ANNUAL_PER_THOUSAND = perThousand(
   COMPETITOR_VOLUME
 )
 const OVERAGE_PER_THOUSAND = formatPrice(COMPETITOR_OVERAGE * 1000)
-const EXTRA_MONTHLY_COST = formatPrice(COMPETITOR_PRICE - MICROLINK_PDF_PRICE)
+const VOLUME_OFFER = pdfOfferFor(COMPETITOR_VOLUME)
+const VOLUME_RATIO = VOLUME_OFFER.volume / COMPETITOR_VOLUME
+const EXTRA_MONTHLY_COST = formatPrice(VOLUME_OFFER.price - COMPETITOR_PRICE)
 const ANNUAL_EXTRA_MONTHLY_COST = formatPrice(
-  COMPETITOR_ANNUAL_PRICE - MICROLINK_PDF_PRICE
+  VOLUME_OFFER.price - COMPETITOR_ANNUAL_PRICE
 )
+const BREAK_EVEN_VOLUME =
+  COMPETITOR_VOLUME +
+  Math.round((VOLUME_OFFER.price - COMPETITOR_PRICE) / COMPETITOR_OVERAGE)
 const COMPETITOR_OFFER = `${formatNumber(
   COMPETITOR_VOLUME
 )} conversions for $${COMPETITOR_PRICE}`
 
 export const HERO = {
   competitor: 'ConvertAPI',
-  tagline: 'at a fraction of the price per\u00a0PDF',
-  description: `ConvertAPI ${COMPETITOR_PLAN} costs $${COMPETITOR_PER_THOUSAND} per 1,000 conversions, and every plan charges $${COMPETITOR_OVERAGE} for each extra one. Microlink is $${MICROLINK_PDF_PER_THOUSAND} per 1,000 PDFs, web pages and office files\u00a0alike.`,
+  tagline: `with ${VOLUME_RATIO}× the volume at a similar\u00a0price`,
+  description: `ConvertAPI ${COMPETITOR_PLAN} is ${COMPETITOR_OFFER} a month, and each extra one costs $${COMPETITOR_OVERAGE}. Microlink ${VOLUME_OFFER.name} is ${VOLUME_OFFER.offer} a month, web pages and office files\u00a0alike.`,
   cta: 'alternative-convertapi:hero',
   ctaLabel: 'Get your free API key',
   secondaryHref: '/pdf',
@@ -72,19 +75,33 @@ export const WHY_SWITCH = {
   items: [
     {
       number: '01',
-      title: 'A fraction of the per\u2011conversion\u00a0price',
+      title: `${VOLUME_RATIO}× the volume for ${EXTRA_MONTHLY_COST}\u00a0more`,
       description: (
         <>
           ConvertAPI {COMPETITOR_PLAN} is <b>{COMPETITOR_OFFER}/month</b>, and
           each conversion past the plan costs <b>${COMPETITOR_OVERAGE}</b>,{' '}
-          {OVERAGE_PER_THOUSAND} per 1,000. Microlink Pro is{' '}
-          <b>{MICROLINK_PDF_OFFER}/month</b>, {EXTRA_MONTHLY_COST} less for a
-          similar&nbsp;volume.
+          {OVERAGE_PER_THOUSAND} per 1,000. Microlink {VOLUME_OFFER.name} is{' '}
+          <b>{VOLUME_OFFER.offer}/month</b>, {EXTRA_MONTHLY_COST} more, and
+          costs less from {formatNumber(BREAK_EVEN_VOLUME + 1)} PDFs
+          a&nbsp;month.
         </>
       )
     },
     {
       number: '02',
+      title: `$${ENTRY_PDF_OFFER.price} a month to\u00a0start`,
+      description: (
+        <>
+          Microlink {ENTRY_PDF_OFFER.name} is{' '}
+          <b>{ENTRY_PDF_OFFER.offer}/month</b>. ConvertAPI {ENTRY_PLAN} is{' '}
+          {formatNumber(ENTRY_VOLUME)} conversions for{' '}
+          <b>{formatPrice(ENTRY_PRICE)}/month</b>, or{' '}
+          {formatPrice(ENTRY_ANNUAL_PRICE)} billed&nbsp;annually.
+        </>
+      )
+    },
+    {
+      number: '03',
       title: 'Web pages and office files, one\u00a0parameter',
       description: (
         <>
@@ -96,7 +113,7 @@ export const WHY_SWITCH = {
       )
     },
     {
-      number: '03',
+      number: '04',
       title: 'The page as data, not only as a\u00a0file',
       description: (
         <>
@@ -112,18 +129,19 @@ export const WHY_SWITCH = {
 export const PRICE_COMPARISON = {
   title: (
     <AlternativePricingTitle
-      lead={`${formatNumber(COMPETITOR_VOLUME)} conversions or ${formatNumber(
-        MICROLINK_PDF_VOLUME
-      )}\u00a0PDFs.`}
-      highlight={`${EXTRA_MONTHLY_COST} less per\u00a0month.`}
+      lead={`${VOLUME_RATIO}× the\u00a0volume.`}
+      highlight={`${EXTRA_MONTHLY_COST} more per\u00a0month.`}
     />
   ),
-  caption: `Microlink bills requests: ${formatNumber(
-    MICROLINK_PDF_VOLUME
-  )} for $${MICROLINK_PDF_PRICE}\u00a0per\u00a0month, one per PDF. ConvertAPI bills conversions: ${formatNumber(
+  caption: `Microlink ${VOLUME_OFFER.name} bills requests: ${
+    VOLUME_OFFER.volumeLabel
+  } for $${
+    VOLUME_OFFER.price
+  }\u00a0per\u00a0month, one per PDF. ConvertAPI bills conversions: ${formatNumber(
     COMPETITOR_VOLUME
   )} for $${COMPETITOR_PRICE}\u00a0per\u00a0month, billed per\u00a0conversion.`,
   microlink: {
+    plan: VOLUME_OFFER.plan,
     cta: 'alternative-convertapi:pricing',
     secondaryHref: '/pdf',
     secondaryLabel: 'Explore the PDF API',
@@ -142,11 +160,15 @@ export const PRICE_COMPARISON = {
     source: PRICING_URL,
     checkedAt: CHECKED_AT
   },
-  note: `Billed annually, ${COMPETITOR_PLAN} still costs ${ANNUAL_EXTRA_MONTHLY_COST} more per month. At low volume, ConvertAPI ${ENTRY_PLAN} is ${formatPrice(
+  note: `Billed annually, ${COMPETITOR_PLAN} costs ${ANNUAL_EXTRA_MONTHLY_COST} less per month than Microlink ${
+    VOLUME_OFFER.name
+  }. At low volume, ConvertAPI ${ENTRY_PLAN} is ${formatPrice(
     ENTRY_PRICE
-  )} a month for ${formatNumber(
-    ENTRY_VOLUME
-  )} conversions, and Microlink’s free plan gives ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit\u00a0card.`
+  )} a month for ${formatNumber(ENTRY_VOLUME)} conversions and Microlink ${
+    ENTRY_PDF_OFFER.name
+  } is $${ENTRY_PDF_OFFER.price} for ${
+    ENTRY_PDF_OFFER.volumeLabel
+  } requests. Microlink’s free plan gives ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit\u00a0card.`
 }
 
 export const COMPARISON = {
@@ -191,7 +213,7 @@ export const HONESTY = {
     </>
   ),
   caption:
-    'ConvertAPI wins on its tool catalog, file input, regions, no-code integrations and entry\u00a0price.',
+    'ConvertAPI wins on its tool catalog, file input, regions, no-code integrations and price at its plan\u00a0size.',
   items: [
     {
       title: `A catalog of ${COMPETITOR_TOOLS} conversion\u00a0tools`,
@@ -213,14 +235,12 @@ export const HONESTY = {
         'Ready-made no-code integrations for teams that wire conversions without writing\u00a0code.'
     },
     {
-      title: 'A lower entry\u00a0price',
-      description: `${ENTRY_PLAN} is ${formatPrice(
-        ENTRY_PRICE
-      )}/month for ${formatNumber(ENTRY_VOLUME)} conversions, ${formatPrice(
-        ENTRY_ANNUAL_PRICE
-      )} billed annually, with ${COMPETITOR_FREE_CONVERSIONS} free conversions on signup. Microlink Pro starts at $${MICROLINK_PDF_PRICE}/month for ${formatNumber(
-        MICROLINK_PDF_VOLUME
-      )}\u00a0requests.`
+      title: `A lower bill at ${formatNumber(COMPETITOR_VOLUME)} a\u00a0month`,
+      description: `If your volume stays near ${formatNumber(
+        COMPETITOR_VOLUME
+      )}, ${COMPETITOR_PLAN} is $${COMPETITOR_PRICE}/month, or $${COMPETITOR_ANNUAL_PRICE} billed annually. Microlink needs ${
+        VOLUME_OFFER.name
+      } for that, at\u00a0$${VOLUME_OFFER.price}.`
     }
   ]
 }
@@ -255,13 +275,21 @@ export const FAQ_ITEMS = [
   },
   {
     question: `What do ${formatNumber(
-      MICROLINK_PDF_VOLUME
+      COMPETITOR_VOLUME
     )} PDFs a month cost on ConvertAPI and Microlink?`,
     text: `ConvertAPI ${COMPETITOR_PLAN} is $${COMPETITOR_PRICE} a month for ${formatNumber(
       COMPETITOR_VOLUME
-    )} conversions, $${COMPETITOR_PER_THOUSAND} per 1,000, or $${COMPETITOR_ANNUAL_PRICE} a month billed annually, $${COMPETITOR_ANNUAL_PER_THOUSAND} per 1,000. Microlink Pro is $${MICROLINK_PDF_PRICE} a month for ${formatNumber(
-      MICROLINK_PDF_VOLUME
-    )} requests, $${MICROLINK_PDF_PER_THOUSAND} per 1,000.`,
+    )} conversions, $${COMPETITOR_PER_THOUSAND} per 1,000, or $${COMPETITOR_ANNUAL_PRICE} a month billed annually, $${COMPETITOR_ANNUAL_PER_THOUSAND} per 1,000. Microlink ${
+      VOLUME_OFFER.name
+    } is $${VOLUME_OFFER.price} a month for ${
+      VOLUME_OFFER.volumeLabel
+    } requests, $${
+      VOLUME_OFFER.perThousand
+    } per 1,000 if you use them all. At exactly ${formatNumber(
+      COMPETITOR_VOLUME
+    )} PDFs ConvertAPI costs ${EXTRA_MONTHLY_COST} less, or ${ANNUAL_EXTRA_MONTHLY_COST} less billed annually. Its extra conversions cost $${COMPETITOR_OVERAGE} each, so on monthly billing Microlink costs less from ${formatNumber(
+      BREAK_EVEN_VOLUME + 1
+    )} PDFs.`,
     answer: (
       <>
         <div>
@@ -272,9 +300,16 @@ export const FAQ_ITEMS = [
           {COMPETITOR_ANNUAL_PER_THOUSAND} per&nbsp;1,000.
         </div>
         <div>
-          Microlink Pro is <b>${MICROLINK_PDF_PRICE}/month</b> for{' '}
-          {formatNumber(MICROLINK_PDF_VOLUME)} requests, $
-          {MICROLINK_PDF_PER_THOUSAND} per&nbsp;1,000.
+          Microlink {VOLUME_OFFER.name} is <b>${VOLUME_OFFER.price}/month</b>{' '}
+          for {VOLUME_OFFER.volumeLabel} requests, ${VOLUME_OFFER.perThousand}{' '}
+          per 1,000 if you use them&nbsp;all.
+        </div>
+        <div>
+          At exactly {formatNumber(COMPETITOR_VOLUME)} PDFs ConvertAPI costs{' '}
+          {EXTRA_MONTHLY_COST} less, or {ANNUAL_EXTRA_MONTHLY_COST} less billed
+          annually. Its extra conversions cost ${COMPETITOR_OVERAGE} each, so on
+          monthly billing Microlink costs less from{' '}
+          {formatNumber(BREAK_EVEN_VOLUME + 1)}&nbsp;PDFs.
         </div>
       </>
     )
@@ -356,13 +391,13 @@ export const CTA = {
 }
 
 export const META = {
-  title: 'ConvertAPI Alternative at a Fraction of the Price per PDF',
-  description: `ConvertAPI ${COMPETITOR_PLAN} costs $${COMPETITOR_PER_THOUSAND} per 1,000 conversions. Microlink turns web pages and office files into PDFs at $${MICROLINK_PDF_PER_THOUSAND} per 1,000.`
+  title: `ConvertAPI Alternative With ${VOLUME_RATIO}x the Volume at a Similar Price`,
+  description: `ConvertAPI ${COMPETITOR_PLAN} is ${COMPETITOR_OFFER} a month. Microlink ${VOLUME_OFFER.name} is ${VOLUME_OFFER.offer}, from web pages and office files.`
 }
 
 export const STRUCTURED = alternativeStructured({
   slug: 'convertapi',
-  name: 'ConvertAPI Alternative at a Fraction of the Price per PDF |\u00a0Microlink',
+  name: `${META.title} |\u00a0Microlink`,
   description: META.description,
   currency: 'USD',
   faqItems: FAQ_ITEMS

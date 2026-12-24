@@ -5,55 +5,53 @@ import {
   CREDITS
 } from '../../../../../src/components/pages/scraperapi/shared'
 import toPlainText from '../../../../../src/components/patterns/Faq/to-plain-text'
-import {
-  DEFAULT_PLAN,
-  pricePerThousand
-} from '../../../../../src/helpers/pro-plans'
+import { PLANS, planForVolume } from '../../../../../src/helpers/pro-plans'
 
-const HOBBY_PLAN_CREDITS = 100000
-const CROSSOVER_CREDITS = 2.17
-const FIRST_STEP_MICROLINK_WINS = 5
+const SCRAPERAPI_PLAN_CREDITS = 100000
+const SCRAPERAPI_PLAN_PRICE = 49
+const FIRST_STEP_MICROLINK_COSTS_LESS = 75
 
 const numberIn = label => Number(label.replace(/,/g, '').match(/[\d.]+/)[0])
 
-const microlinkRow = CREDITS.rows.find(row => row.credits === '1 request')
-const scraperApiRows = CREDITS.rows.filter(row => row !== microlinkRow)
+const microlinkRows = CREDITS.rows.filter(row => row.credits === '1 request')
+const scraperApiRows = CREDITS.rows.filter(row => !microlinkRows.includes(row))
 const footnote = toPlainText(CREDITS.footnote)
 
+const planPriceFor = pages => planForVolume(pages).monthlyPrice.USD
+
 describe('scraperapi comparison numbers', () => {
-  test('prices the $49 column from the first Pro plan', () => {
-    const { reqsPerMonth, reqsPerMonthTotal, monthlyPrice } = DEFAULT_PLAN
-    const rate = pricePerThousand(DEFAULT_PLAN, 'USD')
-    expect(numberIn(microlinkRow.pages)).toBe(reqsPerMonthTotal)
-    expect(CREDITS.columns).toContain(`Pages for $${monthlyPrice.USD}`)
-    expect(footnote).toContain(`the $${monthlyPrice.USD} Pro plan on pricing`)
-    expect(footnote).toContain(`${reqsPerMonth} requests, $${rate} per 1,000`)
+  test('lists the two smallest Microlink plans at their own prices', () => {
+    expect(CREDITS.columns).toContain(`Pages for $${SCRAPERAPI_PLAN_PRICE}`)
+    expect(microlinkRows.map(({ config, pages }) => [config, pages])).toEqual(
+      PLANS.slice(0, 2).map(({ name, reqsPerMonth, monthlyPrice }) => [
+        `Microlink ${name}, any of the above`,
+        `${reqsPerMonth} pages for $${monthlyPrice.USD}`
+      ])
+    )
+    expect(footnote).toContain(
+      `There is no Microlink plan at $${SCRAPERAPI_PLAN_PRICE}`
+    )
   })
 
   test('rounds ScraperAPI pages down from the 100,000-credit hobby plan', () => {
     expect(scraperApiRows.length).toBeGreaterThan(1)
     for (const { credits, pages } of scraperApiRows) {
       expect(numberIn(pages), credits).toBe(
-        Math.floor(HOBBY_PLAN_CREDITS / numberIn(credits))
+        Math.floor(SCRAPERAPI_PLAN_CREDITS / numberIn(credits))
       )
     }
   })
 
-  test('states the crossover only where the arithmetic holds', () => {
-    const microlinkPages = numberIn(microlinkRow.pages)
-    expect(HOBBY_PLAN_CREDITS / CROSSOVER_CREDITS).toBeGreaterThan(
-      microlinkPages
-    )
+  test('states which side costs less at each credit step', () => {
     for (const { credits, pages } of scraperApiRows) {
-      expect(microlinkPages > numberIn(pages), credits).toBe(
-        numberIn(credits) >= FIRST_STEP_MICROLINK_WINS
-      )
+      expect(
+        planPriceFor(numberIn(pages)) < SCRAPERAPI_PLAN_PRICE,
+        credits
+      ).toBe(numberIn(credits) >= FIRST_STEP_MICROLINK_COSTS_LESS)
     }
+    expect(footnote).toContain('at 1 to 30 credits each')
     expect(footnote).toContain(
-      `stays under ${CROSSOVER_CREDITS} credits it buys more pages`
-    )
-    expect(footnote).toContain(
-      `At ${FIRST_STEP_MICROLINK_WINS} credits, and at every published step above that, Microlink buys more`
+      `At ${FIRST_STEP_MICROLINK_COSTS_LESS} credits it flips`
     )
   })
 

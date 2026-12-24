@@ -2,7 +2,7 @@ import { CDN_EDGES } from 'helpers/cdn-edges'
 import Annotation from 'components/elements/Annotation'
 import ContactButton, { BUSINESS_MAILTO } from 'components/pages/enterprise/ContactButton'
 
-**Microlink Business** is the Microlink API you get on Pro, <Annotation>bought the way companies buy</Annotation>. Same API, same shared infrastructure, same capabilities. What changes is the contract, the invoice, the payment terms and the support: every question gets priority, and it is always <Annotation variant='underline'>the same person</Annotation> answering.
+**Microlink Business** is the Microlink API you get on the self-serve plans, <Annotation>bought the way companies buy</Annotation>. Same API, same shared infrastructure, same capabilities. What changes is the contract, the invoice, the payment terms and the support: every question gets priority, and it is always <Annotation variant='underline'>the same person</Annotation> answering.
 
 Included volume is sized to your usage. What you pay for is <Annotation variant='underline'>the way you contract</Annotation>.
 
@@ -10,7 +10,7 @@ Included volume is sized to your usage. What you pay for is <Annotation variant=
 
 ### What Business includes
 
-- Everything in Pro, on the same shared infrastructure.
+- Everything in the self-serve plans, on the same shared infrastructure.
 - Pay by card, or by invoice: <Annotation>bank transfer, with your PO number on the invoice</Annotation>.
 - Net 30 payment terms. Invoices are due within 30 days of the invoice date.
 - NDA, service agreement and a countersigned DPA, with EU Standard Contractual Clauses, the UK Addendum and the Swiss amendments where your transfers need them. Our standard [DPA](/dpa) is published.
@@ -53,7 +53,7 @@ Your dedicated environment runs in one of <Annotation>8 locations</Annotation>:
 
 **Simple, predictable pricing:**
 
-Pricing is two numbers: infrastructure and usage. Infrastructure is a flat subscription for your dedicated environment. Usage scales linearly with your traffic, the same model as **Microlink Pro**. Growth never touches your subscription.
+Pricing is two numbers: infrastructure and usage. Infrastructure is a flat subscription for your dedicated environment. Usage scales linearly with your traffic, the same model as the **self-serve plans**. Growth never touches your subscription.
 
 Pay by invoice or card. Invoices are net 30: payment is due within 30 days of the invoice date. The subscription is billed monthly in advance, and usage in arrears.
 

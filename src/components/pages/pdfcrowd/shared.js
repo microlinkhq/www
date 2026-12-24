@@ -15,12 +15,10 @@ import {
   FREE_PLAN_SCOPE,
   PDF_TIME_BUDGET,
   OFFICE_FIDELITY,
-  MICROLINK_PDF_OFFER,
-  MICROLINK_PDF_PER_THOUSAND,
-  MICROLINK_PDF_PRICE,
-  MICROLINK_PDF_VOLUME,
+  ENTRY_PDF_OFFER,
   PDF_HERO_EXAMPLES,
-  pdfComparisonRows
+  pdfComparisonRows,
+  pdfOfferFor
 } from 'components/pages/pdf/alternative'
 import { perThousand } from 'helpers/pro-plans'
 
@@ -44,10 +42,13 @@ const CHECKED_AT = '2026-12-03'
 export const LAST_VERIFIED = formatCheckedAt(CHECKED_AT)
 
 const COMPETITOR_PER_THOUSAND = perThousand(COMPETITOR_PRICE, COMPETITOR_VOLUME)
-const EXTRA_MONTHLY_COST = formatPrice(COMPETITOR_PRICE - MICROLINK_PDF_PRICE)
 const SAMPLE_CREDITS = Math.ceil(SAMPLE_PDF_MB / COMPETITOR_MB_PER_CREDIT)
 const SAMPLE_PDFS = Math.floor(COMPETITOR_VOLUME / SAMPLE_CREDITS)
 const SAMPLE_PER_THOUSAND = perThousand(COMPETITOR_PRICE, SAMPLE_PDFS)
+const SAMPLE_OFFER = pdfOfferFor(SAMPLE_PDFS)
+const LIGHT_OFFER = pdfOfferFor(COMPETITOR_VOLUME)
+const SAMPLE_SAVING = formatPrice(COMPETITOR_PRICE - SAMPLE_OFFER.price)
+const LIGHT_EXTRA_COST = formatPrice(LIGHT_OFFER.price - COMPETITOR_PRICE)
 const COMPETITOR_OFFER = `${formatNumber(
   COMPETITOR_VOLUME
 )} credits for $${COMPETITOR_PRICE}`
@@ -59,7 +60,9 @@ export const HERO = {
     COMPETITOR_VOLUME
   )} credits on ${COMPETITOR_PLAN} cover ${formatNumber(
     SAMPLE_PDFS
-  )} PDFs of ${SAMPLE_PDF_MB} MB. Microlink bills one request per PDF: ${MICROLINK_PDF_OFFER} a\u00a0month.`,
+  )} PDFs of ${SAMPLE_PDF_MB} MB. Microlink bills one request per PDF: ${
+    SAMPLE_OFFER.name
+  } is ${SAMPLE_OFFER.offer} a\u00a0month.`,
   cta: 'alternative-pdfcrowd:hero',
   ctaLabel: 'Get your free API key',
   secondaryHref: '/pdf',
@@ -73,7 +76,7 @@ export const WHY_SWITCH = {
   items: [
     {
       number: '01',
-      title: `$${MICROLINK_PDF_PER_THOUSAND} per 1,000 PDFs, against $${SAMPLE_PER_THOUSAND} when each is ${SAMPLE_PDF_MB}\u00a0MB`,
+      title: `$${SAMPLE_OFFER.perThousand} per 1,000 PDFs, against $${SAMPLE_PER_THOUSAND} when each is ${SAMPLE_PDF_MB}\u00a0MB`,
       description: (
         <>
           PDFCrowd counts{' '}
@@ -87,12 +90,19 @@ export const WHY_SWITCH = {
     },
     {
       number: '02',
-      title: `$${MICROLINK_PDF_PRICE} instead of $${COMPETITOR_PRICE} a\u00a0month`,
+      title: `$${
+        SAMPLE_OFFER.price
+      } instead of $${COMPETITOR_PRICE} for ${formatNumber(
+        SAMPLE_PDFS
+      )} PDFs of ${SAMPLE_PDF_MB}\u00a0MB`,
       description: (
         <>
           PDFCrowd {COMPETITOR_PLAN} is <b>{COMPETITOR_OFFER}/month</b>.
-          Microlink Pro is <b>{MICROLINK_PDF_OFFER}/month</b>,{' '}
-          <b>{EXTRA_MONTHLY_COST} less a&nbsp;month</b>.
+          Microlink {SAMPLE_OFFER.name} is <b>{SAMPLE_OFFER.offer}/month</b>,{' '}
+          <b>{SAMPLE_SAVING} less a month</b> when each PDF weighs{' '}
+          {SAMPLE_PDF_MB}&nbsp;MB. For {formatNumber(COMPETITOR_VOLUME)} PDFs of{' '}
+          {COMPETITOR_MB_PER_CREDIT}
+          &nbsp;MB or less, PDFCrowd costs {LIGHT_EXTRA_COST}&nbsp;less.
         </>
       )
     },
@@ -102,8 +112,8 @@ export const WHY_SWITCH = {
       description: (
         <>
           The same <i>pdf</i> parameter turns a <b>.docx, .xlsx or .pptx URL</b>{' '}
-          into a PDF, so web pages and documents share one endpoint and one
-          price per request. {OFFICE_FIDELITY}
+          into a PDF, so web pages and documents share one endpoint and count
+          one request&nbsp;each. {OFFICE_FIDELITY}
         </>
       )
     },
@@ -124,18 +134,19 @@ export const WHY_SWITCH = {
 export const PRICE_COMPARISON = {
   title: (
     <AlternativePricingTitle
-      lead={`${formatNumber(COMPETITOR_VOLUME)} credits or ${formatNumber(
-        MICROLINK_PDF_VOLUME
-      )}\u00a0PDFs.`}
-      highlight={`${EXTRA_MONTHLY_COST} less per\u00a0month.`}
+      lead={`${formatNumber(SAMPLE_PDFS)} PDFs of ${SAMPLE_PDF_MB}\u00a0MB.`}
+      highlight={`${SAMPLE_SAVING} less per\u00a0month.`}
     />
   ),
-  caption: `Microlink bills requests: ${formatNumber(
-    MICROLINK_PDF_VOLUME
-  )} for $${MICROLINK_PDF_PRICE}\u00a0per\u00a0month, one per PDF. PDFCrowd bills credits: ${formatNumber(
+  caption: `Microlink ${SAMPLE_OFFER.name} bills requests: ${
+    SAMPLE_OFFER.volumeLabel
+  } for $${
+    SAMPLE_OFFER.price
+  }\u00a0per\u00a0month, one per PDF. PDFCrowd bills credits: ${formatNumber(
     COMPETITOR_VOLUME
   )} for $${COMPETITOR_PRICE}\u00a0per\u00a0month, one per ${COMPETITOR_MB_PER_CREDIT}\u00a0MB of\u00a0output.`,
   microlink: {
+    plan: SAMPLE_OFFER.plan,
     cta: 'alternative-pdfcrowd:pricing',
     secondaryHref: '/pdf',
     secondaryLabel: 'Explore the PDF API',
@@ -159,7 +170,11 @@ export const PRICE_COMPARISON = {
   },
   note: `With ${SAMPLE_PDF_MB}\u00a0MB PDFs its credits cover ${formatNumber(
     SAMPLE_PDFS
-  )} documents, $${SAMPLE_PER_THOUSAND} per 1,000. At low volume, PDFCrowd ${ENTRY_PLAN} is ${formatPrice(
+  )} documents, $${SAMPLE_PER_THOUSAND} per 1,000. For ${formatNumber(
+    COMPETITOR_VOLUME
+  )} PDFs of ${COMPETITOR_MB_PER_CREDIT}\u00a0MB or less, PDFCrowd costs ${LIGHT_EXTRA_COST} less than Microlink ${
+    LIGHT_OFFER.name
+  }. At low volume, PDFCrowd ${ENTRY_PLAN} is ${formatPrice(
     ENTRY_PRICE
   )} a month for ${formatNumber(
     ENTRY_VOLUME
@@ -207,7 +222,7 @@ export const HONESTY = {
     </>
   ),
   caption:
-    'PDFCrowd wins on HTML input, watermarks and passwords, PDF/A, client libraries, no-code tools and a long track\u00a0record.',
+    'PDFCrowd wins on HTML input, watermarks and passwords, PDF/A, client libraries, no-code tools, a long track record and price for light\u00a0files.',
   items: [
     {
       title: 'Raw HTML\u00a0input',
@@ -234,11 +249,19 @@ export const HONESTY = {
       )}`,
       description: `A long track record, and ${ENTRY_PLAN} costs ${formatPrice(
         ENTRY_PRICE
-      )} for ${formatNumber(
-        ENTRY_VOLUME
-      )} credits. Microlink Pro starts at $${MICROLINK_PDF_PRICE}/month for ${formatNumber(
-        MICROLINK_PDF_VOLUME
-      )}\u00a0requests.`
+      )} for ${formatNumber(ENTRY_VOLUME)} credits. Microlink ${
+        ENTRY_PDF_OFFER.name
+      } is $${ENTRY_PDF_OFFER.price}/month for ${
+        ENTRY_PDF_OFFER.volumeLabel
+      }\u00a0requests.`
+    },
+    {
+      title: 'A lower price for light\u00a0files',
+      description: `For ${formatNumber(
+        COMPETITOR_VOLUME
+      )} PDFs of ${COMPETITOR_MB_PER_CREDIT}\u00a0MB or less a month, ${COMPETITOR_PLAN} is $${COMPETITOR_PRICE}. Microlink needs ${
+        LIGHT_OFFER.name
+      } for that volume, at\u00a0$${LIGHT_OFFER.price}.`
     }
   ]
 }
@@ -286,14 +309,22 @@ export const FAQ_ITEMS = [
     )
   },
   {
-    question: `What does ${COMPETITOR_PLAN} buy against Microlink Pro?`,
+    question: `What does ${COMPETITOR_PLAN} buy against Microlink ${SAMPLE_OFFER.name}?`,
     text: `PDFCrowd ${COMPETITOR_PLAN} is $${COMPETITOR_PRICE} a month for ${formatNumber(
       COMPETITOR_VOLUME
     )} credits, $${COMPETITOR_PER_THOUSAND} per 1,000 credits. With ${SAMPLE_PDF_MB} MB PDFs those credits cover ${formatNumber(
       SAMPLE_PDFS
-    )} documents, $${SAMPLE_PER_THOUSAND} per 1,000 PDFs. Microlink Pro is $${MICROLINK_PDF_PRICE} a month for ${formatNumber(
-      MICROLINK_PDF_VOLUME
-    )} requests, $${MICROLINK_PDF_PER_THOUSAND} per 1,000 PDFs of any size.`,
+    )} documents, $${SAMPLE_PER_THOUSAND} per 1,000 PDFs. Microlink ${
+      SAMPLE_OFFER.name
+    } is $${SAMPLE_OFFER.price} a month for ${
+      SAMPLE_OFFER.volumeLabel
+    } requests, $${
+      SAMPLE_OFFER.perThousand
+    } per 1,000 PDFs of any size. If every PDF stays within ${COMPETITOR_MB_PER_CREDIT} MB, the credits cover ${formatNumber(
+      COMPETITOR_VOLUME
+    )} documents, and Microlink needs ${LIGHT_OFFER.name} at $${
+      LIGHT_OFFER.price
+    }, ${LIGHT_EXTRA_COST} more.`,
     answer: (
       <>
         <div>
@@ -304,9 +335,15 @@ export const FAQ_ITEMS = [
           documents, ${SAMPLE_PER_THOUSAND} per 1,000&nbsp;PDFs.
         </div>
         <div>
-          Microlink Pro is <b>${MICROLINK_PDF_PRICE}/month</b> for{' '}
-          {formatNumber(MICROLINK_PDF_VOLUME)} requests, $
-          {MICROLINK_PDF_PER_THOUSAND} per 1,000 PDFs of any&nbsp;size.
+          Microlink {SAMPLE_OFFER.name} is <b>${SAMPLE_OFFER.price}/month</b>{' '}
+          for {SAMPLE_OFFER.volumeLabel} requests, ${SAMPLE_OFFER.perThousand}{' '}
+          per 1,000 PDFs of any&nbsp;size.
+        </div>
+        <div>
+          If every PDF stays within {COMPETITOR_MB_PER_CREDIT}&nbsp;MB, the
+          credits cover {formatNumber(COMPETITOR_VOLUME)} documents, and
+          Microlink needs {LIGHT_OFFER.name} at <b>${LIGHT_OFFER.price}</b>,{' '}
+          {LIGHT_EXTRA_COST}&nbsp;more.
         </div>
       </>
     )
@@ -400,7 +437,7 @@ export const FAQ_ITEMS = [
 
 export const CTA = {
   caption:
-    'Turn web pages and office documents into PDFs, one request each, at one flat\u00a0price.',
+    'Turn web pages and office documents into PDFs, one request each, whatever they\u00a0weigh.',
   cta: 'alternative-pdfcrowd:footer-cta',
   links: [
     { href: '/pdf', label: 'Explore the PDF API' },
@@ -410,7 +447,7 @@ export const CTA = {
 
 export const META = {
   title: 'PDFCrowd Alternative Billed per PDF, Not by Output Size',
-  description: `PDFCrowd bills a credit per ${COMPETITOR_MB_PER_CREDIT} MB, so ${SAMPLE_PDF_MB} MB PDFs cost $${SAMPLE_PER_THOUSAND} per 1,000 on ${COMPETITOR_PLAN}. Microlink is $${MICROLINK_PDF_PER_THOUSAND} per 1,000 PDFs.`
+  description: `PDFCrowd bills a credit per ${COMPETITOR_MB_PER_CREDIT} MB, so ${SAMPLE_PDF_MB} MB PDFs cost $${SAMPLE_PER_THOUSAND} per 1,000 on ${COMPETITOR_PLAN}. Microlink ${SAMPLE_OFFER.name} is $${SAMPLE_OFFER.perThousand} per 1,000.`
 }
 
 export const STRUCTURED = alternativeStructured({

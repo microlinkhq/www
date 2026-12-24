@@ -490,7 +490,7 @@ func main() {
               <Link href='/docs/api/parameters/timeout'>
                 {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on free
               </Link>
-              , {PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on Pro.
+              , {PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on paid plans.
             </div>
           </>
         )

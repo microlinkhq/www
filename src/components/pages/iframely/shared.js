@@ -3,14 +3,20 @@ import React from 'react'
 import { Link } from 'components/elements/Link'
 import {
   GradientText,
-  MICROLINK_PLAN,
   alternativeStructured,
   formatCheckedAt
 } from 'components/patterns/ProductStory'
 import { missing } from 'components/patterns/ProductStory/price-comparison'
 import { AlternativePricingTitle } from 'components/patterns/ProductStory/alternative-section'
 import { formatNumber } from 'helpers/format-number'
-import { DEFAULT_PLAN } from 'helpers/pro-plans'
+import {
+  DEFAULT_PLAN,
+  ENTRY_VOLUME,
+  STARTING_PRICE_USD,
+  perThousand,
+  planForVolume,
+  pricePerThousand
+} from 'helpers/pro-plans'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { CDN_EDGES } from 'helpers/cdn-edges'
 import { PROXY_LOCATION_COUNTRIES } from 'helpers/proxy-locations'
@@ -24,25 +30,16 @@ const CHECKED_AT = '2026-11-18'
 
 export const LAST_VERIFIED = formatCheckedAt(CHECKED_AT)
 
-export const MICROLINK_VOLUME = formatNumber(DEFAULT_PLAN.reqsPerMonthTotal)
+export const PLAN = planForVolume(COMPETITOR_VOLUME)
+export const PLAN_PRICE = `$${PLAN.monthlyPrice.USD}`
+const PLAN_RATE = `$${pricePerThousand(PLAN, 'USD')}`
 export const IFRAMELY_VOLUME = formatNumber(COMPETITOR_VOLUME)
 export const IFRAMELY_FREE_HITS = formatNumber(FREE_HITS)
 
-const pricePerThousand = (price, volume) => ((price / volume) * 1000).toFixed(2)
-
-export const MICROLINK_PRICE_PER_1000 = pricePerThousand(
-  MICROLINK_PLAN.price,
-  DEFAULT_PLAN.reqsPerMonthTotal
-)
-
-export const IFRAMELY_PRICE_PER_1000_HITS = pricePerThousand(
+export const IFRAMELY_PRICE_PER_1000_HITS = perThousand(
   COMPETITOR_PRICE,
   COMPETITOR_VOLUME
 )
-
-export const VOLUME_MULTIPLIER = (
-  DEFAULT_PLAN.reqsPerMonthTotal / COMPETITOR_VOLUME
-).toFixed(1)
 
 export const PRICE_COMPARISON = {
   title: (
@@ -51,8 +48,9 @@ export const PRICE_COMPARISON = {
       highlight={'One request per uncached\u00a0call.'}
     />
   ),
-  caption: `Microlink bills requests: ${MICROLINK_VOLUME} for $${MICROLINK_PLAN.price}\u00a0per\u00a0month. Iframely\u00a0Business bills hits: ${IFRAMELY_VOLUME} for $${COMPETITOR_PRICE}\u00a0per\u00a0month.`,
+  caption: `Microlink\u00a0${PLAN.name} bills requests: ${PLAN.reqsPerMonth} for ${PLAN_PRICE}\u00a0per\u00a0month. Iframely\u00a0Business bills hits: ${IFRAMELY_VOLUME} for $${COMPETITOR_PRICE}\u00a0per\u00a0month.`,
   microlink: {
+    plan: PLAN,
     cta: 'alternative-iframely:pricing',
     secondaryHref: '/embed',
     secondaryLabel: 'Explore the Embed API',
@@ -77,7 +75,7 @@ export const PRICE_COMPARISON = {
     source: 'https://iframely.com/plans',
     checkedAt: CHECKED_AT
   },
-  note: 'Both plans absorb repeat loads: a hit groups an hour of calls to one URL, and Microlink cache hits are free. Unique URLs decide the bill.'
+  note: `For ${IFRAMELY_VOLUME} a month, Iframely Business costs less. Both plans absorb repeat loads: a hit groups an hour of calls to one URL, and Microlink cache hits are free. Up to ${ENTRY_VOLUME} requests a month, Microlink ${DEFAULT_PLAN.name} is\u00a0${STARTING_PRICE_USD}.`
 }
 
 export const CTA = {
@@ -96,7 +94,7 @@ export const FAQ_CAPTION =
 export const FAQ_ITEMS = [
   {
     question: 'How does Microlink compare to Iframely on pricing?',
-    text: `Iframely Business is $${COMPETITOR_PRICE}/month for ${IFRAMELY_VOLUME} “hits”. Microlink is $${MICROLINK_PLAN.price}/month for ${MICROLINK_VOLUME} API requests. That is about $${MICROLINK_PRICE_PER_1000} per 1,000 requests for Microlink against $${IFRAMELY_PRICE_PER_1000_HITS} per 1,000 hits for Iframely Business. Iframely defines a “hit” as an hour of activity on one URL, typically 1 to 4 API calls, so repeat loads of the same URL inside that hour are absorbed. Microlink absorbs repeat loads too: responses served from cache don’t count against your quota. For the same money, the number of unique URLs decides the bill, and Microlink includes ${VOLUME_MULTIPLIER}× more of\u00a0them.`
+    text: `Iframely Business is $${COMPETITOR_PRICE}/month for ${IFRAMELY_VOLUME} “hits”. Microlink ${PLAN.name} is ${PLAN_PRICE}/month for ${PLAN.reqsPerMonth} API requests. That is ${PLAN_RATE} per 1,000 requests for Microlink against $${IFRAMELY_PRICE_PER_1000_HITS} per 1,000 hits for Iframely Business, so at that volume Iframely costs less. Iframely defines a “hit” as an hour of activity on one URL, typically 1 to 4 API calls, so repeat loads of the same URL inside that hour are absorbed. Microlink absorbs repeat loads too: responses served from cache don’t count against your quota. For up to ${ENTRY_VOLUME} requests a month, Microlink ${DEFAULT_PLAN.name} is\u00a0${STARTING_PRICE_USD}.`
   },
   {
     question: 'What exactly is a “hit” on Iframely?',
@@ -181,7 +179,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'When does Iframely still make more sense than Microlink?',
-    text: 'When your buying profile is editorial CMS work (WordPress, CKEditor, AMP, Shadow DOM widgets), Iframely’s out\u2011of\u2011the\u2011box integrations remove real work. Microlink does not ship those integrations as first\u2011class plugins. When you depend on a specific long-tail publisher that Iframely curates and Microlink does not yet cover, the catalog gap is a real reason to stay. And when you need a negotiated SLA, Iframely’s Custom tier offers one; its paid plans otherwise carry the same 99.9% uptime guarantee as Microlink’s\u00a0SLA.'
+    text: 'When embeds are all you need and price decides, Iframely Business costs less for the same volume. When your buying profile is editorial CMS work (WordPress, CKEditor, AMP, Shadow DOM widgets), Iframely’s out\u2011of\u2011the\u2011box integrations remove real work. Microlink does not ship those integrations as first\u2011class plugins. When you depend on a specific long-tail publisher that Iframely curates and Microlink does not yet cover, the catalog gap is a real reason to stay. And when you need a negotiated SLA, Iframely’s Custom tier offers one; its paid plans otherwise carry the same 99.9% uptime guarantee as Microlink’s\u00a0SLA.'
   },
   {
     question: 'Is Microlink open source?',
@@ -295,8 +293,6 @@ const COMPARISON_DATA = [
   }
 ]
 
-export const SAME_PRICE = MICROLINK_PLAN.price === COMPETITOR_PRICE
-
 const WHY_SWITCH_ITEMS = [
   {
     number: '01',
@@ -312,20 +308,20 @@ const WHY_SWITCH_ITEMS = [
   },
   {
     number: '02',
-    title: `${VOLUME_MULTIPLIER}× more headroom for the same\u00a0price`,
+    title: 'Screenshots, PDF, and metadata on the same\u00a0quota',
     description: (
       <>
         Iframely Business is{' '}
         <b>
           ${COMPETITOR_PRICE}/month for {IFRAMELY_VOLUME} hits
         </b>
-        . Microlink is{' '}
+        , less than Microlink {PLAN.name} at{' '}
         <b>
-          ${MICROLINK_PLAN.price}/month for {MICROLINK_VOLUME} requests
+          {PLAN_PRICE}/month for {PLAN.reqsPerMonth} requests
         </b>
-        . On a per-request basis that is{' '}
-        <b>${MICROLINK_PRICE_PER_1000} per 1,000</b> against Iframely’s{' '}
-        <b>${IFRAMELY_PRICE_PER_1000_HITS} per 1,000 hits</b> on&nbsp;Business.
+        . What the Microlink quota adds is range: the same request budget covers
+        embeds, <b>screenshots, PDFs, Lighthouse audits, and MQL extraction</b>,
+        with no second&nbsp;vendor.
       </>
     )
   },
@@ -396,6 +392,10 @@ const WHY_SWITCH_ITEMS = [
 
 const HONESTY_ITEMS = [
   {
+    title: 'A lower price for embeds\u00a0alone',
+    description: `Iframely Business is $${COMPETITOR_PRICE}/month for ${IFRAMELY_VOLUME} hits, $${IFRAMELY_PRICE_PER_1000_HITS} per 1,000, and one hit covers an hour of activity on a URL. Microlink ${PLAN.name}, the plan for that volume, is ${PLAN_PRICE}, ${PLAN_RATE} per 1,000. If embeds are the whole job, Iframely is the lower\u00a0bill.`
+  },
+  {
     title: 'Deeper publisher\u00a0catalog',
     description:
       'Iframely advertises 1,900+ supported publishers with proprietary rich\u2011media discovery on top of oEmbed. If your product depends on long\u2011tail publisher coverage (niche video hosts, regional media, less common social networks), Iframely has been investing in that catalog since 2012 and serves billions of requests per\u00a0month.'
@@ -419,13 +419,14 @@ const HONESTY_ITEMS = [
 
 export const META = {
   title: 'Iframely Alternative for a Developer-First Embed API',
-  description: `Microlink vs Iframely: ${MICROLINK_VOLUME} requests for $${MICROLINK_PLAN.price}/month against ${IFRAMELY_VOLUME} hits for $${COMPETITOR_PRICE}, plus screenshots, PDF, and metadata from one API.`
+  description:
+    'Microlink vs Iframely: embeds billed by the request, with screenshots, PDF, metadata and a built-in proxy on one quota, and no rate limit on paid plans.'
 }
 
 export const STRUCTURED = alternativeStructured({
   slug: 'iframely',
   name: 'Iframely Alternative for a Developer-First Embed API |\u00a0Microlink',
-  description: `Iframely bills in hits and caps all plans at ${RATE_LIMIT_PER_SECOND} requests/second. For $${MICROLINK_PLAN.price}/month, Microlink gives you ${MICROLINK_VOLUME} requests against Iframely’s ${IFRAMELY_VOLUME} hits for $${COMPETITOR_PRICE}, transparent per-request pricing, no rate limit on paid plans, plus screenshots, PDF, and metadata from one\u00a0API.`,
+  description: `Iframely bills in hits and caps all plans at ${RATE_LIMIT_PER_SECOND} requests/second, with ${IFRAMELY_VOLUME} hits for $${COMPETITOR_PRICE}/month on Business. Microlink ${PLAN.name} is ${PLAN_PRICE}/month for ${PLAN.reqsPerMonth} requests, with per-request billing, no rate limit on paid plans, plus screenshots, PDF, and metadata from one\u00a0API.`,
   currency: 'EUR',
   faqItems: FAQ_ITEMS
 })
@@ -452,6 +453,6 @@ export const HONESTY = {
     </>
   ),
   caption:
-    'Iframely is built for publishers and editors. These are the cases where that focus pays\u00a0off.',
+    'Iframely is built for publishers and editors, and costs less for embeds alone. These are the cases where that pays\u00a0off.',
   items: HONESTY_ITEMS
 }

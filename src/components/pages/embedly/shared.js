@@ -3,7 +3,6 @@ import React from 'react'
 import { Link } from 'components/elements/Link'
 import {
   GradientText,
-  MICROLINK_PLAN,
   alternativeStructured,
   formatCheckedAt
 } from 'components/patterns/ProductStory'
@@ -11,7 +10,16 @@ import { missing } from 'components/patterns/ProductStory/price-comparison'
 import { AlternativePricingTitle } from 'components/patterns/ProductStory/alternative-section'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { formatNumber } from 'helpers/format-number'
-import { DEFAULT_PLAN } from 'helpers/pro-plans'
+import {
+  DEFAULT_PLAN,
+  ENTRY_VOLUME,
+  PLANS,
+  STARTING_PRICE_USD,
+  TOP_PLAN,
+  perThousand,
+  planForVolume,
+  pricePerThousand
+} from 'helpers/pro-plans'
 import { CDN_EDGES } from 'helpers/cdn-edges'
 import { PROXY_LOCATION_COUNTRIES } from 'helpers/proxy-locations'
 
@@ -27,47 +35,61 @@ const CHECKED_AT = '2026-11-18'
 
 export const LAST_VERIFIED = formatCheckedAt(CHECKED_AT)
 
-export const MICROLINK_VOLUME = formatNumber(DEFAULT_PLAN.reqsPerMonthTotal)
 export const EMBEDLY_VOLUME = formatNumber(COMPETITOR_VOLUME)
 
-const pricePerThousand = (price, volume) => ((price / volume) * 1000).toFixed(2)
+export const PLAN = planForVolume(COMPETITOR_VOLUME)
+export const PLAN_PRICE = `$${PLAN.monthlyPrice.USD}`
+const PLAN_RATE = `$${pricePerThousand(PLAN, 'USD')}`
 
-export const MICROLINK_PRICE_PER_1000 = pricePerThousand(
-  MICROLINK_PLAN.price,
-  DEFAULT_PLAN.reqsPerMonthTotal
-)
-
-export const EMBEDLY_API_PRICE_PER_1000 = pricePerThousand(
+export const EMBEDLY_API_PRICE_PER_1000 = perThousand(
   COMPETITOR_PRICE,
   COMPETITOR_VOLUME
 )
 
-export const OVERAGE_PER_1000 = pricePerThousand(OVERAGE_PRICE, OVERAGE_BLOCK)
+export const OVERAGE_PER_1000 = perThousand(OVERAGE_PRICE, OVERAGE_BLOCK)
 
 export const EXTRACT_VOLUME_LABEL = formatNumber(EXTRACT_VOLUME)
 export const DISPLAY_VOLUME_LABEL = formatNumber(DISPLAY_VOLUME)
 
-export const EMBEDLY_COST_AT_MICROLINK_VOLUME = (
+export const embedlyCost = volume =>
   COMPETITOR_PRICE +
-  ((DEFAULT_PLAN.reqsPerMonthTotal - COMPETITOR_VOLUME) / OVERAGE_BLOCK) *
+  Math.ceil(Math.max(0, volume - COMPETITOR_VOLUME) / OVERAGE_BLOCK) *
     OVERAGE_PRICE
-).toFixed(2)
 
-export const PER_URL_MULTIPLIER = Math.floor(
-  COMPETITOR_PRICE /
-    COMPETITOR_VOLUME /
-    (MICROLINK_PLAN.price / DEFAULT_PLAN.reqsPerMonthTotal)
+const compareAt = volume => {
+  const plan = planForVolume(volume)
+  return {
+    volume: formatNumber(volume),
+    embedly: `$${embedlyCost(volume).toFixed(2)}`,
+    plan: plan.name,
+    price: `$${plan.monthlyPrice.USD}`
+  }
+}
+
+const HIGH = compareAt(100000)
+const FIRST_DEARER_PLAN = PLANS.findIndex(
+  plan => plan.monthlyPrice.USD > embedlyCost(plan.reqsPerMonthTotal)
 )
+export const EMBEDLY_CHEAPER_FROM =
+  PLANS[FIRST_DEARER_PLAN - 1].reqsPerMonthTotal
+export const EMBEDLY_CHEAPER_TO =
+  COMPETITOR_VOLUME +
+  Math.floor((TOP_PLAN.monthlyPrice.USD - COMPETITOR_PRICE) / OVERAGE_PRICE) *
+    OVERAGE_BLOCK
+const EMBEDLY_CHEAPER_RANGE = `between ${formatNumber(
+  EMBEDLY_CHEAPER_FROM
+)} and ${formatNumber(EMBEDLY_CHEAPER_TO)} URLs a month`
 
 export const PRICE_COMPARISON = {
   title: (
     <AlternativePricingTitle
-      lead='More volume.'
-      highlight={'Under half the\u00a0spend.'}
+      lead='Same volume.'
+      highlight={'Half the\u00a0spend.'}
     />
   ),
-  caption: `Microlink bills requests: ${MICROLINK_VOLUME} for $${MICROLINK_PLAN.price}\u00a0per\u00a0month. Embedly\u00a0API bills Embed URLs: ${EMBEDLY_VOLUME} for $${COMPETITOR_PRICE}\u00a0per\u00a0month.`,
+  caption: `Microlink\u00a0${PLAN.name} bills requests: ${PLAN.reqsPerMonth} for ${PLAN_PRICE}\u00a0per\u00a0month. Embedly\u00a0API bills Embed URLs: ${EMBEDLY_VOLUME} for $${COMPETITOR_PRICE}\u00a0per\u00a0month.`,
   microlink: {
+    plan: PLAN,
     cta: 'alternative-embedly:pricing',
     secondaryHref: '/embed',
     secondaryLabel: 'Explore the Embed API',
@@ -93,12 +115,12 @@ export const PRICE_COMPARISON = {
     source: 'https://embed.ly/pricing',
     checkedAt: CHECKED_AT
   },
-  note: `Embedly’s $${CARDS_PRICE} Cards widget costs less if a client\u2011side card is all you need. API plan to API plan, Microlink costs ${PER_URL_MULTIPLIER}× less per\u00a0URL.`
+  note: `Embedly’s overage rate makes it the cheaper API ${EMBEDLY_CHEAPER_RANGE}: ${HIGH.volume} cost ${HIGH.embedly} there and ${HIGH.price} on Microlink ${HIGH.plan}. If a client\u2011side card is all you need, Embedly’s Cards widget is $${CARDS_PRICE} a\u00a0month.`
 }
 
 export const CTA = {
   caption:
-    'Spend less on every embed. Pass any URL and get back normalized metadata plus a ready\u2011to\u2011paste iframe, same shape for every provider.',
+    'One request quota for embeds, metadata, and screenshots. Pass any URL and get back normalized metadata plus a ready\u2011to\u2011paste iframe, same shape for every provider.',
   cta: 'alternative-embedly:footer-cta',
   links: [
     { href: '/embed', label: 'Explore the Embed API' },
@@ -112,7 +134,7 @@ export const FAQ_CAPTION =
 export const FAQ_ITEMS = [
   {
     question: 'How does Microlink compare to Embedly on per-URL cost?',
-    text: `Embedly’s API plan starts at $${COMPETITOR_PRICE}/month for ${EMBEDLY_VOLUME} Embed URLs, which works out to $${EMBEDLY_API_PRICE_PER_1000} per 1,000. Microlink is $${MICROLINK_PLAN.price}/month for ${MICROLINK_VOLUME} requests, or $${MICROLINK_PRICE_PER_1000} per 1,000. Per Embed URL, Microlink is roughly ${PER_URL_MULTIPLIER}× cheaper at the entry tier. Embedly’s plan also bundles ${EXTRACT_VOLUME_LABEL} Extract URLs and ${DISPLAY_VOLUME_LABEL} Display images in separate quotas, while Microlink uses one shared bucket across every endpoint. Past the quota, Embedly bills $${OVERAGE_PER_1000} per 1,000 extra URLs, which is lower than Microlink’s per-request rate, so the gap narrows at higher\u00a0volume.`
+    text: `Embedly’s API plan starts at $${COMPETITOR_PRICE}/month for ${EMBEDLY_VOLUME} Embed URLs, which works out to $${EMBEDLY_API_PRICE_PER_1000} per 1,000. Microlink ${PLAN.name} is ${PLAN_PRICE}/month for ${PLAN.reqsPerMonth} requests, or ${PLAN_RATE} per 1,000, about half per Embed URL at that volume. Embedly’s plan also bundles ${EXTRACT_VOLUME_LABEL} Extract URLs and ${DISPLAY_VOLUME_LABEL} Display images in separate quotas, while Microlink uses one shared bucket across every endpoint. Past the quota, Embedly bills $${OVERAGE_PER_1000} per 1,000 extra URLs, so ${EMBEDLY_CHEAPER_RANGE} it is the cheaper one: ${HIGH.volume} Embed URLs cost ${HIGH.embedly} on Embedly and ${HIGH.price} on Microlink\u00a0${HIGH.plan}.`
   },
   {
     question: 'What is the difference between Embedly Cards and the API plan?',
@@ -195,7 +217,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'When does Embedly still make more sense than Microlink?',
-    text: `When you depend on a long-tail publisher in Embedly’s catalog of thousands of providers that Microlink does not yet cover, the catalog gap is a real reason to stay. Embedly has been curating their provider list since 2010. When image transformation is in your critical path (resizing, cropping, or format converting), Embedly Display ships that as a first-class API while Microlink does not. And if you only need the drop-in Cards widget for a publisher site with no server-side API usage, the $${CARDS_PRICE} Cards plan is the lower\u2011priced\u00a0entry.`
+    text: `When you depend on a long-tail publisher in Embedly’s catalog of thousands of providers that Microlink does not yet cover, the catalog gap is a real reason to stay. Embedly has been curating their provider list since 2010. When image transformation is in your critical path (resizing, cropping, or format converting), Embedly Display ships that as a first-class API while Microlink does not. If you embed ${EMBEDLY_CHEAPER_RANGE}, Embedly’s overage rate makes it the lower bill: ${HIGH.embedly} against ${HIGH.price} at ${HIGH.volume}. And if you only need the drop-in Cards widget for a publisher site with no server-side API usage, the $${CARDS_PRICE} Cards plan has no documented server\u2011side\u00a0quota.`
   },
   {
     question: 'Is Microlink open source?',
@@ -227,8 +249,8 @@ const COMPARISON_DATA = [
     note: `Embedly’s pricing page lists no free plan: the API plan starts at $${COMPETITOR_PRICE}/month. Microlink’s free plan is ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit\u00a0card.`
   },
   {
-    feature: 'Per\u2011request cost (entry API\u00a0tier)',
-    microlink: `$${MICROLINK_PRICE_PER_1000} per 1,000\u00a0requests`,
+    feature: `Per\u2011request cost at ${EMBEDLY_VOLUME} a\u00a0month`,
+    microlink: `${PLAN_RATE} per 1,000\u00a0requests`,
     embedly: `$${EMBEDLY_API_PRICE_PER_1000} per 1,000\u00a0URLs`
   },
   {
@@ -314,7 +336,7 @@ const COMPARISON_DATA = [
 const WHY_SWITCH_ITEMS = [
   {
     number: '01',
-    title: `Roughly ${PER_URL_MULTIPLIER}× less per Embed URL on the entry\u00a0tier`,
+    title: `Half the price for ${EMBEDLY_VOLUME} Embed\u00a0URLs`,
     description: (
       <>
         Embedly’s API plan is{' '}
@@ -322,15 +344,12 @@ const WHY_SWITCH_ITEMS = [
           ${COMPETITOR_PRICE}/month for {EMBEDLY_VOLUME} Embed URLs
         </b>
         , with {EXTRACT_VOLUME_LABEL} Extract URLs and {DISPLAY_VOLUME_LABEL}{' '}
-        Display images bundled. Microlink is{' '}
+        Display images bundled. Microlink {PLAN.name} is{' '}
         <b>
-          ${MICROLINK_PLAN.price}/month for {MICROLINK_VOLUME} requests
+          {PLAN_PRICE}/month for {PLAN.reqsPerMonth} requests
         </b>{' '}
-        across every endpoint. Embedly bills overage per URL, at $
-        {OVERAGE_PER_1000} per 1,000, so {MICROLINK_VOLUME} Embed URLs cost{' '}
-        <b>${EMBEDLY_COST_AT_MICROLINK_VOLUME}/month</b>. That overage rate is
-        lower than Microlink’s ${MICROLINK_PRICE_PER_1000} per 1,000, so the gap
-        narrows as volume&nbsp;grows.
+        across every endpoint. Embedly bills overage at ${OVERAGE_PER_1000} per
+        1,000, so {EMBEDLY_CHEAPER_RANGE} it is the cheaper&nbsp;one.
       </>
     )
   },
@@ -412,8 +431,12 @@ const HONESTY_ITEMS = [
       'Embedly advertises thousands of supported providers, with an established record at NYT, Microsoft, Medium, Reddit, MLB, NPR, and The Guardian. If your product depends on long-tail publisher coverage, Embedly has been investing in that catalog at scale for over a decade.'
   },
   {
-    title: `Cards plan at $${CARDS_PRICE}/mo for low\u2011volume\u00a0sites`,
-    description: `If you only need the JS card widget on a publisher site and do not call the API server\u2011side, Embedly Cards at $${CARDS_PRICE}/month is a real entry point that Microlink does not match dollar\u2011for\u2011dollar. Microlink’s free tier (${FREE_PLAN_REQUESTS_PER_DAY} requests/day) covers a small test without a credit card, but the standard paid tier starts\u00a0at\u00a0$${MICROLINK_PLAN.price}.`
+    title: 'A lower bill at high\u00a0volume',
+    description: `Past its quota Embedly bills $${OVERAGE_PER_1000} per 1,000 extra URLs, while Microlink moves you to the next plan, so Embedly costs less ${EMBEDLY_CHEAPER_RANGE}. ${HIGH.volume} Embed URLs a month cost ${HIGH.embedly} on Embedly and ${HIGH.price} on Microlink\u00a0${HIGH.plan}.`
+  },
+  {
+    title: `Cards plan at $${CARDS_PRICE}/mo with no documented\u00a0quota`,
+    description: `If you only need the JS card widget on a publisher site and do not call the API server\u2011side, Embedly Cards is $${CARDS_PRICE}/month with no documented server\u2011side quota. Microlink ${DEFAULT_PLAN.name} is ${STARTING_PRICE_USD}/month and covers ${ENTRY_VOLUME} requests. The free tier (${FREE_PLAN_REQUESTS_PER_DAY} requests/day) covers a small test without a credit\u00a0card.`
   },
   {
     title: 'Display API for on\u2011the\u2011fly image\u00a0optimization',
@@ -428,14 +451,14 @@ const HONESTY_ITEMS = [
 ]
 
 export const META = {
-  title: 'Embedly Alternative with Lower Per-URL Pricing',
-  description: `Microlink gives you ${MICROLINK_VOLUME} requests for $${MICROLINK_PLAN.price} against Embedly’s ${EMBEDLY_VOLUME} Embed URLs for $${COMPETITOR_PRICE}: roughly ${PER_URL_MULTIPLIER}× cheaper per Embed URL, with a built-in proxy.`
+  title: 'Embedly Alternative with One Shared Request Quota',
+  description: `Microlink ${PLAN.name} is ${PLAN_PRICE} for ${PLAN.reqsPerMonth} requests against Embedly’s ${EMBEDLY_VOLUME} Embed URLs for $${COMPETITOR_PRICE}, with one shared quota and a built-in proxy.`
 }
 
 export const STRUCTURED = alternativeStructured({
   slug: 'embedly',
-  name: 'Embedly Alternative with Lower Per-URL Pricing |\u00a0Microlink',
-  description: `Embedly’s API plan starts at $${COMPETITOR_PRICE}/month for ${EMBEDLY_VOLUME} Embed URLs, with ${EXTRACT_VOLUME_LABEL} Extract URLs and ${DISPLAY_VOLUME_LABEL} Display images bundled, and caps every plan at ${RATE_LIMIT_PER_SECOND} URLs/second. Microlink gives you ${MICROLINK_VOLUME} requests for $${MICROLINK_PLAN.price} across every endpoint, no rate limit on paid plans, plus a built-in proxy on the same\u00a0plan.`,
+  name: 'Embedly Alternative with One Shared Request Quota |\u00a0Microlink',
+  description: `Embedly’s API plan starts at $${COMPETITOR_PRICE}/month for ${EMBEDLY_VOLUME} Embed URLs, with ${EXTRACT_VOLUME_LABEL} Extract URLs and ${DISPLAY_VOLUME_LABEL} Display images bundled, and caps every plan at ${RATE_LIMIT_PER_SECOND} URLs/second. Microlink ${PLAN.name} is ${PLAN_PRICE}/month for ${PLAN.reqsPerMonth} requests across every endpoint, with no rate limit on paid plans, plus a built-in proxy on the same\u00a0plan.`,
   currency: 'EUR',
   faqItems: FAQ_ITEMS
 })
@@ -462,6 +485,6 @@ export const HONESTY = {
     </>
   ),
   caption:
-    'A bigger publisher catalog, a cheaper Cards plan, image transforms, and ranked article\u00a0keywords.',
+    'A bigger publisher catalog, a lower bill at high volume, a Cards widget, image transforms, and ranked article\u00a0keywords.',
   items: HONESTY_ITEMS
 }

@@ -1,4 +1,4 @@
-import { ENTRY_VOLUME } from '../../../../helpers/pro-plans'
+import { DEFAULT_PLAN } from '../../../../helpers/pro-plans'
 
 export const CONTENT = {
   slug: 'proxy/scrape-cloudflare-protected-sites',
@@ -109,7 +109,7 @@ console.log(mode, mode.endsWith('-proxy'))
         kicker: 'An explicit answer',
         title: 'Real data or a clear error, never challenge HTML.',
         body: 'On the free endpoint a Cloudflare-protected target fails with EPROXYNEEDED, “The URL provided uses antibot protection”, instead of handing your rules a challenge page. With an API key the same URL is resolved through the proxy.',
-        note: `Automatic proxy resolution comes with every API key, the free one included. Paid plans on the [pricing page](/pricing) add volume, starting with Pro at ${ENTRY_VOLUME} requests a month.`
+        note: `Automatic proxy resolution comes with every API key, the free one included. Paid plans on the [pricing page](/pricing) add volume: ${DEFAULT_PLAN.name} covers ${DEFAULT_PLAN.reqsPerMonth} requests a month.`
       },
       {
         kicker: 'Know the limits',

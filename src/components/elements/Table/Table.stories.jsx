@@ -63,7 +63,7 @@ const DATA_ROWS = [
   {
     request: 'Microlink, any of the above',
     credits: '1 request',
-    pages: '46,000 pages'
+    pages: '25,000 pages'
   }
 ]
 

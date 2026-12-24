@@ -11,15 +11,15 @@ To create a new page or rework one page's angle, use `.cursor/skills/alternative
 
 ## Map
 
-| What | Where |
-| --- | --- |
-| Page file (thin, imports only) | `src/pages/alternative/<slug>.js` |
-| Copy, data, constants | `src/components/pages/<slug>/shared.js` |
-| Hero | `src/components/pages/<slug>/hero.js`, or the shared `ProductStory/alternative-hero.js`. A hero with its own demo wraps `ProductStory/alternative-demo-hero.js` and draws terminals and live links with `alternative-hero-demo.js` |
-| Extra sections (reference pages) | `src/components/pages/<slug>/*.js` (billing, credits, throughput, ownership, paths…) |
-| Shared sections | `src/components/patterns/ProductStory/`: `alternative-*.js`, `price-comparison.js`, `comparison.js`, `section.js`, `strengths.js`, `story-card.js` |
-| Speed section (benchmark pages) | `src/components/patterns/SpeedSection/` (`claims.js` holds the math) |
-| Tables | `src/components/elements/Table/Table.js` |
+| What                             | Where                                                                                                                                                                                                                              |
+| -------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Page file (thin, imports only)   | `src/pages/alternative/<slug>.js`                                                                                                                                                                                                  |
+| Copy, data, constants            | `src/components/pages/<slug>/shared.js`                                                                                                                                                                                            |
+| Hero                             | `src/components/pages/<slug>/hero.js`, or the shared `ProductStory/alternative-hero.js`. A hero with its own demo wraps `ProductStory/alternative-demo-hero.js` and draws terminals and live links with `alternative-hero-demo.js` |
+| Extra sections (reference pages) | `src/components/pages/<slug>/*.js` (billing, credits, throughput, ownership, paths…)                                                                                                                                               |
+| Shared sections                  | `src/components/patterns/ProductStory/`: `alternative-*.js`, `price-comparison.js`, `comparison.js`, `section.js`, `strengths.js`, `story-card.js`                                                                                 |
+| Speed section (benchmark pages)  | `src/components/patterns/SpeedSection/` (`claims.js` holds the math)                                                                                                                                                               |
+| Tables                           | `src/components/elements/Table/Table.js`                                                                                                                                                                                           |
 
 Two families. Run `.agents/skills/alternative-pages/inventory.sh` for the current list of pages, with the family, check date and pricing sources of each one:
 
@@ -30,23 +30,23 @@ Two families. Run `.agents/skills/alternative-pages/inventory.sh` for the curren
 
 Microlink numbers come from helpers. If you find a Microlink price, quota or count typed as a literal in a page, replace it with the helper.
 
-| Fact | Source |
-| --- | --- |
-| Pro plans, price, requests, per-1,000 price | `src/helpers/pro-plans.js` (`PLANS`, `DEFAULT_PLAN`, `pricePerThousand`) |
-| Free plan quota, keyless quota, concurrency | `src/helpers/free-tier.js` |
-| Edge node count | `src/helpers/cdn-edges.js` (`CDN_EDGES`) |
-| Proxy country count | `src/helpers/proxy-locations.js` (`PROXY_LOCATION_COUNTRIES`) |
-| Uptime promise | `UPTIME_SLA` in `src/helpers/pro-plans.js`; stat tiles use `SLA_STAT` from `ProductStory/sla-stat.js`. A new competitor uptime figure goes in `COMPETITOR_CLAIMS` in `test/integration/uptime-sla.js` |
-| Benchmark ratios and durations | `benchmarkClaims` / `formatDuration` / `relativeSpeed` / `percentDifference` in `SpeedSection/claims.js` |
+| Fact                                        | Source                                                                                                                                                                                                |
+| ------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Paid plans, price, requests, per-1,000 price | `src/helpers/pro-plans.js` (`PLANS`, `DEFAULT_PLAN`, `planForVolume`, `pricePerThousand`)                                                                                                                              |
+| Free plan quota, keyless quota, concurrency | `src/helpers/free-tier.js`                                                                                                                                                                            |
+| Edge node count                             | `src/helpers/cdn-edges.js` (`CDN_EDGES`)                                                                                                                                                              |
+| Proxy country count                         | `src/helpers/proxy-locations.js` (`PROXY_LOCATION_COUNTRIES`)                                                                                                                                         |
+| Uptime promise                              | `UPTIME_SLA` in `src/helpers/pro-plans.js`; stat tiles use `SLA_STAT` from `ProductStory/sla-stat.js`. A new competitor uptime figure goes in `COMPETITOR_CLAIMS` in `test/integration/uptime-sla.js` |
+| Benchmark ratios and durations              | `benchmarkClaims` / `formatDuration` / `relativeSpeed` / `percentDifference` in `SpeedSection/claims.js`                                                                                              |
 
-Wording that must stay identical on every page: "No rate limit on paid plans"; a built-in rotating proxy on by default; free plan "5 requests/day, renews daily, no credit card" (from `FREE_PLAN_REQUESTS_PER_DAY`). Never claim volume discounts (only 10% annual), and never publish an enterprise price.
+Wording that must stay identical on every page: "No rate limit on paid plans"; a built-in rotating proxy on by default; free plan "5 requests/day, renews daily, no credit card" (from `FREE_PLAN_REQUESTS_PER_DAY`). The rate per 1,000 differs per plan, so quote it with the plan name, and compare against `planForVolume(competitorVolume)`, the smallest plan that covers the competitor volume. When that plan costs more, say so. The annual discount is 10%, and never publish an enterprise price.
 
 ## Workflow: re-verify pricing
 
 1. **Inventory.** Run `inventory.sh`. Every page lists its date and its pricing URLs. A page with `pricing_links=-` cites pricing without a link: find the claim in its `shared.js` and add the source.
 2. **Fetch each source.** Open every pricing URL (WebFetch, or the microlink MCP `microlink_markdown`). Read the actual page, not a cached memory of it. For each page record in a log under the scratchpad: competitor plan name, price, volume, overage, limits, and what the page says now. Pricing behind a calculator or login is "unverified", with what would settle it.
 3. **Diff against the page.** Compare every competitor number in `shared.js` (cards, tables, FAQ answers, captions, notes) against the log. Grep the folder for the old value before you change it, so prose that repeats a number is not left stale.
-4. **Edit the data, not the derived text.** Change the constant; captions, ratios, "N× the volume" and "$N more" lines are computed from it. If a sentence hard-codes a derived number, rewrite it to compute.
+4. **Edit the data, not the derived text.** Change the constant; captions, ratios, "N× the volume" and "\$N more" lines are computed from it. If a sentence hard-codes a derived number, rewrite it to compute.
 5. **Bump the date only for pages you verified.** Set `CHECKED_AT` (price-card) or the written "Month Year" (reference) to the day you fetched the source. A page you could not verify keeps its old date and goes in the report.
 6. **Guards and tests** (below), then the **visual check**.
 7. **Report:** per page, what changed (old → new, with source URL), what was unverified, and the commit.

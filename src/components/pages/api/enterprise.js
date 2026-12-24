@@ -19,7 +19,7 @@ export const Enterprise = () => (
     id='enterprise'
     bg='pinky'
     title='Enterprise API controls, contracts, and support'
-    caption='Business is the Pro API, bought the way your company buys. Enterprise is the same API on hardware that serves only you.'
+    caption='Business is the self-serve API, bought the way your company buys. Enterprise is the same API on hardware that serves only you.'
   >
     <CardGrid $columns={3}>
       {ENTERPRISE_ITEMS.map(item => (

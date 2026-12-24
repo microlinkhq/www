@@ -20,23 +20,23 @@ import Clients from 'components/pages/pricing/clients'
 import Cta from 'components/pages/pricing/cta'
 
 export const Head = () => {
-  const proOffers = PLANS.map(({ id, monthlyPrice, reqsPerMonth }) => ({
+  const paidOffers = PLANS.map(plan => ({
     '@type': 'Offer',
-    sku: id,
-    name: `Pro · ${reqsPerMonth} requests / month`,
-    price: monthlyPrice.EUR.toFixed(2),
+    sku: plan.id,
+    name: `${plan.name} · ${plan.reqsPerMonth} requests / month`,
+    price: plan.monthlyPrice.EUR.toFixed(2),
     priceCurrency: 'EUR',
     availability: 'https://schema.org/InStock',
     url: 'https://microlink.io/pricing',
     priceSpecification: {
       '@type': 'UnitPriceSpecification',
-      price: monthlyPrice.EUR.toFixed(2),
+      price: plan.monthlyPrice.EUR.toFixed(2),
       priceCurrency: 'EUR',
       billingIncrement: 1,
       unitCode: 'MON',
       referenceQuantity: {
         '@type': 'QuantitativeValue',
-        value: reqsPerMonth.replace(/,/g, ''),
+        value: String(plan.reqsPerMonthTotal),
         unitCode: 'C62'
       }
     }
@@ -61,7 +61,7 @@ export const Head = () => {
         availability: 'https://schema.org/InStock',
         url: 'https://microlink.io/pricing'
       },
-      ...proOffers
+      ...paidOffers
     ]
   }
 

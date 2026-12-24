@@ -1,4 +1,13 @@
-import { ENTRY_VOLUME, STARTING_PRICE_USD } from './pro-plans'
+import { formatNumber } from './format-number'
+import { planForVolume } from './pro-plans'
+
+const SCREENSHOTLAYER_VOLUME = 30000
+const URL2PNG_VOLUME = 50000
+
+const offerFor = volume => {
+  const { reqsPerMonth, monthlyPrice } = planForVolume(volume)
+  return `${reqsPerMonth} requests for $${monthlyPrice.USD}`
+}
 
 export const ALTERNATIVE_GROUPS = [
   {
@@ -41,7 +50,7 @@ export const ALTERNATIVE_GROUPS = [
         slug: 'scraperapi',
         name: 'ScraperAPI',
         summary:
-          'The same price for every URL, rendered or proxied, whatever the domain.'
+          'One request for every URL, rendered or proxied, whatever the domain.'
       }
     ]
   },
@@ -54,7 +63,8 @@ export const ALTERNATIVE_GROUPS = [
       {
         slug: 'firecrawl',
         name: 'Firecrawl',
-        summary: 'LLM-ready markdown at one flat price per request.'
+        summary:
+          'LLM-ready markdown at one request per page, whatever the output format.'
       },
       {
         slug: 'jina-reader',
@@ -97,7 +107,8 @@ export const ALTERNATIVE_GROUPS = [
       {
         slug: 'urlbox',
         name: 'Urlbox',
-        summary: 'A lower cost per render for the same capture.'
+        summary:
+          'More renders than Hi-Fi or Ultra include, at a lower cost per 1,000.'
       },
       {
         slug: 'screenshotapi',
@@ -114,7 +125,9 @@ export const ALTERNATIVE_GROUPS = [
       {
         slug: 'screenshotlayer',
         name: 'Screenshotlayer',
-        summary: `${ENTRY_VOLUME} requests for ${STARTING_PRICE_USD} against 30,000 snapshots for $59.99.`
+        summary: `${offerFor(SCREENSHOTLAYER_VOLUME)} against ${formatNumber(
+          SCREENSHOTLAYER_VOLUME
+        )} snapshots for $59.99.`
       },
       {
         slug: 'thumio',
@@ -125,7 +138,9 @@ export const ALTERNATIVE_GROUPS = [
       {
         slug: 'url2png',
         name: 'URL2PNG',
-        summary: `${ENTRY_VOLUME} requests for ${STARTING_PRICE_USD} against 50,000 screenshots for $199.`
+        summary: `${offerFor(URL2PNG_VOLUME)} against ${formatNumber(
+          URL2PNG_VOLUME
+        )} screenshots for $199.`
       }
     ]
   },
@@ -156,7 +171,7 @@ export const ALTERNATIVE_GROUPS = [
         slug: 'convertapi',
         name: 'ConvertAPI',
         summary:
-          'Web pages and office files to PDF from a URL, at a fraction of the per-conversion price.'
+          'Web pages and office files to PDF from a URL, one request per document.'
       },
       {
         slug: 'gotenberg',
@@ -182,7 +197,7 @@ export const ALTERNATIVE_GROUPS = [
         slug: 'embedly',
         name: 'Embedly',
         summary:
-          'One shared request bucket for embeds, metadata and screenshots, at a lower per-URL price.'
+          'One shared request bucket for embeds, metadata and screenshots.'
       },
       {
         slug: 'iframely',
@@ -205,7 +220,7 @@ export const ALTERNATIVE_GROUPS = [
         slug: 'opengraph',
         name: 'OpenGraph.io',
         summary:
-          'One price per preview, rendered, proxied or with a screenshot.'
+          'One request per preview, rendered, proxied or with a screenshot.'
       }
     ]
   }

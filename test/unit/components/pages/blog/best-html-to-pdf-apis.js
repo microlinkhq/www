@@ -5,6 +5,8 @@ import {
   COMPETITOR_PER_THOUSAND,
   COMPETITOR_PRICE_RANGE,
   MICROLINK_PER_THOUSAND,
+  MICROLINK_PLAN_NAME,
+  PLANS,
   PDFCROWD_CREDITS,
   PDFSHIFT_CREDITS,
   PRICES_CHECKED,
@@ -24,7 +26,7 @@ describe('best HTML to PDF APIs post', () => {
     expect(
       PRICE_ROWS.map(({ key, perThousand }) => [key, perThousand])
     ).toEqual([
-      ['microlink', '$1.07'],
+      ['microlink', '$1.33'],
       ['pdfshift', '$2.98'],
       ['pdfcrowd', '$4.42'],
       ['convertapi', '$7.80'],
@@ -32,14 +34,29 @@ describe('best HTML to PDF APIs post', () => {
     ])
   })
 
-  test('backs the TL;DR: Microlink is the cheapest per 1,000', () => {
-    expect(MICROLINK_PER_THOUSAND).toBe('$1.07')
+  test('backs the TL;DR: Microlink is the cheapest per 1,000 on a full plan', () => {
+    expect(MICROLINK_PLAN_NAME).toBe('Growth')
+    expect(MICROLINK_PER_THOUSAND).toBe('$1.33')
     expect(COMPETITOR_PER_THOUSAND).toEqual({ min: '$2.98', max: '$25.00' })
     expect(COMPETITOR_PRICE_RANGE).toEqual({
       min: '$149',
       max: '$1,000',
-      microlink: '$49'
+      microlink: '$399'
     })
+  })
+
+  test('backs the TL;DR: three competitors bill less for 50,000 units', () => {
+    const cheaper = Object.values(PLANS).filter(
+      ({ price }) => price < PLANS.microlink.price
+    )
+    expect(cheaper.map(({ name, quota }) => [name, quota])).toEqual([
+      ['PDFShift Shift\u00a050k', 50000],
+      ['PDFCrowd Enterprise 50', 50000],
+      ['ConvertAPI Business', 50000]
+    ])
+    expect(POST).toContain(
+      'PDFShift, PDFCrowd and ConvertAPI all charge less for 50,000 units'
+    )
   })
 
   test('links every plan to its comparison page or the PDF product', () => {

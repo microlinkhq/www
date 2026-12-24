@@ -64,7 +64,7 @@ const EntryPlanCheckout = ({ cta, plan }) => {
   return (
     <Checkout
       cta={cta}
-      requests={plan === INDIA_PLAN ? plan.reqsPerMonthTotal : undefined}
+      requests={plan.reqsPerMonthTotal}
       css={theme({
         mt: 4,
         px: 4,

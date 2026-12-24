@@ -7,7 +7,7 @@ import {
   formatCheckedAt
 } from 'components/patterns/ProductStory'
 import { formatNumber } from 'helpers/format-number'
-import { DEFAULT_PLAN } from 'helpers/pro-plans'
+import { DEFAULT_PLAN, planForVolume } from 'helpers/pro-plans'
 import {
   SCREENSHOT_PROXY_FEATURE,
   SCREENSHOT_PROXY_NOTE
@@ -22,9 +22,18 @@ const COMPETITOR_PRICE = 20
 const COMPETITOR_PRICE_PER_BATCH = 1
 const COMPETITOR_BATCH_SIZE = 10000
 const COMPETITOR_FREE_HITS = 1000
-const MICROLINK_VOLUME = DEFAULT_PLAN.reqsPerMonthTotal
-const USAGE_COST_AT_MICROLINK_VOLUME =
-  (MICROLINK_VOLUME / COMPETITOR_BATCH_SIZE) * COMPETITOR_PRICE_PER_BATCH
+const VOLUME_AT_MINIMUM =
+  (COMPETITOR_PRICE / COMPETITOR_PRICE_PER_BATCH) * COMPETITOR_BATCH_SIZE
+const PLAN = planForVolume(VOLUME_AT_MINIMUM)
+const PLAN_PRICE_LABEL = formatPrice(PLAN.monthlyPrice.USD)
+const ENTRY_PRICE_LABEL = formatPrice(DEFAULT_PLAN.monthlyPrice.USD)
+const COMPETITOR_BILL_LABEL = formatPrice(
+  Math.max(
+    COMPETITOR_PRICE,
+    (PLAN.reqsPerMonthTotal / COMPETITOR_BATCH_SIZE) *
+      COMPETITOR_PRICE_PER_BATCH
+  )
+)
 const THOUSAND = 1000
 const CENTS = 100
 export const HIT_PRICING = `${formatPrice(
@@ -38,17 +47,6 @@ export const FREE_HITS_LABEL = formatNumber(COMPETITOR_FREE_HITS)
 const CHECKED_AT = '2026-11-18'
 export const LAST_VERIFIED = formatCheckedAt(CHECKED_AT)
 
-const competitorBillAtMicrolinkVolume = () =>
-  USAGE_COST_AT_MICROLINK_VOLUME < COMPETITOR_PRICE
-    ? `At ${formatNumber(
-      MICROLINK_VOLUME
-    )} screenshots, this tier still bills its $${COMPETITOR_PRICE} monthly\u00a0minimum`
-    : `At ${formatNumber(
-      MICROLINK_VOLUME
-    )} screenshots, this tier bills $${USAGE_COST_AT_MICROLINK_VOLUME.toFixed(
-      2
-    )}`
-
 export const PRICE_COMPARISON = {
   title: (
     <AlternativePricingTitle
@@ -56,12 +54,9 @@ export const PRICE_COMPARISON = {
       highlight={'Microlink wins on\u00a0reach.'}
     />
   ),
-  caption: `Microlink bills requests: ${formatNumber(
-    MICROLINK_VOLUME
-  )} for ${formatPrice(
-    DEFAULT_PLAN.monthlyPrice.USD
-  )}\u00a0per\u00a0month. Thum.io\u00a0Better bills hits: ${HIT_PRICING}, with a ${COMPETITOR_PRICE_LABEL} monthly\u00a0minimum.`,
+  caption: `Microlink\u00a0${PLAN.name} bills requests: ${PLAN.reqsPerMonth} for ${PLAN_PRICE_LABEL}\u00a0per\u00a0month. Thum.io\u00a0Better bills hits: ${HIT_PRICING}, with a ${COMPETITOR_PRICE_LABEL} monthly\u00a0minimum.`,
   microlink: {
+    plan: PLAN,
     cta: 'alternative-thumio:pricing',
     secondaryHref: '/screenshot',
     secondaryLabel: 'Explore the Screenshot API',
@@ -77,7 +72,9 @@ export const PRICE_COMPARISON = {
     volume: `${HIT_PRICING}\u00a0hits`,
     items: [
       `Free plan: ${FREE_HITS_LABEL}\u00a0hits/month`,
-      competitorBillAtMicrolinkVolume(),
+      `The ${COMPETITOR_PRICE_LABEL} minimum covers ${formatNumber(
+        VOLUME_AT_MINIMUM
+      )}\u00a0hits; ${PLAN.reqsPerMonth} cost\u00a0${COMPETITOR_BILL_LABEL}`,
       'Full\u2011page screenshots and adjustable viewport\u00a0width',
       'Animated initial render with unbranded loader\u00a0options',
       'Queue priority'
@@ -384,11 +381,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How does pricing compare for simple thumbnail embeds?',
-    text: `Thum.io’s paid screenshot tier is priced at ${HIT_PRICING} screenshot hits with a ${COMPETITOR_PRICE_LABEL} monthly minimum, built for embedded website preview images. Microlink is ${formatPrice(
-      DEFAULT_PLAN.monthlyPrice.USD
-    )}/month for ${formatNumber(
-      MICROLINK_VOLUME
-    )} requests, and each request can also return metadata, run browser logic, and handle blocked\u00a0pages.`,
+    text: `Thum.io’s paid screenshot tier is priced at ${HIT_PRICING} screenshot hits with a ${COMPETITOR_PRICE_LABEL} monthly minimum, built for embedded website preview images. At ${PLAN.reqsPerMonth} a month that is ${COMPETITOR_BILL_LABEL}, against ${PLAN_PRICE_LABEL} on Microlink ${PLAN.name}, so Thum.io costs far less for thumbnails. For smaller volumes, Microlink ${DEFAULT_PLAN.name} is ${ENTRY_PRICE_LABEL}/month for ${DEFAULT_PLAN.reqsPerMonth} requests. Each Microlink request can also return metadata, run browser logic, and handle blocked\u00a0pages.`,
     answer: (
       <>
         <div>
@@ -398,9 +391,15 @@ export const FAQ_ITEMS = [
           preview&nbsp;images.
         </div>
         <div>
-          Microlink is {formatPrice(DEFAULT_PLAN.monthlyPrice.USD)}/month for{' '}
-          {formatNumber(MICROLINK_VOLUME)} requests, and each request can also
-          return metadata, run browser logic, and handle blocked&nbsp;pages.
+          At {PLAN.reqsPerMonth} a month that is {COMPETITOR_BILL_LABEL},
+          against {PLAN_PRICE_LABEL} on Microlink {PLAN.name}, so Thum.io costs
+          far less for thumbnails. For smaller volumes, Microlink{' '}
+          {DEFAULT_PLAN.name} is {ENTRY_PRICE_LABEL}/month for{' '}
+          {DEFAULT_PLAN.reqsPerMonth}&nbsp;requests.
+        </div>
+        <div>
+          Each Microlink request can also return metadata, run browser logic,
+          and handle blocked&nbsp;pages.
         </div>
       </>
     )

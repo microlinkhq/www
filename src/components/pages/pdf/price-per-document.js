@@ -1,6 +1,7 @@
 import React from 'react'
 import { SpeedBand } from 'components/patterns/SpeedBand'
-import { MICROLINK_PDF_OFFER, MICROLINK_PDF_PER_THOUSAND } from './alternative'
+import { LOWEST_RATE_USD, TOP_PLAN } from 'helpers/pro-plans'
+import { ENTRY_PDF_OFFER } from './alternative'
 
 export const PDF_APIS_COMPARISON_HREF = '/blog/best-html-to-pdf-apis'
 
@@ -12,9 +13,10 @@ export const PricePerDocument = () => (
     href={PDF_APIS_COMPARISON_HREF}
     linkLabel='Compare HTML to PDF APIs'
   >
-    A one-page receipt and a photo-heavy report cost the same.
+    A one-page receipt and a photo-heavy report count the same.
     <br />
-    {MICROLINK_PDF_OFFER} a month on Pro, about ${MICROLINK_PDF_PER_THOUSAND}
-    {' per 1,000, with no rate limit on paid plans.'}
+    {ENTRY_PDF_OFFER.name} is {ENTRY_PDF_OFFER.offer} a month, $
+    {ENTRY_PDF_OFFER.perThousand} per 1,000. {TOP_PLAN.name} brings that down to{' '}
+    {LOWEST_RATE_USD}, and no paid plan has a rate limit.
   </SpeedBand>
 )

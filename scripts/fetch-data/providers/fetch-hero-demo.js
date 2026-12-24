@@ -21,6 +21,20 @@ const {
 const DIST = path.resolve(__dirname, '../../../static/data/hero-demo')
 const KEYLESS_CONCURRENCY = 2
 
+const API_HEADERS = [
+  'cache-control',
+  'content-type',
+  'etag',
+  'server-timing',
+  'x-cache-status',
+  'x-cache-ttl',
+  'x-fetch-mode',
+  'x-fetch-time',
+  'x-request-id',
+  'x-response-time'
+]
+const PAGE_HEADERS = ['cache-control', 'content-type', 'etag']
+
 const keyless = createClient()
 
 const createFetchClient = (apiKey = process.env.MICROLINK_API_KEY) =>
@@ -40,6 +54,37 @@ const apiUrlFor = ({ url, search, vertical }) =>
   search
     ? `https://pro.microlink.io/?url=${encodeURIComponent(url)}`
     : keyless.apiUrl(url, REQUEST_OPTS[vertical])
+
+const pickHeaders = (headers, names) =>
+  Object.fromEntries(
+    Object.entries(headers).filter(([name]) => names.includes(name))
+  )
+
+const publishable = ({ apiUrl, body, headers }) => ({
+  apiUrl,
+  body: body.headers
+    ? { ...body, headers: pickHeaders(body.headers, PAGE_HEADERS) }
+    : body,
+  headers: pickHeaders(headers, API_HEADERS)
+})
+
+const snapshotFiles = async dist =>
+  (await readdir(dist)).filter(
+    file => file.endsWith('.json') && file !== 'index.json'
+  )
+
+const republishSaved = async dist =>
+  Promise.all(
+    (await snapshotFiles(dist)).map(async file => {
+      const filepath = path.join(dist, file)
+      try {
+        const saved = JSON.parse(await readFile(filepath, 'utf8'))
+        await writeFile(filepath, JSON.stringify(publishable(saved)))
+      } catch {
+        await rm(filepath)
+      }
+    })
+  )
 
 const toSearchEntry = async (demo, client) => {
   const { query, type, limit } = demo.search
@@ -63,11 +108,11 @@ const toEntry = async (key, client = createFetchClient()) => {
     url,
     REQUEST_OPTS[vertical]
   )
-  return {
+  return publishable({
     apiUrl: apiUrlFor(demo),
     body,
     headers: Object.fromEntries(response.headers.entries())
-  }
+  })
 }
 
 const manifestCovers = async (dist, keys) => {
@@ -97,12 +142,13 @@ const fetchHeroDemo = async ({
   dist = DIST
 } = {}) => {
   const keys = snapshotKeys(apiKey)
+  await mkdir(dist, { recursive: true })
+  await republishSaved(dist)
   if (!(await manifestCovers(dist, keys))) {
     await rm(path.join(dist, 'index.json'), { force: true })
   }
   return require('../create-provider').fromCode(
     async () => {
-      await mkdir(dist, { recursive: true })
       const entries = await pMap(
         snapshotKeys(apiKey),
         async key => {
@@ -113,11 +159,8 @@ const fetchHeroDemo = async ({
         { concurrency: concurrencyFor(apiKey) }
       )
       const snapshots = Object.fromEntries(entries)
-      const stale = (await readdir(dist)).filter(
-        file =>
-          file.endsWith('.json') &&
-          file !== 'index.json' &&
-          snapshots[file.replace('.json', '')] === undefined
+      const stale = (await snapshotFiles(dist)).filter(
+        file => snapshots[file.replace('.json', '')] === undefined
       )
       await Promise.all(stale.map(file => rm(path.join(dist, file))))
       return snapshots
