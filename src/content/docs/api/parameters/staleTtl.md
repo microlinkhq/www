@@ -4,10 +4,7 @@ description: 'Optimize API performance by serving cached content while simultane
 isPro: true
 ---
 
-import { PLANS } from 'helpers/pro-plans'
-
-import { FREE_PLAN_MAX_TTL_DAYS } from 'helpers/plan-timeouts'
-
+import MaxTtlTable from 'content/fragments/max-ttl-table.md'
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
 import { Type, TypeContainer } from 'components/markdown/Type'
 
@@ -25,15 +22,7 @@ The value provided can't be higher than [ttl](/docs/api/parameters/ttl), being s
 
 `ttl` plus `staleTtl` cannot exceed your plan's maximum `ttl`, so `ttl=max` leaves no room for a `staleTtl`:
 
-| Plan | Maximum `ttl` |
-|------|---------------|
-| Free | {FREE_PLAN_MAX_TTL_DAYS} days |
-| {PLANS[0].name} | {PLANS[0].maxTtlDays} days |
-| {PLANS[1].name} | {PLANS[1].maxTtlDays} days |
-| {PLANS[2].name} | {PLANS[2].maxTtlDays} days |
-| {PLANS[3].name} | {PLANS[3].maxTtlDays} days |
-| {PLANS[4].name} | {PLANS[4].maxTtlDays} days |
-| Enterprise | Custom |
+<MaxTtlTable />
 
 A request whose `ttl` plus `staleTtl` is above your plan's maximum is refused with an error that names the maximum and, when a bigger plan allows more, links to the [upgrade page](https://dashboard.microlink.io/subscriptions).
 

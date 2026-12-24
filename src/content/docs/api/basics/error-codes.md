@@ -3,13 +3,13 @@ title: Error codes
 description: 'Troubleshoot Microlink API error codes including EAUTH, ERATE, and EBRWSRTIMEOUT. Find solutions for authentication issues, rate limits, timeouts, and parameters that need an API key.'
 ---
 
-import { PAID_CONCURRENCY, PLANS } from 'helpers/pro-plans'
+import MaxTtlTable from 'content/fragments/max-ttl-table.md'
+import { PAID_CONCURRENCY } from 'helpers/pro-plans'
 import {
   FREE_PLAN_REQUEST_TIMEOUT_SECONDS,
   PAID_PLAN_REQUEST_TIMEOUTS,
   LONGER_TIMEOUT_PLAN,
   MAX_PLAN_REQUEST_TIMEOUT_SECONDS,
-  FREE_PLAN_MAX_TTL_DAYS,
   DETACHED_RESULT_HOURS
 } from 'helpers/plan-timeouts'
 import { Type } from 'components/markdown/Type'
@@ -307,15 +307,7 @@ The `ttl` value is invalid.
 
 The [ttl](/docs/api/parameters/ttl) value should be at least <Type children="'1m'"/> and at most your plan's maximum:
 
-| Plan | Maximum `ttl` |
-|------|---------------|
-| Free | {FREE_PLAN_MAX_TTL_DAYS} days |
-| {PLANS[0].name} | {PLANS[0].maxTtlDays} days |
-| {PLANS[1].name} | {PLANS[1].maxTtlDays} days |
-| {PLANS[2].name} | {PLANS[2].maxTtlDays} days |
-| {PLANS[3].name} | {PLANS[3].maxTtlDays} days |
-| {PLANS[4].name} | {PLANS[4].maxTtlDays} days |
-| Enterprise | Custom |
+<MaxTtlTable />
 
 A longer `ttl`, or a `ttl` plus `staleTtl` over that maximum, is refused with an error that names your maximum and, when a bigger plan allows more, links to the [upgrade page](https://dashboard.microlink.io/subscriptions).
 

@@ -29,9 +29,22 @@ describe('plan limit docs', () => {
   })
 
   test.each([
-    ['api/parameters/ttl.md', 'maxTtlDays', 'days'],
-    ['api/parameters/staleTtl.md', 'maxTtlDays', 'days'],
-    ['api/basics/error-codes.md', 'maxTtlDays', 'days'],
+    'api/parameters/ttl.md',
+    'api/parameters/staleTtl.md',
+    'api/basics/error-codes.md'
+  ])('%s shows the maximum ttl table', file => {
+    const source = fs.readFileSync(
+      path.resolve(`src/content/docs/${file}`),
+      'utf8'
+    )
+    expect(source).toContain(
+      "import MaxTtlTable from 'content/fragments/max-ttl-table.md'"
+    )
+    expect(source).toContain('\n<MaxTtlTable />\n')
+  })
+
+  test.each([
+    ['../fragments/max-ttl-table.md', 'maxTtlDays', 'days'],
     ['api/parameters/timeout.md', 'timeout', 'seconds'],
     ['api/parameters/function.md', 'functionTimeout', 'seconds']
   ])('%s lists %s for every plan', (file, field, unit) => {
