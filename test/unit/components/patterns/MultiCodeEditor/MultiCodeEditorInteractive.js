@@ -138,7 +138,8 @@ describe('the view a reader picked', () => {
   })
 
   test('shows the code of the example it is on', async () => {
-    const code = () => page.all(node => node.nodeName === 'CODE')[0].textContent
+    const code = () =>
+      page.all(node => node.nodeName === 'CODE').at(-1).textContent
     page = await mount(editor('https://example.com'))
     expect(code()).toContain('https://example.com')
 
