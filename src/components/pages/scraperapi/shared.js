@@ -18,6 +18,7 @@ import {
   planForVolume,
   pricePerThousand
 } from 'helpers/pro-plans'
+import { formatNumber } from 'helpers/format-number'
 import { SLA_STAT } from 'components/patterns/ProductStory/sla-stat'
 import { PROXY_LOCATION_COUNTRIES } from 'helpers/proxy-locations'
 
@@ -34,6 +35,10 @@ const STANDARD_PAGES = 100000
 const RENDERED_PAGES = 10000
 const ULTRA_PREMIUM_PAGES = 1333
 const TOP_PLAN_LINKEDIN_PAGES = 716666
+
+const STANDARD_PAGES_LABEL = formatNumber(STANDARD_PAGES)
+const RENDERED_PAGES_LABEL = formatNumber(RENDERED_PAGES)
+const ULTRA_PREMIUM_PAGES_LABEL = formatNumber(ULTRA_PREMIUM_PAGES)
 
 const planPrice = plan => `$${plan.monthlyPrice.USD}`
 const planOffer = plan => `${plan.name} at ${planPrice(plan)}`
@@ -92,7 +97,7 @@ export const CREDITS = {
     {
       config: 'Standard domain, no flags',
       credits: '1 credit',
-      pages: '100,000 pages'
+      pages: `${STANDARD_PAGES_LABEL} pages`
     },
     {
       config: 'Amazon, Walmart or eBay',
@@ -102,12 +107,12 @@ export const CREDITS = {
     {
       config: 'JavaScript rendering',
       credits: '10 credits',
-      pages: '10,000 pages'
+      pages: `${RENDERED_PAGES_LABEL} pages`
     },
     {
       config: 'Cloudflare, DataDome, PerimeterX or Akamai bypass',
       credits: '10 credits',
-      pages: '10,000 pages'
+      pages: `${RENDERED_PAGES_LABEL} pages`
     },
     {
       config: 'Google or Bing',
@@ -127,7 +132,7 @@ export const CREDITS = {
     {
       config: 'Ultra premium proxy, rendered',
       credits: '75 credits',
-      pages: '1,333 pages'
+      pages: `${ULTRA_PREMIUM_PAGES_LABEL} pages`
     },
     ...PLANS.slice(0, 2).map(plan => ({
       config: `Microlink ${plan.name}, any of the above`,
@@ -139,20 +144,22 @@ export const CREDITS = {
     <>
       Credit costs are ScraperAPI&#39;s own, published in{' '}
       <Link href={SCRAPERAPI_CREDITS}>credits and requests costs</Link>; the $49
-      Hobby plan and its 100,000 credits come from their{' '}
+      Hobby plan and its {STANDARD_PAGES_LABEL} credits come from their{' '}
       <Link href={SCRAPERAPI_PRICING}>pricing page</Link>
       {
         ', which runs on to 21,500,000 credits at $1,975. The third column is that arithmetic, rounded down. There is no Microlink plan at $49, so the last rows are the two smallest plans on'
       }{' '}
       <Link href='/pricing'>pricing</Link>, with a{' '}
       <Link href='/features/ttl'>cache hit</Link>
-      {` not counted at all. Read the prices plainly: for the pages the $49 plan buys at 1 to 30 credits each, the Microlink plan that covers them costs more. The 10,000 rendered pages need ${planOffer(
+      {` not counted at all. Read the prices plainly: for the pages the $49 plan buys at 1 to 30 credits each, the Microlink plan that covers them costs more. The ${RENDERED_PAGES_LABEL} rendered pages need ${planOffer(
         RENDERED_PLAN
-      )}, and the 100,000 standard ones need ${planOffer(
+      )}, and the ${STANDARD_PAGES_LABEL} standard ones need ${planOffer(
         STANDARD_PLAN
       )}. At 75 credits it flips, and ${planOffer(
         ULTRA_PREMIUM_PLAN
-      )} covers those 1,333 pages. It also flips on large LinkedIn jobs: 21,500,000 credits are 716,666 LinkedIn pages, which ${planOffer(
+      )} covers those ${ULTRA_PREMIUM_PAGES_LABEL} pages. It also flips on large LinkedIn jobs: 21,500,000 credits are ${formatNumber(
+        TOP_PLAN_LINKEDIN_PAGES
+      )} LinkedIn pages, which ${planOffer(
         LINKEDIN_PLAN
       )} covers. Ultra premium is paid plans only, and ScraperAPI bills successful requests, 404s included, plus any request the client cancels before 70 seconds.`}
     </>
@@ -331,7 +338,7 @@ export const HONESTY = {
       title: 'The lower bill on small jobs',
       description: `A flat request with no flags is 1 credit, so the $49 plan works out at $0.49 per 1,000 pages. Microlink ${
         STANDARD_PLAN.name
-      }, the plan that covers the same 100,000, is $${pricePerThousand(
+      }, the plan that covers the same ${STANDARD_PAGES_LABEL}, is $${pricePerThousand(
         STANDARD_PLAN,
         'USD'
       )}. Rendering at 10 credits brings ScraperAPI to $4.90, still under the $${pricePerThousand(
@@ -393,7 +400,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How do credits compare to requests?',
-    text: `A ScraperAPI credit is not a page. A flat fetch is 1 credit, an Amazon, Walmart or eBay page is 5, a Google or Bing page is 25, a LinkedIn page is 30, rendering is 10, an anti-bot bypass is 10, and an ultra premium proxy with rendering is 75. Microlink charges one request per API call whatever the call does, so the number on the plan is the number of pages. Compare by pages, not by the headline credit figure: for the pages the $49 plan buys at 1 to 30 credits each, the Microlink plan that covers them costs more. At 75 credits that plan buys 1,333 pages, and ${planOffer(
+    text: `A ScraperAPI credit is not a page. A flat fetch is 1 credit, an Amazon, Walmart or eBay page is 5, a Google or Bing page is 25, a LinkedIn page is 30, rendering is 10, an anti-bot bypass is 10, and an ultra premium proxy with rendering is 75. Microlink charges one request per API call whatever the call does, so the number on the plan is the number of pages. Compare by pages, not by the headline credit figure: for the pages the $49 plan buys at 1 to 30 credits each, the Microlink plan that covers them costs more. At 75 credits that plan buys ${ULTRA_PREMIUM_PAGES_LABEL} pages, and ${planOffer(
       ULTRA_PREMIUM_PLAN
     )} covers them.`,
     answer: (
@@ -407,8 +414,8 @@ export const FAQ_ITEMS = [
         <Link href='/pricing'>plan</Link> is the number of pages. Compare by
         pages, not by the headline credit figure: for the pages the $49 plan
         buys at 1 to 30 credits each, the Microlink plan that covers them costs
-        more. At 75 credits that plan buys 1,333 pages, and{' '}
-        {planOffer(ULTRA_PREMIUM_PLAN)} covers them.
+        more. At 75 credits that plan buys {ULTRA_PREMIUM_PAGES_LABEL} pages,
+        and {planOffer(ULTRA_PREMIUM_PLAN)} covers them.
       </div>
     )
   },

@@ -23,11 +23,17 @@ import {
   planForVolume,
   pricePerThousand
 } from 'helpers/pro-plans'
+import { formatNumber } from 'helpers/format-number'
 
 const SERPAPI_PRICING = 'https://serpapi.com/pricing'
 const SERPAPI_MARKDOWN = 'https://serpapi.com/markdown-output'
 const SERPAPI_SPEED = 'https://serpapi.com/ludicrous-speed'
 const SERPAPI_LEGAL_SHIELD = 'https://serpapi.com/us-legal-shield'
+
+const STARTER_SEARCHES = 1000
+const PRODUCTION_SEARCHES = 15000
+const BIG_DATA_SEARCHES = 30000
+const SEARCHER_SEARCHES = 100000
 
 const planOffer = searches => {
   const { name, monthlyPrice } = planForVolume(searches)
@@ -441,27 +447,43 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Is Microlink Search cheaper than SerpApi?',
-    text: `At most volumes, yes, comparing the smallest plan on each side that covers the month. For 1,000 searches, SerpApi Starter is $25 and Microlink ${planOffer(
-      1000
-    )}. For 15,000, Production is $150 and Microlink ${planOffer(
-      15000
-    )}. For 100,000, Searcher is $725 and Microlink ${planOffer(
-      100000
-    )}. Between 25,001 and 30,000 SerpApi is cheaper: Big Data is $275 and Microlink ${planOffer(
-      30000
+    text: `At most volumes, yes, comparing the smallest plan on each side that covers the month. For ${formatNumber(
+      STARTER_SEARCHES
+    )} searches, SerpApi Starter is $25 and Microlink ${planOffer(
+      STARTER_SEARCHES
+    )}. For ${formatNumber(
+      PRODUCTION_SEARCHES
+    )}, Production is $150 and Microlink ${planOffer(
+      PRODUCTION_SEARCHES
+    )}. For ${formatNumber(
+      SEARCHER_SEARCHES
+    )}, Searcher is $725 and Microlink ${planOffer(
+      SEARCHER_SEARCHES
+    )}. Between 25,001 and ${formatNumber(
+      BIG_DATA_SEARCHES
+    )} SerpApi is cheaper: Big Data is $275 and Microlink ${planOffer(
+      BIG_DATA_SEARCHES
     )}. Microlink self-serve stops at ${TOP_VOLUME} requests a month. SerpApi keeps going, at $3.75 per 1,000 for a million searches. The units are not identical: a Microlink request also pays for screenshots, PDFs and page expansions, while SerpApi does not charge for errored searches or one-hour cache hits.`,
     answer: (
       <div>
         At most volumes, yes, comparing the smallest{' '}
         <Link href='/pricing'>plan</Link>
-        {` on each side that covers the month. For 1,000 searches, SerpApi Starter is $25 and Microlink ${planOffer(
-          1000
-        )}. For 15,000, Production is $150 and Microlink ${planOffer(
-          15000
-        )}. For 100,000, Searcher is $725 and Microlink ${planOffer(
-          100000
-        )}. Between 25,001 and 30,000 SerpApi is cheaper: Big Data is $275 and Microlink ${planOffer(
-          30000
+        {` on each side that covers the month. For ${formatNumber(
+          STARTER_SEARCHES
+        )} searches, SerpApi Starter is $25 and Microlink ${planOffer(
+          STARTER_SEARCHES
+        )}. For ${formatNumber(
+          PRODUCTION_SEARCHES
+        )}, Production is $150 and Microlink ${planOffer(
+          PRODUCTION_SEARCHES
+        )}. For ${formatNumber(
+          SEARCHER_SEARCHES
+        )}, Searcher is $725 and Microlink ${planOffer(
+          SEARCHER_SEARCHES
+        )}. Between 25,001 and ${formatNumber(
+          BIG_DATA_SEARCHES
+        )} SerpApi is cheaper: Big Data is $275 and Microlink ${planOffer(
+          BIG_DATA_SEARCHES
         )}. Microlink self-serve stops at ${TOP_VOLUME} requests a month. SerpApi keeps going, at $3.75 per 1,000 for a million searches. The units are not identical: a Microlink request also pays for screenshots, PDFs and page expansions, while SerpApi does not charge for errored searches or one-hour cache hits. The`}{' '}
         <Link href='#throughput'>plan table</Link> has the arithmetic.
       </div>

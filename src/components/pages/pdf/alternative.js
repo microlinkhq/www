@@ -28,11 +28,6 @@ export const pdfOfferFor = volume => pdfOfferOf(planForVolume(volume))
 
 export const ENTRY_PDF_OFFER = pdfOfferOf(DEFAULT_PLAN)
 
-export const MICROLINK_PDF_VOLUME = ENTRY_PDF_OFFER.volume
-export const MICROLINK_PDF_PRICE = ENTRY_PDF_OFFER.price
-export const MICROLINK_PDF_OFFER = ENTRY_PDF_OFFER.offer
-export const MICROLINK_PDF_PER_THOUSAND = ENTRY_PDF_OFFER.perThousand
-
 export const FREE_PLAN_SCOPE = `with proxy, headers and ttl, and a ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} second request timeout instead of ${PRO_PLAN_REQUEST_TIMEOUT_SECONDS}`
 
 export const OFFICE_FIDELITY =

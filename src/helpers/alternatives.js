@@ -1,3 +1,4 @@
+import { formatNumber } from './format-number'
 import { planForVolume } from './pro-plans'
 
 const SCREENSHOTLAYER_VOLUME = 30000
@@ -124,9 +125,9 @@ export const ALTERNATIVE_GROUPS = [
       {
         slug: 'screenshotlayer',
         name: 'Screenshotlayer',
-        summary: `${offerFor(
+        summary: `${offerFor(SCREENSHOTLAYER_VOLUME)} against ${formatNumber(
           SCREENSHOTLAYER_VOLUME
-        )} against 30,000 snapshots for $59.99.`
+        )} snapshots for $59.99.`
       },
       {
         slug: 'thumio',
@@ -137,9 +138,9 @@ export const ALTERNATIVE_GROUPS = [
       {
         slug: 'url2png',
         name: 'URL2PNG',
-        summary: `${offerFor(
+        summary: `${offerFor(URL2PNG_VOLUME)} against ${formatNumber(
           URL2PNG_VOLUME
-        )} against 50,000 screenshots for $199.`
+        )} screenshots for $199.`
       }
     ]
   },
