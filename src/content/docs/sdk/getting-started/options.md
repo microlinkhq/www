@@ -83,18 +83,18 @@ const { url } = await microlink.screenshot('https://example.com/dashboard', {
 - [force](/docs/api/parameters/force) `<boolean>`: bypasses the cache to get a fresh copy (default: `false`).
 - [cacheKey](/docs/api/parameters/cacheKey) `<string>`: extends the cache key with a custom identifier.
 
-Cache for a week, serving stale copies instantly while a fresh one regenerates behind the scenes:
+Cache for six days, serving stale copies instantly while a fresh one regenerates behind the scenes:
 
 ```js
 const metadata = await microlink.metadata('https://example.com', {
-  ttl: '7d',
+  ttl: '6d',
   staleTtl: '1d'
 })
 ```
 
 ### Request
 
-- [timeout](/docs/api/parameters/timeout) `<string> | <number>`: the maximum time allowed for the request lifecycle, as a duration or a percentage of the plan budget such as `'80%'` (default: {FREE_PLAN_REQUEST_TIMEOUT_SECONDS}s free / {PAID_REQUEST_TIMEOUT_SPAN}s by paid plan).
+- [timeout](/docs/api/parameters/timeout) `<string> | <number>`: the maximum time allowed for the request lifecycle, as a duration or a percentage of the plan budget such as `'80%'` (default: {FREE_PLAN_REQUEST_TIMEOUT_SECONDS}s free / {PAID_REQUEST_TIMEOUT_SPAN}s on paid plans).
 - [retry](/docs/api/parameters/retry) `<number>`: how many retries to perform under an internal browser error (default: `2`).
 - [proxy](/docs/api/parameters/proxy) `<string> | <object>`: resolves any sub-request through an HTTP proxy server.
 - [filename](/docs/api/parameters/filename) `<string>`: the filename associated with a generated asset.

@@ -35,7 +35,7 @@ Use `ttl` to control how long a response stays valid before expiring:
 
 <Figcaption>After the TTL expires, the next request generates a fresh response.</Figcaption>
 
-The value goes from {CACHE_TTL_RANGE}, depending on your [plan](/docs/api/parameters/ttl#plan-limits). A longer value is refused. It accepts milliseconds or humanized strings:
+The value goes from {CACHE_TTL_RANGE}, depending on your [plan](/docs/api/parameters/ttl#plan-limits). A longer value is refused, and a `staleTtl` counts towards the same maximum. It accepts milliseconds or humanized strings:
 
 ```bash
 ttl=90s        # 90 seconds
@@ -64,7 +64,7 @@ The `staleTtl` parameter serves the cached response immediately while refreshing
 
 <Figcaption>With <code>staleTtl: '1h'</code>, a request in the last hour of the ttl gets the cached copy instantly and starts a background refresh.</Figcaption>
 
-This is the recommended production pattern. A URL requested inside that window is refreshed before it expires, so your users get an instant response and the content stays reasonably fresh. Once the ttl runs out the cached copy is gone and the next request renders a fresh one. The `staleTtl` value cannot exceed the `ttl` value.
+This is the recommended production pattern. A URL requested inside that window is refreshed before it expires, so your users get an instant response and the content stays reasonably fresh. Once the ttl runs out the cached copy is gone and the next request renders a fresh one. The `staleTtl` value cannot exceed the `ttl` value, and the two added together cannot exceed your plan's maximum `ttl`.
 
 | Pattern | Behavior |
 |---------|----------|
