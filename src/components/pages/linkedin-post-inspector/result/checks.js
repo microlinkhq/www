@@ -10,9 +10,9 @@ import {
 } from 'helpers/linkedin-post-inspector'
 
 const STATUS_STYLE = {
-  [STATUS_OK]: { label: 'OK', color: 'green7', bg: 'green0' },
-  [STATUS_WARNING]: { label: 'Review', color: 'orange7', bg: 'orange0' },
-  [STATUS_ERROR]: { label: 'Missing', color: 'red8', bg: 'red0' }
+  [STATUS_OK]: { label: 'OK', color: 'green9', bg: 'green0' },
+  [STATUS_WARNING]: { label: 'Review', color: 'orange9', bg: 'orange0' },
+  [STATUS_ERROR]: { label: 'Missing', color: 'red9', bg: 'red0' }
 }
 
 const statusOf = check =>

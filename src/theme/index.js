@@ -1,4 +1,4 @@
-export { css as theme } from '@techstack/styled-system'
+export { css as theme } from './css'
 
 export const toPx = n => `${n}px`
 export const toEm = n => `${n}em`
