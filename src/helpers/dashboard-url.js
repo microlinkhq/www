@@ -207,12 +207,13 @@ export const dashboardUrl = (dashboardPath = '/', options = {}) => {
   const [pathAndQuery, hash] = splitOnce(dashboardPath, '#')
   const [path, destinationQuery] = splitOnce(pathAndQuery, '?')
   const destinationKeys = new Set(new URLSearchParams(destinationQuery).keys())
+  const params = [
+    ...dashboardParams(options),
+    ...signupPageParams(path, options.signupPage)
+  ]
   const query = [
     destinationQuery,
-    ...[
-      ...dashboardParams(options),
-      ...signupPageParams(path, options.signupPage)
-    ]
+    ...params
       .filter(([key]) => !destinationKeys.has(key))
       .map(([key, value]) => `${key}=${encode(value)}`)
   ]
