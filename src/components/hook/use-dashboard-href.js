@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useLocation } from '@gatsbyjs/reach-router'
 
-import { getAttribution, onAttributionCleared } from 'helpers/attribution'
+import { getAttribution, onAttributionChange } from 'helpers/attribution'
 import { SIGNUP_PATH, dashboardUrl, eventLocation } from 'helpers/dashboard-url'
 import { trackEvent } from 'helpers/gtag'
 
@@ -31,7 +31,7 @@ export const useDashboardHref = ({
         })
       )
     updateHref()
-    return onAttributionCleared(updateHref)
+    return onAttributionChange(updateHref)
   }, [dashboardPath, cta, product, redirect, requests, pathname])
 
   return href
