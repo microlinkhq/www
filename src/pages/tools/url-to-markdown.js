@@ -776,7 +776,8 @@ const MarkdownHistory = ({
     async (e, entry) => {
       e.stopPropagation()
       if (disabled) return
-      if (await onCopy(entry)) markCopied(entry.id)
+      const isWritten = await onCopy(entry)
+      markCopied(isWritten && entry.id)
     },
     [disabled, onCopy, markCopied]
   )
@@ -932,7 +933,7 @@ const MarkdownPreviewDisplay = ({
         copy: text || '',
         text: Tooltip.TEXT.COPIED('Markdown')
       })
-      if (isWritten) markCopied()
+      markCopied(isWritten)
     })
   }, [ensureSavedThen, toClipboard, markCopied])
 

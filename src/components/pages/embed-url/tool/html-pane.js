@@ -55,7 +55,7 @@ export const HtmlPane = ({ html, provider }) => {
       copy: html,
       text: Tooltip.TEXT.COPIED('HTML')
     })
-    if (isWritten) markCopied()
+    markCopied(isWritten)
   }, [html, toClipboard, provider, markCopied])
 
   return (

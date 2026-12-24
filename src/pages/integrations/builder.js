@@ -459,7 +459,7 @@ const PromptSection = () => {
       copy: AI_PROMPT,
       text: 'Prompt copied to clipboard'
     })
-    if (isWritten) markCopied()
+    markCopied(isWritten)
   }
 
   return (

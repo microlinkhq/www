@@ -8,13 +8,15 @@ export const useClipboard = () => {
   const [isCopied, setIsCopied] = useState(false)
   const [text, setText] = useState('')
   const timerRef = useRef(null)
+  const latestRef = useRef(0)
 
   useEffect(() => () => clearTimeout(timerRef.current), [])
 
   const toClipboard = useCallback(async ({ copy, text }) => {
+    const attempt = ++latestRef.current
     setIsCopied(false)
     const copied = await copyText(copy)
-    if (!copied) return false
+    if (!copied || attempt !== latestRef.current) return copied
 
     clearTimeout(timerRef.current)
     setText(text)

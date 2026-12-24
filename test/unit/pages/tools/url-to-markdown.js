@@ -158,4 +158,27 @@ describe('URL to markdown tool', () => {
     const card = page.byLabel(`Load markdown of ${HISTORY[0].settings.url}`)
     expect(page.props(card).onKeyDown).toBeUndefined()
   })
+
+  const refuseSecondCopy = () =>
+    vi.fn().mockResolvedValueOnce().mockRejectedValue(new Error('denied'))
+
+  test('a refused second history copy drops the earlier confirmation', async () => {
+    await mountHistory(refuseSecondCopy())
+    await clickCopy(HISTORY[0])
+    await clickCopy(HISTORY[1])
+    expect(isConfirmed(HISTORY[0])).toBe(false)
+    expect(isConfirmed(HISTORY[1])).toBe(false)
+  })
+
+  test('a refused second copy of the result drops the earlier confirmation', async () => {
+    vi.stubGlobal('navigator', {
+      clipboard: { writeText: refuseSecondCopy() }
+    })
+    page = await mountToolPage(MarkdownPage)
+    await page.type(page.byId('md-url'), 'https://example.com')
+    await page.click(page.button('Convert'))
+    await page.click(page.button('Copy'))
+    await page.click(page.button('Copied'))
+    expect(page.button('Copied')).toBeUndefined()
+  })
 })

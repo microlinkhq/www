@@ -37,3 +37,13 @@ test('confirms nothing when the browser refuses the copy', async () => {
   expect(page.byLabel(COPIED)).toBeUndefined()
   expect(page.byLabel(COPY)).toBeDefined()
 })
+
+test('a refused second copy drops the earlier confirmation', async () => {
+  const writeText = vi
+    .fn()
+    .mockResolvedValueOnce()
+    .mockRejectedValue(new Error('denied'))
+  await copyWith(writeText)
+  await page.click(page.byLabel(COPIED))
+  expect(page.byLabel(COPIED)).toBeUndefined()
+})

@@ -59,7 +59,7 @@ export const ResultActions = ({
       copy: fileUrl,
       text: Tooltip.TEXT.COPIED('URL')
     })
-    if (isWritten && confirmsCopy) markCopied()
+    if (confirmsCopy) markCopied(isWritten)
   }
 
   return (

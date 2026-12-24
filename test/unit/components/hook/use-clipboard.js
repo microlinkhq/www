@@ -95,3 +95,23 @@ test('a second copy keeps its toast up for the full time', async () => {
   await page.wait(500)
   expect(page.text()).not.toContain('Second copied')
 })
+
+test('an older copy that finishes last leaves the newer attempt alone', async () => {
+  const first = deferred()
+  const writeText = vi
+    .fn()
+    .mockReturnValueOnce(first.promise)
+    .mockRejectedValueOnce(new Error('denied'))
+  await mount(writeText)
+  let older
+  await page.run(() => {
+    older = toClipboard({ copy: 'first', text: 'First copied' })
+  })
+  expect(await copy('Second copied')).toBe(false)
+  await page.run(async () => {
+    first.resolve()
+    await older
+  })
+  expect(await older).toBe(true)
+  expect(page.text()).not.toContain('First copied')
+})

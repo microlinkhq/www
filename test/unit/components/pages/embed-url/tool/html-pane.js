@@ -48,3 +48,13 @@ test('a second copy keeps its confirmation for the full time', async () => {
   await page.wait(500)
   expect(page.byLabel(COPIED)).toBeUndefined()
 })
+
+test('a refused second copy drops the earlier confirmation', async () => {
+  const writeText = vi
+    .fn()
+    .mockResolvedValueOnce()
+    .mockRejectedValue(new Error('denied'))
+  await copyWith(writeText)
+  await page.click(page.byLabel(COPIED))
+  expect(page.byLabel(COPIED)).toBeUndefined()
+})

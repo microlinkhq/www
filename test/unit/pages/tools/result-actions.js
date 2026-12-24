@@ -213,6 +213,14 @@ describe.each(TOOLS)('$name result actions', tool => {
     expect(action('Copy URL')).toBeDefined()
   })
 
+  test('a refused second copy drops the earlier confirmation', async () => {
+    await show()
+    await page.click(action('Copy URL'))
+    globalThis.__copy.mockResolvedValue(false)
+    await page.click(action(tool.confirmsCopy ? 'Copied' : 'Copy URL'))
+    expect(action('Copied')).toBeUndefined()
+  })
+
   test('confirms nothing when the browser refuses the copy', async () => {
     globalThis.__copy.mockResolvedValue(false)
     await show()
