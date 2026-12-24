@@ -90,8 +90,7 @@ export const CREDITS = {
       The <GradientText>URL</GradientText> decides the bill.
     </>
   ),
-  caption:
-    'ScraperAPI publishes a credit cost per domain and per flag. The same code pointed at a different host costs 5, 25 or 30 times more, and asking for a rendered page costs 10. A $49 plan is worth 100,000 pages or 1,333, decided per request rather than at checkout.',
+  caption: `ScraperAPI publishes a credit cost per domain and per flag. The same code pointed at a different host costs 5, 25 or 30 times more, and asking for a rendered page costs 10. A $49 plan is worth ${STANDARD_PAGES_LABEL} pages or ${ULTRA_PREMIUM_PAGES_LABEL}, decided per request rather than at checkout.`,
   columns: ['Request', 'Credits', 'Pages for $49'],
   rows: [
     {

@@ -884,7 +884,7 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'Is there a free embed API?',
-    text: `Yes. Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card. Cached responses served from ${CDN_EDGES} Cloudflare edge locations do not count against your monthly limit. For production workloads above the free allowance, ${DEFAULT_PLAN.name} is ${STARTING_PRICE_EUR} a month for ${ENTRY_VOLUME} requests, with higher rate limits and priority support, and bigger plans cover more volume.`,
+    text: `Yes. Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card. Cached responses served from ${CDN_EDGES} Cloudflare edge locations do not count against your monthly limit. For production workloads above the free allowance, ${DEFAULT_PLAN.name} is ${STARTING_PRICE_EUR} a month for ${ENTRY_VOLUME} requests, with no rate limit and priority support, and bigger plans cover more volume.`,
     answer: (
       <>
         <div>
@@ -895,7 +895,7 @@ const TOP_FAQ_ITEMS = [
           monthly limit.
         </div>
         <div>
-          {`For production workloads above the free allowance, ${DEFAULT_PLAN.name} is ${STARTING_PRICE_EUR} a month for ${ENTRY_VOLUME} requests, with higher rate limits and priority support, and `}
+          {`For production workloads above the free allowance, ${DEFAULT_PLAN.name} is ${STARTING_PRICE_EUR} a month for ${ENTRY_VOLUME} requests, with no rate limit and priority support, and `}
           <Link href='/pricing'>bigger plans</Link> cover more volume.
         </div>
       </>

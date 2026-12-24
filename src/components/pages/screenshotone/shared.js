@@ -487,7 +487,6 @@ export const HONESTY = {
       When <GradientText>ScreenshotOne</GradientText> is the better&nbsp;pick.
     </>
   ),
-  caption:
-    'ScreenshotOne costs less at 50,000 screenshots a month, and goes further on GPU, no\u2011code, webhooks, S3 upload, bulk jobs, OpenAI Vision and team\u00a0roles.',
+  caption: `ScreenshotOne costs less at ${COMPETITOR_SCALE_VOLUME_LABEL} screenshots a month, and goes further on GPU, no\u2011code, webhooks, S3 upload, bulk jobs, OpenAI Vision and team\u00a0roles.`,
   items: HONESTY_ITEMS
 }

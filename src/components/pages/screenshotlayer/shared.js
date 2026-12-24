@@ -646,7 +646,6 @@ export const HONESTY = {
       When <GradientText>Screenshotlayer</GradientText> is the better&nbsp;pick.
     </>
   ),
-  caption:
-    'A lower price at 30,000 snapshots, a free plan that never expires, S3 and FTP export, published worker counts, and signed image\u00a0URLs.',
+  caption: `A lower price at ${COMPETITOR_VOLUME_LABEL} snapshots, a free plan that never expires, S3 and FTP export, published worker counts, and signed image\u00a0URLs.`,
   items: HONESTY_ITEMS
 }

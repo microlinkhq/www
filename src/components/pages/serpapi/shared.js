@@ -83,7 +83,7 @@ export const THROUGHPUT = {
     },
     {
       plan: 'SerpApi Starter, $25',
-      cells: ['1,000 searches', '200', '$25.00']
+      cells: [`${formatNumber(STARTER_SEARCHES)} searches`, '200', '$25.00']
     },
     {
       plan: 'SerpApi Developer, $75',
@@ -91,15 +91,19 @@ export const THROUGHPUT = {
     },
     {
       plan: 'SerpApi Production, $150',
-      cells: ['15,000 searches', '3,000', '$10.00']
+      cells: [
+        `${formatNumber(PRODUCTION_SEARCHES)} searches`,
+        '3,000',
+        '$10.00'
+      ]
     },
     {
       plan: 'SerpApi Big Data, $275',
-      cells: ['30,000 searches', '6,000', '$9.17']
+      cells: [`${formatNumber(BIG_DATA_SEARCHES)} searches`, '6,000', '$9.17']
     },
     {
       plan: 'SerpApi Searcher, $725',
-      cells: ['100,000 searches', '20,000', '$7.25']
+      cells: [`${formatNumber(SEARCHER_SEARCHES)} searches`, '20,000', '$7.25']
     },
     ...PLANS.map(plan => ({
       plan: `Microlink ${plan.name}, $${plan.monthlyPrice.USD}`,

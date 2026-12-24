@@ -563,7 +563,8 @@ export const HONESTY = {
       When <GradientText>URL2PNG</GradientText> is the better&nbsp;pick.
     </>
   ),
-  caption:
-    'URL2PNG wins on signed image URLs, cache controls, rendering focus, CDN delivery, dedicated workers, and price at 5,000 and 50,000\u00a0screenshots.',
+  caption: `URL2PNG wins on signed image URLs, cache controls, rendering focus, CDN delivery, dedicated workers, and price at ${formatNumber(
+    ENTRY_VOLUME
+  )} and ${COMPETITOR_VOLUME_LABEL}\u00a0screenshots.`,
   items: HONESTY_ITEMS
 }
