@@ -1,6 +1,7 @@
 import React, { useMemo } from 'react'
 import styled from 'styled-components'
 
+import { parseFacebookWidget } from './facebook-frame'
 import { FRAME_WIDTH_CSS } from './frame-width'
 import { ProviderDocument } from './ProviderDocument'
 import { parseProviderFrame } from './provider-frame'
@@ -34,12 +35,13 @@ const ProviderPlayer = ({ frame, wrapperStyle }) => {
 
 const hasScripts = scripts => Array.isArray(scripts) && scripts.length > 0
 
+const playerOf = (markup, scripts) =>
+  parseFacebookWidget(markup) ??
+  (hasScripts(scripts) ? null : parseProviderFrame(markup))
+
 export const ProviderEmbed = ({ html, scripts, ...props }) => {
   const markup = String(html ?? '')
-  const player = useMemo(
-    () => (hasScripts(scripts) ? null : parseProviderFrame(markup)),
-    [markup, scripts]
-  )
+  const player = useMemo(() => playerOf(markup, scripts), [markup, scripts])
 
   return (
     <EmbedBox {...props}>

@@ -42,7 +42,7 @@ export const FRAME_TITLE = 'Provider embed'
 
 export const FRAME_ALLOW = FRAME_FEATURES.join('; ')
 
-const attributesOf = source => {
+export const attributesOf = source => {
   const pairs = Array.from(
     source.matchAll(ATTRIBUTE),
     ([, name, ...values]) => [

@@ -166,6 +166,62 @@ describe('ProviderEmbed player', () => {
   })
 })
 
+const facebookWidget = (className, href) =>
+  `<div id="fb-root"></div>\n<div class="${className}" data-href="${href}"><blockquote>A clip</blockquote></div>`
+
+const FACEBOOK_SDK = [{ src: 'https://connect.facebook.net/en_US/sdk.js' }]
+
+describe('ProviderEmbed Facebook widget', () => {
+  test.each([
+    ['fb-video', 'video.php', 'false', 'width:100%;aspect-ratio:16 / 9'],
+    ['fb-post', 'post.php', 'true', 'width:100%;max-width:500px;height:600px'],
+    ['extra fb-video', 'video.php', 'false', 'width:100%;aspect-ratio:16 / 9']
+  ])(
+    'draws %s with the plugin player, as its SDK cannot run in a document',
+    (className, path, showText, size) => {
+      const href = 'https://www.facebook.com/page/videos/1?a=1&b=2'
+      const [frame] = framesOf({
+        html: facebookWidget(className, href),
+        scripts: FACEBOOK_SDK
+      })
+      expect(frame.src.replaceAll('&amp;', '&')).toBe(
+        `https://www.facebook.com/plugins/${path}?href=${encodeURIComponent(
+          href
+        )}&show_text=${showText}`
+      )
+      expect(frame.style).toBe(`border:0;${size}`)
+      expect(frame).toMatchObject({
+        title: 'Provider embed',
+        scrolling: 'no',
+        referrerpolicy: 'strict-origin-when-cross-origin'
+      })
+      expect(frame.allow).toContain('encrypted-media')
+      expect(frame).toHaveProperty('allowfullscreen')
+    }
+  )
+
+  test('accepts the bare facebook.com host', () => {
+    const [frame] = framesOf({
+      html: facebookWidget('fb-video', 'https://facebook.com/v/1'),
+      scripts: FACEBOOK_SDK
+    })
+    expect(frame.src).toContain('plugins/video.php')
+  })
+
+  test.each([
+    ['another host', 'fb-video', 'https://evilfacebook.com/v/1'],
+    ['plain http', 'fb-video', 'http://www.facebook.com/v/1'],
+    ['no address', 'fb-video', ''],
+    ['another widget', 'fb-page', 'https://www.facebook.com/page']
+  ])('keeps %s in its own document', (_, className, href) => {
+    const [frame] = framesOf({
+      html: facebookWidget(className, href),
+      scripts: FACEBOOK_SDK
+    })
+    expect(frame.src.startsWith(DOCUMENT_PREFIX)).toBe(true)
+  })
+})
+
 describe('ProviderEmbed document', () => {
   test.each([
     ['a widget', WIDGET],
