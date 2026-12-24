@@ -308,6 +308,8 @@ const TOOLS = [
       margin: '10px',
       width: '',
       height: '',
+      pageFrom: '',
+      pageTo: '',
       adblock: true,
       cache: true,
       waitForLoad: false
@@ -320,6 +322,8 @@ const TOOLS = [
       margin: '1cm',
       width: '640px',
       height: '480px',
+      pageFrom: '2',
+      pageTo: '3',
       adblock: false,
       cache: false,
       waitForLoad: true
@@ -331,7 +335,8 @@ const TOOLS = [
         scale: 1,
         margin: '1cm',
         width: '640px',
-        height: '480px'
+        height: '480px',
+        pageRanges: '2-3'
       },
       adblock: false,
       force: true,
@@ -348,6 +353,8 @@ const TOOLS = [
       margin: '10px',
       width: '',
       height: '',
+      pageFrom: '',
+      pageTo: '',
       adblock: true,
       cache: true,
       waitForLoad: false

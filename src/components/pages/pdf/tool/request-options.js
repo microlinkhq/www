@@ -28,13 +28,13 @@ const getPdfOptions = options => {
   return pdfOpts
 }
 
-export const getRequestOptions = (options, { prerender } = {}) => ({
+export const getRequestOptions = options => ({
   meta: false,
   pdf: getPdfOptions(options),
   screenshot: true,
   adblock: options.adblock,
   force: !options.cache,
-  ...(prerender && { prerender }),
+  prerender: true,
   mediaType: options.mediaType,
   ...(options.waitForLoad && { waitForTimeout: FULL_LOAD_TIMEOUT_MS })
 })

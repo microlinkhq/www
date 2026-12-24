@@ -11,7 +11,7 @@ import { getRequestOptions } from './request-options'
 export const PDF_CAPTURE = {
   historyKey: 'pdf-history',
   initialOptions: { url: '', ...DEFAULT_PDF_OPTIONS },
-  getRequestOptions: options => getRequestOptions(options, { prerender: true }),
+  getRequestOptions,
   getAssets: getPdfAssets,
   toSettings,
   fromSettings,

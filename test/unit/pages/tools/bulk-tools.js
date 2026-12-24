@@ -106,6 +106,7 @@ const TOOLS = [
       screenshot: true,
       adblock: true,
       force: false,
+      prerender: true,
       mediaType: 'screen'
     },
     settings: {
@@ -116,6 +117,8 @@ const TOOLS = [
       margin: '10px',
       width: '',
       height: '',
+      pageFrom: '',
+      pageTo: '',
       adblock: true,
       cache: true,
       waitForLoad: false
@@ -501,10 +504,40 @@ describe('reopened entries', () => {
           screenshot: true,
           adblock: true,
           force: true,
+          prerender: true,
           mediaType: 'screen'
         }
       ]
     ])
     expect(page.text()).toContain('No PDF returned')
+  })
+
+  test('a PDF keeps its page range for the next batch', async () => {
+    const pageRanges = () =>
+      globalThis.__request.mock.calls.map(([, { pdf }]) => pdf.pageRanges)
+    globalThis.__request.mockResolvedValue({
+      status: 'success',
+      data: { pdf: { url: 'https://cdn.example/a.pdf' } },
+      response: { headers: {} }
+    })
+    vi.stubGlobal('__downloadZip', vi.fn())
+    seed('pdf-history/bulk', [
+      {
+        id: 'a',
+        createdAt: Date.now(),
+        pdf: { url: 'https://cdn.example/a.pdf' },
+        settings: { url: 'https://a.example', pageFrom: '2', pageTo: '3' }
+      }
+    ])
+    page = await mountToolPage(BulkPdfPage)
+    await page.type(page.byId('pdf-urls'), 'https://b.example')
+    await open('PDF', 'a')
+    await page.click(page.button('Generate'))
+    expect(storage.read('pdf-history/bulk')[0].settings).toMatchObject({
+      url: 'https://b.example',
+      pageFrom: '2',
+      pageTo: '3'
+    })
+    expect(pageRanges()).toEqual(['2-3'])
   })
 })
