@@ -107,6 +107,7 @@ describe('buildUserAgents', () => {
         tags: ['ai-crawler'],
         instances: ['TaggedTrainer/1.0', 'TaggedTrainer/2.0', '2tagged/1.0']
       },
+      { tags: ['seo', 'ai-user-fetch'], instances: ['TaggedFetcher/1.0'] },
       { tags: ['seo'], instances: ['SeoCrawler/1.0'] }
     ]
     vi.stubGlobal('fetch', async url => ({
@@ -118,7 +119,7 @@ describe('buildUserAgents', () => {
 
     const { ai, crawler } = await buildUserAgents()
 
-    const agents = [...vendorBots, 'taggedtrainer']
+    const agents = [...vendorBots, 'taggedtrainer', 'taggedfetcher']
     expect(ai).toEqual(expect.arrayContaining(agents))
     expect(crawler).toEqual(
       expect.arrayContaining(['examplecrawler', 'seocrawler'])

@@ -78,7 +78,7 @@ const SOURCES = [
     'https://raw.githubusercontent.com/monperrus/crawler-user-agents/refs/heads/master/crawler-user-agents.json',
     text => {
       const items = JSON.parse(text)
-      const isTaggedAI = item => item.tags?.includes('ai-crawler')
+      const isTaggedAI = item => item.tags?.some(tag => tag.startsWith('ai-'))
       const instancesOf = items => items.flatMap(item => item.instances)
 
       return {
@@ -96,7 +96,7 @@ const SOURCES = [
   return acc
 }, {})
 
-const isValidCrawler = crawler => {
+const isValidBotName = crawler => {
   if (!crawler) return false
   if (/^[0-9]/.test(crawler)) return false
   if (crawler.includes('(') || crawler.includes(')')) return false
@@ -131,7 +131,7 @@ const buildAI = async () => {
 
   const taggedAI = await SOURCES.crawlerAgents().then(({ ai }) => ai)
 
-  return result.concat(taggedAI.map(extractBotName).filter(isValidCrawler))
+  return result.concat(taggedAI.map(extractBotName).filter(isValidBotName))
 }
 
 const AI_AGENT_MARKERS = [
@@ -165,7 +165,7 @@ const buildCrawler = async ai => {
   ).reduce((acc, crawlerAgent) => {
     const crawler = extractBotName(crawlerAgent)
     if (
-      isValidCrawler(crawler) &&
+      isValidBotName(crawler) &&
       !ai.includes(crawler) &&
       !acc.includes(crawler)
     ) {
@@ -178,7 +178,7 @@ const buildCrawler = async ai => {
     crawlerAgent => {
       const crawler = extractBotName(crawlerAgent)
       if (
-        isValidCrawler(crawler) &&
+        isValidBotName(crawler) &&
         !ai.includes(crawler) &&
         !result.includes(crawler)
       ) {
@@ -192,7 +192,7 @@ const buildCrawler = async ai => {
     .map(bot => bot.userAgentPatterns)
     .flat()
     .map(bot => extractBotName(bot.toLowerCase().replace(/\/$/, '')))
-    .filter(crawler => isValidCrawler(crawler))
+    .filter(crawler => isValidBotName(crawler))
     .forEach(crawler => {
       if (!ai.includes(crawler) && !result.includes(crawler)) {
         result.push(crawler)

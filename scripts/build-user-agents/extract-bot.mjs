@@ -1,4 +1,6 @@
 const EXCLUDED_PRODUCTS = new Set([
+  'the',
+
   // Browsers / engines
   'mozilla',
   'applewebkit',
@@ -18,10 +20,7 @@ const EXCLUDED_PRODUCTS = new Set([
   'android',
   'iphone',
   'ipad',
-  'macintosh',
-
-  // Words that are not names
-  'the'
+  'macintosh'
 ])
 
 // Clean up bot name by removing trailing punctuation
