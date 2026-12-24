@@ -1,8 +1,10 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, test } from 'vitest'
-import { loadGatsbyMdxCompiler } from '../../utils/gatsby-mdx'
+import { FRONTMATTER, loadGatsbyMdxCompiler } from '../../utils/gatsby-mdx'
 import { SRC, relative } from '../../utils/jsx-source'
+
+const COMPILE_ALL_TIMEOUT_MS = 30_000
 
 const MISSING_REFERENCE = /_missingMdxReference\("([^"]+)"/g
 
@@ -29,7 +31,7 @@ const contentFiles = () =>
     .map(file => path.join(SRC, file))
 
 const undefinedComponents = async (compile, source, provided) => {
-  const body = source.replace(/^---\n[\s\S]*?\n---\n/, '')
+  const body = source.replace(FRONTMATTER, '')
   const compiled = String(
     await compile(body, { providerImportSource: '@mdx-js/react' })
   )
@@ -63,18 +65,22 @@ describe('markdown components', () => {
     )
   })
 
-  test('every component in a content file is imported or provided', async () => {
-    const { compile } = await loadGatsbyMdxCompiler()
-    const provided = providedComponents()
+  test(
+    'every component in a content file is imported or provided',
+    async () => {
+      const { compile } = await loadGatsbyMdxCompiler()
+      const provided = providedComponents()
 
-    const offences = await Promise.all(
-      contentFiles().map(async file => {
-        const source = fs.readFileSync(file, 'utf8')
-        const names = await undefinedComponents(compile, source, provided)
-        return names.map(name => `${relative(file)} <${name}>`)
-      })
-    )
+      const offences = await Promise.all(
+        contentFiles().map(async file => {
+          const source = fs.readFileSync(file, 'utf8')
+          const names = await undefinedComponents(compile, source, provided)
+          return names.map(name => `${relative(file)} <${name}>`)
+        })
+      )
 
-    expect(offences.flat()).toEqual([])
-  }, 30_000)
+      expect(offences.flat()).toEqual([])
+    },
+    COMPILE_ALL_TIMEOUT_MS
+  )
 })

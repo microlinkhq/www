@@ -4,13 +4,12 @@ import { visit } from 'unist-util-visit'
 import { expect, test } from 'vitest'
 
 import mdxOptions from '../../../src/plugins/mdx-options'
-import { loadGatsbyMdxCompiler } from '../../utils/gatsby-mdx'
+import { FRONTMATTER, loadGatsbyMdxCompiler } from '../../utils/gatsby-mdx'
 import { skippedHeadings } from '../../utils/headings'
 
 const SRC = path.join(process.cwd(), 'src')
 const DOCS = path.join(SRC, 'content/docs')
 
-const FRONTMATTER = /^---\n[\s\S]*?\n---\n/
 const MARKDOWN_IMPORT = /^import (\w+) from '([^']+\.md)'$/gm
 const HEADING_COMPONENT = /^H([1-6])$/
 
