@@ -22,6 +22,8 @@ export const formatPrice = (prices, currencyCode) => {
 
 export const PLAN_CARD_MAX_WIDTH = '380px'
 
+const PLAN_LIST_FONT_SIZE = [1, 1, '17px', '17px']
+
 export const PricingCard = styled(Flex)`
   ${theme({
     flexDirection: 'column',
@@ -64,7 +66,7 @@ export const PlanCheck = ({ children }) => (
       icon={CheckIcon}
       size='16px'
     />
-    <Text as='span' css={theme({ fontSize: [1, 1, '17px', '17px'] })}>
+    <Text as='span' css={theme({ fontSize: PLAN_LIST_FONT_SIZE })}>
       {children}
     </Text>
   </Flex>
@@ -141,7 +143,7 @@ export const PlanListLead = ({ children }) => (
   <Text
     css={theme({
       pt: [3, 3, 4, 4],
-      fontSize: [1, 1, '17px', '17px'],
+      fontSize: PLAN_LIST_FONT_SIZE,
       color: 'black60'
     })}
   >
