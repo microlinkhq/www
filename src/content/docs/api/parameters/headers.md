@@ -40,4 +40,4 @@ That keeps the credential out of the URL. It does not make the response private:
 
 Add a [cacheKey](/docs/api/parameters/cacheKey) that is hard to guess to [give each user a separate cache entry](/docs/guides/common/private-pages#give-each-user-a-separate-cache-entry).
 
-When the browser renders the page, the images, scripts and API calls it makes to any other origin, its own subdomains included, do not get `authorization` or custom headers such as `x-session-token`. Headers that describe the browser, such as `accept-language`, `user-agent` and `referer`, go with every request. Any other header counts as custom, even one that holds no secret.
+When the browser renders the page, the images, scripts and API calls it makes to any other origin, its own subdomains included, do not get `authorization` or custom headers such as `x-session-token`. A forwarded `cookie` stays on the host of the `url`. Headers such as `accept-language`, `user-agent` and `referer` go with every request, but a header of your own does not, even when it holds no secret.
