@@ -48,9 +48,9 @@ export const getFaqQuestions = () => {
           <div>
             You simply make a REST API call and receive a structured JSON
             payload or a{' '}
-            <Link href='/docs/guides/pdf/embedding'>PDF document directly</Link>{' '}
-            a simple way to convert any public URL to PDF without maintaining{' '}
-            <Link href='https://pptr.dev/'>Puppeteer</Link> or{' '}
+            <Link href='/docs/guides/pdf/embedding'>PDF document directly</Link>
+            . It is a simple way to convert any public URL to PDF without
+            maintaining <Link href='https://pptr.dev/'>Puppeteer</Link> or{' '}
             <Link href='https://playwright.dev/'>Playwright</Link> on your own
             servers.
           </div>

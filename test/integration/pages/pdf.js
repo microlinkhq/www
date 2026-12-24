@@ -62,7 +62,7 @@ describe('pdf page', () => {
       'The PDF API for apps and AI agents. Any public URL, rendered in a real browser, returned as a print-ready PDF.'
     )
     expect(read(`${SECTIONS}/playground.js`)).toContain(
-      'Our interactive website to PDF tool lets you test the PDF API instantly paste any public URL, configure options, and download the result in real time.'
+      'Our interactive website to PDF tool lets you test the PDF API instantly: paste any public URL, configure options, and download the result in real time.'
     )
     expect(filesSaying(/(turns|paste|convert) any URL/i)).toEqual([])
     expect(filesSaying(/any web content/i)).toEqual([])
