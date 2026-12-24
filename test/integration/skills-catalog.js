@@ -13,10 +13,15 @@ const SKILLS_PATH = path.join(process.cwd(), 'data/skills.json')
 const hasSkillsData = fs.existsSync(SKILLS_PATH)
 
 const categoryIds = SKILL_CATEGORIES.map(category => category.id)
-const slugs = generatedList({
+const SKILLS_SNAPSHOT = 'test/utils/fixtures/skill-slugs.json'
+const {
+  names: slugs,
+  source,
+  dropped
+} = generatedList({
   data: 'data/skills.json',
   key: 'slug',
-  snapshot: 'test/utils/fixtures/skill-slugs.json'
+  snapshot: SKILLS_SNAPSHOT
 })
 
 describe('skills taxonomy is explicit', () => {
@@ -40,7 +45,11 @@ describe('skills taxonomy is explicit', () => {
       slug => !slugs.includes(slug)
     )
 
-    expect(stale).toEqual([])
+    expect(stale, `not listed in ${source}`).toEqual([])
+  })
+
+  test.skipIf(!dropped)('the committed skill list is not stale', () => {
+    expect(dropped, `remove these from ${SKILLS_SNAPSHOT}`).toEqual([])
   })
 
   test('every assignment points at a real category', () => {
@@ -93,6 +102,9 @@ describe('skills directory order', () => {
     const { PRODUCT_SKILLS } = await import(
       '../../src/helpers/product-skills.js'
     )
-    expect(PRODUCT_SKILLS.filter(name => !slugs.includes(name))).toEqual([])
+    expect(
+      PRODUCT_SKILLS.filter(name => !slugs.includes(name)),
+      `not listed in ${source}`
+    ).toEqual([])
   })
 })

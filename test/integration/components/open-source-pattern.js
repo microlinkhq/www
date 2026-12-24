@@ -3,13 +3,13 @@ import { describe, expect, test } from 'vitest'
 import { generatedList } from '../../utils/generated-list'
 import { read } from '../../utils/read-source'
 
-const OSS_NAMES = new Set(
-  generatedList({
-    data: 'data/oss.json',
-    key: 'name',
-    snapshot: 'test/utils/fixtures/oss-names.json'
-  })
-)
+const OSS_SNAPSHOT = 'test/utils/fixtures/oss-names.json'
+const oss = generatedList({
+  data: 'data/oss.json',
+  key: 'name',
+  snapshot: OSS_SNAPSHOT
+})
+const OSS_NAMES = new Set(oss.names)
 
 const PAGES = [
   'src/pages/api.js',
@@ -56,18 +56,22 @@ describe('OpenSource pattern', () => {
     expect(repoSlugs(read(HOME_SECTION)).length).toBeGreaterThanOrEqual(3)
   })
 
-  test('every repo slug exists in data/oss.json', () => {
+  test('every repo slug on a page exists', () => {
     const slugs = new Set(
       PAGES.flatMap(page => repoSlugs(read(page))).concat(
         repoSlugs(read(HOME_SECTION))
       )
     )
     for (const slug of slugs) {
-      expect(OSS_NAMES.has(slug), `${slug} missing from data/oss.json`).toBe(
+      expect(OSS_NAMES.has(slug), `${slug} missing from ${oss.source}`).toBe(
         true
       )
     }
     expect(Math.floor(OSS_NAMES.size / 10) * 10).toBeGreaterThanOrEqual(50)
+  })
+
+  test.skipIf(!oss.dropped)('the committed repo list is not stale', () => {
+    expect(oss.dropped, `remove these from ${OSS_SNAPSHOT}`).toEqual([])
   })
 
   test.each(PAGES)('%s does not re-declare the pattern locally', page => {
