@@ -79,7 +79,7 @@ const SOURCES = [
     text => {
       const items = JSON.parse(text)
       const isTaggedAI = item => item.tags?.some(tag => tag.startsWith('ai-'))
-      const instancesOf = items => items.flatMap(item => item.instances)
+      const instancesOf = entries => entries.flatMap(entry => entry.instances)
 
       return {
         ai: instancesOf(items.filter(isTaggedAI)),

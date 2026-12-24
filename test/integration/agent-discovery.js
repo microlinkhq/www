@@ -168,13 +168,13 @@ describe('MCP server card (SEP-2127)', () => {
       /^application\/mcp-server-card\+json/
     )
     expect(served).toMatchObject({
+      'access-control-allow-origin': '*',
+      'cross-origin-resource-policy': 'cross-origin',
       'access-control-allow-methods': 'GET',
       'access-control-allow-headers': 'Content-Type, If-None-Match',
       'access-control-expose-headers': 'ETag',
       'cache-control': 'public, max-age=3600'
     })
-    expect(served['access-control-allow-origin']).toBe('*')
-    expect(served['cross-origin-resource-policy']).toBe('cross-origin')
   })
 })
 
