@@ -65,7 +65,10 @@ module.exports = {
       options: {
         name: 'data',
         path: path.join(__dirname, 'data'),
-        ignore: ['**/skills-repo/**', '**/skills-content/**']
+        ignore: [
+          path.join(__dirname, 'data/skills-repo/**'),
+          path.join(__dirname, 'data/skills-content/**')
+        ]
       }
     },
     !isDev && {
