@@ -5,7 +5,8 @@ import { SRC, lineAt, relative } from '../utils/jsx-source'
 
 const SHARED_SIGNUP_CODE = [
   'src/helpers/dashboard-url.js',
-  'src/components/hook/use-dashboard-href.js'
+  'src/components/hook/use-dashboard-href.js',
+  'src/components/patterns/SignupLink/index.js'
 ]
 
 const NON_LINKING_TYPES = ['.scss']
@@ -16,7 +17,7 @@ const PATH = '$' + '{SIGNUP_PATH}'
 const URL_BUILDER = /\b(?:signupUrl|dashboardUrl)\b/g
 
 const HAND_BUILT_SIGNUP =
-  /dashboard\.microlink\.io\/signup|DASHBOARD_URL\b[\s}+$'"`{]*(?:\/signup|SIGNUP_PATH)|new URL\(\s*(?:SIGNUP_PATH|['"`]\/signup)/g
+  /dashboard\.microlink\.io\/signup|\bSIGNUP_PATH\b|['"`}]\/signup\b/g
 
 const JSX_SIGNUP_ATTRIBUTE =
   /\b(?:href|to)\s*=\s*\{?\s*['"`](?:https?:)?\/\/dashboard\.microlink\.io\/signup/g
@@ -39,7 +40,7 @@ const srcFiles = () =>
 
 const sourceFiles = () => [
   ...srcFiles(),
-  ...fs.readdirSync(process.cwd()).filter(file => /^gatsby-.*\.js$/.test(file))
+  ...fs.readdirSync(process.cwd()).filter(file => /^gatsby-/.test(file))
 ]
 
 const offencesIn = (file, src) =>
@@ -62,6 +63,8 @@ describe('sign-up links', () => {
     ['page.js', `\`${BASE}${PATH}\``],
     ['page.js', "new URL('/signup', base)"],
     ['page.js', 'new URL(SIGNUP_PATH, base)'],
+    ['page.js', 'new URL("/signup?cta=a", base)'],
+    ['page.js', 'DASHBOARD_URL.concat(`/signup`)'],
     ['page.jsx', 'signupUrl()'],
     ['page.ts', 'signupUrl()'],
     ['page.tsx', 'signupUrl()'],

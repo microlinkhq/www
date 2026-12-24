@@ -1,17 +1,24 @@
+import fs from 'node:fs'
 import path from 'node:path'
 import { describe, expect, test } from 'vitest'
 import {
   PATHS_WITHOUT_PRODUCT,
   productFromPath
 } from '../../src/helpers/dashboard-url'
-import { SRC, walk } from '../utils/jsx-source'
+import { SRC } from '../utils/jsx-source'
 
 const PAGES = path.join(SRC, 'pages')
 
 const pagePath = file =>
-  `/${path.relative(PAGES, file)}`.replace(/(\/index)?\.[jt]sx?$/, '')
+  `/${path.relative(PAGES, file)}`.replace(/(\/index)?\.\w+$/, '')
 
-const toolPagePaths = walk(path.join(PAGES, 'tools')).map(pagePath)
+const toolPagePaths = fs
+  .readdirSync(path.join(PAGES, 'tools'), {
+    recursive: true,
+    withFileTypes: true
+  })
+  .filter(entry => entry.isFile())
+  .map(entry => pagePath(path.join(entry.parentPath, entry.name)))
 
 const undecidedPages = (pages, withoutProduct) =>
   pages.filter(page => !productFromPath(page) && !withoutProduct.includes(page))
@@ -22,7 +29,7 @@ const staleEntries = (withoutProduct, pages) =>
 describe('tool page products', () => {
   test('a page file maps to its route', () => {
     expect(pagePath(path.join(PAGES, 'tools/a/index.js'))).toBe('/tools/a')
-    expect(pagePath(path.join(PAGES, 'tools/b.tsx'))).toBe('/tools/b')
+    expect(pagePath(path.join(PAGES, 'tools/b.mdx'))).toBe('/tools/b')
   })
 
   test('reports a page with no product and no listing', () => {

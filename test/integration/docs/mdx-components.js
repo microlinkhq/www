@@ -4,7 +4,7 @@ import { describe, expect, test } from 'vitest'
 import { loadGatsbyMdxCompiler } from '../../utils/gatsby-mdx'
 import { SRC, relative } from '../../utils/jsx-source'
 
-const MISSING_REFERENCE = /_missingMdxReference\("([^"]+)", (?:true|false)/g
+const MISSING_REFERENCE = /_missingMdxReference\("([^"]+)"/g
 
 const PROVIDER_MAP = /const ScopedComponents = \{([^}]*)\}/
 
@@ -44,6 +44,13 @@ describe('markdown components', () => {
     const source = "<Link href='/a'>a</Link> <H2>b</H2>"
 
     expect(await undefinedComponents(compile, source, ['H2'])).toEqual(['Link'])
+  })
+
+  test('frontmatter is not read as content', async () => {
+    const { compile } = await loadGatsbyMdxCompiler()
+    const source = "---\ntitle: '<Foo />'\n---\n\ntext"
+
+    expect(await undefinedComponents(compile, source, [])).toEqual([])
   })
 
   test('markdown and MDX files are checked', () => {
