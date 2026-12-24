@@ -13,7 +13,6 @@ const TICK_ROW_HEIGHT = '20px'
 const SliderTrack = styled(Box)`
   ${theme({
     position: 'relative',
-    width: '100%',
     height: TRACK_HEIGHT,
     borderRadius: '999px',
     background: 'black10',
