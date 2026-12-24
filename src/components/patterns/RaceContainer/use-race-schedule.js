@@ -165,8 +165,8 @@ export const useRaceSchedule = ({
       clearTimeout(modeTimerRef.current)
       modeTimerRef.current = null
     }
-    setTimeout(() => announce(stepRef.current, playNextStep), 0)
-  }, [announce, playNextStep])
+    schedule(() => announce(stepRef.current, playNextStep), 0)
+  }, [clearPending, schedule, announce, playNextStep])
 
   const startIntro = useCallback(() => {
     if (hasAutoStarted.current) return
@@ -184,10 +184,10 @@ export const useRaceSchedule = ({
         clearInterval(introTimerRef.current)
         introTimerRef.current = null
         setIntroHighlight(lastIndex + 1)
-        setTimeout(() => startRace(), 1000)
+        schedule(startRace, 1000)
       }
     }, INTRO_DELAY_PER_LANE)
-  }, [startRace])
+  }, [schedule, startRace])
 
   const replay = useCallback(() => {
     if (phase === 'racing') return
@@ -196,9 +196,10 @@ export const useRaceSchedule = ({
 
   useEffect(() => {
     return () => {
-      if (introTimerRef.current) clearInterval(introTimerRef.current)
+      clearInterval(introTimerRef.current)
+      clearPending()
     }
-  }, [])
+  }, [clearPending])
 
   return { jumpToStep, startIntro, replay }
 }

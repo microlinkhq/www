@@ -85,6 +85,7 @@ const onView = (node, fn, opts) => {
     }
   )
   observer.observe(node)
+  return () => observer.disconnect()
 }
 
 const withBaseLink = Component => {
@@ -151,7 +152,7 @@ export const withLink = Component => {
         } catch {
           return
         }
-        onView(node, isBeingIntersecting =>
+        return onView(node, isBeingIntersecting =>
           setIsIntersecting(isBeingIntersecting)
         )
       }
