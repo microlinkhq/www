@@ -96,9 +96,13 @@ describe('React in scope', () => {
     expect(() => lacksReact('export const a = <b', 'a.js')).toThrow('a.js: ')
   })
 
-  test('looks at the root Gatsby files as well as src', () => {
+  test('looks at src and the root Gatsby files', () => {
     expect(siteFiles().map(relative)).toEqual(
-      expect.arrayContaining(['gatsby-ssr.js', 'gatsby-browser.js'])
+      expect.arrayContaining([
+        'gatsby-ssr.js',
+        'gatsby-browser.js',
+        'src/components/pages/embed-url/tool/highlighted-html.js'
+      ])
     )
   })
 
