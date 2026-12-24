@@ -19,7 +19,6 @@ import {
   getEditorHeight
 } from './interactive/editor-state'
 import { useExecuteRequest } from './interactive/use-execute-request'
-import { useSnippetCode } from './interactive/use-snippet-code'
 import { showResponseFade, useCurrentViewText } from './interactive/hooks'
 
 const DEFAULT_VIEW = 'code'
@@ -52,8 +51,7 @@ function MultiCodeEditorInteractive ({
     getDefaultLanguage(availableLanguages)
   )
 
-  const snippet = codeSnippets[language] || ''
-  const code = useSnippetCode({ url, snippet })
+  const code = codeSnippets[language] || ''
   const initialResponseData = defaultResponseData ?? null
   const [responseData, setResponseData] = useState(initialResponseData)
   const [isLoading, setIsLoading] = useState(false)

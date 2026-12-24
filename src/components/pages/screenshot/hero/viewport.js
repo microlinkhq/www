@@ -7,7 +7,7 @@ import { BrowserDetails } from 'components/patterns/BrowserToolbar/BrowserDetail
 import { useErrorModalFocus } from 'components/hook/use-error-modal-focus'
 import { clearLoadingForAwaitedAsset } from 'components/hook/clear-loading-for-awaited-asset'
 import { SavedLabel } from 'components/patterns/SavedLabel'
-import { LoadingOverlay } from '../loading-overlay'
+import { LoadingOverlay } from 'components/patterns/LoadingOverlay'
 
 const VIEWPORT_IMAGE = {
   position: 'absolute',
@@ -112,7 +112,9 @@ export const Viewport = ({
         />
       </ImageScroller>
       {isSaved && <SavedLabel />}
-      {isLoading && <LoadingOverlay dim={hasImageRef.current} />}
+      {isLoading && (
+        <LoadingOverlay dim={hasImageRef.current} label='Loading screenshot' />
+      )}
       <BrowserDetails
         {...details}
         headers={nerdStats?.stats}

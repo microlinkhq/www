@@ -4,7 +4,6 @@ import Caps from 'components/elements/Caps'
 import Text from 'components/elements/Text'
 import Label from 'components/elements/Label'
 import Caption from 'components/patterns/Caption/Caption'
-import Legend from 'components/patterns/Legend/Legend'
 import { Story } from 'story'
 import { theme } from 'theme'
 
@@ -23,13 +22,6 @@ export default () => (
     Fast, scalable, and reliable browser automation built for businesses and
     developers.
   </Caption>
-)`
-
-const codeLegend = `
-import Legend from 'components/patterns/Legend/Legend'
-
-export default () => (
-  <Legend sup='screenshot' title='Turn websites into screenshots' />
 )`
 
 const codeLabel = `
@@ -68,9 +60,6 @@ export const Default = () => (
         Fast, scalable, and reliable browser automation built for businesses and
         developers.
       </Caption>
-    </Story>
-    <Story name='Legend' code={codeLegend}>
-      <Legend sup='screenshot' title='Turn websites into screenshots' />
     </Story>
     <Story name='Text' code={codeText}>
       <Text>Make your content attractive, engaging better your links.</Text>

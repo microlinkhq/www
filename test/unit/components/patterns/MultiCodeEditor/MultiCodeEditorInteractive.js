@@ -137,6 +137,25 @@ describe('the view a reader picked', () => {
     expect(toolbars()).toHaveLength(1)
   })
 
+  test('shows the code of the example it is on', async () => {
+    const insideEditor = node =>
+      node !== null &&
+      (node.attributes?.role === 'application' || insideEditor(node.parentNode))
+    const code = () => {
+      const blocks = page.all(
+        node => node.nodeName === 'CODE' && insideEditor(node)
+      )
+      expect(blocks).toHaveLength(1)
+      return blocks[0].textContent
+    }
+    page = await mount(editor('https://example.com'))
+    expect(code()).toContain('https://example.com')
+
+    await page.rerender(editor('https://example.org'))
+    expect(code()).toContain('https://example.org')
+    expect(code()).not.toContain('https://example.com')
+  })
+
   test('returns to the code when the language changes elsewhere', async () => {
     page = await mount(
       <>
