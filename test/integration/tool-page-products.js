@@ -8,24 +8,44 @@ import { SRC, walk } from '../utils/jsx-source'
 
 const PAGES = path.join(SRC, 'pages')
 
-const toolPagePaths = walk(path.join(PAGES, 'tools')).map(file =>
+const pagePath = file =>
   `/${path.relative(PAGES, file)}`.replace(/(\/index)?\.[jt]sx?$/, '')
-)
+
+const toolPagePaths = walk(path.join(PAGES, 'tools')).map(pagePath)
+
+const undecidedPages = (pages, withoutProduct) =>
+  pages.filter(page => !productFromPath(page) && !withoutProduct.includes(page))
+
+const staleEntries = (withoutProduct, pages) =>
+  withoutProduct.filter(page => !pages.includes(page) || productFromPath(page))
 
 describe('tool page products', () => {
-  test('every tool page has a product or is listed as having none', () => {
-    const undecided = toolPagePaths.filter(
-      page => !productFromPath(page) && !PATHS_WITHOUT_PRODUCT.includes(page)
-    )
+  test('a page file maps to its route', () => {
+    expect(pagePath(path.join(PAGES, 'tools/a/index.js'))).toBe('/tools/a')
+    expect(pagePath(path.join(PAGES, 'tools/b.tsx'))).toBe('/tools/b')
+  })
 
-    expect(undecided).toEqual([])
+  test('reports a page with no product and no listing', () => {
+    const pages = ['/tools/website-to-pdf', '/tools/listed', '/tools/new']
+
+    expect(undecidedPages(pages, ['/tools/listed'])).toEqual(['/tools/new'])
+  })
+
+  test('reports a listing with no page or with a product', () => {
+    const pages = ['/tools/website-to-pdf', '/tools/sitemap']
+    const listed = ['/tools/gone', ...pages]
+
+    expect(staleEntries(listed, pages)).toEqual([
+      '/tools/gone',
+      '/tools/website-to-pdf'
+    ])
+  })
+
+  test('every tool page has a product or is listed as having none', () => {
+    expect(undecidedPages(toolPagePaths, PATHS_WITHOUT_PRODUCT)).toEqual([])
   })
 
   test('a path listed as having no product is a tool page without one', () => {
-    const stale = PATHS_WITHOUT_PRODUCT.filter(
-      page => !toolPagePaths.includes(page) || productFromPath(page)
-    )
-
-    expect(stale).toEqual([])
+    expect(staleEntries(PATHS_WITHOUT_PRODUCT, toolPagePaths)).toEqual([])
   })
 })
