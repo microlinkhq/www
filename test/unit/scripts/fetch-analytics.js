@@ -149,3 +149,24 @@ describe('parseCdnEdges', () => {
     )
   })
 })
+
+describe('a response without a previous month', () => {
+  it('fails the fetch instead of saving a row with no bytes', async () => {
+    const fetchMock = vi
+      .spyOn(globalThis, 'fetch')
+      .mockImplementation(async () => ({
+        text: async () => '337 cities … 13,000 regions',
+        json: async () => ({
+          byMonth: { current: { reqs: 1 } },
+          byDay: daysOf(31, () => 2)
+        })
+      }))
+    try {
+      await expect(
+        collectAnalytics(new Date('2026-12-24T10:00:00Z'))
+      ).rejects.toThrow('ANALYTICS_MONTH_MISSING')
+    } finally {
+      fetchMock.mockRestore()
+    }
+  })
+})

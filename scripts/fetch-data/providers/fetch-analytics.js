@@ -54,8 +54,10 @@ const fetchAnalytics = async (now = new Date()) => {
   const res = await fetch(ANALYTICS_URL)
   const data = await res.json()
   const lastMonth = Object.keys(data.byMonth)[1]
+  const month = data.byMonth[lastMonth]
+  if (month === undefined) throw new Error('ANALYTICS_MONTH_MISSING')
   return {
-    ...data.byMonth[lastMonth],
+    ...month,
     reqs: sumCompleteDays(data.byDay, utcDay(now))
   }
 }
