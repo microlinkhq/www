@@ -25,15 +25,13 @@ import {
   planCardId
 } from './shared'
 
-const PAID_PLAN_CARD_ID = 'paid'
-
 const PaidPlanCard = ({ plans, nameAs }) => {
   const [currency] = useCurrencyContext()
   const [selectedId, setSelectedId] = useState()
   const plan = plans.find(({ id }) => id === selectedId) ?? plans[0]
 
   return (
-    <FeaturedPricingCard id={planCardId(PAID_PLAN_CARD_ID)}>
+    <FeaturedPricingCard id={planCardId('paid')}>
       <PlanName as={nameAs}>{plan.name}</PlanName>
       <PlanTagline>For production workloads.</PlanTagline>
       <Box css={theme({ pt: [3, 3, 4, 4] })}>

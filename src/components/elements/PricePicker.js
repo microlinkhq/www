@@ -136,7 +136,7 @@ const PricePicker = ({ plans, value, onChange }) => {
   const index = plans.indexOf(value)
 
   return (
-    <Box css={theme({ width: '100%' })}>
+    <Box>
       <Flex
         css={theme({
           alignItems: 'baseline',
