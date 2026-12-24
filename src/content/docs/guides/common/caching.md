@@ -82,6 +82,8 @@ https://pro.microlink.io?url=https://example.com&screenshot=true&cacheKey=varian
 
 This is useful when you need distinct cached copies of the same request, for example A/B testing screenshots, serving different audiences from the same URL, or namespacing cache entries per tenant.
 
+When the request forwards a cookie or a token, the value must also be hard to guess. See how to <Link href='/docs/guides/common/private-pages#give-each-user-a-separate-cache-entry' children='give each user a separate cache entry' />.
+
 See the <Link href='/docs/api/parameters/cacheKey' children='cacheKey reference' /> for the full definition.
 
 ## Bypassing the cache

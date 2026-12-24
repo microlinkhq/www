@@ -28,15 +28,17 @@ export const CONTENT = {
       {
         label: '1 · Forward a session cookie with the SDK',
         sdk: `const { url } = await microlink.screenshot('https://app.example.com/dashboard', {
+  cacheKey: userCacheKey(userId),
   headers: {
     'x-api-header-cookie': \`session=\${process.env.SESSION_COOKIE}\`
   }
 })`,
-        note: 'The SDK sends headers as real HTTP request headers. Microlink strips the x-api-header- prefix and forwards cookie to the target, so the dashboard renders as the session owner and you get back the hosted image URL.'
+        note: 'The SDK sends headers as real HTTP request headers. Microlink strips the x-api-header- prefix and forwards cookie to the target, so the dashboard renders as the session owner and you get back the hosted image URL. userCacheKey returns a value that is hard to guess, one per user, that [keeps each user in a separate cache entry](/docs/guides/common/private-pages#give-each-user-a-separate-cache-entry).'
       },
       {
         label: '2 · Or a bearer token',
         sdk: `const { url } = await microlink.screenshot('https://app.example.com/reports/42', {
+  cacheKey: userCacheKey(userId),
   headers: {
     'x-api-header-authorization': \`Bearer \${process.env.APP_TOKEN}\`
   },
@@ -46,7 +48,7 @@ export const CONTENT = {
       },
       {
         label: '3 · The same request with curl',
-        code: "curl -G https://pro.microlink.io \\\n  -d url=https://app.example.com/dashboard \\\n  -d screenshot=true \\\n  -d meta=false \\\n  -H 'x-api-key: $MICROLINK_API_KEY' \\\n  -H 'x-api-header-cookie: session=abc123'",
+        code: "curl -G https://pro.microlink.io \\\n  -d url=https://app.example.com/dashboard \\\n  -d screenshot=true \\\n  -d meta=false \\\n  -d cacheKey=YOUR_RANDOM_VALUE \\\n  -H 'x-api-key: $MICROLINK_API_KEY' \\\n  -H 'x-api-header-cookie: session=abc123'",
         language: 'bash',
         note: 'Credentials travel as HTTP headers on the Microlink request, never in the query string. x-api-key authenticates you against pro.microlink.io, and the x-api-header-cookie value is what the target receives.'
       }
@@ -75,7 +77,7 @@ export const CONTENT = {
       {
         name: 'cacheKey',
         href: '/docs/api/parameters/cacheKey',
-        note: 'Appends a custom identifier, such as a user id, to the cache key. Any API key.'
+        note: 'Keeps each user in a separate cache entry. Use a value that is hard to guess. Any API key.'
       },
       {
         name: 'proxy',
@@ -95,13 +97,13 @@ export const CONTENT = {
         kicker: 'No login automation',
         title: 'Skip the form, the redirect and the second factor.',
         body: 'Your application already holds a valid session or token. Forward it and the browser lands on the authenticated page directly, without replaying a login flow that changes and that MFA is designed to stop.',
-        note: 'The cache key is derived from the URL and the query parameters. When several users capture the same URL, add a [cacheKey](/docs/api/parameters/cacheKey) per user so their captures live in separate cache entries.'
+        note: 'The cache key is derived from the URL and the query parameters. Forwarded headers are not part of it, so add a [cacheKey](/docs/api/parameters/cacheKey) that is hard to guess for each user. Otherwise anyone requesting the same URL can get the cached capture.'
       },
       {
         kicker: 'Secrets stay in headers',
         title: 'x-api-header-* never touches the query string.',
         body: 'Query parameters end up in logs, browser history and shared links. HTTP headers on the Microlink request do not, which is why cookies and tokens go there and only harmless values go in the headers parameter.',
-        note: 'Keep these requests on your backend. The [custom headers feature](/features/headers) shows how the values ride the HTTP layer, and every capture runs in its own [isolated browser](/features/isolation) that is destroyed afterwards, so a forwarded session is never shared between requests.'
+        note: 'Keep these requests on your backend. The [custom headers feature](/features/headers) shows how the values ride the HTTP layer, and every capture runs in its own [isolated browser](/features/isolation) that is destroyed afterwards. The response is still cached, so set a hard-to-guess cacheKey per user.'
       },
       {
         kicker: 'Composable',
@@ -115,7 +117,7 @@ export const CONTENT = {
     {
       question: 'How do I pass a cookie to the page being screenshotted?',
       answer:
-        'Send it as the x-api-header-cookie header on your request to pro.microlink.io. Microlink strips the x-api-header- prefix and forwards it to the target as a regular cookie header, so the page loads with that session.'
+        'Send it as the x-api-header-cookie header on your request to pro.microlink.io. Microlink strips the x-api-header- prefix and forwards it to the target as a regular cookie header, so the page loads with that session. Responses are cached by URL, so add a cacheKey that is hard to guess for each user.'
     },
     {
       question:
@@ -138,7 +140,7 @@ export const CONTENT = {
     {
       question: 'Can I screenshot a page protected by HTTP basic auth?',
       answer:
-        'Yes. Send the credentials as an x-api-header-authorization header with the value Basic followed by the base64-encoded user and password. Microlink forwards it as a regular Authorization header, so the browser gets past the basic auth prompt and captures the page.'
+        'Yes. Send the credentials as an x-api-header-authorization header with the value Basic followed by the base64-encoded user and password. Microlink forwards it as a regular Authorization header, so the browser gets past the basic auth prompt and captures the page. Add a cacheKey that is hard to guess, or anyone requesting the same URL can get the cached capture.'
     }
   ],
   cta: {
@@ -154,12 +156,12 @@ export const CONTENT = {
       {
         title: 'Forward a session cookie',
         description:
-          'Send the session as an x-api-header-cookie HTTP header on the Microlink request. The prefix is stripped and the cookie reaches the target page, which renders as that user.'
+          'Send the session as an x-api-header-cookie HTTP header on the Microlink request. The prefix is stripped and the cookie reaches the target page, which renders as that user. Add a cacheKey that is hard to guess for each user.'
       },
       {
         title: 'Or forward a bearer token',
         description:
-          'Send x-api-header-authorization with the token and add waitForSelector for an element that only exists once the user is authenticated.'
+          'Send x-api-header-authorization with the token and add waitForSelector for an element that only exists once the user is authenticated, plus a cacheKey that is hard to guess for each user.'
       },
       {
         title: 'Call pro.microlink.io',

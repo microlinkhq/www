@@ -116,7 +116,7 @@ export const CONTENT = {
         kicker: 'Private endpoints too',
         title: 'Forward a token without putting it in the URL.',
         body: 'Authenticated APIs take the same rule. Send the token as an x-api-header-authorization request header with any API key and the target receives it as a regular authorization header.',
-        note: 'When not to: an endpoint you own is better cached with its own HTTP cache headers. For per-user APIs, cached copies are keyed by URL and query parameters, not by token, so read [scraping behind a login](/use-cases/scraping/behind-login) and add a cacheKey per user.'
+        note: 'When not to: an endpoint you own is better cached with its own HTTP cache headers. For per-user APIs, cached copies are keyed by URL and query parameters, not by token, so read [scraping behind a login](/use-cases/scraping/behind-login) and add a cacheKey that is hard to guess for each user.'
       }
     ]
   },

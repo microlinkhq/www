@@ -46,3 +46,5 @@ There is two ways to setup the expiration:
 The cache key is derived from the target URL and all recognized query parameters, so identical requests share one cached copy.
 
 - [cacheKey](/docs/api/parameters/cacheKey): It appends a custom identifier to the cache key, producing separate cache entries for otherwise identical requests.
+
+Request headers are not part of the URL, [x-api-header-*](/docs/api/parameters/headers) included. If you forward a cookie or a token, [give each user a separate cache entry](/docs/guides/common/private-pages#give-each-user-a-separate-cache-entry).

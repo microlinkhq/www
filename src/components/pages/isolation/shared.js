@@ -105,6 +105,7 @@ await microlink.metadata('https://b.example')
       description: 'proxy, headers, and ttl still run inside the sandbox.',
       snippet: sdkExample(`const md = await microlink.markdown(url, {
   proxy: { location: 'fr' },
+  cacheKey: userCacheKey(userId),
   headers: { 'x-api-header-cookie': 'session=…' },
   ttl: '1h'
 })
@@ -121,7 +122,19 @@ export const RELATED = {
 export const FAQ_ITEMS = faqFromItems([
   {
     question: 'What does “isolated browser context per request” mean?',
-    text: 'Every call that renders gets its own incognito browser context, created for the call and destroyed when the response is sent. No cookies, storage, or state are shared between calls, so one request can never observe or affect another.'
+    text: 'Every call that renders gets its own incognito browser context, created for the call and destroyed when the response is sent. No cookies, storage, or browser state are shared between calls. Responses are cached by URL, so add a cacheKey that is hard to guess when a request forwards a cookie or a token.',
+    answer: (
+      <>
+        Every call that renders gets its own incognito browser context, created
+        for the call and destroyed when the response is sent. No cookies,
+        storage, or browser state are shared between calls. Responses are cached
+        by URL, so{' '}
+        <Link href='/docs/guides/common/private-pages#give-each-user-a-separate-cache-entry'>
+          add a cacheKey that is hard to guess
+        </Link>{' '}
+        when a request forwards a cookie or a token.
+      </>
+    )
   },
   {
     question: 'How does Microlink prevent SSRF?',

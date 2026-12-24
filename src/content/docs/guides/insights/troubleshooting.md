@@ -77,7 +77,7 @@ The most effective fixes are:
 If the page only works for logged-in users, a specific locale, or a particular request context:
 
 - use `headers` for non-sensitive request shaping
-- use `x-api-header-*` for cookies or authorization
+- use `x-api-header-*` for cookies or authorization, with a `cacheKey` that is hard to guess to [give each user a separate cache entry](/docs/guides/common/private-pages#give-each-user-a-separate-cache-entry)
 - use `pro.microlink.io` when sending `x-api-key`
 
 Some sites block headless browsers, require a region-specific IP, or trigger antibot protection. In those cases, use `proxy`:

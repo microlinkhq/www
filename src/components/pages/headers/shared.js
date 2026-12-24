@@ -77,7 +77,10 @@ export const EXAMPLES = {
       description: 'x-api-header-cookie reaches the target as cookie.',
       snippet: sdkExample(`const markdown = await microlink.markdown(
   'https://x.com/some/article',
-  { headers: { 'x-api-header-cookie': 'auth_token=…' } }
+  {
+    cacheKey: userCacheKey(userId),
+    headers: { 'x-api-header-cookie': 'auth_token=…' }
+  }
 )`)
     },
     {
@@ -87,7 +90,10 @@ export const EXAMPLES = {
       snippet: sdkExample(`const data = await microlink.extract(
   'https://api.example.com/me',
   { name: { selector: '.name' } },
-  { headers: { 'x-api-header-authorization': 'Bearer …' } }
+  {
+    cacheKey: userCacheKey(userId),
+    headers: { 'x-api-header-authorization': 'Bearer …' }
+  }
 )`)
     },
     {
@@ -123,6 +129,7 @@ export const EXAMPLES = {
   'https://protected.example.com/account',
   {
     proxy: { location: 'fr' },
+    cacheKey: userCacheKey(userId),
     headers: { 'x-api-header-cookie': 'session=…' }
   }
 )`)
@@ -161,12 +168,27 @@ export const FAQ_ITEMS = faqFromItems([
     text: 'The API forwards any request header prefixed with x-api-header- to the target fetch with the prefix stripped. So x-api-header-cookie becomes the target’s cookie header, and x-api-header-authorization becomes authorization.'
   },
   {
+    question: 'Are responses to authenticated requests cached?',
+    text: 'Yes. Responses are cached by URL, and x-api-header-* values are not part of it, so anyone requesting the same URL can get the cached copy. Add a cacheKey that is hard to guess for each user to keep their responses apart. It needs an API key, the free one included.',
+    answer: (
+      <>
+        Yes. Responses are cached by URL, and x-api-header-* values are not part
+        of it, so anyone requesting the same URL can get the cached copy. Add a{' '}
+        <Link href='/docs/guides/common/private-pages#give-each-user-a-separate-cache-entry'>
+          cacheKey that is hard to guess
+        </Link>{' '}
+        for each user to keep their responses apart. It needs an API key, the
+        free one included.
+      </>
+    )
+  },
+  {
     question: 'How is my apiKey sent?',
     text: 'The client sends your apiKey as the x-api-key request header, never in the URL. Pass it once to createClient({ apiKey }) and every call is authenticated.'
   },
   {
     question: 'Do forwarded headers work on the free plan?',
-    text: 'Yes. x-api-header-* headers are forwarded to the target on every plan, without a key too. The headers query parameter needs an API key, the free one included.'
+    text: 'Yes. x-api-header-* headers are forwarded to the target on every plan, without a key too. The headers query parameter needs an API key, the free one included, and so does the cacheKey that keeps a private response in its own cache entry.'
   },
   {
     question: 'Can I forward headers and use a proxy together?',

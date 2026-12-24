@@ -99,7 +99,7 @@ export const CONTENT = {
         kicker: 'Language is separate',
         title: 'Accept-Language completes the picture.',
         body: 'Many sites choose the region from the IP and the language from the header. Setting both keeps the capture consistent with what a native visitor sees, currency and copy included.',
-        note: 'Values in the headers query parameter are public. Keep cookies and tokens in x-api-header-* request headers, as described in [screenshots behind a login](/use-cases/website-screenshot/behind-login).'
+        note: 'Values in the headers query parameter are public. Keep cookies and tokens in x-api-header-* request headers, with a cacheKey that is hard to guess, as described in [screenshots behind a login](/use-cases/website-screenshot/behind-login).'
       },
       {
         kicker: 'Verifiable',

@@ -28,11 +28,14 @@ In case you are treating with sensible headers (e.g., [authorization](https://de
 For doing that, pass the header with `x-api-header-*` key prefix:
 
 ```bash
-curl -G https://api.microlink.io \
-  -d url=https://test-http-login.vercel.app \
+curl -G https://pro.microlink.io \
+  -d url=https://httpbin.org/basic-auth/admin/admin \
   -d screenshot=true \
-  -d embed=screenshot.url \
+  -d cacheKey=YOUR_RANDOM_VALUE \
+  -H 'x-api-key: YOUR_API_TOKEN' \
   -H 'x-api-header-authorization: Basic YWRtaW46YWRtaW4='
 ```
 
-In that way, they will be not publicly exposed.
+That keeps the credential out of the URL. It does not make the response private: responses are [cached by URL](/docs/api/basics/cache), and `x-api-header-*` values are not part of it, so anyone who requests the same URL can get the cached copy.
+
+Add a [cacheKey](/docs/api/parameters/cacheKey) that is hard to guess to [give each user a separate cache entry](/docs/guides/common/private-pages#give-each-user-a-separate-cache-entry).

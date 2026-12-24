@@ -47,7 +47,7 @@ Common causes:
 - Geofencing or regional content
 - Request-header-based personalization
 
-If that sounds like the problem, continue with [private pages](/docs/guides/metadata/private-pages) and use `headers`, `x-api-header-*`, or `proxy` as needed.
+If that sounds like the problem, continue with [private pages](/docs/guides/metadata/private-pages) and use `headers`, `x-api-header-*`, or `proxy` as needed. With a cookie or a token, set a `cacheKey` that is hard to guess to [give each user a separate cache entry](/docs/guides/common/private-pages#give-each-user-a-separate-cache-entry).
 
 ## Still stuck
 

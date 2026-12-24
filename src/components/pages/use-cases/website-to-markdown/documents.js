@@ -138,7 +138,7 @@ export const CONTENT = {
     {
       question: 'Can I convert a document behind a login to Markdown?',
       answer:
-        'Yes, with any API key, the free one included. Forward the session cookie or token with x-api-header-* request headers and the file is fetched as that user, then converted. The [private pages guide](/docs/guides/common/private-pages) explains how to keep credentials out of the query string.'
+        'Yes, with any API key, the free one included. Forward the session cookie or token with x-api-header-* request headers and the file is fetched as that user, then converted. Add a cacheKey that is hard to guess for each user, because responses are cached by URL. The [private pages guide](/docs/guides/common/private-pages) explains how to keep credentials out of the query string.'
     },
     {
       question: 'Do XLSX spreadsheets keep their tables in Markdown?',
