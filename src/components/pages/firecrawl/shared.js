@@ -204,13 +204,13 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What about crawling, search, and monitoring?',
-    text: 'Crawling and monitoring are Firecrawl’s territory: Microlink converts one URL per call and does not watch pages for changes. You own the queue and the\u00a0diffing. Search is covered: Microlink Search returns normalized JSON for AI agents across 10 surfaces, where every result exposes a lazy .markdown() helper to expand top matches into LLM-ready\u00a0content.',
+    text: 'Crawling and monitoring are Firecrawl’s territory: Microlink converts one URL per call and does not watch pages for changes. You bring the URL list and own the\u00a0diffing. Search is covered: Microlink Search returns normalized JSON for AI agents across 10 surfaces, where every result exposes a lazy .markdown() helper to expand top matches into LLM-ready\u00a0content.',
     answer: (
       <>
         <div>
           Crawling and monitoring are Firecrawl’s territory: Microlink converts
-          one URL per call and does not watch pages for changes. You own the
-          queue and the&nbsp;diffing.
+          one URL per call and does not watch pages for changes. You bring the
+          URL list and own the&nbsp;diffing.
         </div>
         <div>
           Search is covered: <Link href='/search'>Microlink&nbsp;Search</Link>{' '}
@@ -259,11 +259,11 @@ export const FAQ_ITEMS = [
 
 export const LIVE_MARKDOWN_ORIGIN = 'markdown.microlink.io'
 
-export const LIVE_MARKDOWN_SUBDOMAIN = 'www.'
+export const LIVE_MARKDOWN_PREFIX = 'https://www.'
 
 export const LIVE_MARKDOWN_DOMAIN = 'firecrawl.dev'
 
-export const LIVE_MARKDOWN_TARGET = `${LIVE_MARKDOWN_SUBDOMAIN}${LIVE_MARKDOWN_DOMAIN}`
+export const LIVE_MARKDOWN_TARGET = `${LIVE_MARKDOWN_PREFIX}${LIVE_MARKDOWN_DOMAIN}`
 
 export const LIVE_MARKDOWN_URL = `https://${LIVE_MARKDOWN_ORIGIN}/${LIVE_MARKDOWN_TARGET}`
 
@@ -324,13 +324,26 @@ const COMPARISON_DATA = [
   {
     feature: 'One\u2011line GET\u00a0endpoint',
     microlink: true,
-    firecrawl: false,
-    note: 'markdown.microlink.io/{url} returns the markdown of any\u00a0URL.'
+    firecrawl: true,
+    note: 'markdown.microlink.io/{url} and r.firecrawl.dev/{url} both return the markdown of a\u00a0URL.'
   },
   {
     feature: 'PDF generation (URL →\u00a0PDF)',
     microlink: true,
-    firecrawl: false
+    firecrawl: true,
+    note: 'Firecrawl generates it as an action during a scrape; Microlink has a dedicated pdf\u00a0parameter.'
+  },
+  {
+    feature: 'Async jobs +\u00a0webhooks',
+    microlink: true,
+    firecrawl: true,
+    note: (
+      <>
+        Microlink runs one URL per job with{' '}
+        <Link href='/docs/api/parameters/detach'>detach</Link>, and its webhook
+        needs an API key; Firecrawl also runs batch and crawl&nbsp;jobs.
+      </>
+    )
   },
   {
     feature: 'Link\u00a0previews',
@@ -369,8 +382,7 @@ const COMPARISON_DATA = [
     feature: 'AI\u2011prompt extraction (natural\u00a0language)',
     microlink: false,
     firecrawl: true
-  },
-  { feature: 'Async jobs +\u00a0webhooks', microlink: false, firecrawl: true }
+  }
 ]
 
 const WHY_SWITCH_ITEMS = [
@@ -507,7 +519,7 @@ export const COMPARISON = {
   caption: (
     <>
       Firecrawl facts come from its public docs and pricing page, and the last
-      five rows are where it does&nbsp;more.
+      four rows are where it does&nbsp;more.
     </>
   ),
   columns: ['Microlink', 'Firecrawl'],
