@@ -8,6 +8,7 @@ const FALLBACK_CDN_EDGES = 330
 const DIST = path.resolve(__dirname, '../../../data/analytics.json')
 
 const SIGNIFICANT_DIGITS = 2
+const ROLLING_DAYS = 30
 const UNITS = [
   { value: 1e9, suffix: 'B' },
   { value: 1e6, suffix: 'M' },
@@ -35,11 +36,25 @@ const parseCdnEdges = html => {
   return Number(match[1].replace(/,/g, ''))
 }
 
-const fetchAnalytics = async () => {
+const utcDay = date => date.toISOString().slice(0, 10)
+
+const sumCompleteDays = (byDay, today) => {
+  const days = Object.keys(byDay)
+    .filter(day => day < today)
+    .sort()
+    .slice(-ROLLING_DAYS)
+  if (days.length < ROLLING_DAYS) throw new Error('ANALYTICS_DAYS_MISSING')
+  return days.reduce((total, day) => total + byDay[day].reqs, 0)
+}
+
+const fetchAnalytics = async (now = new Date()) => {
   const res = await fetch(ANALYTICS_URL)
   const data = await res.json()
   const lastMonth = Object.keys(data.byMonth)[1]
-  return data.byMonth[lastMonth]
+  return {
+    ...data.byMonth[lastMonth],
+    reqs: sumCompleteDays(data.byDay, utcDay(now))
+  }
 }
 
 const fetchCdnEdges = async () => {
@@ -51,9 +66,9 @@ const fetchCdnEdges = async () => {
   }
 }
 
-const collectAnalytics = async () => {
+const collectAnalytics = async now => {
   const [analytics, cdnEdges] = await Promise.all([
-    fetchAnalytics(),
+    fetchAnalytics(now),
     fetchCdnEdges()
   ])
   return [
@@ -72,3 +87,4 @@ module.exports.dist = DIST
 module.exports.roundPretty = roundPretty
 module.exports.parseCdnEdges = parseCdnEdges
 module.exports.collectAnalytics = collectAnalytics
+module.exports.sumCompleteDays = sumCompleteDays

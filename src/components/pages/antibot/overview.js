@@ -94,9 +94,9 @@ export const Overview = () => (
       When a request fails, know who stopped it.
     </Subhead>
     <Text css={theme(BODY_STYLE)}>
-      Microlink handled {reqsPretty}+ requests last month. When you build
-      infrastructure that takes a URL as input, you are constantly interacting
-      with defenses designed to stop you.
+      Microlink handled {reqsPretty}+ requests in the last 30 days. When you
+      build infrastructure that takes a URL as input, you are constantly
+      interacting with defenses designed to stop you.
     </Text>
     <StatusFlicker />
     <Text css={theme(BODY_STYLE)}>
