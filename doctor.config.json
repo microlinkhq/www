@@ -72,7 +72,6 @@
           "src/components/pages/builder/Builder.js",
           "src/components/pages/builder/generators.js",
           "src/components/pages/embed-url/tool/preview-pane.js",
-          "src/components/pages/embed/InteractiveExample.js",
           "src/components/pages/home/hero/composer.js",
           "src/html.js"
         ],

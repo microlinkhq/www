@@ -1,0 +1,115 @@
+import { decodeEntities } from 'helpers/decode-entities'
+
+const SINGLE_FRAME =
+  /^\s*(?:<div([^<>]*)>\s*)?<iframe([^<>]*)>\s*<\/iframe>\s*(<\/div>)?\s*$/i
+
+const ATTRIBUTE = /([^\s"'=/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"']+)))?/g
+
+const IMPORTANT = /\s*!important\s*$/i
+
+const FRAME_FEATURES = [
+  'accelerometer',
+  'autoplay',
+  'clipboard-write',
+  'encrypted-media',
+  'fullscreen',
+  'gyroscope',
+  'picture-in-picture',
+  'web-share'
+]
+
+const LAYOUT_PROPERTIES = [
+  'aspect-ratio',
+  'border',
+  'border-radius',
+  'display',
+  'height',
+  'left',
+  'margin',
+  'max-height',
+  'max-width',
+  'min-height',
+  'min-width',
+  'overflow',
+  'padding-bottom',
+  'padding-top',
+  'position',
+  'top',
+  'width'
+]
+
+export const FRAME_TITLE = 'Provider embed'
+
+export const FRAME_ALLOW = FRAME_FEATURES.join('; ')
+
+const attributesOf = source =>
+  Object.fromEntries(
+    Array.from(source.matchAll(ATTRIBUTE), ([, name, ...values]) => [
+      name.toLowerCase(),
+      decodeEntities(values.find(value => value !== undefined) ?? '')
+    ])
+  )
+
+const camelCase = property =>
+  property.replace(/-(\w)/g, (_, letter) => letter.toUpperCase())
+
+const layoutStyle = (css = '') =>
+  Object.fromEntries(
+    css
+      .split(';')
+      .map(declaration => {
+        const [property, ...value] = declaration.split(':')
+        return [
+          property.trim().toLowerCase(),
+          value.join(':').replace(IMPORTANT, '').trim()
+        ]
+      })
+      .filter(
+        ([property, value]) => value && LAYOUT_PROPERTIES.includes(property)
+      )
+      .map(([property, value]) => [camelCase(property), value])
+  )
+
+const allowedFeatures = (allow = '') =>
+  allow
+    .split(';')
+    .map(feature => feature.trim())
+    .filter(feature => FRAME_FEATURES.includes(feature.split(/\s/)[0]))
+    .join('; ')
+
+const httpsUrl = (src = '') => {
+  try {
+    const url = new URL(src.trim().replace(/^\/\//, 'https://'))
+    return url.protocol === 'https:' ? url.href : undefined
+  } catch {
+    return undefined
+  }
+}
+
+export const parseProviderFrame = html => {
+  const match = SINGLE_FRAME.exec(html)
+  if (!match) return null
+  const [, wrapper, frame, wrapperEnd] = match
+  if ((wrapper === undefined) !== (wrapperEnd === undefined)) return null
+
+  const attributes = attributesOf(frame)
+  const src = httpsUrl(attributes.src)
+  if (!src) return null
+
+  return {
+    wrapperStyle:
+      wrapper === undefined
+        ? undefined
+        : layoutStyle(attributesOf(wrapper).style),
+    frame: {
+      src,
+      title: attributes.title || FRAME_TITLE,
+      width: attributes.width,
+      height: attributes.height,
+      scrolling: attributes.scrolling,
+      allow: allowedFeatures(attributes.allow) || undefined,
+      allowFullScreen: 'allowfullscreen' in attributes,
+      style: { border: 0, ...layoutStyle(attributes.style) }
+    }
+  }
+}
