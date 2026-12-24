@@ -1,3 +1,5 @@
+import React from 'react'
+
 const HL_COLORS = {
   punct: '#6a737d',
   tag: '#22863a',
