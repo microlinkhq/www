@@ -30,7 +30,7 @@ const scriptsMissingFrom = (html, scripts) => {
 }
 
 const documentHtml = (html, scripts) =>
-  `<!doctype html><html><head><meta charset="utf-8"><base href="${BASE_URL}" target="_blank"><style>html,body{margin:0;padding:0;background:transparent;font-family:system-ui,-apple-system,sans-serif}body{position:relative;display:flex;flex-direction:column;align-items:center}body>:not(iframe,img,blockquote){box-sizing:border-box;width:100%;width:-moz-available;width:-webkit-fill-available;width:stretch}iframe,blockquote,img{max-width:100%}${FRAME_WIDTH_CSS}</style></head><body>${html}${serializeEmbedScripts(
+  `<!doctype html><html><head><meta charset="utf-8"><base href="${BASE_URL}" target="_blank"><style>html,body{margin:0;padding:0;background:transparent;font-family:system-ui,-apple-system,sans-serif}body{position:relative;display:flex;flex-direction:column;align-items:center}body>div,body>figure,body>section{width:-moz-available;width:-webkit-fill-available;width:stretch}iframe,blockquote,img{max-width:100%}${FRAME_WIDTH_CSS}</style></head><body>${html}${serializeEmbedScripts(
     scriptsMissingFrom(html, scripts)
   )}<script>${RESIZE_BRIDGE_SCRIPT}</script></body></html>`
 

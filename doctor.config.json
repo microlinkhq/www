@@ -7,7 +7,9 @@
     "overrides": [
       {
         "files": [
-          "test/unit/components/pages/editor/examples.js"
+          "test/unit/components/pages/editor/examples.js",
+          "test/unit/components/pages/builder/generators.js",
+          "test/unit/components/patterns/ProviderEmbed/index.js"
         ],
         "rules": [
           "react-doctor/no-eval"

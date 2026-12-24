@@ -111,18 +111,27 @@ describe('ProviderEmbed player', () => {
       'aspect-ratio:16/9',
       'border:none',
       'border-radius:12px',
+      'bottom:0',
       'display:block',
       'height:152px',
       'left:0',
       'margin:0',
+      'margin-bottom:1px',
+      'margin-left:2px',
+      'margin-right:3px',
+      'margin-top:4px',
       'max-height:600px',
       'max-width:550px',
       'min-height:80px',
       'min-width:250px',
       'overflow:hidden',
+      'padding:56.25% 0 0 0',
       'padding-bottom:1px',
+      'padding-left:2px',
+      'padding-right:3px',
       'padding-top:2px',
       'position:relative',
+      'right:0',
       'top:0',
       'width:100%'
     ].join(';')
@@ -158,6 +167,16 @@ describe('ProviderEmbed player', () => {
     expect(frame.style).toBe('border:0')
   })
 
+  test.each(['', 'allow-scripts allow-presentation'])(
+    'keeps the sandbox "%s" a provider puts on its player',
+    sandbox => {
+      const [frame] = framesOf({
+        html: `<iframe src="https://player.example/v/1" sandbox="${sandbox}"></iframe>`
+      })
+      expect(frame.sandbox).toBe(sandbox)
+    }
+  )
+
   test('names a player that has no title', () => {
     const [frame] = framesOf({
       html: '<iframe src="https://player.example/v/1"></iframe>'
@@ -192,13 +211,23 @@ describe('ProviderEmbed Facebook widget', () => {
       expect(frame.style).toBe(`border:0;${size}`)
       expect(frame).toMatchObject({
         title: 'Provider embed',
-        scrolling: 'no',
+        scrolling: path === 'video.php' ? 'no' : 'auto',
         referrerpolicy: 'strict-origin-when-cross-origin'
       })
       expect(frame.allow).toContain('encrypted-media')
       expect(frame).toHaveProperty('allowfullscreen')
     }
   )
+
+  test('draws a reel in a portrait box', () => {
+    const [frame] = framesOf({
+      html: facebookWidget('fb-video', 'https://www.facebook.com/reel/1'),
+      scripts: FACEBOOK_SDK
+    })
+    expect(frame.style).toBe(
+      'border:0;width:100%;max-width:360px;aspect-ratio:9 / 16'
+    )
+  })
 
   test('accepts the bare facebook.com host', () => {
     const [frame] = framesOf({
@@ -300,7 +329,7 @@ describe('ProviderEmbed document', () => {
   test('stacks the markup and lets each wrapper fill the width', () => {
     const [frame] = framesOf({ html: WIDGET })
     expect(documentOf(frame)).toContain(
-      'body{position:relative;display:flex;flex-direction:column;align-items:center}body>:not(iframe,img,blockquote){box-sizing:border-box;width:100%;width:-moz-available;width:-webkit-fill-available;width:stretch}'
+      'body{position:relative;display:flex;flex-direction:column;align-items:center}body>div,body>figure,body>section{width:-moz-available;width:-webkit-fill-available;width:stretch}'
     )
   })
 

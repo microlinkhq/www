@@ -10,14 +10,23 @@ const PLUGINS = {
   'fb-video': {
     path: 'video.php',
     showText: false,
+    scrolling: 'no',
     style: { width: '100%', aspectRatio: '16 / 9' }
   },
   'fb-post': {
     path: 'post.php',
     showText: true,
+    scrolling: 'auto',
     style: { width: '100%', maxWidth: '500px', height: '600px' }
   }
 }
+
+const REEL_PATH = /^\/reel\//
+
+const REEL_STYLE = { width: '100%', maxWidth: '360px', aspectRatio: '9 / 16' }
+
+const styleOf = ({ style, href }) =>
+  REEL_PATH.test(new URL(href).pathname) ? REEL_STYLE : style
 
 const isFacebookUrl = value => {
   try {
@@ -38,16 +47,16 @@ export const parseFacebookWidget = html => {
   for (const [, tag] of html.matchAll(DIV_TAG)) {
     const widget = widgetOf(attributesOf(tag))
     if (!widget) continue
-    const { path, showText, style, href } = widget
+    const { path, showText, scrolling, href } = widget
     const query = new URLSearchParams({ href, show_text: showText })
     return {
       frame: {
         src: `${PLUGIN_BASE}${path}?${query}`,
         title: FRAME_TITLE,
-        scrolling: 'no',
+        scrolling,
         allow: FRAME_ALLOW,
         allowFullScreen: true,
-        style: { border: 0, ...style }
+        style: { border: 0, ...styleOf(widget) }
       }
     }
   }
