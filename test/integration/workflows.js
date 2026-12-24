@@ -136,10 +136,10 @@ describe('live workflow', () => {
   })
 
   test('triggers every night, on demand and on changes to itself', () => {
-    expect(Object.keys(on)).toEqual([
-      'workflow_dispatch',
+    expect(Object.keys(on).sort()).toEqual([
+      'pull_request',
       'schedule',
-      'pull_request'
+      'workflow_dispatch'
     ])
     expect(on.schedule).toEqual([
       { cron: expect.stringMatching(/^\d+ \d+ \* \* \*$/) }
