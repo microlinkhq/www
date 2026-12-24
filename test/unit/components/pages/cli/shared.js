@@ -9,5 +9,9 @@ const commandBar = stylesOf(theme(XTERM_SURFACE_CSS))[
 ]
 
 test('a collapsed command bar takes no height, as the terminal fit assumes', () => {
-  expect(commandBar['&[data-collapsed="true"]'].maxHeight).toBe('0px')
+  expect(commandBar['&[data-collapsed="true"]']).toMatchObject({
+    maxHeight: '0px',
+    paddingBottom: '0px',
+    marginBottom: '0px'
+  })
 })
