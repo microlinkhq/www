@@ -27,4 +27,4 @@ jobs:
       - name: Install
         run: pnpm install --dangerously-allow-all-builds
       - name: Test
-        run: pnpm test
+        run: pnpm test --project unit --project integration

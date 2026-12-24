@@ -1,0 +1,35 @@
+name: Live
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "00 5 * * *"
+  pull_request:
+    paths:
+      - .github/workflows/live.yml
+
+permissions:
+  contents: read
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - name: Setup PNPM
+        uses: pnpm/action-setup@v6
+        with:
+          version: latest
+      - name: Install
+        run: pnpm install --dangerously-allow-all-builds
+      - name: Build data
+        run: pnpm build:data
+        env:
+          MICROLINK_API_KEY: ${{ secrets.MICROLINK_API_KEY }}
+      - name: Test
+        run: pnpm test

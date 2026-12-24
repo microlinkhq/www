@@ -24,6 +24,8 @@ Concise rules for building accessible, fast, delightful UIs. Use MUST/SHOULD/NEV
 | integration | `test/integration/` | real repo files: source, config, `static/`, `data/`, temp dirs | `npm run test:integration` |
 | e2e | `test/e2e/` | the real network: the live site (`AGENT_ROUTES_URL=<url>` targets another deploy) or third-party services, directly or through the module under test | `npm run test:e2e` |
 
+The required `test` check runs unit and integration only, so an outage elsewhere never blocks a PR. `.github/workflows/deploy-routes.yml` runs `test/e2e/agent-routes.js` against every www deploy, previews included. `.github/workflows/live.yml` runs all three layers every night, after `build:data`, so the tests that need downloaded data run there.
+
 - MUST: Mirror the source path under the layer folder (`src/helpers/x.js` → `test/unit/helpers/x.js`). Shared helpers stay in `test/utils/`.
 
 ## Demo Correctness
