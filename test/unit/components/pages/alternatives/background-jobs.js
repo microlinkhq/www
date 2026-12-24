@@ -46,7 +46,7 @@ const STATES_DETACH_BUDGET = new RegExp(
   `detach.*\\b${DETACHED_REQUEST_TIMEOUT_MINUTES} minutes`
 )
 
-const CLAIMS_WEBHOOKS = /webhook|callback/i
+const CLAIMS_BACKGROUND_DELIVERY = /webhook|callback|async (jobs|delivery)/i
 
 const plainText = node =>
   renderMarkup(node)
@@ -64,7 +64,7 @@ const copyIn = value => {
 }
 
 const backgroundRowsOf = ({ COMPARISON }) =>
-  (COMPARISON?.rows ?? []).filter(({ feature }) =>
+  COMPARISON.rows.filter(({ feature }) =>
     BACKGROUND_ROW.test(plainText(feature))
   )
 
@@ -93,12 +93,14 @@ describe('alternative pages say Microlink runs background jobs', () => {
     expect(feature).toMatch(BACKGROUND_ROW)
   })
 
-  test.each(['Competitor wins on webhooks.', 'Competitor wins on callbacks.'])(
-    'reads "%s" as a webhook claim',
-    caption => {
-      expect(caption).toMatch(CLAIMS_WEBHOOKS)
-    }
-  )
+  test.each([
+    'Competitor wins on webhooks.',
+    'Competitor wins on callbacks.',
+    'Competitor wins on async jobs.',
+    'Competitor wins on async delivery.'
+  ])('reads "%s" as a background delivery claim', claim => {
+    expect(claim).toMatch(CLAIMS_BACKGROUND_DELIVERY)
+  })
 
   test.each([
     'Each request has a 90 second timeout.',
@@ -106,6 +108,10 @@ describe('alternative pages say Microlink runs background jobs', () => {
   ])('reads "%s" as stating the request timeout', sentence => {
     expect(sentence).toMatch(STATES_PRO_TIMEOUT)
     expect(sentence).not.toMatch(STATES_DETACH_BUDGET)
+  })
+
+  test('asks for detach next to the longer budget', () => {
+    expect('A queued run gets 5 minutes.').not.toMatch(STATES_DETACH_BUDGET)
   })
 
   test('scans copy nested in exports and split by markup', () => {
@@ -145,7 +151,13 @@ describe('alternative pages say Microlink runs background jobs', () => {
     }
 
     expect(copy.filter(text => DENIES_BACKGROUND_JOBS.test(text))).toEqual([])
-    expect(plainText(page.HONESTY?.caption)).not.toMatch(CLAIMS_WEBHOOKS)
+    const competitorWins = [
+      page.HONESTY?.caption,
+      ...(page.HONESTY?.items ?? []).map(({ title }) => title)
+    ].map(plainText)
+    expect(
+      competitorWins.filter(text => CLAIMS_BACKGROUND_DELIVERY.test(text))
+    ).toEqual([])
   })
 
   test.each(SLUGS)(
