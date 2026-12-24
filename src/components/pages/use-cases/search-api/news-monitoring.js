@@ -1,7 +1,9 @@
 import { FREE_PLAN_REQUESTS_PER_DAY } from '../../../../helpers/free-tier'
+import { formatNumber } from '../../../../helpers/format-number'
 import { planForVolume } from '../../../../helpers/pro-plans'
 
-const PLAN = planForVolume(2900)
+const MONTHLY_REQUESTS = 2900
+const PLAN = planForVolume(MONTHLY_REQUESTS)
 
 export const CONTENT = {
   slug: 'search-api/news-monitoring',
@@ -119,7 +121,13 @@ export const CONTENT = {
     },
     {
       question: 'How much does news monitoring with the Search API cost?',
-      answer: `Every search call is one request, so four markets checked every hour is 96 requests a day, about 2,900 a month. A free API key covers ${FREE_PLAN_REQUESTS_PER_DAY} requests a day, Search included; [${PLAN.name}](/pricing) covers that volume, at €${PLAN.monthlyPrice.EUR}/month for ${PLAN.reqsPerMonth} requests with a 99.9% SLA.`
+      answer: `Every search call is one request, so four markets checked every hour is 96 requests a day, about ${formatNumber(
+        MONTHLY_REQUESTS
+      )} a month. A free API key covers ${FREE_PLAN_REQUESTS_PER_DAY} requests a day, Search included; [${
+        PLAN.name
+      }](/pricing) covers that volume, at €${PLAN.monthlyPrice.EUR}/month for ${
+        PLAN.reqsPerMonth
+      } requests with a 99.9% SLA.`
     },
     {
       question: 'Is this an official Google News API?',
