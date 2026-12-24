@@ -3,7 +3,7 @@ import React, { useState } from 'react'
 import styled, { keyframes } from 'styled-components'
 
 import { SAVED_METADATA } from 'helpers/saved-metadata'
-import { trimMs } from 'helpers/trim-ms'
+import { formatTimingStat } from 'helpers/trim-ms'
 import { CDN_EDGES } from 'helpers/cdn-edges'
 
 import Box from 'components/elements/Box'
@@ -257,16 +257,14 @@ const Timings = () => {
     >
       <Stat
         size='medium'
-        value={trimMs(healthcheck.meta.p95_pretty)}
-        unit='secs'
+        {...formatTimingStat(healthcheck.meta.p95_pretty)}
         label={['P95', 'response time']}
       />
       <Hide breakpoints={[0]}>
         <Stat
           size='medium'
           px={[2, 2, 2, 5]}
-          value={trimMs(healthcheck.meta.avg_pretty)}
-          unit='secs'
+          {...formatTimingStat(healthcheck.meta.avg_pretty)}
           label={['average', 'response time']}
         />
       </Hide>
