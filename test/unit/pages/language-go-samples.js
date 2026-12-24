@@ -29,6 +29,10 @@ const METADATA_SAMPLES = SAMPLES.filter(({ name }) =>
 const REQUEST = /(?:http\.Get|client\.Do)\(/g
 const STATUS_CHECK = /res\.StatusCode != http\.StatusOK/g
 
+const DECODE = /\.Decode\(&/g
+const CHECKED_DECODE =
+  /err :?= json\.NewDecoder\(res\.Body\)\.Decode\(&\w+\)(?:; err != nil|\n\s+res\.Body\.Close\(\)\n\s+if err != nil)/g
+
 const opensAnUnclosedString = source =>
   source.replace(RAW_STRING, '').replace(CLOSED_STRING, '').includes('"')
 
@@ -54,6 +58,15 @@ describe('Go samples', () => {
     ({ source }) => {
       expect(source.match(STATUS_CHECK)).toHaveLength(
         source.match(REQUEST).length
+      )
+    }
+  )
+
+  test.each(METADATA_SAMPLES)(
+    '$name stops on a response it cannot read',
+    ({ source }) => {
+      expect(source.match(CHECKED_DECODE)).toHaveLength(
+        source.match(DECODE).length
       )
     }
   )

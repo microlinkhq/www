@@ -49,7 +49,9 @@ func main() {
   var payload struct {
     Data Metadata \`json:"data"\`
   }
-  json.NewDecoder(res.Body).Decode(&payload)
+  if err := json.NewDecoder(res.Body).Decode(&payload); err != nil {
+    panic(err)
+  }
 
   fmt.Println(payload.Data.Title)
   fmt.Println(payload.Data.Description)
@@ -97,7 +99,9 @@ func main() {
   var payload struct {
     Data Metadata \`json:"data"\`
   }
-  json.NewDecoder(res.Body).Decode(&payload)
+  if err := json.NewDecoder(res.Body).Decode(&payload); err != nil {
+    panic(err)
+  }
 
   fmt.Printf("%+v\\n", payload.Data)
 }`
@@ -135,7 +139,9 @@ func main() {
       Title string \`json:"title"\`
     } \`json:"data"\`
   }
-  json.NewDecoder(res.Body).Decode(&payload)
+  if err := json.NewDecoder(res.Body).Decode(&payload); err != nil {
+    panic(err)
+  }
 
   fmt.Println(payload.Data.Title)
 }`
@@ -179,7 +185,9 @@ func main() {
   var payload struct {
     Data Metadata \`json:"data"\`
   }
-  json.NewDecoder(res.Body).Decode(&payload)
+  if err := json.NewDecoder(res.Body).Decode(&payload); err != nil {
+    panic(err)
+  }
 
   data := payload.Data
   image := ""
@@ -238,7 +246,10 @@ func main() {
     var payload struct {
       Data map[string]any \`json:"data"\`
     }
-    json.NewDecoder(res.Body).Decode(&payload)
+    if err := json.NewDecoder(res.Body).Decode(&payload); err != nil {
+      c.Status(http.StatusBadGateway)
+      return
+    }
 
     c.JSON(http.StatusOK, payload.Data)
   })
@@ -282,7 +293,9 @@ func main() {
     var payload struct {
       Data map[string]any \`json:"data"\`
     }
-    json.NewDecoder(res.Body).Decode(&payload)
+    if err := json.NewDecoder(res.Body).Decode(&payload); err != nil {
+      return echo.ErrBadGateway
+    }
 
     return c.JSON(http.StatusOK, payload.Data)
   })
@@ -332,8 +345,12 @@ func main() {
         } \`json:"logo"\`
       } \`json:"data"\`
     }
-    json.NewDecoder(res.Body).Decode(&payload)
+    err = json.NewDecoder(res.Body).Decode(&payload)
     res.Body.Close()
+    if err != nil {
+      log.Printf("decode %s: %v", target, err)
+      continue
+    }
 
     log.Printf("%s → %s", target, payload.Data.Title)
   }
@@ -351,7 +368,6 @@ func main() {
 import (
   "encoding/json"
   "fmt"
-  "io"
   "net/http"
   "net/url"
   "os"
@@ -373,8 +389,9 @@ func main() {
   var payload struct {
     Data json.RawMessage \`json:"data"\`
   }
-  body, _ := io.ReadAll(res.Body)
-  json.Unmarshal(body, &payload)
+  if err := json.NewDecoder(res.Body).Decode(&payload); err != nil {
+    panic(err)
+  }
 
   var pretty any
   json.Unmarshal(payload.Data, &pretty)
