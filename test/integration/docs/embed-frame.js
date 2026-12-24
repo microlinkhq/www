@@ -1,6 +1,7 @@
 // @vitest-environment jsdom
 import fs from 'node:fs'
 import path from 'node:path'
+import { runInNewContext } from 'node:vm'
 import { describe, expect, test } from 'vitest'
 
 const DOCS = path.resolve('src/content/docs')
@@ -35,11 +36,15 @@ const loadHelper = () => {
   const [, source] = fs
     .readFileSync(GUIDE, 'utf8')
     .match(/```js\n(const SANDBOX[\s\S]*?)\n```/)
-  // eslint-disable-next-line no-new-func
-  return new Function(
-    'location',
-    `${source.replace('export const', 'const')}\nreturn createEmbedFrame`
-  )({ origin: SITE })
+  return runInNewContext(
+    `${source.replace('export const', 'const')}\ncreateEmbedFrame`,
+    {
+      DOMParser: window.DOMParser,
+      URL,
+      document,
+      location: { origin: SITE }
+    }
+  )
 }
 
 const documentOf = frame => {
