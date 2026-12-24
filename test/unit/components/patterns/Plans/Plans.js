@@ -134,3 +134,21 @@ test('five cards share one desktop row, and six make two rows of three', () => {
   )
   expect(paidCardWidth(PLANS.length)[0]).toBe('100%')
 })
+
+test('only the Pro card and its button are styled as featured', () => {
+  const markup = renderPlans()
+  const looksOf = id => {
+    const card = cardOf(markup, id)
+    return [
+      card.match(/^<[^>]*class="([^"]*)"/)[1],
+      card.match(/<a[^>]*class="([^"]*)"/)[1]
+    ]
+  }
+  const [plainCard, plainButton] = looksOf('hobby')
+
+  for (const { id } of PLANS) {
+    const [card, button] = looksOf(id)
+    expect(card === plainCard, `${id} card`).toBe(id !== 'pro')
+    expect(button === plainButton, `${id} button`).toBe(id !== 'pro')
+  }
+})

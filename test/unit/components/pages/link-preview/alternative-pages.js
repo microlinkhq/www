@@ -204,6 +204,13 @@ describe('pricing copy credits each volume to its own price', () => {
     expect(honestyText(iframely)).toContain('Iframely is the lower\u00a0bill')
   })
 
+  test('Embedly bills its plan price for any volume inside its quota', () => {
+    const { competitor } = embedly.PRICE_COMPARISON
+
+    expect(embedly.embedlyCost(0)).toBe(competitor.price)
+    expect(embedly.embedlyCost(competitor.quota)).toBe(competitor.price)
+  })
+
   test('Embedly costs about twice as much at its quota and less in the range it names', () => {
     const { embedlyCost, EMBEDLY_CHEAPER_FROM, EMBEDLY_CHEAPER_TO } = embedly
     const quota = embedly.PRICE_COMPARISON.competitor.quota
