@@ -49,7 +49,7 @@ describe('introducing nodebox', () => {
 
   test('reads the function timeouts from helpers/plan-timeouts', () => {
     expect(post).toMatch(
-      /^import \{ FREE_PLAN_FUNCTION_TIMEOUT_SECONDS, PRO_PLAN_FUNCTION_TIMEOUT_SECONDS \} from 'helpers\/plan-timeouts'$/m
+      /^import \{ FREE_PLAN_FUNCTION_TIMEOUT_SECONDS, ENTRY_PLAN_FUNCTION_TIMEOUT_SECONDS \} from 'helpers\/plan-timeouts'$/m
     )
     expect(post).toContain(
       `{FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds, 64 MB of memory and ${
@@ -65,7 +65,7 @@ describe('introducing nodebox', () => {
       )
     )
     expect(post).toContain(
-      `at $${DEFAULT_PLAN.monthlyPrice.USD} per month, ${DEFAULT_PLAN.reqsPerMonth} runs per month, {PRO_PLAN_FUNCTION_TIMEOUT_SECONDS}-second runs`
+      `at $${DEFAULT_PLAN.monthlyPrice.USD} per month, ${DEFAULT_PLAN.reqsPerMonth} runs per month, {ENTRY_PLAN_FUNCTION_TIMEOUT_SECONDS}-second runs`
     )
   })
 

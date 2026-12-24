@@ -3,6 +3,12 @@ title: 'Rate limit'
 description: 'Understand Microlink API rate limits for free and pro endpoints. Monitor usage via x-rate-limit headers, handle HTTP 429, and scale your quota for high-concurrency.'
 ---
 
+import {
+  FREE_PLAN_REQUEST_TIMEOUT_SECONDS,
+  FREE_PLAN_FUNCTION_TIMEOUT_SECONDS,
+  FREE_PLAN_MAX_TTL_DAYS
+} from 'helpers/plan-timeouts'
+
 import Label from 'components/elements/Label'
 import {
   FREE_PLAN_REQUESTS_PER_DAY,
@@ -45,6 +51,24 @@ Paid plans have no per-minute rate limit. Each API key runs a number of requests
 | {PLANS[4].name} | {PLANS[4].reqsPerMonth} | {PLANS[4].concurrency} |
 
 Enterprise limits are custom. Any other paid plan gets the limit that matches its monthly volume.
+
+## Time and cache limits
+
+Your plan also sets how long a request and a [function](/docs/api/parameters/function) can run, and how long a response can be cached:
+
+| Plan | Request timeout | Function timeout | Maximum `ttl` |
+|------|-----------------|------------------|---------------|
+| Free | {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds | {FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds | {FREE_PLAN_MAX_TTL_DAYS} days |
+| {PLANS[0].name} | {PLANS[0].timeout} seconds | {PLANS[0].functionTimeout} seconds | {PLANS[0].maxTtlDays} days |
+| {PLANS[1].name} | {PLANS[1].timeout} seconds | {PLANS[1].functionTimeout} seconds | {PLANS[1].maxTtlDays} days |
+| {PLANS[2].name} | {PLANS[2].timeout} seconds | {PLANS[2].functionTimeout} seconds | {PLANS[2].maxTtlDays} days |
+| {PLANS[3].name} | {PLANS[3].timeout} seconds | {PLANS[3].functionTimeout} seconds | {PLANS[3].maxTtlDays} days |
+| {PLANS[4].name} | {PLANS[4].timeout} seconds | {PLANS[4].functionTimeout} seconds | {PLANS[4].maxTtlDays} days |
+| Enterprise | Custom | Custom | Custom |
+
+A request that asks for a longer [timeout](/docs/api/parameters/timeout) or [ttl](/docs/api/parameters/ttl) than your plan allows is refused with an error that names your plan's maximum and links to the [upgrade page](https://dashboard.microlink.io/subscriptions).
+
+## Detached requests
 
 A [detached](/docs/api/parameters/detach) request counts twice: the first request and the repeat that answers with the result. The repeats in between are answered at the edge and do not count. Its background run does not count, and does not take one of your concurrent requests.
 

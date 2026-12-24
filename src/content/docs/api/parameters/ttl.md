@@ -4,6 +4,13 @@ description: 'Define the cache expiration time for your requests to balance data
 isPro: true
 ---
 
+import { PLANS } from 'helpers/pro-plans'
+
+import {
+  FREE_PLAN_MAX_TTL_DAYS,
+  CACHE_TTL_MAX
+} from 'helpers/plan-timeouts'
+
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
 import { Type, TypeContainer } from 'components/markdown/Type'
 
@@ -14,7 +21,7 @@ It sets the maximum quantity of time a resource can be cached before be consider
 
 <MultiCodeEditorInteractive mqlCode={{ url: 'https://microlink.io', ttl: '1d' }} />
 
-The value provided need to be at least **1 minute** and not higher than **31 days**, being supported the following formats:
+The value provided need to be at least **1 minute** and not higher than your plan's maximum, {CACHE_TTL_MAX} (see [plan limits](#plan-limits)), being supported the following formats:
 
 - as number in milliseconds (e.g., <Type children="86400000"/>).
 - as humanized representation of the number (e.g., <Type children="'24h'"/>).
@@ -42,12 +49,26 @@ Additionally, we provide <Type children="'min'"/> and <Type children="'max'"/> a
 
 ```bash
 https://microlink.io&ttl=min     # equivalent to `1m`
-https://microlink.io&ttl=max     # equivalent to `31d`
+https://microlink.io&ttl=max     # your plan's maximum
 ```
 
 The purpose of this API parameter is to adapt our caching layer based on your necessities:
 
 - If you are targetting a URL that changes very often and response time is not critical for you, a small value will work better.
 - If you are targetting a URL that doesn't change too much or you want to maximize cache hits, getting faster response time, a higher value works better.
+
+## Plan limits
+
+| Plan | Maximum `ttl` |
+|------|---------------|
+| Free | {FREE_PLAN_MAX_TTL_DAYS} days |
+| {PLANS[0].name} | {PLANS[0].maxTtlDays} days |
+| {PLANS[1].name} | {PLANS[1].maxTtlDays} days |
+| {PLANS[2].name} | {PLANS[2].maxTtlDays} days |
+| {PLANS[3].name} | {PLANS[3].maxTtlDays} days |
+| {PLANS[4].name} | {PLANS[4].maxTtlDays} days |
+| Enterprise | Custom |
+
+A `ttl` above your plan's maximum is refused with an error that names the maximum and links to the [upgrade page](https://dashboard.microlink.io/subscriptions). It is not lowered for you.
 
 The value provided will reflected as `x-cache-ttl` as part of the response headers.

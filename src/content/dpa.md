@@ -175,7 +175,7 @@ Date: on execution<br/>
 
 **Frequency of the transfer**: on each request the Company sends to the Services.
 
-**Retention**: cached responses are kept for 24 hours by default, configurable by the Company with the `ttl` parameter up to 31 days; operational logs are kept for 15 days; Company Personal Data is deleted in accordance with Section 9.
+**Retention**: cached responses are kept for 24 hours by default, configurable by the Company with the `ttl` parameter up to the maximum of the Company’s plan (at most 14 days on self-serve plans); operational logs are kept for 15 days; Company Personal Data is deleted in accordance with Section 9.
 
 ## Annex II: Technical and organisational measures
 
@@ -184,7 +184,7 @@ Date: on execution<br/>
 - **Access control (customers)**: API access is authenticated with an API key sent over HTTPS. Each key is bound to one account, which determines its plan, quota, rate limits and accessible data. Accounts are isolated from one another. The Company can rotate its keys on demand, and Microlink rotates keys if compromise is suspected.
 - **Access control (personnel)**: administrative access to production systems and logs is restricted to Microlink’s two founders, using individual accounts, with no shared accounts and no third-party access.
 - **Scope minimisation**: the service only fetches publicly accessible web pages. It does not log in to websites or bypass access controls, and the API performs no write operations on customer systems.
-- **Retention**: cached outputs are kept for 24 hours by default, configurable by the Company via the `ttl` parameter up to a maximum of 31 days; operational logs are kept for 15 days; Company data is deleted within 15 days of termination.
+- **Retention**: cached outputs are kept for 24 hours by default, configurable by the Company via the `ttl` parameter up to the maximum of the Company’s plan (at most 14 days on self-serve plans); operational logs are kept for 15 days; Company data is deleted within 15 days of termination.
 - **Network protection**: Cloudflare acts as the entry point for the service, providing CDN, DNS, web application firewall and TLS termination.
 - **Incident response**: Microlink maintains a documented Incident Response Plan covering detection, containment, eradication, recovery and notification, including notification to the Company without undue delay after becoming aware of a personal data breach.
 - **Vulnerability and patch management**: Microlink maintains a documented Vulnerability and Patch Management Policy with remediation targets based on severity.

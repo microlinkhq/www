@@ -5,7 +5,7 @@ description: 'Debug missing or wrong Insights results. Fix empty analyses, timin
 
 import {
   FREE_PLAN_REQUEST_TIMEOUT_SECONDS,
-  PRO_PLAN_REQUEST_TIMEOUT_SECONDS
+  PAID_REQUEST_TIMEOUT_SPAN
 } from 'helpers/plan-timeouts'
 import { Figcaption } from 'components/markdown/Figcaption'
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
@@ -45,7 +45,7 @@ If the output is still wrong, switch to a single analysis and add `waitUntil` pl
 
 ## The request is too slow or times out
 
-If you hit `ETIMEOUT` or `EBRWSRTIMEOUT`, reduce the amount of work. The default `timeout` is already your plan's maximum ({FREE_PLAN_REQUEST_TIMEOUT_SECONDS}s free, {PRO_PLAN_REQUEST_TIMEOUT_SECONDS}s paid); raising it is not possible, lowering it fails faster:
+If you hit `ETIMEOUT` or `EBRWSRTIMEOUT`, reduce the amount of work. The default `timeout` is already your plan's maximum ({FREE_PLAN_REQUEST_TIMEOUT_SECONDS}s free, {PAID_REQUEST_TIMEOUT_SPAN}s by paid plan); a higher value is refused, lowering it fails faster:
 
 <MultiCodeEditorInteractive
   height={240}

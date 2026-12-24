@@ -4,6 +4,12 @@ description: 'Optimize API performance by serving cached content while simultane
 isPro: true
 ---
 
+import { PLANS } from 'helpers/pro-plans'
+
+import {
+  FREE_PLAN_MAX_TTL_DAYS
+} from 'helpers/plan-timeouts'
+
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
 import { Type, TypeContainer } from 'components/markdown/Type'
 
@@ -18,6 +24,20 @@ The value provided can't be higher than [ttl](/docs/api/parameters/ttl), being s
 
 - as number in milliseconds (e.g., <Type children="86400000"/>).
 - as humanized representation of the number (e.g., <Type children="'24h'"/>).
+
+Since `staleTtl` cannot exceed `ttl`, your plan's maximum `ttl` bounds it too:
+
+| Plan | Maximum `ttl` |
+|------|---------------|
+| Free | {FREE_PLAN_MAX_TTL_DAYS} days |
+| {PLANS[0].name} | {PLANS[0].maxTtlDays} days |
+| {PLANS[1].name} | {PLANS[1].maxTtlDays} days |
+| {PLANS[2].name} | {PLANS[2].maxTtlDays} days |
+| {PLANS[3].name} | {PLANS[3].maxTtlDays} days |
+| {PLANS[4].name} | {PLANS[4].maxTtlDays} days |
+| Enterprise | Custom |
+
+A `ttl` above your plan's maximum is refused with an error that names the maximum and links to the [upgrade page](https://dashboard.microlink.io/subscriptions).
 
 `false` turns it off, which is the default. `true`, an empty `staleTtl`, or any value that is not one of these formats is rejected with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery).
 

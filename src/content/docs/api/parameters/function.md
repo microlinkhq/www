@@ -3,9 +3,11 @@ title: 'function'
 description: 'Execute custom JavaScript code inside a headless browser to perform advanced scraping or automation tasks. Gain full control over the page lifecycle with Puppeteer access.'
 ---
 
+import { PLANS } from 'helpers/pro-plans'
+
 import {
   FREE_PLAN_FUNCTION_TIMEOUT_SECONDS,
-  PRO_PLAN_FUNCTION_TIMEOUT_SECONDS
+  PAID_FUNCTION_TIMEOUT_SPAN
 } from 'helpers/plan-timeouts'
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
 import { Type } from 'components/markdown/Type'
@@ -192,11 +194,23 @@ The function parameter needs an API key. The free plan and the paid plans run it
 
 |                   | Free plan                                      | Paid plan    |
 | ----------------- | ---------------------------------------------- | ------------ |
-| Timeout           | {FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds                                     | {PRO_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds   |
+| Timeout           | {FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds                                     | {PAID_FUNCTION_TIMEOUT_SPAN} seconds by plan   |
 | Memory            | 64 MB                                          | 128 MB       |
 | Code size         | {FREE_PLAN_FUNCTION_CODE_SIZE} bytes                                     | Unlimited    |
 | Concurrency       | {FREE_PLAN_CONCURRENT_REQUESTS} concurrent requests | {PAID_CONCURRENCY_SPAN} by plan, custom on Enterprise |
 | Outgoing requests | Same-origin only                               | Unrestricted |
+
+The timeout depends on the plan:
+
+| Plan | Function timeout |
+|------|------------------|
+| Free | {FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds |
+| {PLANS[0].name} | {PLANS[0].functionTimeout} seconds |
+| {PLANS[1].name} | {PLANS[1].functionTimeout} seconds |
+| {PLANS[2].name} | {PLANS[2].functionTimeout} seconds |
+| {PLANS[3].name} | {PLANS[3].functionTimeout} seconds |
+| {PLANS[4].name} | {PLANS[4].functionTimeout} seconds |
+| Enterprise | Custom |
 
 When a resource limit is exceeded, the function returns `isFulfilled: false` with a descriptive error instead of failing the entire request:
 
@@ -207,7 +221,7 @@ When a resource limit is exceeded, the function returns `isFulfilled: false` wit
       "isFulfilled": false,
       "value": {
         "name": "TimeoutError",
-        "message": "Function exceeded the 10s free plan timeout. Upgrade to pro for up to 60s with retries."
+        "message": "Function exceeded the 10s free plan timeout. Upgrade to pro for up to 90s with retries."
       },
       "profiling": {},
       "logging": {}

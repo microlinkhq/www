@@ -8,11 +8,11 @@ import {
   DETACHED_REQUEST_TIMEOUT_MINUTES,
   DETACHED_RETRY_AFTER_SECONDS,
   DETACHED_RESULT_HOURS,
-  PRO_PLAN_REQUEST_TIMEOUT_SECONDS
+  PAID_REQUEST_TIMEOUT_SPAN
 } from 'helpers/plan-timeouts'
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
 
-A request you wait for has to finish while the connection is open: {PRO_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on pro. With [detach](/docs/api/parameters/detach), the API queues the request, answers at once, and runs it in the background with up to {DETACHED_REQUEST_TIMEOUT_MINUTES} minutes. You collect the result by sending the same request again.
+A request you wait for has to finish while the connection is open: {PAID_REQUEST_TIMEOUT_SPAN} seconds on a paid plan, by plan. With [detach](/docs/api/parameters/detach), the API queues the request, answers at once, and runs it in the background with up to {DETACHED_REQUEST_TIMEOUT_MINUTES} minutes. You collect the result by sending the same request again.
 
 ## When to use it
 

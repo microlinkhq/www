@@ -4,12 +4,13 @@ import path from 'node:path'
 import { describe, expect, test } from 'vitest'
 
 import * as planTimeouts from '../../src/helpers/plan-timeouts'
+import { PLANS } from '../../src/helpers/pro-plans'
 
 const {
   FREE_PLAN_FUNCTION_TIMEOUT_SECONDS,
   FREE_PLAN_REQUEST_TIMEOUT_SECONDS,
-  PRO_PLAN_FUNCTION_TIMEOUT_SECONDS,
-  PRO_PLAN_REQUEST_TIMEOUT_SECONDS
+  MAX_PLAN_FUNCTION_TIMEOUT_SECONDS,
+  MAX_PLAN_REQUEST_TIMEOUT_SECONDS
 } = planTimeouts
 
 const SRC = path.join(process.cwd(), 'src')
@@ -21,9 +22,8 @@ const PUBLISHED_TIMEOUTS = [10, 15, 30, 60, 90]
 const GUARDED_TIMEOUTS = [
   ...new Set([
     FREE_PLAN_REQUEST_TIMEOUT_SECONDS,
-    PRO_PLAN_REQUEST_TIMEOUT_SECONDS,
     FREE_PLAN_FUNCTION_TIMEOUT_SECONDS,
-    PRO_PLAN_FUNCTION_TIMEOUT_SECONDS,
+    ...PLANS.flatMap(plan => [plan.timeout, plan.functionTimeout]),
     ...PUBLISHED_TIMEOUTS
   ])
 ]
@@ -56,7 +56,8 @@ const readProse = file => {
 const isUnder = roots => file =>
   roots.some(root => file === root || file.startsWith(root + path.sep))
 
-const aboveProRequest = seconds => seconds > PRO_PLAN_REQUEST_TIMEOUT_SECONDS
+const aboveLongestRequest = seconds =>
+  seconds > MAX_PLAN_REQUEST_TIMEOUT_SECONDS
 
 const SOURCES = trackedSources()
   .filter(file => !isUnder(DATED_RECORDS)(file))
@@ -110,9 +111,9 @@ describe('plan timeouts', () => {
     expect(FREE_PLAN_FUNCTION_TIMEOUT_SECONDS).toBeLessThan(
       FREE_PLAN_REQUEST_TIMEOUT_SECONDS
     )
-    expect(PRO_PLAN_FUNCTION_TIMEOUT_SECONDS).toBeLessThan(
-      PRO_PLAN_REQUEST_TIMEOUT_SECONDS
-    )
+    for (const plan of PLANS) {
+      expect(plan.functionTimeout).toBeLessThanOrEqual(plan.timeout)
+    }
   })
 
   test('copy reads every plan timeout from helpers/plan-timeouts', () => {
@@ -187,24 +188,24 @@ describe('plan timeouts', () => {
     expect(missed).toEqual([])
   })
 
-  test('HTTP clients wait longer than the pro request', () => {
+  test('HTTP clients wait longer than the longest plan request', () => {
     const responseWait =
       /(?:(?<![\w.])Timeout:\s*(\d+)\s*\*\s*time\.Second|read_timeout:\s*(\d+)|CURLOPT_TIMEOUT,\s*(\d+))/g
     const short = SOURCES.flatMap(({ file, source }) =>
       [...source.matchAll(responseWait)].flatMap(match => {
         const seconds = Number(match[1] || match[2] || match[3])
-        return aboveProRequest(seconds)
+        return aboveLongestRequest(seconds)
           ? []
           : [
             `${path.relative(
               process.cwd(),
               file
-            )} waits ${seconds}s, under the ${PRO_PLAN_REQUEST_TIMEOUT_SECONDS}s pro request`
+            )} waits ${seconds}s, under the ${MAX_PLAN_REQUEST_TIMEOUT_SECONDS}s plan request`
             ]
       })
     )
     expect(short).toEqual([])
-    expect(aboveProRequest(PRO_PLAN_REQUEST_TIMEOUT_SECONDS)).toBe(false)
+    expect(aboveLongestRequest(MAX_PLAN_REQUEST_TIMEOUT_SECONDS)).toBe(false)
   })
 
   test('the scan includes every tracked copy extension', () => {
@@ -222,7 +223,7 @@ describe('plan timeouts', () => {
   })
 
   test('a timeout error example quotes the API message', () => {
-    const message = `Function exceeded the ${FREE_PLAN_FUNCTION_TIMEOUT_SECONDS}s free plan timeout. Upgrade to pro for up to ${PRO_PLAN_FUNCTION_TIMEOUT_SECONDS}s with retries.`
+    const message = `Function exceeded the ${FREE_PLAN_FUNCTION_TIMEOUT_SECONDS}s free plan timeout. Upgrade to pro for up to ${MAX_PLAN_FUNCTION_TIMEOUT_SECONDS}s with retries.`
     const stale = trackedSources().flatMap(file => {
       const source = fs.readFileSync(file, 'utf8')
       return source.includes('free plan timeout') && !source.includes(message)
