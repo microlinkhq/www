@@ -10,7 +10,9 @@ vi.mock('../../../../data/git-timestamps-modified.json', () => ({
     'src/pages/pricing.js': '2024-03-02T00:00:00.000Z',
     'src/content/docs/api.md': 'soon',
     'src/pages/terms.js': '2018-08-20T00:00:00.000Z',
-    'src/content/terms.md': '2026-10-30T00:00:00.000Z'
+    'src/content/terms.md': '2026-10-30T00:00:00.000Z',
+    'src/pages/about.js': '2026-12-03T00:00:00.000Z',
+    'src/content/about.md': '2025-10-30T00:00:00.000Z'
   }
 }))
 vi.mock('../../../../data/git-timestamps-created.json', () => ({
@@ -35,6 +37,9 @@ describe('git dates by pathname', () => {
     expect(getLastModifiedFromPathname('/terms').toISOString()).toBe(
       '2026-10-30T00:00:00.000Z'
     )
+    expect(getLastModifiedFromPathname('/about').toISOString()).toBe(
+      '2026-12-03T00:00:00.000Z'
+    )
     expect(getCreatedFromPathname('/builder').toISOString()).toBe(
       '2026-06-09T00:00:00.000Z'
     )
@@ -42,5 +47,6 @@ describe('git dates by pathname', () => {
 
   test.each(['/missing', '/docs/api'])('%s has no date', pathname => {
     expect(getLastModifiedFromPathname(pathname)).toBeUndefined()
+    expect(getCreatedFromPathname(pathname)).toBeUndefined()
   })
 })
