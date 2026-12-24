@@ -36,7 +36,7 @@ const OG_IMAGE_BASE = isDev
       : ''
 
 module.exports = {
-  ...process.env,
+  CDN_URL: process.env.CDN_URL,
   SITE_URL,
   CANONICAL_URL,
   OG_IMAGE_BASE
