@@ -3,20 +3,14 @@ import path from 'node:path'
 
 export const SRC = path.join(process.cwd(), 'src')
 
-export const walk = dir =>
+export const filesIn = dir =>
   fs.readdirSync(dir, { withFileTypes: true }).flatMap(entry => {
+    if (entry.name.startsWith('.') || entry.name === 'node_modules') return []
     const full = path.join(dir, entry.name)
-    if (entry.isDirectory()) {
-      return entry.name === 'node_modules' ? [] : walk(full)
-    }
-    return /\.[jt]sx?$/.test(entry.name) ? [full] : []
+    return entry.isDirectory() ? filesIn(full) : [full]
   })
 
-export const filesIn = dir =>
-  fs
-    .readdirSync(dir, { recursive: true, withFileTypes: true })
-    .filter(entry => entry.isFile())
-    .map(entry => path.join(entry.parentPath, entry.name))
+export const walk = dir => filesIn(dir).filter(file => /\.[jt]sx?$/.test(file))
 
 export const tagEndAt = (src, from) => {
   let depth = 0
