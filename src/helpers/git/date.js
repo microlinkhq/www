@@ -1,17 +1,15 @@
-import createdTimestamps from '../../../data/git-timestamps-created.json'
-import modifiedTimestamps from '../../../data/git-timestamps-modified.json'
-import { toDate } from '../to-date'
+import { createRequire } from 'node:module'
+import { toDate } from '../to-date.js'
 
-const normalizePathname = pathname => {
-  if (!pathname) return '/'
-  if (pathname === '/') return pathname
-  return pathname.replace(/\/+$/, '')
-}
+const require = createRequire(import.meta.url)
+
+const createdTimestamps = require('../../../data/git-timestamps-created.json')
+const modifiedTimestamps = require('../../../data/git-timestamps-modified.json')
+
+const ERROR_PAGE_PATH = /^\/(?:404|500)\/?$/
 
 const toPathCandidates = pathname => {
-  const normalizedPathname = normalizePathname(pathname)
-  const relativePath =
-    normalizedPathname === '/' ? '/index' : normalizedPathname
+  const relativePath = pathname.replace(/\/+$/, '')
 
   return [
     `src/pages${relativePath}.js`,
@@ -25,14 +23,36 @@ const toPathCandidates = pathname => {
   ]
 }
 
-const getDatesFromPathname = (pathname, timestamps) =>
+const getDates = (pathname, timestamps) =>
   toPathCandidates(pathname)
     .map(candidate => toDate(timestamps[candidate]))
     .filter(Boolean)
     .sort((left, right) => left - right)
+    .map(date => date.toISOString())
 
-export const getLastModifiedFromPathname = pathname =>
-  getDatesFromPathname(pathname, modifiedTimestamps).at(-1)
+export const isErrorPage = pathname => ERROR_PAGE_PATH.test(pathname)
 
-export const getCreatedFromPathname = pathname =>
-  getDatesFromPathname(pathname, createdTimestamps).at(0)
+export const createPageDates =
+  ({ created, modified }) =>
+    pathname => {
+      if (isErrorPage(pathname)) return
+
+      const publishedDate = getDates(pathname, created).at(0)
+      const modifiedDate = getDates(pathname, modified).at(-1)
+      return publishedDate || modifiedDate
+        ? { publishedDate, modifiedDate }
+        : undefined
+    }
+
+export const getPageDates = createPageDates({
+  created: createdTimestamps,
+  modified: modifiedTimestamps
+})
+
+export const addPageDates = ({ page, actions }) => {
+  const dates = getPageDates(page.path)
+  if (!dates) return
+
+  actions.deletePage(page)
+  actions.createPage({ ...page, context: { ...page.context, dates } })
+}

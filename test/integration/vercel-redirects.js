@@ -56,6 +56,24 @@ describe('vercel redirects', () => {
     })
   })
 
+  test.each([
+    ['/docs/sdk/getting-started/styling', '/link-preview'],
+    ['/docs/sdk/getting-started/styling.md', '/link-preview.md']
+  ])('%s redirects to %s', (source, destination) => {
+    expect(redirectFrom(source)).toMatchObject({ destination })
+  })
+
+  test.each(['integrations', 'parameters'])(
+    'retired SDK %s markdown links redirect to markdown before the HTML catch-all',
+    section => {
+      const markdown = redirectFrom(`/docs/sdk/${section}/:path*.md`)
+      const html = redirectFrom(`/docs/sdk/${section}/:path*`)
+      expect(markdown).toMatchObject({ destination: '/link-preview.md' })
+      expect(html).toMatchObject({ destination: '/link-preview' })
+      expect(redirects.indexOf(markdown)).toBeLessThan(redirects.indexOf(html))
+    }
+  )
+
   test('/payment/update sends old links to billing without the card secret', () => {
     const billingUrl = 'https://dashboard.microlink.io/billing'
     const sources = ['/payment/update', '/payment/update.md']

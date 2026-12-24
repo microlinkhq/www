@@ -46,6 +46,12 @@ export const PreviewErrorState = ({ error, onRetry, signupSource }) => (
   </CenteredState>
 )
 
+const getScreenshotFileName = imageUrl => {
+  const [path] = imageUrl.split(/[?#]/, 1)
+  const extension = /\.jpe?g$/i.test(path) ? 'jpg' : 'png'
+  return `screenshot-${Date.now()}.${extension}`
+}
+
 export const PreviewResultState = ({
   scrollAreaRef,
   showNerdStats,
@@ -179,7 +185,7 @@ export const PreviewResultState = ({
 
     <ResultActions
       fileUrl={imageUrl}
-      getFileName={() => `screenshot-${Date.now()}.png`}
+      getFileName={() => getScreenshotFileName(imageUrl)}
       openLabel='Open screenshot in new tab'
       toClipboard={toClipboard}
       onDownload={() =>

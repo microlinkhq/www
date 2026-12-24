@@ -9,7 +9,7 @@ import {
   FIRECRAWL_CARD_FOOTNOTE,
   LIVE_MARKDOWN_URL,
   LIVE_MARKDOWN_ORIGIN,
-  LIVE_MARKDOWN_SUBDOMAIN,
+  LIVE_MARKDOWN_PREFIX,
   LIVE_MARKDOWN_DOMAIN,
   MICROLINK_CARD_FACTS,
   MICROLINK_CARD_FOOTNOTE
@@ -57,7 +57,7 @@ export const Hero = () => (
         as='span'
         css={theme({ display: ['none', 'inline', 'inline', 'inline'] })}
       >
-        {LIVE_MARKDOWN_SUBDOMAIN}
+        {LIVE_MARKDOWN_PREFIX}
       </Box>
       {LIVE_MARKDOWN_DOMAIN}
     </HeroLiveDemo>

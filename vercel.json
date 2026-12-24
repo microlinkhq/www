@@ -188,6 +188,39 @@
       ]
     },
     {
+      "source": "/.well-known/mcp/server-card.json",
+      "headers": [
+        {
+          "key": "content-type",
+          "value": "application/mcp-server-card+json; charset=utf-8"
+        },
+        {
+          "key": "access-control-allow-origin",
+          "value": "*"
+        },
+        {
+          "key": "access-control-allow-methods",
+          "value": "GET"
+        },
+        {
+          "key": "access-control-allow-headers",
+          "value": "Content-Type, If-None-Match"
+        },
+        {
+          "key": "access-control-expose-headers",
+          "value": "ETag"
+        },
+        {
+          "key": "cache-control",
+          "value": "public, max-age=3600"
+        },
+        {
+          "key": "cross-origin-resource-policy",
+          "value": "cross-origin"
+        }
+      ]
+    },
+    {
       "source": "/.well-known/ai-catalog.json",
       "headers": [
         {
@@ -610,11 +643,19 @@
     },
     {
       "source": "/docs/sdk/getting-started/styling.md",
-      "destination": "/link-preview"
+      "destination": "/link-preview.md"
+    },
+    {
+      "source": "/docs/sdk/integrations/:path*.md",
+      "destination": "/link-preview.md"
     },
     {
       "source": "/docs/sdk/integrations/:path*",
       "destination": "/link-preview"
+    },
+    {
+      "source": "/docs/sdk/parameters/:path*.md",
+      "destination": "/link-preview.md"
     },
     {
       "source": "/docs/sdk/parameters/:path*",

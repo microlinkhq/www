@@ -15,7 +15,7 @@ import { normalizeUrl } from 'helpers/url-input'
 import { trackEvent } from 'helpers/gtag'
 import { toCurlSnippetOrEmpty } from 'helpers/curl-snippet'
 import { lighthouseViewerUrl } from 'helpers/lighthouse'
-import { trimMs } from 'helpers/trim-ms'
+import { formatTimingStat } from 'helpers/format-timing-stat'
 import { CDN_EDGES } from 'helpers/cdn-edges'
 import humanizeUrl from 'humanize-url'
 import get from 'dlv'
@@ -508,8 +508,7 @@ const Timings = () => {
     >
       <Stat
         size='large'
-        value={trimMs(healthcheck.insights.p95_pretty)}
-        unit='secs'
+        {...formatTimingStat(healthcheck.insights.p95_pretty)}
         label={['P95', 'response time']}
       />
       <Hide breakpoints={[1, 2, 3]}>

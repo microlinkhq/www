@@ -1,34 +1,18 @@
 import { expect, describe, it } from 'vitest'
 
 import { buildUserAgents } from '../../../scripts/build-user-agents'
+import { WELL_KNOWN_AI_AGENTS } from '../../utils/well-known-ai-agents'
 
 describe('buildUserAgents', () => {
   it('crawler should not include well known AI agents', async () => {
     const { crawler } = await buildUserAgents()
 
-    const wellKnownAIAgents = [
-      'ChatGPT',
-      'Claude',
-      'Gemini',
-      'Bard',
-      'MistralAI',
-      'Perplexity',
-      'Cohere',
-      'Anthropic',
-      'Mixtral',
-      'OpenAI',
-      'Llama',
-      'Meta-LLM'
-    ]
-
-    for (const agentName of wellKnownAIAgents) {
+    for (const agentName of WELL_KNOWN_AI_AGENTS) {
       expect(
-        crawler.some(agent => {
-          const test = !agent.toLowerCase().includes(agentName.toLowerCase())
-          if (!test) console.log(`Failed ${agentName} for ${agent}`)
-          return test
-        })
-      ).toBe(true)
+        crawler.filter(agent =>
+          agent.toLowerCase().includes(agentName.toLowerCase())
+        )
+      ).toEqual([])
     }
   })
 

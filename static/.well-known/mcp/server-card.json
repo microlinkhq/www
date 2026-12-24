@@ -1,0 +1,31 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
+  "name": "io.microlink/mcp",
+  "title": "Microlink",
+  "version": "2.23.2",
+  "description": "Screenshots, PDFs, Markdown, metadata and structured data from any public URL.",
+  "websiteUrl": "https://microlink.io/docs/api/getting-started/mcp",
+  "repository": {
+    "url": "https://github.com/microlinkhq/microlink",
+    "source": "github",
+    "subfolder": "packages/mcp"
+  },
+  "icons": [
+    {
+      "src": "https://cdn.microlink.io/logo/logo.svg",
+      "mimeType": "image/svg+xml",
+      "sizes": ["any"]
+    },
+    {
+      "src": "https://cdn.microlink.io/logo/logo.png",
+      "mimeType": "image/png",
+      "sizes": ["500x500"]
+    }
+  ],
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://mcp.microlink.io"
+    }
+  ]
+}

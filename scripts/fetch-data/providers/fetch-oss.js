@@ -9,6 +9,7 @@ module.exports = () =>
     dist: DIST,
     mapper: data =>
       data
+        .filter(item => !item.fork && !!item.language && !!item.description)
         .map(item => {
           return {
             description: item.description,
@@ -22,7 +23,6 @@ module.exports = () =>
             url: item.html_url
           }
         })
-        .filter(item => !item.fork && !!item.language && !!item.description)
   })
 
 module.exports.dist = DIST

@@ -64,7 +64,7 @@ beforeEach(() => {
 })
 
 describe('the script', () => {
-  it('moves the frontmatter image of a post next to the site', async () => {
+  const migrate = async post => {
     const repo = fs.mkdtempSync(path.join(os.tmpdir(), 'static-assets-repo-'))
     onTestFinished(() => fs.rmSync(repo, { recursive: true, force: true }))
     for (const file of [
@@ -79,10 +79,7 @@ describe('the script', () => {
       path.join(process.cwd(), 'node_modules'),
       path.join(repo, 'node_modules')
     )
-    fs.writeFileSync(
-      path.join(repo, 'post.md'),
-      `---\ntitle: 'A post'\nimage: '${origin}/450x300'\n---\nBody\n`
-    )
+    fs.writeFileSync(path.join(repo, 'post.md'), post)
     const run = promisify(execFile)
     const options = { cwd: repo, env: isolatedGitEnv() }
     await run('git', ['init', '--quiet'], options)
@@ -95,9 +92,46 @@ describe('the script', () => {
 
     const [image] = fs.readdirSync(path.join(repo, 'static/images'))
     expect(image).toMatch(hashedName('450x300', '.svg'))
-    expect(fs.readFileSync(path.join(repo, 'post.md'), 'utf8')).toBe(
-      `---\ntitle: 'A post'\nimage: '/images/${image}'\n---\nBody\n`
+    return {
+      image: `/images/${image}`,
+      post: fs.readFileSync(path.join(repo, 'post.md'), 'utf8')
+    }
+  }
+
+  const frontmatter = image =>
+    [
+      '---',
+      'title: A "quoted" post',
+      'authors:',
+      '  - kikobeats',
+      `image: ${image}`,
+      'isPro: true',
+      '---',
+      ''
+    ].join('\n')
+
+  it('rewrites only the image line of the frontmatter', async () => {
+    const { image, post } = await migrate(
+      `${frontmatter(`'${origin}/450x300'`)}Body\n`
     )
+
+    expect(post).toBe(`${frontmatter(`'${image}'`)}Body\n`)
+  })
+
+  it('keeps an empty frontmatter block', async () => {
+    const { image, post } = await migrate(
+      `---\n\n---\n![x](${origin}/450x300)\n`
+    )
+
+    expect(post).toBe(`---\n\n---\n![x](${image})\n`)
+  })
+
+  it('leaves the frontmatter as it was when only the body has images', async () => {
+    const { image, post } = await migrate(
+      `${frontmatter('/images/cover.png')}![x](${origin}/450x300)\n`
+    )
+
+    expect(post).toBe(`${frontmatter('/images/cover.png')}![x](${image})\n`)
   })
 })
 

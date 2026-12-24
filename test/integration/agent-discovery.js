@@ -6,6 +6,7 @@ import {
   FREE_PLAN_REQUESTS_PER_DAY,
   KEYLESS_REQUESTS_PER_DAY
 } from '../../src/helpers/free-tier.js'
+import { MCP_SERVER_URL } from '../../src/helpers/agent-setup'
 
 const ROOT = process.cwd()
 const STATIC = path.join(ROOT, 'static')
@@ -143,13 +144,37 @@ describe('API catalog (RFC 9727)', () => {
 })
 
 describe('MCP server card (SEP-2127)', () => {
-  test('is not published, because Microlink hosts no remote MCP server', () => {
-    expect(
-      fs.existsSync(path.join(STATIC, '.well-known/mcp/server-card.json'))
-    ).toBe(false)
-    expect(headers.some(entry => entry.source.includes('server-card'))).toBe(
-      false
+  const card = readStaticJson('.well-known/mcp/server-card.json')
+
+  test('has the fields required by the server card schema', () => {
+    expect(card.$schema).toBe(
+      'https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json'
     )
+    expect(card.name).toMatch(/^[a-zA-Z0-9.-]+\/[a-zA-Z0-9._-]+$/)
+    expect(card.version).toMatch(/^\d+\.\d+\.\d+$/)
+    expect(card.description.length).toBeGreaterThan(0)
+    expect(card.description.length).toBeLessThanOrEqual(100)
+  })
+
+  test('advertises the remote server that agents are told to connect to', () => {
+    expect(card.remotes).toEqual([
+      { type: 'streamable-http', url: MCP_SERVER_URL }
+    ])
+  })
+
+  test('is served with its media type, CORS and caching', () => {
+    const served = headersFor('/.well-known/mcp/server-card.json')
+    expect(served['content-type']).toMatch(
+      /^application\/mcp-server-card\+json/
+    )
+    expect(served).toMatchObject({
+      'access-control-allow-origin': '*',
+      'cross-origin-resource-policy': 'cross-origin',
+      'access-control-allow-methods': 'GET',
+      'access-control-allow-headers': 'Content-Type, If-None-Match',
+      'access-control-expose-headers': 'ETag',
+      'cache-control': 'public, max-age=3600'
+    })
   })
 })
 
@@ -191,13 +216,13 @@ describe('AI catalog (ARD)', () => {
     }
   })
 
-  test('the MCP entry links to the official MCP Registry listing', () => {
+  test('the MCP entry links to the server card', () => {
     const mcp = catalog.entries.find(
       entry => entry.identifier === 'urn:air:microlink.io:mcp:microlink'
     )
     expect(mcp).toMatchObject({
-      type: 'application/json',
-      url: 'https://registry.modelcontextprotocol.io/v0.1/servers/io.microlink%2Fmcp/versions/latest'
+      type: 'application/mcp-server-card+json',
+      url: `${SITE}/.well-known/mcp/server-card.json`
     })
   })
 })

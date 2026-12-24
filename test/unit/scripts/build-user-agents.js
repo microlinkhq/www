@@ -1,6 +1,10 @@
-import { expect, describe, it } from 'vitest'
+import { expect, describe, it, onTestFinished, vi } from 'vitest'
 
-import { parseWellKnownBots } from '../../../scripts/build-user-agents'
+import {
+  buildUserAgents,
+  parseWellKnownBots
+} from '../../../scripts/build-user-agents'
+import { WELL_KNOWN_AI_AGENTS } from '../../utils/well-known-ai-agents'
 
 const bot = ({ categories = ['tool'], patterns = [], samples = [] }) => ({
   id: 'bot',
@@ -83,5 +87,46 @@ describe('parseWellKnownBots', () => {
         bot({ samples: ['ZBOT', 'mbot'] })
       ]).crawler
     ).toEqual(['Abot', 'mbot', 'zbot'])
+  })
+})
+
+describe('buildUserAgents', () => {
+  it('moves AI agents that a source lists as crawlers into ai', async () => {
+    const vendorBots = WELL_KNOWN_AI_AGENTS.map(
+      name => `${name.toLowerCase()}-fixturebot`
+    )
+    const crawlerAgents = [
+      {
+        instances: [
+          ...vendorBots.map(name => `${name}/1.0`),
+          'ExampleCrawler/1.0',
+          'The Knowledge AI'
+        ]
+      },
+      {
+        tags: ['ai-crawler'],
+        instances: ['TaggedTrainer/1.0', 'TaggedTrainer/2.0', '2tagged/1.0']
+      },
+      { tags: ['seo', 'ai-user-fetch'], instances: ['TaggedFetcher/1.0'] },
+      { tags: ['seo'], instances: ['SeoCrawler/1.0'] }
+    ]
+    vi.stubGlobal('fetch', async url => ({
+      ok: false,
+      text: async () =>
+        JSON.stringify(url.includes('crawler-user-agents') ? crawlerAgents : [])
+    }))
+    onTestFinished(() => vi.unstubAllGlobals())
+
+    const { ai, crawler } = await buildUserAgents()
+
+    const agents = [...vendorBots, 'taggedtrainer', 'taggedfetcher']
+    expect(ai).toEqual(expect.arrayContaining(agents))
+    expect(crawler).toEqual(
+      expect.arrayContaining(['examplecrawler', 'seocrawler'])
+    )
+    for (const agent of agents) expect(crawler).not.toContain(agent)
+    expect(ai).toEqual([...new Set(ai)])
+    expect(ai).not.toContain('2tagged')
+    expect([...ai, ...crawler]).not.toContain('the')
   })
 })

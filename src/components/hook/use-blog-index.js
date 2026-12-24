@@ -52,5 +52,8 @@ export const useBlogIndex = () => {
       authorNames,
       excerpt: node.frontmatter.description || node.excerpt
     }
-  }).sort((a, b) => new Date(b.date) - new Date(a.date))
+  }).sort(
+    (a, b) =>
+      new Date(b.date) - new Date(a.date) || a.slug.localeCompare(b.slug)
+  )
 }

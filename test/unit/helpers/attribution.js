@@ -7,6 +7,7 @@ import {
   clearAttribution,
   getAttribution,
   normalizePath,
+  onAttributionChange,
   parseUtms,
   recordAttribution,
   referrerHost
@@ -340,6 +341,87 @@ describe('attribution', () => {
       expect(() =>
         clearAttribution({ storage: throwingStorage() })
       ).not.toThrow()
+    })
+  })
+
+  describe('onAttributionChange', () => {
+    const subscribe = () => {
+      const handlers = new Map()
+      vi.stubGlobal('window', {
+        localStorage: createStorage(),
+        addEventListener: (type, handler) => handlers.set(type, handler),
+        removeEventListener: (type, handler) => {
+          if (handlers.get(type) === handler) handlers.delete(type)
+        }
+      })
+      const listener = vi.fn()
+      const unsubscribe = onAttributionChange(listener)
+      const emit = (type, event) => handlers.get(type)?.(event)
+      const fromAnotherTab = key => emit('storage', { key })
+      const pageShow = persisted => emit('pageshow', { persisted })
+      return { listener, unsubscribe, fromAnotherTab, pageShow, handlers }
+    }
+
+    const visit = (storage, now = NOW) =>
+      recordAttribution({ location: location('/markdown'), now, storage })
+
+    it('fires when the entry is written, expires or is cleared', () => {
+      const { listener, unsubscribe } = subscribe()
+      const storage = createStorage()
+
+      visit(storage)
+      expect(listener).toHaveBeenCalledTimes(1)
+
+      getAttribution({ now: NOW + ATTRIBUTION_MAX_AGE_MS + 1, storage })
+      expect(listener).toHaveBeenCalledTimes(2)
+
+      clearAttribution({ storage })
+      expect(listener).toHaveBeenCalledTimes(3)
+      unsubscribe()
+    })
+
+    it('stays quiet when storage refuses the change', () => {
+      const { listener, unsubscribe } = subscribe()
+
+      visit(throwingStorage())
+      visit({ ...throwingStorage(), getItem: () => null })
+      clearAttribution({ storage: throwingStorage() })
+
+      expect(listener).not.toHaveBeenCalled()
+      unsubscribe()
+    })
+
+    it('fires for another tab only when the entry can have changed', () => {
+      const { listener, unsubscribe, fromAnotherTab } = subscribe()
+
+      fromAnotherTab('microlink-cookie-consent')
+      expect(listener).not.toHaveBeenCalled()
+
+      fromAnotherTab(ATTRIBUTION_STORAGE_KEY)
+      fromAnotherTab(null)
+      expect(listener).toHaveBeenCalledTimes(2)
+      unsubscribe()
+    })
+
+    it('fires when the page comes back from the back/forward cache', () => {
+      const { listener, unsubscribe, pageShow } = subscribe()
+
+      pageShow(false)
+      expect(listener).not.toHaveBeenCalled()
+
+      pageShow(true)
+      expect(listener).toHaveBeenCalledTimes(1)
+      unsubscribe()
+    })
+
+    it('stops firing once unsubscribed', () => {
+      const { listener, unsubscribe, handlers } = subscribe()
+
+      unsubscribe()
+      visit(createStorage())
+
+      expect(listener).not.toHaveBeenCalled()
+      expect(handlers.size).toBe(0)
     })
   })
 })
