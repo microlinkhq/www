@@ -9,7 +9,7 @@ import {
 } from '@techstack/styled-system'
 
 import styled from 'styled-components'
-import { withoutContrastOverColor } from 'theme'
+import { withStyleFixes } from 'theme'
 
 const boxStyles = compose(
   border,
@@ -20,6 +20,6 @@ const boxStyles = compose(
   variant({ key: 'button' })
 )
 
-const Box = styled('div')(props => boxStyles(withoutContrastOverColor(props)))
+const Box = styled('div')(props => boxStyles(withStyleFixes(props)))
 
 export default Box

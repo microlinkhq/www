@@ -1,5 +1,6 @@
 import styled from 'styled-components'
 import { withLazy } from 'helpers/hoc/with-lazy'
+import { withZeroMinSizes } from 'theme'
 import React from 'react'
 
 import {
@@ -23,7 +24,12 @@ const StyledImage = styled('img')(
 )
 
 const Image = ({ loading = 'lazy', alt = '', ...props }) => (
-  <StyledImage decoding='async' loading={loading} alt={alt} {...props} />
+  <StyledImage
+    decoding='async'
+    loading={loading}
+    alt={alt}
+    {...withZeroMinSizes(props)}
+  />
 )
 
 export default withLazy(Image)

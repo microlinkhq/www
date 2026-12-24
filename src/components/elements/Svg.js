@@ -1,7 +1,7 @@
 import { compose, color, space, layout, system } from '@techstack/styled-system'
 import styled from 'styled-components'
 import React from 'react'
-import { withoutContrastOverColor } from 'theme'
+import { withStyleFixes } from 'theme'
 
 const transform = system({
   prop: 'transform',
@@ -10,9 +10,7 @@ const transform = system({
 
 const svgStyles = compose(color, space, layout, transform)
 
-const StyledSvg = styled('svg')(props =>
-  svgStyles(withoutContrastOverColor(props))
-)
+const StyledSvg = styled('svg')(props => svgStyles(withStyleFixes(props)))
 
 const Svg = props => <StyledSvg fill='currentColor' {...props} />
 

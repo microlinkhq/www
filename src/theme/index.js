@@ -1,4 +1,4 @@
-export { css as theme, withoutContrastOverColor } from './css'
+export { css as theme, withStyleFixes, withZeroMinSizes } from './css'
 
 export const toPx = n => `${n}px`
 export const toEm = n => `${n}em`

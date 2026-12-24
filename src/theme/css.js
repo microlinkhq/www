@@ -1,6 +1,6 @@
 import { css as styledSystemCss } from '@techstack/styled-system'
 
-const MIN_SIZES = ['minWidth', 'minHeight']
+const MIN_SIZES = ['minWidth', 'minHeight', 'minW', 'minH']
 const ZERO = '0px'
 
 const isStyleBlock = value =>
@@ -8,7 +8,22 @@ const isStyleBlock = value =>
 
 const keepZero = size => {
   if (Array.isArray(size)) return size.map(keepZero)
+  if (isStyleBlock(size)) {
+    return Object.fromEntries(
+      Object.entries(size).map(([key, value]) => [key, keepZero(value)])
+    )
+  }
   return size === 0 || size === '0' ? ZERO : size
+}
+
+export const withZeroMinSizes = styles => {
+  const names = MIN_SIZES.filter(name => name in styles)
+  if (names.length === 0) return styles
+
+  return {
+    ...styles,
+    ...Object.fromEntries(names.map(name => [name, keepZero(styles[name])]))
+  }
 }
 
 export const withoutContrastOverColor = styles => {
@@ -23,13 +38,16 @@ export const withoutContrastOverColor = styles => {
   )
 }
 
+export const withStyleFixes = styles =>
+  withZeroMinSizes(withoutContrastOverColor(styles))
+
 const inEveryBlock = styles => {
   if (!isStyleBlock(styles)) return styles
 
   return Object.fromEntries(
-    Object.entries(withoutContrastOverColor(styles)).map(([key, value]) => [
+    Object.entries(withStyleFixes(styles)).map(([key, value]) => [
       key,
-      MIN_SIZES.includes(key) ? keepZero(value) : inEveryBlock(value)
+      inEveryBlock(value)
     ])
   )
 }

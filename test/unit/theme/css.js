@@ -95,9 +95,14 @@ describe('theme bg auto-contrast', () => {
   })
 })
 
-test.each(['minWidth', 'minHeight'])('%s: 0 lets the element shrink', prop => {
-  expect(render({ [prop]: 0 })).toEqual({ [prop]: '0px' })
-  expect(render({ [prop]: '0' })).toEqual({ [prop]: '0px' })
+test.each([
+  ['minWidth', 'minWidth'],
+  ['minHeight', 'minHeight'],
+  ['minW', 'minWidth'],
+  ['minH', 'minHeight']
+])('%s: 0 lets the element shrink', (name, property) => {
+  expect(render({ [name]: 0 })).toEqual({ [property]: '0px' })
+  expect(render({ [name]: '0' })).toEqual({ [property]: '0px' })
 })
 
 test('a zero minimum holds inside a breakpoint and a nested block', () => {
@@ -115,13 +120,25 @@ test('a zero minimum holds inside a breakpoint and a nested block', () => {
   expect(child).toEqual({ minWidth: '0px' })
 })
 
-test('the other minimums and the other sizes still read the scale', () => {
+test('the other minimums still read the scale', () => {
   expect(render({ minWidth: 3, minHeight: '44px' })).toEqual({
     minWidth: sizes[3],
     minHeight: '44px'
   })
-  expect(render({ width: 0, height: 0 })).toEqual({
-    width: sizes[0],
-    height: sizes[0]
-  })
+})
+
+test.each([
+  ['width', ['width']],
+  ['height', ['height']],
+  ['maxWidth', ['maxWidth']],
+  ['maxHeight', ['maxHeight']],
+  ['w', ['width']],
+  ['h', ['height']],
+  ['maxW', ['maxWidth']],
+  ['maxH', ['maxHeight']],
+  ['size', ['width', 'height']]
+])('%s: 0 still reads the scale', (name, properties) => {
+  expect(render({ [name]: 0 })).toEqual(
+    Object.fromEntries(properties.map(property => [property, sizes[0]]))
+  )
 })
