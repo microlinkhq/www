@@ -137,6 +137,15 @@ describe('the view a reader picked', () => {
     expect(toolbars()).toHaveLength(1)
   })
 
+  test('shows the code of the example it is on', async () => {
+    page = await mount(editor('https://example.com'))
+    expect(page.text()).toContain('https://example.com')
+
+    await page.rerender(editor('https://example.org'))
+    expect(page.text()).toContain('https://example.org')
+    expect(page.text()).not.toContain('https://example.com')
+  })
+
   test('returns to the code when the language changes elsewhere', async () => {
     page = await mount(
       <>

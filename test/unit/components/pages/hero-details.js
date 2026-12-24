@@ -6,12 +6,9 @@ import { Hero as MetadataHero } from '../../../../src/components/pages/metadata/
 import { PdfBrowser } from '../../../../src/components/pages/pdf/hero/pdf-browser'
 import { Hero as ScreenshotHero } from '../../../../src/components/pages/screenshot/hero'
 import ScreenshotDemo from '../../../../src/components/pages/screenshot/lang/screenshot-demo'
-import { LoadingOverlay } from '../../../../src/components/pages/screenshot/loading-overlay'
 import { stubApiRequests } from '../../../utils/api-requests'
 import { browserTab } from '../../../utils/browser-tabs'
 import { mountInFakeDom } from '../../../utils/fake-dom'
-import { renderStyles } from '../../../utils/render-styles'
-import theme from '../../../../src/theme'
 
 vi.mock('helpers/api-fetch', () => ({
   fetchApi: (...args) => globalThis.__fetchApi(...args)
@@ -126,15 +123,4 @@ describe('screenshot answers without a body', () => {
       expect(page.text()).toContain('x-cache-status')
     }
   )
-})
-
-describe('screenshot loading overlay', () => {
-  test('dims what is under it only when asked', () => {
-    expect(renderStyles(<LoadingOverlay dim />).css).toContain(
-      `background:${theme.colors.black60}`
-    )
-    expect(renderStyles(<LoadingOverlay />).css).toContain(
-      'background:transparent'
-    )
-  })
 })

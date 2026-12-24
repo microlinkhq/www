@@ -10,7 +10,7 @@ const SANCTIONED = [
   /forwardedAs=['"]div['"]/,
   /(fontSize|lineHeight|letterSpacing)\s*[:=]\s*\{?\s*[A-Z][A-Z0-9_]+/
 ]
-const SKIP = /\.stories\.|[\\/]story\.jsx$|[\\/]Legend[\\/]/
+const SKIP = /\.stories\.|[\\/]story\.jsx$/
 
 const isSanctioned = openingTag =>
   SANCTIONED.some(rule => rule.test(openingTag))
