@@ -31,10 +31,7 @@ export const CONTENT = {
     steps: [
       {
         label: '1 · Convert a batch with a bounded pool',
-        sdk:
-          'const pool = async (items, limit, worker) => {\n  const results = []\n  let cursor = 0\n  const run = async () => {\n    while (cursor < items.length) {\n      const index = cursor++\n      results[index] = await worker(items[index])\n    }\n  }\n  await Promise.all(Array.from({ length: limit }, run))\n  return results\n}\n\nconst documents = await pool(urls, ' +
-          ENTRY_CONCURRENCY +
-          ", url =>\n  microlink.markdown(url, {\n    selector: 'main',\n    meta: false,\n    ttl: '7d',\n    staleTtl: '1d',\n    retry: 3\n  })\n)",
+        sdk: `const pool = async (items, limit, worker) => {\n  const results = []\n  let cursor = 0\n  const run = async () => {\n    while (cursor < items.length) {\n      const index = cursor++\n      results[index] = await worker(items[index])\n    }\n  }\n  await Promise.all(Array.from({ length: limit }, run))\n  return results\n}\n\nconst documents = await pool(urls, ${ENTRY_CONCURRENCY}, url =>\n  microlink.markdown(url, {\n    selector: 'main',\n    meta: false,\n    ttl: '7d',\n    staleTtl: '1d',\n    retry: 3\n  })\n)`,
         note: `${ENTRY_CONCURRENCY} workers pull from the list until it is empty, and each call resolves to the Markdown of the main element. ${ENTRY_CONCURRENCY} requests at a time fits every paid plan; raise the number to your plan's limit.`
       },
       {
