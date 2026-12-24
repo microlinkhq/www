@@ -261,6 +261,22 @@ describe('ProviderEmbed document', () => {
     })
   })
 
+  test.each([
+    ['as listed', 'https://widget.example/a.js?x=1&y=2'],
+    ['without a scheme', '//widget.example/a.js?x=1&amp;y=2']
+  ])('loads a script the markup already has %s only once', (_, inline) => {
+    const [frame] = framesOf({
+      html: `${WIDGET}<script async src="${inline}"></script><script>start()</script>`,
+      scripts: [
+        { src: 'https://widget.example/a.js?x=1&y=2' },
+        { src: 'https://widget.example/b.js' }
+      ]
+    })
+    const html = documentOf(frame)
+    expect(html.match(/widget\.example\/a\.js/g)).toHaveLength(1)
+    expect(html).toContain('<script src="https://widget.example/b.js">')
+  })
+
   test('keeps the charset of a provider script', () => {
     const [frame] = framesOf({
       html: WIDGET,

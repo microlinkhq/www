@@ -1,7 +1,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react'
 import styled from 'styled-components'
 
-import { FRAME_ALLOW, FRAME_TITLE } from './provider-frame'
+import { attributesOf, FRAME_ALLOW, FRAME_TITLE } from './provider-frame'
 import { FRAME_WIDTH_CSS } from './frame-width'
 import { serializeEmbedScripts } from './embed-scripts'
 
@@ -14,9 +14,24 @@ const RESIZE_MESSAGE_TYPE = 'microlink-embed-resize'
 
 const RESIZE_BRIDGE_SCRIPT = `(function(){var post=function(){try{var h=document.body?document.body.scrollHeight:document.documentElement.scrollHeight;parent.postMessage({type:'${RESIZE_MESSAGE_TYPE}',height:h},'*')}catch(e){}};post();if(typeof ResizeObserver!=='undefined'){new ResizeObserver(post).observe(document.documentElement);if(document.body)new ResizeObserver(post).observe(document.body)}setTimeout(post,500);setTimeout(post,1500);setTimeout(post,3500)})();`
 
+const SCRIPT_TAG = /<script\b([^<>]*)>/gi
+
+const withoutScheme = (src = '') => src.replace(/^https?:/i, '')
+
+const scriptsMissingFrom = (html, scripts) => {
+  const loaded = new Set(
+    Array.from(html.matchAll(SCRIPT_TAG), ([, tag]) =>
+      withoutScheme(attributesOf(tag).src)
+    )
+  )
+  return [scripts ?? []]
+    .flat()
+    .filter(script => !loaded.has(withoutScheme(script?.src)))
+}
+
 const documentHtml = (html, scripts) =>
   `<!doctype html><html><head><meta charset="utf-8"><base href="${BASE_URL}" target="_blank"><style>html,body{margin:0;padding:0;background:transparent;font-family:system-ui,-apple-system,sans-serif}body{position:relative;display:flex;flex-direction:column;align-items:center}body>:not(iframe,img,blockquote){box-sizing:border-box;width:100%;width:-moz-available;width:-webkit-fill-available;width:stretch}iframe,blockquote,img{max-width:100%}${FRAME_WIDTH_CSS}</style></head><body>${html}${serializeEmbedScripts(
-    scripts
+    scriptsMissingFrom(html, scripts)
   )}<script>${RESIZE_BRIDGE_SCRIPT}</script></body></html>`
 
 const LONE_SURROGATE = /\p{Surrogate}/gu
