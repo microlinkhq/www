@@ -45,6 +45,7 @@ const mountSignupLink = async (data = {}) => {
   return {
     ...page,
     data,
+    tabListeners,
     href: () => page.all(node => node.nodeName === 'A')[0].attributes.href,
     changeInAnotherTab: key =>
       React.act(async () => tabListeners.forEach(listener => listener({ key })))
@@ -87,4 +88,14 @@ test('a link already on screen picks up a visit recorded after it', async () => 
 
   expect(page.href()).toContain('from=/markdown')
   await page.unmount()
+})
+
+test('a link taken off screen stops listening for changes', async () => {
+  const page = await mountSignupLink()
+
+  expect(page.tabListeners.size).toBe(1)
+
+  await page.unmount()
+
+  expect(page.tabListeners.size).toBe(0)
 })

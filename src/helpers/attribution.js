@@ -171,6 +171,5 @@ export const recordAttribution = ({
   )
 }
 
-export const clearAttribution = ({ storage = getStorage() } = {}) => {
-  if (storage) removeEntry(storage)
-}
+export const clearAttribution = ({ storage = getStorage() } = {}) =>
+  removeEntry(storage)
