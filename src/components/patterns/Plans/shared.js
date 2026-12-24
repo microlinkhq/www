@@ -30,17 +30,14 @@ export const PricingCard = styled(Flex)`
     px: [3, 3, 4, 4],
     py: [3, 3, 4, 4],
     flex: 1,
+    width: '100%',
     minWidth: 0,
     maxWidth: ['100%', '100%', PLAN_CARD_MAX_WIDTH, PLAN_CARD_MAX_WIDTH]
   })}
   border: solid 1px ${colors.gray4};
 `
 
-export const PaidPricingCard = styled(PricingCard)`
-  ${theme({ px: 3 })}
-`
-
-export const FeaturedPricingCard = styled(PaidPricingCard)`
+export const FeaturedPricingCard = styled(PricingCard)`
   border: 2px solid transparent;
   background: linear-gradient(${colors.white}, ${colors.white}) padding-box,
     ${gradient} border-box;

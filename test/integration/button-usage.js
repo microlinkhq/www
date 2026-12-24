@@ -250,11 +250,11 @@ describe('buttons follow the design system', () => {
     ).toEqual([])
   })
 
-  test('the featured plan buy button is featured', () => {
+  test('the paid plan buy button is featured', () => {
     const src = sources.get(
       files.find(file => file.endsWith('/PaidPlanCard.js'))
     )
-    expect(src).toMatch(/<Checkout[^>]*variant=\{featured \? 'featured'/)
+    expect(src).toMatch(/<Checkout[^>]*variant='featured'/)
   })
 })
 
