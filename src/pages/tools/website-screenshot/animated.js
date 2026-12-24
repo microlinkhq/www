@@ -22,6 +22,7 @@ import Text from 'components/elements/Text'
 import Caption from 'components/patterns/Caption/Caption'
 import { ToolHero } from 'components/patterns/Tools/marketing/hero'
 import Faq from 'components/patterns/Faq/Faq'
+import faqStructured from 'components/patterns/Faq/faq-structured'
 import Layout from 'components/patterns/Layout'
 
 import { useClipboard } from 'components/hook/use-clipboard'
@@ -493,6 +494,153 @@ const USE_CASES = [
   }
 ]
 
+const FAQ_QUESTIONS = [
+  {
+    question: 'Is this animated screenshot tool really free?',
+    answer: (
+      <>
+        <div>
+          Yes. You can take up to{' '}
+          <b>{KEYLESS_REQUESTS_PER_DAY}&nbsp;animated screenshots per day</b> at
+          no cost. No credit card, no account required. Every free capture
+          includes all features: device emulation, ad blocking, and CDN caching.
+        </div>
+        <div>
+          Building an app or an AI agent? Use the{' '}
+          <Link href='/screenshot'>Screenshot API</Link> with a developer API
+          key to capture animations from your code.
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'How do I take an animated screenshot of a webpage?',
+    answer: (
+      <>
+        <div>
+          Paste the URL into the tool above, choose a device (desktop, tablet,
+          or mobile), set the recording duration, and click Generate. We open
+          the page in a real browser, capture the animated web page (including
+          CSS transitions, scroll effects, and interactive states) and return an
+          MP4 video within seconds.
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'How long can an animated screenshot be?',
+    answer: (
+      <>
+        <div>
+          You can record between <b>2&nbsp;and 10&nbsp;seconds</b>. The default
+          is 5&nbsp;seconds.
+        </div>
+        <div>
+          For pages with delayed animations or slow scroll interactions,
+          increase the duration using the slider in the options panel.
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'Can I take a full page animated screenshot of a long web page?',
+    answer: (
+      <>
+        <div>
+          The tool captures the visible viewport for the selected duration. For
+          long web pages, increase the recording time so more of the page
+          content and animations are captured. On the{' '}
+          <Link href='/docs/api/parameters/screenshot'>API</Link>, you have full
+          control over duration and viewport to capture entire animated pages
+          programmatically. For a static full-length capture, try the{' '}
+          <Link href='/tools/website-screenshot/full-page'>
+            full-page screenshot tool
+          </Link>
+          .
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'What format are animated screenshots saved in?',
+    answer: (
+      <div>
+        All animated screenshots are delivered as MP4 files using the H.264
+        codec. MP4 plays natively in every major browser and device, keeping
+        file sizes small without sacrificing quality. See the{' '}
+        <Link href='/docs/guides/screenshot/customizing-output'>
+          customizing output guide
+        </Link>{' '}
+        for more format options via the API.
+      </div>
+    )
+  },
+  {
+    question: 'Can I automate animated screen capture via API?',
+    answer: (
+      <>
+        <div>
+          Yes. The tool is powered by the{' '}
+          <Link href='/docs/api/parameters/screenshot'>
+            Microlink Screenshot API
+          </Link>
+          , which accepts a single REST call. Add{' '}
+          <code>screenshot: {'{ animated: true }'}</code> to capture any
+          animated webpage programmatically from Node.js, Python, Ruby, or plain
+          cURL. See the{' '}
+          <Link href='/docs/guides/screenshot/embedding'>embedding guide</Link>{' '}
+          for drop-in HTML snippets.
+        </div>
+        <div>
+          Use the <Link href='/integrations/sdk'>Microlink SDK</Link> for the
+          easiest integration, or call the HTTP endpoint directly. See{' '}
+          <Link href='/use-cases/website-screenshot/animated-screenshots'>
+            animated screenshots on the API
+          </Link>{' '}
+          for the duration, frame rate and container options. If something goes
+          wrong, check the{' '}
+          <Link href='/docs/guides/screenshot/troubleshooting'>
+            troubleshooting guide
+          </Link>
+          .
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'How does caching work?',
+    answer: (
+      <>
+        <div>
+          Animated screenshots are cached on our global CDN for 24 hours by
+          default. Cached responses are served instantly and{' '}
+          <b>don't count against your daily limit</b>. Read the{' '}
+          <Link href='/docs/guides/screenshot/caching-and-performance'>
+            caching &amp; performance guide
+          </Link>{' '}
+          for fine-grained control.
+        </div>
+        <div>
+          Turn off caching only if you need a fresh capture of a page that
+          updates frequently.
+        </div>
+      </>
+    )
+  }
+]
+
+const CONTACT_QUESTION = {
+  question: 'Any questions or issues?',
+  answer: (
+    <>
+      <span>
+        We are always available at:{' '}
+        <Link href='mailto:hello@microlink.io'>hello@microlink.io</Link>
+      </span>
+    </>
+  )
+}
+
 const ProductInformation = () => (
   <Faq
     css={theme({
@@ -502,157 +650,7 @@ const ProductInformation = () => (
       borderTop: `${borders[1]} ${colors.pinkest}`,
       borderBottom: `${borders[1]} ${colors.pinkest}`
     })}
-    questions={[
-      {
-        question: 'Is this animated screenshot tool really free?',
-        answer: (
-          <>
-            <div>
-              Yes. You can take up to{' '}
-              <b>
-                {KEYLESS_REQUESTS_PER_DAY}&nbsp;animated screenshots per day
-              </b>{' '}
-              at no cost. No credit card, no account required. Every free
-              capture includes all features: device emulation, ad blocking, and
-              CDN caching. Need multiple.
-            </div>
-            <div>
-              Building an app or an AI agent? Use the{' '}
-              <Link href='/screenshot'>Screenshot API</Link> with a developer
-              API key to capture animations from your code.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'How do I take an animated screenshot of a webpage?',
-        answer: (
-          <>
-            <div>
-              Paste the URL into the tool above, choose a device (desktop,
-              tablet, or mobile), set the recording duration, and click
-              Generate. We open the page in a real browser, capture the animated
-              web page (including CSS transitions, scroll effects, and
-              interactive states) and return an MP4 video within seconds.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'How long can an animated screenshot be?',
-        answer: (
-          <>
-            <div>
-              You can record between <b>2&nbsp;and 10&nbsp;seconds</b>. The
-              default is 5&nbsp;seconds.
-            </div>
-            <div>
-              For pages with delayed animations or slow scroll interactions,
-              increase the duration using the slider in the options panel.
-            </div>
-          </>
-        )
-      },
-      {
-        question:
-          'Can I take a full page animated screenshot of a long web page?',
-        answer: (
-          <>
-            <div>
-              The tool captures the visible viewport for the selected duration.
-              For long web pages, increase the recording time so more of the
-              page content and animations are captured. On the{' '}
-              <Link href='/docs/api/parameters/screenshot'>API</Link>, you have
-              full control over duration and viewport to capture entire animated
-              pages programmatically. For a static full-length capture, try the{' '}
-              <Link href='/tools/website-screenshot/full-page'>
-                full-page screenshot tool
-              </Link>
-              .
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'What format are animated screenshots saved in?',
-        answer: (
-          <div>
-            All animated screenshots are delivered as MP4 files using the H.264
-            codec. MP4 plays natively in every major browser and device, keeping
-            file sizes small without sacrificing quality. See the{' '}
-            <Link href='/docs/guides/screenshot/customizing-output'>
-              customizing output guide
-            </Link>{' '}
-            for more format options via the API.
-          </div>
-        )
-      },
-      {
-        question: 'Can I automate animated screen capture via API?',
-        answer: (
-          <>
-            <div>
-              Yes. The tool is powered by the{' '}
-              <Link href='/docs/api/parameters/screenshot'>
-                Microlink Screenshot API
-              </Link>
-              , which accepts a single REST call. Add{' '}
-              <code>screenshot: {'{ animated: true }'}</code> to capture any
-              animated webpage programmatically from Node.js, Python, Ruby, or
-              plain cURL. See the{' '}
-              <Link href='/docs/guides/screenshot/embedding'>
-                embedding guide
-              </Link>{' '}
-              for drop-in HTML snippets.
-            </div>
-            <div>
-              Use the <Link href='/integrations/sdk'>Microlink SDK</Link> for
-              the easiest integration, or call the HTTP endpoint directly. See{' '}
-              <Link href='/use-cases/website-screenshot/animated-screenshots'>
-                animated screenshots on the API
-              </Link>{' '}
-              for the duration, frame rate and container options. If something
-              goes wrong, check the{' '}
-              <Link href='/docs/guides/screenshot/troubleshooting'>
-                troubleshooting guide
-              </Link>
-              .
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'How does caching work?',
-        answer: (
-          <>
-            <div>
-              Animated screenshots are cached on our global CDN for 24 hours by
-              default. Cached responses are served instantly and{' '}
-              <b>don't count against your daily limit</b>. Read the{' '}
-              <Link href='/docs/guides/screenshot/caching-and-performance'>
-                caching &amp; performance guide
-              </Link>{' '}
-              for fine-grained control.
-            </div>
-            <div>
-              Turn off caching only if you need a fresh capture of a page that
-              updates frequently.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Any questions or issues?',
-        answer: (
-          <>
-            <span>
-              We are always available at:{' '}
-              <Link href='mailto:hello@microlink.io'>hello@microlink.io</Link>
-            </span>
-          </>
-        )
-      }
-    ]}
+    questions={[...FAQ_QUESTIONS, CONTACT_QUESTION]}
   />
 )
 
@@ -686,52 +684,7 @@ export const Head = () => (
           description: `Free tier with ${KEYLESS_REQUESTS_PER_DAY} animated screenshots per day`
         }
       },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: 'Is this animated screenshot tool really free?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: `Yes. You can take up to ${KEYLESS_REQUESTS_PER_DAY} animated screenshots per day at no cost. No credit card, no account required. Every free capture includes all features: device emulation, ad blocking, and CDN caching. Building an app or an AI agent? Use the Screenshot API with a developer API key to capture animations from your code.`
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'How do I take an animated screenshot of a webpage?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Paste the URL into the tool, choose a device (desktop, tablet, or mobile), set the recording duration, and click Generate. We open the page in a real browser, capture the animated web page (including CSS transitions, scroll effects, and interactive states) and return an MP4 video within seconds.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'How long can an animated screenshot be?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'You can record between 2 and 10 seconds. The default is 5 seconds. For pages with delayed animations or slow scroll interactions, increase the duration using the slider in the options panel.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'Can I take a full page animated screenshot of a long web page?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'The tool captures the visible viewport for the selected duration. For long web pages, increase the recording time so more of the page content and animations are captured. On the API, you have full control over duration and viewport to capture entire animated pages programmatically.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'What format are animated screenshots saved in?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'All animated screenshots are delivered as MP4 files using the H.264 codec. MP4 plays natively in every major browser and device, keeping file sizes small without sacrificing quality.'
-            }
-          }
-        ]
-      }
+      faqStructured(FAQ_QUESTIONS)
     ]}
   />
 )

@@ -14,6 +14,7 @@ import {
   ScreenshotExtensionPitch
 } from 'components/patterns/ChromeExtensionBanner/ChromeExtensionBanner'
 import Faq from 'components/patterns/Faq/Faq'
+import faqStructured from 'components/patterns/Faq/faq-structured'
 import Layout from 'components/patterns/Layout'
 
 import { CDN_EDGES } from 'helpers/cdn-edges'
@@ -393,6 +394,137 @@ const UseCases = () => (
   />
 )
 
+const FAQ_QUESTIONS = [
+  {
+    question: 'Is this mobile screenshot tool really free?',
+    answer: (
+      <>
+        <div>
+          Yes! You can take up to{' '}
+          <b>{KEYLESS_REQUESTS_PER_DAY}&nbsp;mobile screenshots per day</b> for
+          free, with no credit card required. Free screenshots include all
+          features: phone emulation, full-page capture, portrait and landscape
+          modes, and multiple formats.
+        </div>
+        <div>
+          Building an app or an AI agent? Use the{' '}
+          <Link href='/screenshot'>Screenshot API</Link> with a developer API
+          key to take screenshots from your code.
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'Which phones can I emulate?',
+    answer: (
+      <>
+        <div>
+          We support the most popular smartphones including iPhone 17 Pro Max,
+          iPhone 17 Pro, iPhone 17, iPhone 17 Air, Samsung Galaxy S26 Ultra,
+          Samsung Galaxy S26, Samsung Galaxy A16, Samsung Galaxy A06, Google
+          Pixel 10 Pro, Google Pixel 10 Pro XL, and Google Pixel 10.
+        </div>
+        <div>
+          Each device uses its real CSS viewport dimensions for pixel-perfect
+          mobile screenshots. See the{' '}
+          <Link href='/docs/guides/screenshot/browser-settings'>
+            browser settings guide
+          </Link>{' '}
+          for advanced device emulation via the API.
+        </div>
+        <div>
+          <b>Need a custom size?</b> Use the{' '}
+          <Link href='/tools/website-screenshot'>standard screenshot tool</Link>
+          .
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'Can I take landscape screenshots?',
+    answer: (
+      <>
+        <div>
+          Yes! Toggle between portrait and landscape orientation for any phone
+          model. The viewport dimensions are automatically swapped to give you
+          an accurate landscape view.
+        </div>
+      </>
+    )
+  },
+  {
+    question: "What's the quality of the screenshots?",
+    answer: (
+      <>
+        <div>
+          We always use the best quality settings for the screenshots. Then we
+          compress the images to the smallest file size possible without losing
+          quality. Learn about all the available options in the{' '}
+          <Link href='/docs/guides/screenshot/customizing-output'>
+            customizing output guide
+          </Link>
+          .
+        </div>
+      </>
+    )
+  },
+  {
+    question:
+      'Can I screenshot a website in different mobile devices at the same time?',
+    answer: (
+      <>
+        <div>
+          The free tool handles one device at a time. For batch captures across
+          multiple devices simultaneously, use our{' '}
+          <Link href='/screenshot'>Screenshot API</Link> which supports any
+          custom viewport or preset device in a single request. You can also try
+          the{' '}
+          <Link href='/tools/website-screenshot/bulk'>
+            bulk screenshot tool
+          </Link>
+          . Check the{' '}
+          <Link href='/docs/guides/screenshot/embedding'>embedding guide</Link>{' '}
+          for delivery patterns.
+        </div>
+      </>
+    )
+  },
+  {
+    question:
+      "What's the difference between a viewport screenshot and a full page capture?",
+    answer: (
+      <>
+        <div>
+          A viewport screenshot captures only the visible area of the screen
+          (what you'd see without scrolling). A full page screen capture mobile
+          screenshot stitches together the entire page from top to bottom, ideal
+          for documenting long pages. Try the{' '}
+          <Link href='/tools/website-screenshot/full-page'>
+            full page screenshot tool
+          </Link>{' '}
+          for desktop full page captures.
+        </div>
+      </>
+    )
+  }
+]
+
+const CONTACT_QUESTION = {
+  question: 'Any question or issue?',
+  answer: (
+    <>
+      <span>
+        Check our{' '}
+        <Link href='/docs/guides/screenshot/troubleshooting'>
+          troubleshooting guide
+        </Link>{' '}
+        for common fixes, or reach us at:{' '}
+        <Link href='mailto:hello@microlink.io'>hello@microlink.io</Link>
+      </span>
+    </>
+  )
+}
+
 const ProductInformation = () => (
   <Faq
     css={theme({
@@ -402,139 +534,7 @@ const ProductInformation = () => (
       borderTop: `${borders[1]} ${colors.pinkest}`,
       borderBottom: `${borders[1]} ${colors.pinkest}`
     })}
-    questions={[
-      {
-        question: 'Is this mobile screenshot tool really free?',
-        answer: (
-          <>
-            <div>
-              Yes! You can take up to{' '}
-              <b>{KEYLESS_REQUESTS_PER_DAY}&nbsp;mobile screenshots per day</b>{' '}
-              for free, with no credit card required. Free screenshots include
-              all features: phone emulation, full-page capture, portrait and
-              landscape modes, and multiple formats.
-            </div>
-            <div>
-              Building an app or an AI agent? Use the{' '}
-              <Link href='/screenshot'>Screenshot API</Link> with a developer
-              API key to take screenshots from your code.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Which phones can I emulate?',
-        answer: (
-          <>
-            <div>
-              We support the most popular smartphones including iPhone 17 Pro
-              Max, iPhone 17 Pro, iPhone 17, iPhone 17 Air, Samsung Galaxy S26
-              Ultra, Samsung Galaxy S26, Samsung Galaxy A16, Samsung Galaxy A06,
-              Google Pixel 10 Pro, Google Pixel 10 Pro XL, and Google Pixel 10.
-            </div>
-            <div>
-              Each device uses its real CSS viewport dimensions for
-              pixel-perfect mobile screenshots. See the{' '}
-              <Link href='/docs/guides/screenshot/browser-settings'>
-                browser settings guide
-              </Link>{' '}
-              for advanced device emulation via the API.
-            </div>
-            <div>
-              <b>Need a custom size?</b> Use the{' '}
-              <Link href='/tools/website-screenshot'>
-                standard screenshot tool
-              </Link>
-              .
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Can I take landscape screenshots?',
-        answer: (
-          <>
-            <div>
-              Yes! Toggle between portrait and landscape orientation for any
-              phone model. The viewport dimensions are automatically swapped to
-              give you an accurate landscape view.
-            </div>
-          </>
-        )
-      },
-      {
-        question: "What's the quality of the screenshots?",
-        answer: (
-          <>
-            <div>
-              We always use the best quality settings for the screenshots. Then
-              we compress the images to the smallest file size possible without
-              losing quality. Learn about all the available options in the{' '}
-              <Link href='/docs/guides/screenshot/customizing-output'>
-                customizing output guide
-              </Link>
-              .
-            </div>
-          </>
-        )
-      },
-      {
-        question:
-          'Can I screenshot a website in different mobile devices at the same time?',
-        answer: (
-          <>
-            <div>
-              The free tool handles one device at a time. For batch captures
-              across multiple devices simultaneously, use our{' '}
-              <Link href='/screenshot'>Screenshot API</Link> which supports any
-              custom viewport or preset device in a single request. You can also
-              try the{' '}
-              <Link href='/tools/website-screenshot/bulk'>
-                bulk screenshot tool
-              </Link>
-              . Check the{' '}
-              <Link href='/docs/guides/screenshot/embedding'>
-                embedding guide
-              </Link>{' '}
-              for delivery patterns.
-            </div>
-          </>
-        )
-      },
-      {
-        question:
-          "What's the difference between a viewport screenshot and a full page capture?",
-        answer: (
-          <>
-            <div>
-              A viewport screenshot captures only the visible area of the screen
-              (what you'd see without scrolling). A full page screen capture
-              mobile screenshot stitches together the entire page from top to
-              bottom, ideal for documenting long pages. Try the{' '}
-              <Link href='/tools/website-screenshot/full-page'>
-                full page screenshot tool
-              </Link>{' '}
-              for desktop full page captures.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Any question or issue?',
-        answer: (
-          <>
-            <span>
-              Check our{' '}
-              <Link href='/docs/guides/screenshot/troubleshooting'>
-                troubleshooting guide
-              </Link>{' '}
-              for common fixes, or reach us at:{' '}
-              <Link href='mailto:hello@microlink.io'>hello@microlink.io</Link>
-            </span>
-          </>
-        )
-      }
-    ]}
+    questions={[...FAQ_QUESTIONS, CONTACT_QUESTION]}
   />
 )
 
@@ -568,44 +568,7 @@ export const Head = () => (
           description: `Free tier with ${KEYLESS_REQUESTS_PER_DAY} mobile screenshots per day`
         }
       },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: 'Is this mobile screenshot tool really free?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: `Yes! You can take up to ${KEYLESS_REQUESTS_PER_DAY} mobile screenshots per day for free, with no credit card required. Free screenshots include all features: phone emulation, full-page capture, portrait and landscape modes, and multiple formats. Building an app or an AI agent? Use the Screenshot API with a developer API key to take screenshots from your code.`
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'Which phones can I emulate?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'We support the most popular smartphones including iPhone 17 Pro Max, iPhone 17 Pro, iPhone 17, iPhone 17 Air, Samsung Galaxy S26 Ultra, Samsung Galaxy S26, Samsung Galaxy A16, Samsung Galaxy A06, Google Pixel 10 Pro, Google Pixel 10 Pro XL, and Google Pixel 10. Each device uses its real CSS viewport dimensions for pixel-perfect mobile screenshots.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'Can I take landscape screenshots?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Yes! Toggle between portrait and landscape orientation for any phone model. The viewport dimensions are automatically swapped to give you an accurate landscape view.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'Can I screenshot a website in different mobile devices at the same time?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'The free tool handles one device at a time. For batch captures across multiple devices simultaneously, use the Microlink Screenshot API which supports any custom viewport or preset device in a single request.'
-            }
-          }
-        ]
-      }
+      faqStructured(FAQ_QUESTIONS)
     ]}
   />
 )

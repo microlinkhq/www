@@ -30,7 +30,7 @@ import {
 } from 'components/patterns/ChromeExtensionBanner/ChromeExtensionBanner'
 import { SCREENSHOT_EXTENSION } from 'components/patterns/ExtensionStory/store-listings'
 import Faq from 'components/patterns/Faq/Faq'
-import toPlainText from 'components/patterns/Faq/to-plain-text'
+import faqStructured from 'components/patterns/Faq/faq-structured'
 import Layout from 'components/patterns/Layout'
 
 import { CDN_EDGES } from 'helpers/cdn-edges'
@@ -587,18 +587,7 @@ export const Head = () => (
           description: `Free tier with ${KEYLESS_REQUESTS_PER_DAY} full page screenshots per day`
         }
       },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: FAQ_QUESTIONS.map(({ question, answer }) => ({
-          '@type': 'Question',
-          name: question,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: toPlainText(answer)
-          }
-        }))
-      }
+      faqStructured(FAQ_QUESTIONS)
     ]}
   />
 )
