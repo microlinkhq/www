@@ -1,7 +1,7 @@
 import { decodeEntities } from 'helpers/decode-entities'
 
 const SINGLE_FRAME =
-  /^\s*(?:<div([^<>]*)>\s*)?<iframe([^<>]*)>\s*<\/iframe>\s*(<\/div>)?\s*$/i
+  /^\s*(?:<div(?![^\s/>])([^<>]*)>\s*)?<iframe(?![^\s/>])([^<>]*)>\s*<\/iframe>\s*(<\/div>)?\s*$/i
 
 const ATTRIBUTE = /([^\s"'=/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"']+)))?/g
 
@@ -42,13 +42,16 @@ export const FRAME_TITLE = 'Provider embed'
 
 export const FRAME_ALLOW = FRAME_FEATURES.join('; ')
 
-const attributesOf = source =>
-  Object.fromEntries(
-    Array.from(source.matchAll(ATTRIBUTE), ([, name, ...values]) => [
+const attributesOf = source => {
+  const pairs = Array.from(
+    source.matchAll(ATTRIBUTE),
+    ([, name, ...values]) => [
       name.toLowerCase(),
       decodeEntities(values.find(value => value !== undefined) ?? '')
-    ])
+    ]
   )
+  return Object.fromEntries(pairs.reverse())
+}
 
 const camelCase = property =>
   property.replace(/-(\w)/g, (_, letter) => letter.toUpperCase())

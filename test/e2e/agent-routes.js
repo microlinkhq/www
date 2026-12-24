@@ -15,18 +15,31 @@ const ACCEPT_ANY = '*/*'
 
 const CDN_MERGED_HEADERS = ['vary']
 
-const { headers: headerRules } = JSON.parse(
-  fs.readFileSync(path.join(process.cwd(), 'vercel.json'), 'utf8')
-)
+const MASTER_CONFIG_URL =
+  'https://raw.githubusercontent.com/microlinkhq/www/master/vercel.json'
 
-const SECURITY_HEADERS = headerRules
-  .find(
-    ({ source, headers }) =>
-      source === '/(.*)' &&
-      headers.some(({ key }) => key.toLowerCase() === 'x-frame-options')
-  )
-  .headers.map(({ key, value }) => [key.toLowerCase(), value])
-  .filter(([name]) => !CDN_MERGED_HEADERS.includes(name))
+const servedConfig = async () => {
+  if (process.env.AGENT_ROUTES_URL) {
+    const file = path.join(process.cwd(), 'vercel.json')
+    return JSON.parse(fs.readFileSync(file, 'utf8'))
+  }
+  const response = await fetch(MASTER_CONFIG_URL, {
+    signal: AbortSignal.timeout(REQUEST_ABORT_TIMEOUT)
+  })
+  return response.json()
+}
+
+const securityHeaders = async () => {
+  const { headers: headerRules } = await servedConfig()
+  return headerRules
+    .find(
+      ({ source, headers }) =>
+        source === '/(.*)' &&
+        headers.some(({ key }) => key.toLowerCase() === 'x-frame-options')
+    )
+    .headers.map(({ key, value }) => [key.toLowerCase(), value])
+    .filter(([name]) => !CDN_MERGED_HEADERS.includes(name))
+}
 
 const MISSING_PATHNAME = '/notexist-agent-routes-probe'
 
@@ -143,9 +156,10 @@ describe(`agent routes on ${BASE_URL}`, () => {
   test(
     'pages carry the security headers configured in vercel.json',
     async () => {
+      const expected = await securityHeaders()
       const response = await request('/pricing', ACCEPT_HTML)
-      expect(SECURITY_HEADERS.length).toBeGreaterThan(0)
-      for (const [name, value] of SECURITY_HEADERS) {
+      expect(expected.length).toBeGreaterThan(0)
+      for (const [name, value] of expected) {
         expect(response.headers.get(name), name).toBe(value)
       }
     },

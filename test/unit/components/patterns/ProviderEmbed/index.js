@@ -1,4 +1,5 @@
-import React from 'react'
+import React, { useState } from 'react'
+import { ServerStyleSheet } from 'styled-components'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
 import { ProviderEmbed } from '../../../../../src/components/patterns/ProviderEmbed'
@@ -26,7 +27,33 @@ const framesOf = props =>
   ).map(attributesOf)
 
 const documentOf = ({ src }) =>
-  decodeURIComponent(src.slice(DOCUMENT_PREFIX.length))
+  decodeURIComponent(
+    src.slice(DOCUMENT_PREFIX.length).replaceAll('&#x27;', "'")
+  )
+
+const stylesOf = props => {
+  const sheet = new ServerStyleSheet()
+  renderMarkup(sheet.collectStyles(<ProviderEmbed {...props} />))
+  const styles = sheet.getStyleTags()
+  sheet.seal()
+  return styles
+}
+
+const mountSwappable = async initialHtml => {
+  let setHtml
+  const Swappable = () => {
+    const [html, set] = useState(initialHtml)
+    setHtml = set
+    return <ProviderEmbed html={html} />
+  }
+  const page = await mountInFakeDom(<Swappable />)
+  return {
+    page,
+    frames: () => page.all(node => node.nodeName === 'IFRAME'),
+    rerender: html => page.run(() => setHtml(html)),
+    unmount: page.unmount
+  }
+}
 
 describe('ProviderEmbed player', () => {
   test('draws a provider player with its own size and title', () => {
@@ -55,6 +82,30 @@ describe('ProviderEmbed player', () => {
     )
   })
 
+  test('takes the first of two attributes with one name, as browsers do', () => {
+    const [frame] = framesOf({
+      html: '<iframe src="https://player.example/v/1" src="https://player.example/v/2" title="First" title="Second"></iframe>'
+    })
+    expect(frame).toMatchObject({
+      src: 'https://player.example/v/1',
+      title: 'First'
+    })
+  })
+
+  test('centers the player in a block box, so a wrapper keeps its width', () => {
+    const styles = stylesOf({ html: PLAYER })
+    expect(styles).toContain('margin-inline:auto')
+    expect(styles).not.toContain('display:flex')
+  })
+
+  test('loads a new player in a new frame, leaving history alone', async () => {
+    const { frames, rerender, unmount } = await mountSwappable(PLAYER)
+    const [first] = frames()
+    await rerender(PLAYER.replace('/v/1', '/v/2'))
+    expect(frames()[0]).not.toBe(first)
+    await unmount()
+  })
+
   test('names a player that has no title', () => {
     const [frame] = framesOf({
       html: '<iframe src="https://player.example/v/1"></iframe>'
@@ -74,7 +125,12 @@ describe('ProviderEmbed document', () => {
       '<iframe src="mailto:hi@example.com"></iframe>'
     ],
     ['an inline document', '<iframe srcdoc="<p>Hi</p>"></iframe>'],
-    ['an unclosed wrapper', `<div>${PLAYER}`]
+    ['an unclosed wrapper', `<div>${PLAYER}`],
+    ['a lookalike wrapper tag', `<divider>${PLAYER}</div>`],
+    [
+      'a lookalike frame tag',
+      '<iframes src="https://player.example/v/1"></iframe>'
+    ]
   ])('shows %s in its own document', (_, markup) => {
     const html = renderMarkup(<ProviderEmbed html={markup} />)
     const [frame, ...others] = framesOf({ html: markup })
@@ -93,6 +149,50 @@ describe('ProviderEmbed document', () => {
     expect(documentOf(frame)).toContain(
       `${PLAYER}<script src="https://widget.example/a.js" async></script>`
     )
+  })
+
+  test('stacks the markup and gives each block the full width', () => {
+    const [frame] = framesOf({ html: WIDGET })
+    expect(documentOf(frame)).toContain(
+      'body{position:relative;display:flex;flex-direction:column;align-items:center}body>div{width:100%}'
+    )
+  })
+
+  test('replaces half a surrogate pair instead of failing to render', () => {
+    const [frame] = framesOf({ html: '<p>a\uD800b 🚀</p>' })
+    expect(documentOf(frame)).toContain('<p>a\uFFFDb 🚀</p>')
+  })
+
+  test('reports the height of its content, so the frame can shrink', () => {
+    const [frame] = framesOf({ html: WIDGET })
+    const script = documentOf(frame).split('<script>').at(-1)
+    const posted = []
+    const document = {
+      documentElement: { scrollHeight: 900 },
+      body: { scrollHeight: 300 }
+    }
+    // eslint-disable-next-line no-new-func
+    new Function(
+      'document',
+      'parent',
+      'setTimeout',
+      script.split('</script>')[0]
+    )(
+      document,
+      { postMessage: message => posted.push(message.height) },
+      () => {}
+    )
+    expect(posted).toEqual([300])
+  })
+
+  test('loads new markup in a new frame at its own height', async () => {
+    const { page, frames, rerender, unmount } = await mountSwappable(WIDGET)
+    const [first] = frames()
+    await rerender('<blockquote>Another post</blockquote>')
+    const [second] = frames()
+    expect(second).not.toBe(first)
+    expect(page.props(second).style).toBeUndefined()
+    await unmount()
   })
 
   test('has an empty document when the response has no markup', () => {

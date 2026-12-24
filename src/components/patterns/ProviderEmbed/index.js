@@ -7,14 +7,13 @@ import { parseProviderFrame } from './provider-frame'
 
 const EmbedBox = styled('div')`
   position: relative;
-  display: flex;
-  justify-content: center;
   width: 100%;
   contain: layout paint;
 
   & iframe {
     display: block;
     max-width: 100%;
+    margin-inline: auto;
   }
 
   ${FRAME_WIDTH_CSS}
@@ -23,6 +22,7 @@ const EmbedBox = styled('div')`
 const ProviderPlayer = ({ frame, wrapperStyle }) => {
   const player = (
     <iframe
+      key={frame.src}
       {...frame}
       title={frame.title}
       referrerPolicy='strict-origin-when-cross-origin'

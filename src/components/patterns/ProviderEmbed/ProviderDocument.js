@@ -12,16 +12,18 @@ const SANDBOX_PERMISSIONS =
 
 const RESIZE_MESSAGE_TYPE = 'microlink-embed-resize'
 
-const RESIZE_BRIDGE_SCRIPT = `(function(){var post=function(){try{var h=Math.max(document.documentElement.scrollHeight,document.body?document.body.scrollHeight:0);parent.postMessage({type:'${RESIZE_MESSAGE_TYPE}',height:h},'*')}catch(e){}};post();if(typeof ResizeObserver!=='undefined'){new ResizeObserver(post).observe(document.documentElement);if(document.body)new ResizeObserver(post).observe(document.body)}setTimeout(post,500);setTimeout(post,1500);setTimeout(post,3500)})();`
+const RESIZE_BRIDGE_SCRIPT = `(function(){var post=function(){try{var h=document.body?document.body.scrollHeight:document.documentElement.scrollHeight;parent.postMessage({type:'${RESIZE_MESSAGE_TYPE}',height:h},'*')}catch(e){}};post();if(typeof ResizeObserver!=='undefined'){new ResizeObserver(post).observe(document.documentElement);if(document.body)new ResizeObserver(post).observe(document.body)}setTimeout(post,500);setTimeout(post,1500);setTimeout(post,3500)})();`
 
 const documentHtml = (html, scripts) =>
-  `<!doctype html><html><head><meta charset="utf-8"><base href="${BASE_URL}" target="_blank"><style>html,body{margin:0;padding:0;background:transparent;font-family:system-ui,-apple-system,sans-serif}body{display:flex;align-items:flex-start;justify-content:center}iframe,blockquote,img{max-width:100%}${FRAME_WIDTH_CSS}</style></head><body>${html}${serializeEmbedScripts(
+  `<!doctype html><html><head><meta charset="utf-8"><base href="${BASE_URL}" target="_blank"><style>html,body{margin:0;padding:0;background:transparent;font-family:system-ui,-apple-system,sans-serif}body{position:relative;display:flex;flex-direction:column;align-items:center}body>div{width:100%}iframe,blockquote,img{max-width:100%}${FRAME_WIDTH_CSS}</style></head><body>${html}${serializeEmbedScripts(
     scripts
   )}<script>${RESIZE_BRIDGE_SCRIPT}</script></body></html>`
 
+const LONE_SURROGATE = /\p{Surrogate}/gu
+
 export const documentUrl = (html, scripts) =>
   `data:text/html;charset=utf-8,${encodeURIComponent(
-    documentHtml(html, scripts)
+    documentHtml(html, scripts).replace(LONE_SURROGATE, '\uFFFD')
   )}`
 
 const Frame = styled('iframe')`
@@ -32,7 +34,7 @@ const Frame = styled('iframe')`
   background: transparent;
 `
 
-export const ProviderDocument = ({ html, scripts }) => {
+const SizedFrame = ({ src }) => {
   const frameRef = useRef(null)
   const [height, setHeight] = useState(null)
 
@@ -47,8 +49,6 @@ export const ProviderDocument = ({ html, scripts }) => {
     return () => window.removeEventListener('message', onMessage)
   }, [])
 
-  const src = useMemo(() => documentUrl(html, scripts), [html, scripts])
-
   return (
     <Frame
       ref={frameRef}
@@ -60,4 +60,9 @@ export const ProviderDocument = ({ html, scripts }) => {
       style={height ? { height } : undefined}
     />
   )
+}
+
+export const ProviderDocument = ({ html, scripts }) => {
+  const src = useMemo(() => documentUrl(html, scripts), [html, scripts])
+  return <SizedFrame key={src} src={src} />
 }
