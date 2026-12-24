@@ -1,7 +1,7 @@
 import React from 'react'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
-import { decodeEntities } from '../../../../../src/helpers/og-card-metadata'
+import { decodeEntities } from '../../../../../src/helpers/decode-entities'
 import { headingsOf } from '../../../../utils/headings'
 import { renderMarkup } from '../../../../utils/render-markup'
 
