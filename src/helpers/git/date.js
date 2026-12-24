@@ -25,16 +25,14 @@ const toPathCandidates = pathname => {
   ]
 }
 
-const getDateFromPathname = (pathname, timestamps) => {
-  for (const candidate of toPathCandidates(pathname)) {
-    const value = timestamps[candidate]
-    const validDate = toDate(value)
-    if (validDate) return validDate
-  }
-}
+const getDatesFromPathname = (pathname, timestamps) =>
+  toPathCandidates(pathname)
+    .map(candidate => toDate(timestamps[candidate]))
+    .filter(Boolean)
+    .sort((left, right) => left - right)
 
 export const getLastModifiedFromPathname = pathname =>
-  getDateFromPathname(pathname, modifiedTimestamps)
+  getDatesFromPathname(pathname, modifiedTimestamps).at(-1)
 
 export const getCreatedFromPathname = pathname =>
-  getDateFromPathname(pathname, createdTimestamps)
+  getDatesFromPathname(pathname, createdTimestamps).at(0)
