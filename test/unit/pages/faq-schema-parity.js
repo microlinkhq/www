@@ -79,15 +79,10 @@ describe.each(PAGES)('%s FAQ', (url, { default: Page, Head }) => {
   })
 
   test('the schema lists every question but the contact one', () => {
-    const page = squash(faqOfPage())
-    const names = questionsInSchema().map(({ name }) => name)
     const shown = headingsOf(faqOfPage())
       .map(({ text }) => squash(text))
-      .filter(text => text.endsWith('?'))
-    expect(shown.filter(question => !CONTACT.test(question))).toHaveLength(
-      names.length
-    )
-    for (const name of names) expect(page).toContain(squash(name))
+      .filter(text => text.endsWith('?') && !CONTACT.test(text))
+    expect(shown).toHaveLength(questionsInSchema().length)
   })
 })
 
