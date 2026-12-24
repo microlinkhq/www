@@ -4,8 +4,6 @@ isPro: true
 description: 'Structured search results as JSON: no HTML parsing, no browser. Built for agents, prompts, and RAG pipelines.'
 ---
 
-import { Link } from 'components/elements/Link'
-
 Microlink Search turns public search surfaces into structured JSON through the [search](/docs/sdk/methods/search) method of the [Microlink SDK](/docs/sdk/getting-started/overview).
 
 No HTML parsing, no browser, no proxy fleet to manage. Send a query, get normalized results back. Microlink handles the infrastructure, rotation, and result extraction so your code stays focused on what to do with the data.
@@ -20,7 +18,7 @@ npm install microlink.io
 
 ## Your first query
 
-Create a client with your <Link href='https://dashboard.microlink.io/signup' children='API key' />, then query any surface:
+Create a client with your [API key](https://dashboard.microlink.io/signup), then query any surface:
 
 ```js
 import createClient from 'microlink.io'
