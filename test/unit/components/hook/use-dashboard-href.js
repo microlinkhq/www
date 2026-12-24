@@ -12,7 +12,7 @@ test('the href carries the current request volume from its first render', async 
   const Probe = ({ requests }) => {
     const href = useSignupHref({ requests })
     seen.push([String(requests), new URL(href).searchParams.get('requests')])
-    return <a href={href} />
+    return <a href={href}>Sign up</a>
   }
   const page = await mountInFakeDom(<Probe requests={2000} />, {
     window: { location: { search: '?utm_source=news' } }
@@ -27,7 +27,7 @@ test('the href carries the current request volume from its first render', async 
 })
 
 test('the query is read again after navigating to another page', async () => {
-  const Probe = () => <a href={useSignupHref()} />
+  const Probe = () => <a href={useSignupHref()}>Sign up</a>
   const at = url => (
     <ServerLocation url={url}>
       <Probe />
