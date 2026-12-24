@@ -28,7 +28,8 @@ const someNode = (root, matches) => {
 
 const isJsx = ({ type }) => type === 'JSXElement' || type === 'JSXFragment'
 
-const isReactSpecifier = ({ type, imported, local }) =>
+const isReactSpecifier = ({ type, importKind, imported, local }) =>
+  importKind !== 'type' &&
   local.name === 'React' &&
   (type !== 'ImportSpecifier' || imported.name === 'default')
 
@@ -88,6 +89,15 @@ describe('React in scope', () => {
     expect(
       lacksReact(
         "import type React from 'react'\nexport const a = <b />",
+        'a.tsx'
+      )
+    ).toBe(true)
+  })
+
+  test('does not count a React specifier marked as a type', () => {
+    expect(
+      lacksReact(
+        "import { type default as React } from 'react'\nexport const a = <b />",
         'a.tsx'
       )
     ).toBe(true)
