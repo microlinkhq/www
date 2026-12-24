@@ -9,7 +9,7 @@ const IMPORTANT = /\s*!important\s*$/i
 
 const SILENT_REFERRER_POLICIES = ['no-referrer', 'same-origin']
 
-const DEFAULT_REFERRER_POLICY = 'strict-origin-when-cross-origin'
+export const DEFAULT_REFERRER_POLICY = 'strict-origin-when-cross-origin'
 
 const FRAME_FEATURES = [
   'accelerometer',

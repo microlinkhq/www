@@ -1,4 +1,8 @@
-import { attributesOf, FRAME_TITLE } from './provider-frame'
+import {
+  attributesOf,
+  DEFAULT_REFERRER_POLICY,
+  FRAME_TITLE
+} from './provider-frame'
 
 const PLUGIN_BASE = 'https://www.facebook.com/plugins/'
 
@@ -59,7 +63,7 @@ export const parseFacebookWidget = html => {
         src: `${PLUGIN_BASE}${path}?${query}`,
         title: FRAME_TITLE,
         scrolling,
-        referrerPolicy: 'strict-origin-when-cross-origin',
+        referrerPolicy: DEFAULT_REFERRER_POLICY,
         allow: PLUGIN_ALLOW,
         allowFullScreen: true,
         style: { border: 0, ...styleOf(widget) }
