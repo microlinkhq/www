@@ -20,7 +20,7 @@ export const formatPrice = (prices, currencyCode) => {
   return value.toFixed(0)
 }
 
-export const PLAN_CARD_MAX_WIDTH = '380px'
+const PLAN_CARD_MAX_WIDTH = '380px'
 
 const PLAN_LIST_FONT_SIZE = [1, 1, '17px', '17px']
 

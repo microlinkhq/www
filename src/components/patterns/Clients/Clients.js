@@ -52,7 +52,7 @@ export const Clients = () => (
         letterSpacing: 3
       })}
     >
-      Last month usage
+      Monthly usage
     </Caps>
     <Flex
       css={theme({
