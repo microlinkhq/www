@@ -31,6 +31,12 @@ const runsFor = (job, github) =>
     endswith: (value, suffix) => value.endsWith(suffix)
   })
 
+const runStep = (step, env) =>
+  spawnSync('bash', ['-e', '-c', `pnpm() { echo "$@"; }\n${step.run}`], {
+    env: { PATH: process.env.PATH, ...env },
+    encoding: 'utf8'
+  })
+
 describe('test workflow', () => {
   test('runs every test project except e2e', () => {
     const offline = vitestConfig.test.projects
@@ -77,21 +83,17 @@ describe('deploy routes workflow', () => {
     )
   })
 
-  const runStep = url =>
-    spawnSync('bash', ['-e', '-c', `pnpm() { echo "$@"; }\n${routes.run}`], {
-      env: { PATH: process.env.PATH, AGENT_ROUTES_URL: url },
-      encoding: 'utf8'
-    })
+  const runRoutes = url => runStep(routes, { AGENT_ROUTES_URL: url })
 
   test('runs the routes test when the deploy has a URL', () => {
-    const { status, stdout } = runStep('https://preview.example')
+    const { status, stdout } = runRoutes('https://preview.example')
 
     expect(status).toBe(0)
     expect(stdout.trim()).toBe('test:e2e test/e2e/agent-routes.js')
   })
 
   test('fails instead of testing the live site when the URL is empty', () => {
-    const { status, stdout } = runStep('')
+    const { status, stdout } = runRoutes('')
 
     expect(status).not.toBe(0)
     expect(stdout).toBe('')
@@ -137,12 +139,30 @@ describe('live workflow', () => {
     const commands = job.steps.map(step => step.run)
 
     expect(commands).toContain('pnpm build:data')
-    expect(commands.indexOf('pnpm test')).toBeGreaterThan(
+    expect(commands.indexOf(stepNamed(job, 'Test').run)).toBeGreaterThan(
       commands.indexOf('pnpm build:data')
     )
     expect(stepNamed(job, 'Build data').env.MICROLINK_API_KEY).toBe(
       API_KEY_SECRET
     )
+  })
+
+  test('runs every project when it has the API key', () => {
+    const { status, stdout } = runStep(stepNamed(job, 'Test'), {
+      MICROLINK_API_KEY: 'key'
+    })
+
+    expect(status).toBe(0)
+    expect(stdout.trim()).toBe('test')
+  })
+
+  test('fails instead of skipping the keyed tests without the API key', () => {
+    const { status, stdout } = runStep(stepNamed(job, 'Test'), {
+      MICROLINK_API_KEY: ''
+    })
+
+    expect(status).not.toBe(0)
+    expect(stdout).toBe('')
   })
 
   test('gives the tests every variable e2e reads, except unset ones', () => {

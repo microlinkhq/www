@@ -33,6 +33,6 @@ jobs:
         env:
           MICROLINK_API_KEY: ${{ secrets.MICROLINK_API_KEY }}
       - name: Test
-        run: pnpm test
+        run: test -n "$MICROLINK_API_KEY" && pnpm test
         env:
           MICROLINK_API_KEY: ${{ secrets.MICROLINK_API_KEY }}
