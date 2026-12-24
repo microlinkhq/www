@@ -1,14 +1,15 @@
-import fs from 'node:fs'
-import path from 'node:path'
 import { describe, expect, test } from 'vitest'
 
+import { generatedList } from '../../utils/generated-list'
 import { read } from '../../utils/read-source'
 
-const OSS_PATH = path.join(process.cwd(), 'data/oss.json')
-const ossData = fs.existsSync(OSS_PATH)
-  ? JSON.parse(fs.readFileSync(OSS_PATH, 'utf8'))
-  : null
-const OSS_NAMES = new Set((ossData ?? []).map(({ name }) => name))
+const OSS_NAMES = new Set(
+  generatedList({
+    data: 'data/oss.json',
+    key: 'name',
+    snapshot: 'test/utils/fixtures/oss-names.json'
+  })
+)
 
 const PAGES = [
   'src/pages/api.js',
@@ -55,7 +56,7 @@ describe('OpenSource pattern', () => {
     expect(repoSlugs(read(HOME_SECTION)).length).toBeGreaterThanOrEqual(3)
   })
 
-  test.skipIf(!ossData)('every repo slug exists in data/oss.json', () => {
+  test('every repo slug exists in data/oss.json', () => {
     const slugs = new Set(
       PAGES.flatMap(page => repoSlugs(read(page))).concat(
         repoSlugs(read(HOME_SECTION))
@@ -66,7 +67,7 @@ describe('OpenSource pattern', () => {
         true
       )
     }
-    expect(Math.floor(ossData.length / 10) * 10).toBeGreaterThanOrEqual(50)
+    expect(Math.floor(OSS_NAMES.size / 10) * 10).toBeGreaterThanOrEqual(50)
   })
 
   test.each(PAGES)('%s does not re-declare the pattern locally', page => {
