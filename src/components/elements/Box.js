@@ -9,9 +9,17 @@ import {
 } from '@techstack/styled-system'
 
 import styled from 'styled-components'
+import { withoutContrastOverColor } from 'theme'
 
-const Box = styled('div')(
-  compose(border, color, layout, position, space, variant({ key: 'button' }))
+const boxStyles = compose(
+  border,
+  color,
+  layout,
+  position,
+  space,
+  variant({ key: 'button' })
 )
+
+const Box = styled('div')(props => boxStyles(withoutContrastOverColor(props)))
 
 export default Box

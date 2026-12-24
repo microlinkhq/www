@@ -239,7 +239,6 @@ export const runIsBusy = status => status === 'loading'
 const VertChip = styled.button`
   cursor: pointer;
   font: inherit;
-  color: inherit;
   touch-action: manipulation;
   transition: background-color ${transition.short};
   ${theme({
@@ -248,6 +247,7 @@ const VertChip = styled.button`
     gap: 1,
     flexShrink: 0,
     border: 0,
+    color: 'inherit',
     bg: 'transparent',
     borderRadius: PICKER_RADIUS,
     py: '3px',
@@ -257,12 +257,12 @@ const VertChip = styled.button`
 
   @media (hover: hover) and (pointer: fine) {
     &:hover {
-      ${theme({ bg: 'black05' })};
+      ${theme({ bg: 'black05', color: 'inherit' })};
     }
   }
 
   &[aria-expanded='true'] {
-    ${theme({ bg: 'black05' })};
+    ${theme({ bg: 'black05', color: 'inherit' })};
   }
 `
 
