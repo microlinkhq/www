@@ -17,17 +17,22 @@ import { PLAN_CARD_MAX_WIDTH } from './shared'
 const FEATURED_PLAN = PLANS.find(plan => plan.id === 'pro')
 
 const PLAN_ROW_MAX_WIDTH = '1280px'
+const MAX_CARDS_IN_A_ROW = 5
+const THREE_PER_ROW = 'calc(33.333% - 11px)'
 
 export const paidPlansFor = region =>
   region === INDIA_REGION ? [INDIA_PLAN, ...PLANS] : PLANS
 
-export const paidCardWidth = count => [
-  '100%',
-  'calc(50% - 8px)',
-  'calc(33.333% - 11px)',
+const singleRowWidth = count =>
   `calc(${(100 / count).toFixed(3)}% - ${Math.ceil(
     (16 * (count - 1)) / count
   )}px)`
+
+export const paidCardWidth = count => [
+  '100%',
+  'calc(50% - 8px)',
+  THREE_PER_ROW,
+  count > MAX_CARDS_IN_A_ROW ? THREE_PER_ROW : singleRowWidth(count)
 ]
 
 const Plans = ({ footer = 'none', nameAs = 'h3' }) => {

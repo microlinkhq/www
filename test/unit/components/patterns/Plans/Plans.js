@@ -127,8 +127,10 @@ describe('for a visitor in India', () => {
   })
 })
 
-test('the cards share one desktop row, whatever their count', () => {
-  expect(paidCardWidth(5).at(-1)).toBe('calc(20.000% - 13px)')
-  expect(paidCardWidth(6).at(-1)).toBe('calc(16.667% - 14px)')
-  expect(paidCardWidth(5)[0]).toBe('100%')
+test('five cards share one desktop row, and six make two rows of three', () => {
+  expect(paidCardWidth(PLANS.length).at(-1)).toBe('calc(20.000% - 13px)')
+  expect(paidCardWidth(paidPlansFor('IN').length).at(-1)).toBe(
+    'calc(33.333% - 11px)'
+  )
+  expect(paidCardWidth(PLANS.length)[0]).toBe('100%')
 })
