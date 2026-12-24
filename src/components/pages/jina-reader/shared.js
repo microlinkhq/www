@@ -166,7 +166,7 @@ export const COMPARISON = {
     {
       feature: 'Response caching',
       href: '/features/ttl',
-      microlink: `${CACHE_TTL_RANGE}`,
+      microlink: CACHE_TTL_RANGE,
       jina: '1 hour',
       note: 'Microlink cache hits are free and fast, and ttl is settable with any API key. Reader caches a fetched page for 1 hour (3600 seconds). X-No-Cache bypasses it, and X-Cache-Tolerance sets how stale a cached page may be.'
     },

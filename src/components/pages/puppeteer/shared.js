@@ -257,7 +257,7 @@ export const COMPARISON = {
     {
       feature: 'Response caching',
       href: '/features/ttl',
-      microlink: `${CACHE_TTL_RANGE}`,
+      microlink: CACHE_TTL_RANGE,
       puppeteer: 'Your code',
       note: 'Default ttl is 24 hours, and a cache hit is not counted against the plan.'
     },

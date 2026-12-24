@@ -3,9 +3,7 @@ title: Error codes
 description: 'Troubleshoot Microlink API error codes including EAUTH, ERATE, and EBRWSRTIMEOUT. Find solutions for authentication issues, rate limits, timeouts, and parameters that need an API key.'
 ---
 
-import { PLANS } from 'helpers/pro-plans'
-
-import { PAID_CONCURRENCY } from 'helpers/pro-plans'
+import { PAID_CONCURRENCY, PLANS } from 'helpers/pro-plans'
 import {
   FREE_PLAN_REQUEST_TIMEOUT_SECONDS,
   PAID_PLAN_REQUEST_TIMEOUTS,

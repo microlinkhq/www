@@ -41,7 +41,7 @@ const PROMPTS = {
   }
 }
 
-const entryPlanFacts = plan => [
+const planFacts = plan => [
   `${plan.reqsPerMonth} requests/month`,
   ...(plan === INDIA_PLAN ? ['No daily cap'] : []),
   'Proxy included',
@@ -55,7 +55,7 @@ export const upgradeCodeFor = error => {
   return hasUpgradePrompt(error?.code) ? error.code : null
 }
 
-const EntryPlanCheckout = ({ cta, plan }) => {
+const PlanCheckout = ({ cta, plan }) => {
   const [currency] = useCurrencyContext()
   const price = formatPrice(plan.monthlyPrice, currency)
   const { symbol } = CURRENCIES[currency]
@@ -105,8 +105,8 @@ const UpgradePromptContent = ({ code, source }) => {
       >
         {body(plan)}
       </Text>
-      <EntryPlanCheckout cta={`${source}:${slug}`} plan={plan} />
-      <Facts facts={entryPlanFacts(plan)} />
+      <PlanCheckout cta={`${source}:${slug}`} plan={plan} />
+      <Facts facts={planFacts(plan)} />
     </Flex>
   )
 }

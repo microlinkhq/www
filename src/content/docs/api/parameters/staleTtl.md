@@ -6,9 +6,7 @@ isPro: true
 
 import { PLANS } from 'helpers/pro-plans'
 
-import {
-  FREE_PLAN_MAX_TTL_DAYS
-} from 'helpers/plan-timeouts'
+import { FREE_PLAN_MAX_TTL_DAYS } from 'helpers/plan-timeouts'
 
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
 import { Type, TypeContainer } from 'components/markdown/Type'

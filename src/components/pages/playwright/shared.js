@@ -193,7 +193,7 @@ export const COMPARISON = {
     {
       feature: 'Response caching',
       href: '/features/ttl',
-      microlink: `${CACHE_TTL_RANGE}`,
+      microlink: CACHE_TTL_RANGE,
       playwright: 'Your code',
       note: 'ttl sets how long Microlink keeps a result at the edge. With Playwright, storing and reusing a capture is your code.'
     },

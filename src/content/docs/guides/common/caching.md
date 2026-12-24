@@ -3,13 +3,7 @@ title: 'Common patterns: Caching patterns'
 description: 'Control cache TTL, serve stale responses while revalidating, bypass cache on demand, and verify caching behavior through response headers.'
 ---
 
-import { PLANS } from 'helpers/pro-plans'
-
-import {
-  FREE_PLAN_MAX_TTL_DAYS,
-  CACHE_TTL_MAX,
-  CACHE_TTL_RANGE
-} from 'helpers/plan-timeouts'
+import { CACHE_TTL_RANGE } from 'helpers/plan-timeouts'
 
 import { Figcaption } from 'components/markdown/Figcaption'
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'

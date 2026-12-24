@@ -20,7 +20,7 @@ const COMPARISON_ROWS = [
   },
   {
     feature: 'Response caching',
-    microlink: `${CACHE_TTL_RANGE}`,
+    microlink: CACHE_TTL_RANGE,
     acme: 'Your code'
   },
   { feature: 'Ad blocking', microlink: 'Blocked by default', acme: 'Partial' },

@@ -8,7 +8,7 @@ import { PLANS } from 'helpers/pro-plans'
 
 import {
   FREE_PLAN_MAX_TTL_DAYS,
-  MAX_PLAN_TTL_DAYS
+  CACHE_TTL_MAX
 } from 'helpers/plan-timeouts'
 
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
@@ -21,7 +21,7 @@ It sets the maximum quantity of time a resource can be cached before be consider
 
 <MultiCodeEditorInteractive mqlCode={{ url: 'https://microlink.io', ttl: '1d' }} />
 
-The value provided need to be at least **1 minute** and at most your [plan's maximum](#plan-limits): {FREE_PLAN_MAX_TTL_DAYS} days, or {MAX_PLAN_TTL_DAYS} on {PLANS[3].name} and {PLANS[4].name}. These formats are supported:
+The value provided need to be at least **1 minute** and at most your [plan's maximum](#plan-limits): {CACHE_TTL_MAX}. These formats are supported:
 
 - as number in milliseconds (e.g., <Type children="86400000"/>).
 - as humanized representation of the number (e.g., <Type children="'24h'"/>).

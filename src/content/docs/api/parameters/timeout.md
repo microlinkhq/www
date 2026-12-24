@@ -7,9 +7,9 @@ import { PLANS } from 'helpers/pro-plans'
 
 import {
   FREE_PLAN_REQUEST_TIMEOUT_SECONDS,
-  PAID_REQUEST_TIMEOUT_SPAN,
   PAID_PLAN_REQUEST_TIMEOUTS,
-  DETACHED_REQUEST_TIMEOUT_MINUTES
+  DETACHED_REQUEST_TIMEOUT_MINUTES,
+  paidPlanRequestTimeoutsAt
 } from 'helpers/plan-timeouts'
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
 import { Type, TypeContainer } from 'components/markdown/Type'
@@ -58,4 +58,4 @@ https://microlink.io&timeout=80%25     # 80% of the plan budget
 
 In a URL, `%` is written `%25`, so `timeout=80%25` reaches the API as `80%`. On pro, a bare `%` is rejected with a 400 before the request reaches the API. The SDKs encode it for you, so there you pass `'80%'`.
 
-<Figcaption>`timeout=80%` is {FREE_PLAN_REQUEST_TIMEOUT_SECONDS * 0.8} seconds on Free, {PLANS[0].name} and {PLANS[1].name}, {PLANS[2].timeout * 0.8} seconds on {PLANS[2].name}, and {PLANS[4].timeout * 0.8} seconds on {PLANS[3].name} and {PLANS[4].name}. A percentage above 100% is the whole plan budget.</Figcaption>
+<Figcaption>`timeout=80%` is {FREE_PLAN_REQUEST_TIMEOUT_SECONDS * 0.8} seconds on Free, {paidPlanRequestTimeoutsAt(0.8)}. A percentage above 100% is the whole plan budget.</Figcaption>

@@ -3,8 +3,6 @@ title: 'function'
 description: 'Execute custom JavaScript code inside a headless browser to perform advanced scraping or automation tasks. Gain full control over the page lifecycle with Puppeteer access.'
 ---
 
-import { PLANS } from 'helpers/pro-plans'
-
 import {
   FREE_PLAN_FUNCTION_TIMEOUT_SECONDS,
   PAID_FUNCTION_TIMEOUT_SPAN
@@ -16,7 +14,7 @@ import {
   FREE_PLAN_FUNCTION_CODE_SIZE
 } from 'helpers/free-tier'
 import FunctionCompression from 'content/fragments/function-compression.md'
-import { PAID_CONCURRENCY_SPAN } from 'helpers/pro-plans'
+import { PAID_CONCURRENCY_SPAN, PLANS } from 'helpers/pro-plans'
 
 Type: <Type children='<string>'/>
 
@@ -221,7 +219,7 @@ When a resource limit is exceeded, the function returns `isFulfilled: false` wit
       "isFulfilled": false,
       "value": {
         "name": "TimeoutError",
-        "message": "Function exceeded the 10s free plan timeout. Upgrade to pro for up to 60s with retries."
+        "message": "Function exceeded the 10s free plan timeout. Paid plans run functions for up to 90s with retries."
       },
       "profiling": {},
       "logging": {}

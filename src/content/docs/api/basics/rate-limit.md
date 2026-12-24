@@ -12,8 +12,7 @@ import {
 import Label from 'components/elements/Label'
 import {
   FREE_PLAN_REQUESTS_PER_DAY,
-  FREE_PLAN_CONCURRENT_REQUESTS,
-  KEYLESS_REQUESTS_PER_DAY
+  FREE_PLAN_CONCURRENT_REQUESTS
 } from 'helpers/free-tier'
 import { PLANS } from 'helpers/pro-plans'
 

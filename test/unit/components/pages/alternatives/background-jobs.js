@@ -8,7 +8,7 @@ import { LONG_DOCUMENT_FAQ } from '../../../../../src/components/pages/pdf/long-
 import { ALTERNATIVES } from '../../../../../src/helpers/alternatives'
 import {
   DETACHED_REQUEST_TIMEOUT_MINUTES,
-  MAX_PLAN_REQUEST_TIMEOUT_SECONDS
+  PAID_REQUEST_TIMEOUT_SPAN
 } from '../../../../../src/helpers/plan-timeouts'
 import { renderMarkup } from '../../../../utils/render-markup'
 
@@ -40,8 +40,8 @@ const BACKGROUND_ROW = /async|webhook|callback|background/i
 const DENIES_BACKGROUND_JOBS =
   /Microlink (is synchronous|answers every request synchronously|does not (have|expose) native async)|\bno (webhooks|job queue)|\bor webhooks?\b|\b(own|leaves) the queue\b/i
 
-const STATES_PRO_TIMEOUT = new RegExp(
-  `\\b${MAX_PLAN_REQUEST_TIMEOUT_SECONDS} second timeout`
+const STATES_PAID_TIMEOUT = new RegExp(
+  `\\b${PAID_REQUEST_TIMEOUT_SPAN} second timeout`
 )
 const STATES_DETACH_BUDGET = new RegExp(
   `detach.*\\b${DETACHED_REQUEST_TIMEOUT_MINUTES} minutes`
@@ -108,7 +108,7 @@ describe('alternative pages say Microlink runs background jobs', () => {
   test.each([
     'Each request has a 30 to 90 second timeout, and a queued run gets 5 minutes.'
   ])('reads "%s" as stating the request timeout', sentence => {
-    expect(sentence).toMatch(STATES_PRO_TIMEOUT)
+    expect(sentence).toMatch(STATES_PAID_TIMEOUT)
     expect(sentence).not.toMatch(STATES_DETACH_BUDGET)
   })
 
@@ -166,7 +166,7 @@ describe('alternative pages say Microlink runs background jobs', () => {
     '%s states the detach budget next to the request timeout',
     async slug => {
       const capped = copyIn(await pageOf(slug)).filter(text =>
-        STATES_PRO_TIMEOUT.test(text)
+        STATES_PAID_TIMEOUT.test(text)
       )
       for (const text of capped) {
         expect(text).toMatch(STATES_DETACH_BUDGET)

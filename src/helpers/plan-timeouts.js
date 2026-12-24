@@ -35,12 +35,17 @@ const planNamesBy = field =>
     )
   }))
 
-const secondsByPlan = field =>
+const secondsByPlan = (field, share = 1) =>
   joinWithAnd(
-    planNamesBy(field).map(({ value, names }) => `${value} seconds on ${names}`)
+    planNamesBy(field).map(
+      ({ value, names }) => `${value * share} seconds on ${names}`
+    )
   )
 
 export const PAID_PLAN_REQUEST_TIMEOUTS = secondsByPlan('timeout')
+
+export const paidPlanRequestTimeoutsAt = share =>
+  secondsByPlan('timeout', share)
 
 export const PAID_PLAN_FUNCTION_TIMEOUTS = secondsByPlan('functionTimeout')
 

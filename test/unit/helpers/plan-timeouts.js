@@ -7,7 +7,8 @@ import {
   PAID_FUNCTION_TIMEOUT_SPAN,
   PAID_PLAN_FUNCTION_TIMEOUTS,
   PAID_PLAN_REQUEST_TIMEOUTS,
-  PAID_REQUEST_TIMEOUT_SPAN
+  PAID_REQUEST_TIMEOUT_SPAN,
+  paidPlanRequestTimeoutsAt
 } from '../../../src/helpers/plan-timeouts'
 import { INDIA_PLAN, PLANS } from '../../../src/helpers/pro-plans'
 
@@ -37,6 +38,9 @@ describe('plan limits', () => {
       '30 seconds on Hobby and Plus, 60 seconds on Pro and 90 seconds on Growth and Scale'
     )
     expect(PAID_PLAN_FUNCTION_TIMEOUTS).toBe(PAID_PLAN_REQUEST_TIMEOUTS)
+    expect(paidPlanRequestTimeoutsAt(0.8)).toBe(
+      '24 seconds on Hobby and Plus, 48 seconds on Pro and 72 seconds on Growth and Scale'
+    )
     expect(CACHE_TTL_MAX).toBe('7 days (14 on Growth and Scale)')
     expect(CACHE_TTL_RANGE).toBe('1 minute to 7 days (14 on Growth and Scale)')
   })

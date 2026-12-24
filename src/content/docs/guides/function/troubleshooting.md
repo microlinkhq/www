@@ -74,7 +74,7 @@ Each error message is plan-aware:
   "isFulfilled": false,
   "value": {
     "name": "TimeoutError",
-    "message": "Function exceeded the 10s free plan timeout. Upgrade to pro for up to 60s with retries."
+    "message": "Function exceeded the 10s free plan timeout. Paid plans run functions for up to 90s with retries."
   }
 }
 ```

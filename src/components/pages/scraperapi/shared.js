@@ -203,7 +203,7 @@ export const COMPARISON = {
     {
       feature: 'Response caching',
       href: '/features/ttl',
-      microlink: `${CACHE_TTL_RANGE}`,
+      microlink: CACHE_TTL_RANGE,
       scraperapi: '10 minutes, ultra premium',
       note: 'Microlink cache hits do not count against the quota. ScraperAPI caching applies only to requests carrying ultra_premium and serves values no older than 10 minutes.'
     },
