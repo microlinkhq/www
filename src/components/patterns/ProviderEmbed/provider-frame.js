@@ -7,6 +7,10 @@ const ATTRIBUTE = /([^\s"'=/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"']+)))?/g
 
 const IMPORTANT = /\s*!important\s*$/i
 
+const SILENT_REFERRER_POLICIES = ['no-referrer', 'same-origin']
+
+const DEFAULT_REFERRER_POLICY = 'strict-origin-when-cross-origin'
+
 const FRAME_FEATURES = [
   'accelerometer',
   'autoplay',
@@ -89,6 +93,11 @@ const allowedFeatures = (allow = '') =>
     .filter(feature => FRAME_FEATURES.includes(feature.split(/\s/)[0]))
     .join('; ')
 
+const referrerPolicyOf = (policy = '') =>
+  SILENT_REFERRER_POLICIES.includes(policy.toLowerCase())
+    ? policy.toLowerCase()
+    : DEFAULT_REFERRER_POLICY
+
 const httpsUrl = (src = '') => {
   try {
     const url = new URL(src.trim().replace(/^\/\//, 'https://'))
@@ -106,7 +115,7 @@ export const parseProviderFrame = html => {
 
   const attributes = attributesOf(frame)
   const src = httpsUrl(attributes.src)
-  if (!src) return null
+  if (!src || 'srcdoc' in attributes) return null
 
   return {
     wrapperStyle:
@@ -120,6 +129,7 @@ export const parseProviderFrame = html => {
       height: attributes.height,
       scrolling: attributes.scrolling,
       sandbox: attributes.sandbox,
+      referrerPolicy: referrerPolicyOf(attributes.referrerpolicy),
       allow: allowedFeatures(attributes.allow) || undefined,
       allowFullScreen: 'allowfullscreen' in attributes,
       style: { border: 0, ...layoutStyle(attributes.style) }

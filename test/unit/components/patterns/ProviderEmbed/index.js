@@ -177,6 +177,17 @@ describe('ProviderEmbed player', () => {
     }
   )
 
+  test.each([
+    ['no-referrer', 'no-referrer'],
+    ['Same-Origin', 'same-origin'],
+    ['unsafe-url', 'strict-origin-when-cross-origin']
+  ])('sends no more than the page allows for %s', (policy, sent) => {
+    const [frame] = framesOf({
+      html: `<iframe src="https://player.example/v/1" referrerpolicy="${policy}"></iframe>`
+    })
+    expect(frame.referrerpolicy).toBe(sent)
+  })
+
   test('names a player that has no title', () => {
     const [frame] = framesOf({
       html: '<iframe src="https://player.example/v/1"></iframe>'
@@ -214,10 +225,20 @@ describe('ProviderEmbed Facebook widget', () => {
         scrolling: path === 'video.php' ? 'no' : 'auto',
         referrerpolicy: 'strict-origin-when-cross-origin'
       })
-      expect(frame.allow).toContain('encrypted-media')
+      expect(frame.allow).toBe(
+        'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share'
+      )
       expect(frame).toHaveProperty('allowfullscreen')
     }
   )
+
+  test('finds the widget next to a class named like a built-in', () => {
+    const [frame] = framesOf({
+      html: facebookWidget('constructor fb-video', 'https://facebook.com/v/1'),
+      scripts: FACEBOOK_SDK
+    })
+    expect(frame.src).toContain('plugins/video.php')
+  })
 
   test('draws a reel in a portrait box', () => {
     const [frame] = framesOf({
@@ -241,7 +262,8 @@ describe('ProviderEmbed Facebook widget', () => {
     ['another host', 'fb-video', 'https://evilfacebook.com/v/1'],
     ['plain http', 'fb-video', 'http://www.facebook.com/v/1'],
     ['no address', 'fb-video', ''],
-    ['another widget', 'fb-page', 'https://www.facebook.com/page']
+    ['another widget', 'fb-page', 'https://www.facebook.com/page'],
+    ['an inherited name', 'constructor', 'https://www.facebook.com/v/1']
   ])('keeps %s in its own document', (_, className, href) => {
     const [frame] = framesOf({
       html: facebookWidget(className, href),
@@ -262,6 +284,14 @@ describe('ProviderEmbed document', () => {
       '<iframe src="mailto:hi@example.com"></iframe>'
     ],
     ['an inline document', '<iframe srcdoc="<p>Hi</p>"></iframe>'],
+    [
+      'an inline document with a fallback address',
+      '<iframe src="https://player.example/v/1" srcdoc="&lt;p&gt;Hi&lt;/p&gt;"></iframe>'
+    ],
+    [
+      'an empty inline document',
+      '<iframe src="https://player.example/v/1" srcdoc></iframe>'
+    ],
     ['an unclosed wrapper', `<div>${PLAYER}`],
     ['a lookalike wrapper tag', `<divider>${PLAYER}</div>`],
     [
@@ -305,6 +335,45 @@ describe('ProviderEmbed document', () => {
     expect(html.match(/widget\.example\/a\.js/g)).toHaveLength(1)
     expect(html).toContain('<script src="https://widget.example/b.js">')
   })
+
+  const SCRIPT = '<script src="https://widget.example/a.js"></script>'
+
+  test.each([
+    ['a comment', `<!-- ${SCRIPT} -->`],
+    ['an open comment', `<p></p><!-- ${SCRIPT}`],
+    ['a template', `<template>${SCRIPT}</template>`],
+    ['a noscript block', `<noscript>${SCRIPT}</noscript>`],
+    ['a textarea', `<textarea>${SCRIPT}</textarea>`],
+    ['a style block', `<style>${SCRIPT}</style>`],
+    ['a title', `<title>${SCRIPT}</title>`],
+    [
+      'text inside another script',
+      `<script>write('${SCRIPT.slice(0, -9)}')</script>`
+    ],
+    [
+      'a data block',
+      '<script type="text/template" src="https://widget.example/a.js"></script>'
+    ]
+  ])('still loads a script that the markup only has in %s', (_, markup) => {
+    const [frame] = framesOf({
+      html: markup,
+      scripts: [{ src: 'https://widget.example/a.js' }]
+    })
+    expect(documentOf(frame)).toContain(
+      `${markup}<script src="https://widget.example/a.js"></script><script>`
+    )
+  })
+
+  test.each(['module', 'Text/JavaScript', 'application/javascript'])(
+    'counts a %s script in the markup as loaded',
+    type => {
+      const [frame] = framesOf({
+        html: `<script type="${type}" src="https://widget.example/a.js"></script>`,
+        scripts: [{ src: 'https://widget.example/a.js' }]
+      })
+      expect(documentOf(frame).match(/widget\.example/g)).toHaveLength(1)
+    }
+  )
 
   test('keeps the charset of a provider script', () => {
     const [frame] = framesOf({

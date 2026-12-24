@@ -1,6 +1,9 @@
-import { attributesOf, FRAME_ALLOW, FRAME_TITLE } from './provider-frame'
+import { attributesOf, FRAME_TITLE } from './provider-frame'
 
 const PLUGIN_BASE = 'https://www.facebook.com/plugins/'
+
+const PLUGIN_ALLOW =
+  'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share'
 
 const DIV_TAG = /<div\s([^<>]*)>/gi
 
@@ -38,7 +41,9 @@ const isFacebookUrl = value => {
 }
 
 const widgetOf = attributes => {
-  const name = attributes.class?.split(/\s+/).find(name => name in PLUGINS)
+  const name = attributes.class
+    ?.split(/\s+/)
+    .find(name => Object.hasOwn(PLUGINS, name))
   const href = attributes['data-href']
   return name && isFacebookUrl(href) ? { ...PLUGINS[name], href } : undefined
 }
@@ -54,7 +59,8 @@ export const parseFacebookWidget = html => {
         src: `${PLUGIN_BASE}${path}?${query}`,
         title: FRAME_TITLE,
         scrolling,
-        allow: FRAME_ALLOW,
+        referrerPolicy: 'strict-origin-when-cross-origin',
+        allow: PLUGIN_ALLOW,
         allowFullScreen: true,
         style: { border: 0, ...styleOf(widget) }
       }

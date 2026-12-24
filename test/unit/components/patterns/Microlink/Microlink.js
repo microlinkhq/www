@@ -161,6 +161,7 @@ describe('Microlink card', () => {
     }
     const { props } = cardFor({ url: LIVE_URL, media: ['image', 'iframe'] })
     expect(props.media).toEqual(['image', 'iframe'])
+    globalThis.__cardProps = undefined
     expect(cardFor({ url: LIVE_URL, media: 'image' }).props).toBeDefined()
   })
 })

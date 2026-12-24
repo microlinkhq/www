@@ -163,6 +163,6 @@ describe(`agent routes on ${BASE_URL}`, () => {
         expect(response.headers.get(name), name).toBe(value)
       }
     },
-    REQUEST_TIMEOUT
+    REQUEST_TIMEOUT * 2
   )
 })

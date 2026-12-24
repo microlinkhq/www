@@ -14,16 +14,27 @@ const RESIZE_MESSAGE_TYPE = 'microlink-embed-resize'
 
 const RESIZE_BRIDGE_SCRIPT = `(function(){var post=function(){try{var h=document.body?document.body.scrollHeight:document.documentElement.scrollHeight;parent.postMessage({type:'${RESIZE_MESSAGE_TYPE}',height:h},'*')}catch(e){}};post();if(typeof ResizeObserver!=='undefined'){new ResizeObserver(post).observe(document.documentElement);if(document.body)new ResizeObserver(post).observe(document.body)}setTimeout(post,500);setTimeout(post,1500);setTimeout(post,3500)})();`
 
-const SCRIPT_TAG = /<script\b([^<>]*)>/gi
+const MARKUP_WITH_SCRIPTS =
+  /<!--[\s\S]*?(?:-->|$)|<(template|noscript|textarea|style|title)\b[\s\S]*?(?:<\/\1\s*>|$)|<script\b([^<>]*)>[\s\S]*?(?:<\/script\s*>|$)/gi
+
+const EXECUTABLE_TYPES = [
+  '',
+  'application/javascript',
+  'module',
+  'text/javascript'
+]
+
+const runnableSources = html =>
+  Array.from(html.matchAll(MARKUP_WITH_SCRIPTS), ([, , tag]) => tag)
+    .filter(tag => tag !== undefined)
+    .map(attributesOf)
+    .filter(({ type = '' }) => EXECUTABLE_TYPES.includes(type.toLowerCase()))
+    .map(({ src }) => withoutScheme(src))
 
 const withoutScheme = (src = '') => src.replace(/^https?:/i, '')
 
 const scriptsMissingFrom = (html, scripts) => {
-  const loaded = new Set(
-    Array.from(html.matchAll(SCRIPT_TAG), ([, tag]) =>
-      withoutScheme(attributesOf(tag).src)
-    )
-  )
+  const loaded = new Set(runnableSources(html))
   return []
     .concat(scripts ?? [])
     .filter(script => !loaded.has(withoutScheme(script?.src)))

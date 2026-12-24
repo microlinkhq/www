@@ -22,13 +22,7 @@ const EmbedBox = styled('div')`
 
 const ProviderPlayer = ({ frame, wrapperStyle }) => {
   const player = (
-    <iframe
-      key={frame.src}
-      {...frame}
-      title={frame.title}
-      referrerPolicy='strict-origin-when-cross-origin'
-      loading='lazy'
-    />
+    <iframe key={frame.src} {...frame} title={frame.title} loading='lazy' />
   )
   return wrapperStyle ? <div style={wrapperStyle}>{player}</div> : player
 }
