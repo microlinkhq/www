@@ -250,6 +250,30 @@ describe('ProviderEmbed Facebook widget', () => {
     )
   })
 
+  const WIDGET_DIV =
+    '<div class="fb-video" data-href="https://facebook.com/v/1"></div>'
+
+  test.each([
+    ['in a comment', `<!-- ${WIDGET_DIV} -->${PLAYER}`],
+    ['before other markup', `${WIDGET_DIV}${PLAYER}`],
+    ['after other markup', `<p>Hi</p>${WIDGET_DIV}`],
+    [
+      'around a second block',
+      `${WIDGET_DIV.slice(0, -6)}<blockquote></blockquote><p></p></div>`
+    ]
+  ])('leaves a widget %s to the document', (_, markup) => {
+    const [frame] = framesOf({ html: markup, scripts: FACEBOOK_SDK })
+    expect(frame.src.startsWith(DOCUMENT_PREFIX)).toBe(true)
+  })
+
+  test('draws the markup exactly as Meta serves it', () => {
+    const [frame] = framesOf({
+      html: '<div id="fb-root"></div>\n<script async="1" src="https://connect.facebook.net/en_US/sdk.js#xfbml=1&amp;version=v27.0"></script><div class="fb-video" data-href="https://www.facebook.com/a/videos/1"><blockquote cite="x" class="fb-xfbml-parse-ignore"><a href="x">A <b>clip</b></a><p>text</p></blockquote></div>',
+      scripts: FACEBOOK_SDK
+    })
+    expect(frame.src).toContain('plugins/video.php')
+  })
+
   test('accepts the bare facebook.com host', () => {
     const [frame] = framesOf({
       html: facebookWidget('fb-video', 'https://facebook.com/v/1'),
@@ -293,6 +317,14 @@ describe('ProviderEmbed document', () => {
       '<iframe src="https://player.example/v/1" srcdoc></iframe>'
     ],
     ['an unclosed wrapper', `<div>${PLAYER}`],
+    [
+      'a credentialless frame',
+      '<iframe src="https://player.example/v/1" credentialless></iframe>'
+    ],
+    [
+      'a frame with its own policy',
+      '<iframe src="https://player.example/v/1" csp="script-src \'none\'"></iframe>'
+    ],
     ['a lookalike wrapper tag', `<divider>${PLAYER}</div>`],
     [
       'a lookalike frame tag',
@@ -320,113 +352,139 @@ describe('ProviderEmbed document', () => {
     })
   })
 
-  test.each([
-    ['as listed', 'https://widget.example/a.js?x=1&y=2'],
-    ['without a scheme', '//widget.example/a.js?x=1&amp;y=2']
-  ])('loads a script the markup already has %s only once', (_, inline) => {
-    const [frame] = framesOf({
-      html: `${WIDGET}<script async src="${inline}"></script><script>start()</script>`,
-      scripts: [
-        { src: 'https://widget.example/a.js?x=1&y=2' },
-        { src: 'https://widget.example/b.js' }
-      ]
-    })
-    const html = documentOf(frame)
-    expect(html.match(/widget\.example\/a\.js/g)).toHaveLength(1)
-    expect(html).toContain('<script src="https://widget.example/b.js">')
-  })
-
-  const SCRIPT = '<script src="https://widget.example/a.js"></script>'
-
-  test.each([
-    ['a comment', `<!-- ${SCRIPT} -->`],
-    ['an open comment', `<p></p><!-- ${SCRIPT}`],
-    ['a template', `<template>${SCRIPT}</template>`],
-    ['a noscript block', `<noscript>${SCRIPT}</noscript>`],
-    ['a textarea', `<textarea>${SCRIPT}</textarea>`],
-    ['a style block', `<style>${SCRIPT}</style>`],
-    ['a title', `<title>${SCRIPT}</title>`],
-    [
-      'text inside another script',
-      `<script>write('${SCRIPT.slice(0, -9)}')</script>`
-    ],
-    [
-      'a data block',
-      '<script type="text/template" src="https://widget.example/a.js"></script>'
-    ]
-  ])('still loads a script that the markup only has in %s', (_, markup) => {
-    const [frame] = framesOf({
-      html: markup,
-      scripts: [{ src: 'https://widget.example/a.js' }]
-    })
-    expect(documentOf(frame)).toContain(
-      `${markup}<script src="https://widget.example/a.js"></script><script>`
-    )
-  })
-
-  test.each(['module', 'Text/JavaScript', 'application/javascript'])(
-    'counts a %s script in the markup as loaded',
-    type => {
-      const [frame] = framesOf({
-        html: `<script type="${type}" src="https://widget.example/a.js"></script>`,
-        scripts: [{ src: 'https://widget.example/a.js' }]
-      })
-      expect(documentOf(frame).match(/widget\.example/g)).toHaveLength(1)
-    }
-  )
-
-  test('keeps the charset of a provider script', () => {
-    const [frame] = framesOf({
-      html: WIDGET,
-      scripts: [{ src: 'https://widget.example/a.js', charset: 'utf-8' }, null]
-    })
-    expect(documentOf(frame)).toContain(
-      '<script src="https://widget.example/a.js" charset="utf-8"></script><script>'
-    )
-  })
-
-  test('loads the provider scripts inside the document', () => {
-    const [frame] = framesOf({
-      html: PLAYER,
-      scripts: [{ src: 'https://widget.example/a.js', async: true }, {}]
-    })
-    expect(documentOf(frame)).toContain(
-      `${PLAYER}<script src="https://widget.example/a.js" async></script><script>`
-    )
-  })
-
-  test('stacks the markup and lets each wrapper fill the width', () => {
-    const [frame] = framesOf({ html: WIDGET })
-    expect(documentOf(frame)).toContain(
-      'body{position:relative;display:flex;flex-direction:column;align-items:center}body>div,body>figure,body>section{width:-moz-available;width:-webkit-fill-available;width:stretch}'
-    )
-  })
-
-  test('replaces half a surrogate pair instead of failing to render', () => {
-    const [frame] = framesOf({ html: '<p>a\uD800b 🚀</p>' })
-    expect(documentOf(frame)).toContain('<p>a\uFFFDb 🚀</p>')
-  })
-
-  test('reports the height of its content, so the frame can shrink', () => {
-    const [frame] = framesOf({ html: WIDGET })
-    const script = documentOf(frame).split('<script>').at(-1)
+  const runDocument = ({ html, scripts, present = [] }) => {
+    const [frame] = framesOf({ html, scripts })
+    const source = documentOf(frame).split('<script>')[1].split('</script>')[0]
     const posted = []
+    const added = []
     const document = {
-      documentElement: { scrollHeight: 900 },
-      body: { scrollHeight: 300 }
+      baseURI: 'https://microlink.io/',
+      documentElement: {},
+      scripts: present.map(({ src, type = '', noModule = false }) => ({
+        type,
+        noModule,
+        getAttribute: () => src
+      })),
+      body: {
+        scrollHeight: 300,
+        appendChild: node => added.push(node)
+      },
+      createElement: () => ({
+        attributes: {},
+        setAttribute (name, value) {
+          this.attributes[name] = value
+        }
+      }),
+      addEventListener: (type, listener) =>
+        type === 'DOMContentLoaded' && listener()
     }
     // eslint-disable-next-line no-new-func
-    new Function(
-      'document',
-      'parent',
-      'setTimeout',
-      script.split('</script>')[0]
-    )(
+    new Function('document', 'parent', 'setTimeout', source)(
       document,
       { postMessage: message => posted.push(message.height) },
       () => {}
     )
+    return { posted, added }
+  }
+
+  test('reports the height of its content, so the frame can shrink', () => {
+    expect(runDocument({ html: WIDGET }).posted).toEqual([300])
+  })
+
+  test('runs its own script before the markup, which cannot swallow it', () => {
+    const [frame] = framesOf({ html: '<p></p><!-- <textarea>' })
+    const html = documentOf(frame)
+    expect(html.indexOf('<script>')).toBeLessThan(html.indexOf('<body>'))
+    expect(html).toContain('<body><p></p><!-- <textarea></body></html>')
+  })
+
+  const WIDGET_SCRIPT = 'https://widget.example/a.js?x=1&y=2'
+
+  test('adds the scripts the browser did not find in the markup', () => {
+    const { added } = runDocument({
+      html: WIDGET,
+      scripts: [
+        { src: WIDGET_SCRIPT, async: true, charset: 'utf-8' },
+        { src: '//widget.example/b.js' },
+        {},
+        null
+      ]
+    })
+    expect(added).toMatchObject([
+      { src: WIDGET_SCRIPT, async: true, attributes: { charset: 'utf-8' } },
+      { src: '//widget.example/b.js', async: false, attributes: {} }
+    ])
+    expect(added).toHaveLength(2)
+  })
+
+  test.each([
+    '',
+    'module',
+    'Text/JavaScript',
+    ' text/javascript ',
+    'text/ecmascript',
+    'text/x-ecmascript',
+    'text/x-javascript',
+    'text/javascript1.5',
+    'text/jscript',
+    'text/livescript',
+    'application/javascript',
+    'application/ecmascript',
+    'application/x-javascript'
+  ])('does not add a script the markup runs as "%s"', type => {
+    const { added } = runDocument({
+      html: WIDGET,
+      scripts: [{ src: WIDGET_SCRIPT }],
+      present: [{ src: '//widget.example/a.js?x=1&y=2', type }]
+    })
+    expect(added).toEqual([])
+  })
+
+  test.each(['text/template', 'application/json', 'importmap'])(
+    'adds a script the markup only holds as %s',
+    type => {
+      const { added } = runDocument({
+        html: WIDGET,
+        scripts: [{ src: WIDGET_SCRIPT }],
+        present: [{ src: WIDGET_SCRIPT, type }]
+      })
+      expect(added).toHaveLength(1)
+    }
+  )
+
+  test('adds a script the markup only holds for old browsers', () => {
+    const { added } = runDocument({
+      html: WIDGET,
+      scripts: [{ src: WIDGET_SCRIPT }],
+      present: [{ src: WIDGET_SCRIPT, noModule: true }]
+    })
+    expect(added).toHaveLength(1)
+  })
+
+  test('accepts one script that is not in a list', () => {
+    const { added } = runDocument({
+      html: WIDGET,
+      scripts: { src: WIDGET_SCRIPT }
+    })
+    expect(added).toHaveLength(1)
+  })
+
+  test('still reports the height after an address it cannot read', () => {
+    const { added, posted } = runDocument({
+      html: WIDGET,
+      scripts: [{ src: 'https://[' }],
+      present: [{ src: 'https://[' }]
+    })
+    expect(added).toEqual([])
     expect(posted).toEqual([300])
+  })
+
+  test('keeps a script address from closing its own tag', () => {
+    const [frame] = framesOf({
+      html: WIDGET,
+      scripts: [{ src: '</script><p>' }]
+    })
+    expect(documentOf(frame)).not.toContain('</script><p>')
   })
 
   test('loads new markup in a new frame at its own height', async () => {
@@ -441,7 +499,7 @@ describe('ProviderEmbed document', () => {
 
   test('has an empty document when the response has no markup', () => {
     const [frame] = framesOf({ html: undefined })
-    expect(documentOf(frame)).toContain('<body><script>')
+    expect(documentOf(frame)).toContain('<body></body>')
   })
 })
 

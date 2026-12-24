@@ -7,6 +7,8 @@ const ATTRIBUTE = /([^\s"'=/]+)(?:\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s"']+)))?/g
 
 const IMPORTANT = /\s*!important\s*$/i
 
+const DOCUMENT_ONLY_ATTRIBUTES = ['credentialless', 'csp', 'srcdoc']
+
 const SILENT_REFERRER_POLICIES = ['no-referrer', 'same-origin']
 
 export const DEFAULT_REFERRER_POLICY = 'strict-origin-when-cross-origin'
@@ -115,7 +117,10 @@ export const parseProviderFrame = html => {
 
   const attributes = attributesOf(frame)
   const src = httpsUrl(attributes.src)
-  if (!src || 'srcdoc' in attributes) return null
+  const needsDocument = DOCUMENT_ONLY_ATTRIBUTES.some(
+    name => name in attributes
+  )
+  if (!src || needsDocument) return null
 
   return {
     wrapperStyle:

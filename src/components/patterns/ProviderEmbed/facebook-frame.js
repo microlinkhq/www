@@ -9,7 +9,8 @@ const PLUGIN_BASE = 'https://www.facebook.com/plugins/'
 const PLUGIN_ALLOW =
   'autoplay; clipboard-write; encrypted-media; picture-in-picture; web-share'
 
-const DIV_TAG = /<div\s([^<>]*)>/gi
+const FACEBOOK_MARKUP =
+  /^\s*(?:<div id="fb-root"><\/div>\s*)?(?:<script\s[^<>]*><\/script>\s*)?<div\s([^<>]*)>\s*(?:<blockquote(?![^\s>])(?:(?!<\/blockquote>)[\s\S])*<\/blockquote>\s*)?<\/div>\s*$/i
 
 const FACEBOOK_HOST = /(^|\.)facebook\.com$/
 
@@ -53,22 +54,20 @@ const widgetOf = attributes => {
 }
 
 export const parseFacebookWidget = html => {
-  for (const [, tag] of html.matchAll(DIV_TAG)) {
-    const widget = widgetOf(attributesOf(tag))
-    if (!widget) continue
-    const { path, showText, scrolling, href } = widget
-    const query = new URLSearchParams({ href, show_text: showText })
-    return {
-      frame: {
-        src: `${PLUGIN_BASE}${path}?${query}`,
-        title: FRAME_TITLE,
-        scrolling,
-        referrerPolicy: DEFAULT_REFERRER_POLICY,
-        allow: PLUGIN_ALLOW,
-        allowFullScreen: true,
-        style: { border: 0, ...styleOf(widget) }
-      }
+  const match = FACEBOOK_MARKUP.exec(html)
+  const widget = match && widgetOf(attributesOf(match[1]))
+  if (!widget) return null
+  const { path, showText, scrolling, href } = widget
+  const query = new URLSearchParams({ href, show_text: showText })
+  return {
+    frame: {
+      src: `${PLUGIN_BASE}${path}?${query}`,
+      title: FRAME_TITLE,
+      scrolling,
+      referrerPolicy: DEFAULT_REFERRER_POLICY,
+      allow: PLUGIN_ALLOW,
+      allowFullScreen: true,
+      style: { border: 0, ...styleOf(widget) }
     }
   }
-  return null
 }
