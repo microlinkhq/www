@@ -39,3 +39,5 @@ curl -G https://pro.microlink.io \
 That keeps the credential out of the URL. It does not make the response private: responses are [cached by URL](/docs/api/basics/cache), and `x-api-header-*` values are not part of it, so anyone who requests the same URL can get the cached copy.
 
 Add a [cacheKey](/docs/api/parameters/cacheKey) that is hard to guess to [give each user a separate cache entry](/docs/guides/common/private-pages#give-each-user-a-separate-cache-entry).
+
+When the page loads, `authorization` and custom headers such as `x-session-token` go only to the exact origin of the `url`. The images, scripts and API calls it makes to other hosts, its own subdomains included, do not get them. Headers that hold no secret, such as `accept-language` or `user-agent`, go with every request.

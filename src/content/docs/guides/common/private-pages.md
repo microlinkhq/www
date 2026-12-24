@@ -52,6 +52,8 @@ Microlink strips the `x-api-header-` prefix and forwards the original header to 
 - `x-api-header-authorization`
 - `x-api-header-x-my-custom-header`
 
+When the page loads, `authorization` and custom headers go only to the exact origin of the `url`. If the page at `app.example.com` reads its data from `api.example.com`, that request does not carry them. A forwarded cookie stays on the host of the `url` too. To read that data, request the `api.example.com` URL itself.
+
 ## Give each user a separate cache entry <ProBadge />
 
 Every response is <Link href='/docs/api/basics/cache' children='cached by URL' /> and shared with anyone who requests that same URL. Forwarded `x-api-header-*` values are not part of the URL, so two users requesting `https://example.com/dashboard` with different cookies can get the same cached response.
