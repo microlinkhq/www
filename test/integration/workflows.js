@@ -83,17 +83,17 @@ describe('deploy routes workflow', () => {
     )
   })
 
-  const runRoutes = url => runStep(routes, { AGENT_ROUTES_URL: url })
-
   test('runs the routes test when the deploy has a URL', () => {
-    const { status, stdout } = runRoutes('https://preview.example')
+    const { status, stdout } = runStep(routes, {
+      AGENT_ROUTES_URL: 'https://preview.example'
+    })
 
     expect(status).toBe(0)
     expect(stdout.trim()).toBe('test:e2e test/e2e/agent-routes.js')
   })
 
   test('fails instead of testing the live site when the URL is empty', () => {
-    const { status, stdout } = runRoutes('')
+    const { status, stdout } = runStep(routes, { AGENT_ROUTES_URL: '' })
 
     expect(status).not.toBe(0)
     expect(stdout).toBe('')
