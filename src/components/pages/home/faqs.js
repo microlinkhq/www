@@ -76,15 +76,15 @@ export const getFaqQuestions = () => {
             <Link href='/docs/api/parameters/headers'>headers</Link>,{' '}
             <Link href='/docs/api/parameters/ttl'>ttl</Link>,{' '}
             <Link href='/docs/api/parameters/proxy'>proxy</Link>, and Search.
-            Pro is built for production on the same key: a higher monthly quota,
-            more concurrency, the prompt parameter, a{' '}
+            Paid plans are built for production on the same key: a higher
+            monthly quota, more concurrency, the prompt parameter, a{' '}
             {PRO_PLAN_REQUEST_TIMEOUT_SECONDS}s timeout (free:{' '}
             {FREE_PLAN_REQUEST_TIMEOUT_SECONDS}s) and the full{' '}
             <Link href='/docs/api/parameters/function'>function</Link> limits.
           </div>
           <div>
-            Not sure how much you need? Start with the smallest Pro tier and
-            upgrade the moment you need more.
+            Not sure how much you need? Start with the smallest plan and upgrade
+            the moment you need more.
           </div>
         </>
       )

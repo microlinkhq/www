@@ -17,8 +17,7 @@ import {
   PlanTagline,
   PriceTag,
   PricingCard,
-  planDisplay,
-  planPanelProps
+  planCardId
 } from './shared'
 
 const FreePlanSignupLink = () => {
@@ -31,11 +30,8 @@ const FreePlanSignupLink = () => {
   )
 }
 
-const FreePlanCard = ({ activePlan, nameAs, tabbed }) => (
-  <PricingCard
-    {...planPanelProps('free', tabbed)}
-    css={theme({ display: planDisplay(activePlan, 'free') })}
-  >
+const FreePlanCard = ({ nameAs }) => (
+  <PricingCard id={planCardId('free')}>
     <PlanName as={nameAs}>Free</PlanName>
     <PlanTagline>Proxy, headers and ttl. No card.</PlanTagline>
     <Box css={theme({ pt: [3, 3, 4, 4] })}>

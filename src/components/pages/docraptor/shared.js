@@ -14,12 +14,10 @@ import { formatNumber } from 'helpers/format-number'
 import {
   FREE_PLAN_SCOPE,
   OFFICE_FIDELITY,
-  MICROLINK_PDF_OFFER,
-  MICROLINK_PDF_PER_THOUSAND,
-  MICROLINK_PDF_PRICE,
-  MICROLINK_PDF_VOLUME,
+  ENTRY_PDF_OFFER,
   PDF_HERO_EXAMPLES,
-  pdfComparisonRows
+  pdfComparisonRows,
+  pdfOfferFor
 } from 'components/pages/pdf/alternative'
 import { perThousand } from 'helpers/pro-plans'
 
@@ -45,11 +43,15 @@ export const LAST_VERIFIED = formatCheckedAt(CHECKED_AT)
 const COMPETITOR_PER_THOUSAND = perThousand(COMPETITOR_PRICE, COMPETITOR_VOLUME)
 const MID_PER_THOUSAND = perThousand(MID_PRICE, MID_VOLUME)
 const ENTRY_PER_THOUSAND = perThousand(ENTRY_PRICE, ENTRY_VOLUME)
-const MONTHLY_SAVING = formatPrice(COMPETITOR_PRICE - MICROLINK_PDF_PRICE)
+const VOLUME_OFFER = pdfOfferFor(COMPETITOR_VOLUME)
+const MID_OFFER = pdfOfferFor(MID_VOLUME)
+const MID_SAVING = formatPrice(MID_PRICE - MID_OFFER.price)
+const ENTRY_EXTRA_COST = formatPrice(ENTRY_PDF_OFFER.price - ENTRY_PRICE)
+const MONTHLY_SAVING = formatPrice(COMPETITOR_PRICE - VOLUME_OFFER.price)
 const PER_DOCUMENT_RATIO = Number(
-  (COMPETITOR_PER_THOUSAND / MICROLINK_PDF_PER_THOUSAND).toFixed(1)
+  (COMPETITOR_PER_THOUSAND / VOLUME_OFFER.perThousand).toFixed(1)
 )
-const EXTRA_VOLUME = formatNumber(MICROLINK_PDF_VOLUME - COMPETITOR_VOLUME)
+const EXTRA_VOLUME = formatNumber(VOLUME_OFFER.volume - COMPETITOR_VOLUME)
 const COMPETITOR_PRICE_LABEL = formatPrice(COMPETITOR_PRICE)
 const COMPETITOR_OFFER = `${formatNumber(
   COMPETITOR_VOLUME
@@ -58,7 +60,7 @@ const COMPETITOR_OFFER = `${formatNumber(
 export const HERO = {
   competitor: 'DocRaptor',
   tagline: 'that renders the page a browser\u00a0sees',
-  description: `DocRaptor prints with Prince, a print engine where JavaScript is opt\u2011in. Microlink renders the live page in Chromium, scripts included: ${MICROLINK_PDF_OFFER} a\u00a0month.`,
+  description: `DocRaptor prints with Prince, a print engine where JavaScript is opt\u2011in. Microlink renders the live page in Chromium, scripts included. ${ENTRY_PDF_OFFER.name} is ${ENTRY_PDF_OFFER.offer} a\u00a0month.`,
   cta: 'alternative-docraptor:hero',
   ctaLabel: 'Get your free API key',
   secondaryHref: '/pdf',
@@ -85,23 +87,25 @@ export const WHY_SWITCH = {
     },
     {
       number: '02',
-      title: `$${MICROLINK_PDF_PRICE} instead of ${COMPETITOR_PRICE_LABEL} for more\u00a0documents`,
+      title: `$${VOLUME_OFFER.price} instead of ${COMPETITOR_PRICE_LABEL} for more\u00a0documents`,
       description: (
         <>
           DocRaptor {COMPETITOR_PLAN} is <b>{COMPETITOR_OFFER}/month</b>.
-          Microlink Pro is <b>{MICROLINK_PDF_OFFER}/month</b>: {EXTRA_VOLUME}{' '}
-          more documents for <b>{MONTHLY_SAVING} less</b> per&nbsp;month.
+          Microlink {VOLUME_OFFER.name} is <b>{VOLUME_OFFER.offer}/month</b>:{' '}
+          {EXTRA_VOLUME} more documents for <b>{MONTHLY_SAVING} less</b>{' '}
+          per&nbsp;month.
         </>
       )
     },
     {
       number: '03',
-      title: `$${MICROLINK_PDF_PER_THOUSAND} per 1,000 PDFs, not\u00a0$${COMPETITOR_PER_THOUSAND}`,
+      title: `$${VOLUME_OFFER.perThousand} per 1,000 PDFs, not\u00a0$${COMPETITOR_PER_THOUSAND}`,
       description: (
         <>
-          Both bill one flat price per document, whatever it weighs. At those
-          volumes a DocRaptor document costs about{' '}
-          <b>{PER_DOCUMENT_RATIO}× more</b> than a Microlink&nbsp;one.
+          Both count one unit per document, whatever it weighs. With each plan
+          used in full, a DocRaptor {COMPETITOR_PLAN} document costs about{' '}
+          <b>{PER_DOCUMENT_RATIO}× as much</b> as a Microlink{' '}
+          {VOLUME_OFFER.name}&nbsp;one.
         </>
       )
     },
@@ -137,12 +141,15 @@ export const PRICE_COMPARISON = {
       highlight={`${MONTHLY_SAVING} less per\u00a0month.`}
     />
   ),
-  caption: `Both bill one flat price per document. Microlink: ${formatNumber(
-    MICROLINK_PDF_VOLUME
-  )} for $${MICROLINK_PDF_PRICE}\u00a0per\u00a0month. DocRaptor ${COMPETITOR_PLAN}: ${formatNumber(
+  caption: `Both count one unit per document. Microlink ${VOLUME_OFFER.name}: ${
+    VOLUME_OFFER.volumeLabel
+  } for $${
+    VOLUME_OFFER.price
+  }\u00a0per\u00a0month. DocRaptor ${COMPETITOR_PLAN}: ${formatNumber(
     COMPETITOR_VOLUME
   )} for ${COMPETITOR_PRICE_LABEL}\u00a0per\u00a0month.`,
   microlink: {
+    plan: VOLUME_OFFER.plan,
     cta: 'alternative-docraptor:pricing',
     secondaryHref: '/pdf',
     secondaryLabel: 'Explore the PDF API',
@@ -166,9 +173,9 @@ export const PRICE_COMPARISON = {
   },
   note: `For smaller volumes, DocRaptor ${MID_PLAN} is ${formatPrice(
     MID_PRICE
-  )} for ${formatNumber(
-    MID_VOLUME
-  )} documents. Microlink Pro covers that volume for\u00a0$${MICROLINK_PDF_PRICE}.`
+  )} for ${formatNumber(MID_VOLUME)} documents. Microlink ${
+    MID_OFFER.name
+  } is $${MID_OFFER.price} for\u00a0${MID_OFFER.volumeLabel}.`
 }
 
 export const COMPARISON = {
@@ -247,7 +254,7 @@ export const HONESTY = {
 }
 
 export const FAQ_CAPTION =
-  'Rendering engines, JavaScript, per-document price, migration and when DocRaptor is still the right\u00a0call.'
+  'Rendering engines, JavaScript, price at each volume, migration and when DocRaptor is still the right\u00a0call.'
 
 export const FAQ_ITEMS = [
   {
@@ -273,21 +280,25 @@ export const FAQ_ITEMS = [
     )} PDFs a month cost on each?`,
     text: `DocRaptor ${COMPETITOR_PLAN} is ${COMPETITOR_PRICE_LABEL} a month for ${formatNumber(
       COMPETITOR_VOLUME
-    )} documents, $${COMPETITOR_PER_THOUSAND} per 1,000. Microlink Pro is $${MICROLINK_PDF_PRICE} a month for ${formatNumber(
-      MICROLINK_PDF_VOLUME
-    )} requests, $${MICROLINK_PDF_PER_THOUSAND} per 1,000. Both charge one flat price per document, so the gap holds whatever the PDFs weigh.`,
+    )} documents, $${COMPETITOR_PER_THOUSAND} per 1,000. Microlink ${
+      VOLUME_OFFER.name
+    } is $${VOLUME_OFFER.price} a month for ${
+      VOLUME_OFFER.volumeLabel
+    } requests, $${
+      VOLUME_OFFER.perThousand
+    } per 1,000 if you use them all. Both count one unit per document, so the gap holds whatever the PDFs weigh.`,
     answer: (
       <>
         <div>
           DocRaptor {COMPETITOR_PLAN} is <b>{COMPETITOR_PRICE_LABEL}/month</b>{' '}
           for {formatNumber(COMPETITOR_VOLUME)} documents, $
-          {COMPETITOR_PER_THOUSAND} per 1,000. Microlink Pro is{' '}
-          <b>${MICROLINK_PDF_PRICE}/month</b> for{' '}
-          {formatNumber(MICROLINK_PDF_VOLUME)} requests, $
-          {MICROLINK_PDF_PER_THOUSAND} per&nbsp;1,000.
+          {COMPETITOR_PER_THOUSAND} per 1,000. Microlink {VOLUME_OFFER.name} is{' '}
+          <b>${VOLUME_OFFER.price}/month</b> for {VOLUME_OFFER.volumeLabel}{' '}
+          requests, ${VOLUME_OFFER.perThousand} per 1,000 if you use
+          them&nbsp;all.
         </div>
         <div>
-          Both charge one flat price per document, so the gap holds whatever the
+          Both count one unit per document, so the gap holds whatever the
           PDFs&nbsp;weigh.
         </div>
       </>
@@ -307,9 +318,15 @@ export const FAQ_ITEMS = [
       MID_VOLUME
     )} ($${MID_PER_THOUSAND} per 1,000, ${formatPrice(
       MID_OVERAGE
-    )} each after that). Microlink Pro starts at $${MICROLINK_PDF_PRICE} a month for ${formatNumber(
-      MICROLINK_PDF_VOLUME
-    )} requests, and its free plan gives ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card.`,
+    )} each after that). Microlink ${ENTRY_PDF_OFFER.name} is $${
+      ENTRY_PDF_OFFER.price
+    } a month for ${ENTRY_PDF_OFFER.volumeLabel} requests and ${
+      MID_OFFER.name
+    } is $${MID_OFFER.price} for ${
+      MID_OFFER.volumeLabel
+    }, ${MID_SAVING} less than ${MID_PLAN}. Up to ${ENTRY_VOLUME} documents a month, DocRaptor ${ENTRY_PLAN} costs ${ENTRY_EXTRA_COST} less than ${
+      ENTRY_PDF_OFFER.name
+    }. Microlink’s free plan gives ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card.`,
     answer: (
       <>
         <div>
@@ -321,8 +338,13 @@ export const FAQ_ITEMS = [
           {formatPrice(MID_OVERAGE)} each after&nbsp;that).
         </div>
         <div>
-          Microlink Pro starts at <b>${MICROLINK_PDF_PRICE}/month</b> for{' '}
-          {formatNumber(MICROLINK_PDF_VOLUME)} requests, and its free plan gives{' '}
+          Microlink {ENTRY_PDF_OFFER.name} is{' '}
+          <b>${ENTRY_PDF_OFFER.price}/month</b> for{' '}
+          {ENTRY_PDF_OFFER.volumeLabel} requests and {MID_OFFER.name} is{' '}
+          <b>${MID_OFFER.price}/month</b> for {MID_OFFER.volumeLabel},{' '}
+          {MID_SAVING} less than {MID_PLAN}. Up to {ENTRY_VOLUME} documents a
+          month, DocRaptor {ENTRY_PLAN} costs {ENTRY_EXTRA_COST} less than{' '}
+          {ENTRY_PDF_OFFER.name}. Microlink’s free plan gives{' '}
           {FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no
           credit&nbsp;card.
         </div>
@@ -412,7 +434,7 @@ export const CTA = {
 
 export const META = {
   title: 'DocRaptor Alternative That Renders the Page a Browser Sees',
-  description: `DocRaptor prints with Prince, JavaScript opt-in. Microlink renders the live page in Chromium with scripts on: ${MICROLINK_PDF_OFFER} a month.`
+  description: `DocRaptor prints with Prince, JavaScript opt-in. Microlink renders the live page in Chromium with scripts on. ${ENTRY_PDF_OFFER.name} is ${ENTRY_PDF_OFFER.offer} a month.`
 }
 
 export const STRUCTURED = alternativeStructured({

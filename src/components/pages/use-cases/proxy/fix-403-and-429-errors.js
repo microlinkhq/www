@@ -1,5 +1,5 @@
 import { FREE_PLAN_REQUESTS_PER_DAY } from '../../../../helpers/free-tier'
-import { ENTRY_VOLUME } from '../../../../helpers/pro-plans'
+import { DEFAULT_PLAN } from '../../../../helpers/pro-plans'
 
 export const CONTENT = {
   slug: 'proxy/fix-403-and-429-errors',
@@ -99,7 +99,7 @@ export const CONTENT = {
       {
         kicker: 'Your own 429',
         title: 'ERATE is quota, not the target.',
-        body: `A free API key allows ${FREE_PLAN_REQUESTS_PER_DAY} requests a day and Pro plans start at ${ENTRY_VOLUME} a month. There is no throttling within the quota, so parallel requests are fine; once it is exhausted, only the reset or a bigger plan helps.`,
+        body: `A free API key allows ${FREE_PLAN_REQUESTS_PER_DAY} requests a day and the ${DEFAULT_PLAN.name} plan ${DEFAULT_PLAN.reqsPerMonth} a month. There is no throttling within the quota, so parallel requests are fine; once it is exhausted, only the reset or a bigger plan helps.`,
         note: 'The [pricing page](/pricing) lists every plan, and automatic proxy retries for page HTML come with every API key, the free one included.'
       },
       {
@@ -143,7 +143,7 @@ export const CONTENT = {
     headlineAccent: 'retrying blocked requests',
     body: 'Every API key, the free one included, routes antibot 403s through the proxy automatically and cache the result, so blocked targets stop being a retry loop.',
     href: '/pricing',
-    label: 'Compare Pro plans'
+    label: 'Compare plans'
   },
   howTo: {
     name: 'How to fix 403 and 429 errors when scraping',

@@ -70,17 +70,17 @@ describe('UpgradePrompt', () => {
     expect(upgradeCodeFor(undefined)).toBeNull()
   })
 
-  test('sells the cheapest Pro plan', () => {
+  test('sells the cheapest plan', () => {
     const prices = PLANS.map(plan => plan.monthlyPrice.USD)
     expect(ENTRY_PLAN.monthlyPrice.USD).toBe(Math.min(...prices))
-    expect(ENTRY_PLAN.id).toBe('pro-1_625k-v4')
+    expect(ENTRY_PLAN.name).toBe('Hobby')
   })
 
   test('animated screenshot prompt states both time limits', () => {
     const markup = render('EANIMATEDSCREENSHOT')
     expect(markup).toContain('This animated screenshot needs more time')
     expect(markup).toContain('within 30 seconds')
-    expect(markup).toContain('On Pro')
+    expect(markup).toContain('On Hobby')
     expect(markup).toContain('up to 90 seconds')
     expect(markup).toContain('cta=embed-url:animated-screenshot')
     expect(upgradeCodeFor({ code: 'EANIMATEDSCREENSHOT' })).toBe(
@@ -94,20 +94,20 @@ describe('UpgradePrompt', () => {
   test('antibot prompt sends the visitor to the dashboard buy dialog', () => {
     const markup = render('EPROXYNEEDED')
     expect(markup).toContain('This site blocks bots')
-    expect(markup).toMatch(/<a[^>]*>Get Pro for \$49\/month<\/a>/)
+    expect(markup).toMatch(/<a[^>]*>Get Hobby for \$19\/month<\/a>/)
     expect(markup).toContain('redirect=/plans/create')
-    expect(markup).not.toContain('requests=')
+    expect(markup).toContain('requests=2000')
     expect(markup).toContain('cta=embed-url:antibot')
     expect(markup).not.toContain('free API key')
     expect(markup).not.toContain('No credit card')
   })
 
-  test('rate limit prompt states the anonymous limit and the Pro quota', () => {
+  test('rate limit prompt states the anonymous limit and the entry quota', () => {
     const markup = render('ERATE')
     expect(markup).toContain('Daily limit reached')
     expect(markup).toContain(`${KEYLESS_REQUESTS_PER_DAY} anonymous requests`)
     expect(markup).toContain(`${ENTRY_PLAN.reqsPerMonth} requests a month`)
-    expect(markup).toContain('Get Pro for')
+    expect(markup).toContain('Get Hobby for')
   })
 
   test('lists the entry plan facts', () => {
@@ -122,8 +122,8 @@ describe('UpgradePrompt', () => {
       const markup = renderFor('ERATE', { currency: 'USD', region: 'IN' })
       expect(markup).toMatch(/<a[^>]*>Get Starter for \$4\/month<\/a>/)
       expect(markup).toContain('Starter gives you 1,000 requests a month.')
-      expect(markup).not.toContain('$49')
-      expect(markup).not.toContain('46,000')
+      expect(markup).not.toContain('$19')
+      expect(markup).not.toContain('2,000')
     })
 
     test('prices in euros when the page shows EUR', () => {
@@ -133,7 +133,7 @@ describe('UpgradePrompt', () => {
       })
       expect(markup).toMatch(/<a[^>]*>Get Starter for €4\/month<\/a>/)
       expect(markup).toContain('On Starter, the request goes through our proxy')
-      expect(markup).not.toContain('€39')
+      expect(markup).not.toContain('€19')
     })
 
     test('hands the dashboard requests=1000 on the buy link', () => {
@@ -154,28 +154,28 @@ describe('UpgradePrompt', () => {
       expect(markup).toContain(`${INDIA_PLAN.reqsPerMonth} requests/month`)
       expect(markup).toContain('No daily cap')
       expect(markup).toContain('Proxy included')
-      expect(markup).not.toContain('46,000')
+      expect(markup).not.toContain('2,000')
     })
   })
 
   describe('for everyone else', () => {
-    test('names Pro in every prompt', () => {
+    test('names Hobby in every prompt', () => {
       for (const code of ['EPROXYNEEDED', 'EANIMATEDSCREENSHOT']) {
-        expect(render(code)).toContain('On Pro,')
+        expect(render(code)).toContain('On Hobby,')
       }
       expect(render('ERATE')).toContain(
-        'Pro gives you 46,000 requests a month.'
+        'Hobby gives you 2,000 requests a month.'
       )
     })
 
     test.each([
-      ['US', 'USD', undefined, '$49'],
-      ['Spain', 'EUR', undefined, '€39']
-    ])('%s sees the unchanged entry plan', (_, currency, region, price) => {
+      ['US', 'USD', undefined, '$19'],
+      ['Spain', 'EUR', undefined, '€19']
+    ])('%s sees the entry plan', (_, currency, region, price) => {
       const markup = renderFor('ERATE', { currency, region })
-      expect(markup).toContain(`Get Pro for ${price}/month`)
+      expect(markup).toContain(`Get Hobby for ${price}/month`)
       expect(markup).toContain(`${ENTRY_PLAN.reqsPerMonth} requests a month`)
-      expect(markup).not.toContain('requests=')
+      expect(markup).toContain('requests=2000')
       expect(markup).not.toContain('No daily cap')
     })
   })

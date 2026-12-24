@@ -3,14 +3,13 @@ import React from 'react'
 import { Link } from 'components/elements/Link'
 import {
   GradientText,
-  MICROLINK_PLAN,
   alternativeStructured,
   formatCheckedAt
 } from 'components/patterns/ProductStory'
 import { missing } from 'components/patterns/ProductStory/price-comparison'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { formatNumber } from 'helpers/format-number'
-import { DEFAULT_PLAN } from 'helpers/pro-plans'
+import { LOWEST_RATE_USD, TOP_PLAN, planForVolume } from 'helpers/pro-plans'
 import { AlternativePricingTitle } from 'components/patterns/ProductStory/alternative-section'
 
 const DAYS_PER_MONTH = 30
@@ -79,15 +78,30 @@ export const formatPlanCost = ({ plan, cost }) =>
     )} plus overage, ${formatDollars(cost)}/month`
     : `${plan.name} at ${formatDollars(cost)}/month`
 
-const MICROLINK_VOLUME = DEFAULT_PLAN.reqsPerMonthTotal
-const VOLUME_LABEL = formatNumber(MICROLINK_VOLUME)
+export const PLAN = planForVolume(STARTER_PLAN.credits)
+const PLAN_PRICE = `$${PLAN.monthlyPrice.USD}`
+const MICROLINK_VOLUME = PLAN.reqsPerMonthTotal
+const VOLUME_LABEL = PLAN.reqsPerMonth
+const NEXT_PLAN = planForVolume(MICROLINK_VOLUME + 1)
+const NEXT_PLAN_PRICE = `$${NEXT_PLAN.monthlyPrice.USD}`
+const PRO_VOLUME_PLAN = planForVolume(PRO_PLAN.credits)
 const SCRAPE_ONLY = cheapestPlanFor(MICROLINK_VOLUME * SCRAPE_CREDITS)
 const BUNDLE_VOLUME = MICROLINK_VOLUME * BUNDLE_CREDITS
 const BUNDLE = cheapestPlanFor(BUNDLE_VOLUME)
-export const MICROLINK_PER_THOUSAND = (
-  MICROLINK_PLAN.price /
-  (MICROLINK_VOLUME / PAGES_PER_PRICE_UNIT)
-).toFixed(2)
+export const bundleCost = urls => cheapestPlanFor(urls * BUNDLE_CREDITS).cost
+
+const creditsFor = (plan, budget) =>
+  plan.credits +
+  Math.floor((budget - plan.price) / EXTRA_CREDITS_PRICE) *
+    CREDITS_PER_OVERAGE_BLOCK
+
+export const BUNDLE_BREAK_EVEN = Math.floor(
+  Math.max(
+    ...PAID_PLANS.filter(plan => plan.price <= NEXT_PLAN.monthlyPrice.USD).map(
+      plan => creditsFor(plan, NEXT_PLAN.monthlyPrice.USD)
+    )
+  ) / BUNDLE_CREDITS
+)
 const FREE_REQUESTS_PER_MONTH = formatNumber(
   FREE_PLAN_REQUESTS_PER_DAY * DAYS_PER_MONTH
 )
@@ -131,14 +145,15 @@ export const PRICE_COMPARISON = {
       highlight={'Every output\u00a0included.'}
     />
   ),
-  caption: `Microlink bills requests: ${VOLUME_LABEL} for $${
-    MICROLINK_PLAN.price
-  }\u00a0per\u00a0month. Context.dev\u00a0${
+  caption: `Microlink\u00a0${
+    PLAN.name
+  } bills requests: ${VOLUME_LABEL} for ${PLAN_PRICE}\u00a0per\u00a0month. Context.dev\u00a0${
     STARTER_PLAN.name
   } bills credits: ${formatNumber(STARTER_PLAN.credits)} for $${
     STARTER_PLAN.price
   }\u00a0per\u00a0month, and each endpoint has its own credit\u00a0price.`,
   microlink: {
+    plan: PLAN,
     cta: 'alternative-context-dev:pricing',
     secondaryHref: '/metadata',
     secondaryLabel: 'Explore the Metadata API',
@@ -167,7 +182,11 @@ export const PRICE_COMPARISON = {
     source: 'https://www.context.dev/pricing',
     checkedAt: CHECKED_AT
   },
-  note: `On Context.dev, brand data is a separate ${BRAND_CREDITS}\u2011credit call per URL. Microlink returns it in the same\u00a0request.`
+  note: `For plain scraping Context.dev costs less: ${VOLUME_LABEL} pages take ${formatPlanCost(
+    SCRAPE_ONLY
+  )}, against ${PLAN_PRICE} on Microlink ${
+    PLAN.name
+  }. Brand data is a separate ${BRAND_CREDITS}\u2011credit call per URL there, and part of the same request on\u00a0Microlink.`
 }
 
 export const CTA = {
@@ -217,21 +236,21 @@ export const FAQ_ITEMS = [
       CREDITS_PER_OVERAGE_BLOCK
     )} and ${STARTER_PLAN.concurrency} to ${
       SCALE_PLAN.concurrency
-    } concurrent requests depending on plan. Microlink prices requests: $${
-      MICROLINK_PLAN.price
-    }/month covers ${VOLUME_LABEL} of them, whatever each one returns, with no rate limit on paid plans and cache hits free. Plain scraping costs less per page on Context.dev only at higher volume: ${
-      PRO_PLAN.name
-    } is $${PRO_PER_THOUSAND} per 1,000 pages at ${formatNumber(
-      PRO_PLAN.credits
-    )} pages a month. At ${VOLUME_LABEL} scrape-only pages, the cheapest Context.dev plan is ${formatPlanCost(
+    } concurrent requests depending on plan. Microlink prices requests: ${
+      PLAN.name
+    } is ${PLAN_PRICE}/month for ${VOLUME_LABEL} of them, whatever each one returns, with no rate limit on paid plans and cache hits free. Plain scraping costs less on Context.dev: at ${VOLUME_LABEL} scrape-only pages, its cheapest plan is ${formatPlanCost(
       SCRAPE_ONLY
-    )} against Microlink’s $${
-      MICROLINK_PLAN.price
+    )} against ${PLAN_PRICE} on Microlink ${
+      PLAN.name
     }. Once brand data joins each URL, each one costs ${BUNDLE_CREDITS} credits across two calls, ${formatNumber(
       BUNDLE_VOLUME
-    )} credits per month: ${formatPlanCost(BUNDLE)} against Microlink’s\u00a0$${
-      MICROLINK_PLAN.price
-    }.`
+    )} credits per month: ${formatPlanCost(
+      BUNDLE
+    )} against the same ${PLAN_PRICE}. Above ${VOLUME_LABEL} requests Microlink moves to ${
+      NEXT_PLAN.name
+    } at ${NEXT_PLAN_PRICE}, so from there to ${formatNumber(
+      BUNDLE_BREAK_EVEN
+    )} URLs with brand data Context.dev costs less, and past that Microlink costs less\u00a0again.`
   },
   {
     question: 'Can Microlink extract logos and brand assets like Context.dev?',
@@ -527,8 +546,18 @@ const HONESTY_ITEMS = [
     description: `Multi\u2011page crawls, page and sitemap monitors with signed webhooks, and batch jobs up to ${MAX_BATCH_URLS_LABEL} URLs cover pipeline shapes Microlink does not. Microlink converts one URL per call and leaves the queue to\u00a0you.`
   },
   {
-    title: 'Cheaper per plain page at high\u00a0volume',
-    description: `The Pro plan works out to $${PRO_PER_THOUSAND} per 1,000 pages, markdown, metadata, and screenshot included, against $${MICROLINK_PER_THOUSAND} on Microlink, and the largest self-serve tier drops to $${LOWEST_PER_THOUSAND}. For plain scraping at scale, Context.dev is the cheaper line\u00a0item.`
+    title: 'Cheaper per plain\u00a0page',
+    description: `Context.dev ${PRO_PLAN.name} is $${
+      PRO_PLAN.price
+    } for ${formatNumber(
+      PRO_PLAN.credits
+    )} pages, markdown, metadata, and screenshot included: $${PRO_PER_THOUSAND} per 1,000. Microlink ${
+      PRO_VOLUME_PLAN.name
+    }, the plan for that volume, is $${
+      PRO_VOLUME_PLAN.monthlyPrice.USD
+    }. The largest self-serve tiers are $${LOWEST_PER_THOUSAND} per 1,000 there and ${LOWEST_RATE_USD} on Microlink ${
+      TOP_PLAN.name
+    }. For plain scraping, Context.dev is the cheaper line\u00a0item.`
   },
   {
     title: 'A bigger monthly free\u00a0grant',
@@ -574,6 +603,6 @@ export const HONESTY = {
     </>
   ),
   caption:
-    'Company data, crawling and batch jobs, a lower per\u2011page price at volume, and a bigger monthly free\u00a0grant.',
+    'Company data, crawling and batch jobs, a lower per\u2011page price for plain scraping, and a bigger monthly free\u00a0grant.',
   items: HONESTY_ITEMS
 }

@@ -45,6 +45,8 @@ export const PATH_PRODUCTS = {
   screenshot: [
     '/screenshot',
     '/tools/website-screenshot',
+    '/tools/tweet-screenshot',
+    '/tools/html-to-image',
     '/benchmarks/screenshot-api',
     '/extensions/chrome/website-screenshot',
     '/use-cases/website-screenshot',
@@ -71,6 +73,7 @@ export const PATH_PRODUCTS = {
     '/embed',
     '/tools/embed-url',
     '/tools/sharing-debugger',
+    '/tools/linkedin-post-inspector',
     '/extensions/chrome/sharing-debugger',
     '/use-cases/website-metadata',
     '/use-cases/social-media',
@@ -113,6 +116,11 @@ export const PATH_PRODUCTS = {
     '/alternative/serpapi'
   ]
 }
+
+export const PATHS_WITHOUT_PRODUCT = [
+  '/tools/sitemap',
+  '/tools/video-downloader'
+]
 
 const PATH_PREFIXES = Object.entries(PATH_PRODUCTS)
   .flatMap(([product, prefixes]) => prefixes.map(prefix => [prefix, product]))

@@ -3,7 +3,6 @@ import React from 'react'
 import { Link } from 'components/elements/Link'
 import {
   GradientText,
-  MICROLINK_PLAN,
   alternativeStructured,
   formatCheckedAt,
   toFaqQuestions
@@ -11,7 +10,7 @@ import {
 import { CDN_EDGES } from 'helpers/cdn-edges'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { formatNumber } from 'helpers/format-number'
-import { DEFAULT_PLAN } from 'helpers/pro-plans'
+import { planForVolume } from 'helpers/pro-plans'
 import {
   SCREENSHOT_PROXY_FEATURE,
   SCREENSHOT_PROXY_NOTE
@@ -54,31 +53,33 @@ export const PREMIUM_PROXY_CREDITS = 4
 export const CAPTCHA_CREDITS = 3
 const CHECKED_AT = '2026-11-18'
 
-const MICROLINK_VOLUME = DEFAULT_PLAN.reqsPerMonthTotal
-const MICROLINK_PRICE_PER_REQUEST = MICROLINK_PLAN.price / MICROLINK_VOLUME
+const PLAN = planForVolume(GROWTH_VOLUME)
+const PLAN_PRICE = PLAN.monthlyPrice.USD
 const MICROLINK_PER_THOUSAND = formatPerThousand(
-  MICROLINK_PLAN.price,
-  MICROLINK_VOLUME,
+  PLAN_PRICE,
+  PLAN.reqsPerMonthTotal,
   'requests'
+)
+const GROWTH_PER_THOUSAND = formatPerThousand(
+  GROWTH_PRICE,
+  GROWTH_VOLUME,
+  'credits'
 )
 const MICROLINK_FREE_MONTHLY = FREE_PLAN_REQUESTS_PER_DAY * DAYS_PER_MONTH
 
-export const VOLUME_ADVANTAGE_PCT = Math.floor(
-  ((MICROLINK_VOLUME - GROWTH_VOLUME) / GROWTH_VOLUME) * 100
-)
-export const PRICE_SAVINGS = GROWTH_PRICE - MICROLINK_PLAN.price
 export const LAST_VERIFIED = formatCheckedAt(CHECKED_AT)
 
 export const BENCHMARK_DATA = benchmarkAgainst('screenshotapi')
 
 export const SPEED = benchmarkClaims(BENCHMARK_DATA, 'screenshotapi')
 
-const cheaperPerRequestThan = (price, volume) =>
-  Number((price / volume / MICROLINK_PRICE_PER_REQUEST).toFixed(1))
-const ESSENTIAL_RATIO = cheaperPerRequestThan(ESSENTIAL_PRICE, ESSENTIAL_VOLUME)
-const STARTUP_RATIO = cheaperPerRequestThan(STARTUP_PRICE, STARTUP_VOLUME)
-const GROWTH_RATIO = cheaperPerRequestThan(GROWTH_PRICE, GROWTH_VOLUME)
-const BUSINESS_RATIO = cheaperPerRequestThan(BUSINESS_PRICE, BUSINESS_VOLUME)
+const extraCostOver = (price, volume) =>
+  planForVolume(volume).monthlyPrice.USD - price
+const planOffer = volume => {
+  const { name, monthlyPrice, reqsPerMonth } = planForVolume(volume)
+  return `${name} is $${monthlyPrice.USD}/month for ${reqsPerMonth} requests`
+}
+const GROWTH_EXTRA_COST = extraCostOver(GROWTH_PRICE, GROWTH_VOLUME)
 
 const CENTS = 100
 const THOUSAND = 1000
@@ -91,16 +92,17 @@ const overageLabel = block =>
 export const PRICE_COMPARISON = {
   title: (
     <AlternativePricingTitle
-      lead='More requests.'
-      highlight={'One broader\u00a0API.'}
+      lead='ScreenshotAPI costs less.'
+      highlight={'Microlink covers\u00a0more.'}
     />
   ),
-  caption: `Microlink bills requests: ${formatNumber(MICROLINK_VOLUME)} for $${
-    MICROLINK_PLAN.price
-  }\u00a0per\u00a0month. ScreenshotAPI\u00a0Growth bills credits: ${formatNumber(
+  caption: `Microlink\u00a0${PLAN.name} bills requests: ${
+    PLAN.reqsPerMonth
+  } for $${PLAN_PRICE}\u00a0per\u00a0month. ScreenshotAPI\u00a0Growth bills credits: ${formatNumber(
     GROWTH_VOLUME
   )} for $${GROWTH_PRICE}\u00a0per\u00a0month.`,
   microlink: {
+    plan: PLAN,
     cta: 'alternative-screenshotapi:pricing',
     secondaryHref: '/screenshot',
     secondaryLabel: 'Explore the Screenshot API',
@@ -124,9 +126,13 @@ export const PRICE_COMPARISON = {
     source: 'https://www.screenshotapi.net/pricing',
     checkedAt: CHECKED_AT
   },
-  note: `ScreenshotAPI Growth costs $${PRICE_SAVINGS} more per month and includes ${formatNumber(
-    MICROLINK_VOLUME - GROWTH_VOLUME
-  )} fewer credits. It adds bulk jobs, scheduled captures, and scrolling\u00a0video.`
+  note: `At ${formatNumber(
+    GROWTH_VOLUME
+  )} captures a month, ScreenshotAPI Growth costs $${GROWTH_EXTRA_COST} less than Microlink ${
+    PLAN.name
+  }. Microlink’s rate is lower only if you use most of its ${
+    PLAN.reqsPerMonth
+  } requests: ${MICROLINK_PER_THOUSAND} against ${GROWTH_PER_THOUSAND}. ScreenshotAPI adds bulk jobs, scheduled captures, and scrolling\u00a0video.`
 }
 
 export const CTA = {
@@ -238,11 +244,20 @@ export const FAQ_ITEMS = [
       BUSINESS_VOLUME
     )}. Overage starts at ${overageLabel(
       STARTUP_OVERAGE_BLOCK
-    )} on Startup, and premium proxies (+${PREMIUM_PROXY_CREDITS}) or the CAPTCHA solver (+${CAPTCHA_CREDITS}) spend extra credits per request. Microlink is $${
-      MICROLINK_PLAN.price
-    }/month for ${formatNumber(
-      MICROLINK_VOLUME
-    )} requests (${MICROLINK_PER_THOUSAND}), with no per\u2011minute rate limit. That is ${VOLUME_ADVANTAGE_PCT}% more volume than Growth for $${PRICE_SAVINGS} less, ${GROWTH_RATIO}× cheaper per request than Growth, ${STARTUP_RATIO}× cheaper than Startup, and ${ESSENTIAL_RATIO}× cheaper than Essential. At Business volume the gap narrows to\u00a0${BUSINESS_RATIO}×.`
+    )} on Startup, and premium proxies (+${PREMIUM_PROXY_CREDITS}) or the CAPTCHA solver (+${CAPTCHA_CREDITS}) spend extra credits per request. On Microlink, ${planOffer(
+      ESSENTIAL_VOLUME
+    )}, ${planOffer(STARTUP_VOLUME)}, and ${planOffer(
+      GROWTH_VOLUME
+    )} (${MICROLINK_PER_THOUSAND}), with no per\u2011minute rate limit. ScreenshotAPI costs less at every one of those volumes: $${extraCostOver(
+      ESSENTIAL_PRICE,
+      ESSENTIAL_VOLUME
+    )} a month at Essential, $${extraCostOver(
+      STARTUP_PRICE,
+      STARTUP_VOLUME
+    )} at Startup, $${GROWTH_EXTRA_COST} at Growth, and $${extraCostOver(
+      BUSINESS_PRICE,
+      BUSINESS_VOLUME
+    )} at Business. What the higher price adds is metadata, link previews, and remote JS on the same\u00a0key.`
   },
   {
     question: 'Does Microlink throttle requests?',
@@ -423,17 +438,13 @@ const WHY_SWITCH_ITEMS = [
   },
   {
     number: '03',
-    title: `${VOLUME_ADVANTAGE_PCT}% more requests for $${PRICE_SAVINGS}\u00a0less`,
+    title: 'No per\u2011minute rate\u00a0limit',
     description: (
       <>
-        ScreenshotAPI Growth: {formatNumber(GROWTH_VOLUME)} credits for{' '}
-        <b>${GROWTH_PRICE}/month</b>. Microlink:{' '}
-        <b>
-          {formatNumber(DEFAULT_PLAN.reqsPerMonthTotal)} requests for $
-          {MICROLINK_PLAN.price}
-        </b>
-        . ${PRICE_SAVINGS}&nbsp;less, {VOLUME_ADVANTAGE_PCT}% more volume, and
-        every request covers screenshots, PDF, metadata, and more.
+        ScreenshotAPI Growth stops at{' '}
+        <b>{GROWTH_RATE_LIMIT}&nbsp;requests/minute</b> and Business at{' '}
+        {BUSINESS_RATE_LIMIT}. Microlink has <b>no rate limit on paid plans</b>,
+        so a batch job runs at the rate you send&nbsp;it.
       </>
     )
   },
@@ -560,6 +571,6 @@ export const HONESTY = {
     </>
   ),
   caption:
-    'ScreenshotAPI is built around screenshot pipelines. These are the jobs where its extras\u00a0matter.',
+    'ScreenshotAPI costs less at every plan volume we compared, and is built around screenshot pipelines. These are the jobs where its extras\u00a0matter.',
   items: HONESTY_ITEMS
 }

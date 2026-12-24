@@ -53,7 +53,7 @@ Use profiling to understand where time is spent. If install is high, your depend
 
 ## Plan limits
 
-The function parameter is available on both free and pro plans:
+The function parameter is available on both free and paid plans:
 
 |                   | Free plan                                      | Paid plan    |
 | ----------------- | ---------------------------------------------- | ------------ |

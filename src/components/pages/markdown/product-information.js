@@ -262,7 +262,7 @@ export const getFaqQuestions = () => {
             Every request costs the same, with or without chunks.
           </div>
           <div>
-            For more volume, see the <Link href='/pricing'>Pro plans</Link>.
+            For more volume, see the <Link href='/pricing'>paid plans</Link>.
           </div>
         </>
       )

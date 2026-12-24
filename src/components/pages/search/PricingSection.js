@@ -12,7 +12,11 @@ import { PricingCard, SEARCH_LAYOUT_WIDE_MAX_WIDTH } from './'
 import { PricingCheck } from './Sections'
 import { MOBILE_SECTION_BLEED, SECTION_HEADING_FONT_SIZE } from './constants'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
-import { ENTRY_VOLUME, STARTING_PRICE_EUR } from 'helpers/pro-plans'
+import {
+  DEFAULT_PLAN,
+  ENTRY_VOLUME,
+  STARTING_PRICE_EUR
+} from 'helpers/pro-plans'
 
 const PRICE_DISPLAY_FONT_SIZE = ['36px', '42px', 5, 5]
 
@@ -63,9 +67,9 @@ const PricingSection = () => (
               textAlign: 'left'
             })}
           >
-            One dollar,
+            One search,
             <br />
-            <span css={theme({ color: 'orange7' })}>one thousand requests</span>
+            <span css={theme({ color: 'orange7' })}>one request</span>
           </Text>
           <Text
             as='p'
@@ -81,7 +85,7 @@ const PricingSection = () => (
           >
             Sign up for a free API key and run {FREE_PLAN_REQUESTS_PER_DAY}{' '}
             searches a day at no cost, proxy included. When you need volume,
-            every Pro tier prices Search the same per thousand requests.
+            every paid plan covers Search from the quota all products share.
           </Text>
         </Box>
 
@@ -95,7 +99,7 @@ const PricingSection = () => (
               fontSize: [2, 2, 3, 3]
             })}
           >
-            Pro
+            {DEFAULT_PLAN.name}
           </Text>
 
           <Flex css={theme({ alignItems: 'baseline' })}>

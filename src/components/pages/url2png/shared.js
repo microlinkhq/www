@@ -3,7 +3,6 @@ import React from 'react'
 import { Link } from 'components/elements/Link'
 import {
   GradientText,
-  MICROLINK_PLAN,
   alternativeStructured,
   formatCheckedAt
 } from 'components/patterns/ProductStory'
@@ -14,7 +13,12 @@ import {
 import { AlternativePricingTitle } from 'components/patterns/ProductStory/alternative-section'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { formatNumber } from 'helpers/format-number'
-import { DEFAULT_PLAN } from 'helpers/pro-plans'
+import {
+  DEFAULT_PLAN,
+  perThousand,
+  planForVolume,
+  pricePerThousand
+} from 'helpers/pro-plans'
 import {
   SCREENSHOT_PROXY_FEATURE,
   SCREENSHOT_PROXY_NOTE
@@ -29,17 +33,16 @@ const CENTS = 100
 const COMPETITOR_WORKERS = 35
 const ENTRY_PRICE = 29
 const ENTRY_VOLUME = 5000
-const MICROLINK_VOLUME = DEFAULT_PLAN.reqsPerMonthTotal
+const PLAN = planForVolume(COMPETITOR_VOLUME)
+const PLAN_PRICE = PLAN.monthlyPrice.USD
+const VOLUME_RATIO = PLAN.reqsPerMonthTotal / COMPETITOR_VOLUME
+const ENTRY_PLAN = planForVolume(ENTRY_VOLUME)
+const COMPETITOR_COST_AT_PLAN_VOLUME =
+  COMPETITOR_PRICE +
+  (PLAN.reqsPerMonthTotal - COMPETITOR_VOLUME) * COMPETITOR_OVERAGE
 
-export const PRICE_SAVINGS_PCT = Math.floor(
-  ((COMPETITOR_PRICE - MICROLINK_PLAN.price) / COMPETITOR_PRICE) * 100
-)
-const pricePerThousand = (price, volume) => ((price / volume) * 1000).toFixed(2)
-const MICROLINK_PRICE_PER_1000 = pricePerThousand(
-  MICROLINK_PLAN.price,
-  MICROLINK_VOLUME
-)
-const COMPETITOR_PRICE_PER_1000 = pricePerThousand(
+const MICROLINK_PRICE_PER_1000 = pricePerThousand(PLAN, 'USD')
+const COMPETITOR_PRICE_PER_1000 = perThousand(
   COMPETITOR_PRICE,
   COMPETITOR_VOLUME
 )
@@ -47,34 +50,30 @@ const COMPETITOR_PRICE_PER_1000 = pricePerThousand(
 const CHECKED_AT = '2026-11-18'
 export const LAST_VERIFIED = formatCheckedAt(CHECKED_AT)
 
-const EXTRA_MONTHLY_COST_LABEL = formatPrice(
-  COMPETITOR_PRICE - MICROLINK_PLAN.price
+const EXTRA_MONTHLY_COST_LABEL = formatPrice(PLAN_PRICE - COMPETITOR_PRICE)
+const BREAK_EVEN_LABEL = formatNumber(
+  COMPETITOR_VOLUME + (PLAN_PRICE - COMPETITOR_PRICE) / COMPETITOR_OVERAGE
 )
-const EXTRA_SCREENSHOTS_LABEL = formatNumber(
-  COMPETITOR_VOLUME - MICROLINK_VOLUME
-)
+const COMPETITOR_COST_LABEL = formatPrice(COMPETITOR_COST_AT_PLAN_VOLUME)
 
 const OVERAGE_LABEL = `${formatPrice(
   Math.round(COMPETITOR_OVERAGE * THOUSAND * CENTS) / CENTS
 )} per ${formatNumber(THOUSAND)} extra\u00a0screenshots`
 
-export const MICROLINK_OFFER = `${formatNumber(
-  MICROLINK_VOLUME
-)} requests for $${MICROLINK_PLAN.price}`
+export const MICROLINK_OFFER = `${PLAN.reqsPerMonth} requests for $${PLAN_PRICE}`
 export const COMPETITOR_VOLUME_LABEL = formatNumber(COMPETITOR_VOLUME)
 export const COMPETITOR_OFFER = `${COMPETITOR_VOLUME_LABEL} screenshots for $${COMPETITOR_PRICE}`
 
 export const PRICE_COMPARISON = {
   title: (
     <AlternativePricingTitle
-      lead={'Almost the same\u00a0volume.'}
-      highlight={'Much lower\u00a0spend.'}
+      lead={`${VOLUME_RATIO}× the\u00a0volume.`}
+      highlight={'About twice the\u00a0bill.'}
     />
   ),
-  caption: `Microlink bills requests: ${formatNumber(MICROLINK_VOLUME)} for $${
-    MICROLINK_PLAN.price
-  }\u00a0per\u00a0month. URL2PNG\u00a0Killinit bills screenshots: ${COMPETITOR_VOLUME_LABEL} for $${COMPETITOR_PRICE}\u00a0per\u00a0month.`,
+  caption: `Microlink\u00a0${PLAN.name} bills requests: ${PLAN.reqsPerMonth} for $${PLAN_PRICE}\u00a0per\u00a0month. URL2PNG\u00a0Killinit bills screenshots: ${COMPETITOR_VOLUME_LABEL} for $${COMPETITOR_PRICE}\u00a0per\u00a0month.`,
   microlink: {
+    plan: PLAN,
     cta: 'alternative-url2png:pricing',
     secondaryHref: '/screenshot',
     secondaryLabel: 'Explore the Screenshot API',
@@ -95,7 +94,9 @@ export const PRICE_COMPARISON = {
     source: 'https://www.url2png.com/plans',
     checkedAt: CHECKED_AT
   },
-  note: `Killinit costs ${EXTRA_MONTHLY_COST_LABEL} more per month for ${EXTRA_SCREENSHOTS_LABEL} more screenshots. For light use, URL2PNG Bootstrapped is ${formatPrice(
+  note: `At ${COMPETITOR_VOLUME_LABEL} screenshots a month, Killinit costs ${EXTRA_MONTHLY_COST_LABEL} less. With its overage, ${
+    PLAN.reqsPerMonth
+  } would cost ${COMPETITOR_COST_LABEL}. For light use, URL2PNG Bootstrapped is ${formatPrice(
     ENTRY_PRICE
   )} per month for ${formatNumber(ENTRY_VOLUME)}\u00a0screenshots.`
 }
@@ -167,23 +168,30 @@ export const FAQ_ITEMS = [
     )} screenshots?`,
     text: `URL2PNG’s Killinit plan is $${COMPETITOR_PRICE} per month for ${formatNumber(
       COMPETITOR_VOLUME
-    )} freshly generated screenshots. Microlink Pro is $${
-      MICROLINK_PLAN.price
-    } per month for ${formatNumber(
-      MICROLINK_VOLUME
-    )} requests. That gets you almost the same monthly volume for ${PRICE_SAVINGS_PCT}% less spend. Per 1,000 requests, Microlink lands at $${MICROLINK_PRICE_PER_1000} against $${COMPETITOR_PRICE_PER_1000} on the URL2PNG\u00a0plan.`,
+    )} freshly generated screenshots. Microlink ${
+      PLAN.name
+    } is $${PLAN_PRICE} per month for ${
+      PLAN.reqsPerMonth
+    } requests. At ${COMPETITOR_VOLUME_LABEL}, URL2PNG costs ${EXTRA_MONTHLY_COST_LABEL} less. With overage, Killinit matches the Microlink price at ${BREAK_EVEN_LABEL} screenshots and would reach ${COMPETITOR_COST_LABEL} at ${
+      PLAN.reqsPerMonth
+    }. Per 1,000 requests, a full Microlink ${
+      PLAN.name
+    } plan lands at $${MICROLINK_PRICE_PER_1000} against $${COMPETITOR_PRICE_PER_1000} on the URL2PNG\u00a0plan.`,
     answer: (
       <>
         <div>
           URL2PNG’s Killinit plan is <b>${COMPETITOR_PRICE}/month</b> for{' '}
           <b>{formatNumber(COMPETITOR_VOLUME)} freshly generated screenshots</b>
-          . Microlink Pro is <b>${MICROLINK_PLAN.price}/month</b> for{' '}
-          <b>{formatNumber(MICROLINK_VOLUME)}&nbsp;requests</b>.
+          . Microlink {PLAN.name} is <b>${PLAN_PRICE}/month</b> for{' '}
+          <b>{PLAN.reqsPerMonth}&nbsp;requests</b>.
         </div>
         <div>
-          That means Microlink gets you almost the same monthly volume for{' '}
-          <b>{PRICE_SAVINGS_PCT}% less spend</b>. Per 1,000 requests, Microlink
-          lands at <b>${MICROLINK_PRICE_PER_1000}</b> against{' '}
+          At {COMPETITOR_VOLUME_LABEL}, URL2PNG costs{' '}
+          <b>{EXTRA_MONTHLY_COST_LABEL} less</b>. With overage, Killinit matches
+          the Microlink price at {BREAK_EVEN_LABEL} screenshots and would reach{' '}
+          {COMPETITOR_COST_LABEL} at {PLAN.reqsPerMonth}. Per 1,000 requests, a
+          full Microlink {PLAN.name} plan lands at{' '}
+          <b>${MICROLINK_PRICE_PER_1000}</b> against{' '}
           <b>${COMPETITOR_PRICE_PER_1000}</b> on the URL2PNG&nbsp;plan.
         </div>
       </>
@@ -406,14 +414,13 @@ const WHY_SWITCH_ITEMS = [
   },
   {
     number: '02',
-    title: `${formatNumber(
-      MICROLINK_VOLUME
-    )} monthly requests without a $${COMPETITOR_PRICE}\u00a0bill`,
+    title: `Room for ${PLAN.reqsPerMonth} requests a\u00a0month`,
     description: (
       <>
-        URL2PNG prices <b>{COMPETITOR_OFFER}/month</b>. Microlink gives you{' '}
-        <b>{MICROLINK_OFFER}/month</b>. That is almost the same volume for
-        <b>{PRICE_SAVINGS_PCT}% less&nbsp;spend</b>.
+        URL2PNG prices <b>{COMPETITOR_OFFER}/month</b>, the lower bill at that
+        volume. Microlink {PLAN.name} is <b>{MICROLINK_OFFER}/month</b>.
+        Reaching {PLAN.reqsPerMonth} on Killinit with overage would cost{' '}
+        <b>{COMPETITOR_COST_LABEL}</b>.
       </>
     )
   },
@@ -504,26 +511,30 @@ const HONESTY_ITEMS = [
       'Bootstrapped includes 10 dedicated workers and Killinit includes 35. Higher tiers add customization\u00a0services.'
   },
   {
-    title: 'Lower paid entry point for basic\u00a0usage',
+    title: 'Lower price for steady\u00a0volumes',
     description: `URL2PNG Bootstrapped is ${formatPrice(
       ENTRY_PRICE
-    )}/month for ${formatNumber(
-      ENTRY_VOLUME
-    )} screenshots. Microlink Pro starts at $${
-      MICROLINK_PLAN.price
-    }/month for ${formatNumber(MICROLINK_VOLUME)}\u00a0requests.`
+    )}/month for ${formatNumber(ENTRY_VOLUME)} screenshots, where Microlink ${
+      ENTRY_PLAN.name
+    } is $${
+      ENTRY_PLAN.monthlyPrice.USD
+    }. Killinit is $${COMPETITOR_PRICE} for ${COMPETITOR_VOLUME_LABEL}, where Microlink ${
+      PLAN.name
+    } is $${PLAN_PRICE}. Below that, Microlink ${DEFAULT_PLAN.name} is $${
+      DEFAULT_PLAN.monthlyPrice.USD
+    }/month for ${DEFAULT_PLAN.reqsPerMonth}\u00a0requests.`
   }
 ]
 
 export const META = {
   title: 'URL2PNG Alternative for a More Modern Screenshot API',
-  description: `URL2PNG still covers simple screenshots, but Microlink gives you a free plan or ${MICROLINK_OFFER} against URL2PNG’s ${COMPETITOR_VOLUME_LABEL} for $${COMPETITOR_PRICE}.`
+  description: `URL2PNG still covers simple screenshots. Microlink adds a free plan, PDF, metadata, and previews, with ${MICROLINK_OFFER} against ${COMPETITOR_VOLUME_LABEL} for $${COMPETITOR_PRICE}.`
 }
 
 export const STRUCTURED = alternativeStructured({
   slug: 'url2png',
   name: 'URL2PNG Alternative for a More Modern Screenshot API |\u00a0Microlink',
-  description: `Compare Microlink and URL2PNG on documented browser capabilities and pricing. Microlink adds PDF, metadata, previews, and harder-page tooling while giving you ${MICROLINK_OFFER} against URL2PNG’s\u00a0${COMPETITOR_OFFER}.`,
+  description: `Compare Microlink and URL2PNG on documented browser capabilities and pricing. Microlink adds PDF, metadata, previews, and harder-page tooling and covers ${MICROLINK_OFFER} a month against URL2PNG’s\u00a0${COMPETITOR_OFFER}.`,
   currency: 'EUR',
   faqItems: FAQ_ITEMS
 })
@@ -552,7 +563,8 @@ export const HONESTY = {
       When <GradientText>URL2PNG</GradientText> is the better&nbsp;pick.
     </>
   ),
-  caption:
-    'URL2PNG wins on signed image URLs, cache controls, rendering focus, CDN delivery, dedicated workers and entry\u00a0price.',
+  caption: `URL2PNG wins on signed image URLs, cache controls, rendering focus, CDN delivery, dedicated workers, and price at ${formatNumber(
+    ENTRY_VOLUME
+  )} and ${COMPETITOR_VOLUME_LABEL}\u00a0screenshots.`,
   items: HONESTY_ITEMS
 }

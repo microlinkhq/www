@@ -50,7 +50,7 @@ const BANDS = [
     id: 'price-per-document',
     href: '/blog/best-html-to-pdf-apis',
     title: /^One request per PDF whatever it weighs /,
-    caption: 'A one-page receipt and a photo-heavy report cost the same.'
+    caption: 'A one-page receipt and a photo-heavy report count the same.'
   }
 ]
 

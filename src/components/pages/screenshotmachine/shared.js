@@ -7,6 +7,7 @@ import {
   formatCheckedAt
 } from 'components/patterns/ProductStory'
 import {
+  formatPerThousand,
   formatPrice,
   missing
 } from 'components/patterns/ProductStory/price-comparison'
@@ -15,7 +16,7 @@ import { AlternativePricingTitle } from 'components/patterns/ProductStory/altern
 import { CDN_EDGES } from 'helpers/cdn-edges'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { formatNumber } from 'helpers/format-number'
-import { DEFAULT_PLAN } from 'helpers/pro-plans'
+import { planForVolume } from 'helpers/pro-plans'
 import {
   SCREENSHOT_PROXY_FEATURE,
   SCREENSHOT_PROXY_NOTE
@@ -31,17 +32,28 @@ const COMPETITOR_OVERAGE_EUR = 0.003
 export const COMPETITOR_FREE_VOLUME = 100
 const THOUSAND = 1000
 const CENTS = 100
-export const MICROLINK_PRICE_EUR = DEFAULT_PLAN.monthlyPrice.EUR
-const MICROLINK_VOLUME = DEFAULT_PLAN.reqsPerMonthTotal
-
-export const MICROLINK_VOLUME_LABEL = formatNumber(MICROLINK_VOLUME)
+const PLAN = planForVolume(COMPETITOR_VOLUME)
+const PLAN_PRICE_EUR = PLAN.monthlyPrice.EUR
+const MICROLINK_VOLUME_LABEL = PLAN.reqsPerMonth
+const MICROLINK_PER_THOUSAND = formatPerThousand(
+  PLAN_PRICE_EUR,
+  PLAN.reqsPerMonthTotal,
+  'requests',
+  'EUR'
+)
+const COMPETITOR_PER_THOUSAND = formatPerThousand(
+  COMPETITOR_PRICE_EUR,
+  COMPETITOR_VOLUME,
+  'screenshots',
+  'EUR'
+)
 export const COMPETITOR_VOLUME_LABEL = formatNumber(COMPETITOR_VOLUME)
 
 const CHECKED_AT = '2026-11-18'
 export const LAST_VERIFIED = formatCheckedAt(CHECKED_AT)
 
 const EXTRA_MONTHLY_COST_LABEL = formatPrice(
-  COMPETITOR_PRICE_EUR - MICROLINK_PRICE_EUR,
+  PLAN_PRICE_EUR - COMPETITOR_PRICE_EUR,
   'EUR'
 )
 const OVERAGE_LABEL = `${formatPrice(
@@ -49,20 +61,17 @@ const OVERAGE_LABEL = `${formatPrice(
   'EUR'
 )} per ${formatNumber(THOUSAND)} extra\u00a0screenshots`
 
-const FEWER_SCREENSHOTS_LABEL = formatNumber(
-  MICROLINK_VOLUME - COMPETITOR_VOLUME
-)
-
 export const PRICE_COMPARISON = {
   currency: 'EUR',
   title: (
     <AlternativePricingTitle
-      lead='More requests.'
+      lead='A higher price.'
       highlight={'More outputs per\u00a0request.'}
     />
   ),
-  caption: `Microlink bills requests: ${MICROLINK_VOLUME_LABEL} for €${MICROLINK_PRICE_EUR}\u00a0per\u00a0month. Screenshot\u00a0Machine\u00a0Pro bills fresh screenshots: ${COMPETITOR_VOLUME_LABEL} for €${COMPETITOR_PRICE_EUR}\u00a0per\u00a0month.`,
+  caption: `Microlink\u00a0${PLAN.name} bills requests: ${MICROLINK_VOLUME_LABEL} for €${PLAN_PRICE_EUR}\u00a0per\u00a0month. Screenshot\u00a0Machine\u00a0Pro bills fresh screenshots: ${COMPETITOR_VOLUME_LABEL} for €${COMPETITOR_PRICE_EUR}\u00a0per\u00a0month.`,
   microlink: {
+    plan: PLAN,
     cta: 'alternative-screenshotmachine:pricing',
     secondaryHref: '/screenshot',
     secondaryLabel: 'Explore the Screenshot API',
@@ -85,7 +94,7 @@ export const PRICE_COMPARISON = {
     source: 'https://www.screenshotmachine.com/pricing.php',
     checkedAt: CHECKED_AT
   },
-  note: `Screenshot\u00a0Machine Pro costs ${EXTRA_MONTHLY_COST_LABEL} more per month and includes ${FEWER_SCREENSHOTS_LABEL} fewer\u00a0screenshots.`
+  note: `Screenshot\u00a0Machine Pro costs ${EXTRA_MONTHLY_COST_LABEL} less per month: ${COMPETITOR_PER_THOUSAND} against ${MICROLINK_PER_THOUSAND} on Microlink ${PLAN.name}. One Microlink request can also return metadata, previews, and remote JS\u00a0results.`
 }
 
 export const BENCHMARK_DATA = benchmarkAgainst('screenshotmachine')
@@ -93,7 +102,7 @@ export const BENCHMARK_DATA = benchmarkAgainst('screenshotmachine')
 export const SPEED = benchmarkClaims(BENCHMARK_DATA, 'screenshotmachine')
 
 export const CTA = {
-  caption: `Screenshots and PDF, plus metadata, previews, and remote JS. ${MICROLINK_VOLUME_LABEL} requests a month against ${COMPETITOR_VOLUME_LABEL} screenshots.`,
+  caption: `Screenshots and PDF, plus metadata, previews, and remote JS, ${SPEED.averageRatio}× faster on average in our\u00a0benchmark.`,
   cta: 'alternative-screenshotmachine:footer-cta',
   links: [
     { href: '/screenshot', label: 'Explore the Screenshot API' },
@@ -174,7 +183,7 @@ export const FAQ_ITEMS = [
   {
     question:
       'How much does Screenshot\u00a0Machine cost compared to Microlink?',
-    text: `Screenshot\u00a0Machine Pro is listed at €${COMPETITOR_PRICE_EUR}/month for ${COMPETITOR_VOLUME_LABEL} fresh screenshots, then ${OVERAGE_LABEL}. Microlink Pro is €${MICROLINK_PRICE_EUR}/month for ${MICROLINK_VOLUME_LABEL}\u00a0requests.`
+    text: `Screenshot\u00a0Machine Pro is listed at €${COMPETITOR_PRICE_EUR}/month for ${COMPETITOR_VOLUME_LABEL} fresh screenshots, then ${OVERAGE_LABEL}. That is the lower price for screenshots alone. Microlink ${PLAN.name} is €${PLAN_PRICE_EUR}/month for ${MICROLINK_VOLUME_LABEL} requests, ${EXTRA_MONTHLY_COST_LABEL} more: ${MICROLINK_PER_THOUSAND} against\u00a0${COMPETITOR_PER_THOUSAND}.`
   },
   {
     question: 'Does Microlink have rate limits?',
@@ -327,16 +336,17 @@ const WHY_SWITCH_ITEMS = [
   },
   {
     number: '02',
-    title: `${MICROLINK_VOLUME_LABEL} requests against ${COMPETITOR_VOLUME_LABEL}\u00a0screenshots`,
+    title: `${EXTRA_MONTHLY_COST_LABEL} more, with metadata\u00a0included`,
     description: (
       <>
         Screenshot&nbsp;Machine Pro is listed at{' '}
         <b>€{COMPETITOR_PRICE_EUR}/month</b> for {COMPETITOR_VOLUME_LABEL} fresh
-        screenshots. Microlink Pro is{' '}
+        screenshots, the lower price for captures alone. Microlink {PLAN.name}{' '}
+        is{' '}
         <b>
-          €{MICROLINK_PRICE_EUR}/month for {MICROLINK_VOLUME_LABEL} requests
+          €{PLAN_PRICE_EUR}/month for {MICROLINK_VOLUME_LABEL} requests
         </b>
-        .
+        , and one request can return the capture and the page&nbsp;metadata.
       </>
     )
   },
@@ -413,7 +423,7 @@ const HONESTY_ITEMS = [
 
 export const META = {
   title: 'Screenshot Machine Alternative for Broader Browser Workflows',
-  description: `Microlink vs Screenshot Machine: ${MICROLINK_VOLUME_LABEL} requests for €${MICROLINK_PRICE_EUR}, metadata and link previews beyond screenshots, and ${SPEED.averageRatio}× faster on average in our benchmark.`
+  description: `Microlink vs Screenshot Machine: metadata, link previews, and remote JS beyond screenshots and PDF, and ${SPEED.averageRatio}× faster on average in our benchmark.`
 }
 
 export const STRUCTURED = alternativeStructured({
@@ -455,6 +465,7 @@ export const HONESTY = {
       better&nbsp;pick.
     </>
   ),
-  caption: 'A one\u2011call GET API, pixel cropping, and GIF\u00a0output.',
+  caption:
+    'A lower price per screenshot, a one\u2011call GET API, pixel cropping, and GIF\u00a0output.',
   items: HONESTY_ITEMS
 }

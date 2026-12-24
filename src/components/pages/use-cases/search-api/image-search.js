@@ -1,5 +1,9 @@
 import { FREE_PLAN_REQUESTS_PER_DAY } from '../../../../helpers/free-tier'
-import { ENTRY_VOLUME, STARTING_PRICE_EUR } from '../../../../helpers/pro-plans'
+import {
+  DEFAULT_PLAN,
+  ENTRY_VOLUME,
+  STARTING_PRICE_EUR
+} from '../../../../helpers/pro-plans'
 
 export const CONTENT = {
   slug: 'search-api/image-search',
@@ -123,7 +127,7 @@ export const CONTENT = {
     {
       question:
         'How much does the image search API cost, and is it affiliated with Google?',
-      answer: `Each results page is one request. A free API key covers ${FREE_PLAN_REQUESTS_PER_DAY} requests a day, Search included; [Pro plans](/pricing) start at ${STARTING_PRICE_EUR}/month for ${ENTRY_VOLUME} requests. Microlink Search is an independent product, not affiliated with or endorsed by Google; Google is a trademark of Google LLC.`
+      answer: `Each results page is one request. A free API key covers ${FREE_PLAN_REQUESTS_PER_DAY} requests a day, Search included; [${DEFAULT_PLAN.name}](/pricing) is ${STARTING_PRICE_EUR}/month for ${ENTRY_VOLUME} requests. Microlink Search is an independent product, not affiliated with or endorsed by Google; Google is a trademark of Google LLC.`
     }
   ],
   cta: {

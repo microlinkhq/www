@@ -5,6 +5,7 @@ import { describe, expect, test } from 'vitest'
 import { formatNumber } from '../../../../../src/helpers/format-number'
 import {
   DEFAULT_PLAN,
+  PLANS,
   pricePerThousand
 } from '../../../../../src/helpers/pro-plans'
 
@@ -36,11 +37,11 @@ const microlinkNumber = (text, before = NOT_A_LONGER_NUMBER_BEFORE) =>
   `${before}${escapeRegExp(text)}${NOT_A_LONGER_NUMBER_AFTER}`
 
 const MICROLINK_LITERALS = new RegExp(
-  [
-    microlinkNumber(PRICE, ''),
-    microlinkNumber(VOLUME),
-    microlinkNumber(PER_1000)
-  ].join('|')
+  PLANS.flatMap(plan => [
+    microlinkNumber(`$${plan.monthlyPrice.USD}`, ''),
+    microlinkNumber(plan.reqsPerMonth),
+    microlinkNumber(pricePerThousand(plan, 'USD'))
+  ]).join('|')
 )
 
 describe('Microlink literal guard', () => {

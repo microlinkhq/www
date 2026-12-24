@@ -11,7 +11,16 @@ import {
   ALTERNATIVES_INDEX_HREF,
   alternativeHref
 } from 'helpers/alternatives'
-import { ENTRY_VOLUME, RATE_USD, STARTING_PRICE_USD } from 'helpers/pro-plans'
+import {
+  DEFAULT_PLAN,
+  ENTRY_RATE_USD,
+  ENTRY_VOLUME,
+  LOWEST_RATE_USD,
+  STARTING_PRICE_USD,
+  TOP_PLAN,
+  TOP_PRICE_USD,
+  TOP_VOLUME
+} from 'helpers/pro-plans'
 
 const PAGE_URL = `https://microlink.io${ALTERNATIVES_INDEX_HREF}`
 
@@ -53,13 +62,13 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How does Microlink price a request?',
-    text: `One request per API call, whatever the call returns: a screenshot, a PDF, markdown, metadata or all of them together. Self-serve Pro plans cost ${RATE_USD} per 1,000 requests, from ${STARTING_PRICE_USD} for ${ENTRY_VOLUME} a month, and a response served from cache is not counted.`,
+    text: `One request per API call, whatever the call returns: a screenshot, a PDF, markdown, metadata or all of them together. Self-serve plans go from ${ENTRY_RATE_USD} per 1,000 requests on ${DEFAULT_PLAN.name} (${STARTING_PRICE_USD} for ${ENTRY_VOLUME}) to ${LOWEST_RATE_USD} on ${TOP_PLAN.name} (${TOP_PRICE_USD} for ${TOP_VOLUME}), and a response served from cache is not counted.`,
     answer: (
       <div>
         One request per API call, whatever the call returns: a screenshot, a
         PDF, markdown, metadata or all of them together. Self-serve{' '}
-        <Link href='/pricing'>Pro plans</Link>
-        {` cost ${RATE_USD} per 1,000 requests, from ${STARTING_PRICE_USD} for ${ENTRY_VOLUME} a month, and a response served from`}{' '}
+        <Link href='/pricing'>plans</Link>
+        {` go from ${ENTRY_RATE_USD} per 1,000 requests on ${DEFAULT_PLAN.name} (${STARTING_PRICE_USD} for ${ENTRY_VOLUME}) to ${LOWEST_RATE_USD} on ${TOP_PLAN.name} (${TOP_PRICE_USD} for ${TOP_VOLUME}), and a response served from`}{' '}
         <Link href='/features/ttl'>cache</Link> is not counted.
       </div>
     )

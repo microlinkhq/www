@@ -42,7 +42,12 @@ import { HERO_LAYOUT } from 'components/pages/link-preview/shared'
 import { useHealthcheck } from 'components/hook/use-healthcheck'
 
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
-import { STARTING_PRICE_EUR, UPTIME_SLA } from 'helpers/pro-plans'
+import {
+  DEFAULT_PLAN,
+  ENTRY_VOLUME,
+  STARTING_PRICE_EUR,
+  UPTIME_SLA
+} from 'helpers/pro-plans'
 import { ORGANIZATION, WEBSITE } from 'helpers/schema-org'
 import { LineIcon } from 'components/icons/LineIcon'
 
@@ -711,7 +716,7 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'Is there a free link preview API?',
-    text: `Yes. Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY} requests per day with proxy, headers and ttl, no credit card. Cached responses served from ${CDN_EDGES} Cloudflare edge locations do not count against your monthly limit. For production workloads, Pro plans start at ${STARTING_PRICE_EUR} per month with higher rate limits and priority response.`,
+    text: `Yes. Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY} requests per day with proxy, headers and ttl, no credit card. Cached responses served from ${CDN_EDGES} Cloudflare edge locations do not count against your monthly limit. For production workloads, ${DEFAULT_PLAN.name} is ${STARTING_PRICE_EUR} a month for ${ENTRY_VOLUME} requests, with no rate limit and priority response, and bigger plans cover more volume.`,
     answer: (
       <>
         <div>
@@ -722,8 +727,8 @@ const TOP_FAQ_ITEMS = [
           monthly limit.
         </div>
         <div>
-          For production workloads, <Link href='/pricing'>Pro plans</Link>
-          {` start at ${STARTING_PRICE_EUR} per month with higher rate limits and priority response.`}
+          {`For production workloads, ${DEFAULT_PLAN.name} is ${STARTING_PRICE_EUR} a month for ${ENTRY_VOLUME} requests, with no rate limit and priority response, and `}
+          <Link href='/pricing'>bigger plans</Link> cover more volume.
         </div>
       </>
     )
@@ -998,7 +1003,7 @@ export const Head = () => (
             '@type': 'Offer',
             price: '0',
             priceCurrency: 'EUR',
-            description: `Free API key with ${FREE_PLAN_REQUESTS_PER_DAY} requests per day. Pro plans start at ${STARTING_PRICE_EUR}/month for production workloads.`,
+            description: `Free API key with ${FREE_PLAN_REQUESTS_PER_DAY} requests per day. ${DEFAULT_PLAN.name} is ${STARTING_PRICE_EUR} a month for ${ENTRY_VOLUME} requests, with bigger plans for production workloads.`,
             url: 'https://microlink.io/pricing'
           },
           keywords: [

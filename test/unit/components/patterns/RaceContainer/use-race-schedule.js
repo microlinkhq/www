@@ -198,4 +198,21 @@ describe('race schedule', () => {
       [3500, { announcing: true, url: 'u1' }]
     ])
   })
+
+  test.each([
+    ['while the intro lights the lanes', () => race.startIntro(), 1000],
+    ['between the intro and the first URL', () => race.startIntro(), 2500],
+    ['as a replay starts', () => race.replay(), 0],
+    ['in the middle of a race', () => race.replay(), 5000]
+  ])('nothing runs after leaving %s', async (_, start, elapsed) => {
+    await act(async () => start())
+    if (elapsed) await act(async () => vi.advanceTimersByTimeAsync(elapsed))
+    await act(async () => root.unmount())
+    const screenOnLeave = { ...screen }
+
+    await act(async () => vi.advanceTimersByTimeAsync(RUN_MS))
+
+    expect(screen).toEqual(screenOnLeave)
+    expect(vi.getTimerCount()).toBe(0)
+  })
 })

@@ -20,7 +20,7 @@ const PRICE_FOR_REQUESTS =
 const REQUESTS_FOR_PRICE =
   /\b([\d,]+) (?:API )?requests,? (?:for|from|at) ([€$])(\d+(?:\.\d+)?)(?!\d)/g
 const STARTING_PRICE =
-  /\bPro(?: plans?)? (?:start(?:s|ing)? at|from) ([€$])(\d+(?:\.\d+)?)(?!\d)/g
+  /\b(Hobby|Plus|Pro|Growth|Scale)(?: plans?)? (?:is |costs |start(?:s|ing)? at |from )([€$])(\d+(?:\.\d+)?)(?!\d)/g
 const CARD_PRICE =
   /([€$])(\d+(?:\.\d+)?)(?!\d)\s*\/(?:mo|month)\s+([\d,]+)\s*requests/g
 const SAME_PRICE =
@@ -68,6 +68,9 @@ const SOURCES = walk(SRC)
 const toCount = digits => Number(digits.replace(/,/g, ''))
 const planFor = requests =>
   PLANS.find(plan => plan.reqsPerMonthTotal === requests)
+const planNamed = name => PLANS.find(plan => plan.name === name)
+const planPriced = (price, currency) =>
+  PLANS.find(plan => plan.monthlyPrice[currency] === price) ?? DEFAULT_PLAN
 
 const sentenceBefore = (text, index) => {
   const head = text.slice(Math.max(0, index - 200), index)
@@ -90,15 +93,15 @@ const planPriceClaims = text => [
   })),
   ...[...text.matchAll(STARTING_PRICE)].map(match => ({
     quote: match[0],
-    currency: CURRENCY[match[1]],
-    price: Number(match[2]),
-    plan: DEFAULT_PLAN
+    currency: CURRENCY[match[2]],
+    price: Number(match[3]),
+    plan: planNamed(match[1])
   })),
   ...[...text.matchAll(MICROLINK_TIER)].map(match => ({
     quote: match[0],
     currency: CURRENCY[match[1]],
     price: Number(match[2]),
-    plan: DEFAULT_PLAN
+    plan: planPriced(Number(match[2]), CURRENCY[match[1]])
   })),
   ...[...text.matchAll(CARD_PRICE)].map(match => ({
     quote: match[0],
@@ -128,7 +131,7 @@ const planPriceClaims = text => [
     quote: match[0],
     currency: CURRENCY[match[1]],
     price: Number(match[2]),
-    plan: DEFAULT_PLAN
+    plan: planPriced(Number(match[2]), CURRENCY[match[1]])
   }))
 ]
 
@@ -149,12 +152,12 @@ const RATE_CLAIMS = SOURCES.flatMap(({ file, text }) =>
   rateClaims(text).map(claim => ({ file, ...claim }))
 )
 
-const USD_RATE = pricePerThousand(DEFAULT_PLAN, 'USD')
+const USD_RATES = PLANS.map(plan => pricePerThousand(plan, 'USD'))
 
 describe('pro plan price', () => {
-  test('every self-serve plan bills the same USD rate per 1,000 requests', () => {
-    expect(PLANS.map(plan => pricePerThousand(plan, 'USD'))).toEqual(
-      PLANS.map(() => USD_RATE)
+  test('a bigger plan bills a lower rate per 1,000 requests', () => {
+    expect(USD_RATES.map(Number)).toEqual(
+      USD_RATES.map(Number).sort((left, right) => right - left)
     )
   })
 
@@ -207,9 +210,13 @@ describe('pro plan price', () => {
   })
 
   test('copy quotes the Microlink rate per 1,000 requests from the plans', () => {
-    const wrong = RATE_CLAIMS.filter(claim => claim.rate !== USD_RATE).map(
+    const wrong = RATE_CLAIMS.filter(
+      claim => !USD_RATES.includes(claim.rate)
+    ).map(
       claim =>
-        `${claim.file} → "${claim.quote}" but every plan bills $${USD_RATE} per 1,000 requests`
+        `${claim.file} → "${
+          claim.quote
+        }" but no plan bills that, the rates are $${USD_RATES.join(', $')}`
     )
     expect(wrong).toEqual([])
   })
@@ -221,62 +228,64 @@ describe('pro plan price', () => {
           claim.plan && claim.plan.monthlyPrice[claim.currency] !== claim.price
       )
     const flaggedRate = sentence =>
-      rateClaims(toPlainText(sentence)).some(claim => claim.rate !== USD_RATE)
+      rateClaims(toPlainText(sentence)).some(
+        claim => !USD_RATES.includes(claim.rate)
+      )
 
     expect(
       [
-        'Microlink is $59/month for 46,000 requests',
-        '46,000 requests for €49',
-        'Pro plans start at €45/month',
-        "<Link href='/pricing'>Pro plans</Link> starting at $39/month.",
-        'Microlink’s $39 tier',
-        "Microlink{'\\u2019'}s $39 tier",
-        'from $49 for 46,000 to $400 for 420,000',
-        '46,000 requests for $59.',
-        '46,000 requests for $49.99',
-        '€45 for 46,000, with proxy included',
-        'includes 46,000 requests at $59',
-        'tier is &euro;45/month for 46,000 requests',
-        'comparison tier is \\u20ac45/month for 46,000 requests',
-        '$59/month covers 46,000 requests',
-        'Microlink $59 /mo 46,000 requests/month',
-        'Pro €45 /month 46,000 requests/month',
-        'for the same $59, 46,000 requests',
-        'For the same $59, Microlink gives you 46,000 requests',
-        'the $59 Pro plan on pricing: 46,000 requests',
-        "Microlink Pro, $59', cells: ['46,000 requests'",
-        'into the same $59 plan',
-        'volume for the same $59 per month',
-        '$59 per month for 46,000 requests',
-        '$59 a month for 46,000 requests',
-        '$59 buys 46,000 requests',
-        '46,000 API requests for $59',
-        '46,000 requests, for $59',
-        '46,000 requests from $59',
-        '46,000&nbsp;requests for $59',
-        '46,000\\u00a0requests for $59',
-        "46,000 requests{' '}for $59",
-        '46,000\u00a0requests for $59',
-        'Pro plan starts at €45/month',
-        'Pro starts at €45/month',
-        'Pro plans starts at €45/month',
-        'Pro plans from €45',
-        "Microlink's $39 tier",
-        'on its €45 tier',
-        'Microlink $59/mo 46,000 requests/month'
+        'Microlink is $29/month for 2,000 requests',
+        '2,000 requests for €29',
+        'Pro plans start at €29/month',
+        "<Link href='/pricing'>Pro plans</Link> starting at $29/month.",
+        'Microlink’s $29 tier',
+        "Microlink{'\\u2019'}s $29 tier",
+        'from $29 for 2,000 to $600 for 750,000',
+        '2,000 requests for $29.',
+        '2,000 requests for $19.99',
+        '€29 for 2,000, with proxy included',
+        'includes 2,000 requests at $29',
+        'tier is &euro;29/month for 2,000 requests',
+        'comparison tier is \\u20ac29/month for 2,000 requests',
+        '$29/month covers 2,000 requests',
+        'Microlink $29 /mo 2,000 requests/month',
+        'Pro €29 /month 2,000 requests/month',
+        'for the same $29, 2,000 requests',
+        'For the same $29, Microlink gives you 2,000 requests',
+        'the $29 Pro plan on pricing: 2,000 requests',
+        "Microlink Pro, $29', cells: ['2,000 requests'",
+        'into the same $29 plan',
+        'volume for the same $29 per month',
+        '$29 per month for 2,000 requests',
+        '$29 a month for 2,000 requests',
+        '$29 buys 2,000 requests',
+        '2,000 API requests for $29',
+        '2,000 requests, for $29',
+        '2,000 requests from $29',
+        '2,000&nbsp;requests for $29',
+        '2,000\\u00a0requests for $29',
+        "2,000 requests{' '}for $29",
+        '2,000\u00a0requests for $29',
+        'Pro plan starts at €29/month',
+        'Pro starts at €29/month',
+        'Pro plans starts at €29/month',
+        'Pro plans from €29',
+        "Microlink's $29 tier",
+        'on its €29 tier',
+        'Microlink $29/mo 2,000 requests/month'
       ].filter(sentence => !flaggedPlan(sentence))
     ).toEqual([])
     expect(
       [
-        'Iframely Business is $49/month for 25,000 hits.',
-        'Urlbox Hi-Fi is $49/month for 5,000 renders',
+        'Iframely Business is $29/month for 20,000 hits.',
+        'Urlbox Hi-Fi is $29/month for 5,000 renders',
         'Screenshot Machine Pro is listed at €59/month for 20,000 fresh screenshots',
         'Logo.dev Startup is $33 for 1,000,000 images',
-        '46,000 requests at ~$0.00107 each',
-        'Iframely gives you 25,000 hits at $49',
+        '2,000 requests at ~$0.00107 each',
+        'Iframely gives you 20,000 hits at $29',
         'Thum.io $20 /mo then 10,000 screenshot hits',
-        '$59.99 /mo for 30,000 snapshots',
-        '46,000 requests for $49.00',
+        '$29.99 /mo for 30,000 snapshots',
+        '2,000 requests for $19.00',
         'SerpApi Production, $150 with 15,000 searches'
       ].filter(flaggedPlan)
     ).toEqual([])

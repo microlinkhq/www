@@ -1,6 +1,6 @@
 import React from 'react'
 import { AlternativeRaceHero } from 'components/patterns/ProductStory/alternative-race-hero'
-import { SPEED, PRICING_FACTS, BENCHMARK_DATA, SERVICE_COLORS } from './shared'
+import { SPEED, BENCHMARK_DATA, SERVICE_COLORS } from './shared'
 
 export const Hero = () => (
   <AlternativeRaceHero
@@ -10,8 +10,8 @@ export const Hero = () => (
     caption={
       <>
         Microlink is {SPEED.averageRatio}&times; faster on average than ApiFlash
-        in our benchmark, with {PRICING_FACTS.volumeRatio}&times; the monthly
-        volume and built&#8209;in antibot&nbsp;handling.
+        in our benchmark, with PDF, metadata, and link previews on the same key
+        and built&#8209;in antibot&nbsp;handling.
       </>
     }
     benchmarkData={BENCHMARK_DATA}

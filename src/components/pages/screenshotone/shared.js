@@ -3,11 +3,11 @@ import React from 'react'
 import { Link } from 'components/elements/Link'
 import {
   GradientText,
-  MICROLINK_PLAN,
   alternativeStructured,
   formatCheckedAt
 } from 'components/patterns/ProductStory'
 import {
+  formatPerThousand,
   formatPrice,
   missing
 } from 'components/patterns/ProductStory/price-comparison'
@@ -16,7 +16,7 @@ import { AlternativePricingTitle } from 'components/patterns/ProductStory/altern
 import { CDN_EDGES } from 'helpers/cdn-edges'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { formatNumber } from 'helpers/format-number'
-import { DEFAULT_PLAN } from 'helpers/pro-plans'
+import { planForVolume, pricePerThousand } from 'helpers/pro-plans'
 import {
   SCREENSHOT_PROXY_FEATURE,
   SCREENSHOT_PROXY_NOTE
@@ -38,14 +38,17 @@ const COMPETITOR_OVERAGE = 0.006
 export const COMPETITOR_FREE_VOLUME = 100
 const THOUSAND = 1000
 const CENTS = 100
-const MICROLINK_VOLUME = DEFAULT_PLAN.reqsPerMonthTotal
-export const VOLUME_RATIO = (MICROLINK_VOLUME / COMPETITOR_VOLUME).toFixed(1)
-export const PRICE_SAVING = Math.round(
-  (1 - MICROLINK_PLAN.price / COMPETITOR_PRICE) * 100
-)
+const PLAN = planForVolume(COMPETITOR_VOLUME)
+const PLAN_PRICE = PLAN.monthlyPrice.USD
+const SCALE_PLAN = planForVolume(COMPETITOR_SCALE_VOLUME)
+const SCALE_PLAN_PRICE = SCALE_PLAN.monthlyPrice.USD
+const PRICE_SAVING = Math.round((1 - PLAN_PRICE / COMPETITOR_PRICE) * 100)
 
-export const MICROLINK_PRICE_LABEL = formatPrice(MICROLINK_PLAN.price)
-export const MICROLINK_VOLUME_LABEL = formatNumber(MICROLINK_VOLUME)
+const MICROLINK_PRICE_LABEL = formatPrice(PLAN_PRICE)
+const MICROLINK_VOLUME_LABEL = PLAN.reqsPerMonth
+const SCALE_SAVING_LABEL = formatPrice(
+  SCALE_PLAN_PRICE - COMPETITOR_SCALE_PRICE
+)
 export const COMPETITOR_PRICE_LABEL = formatPrice(COMPETITOR_PRICE)
 export const COMPETITOR_VOLUME_LABEL = formatNumber(COMPETITOR_VOLUME)
 export const COMPETITOR_SCALE_PRICE_LABEL = formatPrice(COMPETITOR_SCALE_PRICE)
@@ -56,26 +59,28 @@ export const COMPETITOR_SCALE_VOLUME_LABEL = formatNumber(
 const CHECKED_AT = '2026-11-18'
 export const LAST_VERIFIED = formatCheckedAt(CHECKED_AT)
 
-const EXTRA_MONTHLY_COST_LABEL = formatPrice(
-  COMPETITOR_PRICE - MICROLINK_PLAN.price
-)
+const EXTRA_MONTHLY_COST_LABEL = formatPrice(COMPETITOR_PRICE - PLAN_PRICE)
 const OVERAGE_LABEL = `${formatPrice(
   Math.round(COMPETITOR_OVERAGE * THOUSAND * CENTS) / CENTS
 )} per ${formatNumber(THOUSAND)} extra\u00a0screenshots`
 
-const FEWER_SCREENSHOTS_LABEL = formatNumber(
-  MICROLINK_VOLUME - COMPETITOR_VOLUME
+const COMPETITOR_PER_THOUSAND_LABEL = formatPerThousand(
+  COMPETITOR_PRICE,
+  COMPETITOR_VOLUME,
+  'screenshots'
 )
+const MICROLINK_PER_THOUSAND_LABEL = `$${pricePerThousand(PLAN, 'USD')}`
 
 export const PRICE_COMPARISON = {
   title: (
     <AlternativePricingTitle
-      lead='More requests.'
+      lead='Same volume.'
       highlight={'Lower\u00a0price.'}
     />
   ),
-  caption: `Microlink bills requests: ${MICROLINK_VOLUME_LABEL} for ${MICROLINK_PRICE_LABEL}\u00a0per\u00a0month. ScreenshotOne\u00a0Growth bills screenshots: ${COMPETITOR_VOLUME_LABEL} for ${COMPETITOR_PRICE_LABEL}\u00a0per\u00a0month.`,
+  caption: `Microlink\u00a0${PLAN.name} bills requests: ${MICROLINK_VOLUME_LABEL} for ${MICROLINK_PRICE_LABEL}\u00a0per\u00a0month. ScreenshotOne\u00a0Growth bills screenshots: ${COMPETITOR_VOLUME_LABEL} for ${COMPETITOR_PRICE_LABEL}\u00a0per\u00a0month.`,
   microlink: {
+    plan: PLAN,
     cta: 'alternative-screenshotone:pricing',
     secondaryHref: '/screenshot',
     secondaryLabel: 'Explore the Screenshot API',
@@ -97,7 +102,7 @@ export const PRICE_COMPARISON = {
     source: 'https://screenshotone.com/pricing/',
     checkedAt: CHECKED_AT
   },
-  note: `ScreenshotOne Growth costs ${EXTRA_MONTHLY_COST_LABEL} more per month and includes ${FEWER_SCREENSHOTS_LABEL} fewer\u00a0screenshots.`
+  note: `For the same volume, ScreenshotOne Growth costs ${EXTRA_MONTHLY_COST_LABEL} more per month: ${COMPETITOR_PER_THOUSAND_LABEL} against ${MICROLINK_PER_THOUSAND_LABEL} on Microlink ${PLAN.name}. At ${COMPETITOR_SCALE_VOLUME_LABEL}, ScreenshotOne Scale costs ${SCALE_SAVING_LABEL} less than Microlink\u00a0${SCALE_PLAN.name}.`
 }
 
 export const BENCHMARK_DATA = benchmarkAgainst('screenshotone')
@@ -105,7 +110,7 @@ export const BENCHMARK_DATA = benchmarkAgainst('screenshotone')
 export const SPEED = benchmarkClaims(BENCHMARK_DATA, 'screenshotone')
 
 export const CTA = {
-  caption: `${SPEED.averageRatio}× faster on average in our benchmark, with ${VOLUME_RATIO}× the monthly volume. Point one ScreenshotOne request at the Screenshot API and compare the\u00a0result.`,
+  caption: `${SPEED.averageRatio}× faster on average in our benchmark, at ${MICROLINK_PRICE_LABEL} a month for ${MICROLINK_VOLUME_LABEL} requests. Point one ScreenshotOne request at the Screenshot API and compare the\u00a0result.`,
   cta: 'alternative-screenshotone:footer-cta',
   links: [
     { href: '/screenshot', label: 'Explore the Screenshot API' },
@@ -127,7 +132,7 @@ export const FAQ_ITEMS = [
         <div>
           Yes. Microlink’s <Link href='/pricing'>free&nbsp;tier</Link> includes{' '}
           {FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests/day, renews daily, no
-          credit card, with proxy, headers and ttl, served from the same
+          credit card, with proxy, headers and ttl, served from the same{' '}
           {CDN_EDGES} edge network as paid&nbsp;plans.
         </div>
         <div>
@@ -183,11 +188,13 @@ export const FAQ_ITEMS = [
     question: 'How much does ScreenshotOne cost compared to Microlink?',
     text: `ScreenshotOne’s recommended plan is $${COMPETITOR_PRICE}/month for ${formatNumber(
       COMPETITOR_VOLUME
-    )} screenshots, capped at ${COMPETITOR_RATE_LIMIT} requests/minute. Microlink’s comparable plan is $${
-      MICROLINK_PLAN.price
-    }/month for ${formatNumber(
-      DEFAULT_PLAN.reqsPerMonthTotal
-    )} requests (${VOLUME_RATIO}× more volume for ${PRICE_SAVING}% less) with no rate limit on paid\u00a0plans.`
+    )} screenshots, capped at ${COMPETITOR_RATE_LIMIT} requests/minute. Microlink ${
+      PLAN.name
+    } is ${MICROLINK_PRICE_LABEL}/month for ${MICROLINK_VOLUME_LABEL} requests, ${PRICE_SAVING}% less for the same volume, with no rate limit on paid plans. At ${COMPETITOR_SCALE_VOLUME_LABEL} screenshots ScreenshotOne costs less: Scale is ${COMPETITOR_SCALE_PRICE_LABEL}, and Microlink ${
+      SCALE_PLAN.name
+    } is ${formatPrice(SCALE_PLAN_PRICE)} for ${
+      SCALE_PLAN.reqsPerMonth
+    }\u00a0requests.`
   },
   {
     question: 'Does Microlink have rate limits?',
@@ -349,17 +356,19 @@ const WHY_SWITCH_ITEMS = [
   },
   {
     number: '03',
-    title: `${VOLUME_RATIO}× more requests for ${PRICE_SAVING}%\u00a0less`,
+    title: `${PRICE_SAVING}% less at ${COMPETITOR_VOLUME_LABEL} a\u00a0month`,
     description: (
       <>
         ScreenshotOne{'\u2019'}s recommended plan: {COMPETITOR_VOLUME_LABEL}{' '}
-        screenshots for <b>{COMPETITOR_PRICE_LABEL}/month</b>. Microlink:{' '}
+        screenshots for <b>{COMPETITOR_PRICE_LABEL}/month</b>. Microlink{' '}
+        {PLAN.name}:{' '}
         <b>
           {MICROLINK_VOLUME_LABEL} requests for {MICROLINK_PRICE_LABEL}
         </b>
-        . ScreenshotOne{'\u2019'}s next plan up is{' '}
-        {COMPETITOR_SCALE_PRICE_LABEL} for {COMPETITOR_SCALE_VOLUME_LABEL}
-        &nbsp;screenshots.
+        . One size up, ScreenshotOne costs less: {COMPETITOR_SCALE_PRICE_LABEL}{' '}
+        for {COMPETITOR_SCALE_VOLUME_LABEL} screenshots, against{' '}
+        {formatPrice(SCALE_PLAN_PRICE)} for {SCALE_PLAN.reqsPerMonth} requests
+        on Microlink&nbsp;{SCALE_PLAN.name}.
       </>
     )
   },
@@ -460,9 +469,10 @@ export const WHY_SWITCH = {
 export const COMPARISON = {
   caption: (
     <>
-      Microlink leads on volume, price and open source. The last rows are where
-      ScreenshotOne ships more: GPU, no&#8209;code, webhooks, S3 upload, bulk
-      jobs, OpenAI Vision and team&nbsp;roles.
+      Microlink leads on price at {COMPETITOR_VOLUME_LABEL} captures, antibot
+      and open source. The last rows are where ScreenshotOne ships more: GPU,
+      no&#8209;code, webhooks, S3 upload, bulk jobs, OpenAI Vision and
+      team&nbsp;roles.
     </>
   ),
   columns: ['Microlink', 'ScreenshotOne'],
@@ -477,7 +487,6 @@ export const HONESTY = {
       When <GradientText>ScreenshotOne</GradientText> is the better&nbsp;pick.
     </>
   ),
-  caption:
-    'ScreenshotOne goes further on GPU, no\u2011code, webhooks, S3 upload, bulk jobs, OpenAI Vision and team\u00a0roles.',
+  caption: `ScreenshotOne costs less at ${COMPETITOR_SCALE_VOLUME_LABEL} screenshots a month, and goes further on GPU, no\u2011code, webhooks, S3 upload, bulk jobs, OpenAI Vision and team\u00a0roles.`,
   items: HONESTY_ITEMS
 }

@@ -2,12 +2,13 @@ import { describe, expect, test, vi } from 'vitest'
 
 import {
   DEFAULT_PLAN,
+  PLANS,
+  planForVolume,
   pricePerThousand
 } from '../../../../../src/helpers/pro-plans'
-import {
-  MICROLINK_FIELD_ROWS,
-  MICROLINK_PRICE_PER_1000
-} from '../../../../../src/components/pages/link-preview/alternative'
+import { MICROLINK_FIELD_ROWS } from '../../../../../src/components/pages/link-preview/alternative'
+import * as embedly from '../../../../../src/components/pages/embedly/shared'
+import * as iframely from '../../../../../src/components/pages/iframely/shared'
 import * as renderkit from '../../../../../src/components/pages/renderkit/shared'
 import * as linkpreview from '../../../../../src/components/pages/linkpreview/shared'
 import * as opengraph from '../../../../../src/components/pages/opengraph/shared'
@@ -29,9 +30,18 @@ const honestyText = page =>
 const faqText = page => page.FAQ_ITEMS.map(({ text }) => text).join(' ')
 
 describe('link preview alternative pages', () => {
-  test('Microlink is priced from the default plan', () => {
-    expect(MICROLINK_PRICE_PER_1000).toBe(pricePerThousand(DEFAULT_PLAN, 'USD'))
-    expect(MICROLINK_PRICE_PER_1000).toBe('1.07')
+  test.each([
+    ['renderkit', renderkit, 'Pro'],
+    ['opengraph', opengraph, 'Plus'],
+    ['linkpreview', linkpreview, 'Hobby'],
+    ['embedly', embedly, 'Plus'],
+    ['iframely', iframely, 'Pro']
+  ])('%s is compared with the plan that covers its volume', (_, page, name) => {
+    const { caption, microlink } = page.PRICE_COMPARISON
+    expect(microlink.plan.name).toBe(name)
+    expect(caption).toContain(`Microlink\u00a0${name}`)
+    expect(caption).toContain(`$${microlink.plan.monthlyPrice.USD}`)
+    expect(caption).toContain(microlink.plan.reqsPerMonth)
   })
 
   test('RenderKit figures come from its credit prices', () => {
@@ -92,10 +102,10 @@ describe('link preview alternative pages', () => {
 
   test('each hero states the Microlink side from the helpers', () => {
     expect(renderkit.HERO.caption).toContain(
-      `$${MICROLINK_PRICE_PER_1000} per 1,000`
+      `$${pricePerThousand(renderkit.PLAN, 'USD')} per 1,000`
     )
     expect(opengraph.HERO.caption).toContain(
-      `$${MICROLINK_PRICE_PER_1000} per 1,000`
+      `$${pricePerThousand(opengraph.PLAN, 'USD')} per 1,000`
     )
     expect(linkpreview.HERO.caption).toContain(
       `$${DEFAULT_PLAN.monthlyPrice.USD}`
@@ -143,10 +153,91 @@ describe('link preview alternative pages', () => {
   })
 })
 
+const microlinkCost = volume => planForVolume(volume).monthlyPrice.USD
+
 describe('pricing copy credits each volume to its own price', () => {
-  test('the OpenGraph.io note prices the Microlink volume at the Microlink plan', () => {
+  test('the OpenGraph.io note prices the Microlink volume on both sides', () => {
     const { note } = opengraph.PRICE_COMPARISON
-    expect(note).toContain(`while $${DEFAULT_PLAN.monthlyPrice.USD} buys`)
+    expect(note).toContain(
+      'At 10,000 a month, those previews cost $75 on Developer with overage, against $59 on Microlink\u00a0Plus'
+    )
+    expect(faqText(opengraph)).toContain(
+      '30,000 cost $275 against $399 on\u00a0Growth'
+    )
+  })
+
+  test('OpenGraph.io costs less for JavaScript previews past Hobby and up to its credits', () => {
+    const cost = volume =>
+      opengraph.developerCost(volume, opengraph.CREDITS.javascript)
+    expect(cost(2000)).toBeGreaterThan(microlinkCost(2000))
+    expect(cost(2001)).toBeLessThan(microlinkCost(2001))
+    expect(cost(5000)).toBeLessThan(microlinkCost(5000))
+    expect(honestyText(opengraph)).toContain(
+      'Between 2,000 and 5,000 JavaScript\u2011rendered previews'
+    )
+  })
+
+  test('RenderKit costs less for every volume its plans cover', () => {
+    const plans = [renderkit.HOBBY, renderkit.GROWTH, renderkit.BUSINESS]
+    for (const { price, credits } of plans) {
+      expect(price).toBeLessThan(microlinkCost(credits))
+      expect(price).toBeLessThan(
+        microlinkCost(credits / renderkit.FULL_PREVIEW_CREDITS)
+      )
+    }
+    expect(faqText(renderkit)).toContain('RenderKit is the cheaper of the two')
+  })
+
+  test('LinkPreview.net is matched by the plan that covers its ceiling', () => {
+    expect(linkpreview.CEILING_PLAN.name).toBe('Scale')
+    expect(linkpreview.PRICE_COMPARISON.note).toContain('takes Scale at $749')
+    expect(faqText(linkpreview)).toContain(
+      'Above 2,000 requests a month at a steady pace, yes.'
+    )
+  })
+
+  test('Iframely is named as the lower bill for its own volume', () => {
+    const { competitor, microlink, note } = iframely.PRICE_COMPARISON
+    expect(competitor.price).toBeLessThan(microlink.plan.monthlyPrice.USD)
+    expect(note).toContain('Iframely Business costs less')
+    expect(faqText(iframely)).toContain('so at that volume Iframely costs less')
+    expect(honestyText(iframely)).toContain('Iframely is the lower\u00a0bill')
+  })
+
+  test('Embedly bills its plan price for any volume inside its quota', () => {
+    const { competitor } = embedly.PRICE_COMPARISON
+
+    expect(embedly.embedlyCost(0)).toBe(competitor.price)
+    expect(embedly.embedlyCost(competitor.quota)).toBe(competitor.price)
+  })
+
+  test('Embedly costs about twice as much at its quota and less in the range it names', () => {
+    const { embedlyCost, EMBEDLY_CHEAPER_FROM, EMBEDLY_CHEAPER_TO } = embedly
+    const quota = embedly.PRICE_COMPARISON.competitor.quota
+
+    expect(microlinkCost(quota) / embedlyCost(quota)).toBeCloseTo(0.5, 1)
+    expect(EMBEDLY_CHEAPER_FROM).toBe(25000)
+    expect(EMBEDLY_CHEAPER_TO).toBe(670000)
+    for (const { reqsPerMonthTotal } of PLANS) {
+      const inRange =
+        reqsPerMonthTotal > EMBEDLY_CHEAPER_FROM &&
+        reqsPerMonthTotal <= EMBEDLY_CHEAPER_TO
+      expect(
+        embedlyCost(reqsPerMonthTotal) < microlinkCost(reqsPerMonthTotal)
+      ).toBe(inRange)
+    }
+    expect(embedlyCost(EMBEDLY_CHEAPER_FROM + 1)).toBeLessThan(
+      microlinkCost(EMBEDLY_CHEAPER_FROM + 1)
+    )
+    expect(embedlyCost(EMBEDLY_CHEAPER_TO)).toBeLessThan(
+      microlinkCost(EMBEDLY_CHEAPER_TO)
+    )
+    expect(embedlyCost(EMBEDLY_CHEAPER_TO + 1)).toBeGreaterThan(
+      microlinkCost(EMBEDLY_CHEAPER_TO + 1)
+    )
+    expect(honestyText(embedly)).toContain(
+      'between 25,000 and 670,000 URLs a month. 100,000 Embed URLs a month cost $204.50 on Embedly and $399'
+    )
   })
 
   test('the LinkPreview.net caption meters Enterprise by the minute', () => {
