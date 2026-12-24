@@ -1,0 +1,31 @@
+name: Deploy routes
+
+on:
+  deployment_status:
+
+permissions:
+  contents: read
+
+jobs:
+  deploy-routes:
+    if: github.event.deployment_status.state == 'success' && endsWith(github.event.deployment.environment, 'www')
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.deployment.sha }}
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: lts/*
+      - name: Setup PNPM
+        uses: pnpm/action-setup@v6
+        with:
+          version: latest
+      - name: Install
+        run: pnpm install --dangerously-allow-all-builds
+      - name: Test the deployed routes
+        run: test -n "$AGENT_ROUTES_URL" && pnpm test:e2e test/e2e/agent-routes.js
+        env:
+          AGENT_ROUTES_URL: ${{ github.event.deployment_status.environment_url }}
