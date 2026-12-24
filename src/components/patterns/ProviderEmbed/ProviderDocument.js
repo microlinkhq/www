@@ -24,8 +24,8 @@ const scriptsMissingFrom = (html, scripts) => {
       withoutScheme(attributesOf(tag).src)
     )
   )
-  return [scripts ?? []]
-    .flat()
+  return []
+    .concat(scripts ?? [])
     .filter(script => !loaded.has(withoutScheme(script?.src)))
 }
 
@@ -36,7 +36,7 @@ const documentHtml = (html, scripts) =>
 
 const LONE_SURROGATE = /\p{Surrogate}/gu
 
-export const documentUrl = (html, scripts) =>
+const documentUrl = (html, scripts) =>
   `data:text/html;charset=utf-8,${encodeURIComponent(
     documentHtml(html, scripts).replace(LONE_SURROGATE, '\uFFFD')
   )}`
