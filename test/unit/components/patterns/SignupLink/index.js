@@ -22,6 +22,9 @@ const storedVisit = () =>
 
 const mountSignupLink = async (data = {}) => {
   const tabListeners = new Set()
+  const whenStorage = change => (type, listener) => {
+    if (type === 'storage') change(listener)
+  }
   const window = {
     location: { pathname: '/markdown', search: '' },
     localStorage: {
@@ -33,8 +36,8 @@ const mountSignupLink = async (data = {}) => {
         delete data[key]
       }
     },
-    addEventListener: (type, listener) => tabListeners.add(listener),
-    removeEventListener: (type, listener) => tabListeners.delete(listener)
+    addEventListener: whenStorage(listener => tabListeners.add(listener)),
+    removeEventListener: whenStorage(listener => tabListeners.delete(listener))
   }
   const page = await mountInFakeDom(
     <ServerLocation url='/pricing'>

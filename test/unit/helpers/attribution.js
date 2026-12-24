@@ -347,10 +347,13 @@ describe('attribution', () => {
   describe('onAttributionChange', () => {
     const subscribe = () => {
       const handlers = new Set()
+      const whenStorage = change => (type, handler) => {
+        if (type === 'storage') change(handler)
+      }
       vi.stubGlobal('window', {
         localStorage: createStorage(),
-        addEventListener: (type, handler) => handlers.add(handler),
-        removeEventListener: (type, handler) => handlers.delete(handler)
+        addEventListener: whenStorage(handler => handlers.add(handler)),
+        removeEventListener: whenStorage(handler => handlers.delete(handler))
       })
       const listener = vi.fn()
       const unsubscribe = onAttributionChange(listener)
