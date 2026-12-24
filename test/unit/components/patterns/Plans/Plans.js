@@ -5,7 +5,11 @@ import { CurrencyContext } from '../../../../../src/components/hook/use-currency
 import Plans, {
   paidPlansFor
 } from '../../../../../src/components/patterns/Plans/Plans'
-import { INDIA_PLAN, PLANS } from '../../../../../src/helpers/pro-plans'
+import {
+  INDIA_PLAN,
+  PLANS,
+  pricePerThousand
+} from '../../../../../src/helpers/pro-plans'
 import { FREE_PLAN_REQUESTS_PER_DAY } from '../../../../../src/helpers/free-tier'
 import { mountInFakeDom } from '../../../../utils/fake-dom'
 import { headingsOf } from '../../../../utils/headings'
@@ -115,6 +119,9 @@ describe('the slider', () => {
         `${plan.name}For production workloads.$${plan.monthlyPrice.USD}/month`
       )
       expect(page.text()).toContain(`${plan.reqsPerMonth} requests / month`)
+      expect(page.text()).toContain(
+        `$${pricePerThousand(plan, 'USD')} per 1,000 requests`
+      )
       expect(requestsOf(buy.attributes.href)).toBe(
         String(plan.reqsPerMonthTotal)
       )
@@ -213,6 +220,24 @@ describe('the slider styles', () => {
         `\\.(${names})\\[data-active="true"\\]\\{color:${colors.black};font-weight:${fontWeights.bold}`
       )
     )
+  })
+
+  test('insets the track and its labels by half the thumb', () => {
+    const half = `${
+      parseInt(css.match(/slider-thumb\{[^}]*?width:(\d+)px/)[1]) / 2
+    }px`
+    const [tick] = html.match(/<span[^>]*data-active="true"[^>]*>/)
+    const before = html.slice(0, html.indexOf(tick))
+    const [row] = before.match(
+      /<div[^>]*aria-hidden="true"[^>]*>(?![\s\S]*<div)/
+    )
+    const [track] = html
+      .slice(0, html.indexOf(input))
+      .match(/<div[^>]*>(?=<div[^>]*style="transform)/)
+    for (const element of [row, track]) {
+      expect(styleOf(element, css, 'margin-left')).toBe(half)
+      expect(styleOf(element, css, 'margin-right')).toBe(half)
+    }
   })
 
   test('outlines the track when the system forces its own colors', () => {

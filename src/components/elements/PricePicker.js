@@ -6,13 +6,16 @@ import styled, { css } from 'styled-components'
 import { colors, gradient, gradientStops, theme, transition } from 'theme'
 
 const TRACK_HEIGHT = '6px'
-const THUMB_SIZE = '20px'
+const THUMB_RADIUS = 10
+const THUMB_SIZE = `${THUMB_RADIUS * 2}px`
+const THUMB_INSET = `${THUMB_RADIUS}px`
 const HIT_AREA_HEIGHT = '44px'
 const TICK_ROW_HEIGHT = '20px'
 
 const SliderTrack = styled(Box)`
   ${theme({
     position: 'relative',
+    mx: THUMB_INSET,
     height: TRACK_HEIGHT,
     borderRadius: '999px',
     background: 'black10',
@@ -126,6 +129,15 @@ const TickLabel = styled(Text)`
   transition: color ${transition.short};
 `
 
+const TickRow = styled(Box)`
+  ${theme({
+    position: 'relative',
+    height: TICK_ROW_HEIGHT,
+    mt: 1,
+    mx: THUMB_INSET
+  })}
+`
+
 const tickPosition = (index, lastIndex) => ({
   left: `${(index / lastIndex) * 100}%`
 })
@@ -178,10 +190,7 @@ const PricePicker = ({ plans, value, onChange }) => {
           />
         </Box>
 
-        <Box
-          css={theme({ position: 'relative', height: TICK_ROW_HEIGHT, mt: 1 })}
-          aria-hidden='true'
-        >
+        <TickRow aria-hidden='true'>
           {plans.map((tick, tickIndex) => (
             <TickLabel
               key={tick.id}
@@ -192,7 +201,7 @@ const PricePicker = ({ plans, value, onChange }) => {
               {tick.reqsPerMonthPretty}
             </TickLabel>
           ))}
-        </Box>
+        </TickRow>
       </Box>
     </Box>
   )
