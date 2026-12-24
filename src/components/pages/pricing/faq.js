@@ -134,8 +134,8 @@ const FAQ_ITEMS = [
         <div>
           Yes, on <Link href='/enterprise'>Business</Link> and{' '}
           <Link href='/enterprise'>Enterprise</Link>. Invoices are paid by bank
-          transfer with net 30 terms, and reference your PO number. Pro is
-          self-serve by card.
+          transfer with net 30 terms, and reference your PO number. Hobby, Plus,
+          Pro, Growth and Scale are self-serve by card.
         </div>
         <div>
           The purchase flow, from legal entity and VAT number to the first

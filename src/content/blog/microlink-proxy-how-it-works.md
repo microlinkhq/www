@@ -10,11 +10,11 @@ date: '2021-06-07'
 import { Link } from 'components/elements/Link'
 import { Figcaption } from 'components/markdown/Figcaption'
 
-All [Microlink Pro](/pricing) plans come with **Microlink Proxy**, a built-in proxy layer that resolves and rotates proxies automatically based on the input URL. It is enabled by default, needs no setup, and works across every Microlink product.
+All [paid Microlink plans](/pricing) come with **Microlink Proxy**, a built-in proxy layer that resolves and rotates proxies automatically based on the input URL. It is enabled by default, needs no setup, and works across every Microlink product.
 
 **TL;DR**
 
-- Every Microlink Pro plan includes Microlink Proxy, enabled by default with no setup.
+- Every paid Microlink plan includes Microlink Proxy, enabled by default with no setup.
 - It handles geographic restrictions, blacklisted IP addresses, and identity checks transparently for the **Top 500** most popular websites.
 - The `x-fetch-mode` response header shows whether a request went through the proxy layer, for example `prerender-proxy`.
 - It is a cross-feature: available for all the Microlink products, not only the API.
@@ -44,7 +44,7 @@ With Microlink Proxy, the [Microlink API](/docs/api/getting-started/overview) re
 
 <Figcaption>No additional setup needed, just a paid Microlink plan.</Figcaption>
 
-The proxy is enabled by default for all [Microlink Pro](/pricing) plans. It handles these situations transparently for the [Top 500](https://github.com/Kikobeats/top-sites) most popular websites worldwide.
+The proxy is enabled by default for all [paid Microlink plans](/pricing). It handles these situations transparently for the [Top 500](https://github.com/Kikobeats/top-sites) most popular websites worldwide.
 
 ## The x-fetch-mode header shows when the proxy was used
 
@@ -73,4 +73,4 @@ The proxy layer respects the other query parameters of the request, such as [pre
 
 When you need to route traffic through your own infrastructure, you can always provide your own [proxy](/docs/api/parameters/proxy) parameter instead. The guide to [bring your own proxy](/use-cases/proxy/bring-your-own-proxy) walks through the setup.
 
-Microlink Proxy is a **cross-feature**: it is available for all the Microlink products, not only the API. To use it, send your requests on a [Microlink Pro](/pricing) plan and check `x-fetch-mode` on the responses that used to fail. The [proxy feature page](/features/proxy) covers the current options, including residential IPs for the hardest targets.
+Microlink Proxy is a **cross-feature**: it is available for all the Microlink products, not only the API. To use it, send your requests on a [paid Microlink plan](/pricing) and check `x-fetch-mode` on the responses that used to fail. The [proxy feature page](/features/proxy) covers the current options, including residential IPs for the hardest targets.

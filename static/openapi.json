@@ -334,7 +334,7 @@
             "name": "headers",
             "in": "query",
             "required": false,
-            "description": "Configure custom HTTP headers to be sent with your requests to the target URL. This Pro feature allows for emulating specific browsers. Requires an API key (free plan included).",
+            "description": "Configure custom HTTP headers to be sent with your requests to the target URL. This feature needs an API key and allows for emulating specific browsers. Requires an API key (free plan included).",
             "schema": {
               "type": "object",
               "additionalProperties": true

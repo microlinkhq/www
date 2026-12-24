@@ -260,12 +260,12 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Do you offer an enterprise API?',
-    text: 'Yes. Business is Pro with invoicing, net 30, NDA, DPA, and a named contact. Enterprise is a dedicated environment with your own endpoint, browser pool, storage, and CDN. Every paid plan has a 99.9% uptime SLA, and only Enterprise backs it with service credits.',
+    text: 'Yes. Business is the self-serve API with invoicing, net 30, NDA, DPA, and a named contact. Enterprise is a dedicated environment with your own endpoint, browser pool, storage, and CDN. Every paid plan has a 99.9% uptime SLA, and only Enterprise backs it with service credits.',
     answer: (
       <>
         <div>
-          Yes. Business is Pro with invoicing, net 30, NDA, DPA, and a named
-          contact.
+          Yes. Business is the self-serve API with invoicing, net 30, NDA, DPA,
+          and a named contact.
         </div>
         <div>
           Enterprise is a dedicated environment with your own endpoint, browser

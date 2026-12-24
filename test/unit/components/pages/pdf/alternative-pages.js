@@ -154,7 +154,7 @@ describe('PDF alternative pages', () => {
           )
           expect(text).not.toMatch(/no rate limit/i)
           expect(text).toContain(
-            `${PRO_PLAN_REQUEST_TIMEOUT_SECONDS} second timeout on Pro`
+            `${PRO_PLAN_REQUEST_TIMEOUT_SECONDS} second timeout on paid plans`
           )
         }
       }

@@ -258,7 +258,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How many PDFs can one Gotenberg container convert at once?',
-    text: `${CHROMIUM_CONCURRENT_CONVERSIONS} Chromium conversions at a time, while LibreOffice converts one file at a time. Chromium restarts every ${CHROMIUM_RESTART_AFTER} conversions by default, and the API times out after ${COMPETITOR_TIMEOUT_SECONDS} seconds by default. More traffic means more containers to run and pay for. Microlink publishes no conversions-per-minute or concurrency figure, and each request has a ${PRO_PLAN_REQUEST_TIMEOUT_SECONDS} second timeout on Pro and ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan.`,
+    text: `${CHROMIUM_CONCURRENT_CONVERSIONS} Chromium conversions at a time, while LibreOffice converts one file at a time. Chromium restarts every ${CHROMIUM_RESTART_AFTER} conversions by default, and the API times out after ${COMPETITOR_TIMEOUT_SECONDS} seconds by default. More traffic means more containers to run and pay for. Microlink publishes no conversions-per-minute or concurrency figure, and each request has a ${PRO_PLAN_REQUEST_TIMEOUT_SECONDS} second timeout on paid plans and ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan.`,
     answer: (
       <>
         <div>
@@ -272,8 +272,8 @@ export const FAQ_ITEMS = [
         <div>
           Microlink publishes no conversions-per-minute or concurrency figure,
           and each request has a {PRO_PLAN_REQUEST_TIMEOUT_SECONDS}&nbsp;second
-          timeout on Pro and {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the
-          free&nbsp;plan.
+          timeout on paid plans and {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds
+          on the free&nbsp;plan.
         </div>
       </>
     )

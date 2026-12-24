@@ -275,7 +275,7 @@ export const FAQ_CAPTION =
 export const FAQ_ITEMS = [
   {
     question: 'What limits does PDFCrowd put on conversions?',
-    text: `PDFCrowd’s pricing page lists ${COMPETITOR_PER_MINUTE} conversions per minute and a ${COMPETITOR_CONVERSION_LIMIT_SECONDS} second limit per conversion on ${COMPETITOR_PLAN}, and ${ENTRY_PER_MINUTE} per minute on ${ENTRY_PLAN}. Microlink publishes no conversions-per-minute or concurrency figure, and each request has a ${PRO_PLAN_REQUEST_TIMEOUT_SECONDS} second timeout on Pro and ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan.`,
+    text: `PDFCrowd’s pricing page lists ${COMPETITOR_PER_MINUTE} conversions per minute and a ${COMPETITOR_CONVERSION_LIMIT_SECONDS} second limit per conversion on ${COMPETITOR_PLAN}, and ${ENTRY_PER_MINUTE} per minute on ${ENTRY_PLAN}. Microlink publishes no conversions-per-minute or concurrency figure, and each request has a ${PRO_PLAN_REQUEST_TIMEOUT_SECONDS} second timeout on paid plans and ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free plan.`,
     answer: (
       <>
         <div>
@@ -291,8 +291,8 @@ export const FAQ_ITEMS = [
         <div>
           Microlink publishes no conversions-per-minute or concurrency figure,
           and each request has a {PRO_PLAN_REQUEST_TIMEOUT_SECONDS}&nbsp;second
-          timeout on Pro and {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the
-          free&nbsp;plan.
+          timeout on paid plans and {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds
+          on the free&nbsp;plan.
         </div>
       </>
     )
