@@ -62,7 +62,10 @@ const Plans = ({ footer = 'none', nameAs = 'h3' }) => {
         })}
       >
         {paidPlans.map(plan => (
-          <Flex key={plan.id} css={theme({ width, maxWidth: '100%' })}>
+          <Flex
+            key={plan.id}
+            css={theme({ width, maxWidth: PLAN_CARD_MAX_WIDTH })}
+          >
             <PaidPlanCard
               plan={plan}
               nameAs={nameAs}

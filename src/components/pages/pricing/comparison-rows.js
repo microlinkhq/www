@@ -1,4 +1,4 @@
-import { DEFAULT_PLAN, TOP_PLAN, UPTIME_SLA } from 'helpers/pro-plans'
+import { TOP_PLAN, UPTIME_SLA } from 'helpers/pro-plans'
 import {
   FREE_PLAN_CONCURRENT_REQUESTS,
   FREE_PLAN_REQUESTS_PER_DAY
@@ -12,7 +12,7 @@ const PAID_SLA = `${UPTIME_SLA}%`
 
 export const PLAN_NAMES = ['Free', 'Paid', 'Business', 'Enterprise']
 
-export const COMPARISON_ROWS = [
+export const comparisonRows = entryPlan => [
   {
     label: 'Daily quota',
     values: [
@@ -26,7 +26,7 @@ export const COMPARISON_ROWS = [
     label: 'Monthly quota',
     values: [
       'Daily only',
-      `${DEFAULT_PLAN.reqsPerMonthPretty} – ${TOP_PLAN.reqsPerMonthPretty} req/month`,
+      `${entryPlan.reqsPerMonthPretty} – ${TOP_PLAN.reqsPerMonthPretty} req/month`,
       'Aligned to your usage',
       'Custom'
     ]

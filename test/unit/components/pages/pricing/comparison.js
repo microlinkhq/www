@@ -2,6 +2,7 @@ import React from 'react'
 import { describe, expect, test, vi } from 'vitest'
 
 import Comparison from '../../../../../src/components/pages/pricing/comparison'
+import { CurrencyContext } from '../../../../../src/components/hook/use-currency'
 import { colors } from '../../../../../src/theme'
 import { renderStyles, styleOf } from '../../../../utils/render-styles'
 
@@ -75,5 +76,21 @@ describe('pricing comparison', () => {
     expect(titles.map(tag => styleOf(tag, css, 'background-color'))).toEqual(
       PAID_COLUMN.map(isPro => (isPro ? colors.pink0 : colors.white))
     )
+  })
+})
+
+describe.each([
+  [undefined, '2K – 750K req/month'],
+  ['US', '2K – 750K req/month'],
+  ['IN', '1K – 750K req/month']
+])('the paid monthly quota for region %s', (region, range) => {
+  test(`starts at the cheapest card on sale there: ${range}`, () => {
+    const { html } = renderStyles(
+      <CurrencyContext.Provider value={['USD', region]}>
+        <Comparison />
+      </CurrencyContext.Provider>,
+      { url: '/pricing' }
+    )
+    expect(html).toContain(range)
   })
 })

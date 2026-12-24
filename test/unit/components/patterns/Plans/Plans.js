@@ -10,7 +10,13 @@ import { INDIA_PLAN, PLANS } from '../../../../../src/helpers/pro-plans'
 import { FREE_PLAN_REQUESTS_PER_DAY } from '../../../../../src/helpers/free-tier'
 import { headingsOf } from '../../../../utils/headings'
 import { renderMarkup, textOf } from '../../../../utils/render-markup'
+import { renderStyles, styleOf } from '../../../../utils/render-styles'
+import { PLAN_CARD_MAX_WIDTH } from '../../../../../src/components/patterns/Plans/shared'
 
+vi.mock('components/elements/Flex', async importOriginal => {
+  const { compileCssProp } = await import('../../../../utils/compile-css-prop')
+  return compileCssProp(await importOriginal())
+})
 vi.mock('components/patterns/Checkout', async importOriginal => {
   const { default: Checkout } = await importOriginal()
   return {
@@ -153,5 +159,16 @@ test('only the Pro card and its button are styled as featured', () => {
     expect(cardOf(markup, id).includes('data-variant="featured"'), id).toBe(
       isPro
     )
+  }
+})
+
+test('each paid card slot stops at the card width, so the row stays centered', () => {
+  const { html, css } = renderStyles(<Plans />, { url: '/pricing' })
+  const slots = [
+    ...html.matchAll(/(<div[^>]*>)<div[^>]*id="plan-(?!free|enterprise)/g)
+  ]
+  expect(slots).toHaveLength(PLANS.length)
+  for (const [, slot] of slots) {
+    expect(styleOf(slot, css, 'max-width')).toBe(PLAN_CARD_MAX_WIDTH)
   }
 })
