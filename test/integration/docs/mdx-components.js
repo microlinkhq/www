@@ -20,10 +20,12 @@ const providedComponents = () => {
     .filter(Boolean)
 }
 
+const isContent = file => /\.mdx?$/.test(file)
+
 const contentFiles = () =>
   fs
     .readdirSync(SRC, { recursive: true })
-    .filter(file => /\.mdx?$/.test(file))
+    .filter(isContent)
     .map(file => path.join(SRC, file))
 
 const undefinedComponents = async (compile, source, provided) => {
@@ -42,6 +44,16 @@ describe('markdown components', () => {
     const source = "<Link href='/a'>a</Link> <H2>b</H2>"
 
     expect(await undefinedComponents(compile, source, ['H2'])).toEqual(['Link'])
+  })
+
+  test('markdown and MDX files are checked', () => {
+    expect(['a.md', 'a.mdx', 'a.js'].filter(isContent)).toEqual([
+      'a.md',
+      'a.mdx'
+    ])
+    expect(contentFiles()).toContain(
+      path.join(SRC, 'content/docs/guides/search/index.md')
+    )
   })
 
   test('every component in a content file is imported or provided', async () => {
