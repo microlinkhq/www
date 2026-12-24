@@ -37,7 +37,10 @@ type Asset struct {
 func main() {
   params := url.Values{"url": {"https://microlink.io"}}
 
-  res, _ := http.Get("https://api.microlink.io?" + params.Encode())
+  res, err := http.Get("https://api.microlink.io?" + params.Encode())
+  if err != nil {
+    panic(err)
+  }
   defer res.Body.Close()
 
   var payload struct {
@@ -79,7 +82,10 @@ type Asset struct {
 func main() {
   params := url.Values{"url": {"https://microlink.io"}}
 
-  res, _ := http.Get("https://api.microlink.io?" + params.Encode())
+  res, err := http.Get("https://api.microlink.io?" + params.Encode())
+  if err != nil {
+    panic(err)
+  }
   defer res.Body.Close()
 
   var payload struct {
@@ -87,7 +93,7 @@ func main() {
   }
   json.NewDecoder(res.Body).Decode(&payload)
 
-  fmt.Printf("%+v\n", payload.Data)
+  fmt.Printf("%+v\\n", payload.Data)
 }`
     },
     render: {
@@ -109,7 +115,10 @@ func main() {
     "waitForSelector": {"h1"},   // wait until the content exists
   }
 
-  res, _ := http.Get("https://api.microlink.io?" + params.Encode())
+  res, err := http.Get("https://api.microlink.io?" + params.Encode())
+  if err != nil {
+    panic(err)
+  }
   defer res.Body.Close()
 
   var payload struct {
@@ -149,7 +158,10 @@ type Asset struct {
 func main() {
   params := url.Values{"url": {"https://microlink.io"}}
 
-  res, _ := http.Get("https://api.microlink.io?" + params.Encode())
+  res, err := http.Get("https://api.microlink.io?" + params.Encode())
+  if err != nil {
+    panic(err)
+  }
   defer res.Body.Close()
 
   var payload struct {
@@ -325,7 +337,10 @@ import (
 func main() {
   params := url.Values{"url": {os.Args[1]}}
 
-  res, _ := http.Get("https://api.microlink.io?" + params.Encode())
+  res, err := http.Get("https://api.microlink.io?" + params.Encode())
+  if err != nil {
+    panic(err)
+  }
   defer res.Body.Close()
 
   var payload struct {
