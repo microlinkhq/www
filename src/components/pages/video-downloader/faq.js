@@ -2,7 +2,7 @@ import React from 'react'
 import Faq from 'components/patterns/Faq/Faq'
 import { Link } from 'components/elements/Link'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
-import { signupUrl } from 'helpers/dashboard-url'
+import SignupLink from 'components/patterns/SignupLink'
 
 export const FAQ_ITEMS = [
   {
@@ -36,9 +36,9 @@ export const FAQ_ITEMS = [
             EPROXYNEEDED
           </Link>
           ).{' '}
-          <Link href={signupUrl({ cta: 'video-downloader-faq' })}>
+          <SignupLink cta='video-downloader-faq' component={Link}>
             Get a free key
-          </Link>
+          </SignupLink>
           .
         </div>
         <div>
