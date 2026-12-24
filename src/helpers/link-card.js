@@ -140,11 +140,15 @@ export const truncate = (text, max) => {
   return `${trimmed || slice}…`
 }
 
+const percentEncode = char =>
+  `%${char.charCodeAt(0).toString(16).toUpperCase().padStart(2, '0')}`
+
+const encodeForJsString = url => url.replace(/['\\\r\n]/g, percentEncode)
+
 export const imageLogoFallbackAttr = logoUrl =>
   logoUrl
-    ? `onerror="this.onerror=null;this.src='${logoUrl.replace(
-      /'/g,
-      '&#39;'
+    ? `onerror="this.onerror=null;this.src='${encodeForJsString(
+      logoUrl
     )}';this.style.objectFit='contain';this.style.padding='15%'" `
     : ''
 

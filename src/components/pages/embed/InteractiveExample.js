@@ -3,6 +3,7 @@ import styled from 'styled-components'
 import { borders, colors, radii, theme, shadows } from 'theme'
 
 import MicrolinkCard from 'components/patterns/Microlink/Microlink'
+import { ProviderEmbed } from 'components/patterns/ProviderEmbed'
 
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
@@ -431,10 +432,12 @@ export const InteractiveExample = ({
       >
         {pickEmbedSource(source, {
           iframe: (
-            <ExampleIframeFrame
-              key={`iframe-${demoUrl}`}
-              dangerouslySetInnerHTML={{ __html: iframeHtml }}
-            />
+            <ExampleIframeFrame key={`iframe-${demoUrl}`}>
+              <ProviderEmbed
+                className='microlink_card__iframe'
+                html={iframeHtml}
+              />
+            </ExampleIframeFrame>
           ),
           sdk: (
             <ExampleIframeFrame>

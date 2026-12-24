@@ -2,6 +2,7 @@ import { isFastConnection } from 'helpers/is-fast-connection'
 import { findDemoLinkByVariations } from 'helpers/demo-links'
 import { urlVariations } from 'helpers/url-variations'
 import { template } from 'helpers/template'
+import { ProviderEmbed } from 'components/patterns/ProviderEmbed'
 import LinkPreview from '@microlink/react'
 import { useCardData } from 'components/hook/use-card-data'
 import React from 'react'
@@ -45,6 +46,13 @@ const splitProps = props => {
 const dataFor = (card, setData) =>
   card.phase === 'ready' ? { ...card.data, ...setData } : setData
 
+const EMBED_CLASS_NAME = 'microlink_card__iframe'
+
+const embedOf = (media, data) =>
+  [].concat(media).find(type => data?.[type] != null) === 'iframe'
+    ? data.iframe
+    : undefined
+
 const Microlink = ({
   url,
   style,
@@ -77,20 +85,32 @@ const Microlink = ({
 
   if (card.phase === 'failed') return <a href={url}>{url}</a>
 
-  const preview = (
-    <LinkPreview
-      key={card.phase}
-      url={url}
-      media={media}
-      style={{ margin: 'auto', ...style }}
-      {...rest}
-      contrast={query.contrast}
-      lazy={false}
-      fetchData={false}
-      loading={card.phase === 'loading' || undefined}
-      setData={dataFor(card, _setData)}
-    />
-  )
+  const data = dataFor(card, _setData)
+  const embed = embedOf(media, data)
+
+  const preview = embed
+    ? (
+      <ProviderEmbed
+        className={[EMBED_CLASS_NAME, rest.className].filter(Boolean).join(' ')}
+        style={{ margin: 'auto', ...style }}
+        html={embed.html}
+        scripts={embed.scripts}
+      />
+      )
+    : (
+      <LinkPreview
+        key={card.phase}
+        url={url}
+        media={media}
+        style={{ margin: 'auto', ...style }}
+        {...rest}
+        contrast={query.contrast}
+        lazy={false}
+        fetchData={false}
+        loading={card.phase === 'loading' || undefined}
+        setData={data}
+      />
+      )
 
   return _fetchData ? <Viewport ref={ref}>{preview}</Viewport> : preview
 }
