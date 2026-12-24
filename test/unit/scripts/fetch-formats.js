@@ -335,3 +335,41 @@ describe('collectFormats against a rate limit', () => {
     expect(formats.map(({ extension }) => extension)).toEqual(['pdf'])
   })
 })
+
+describe('collectFormats requests in flight', () => {
+  const apiKey = process.env.MICROLINK_API_KEY
+
+  afterAll(() => {
+    if (apiKey === undefined) delete process.env.MICROLINK_API_KEY
+    else process.env.MICROLINK_API_KEY = apiKey
+    vi.restoreAllMocks()
+    delete require.cache[require.resolve('microlink.io')]
+    delete require.cache[PROVIDER]
+  })
+
+  it.each([
+    ['with an API key', 'secret', 5],
+    ['without an API key', '', 2]
+  ])('%s', async (_, key, limit) => {
+    let inFlight = 0
+    let max = 0
+    const client = {
+      request: async () => {
+        max = Math.max(max, ++inFlight)
+        await new Promise(resolve => setTimeout(resolve, 5))
+        inFlight--
+        return { data: {} }
+      }
+    }
+    process.env.MICROLINK_API_KEY = key
+    require.cache[require.resolve('microlink.io')] = { exports: () => client }
+    delete require.cache[PROVIDER]
+    vi.spyOn(globalThis, 'fetch').mockResolvedValue({
+      json: async () => Array.from({ length: 12 }, (_, i) => `${i}.pdf`)
+    })
+
+    await require(PROVIDER).collectFormats()
+
+    expect(max).toBe(limit)
+  })
+})

@@ -267,22 +267,23 @@ describe('fetch-hero-demo provider', () => {
     expect(existsSync(path.join(dist, 'index.json'))).toBe(false)
   })
 
-  test('waits the seconds that Retry-After names', async () => {
+  test('waits the seconds that Retry-After names, longer on each retry', async () => {
     const waits = []
     let calls = 0
     const answer = await retryRateLimited(
       async () => {
-        if (calls++ === 0) throw refusal({ 'retry-after': '3' })
+        if (calls++ < 2) throw refusal({ 'retry-after': '3' })
         return 'done'
       },
       { wait: async ms => waits.push(ms) }
     )
     expect(answer).toBe('done')
-    expect(waits).toEqual([3000])
+    expect(waits).toEqual([3000, 6000])
   })
 
   test.each([
     ['a 429 without Retry-After', refusal({})],
+    ['a 429 without headers', refusal(null)],
     [
       'a Retry-After too long for a build',
       refusal({ 'retry-after': String(MAX_RETRY_AFTER_SECONDS + 1) })

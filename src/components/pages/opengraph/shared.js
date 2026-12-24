@@ -41,6 +41,7 @@ export const DEVELOPER = {
   concurrency: 5,
   overagePer1000: 1
 }
+const OPENGRAPH_TOP_CONCURRENCY = 100
 export const OPENGRAPH_FREE = { requestsPerMonth: 100, concurrency: 1 }
 
 export const CREDITS = {
@@ -179,19 +180,6 @@ const WHY_SWITCH_ITEMS = [
   },
   {
     number: '04',
-    title: 'No per\u2011minute rate\u00a0limit',
-    description: (
-      <>
-        OpenGraph.io allows <b>{DEVELOPER.concurrency} concurrent requests</b>{' '}
-        on {DEVELOPER.name} and <b>{OPENGRAPH_FREE.concurrency}</b> on the free
-        plan, and answers 429 above that. Microlink has{' '}
-        <b>no per-minute rate limit on paid plans</b>, and runs them{' '}
-        {PAID_CONCURRENCY}.
-      </>
-    )
-  },
-  {
-    number: '05',
     title: 'A free plan that renews every\u00a0day',
     description: (
       <>
@@ -252,7 +240,7 @@ const COMPARISON_DATA = [
   {
     feature: 'Concurrent\u00a0requests',
     microlink: `${PAID_CONCURRENCY_SPAN} on paid\u00a0plans`,
-    opengraph: `${DEVELOPER.concurrency} on\u00a0${DEVELOPER.name}`
+    opengraph: `${DEVELOPER.concurrency} to ${OPENGRAPH_TOP_CONCURRENCY} on paid\u00a0plans`
   }
 ]
 
@@ -314,7 +302,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Is there a concurrency limit?',
-    text: `OpenGraph.io allows ${DEVELOPER.concurrency} concurrent requests on ${DEVELOPER.name} and answers 429 above that. Microlink runs ${PAID_CONCURRENCY}, with no per-minute rate\u00a0limit.`
+    text: `OpenGraph.io allows ${DEVELOPER.concurrency} concurrent requests on ${DEVELOPER.name}, up to ${OPENGRAPH_TOP_CONCURRENCY} on bigger plans, and answers 429 above that. Microlink runs ${PAID_CONCURRENCY}, with no per-minute rate\u00a0limit.`
   },
   {
     question: 'When is OpenGraph.io the better choice?',

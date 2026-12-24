@@ -48,6 +48,14 @@ describe('pricing comparison', () => {
     expect(marksOfRow('SLA')).toEqual(PLAN_NAMES.map(() => undefined))
   })
 
+  test('states how many requests each plan runs at a time', () => {
+    expect(
+      cellsOfRow('Concurrency').map(cell =>
+        cell.replace(/^[^>]*>|<[^>]*>/g, '').replace(/<[^>]*$/, '')
+      )
+    ).toEqual(['2', '5 to 100', 'Up to 100', 'Custom'])
+  })
+
   test('highlights the Paid column of the table', () => {
     const [, ...planHeaders] = tagsWithRole('columnheader')
     expect(

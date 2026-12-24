@@ -2,7 +2,8 @@ import { FREE_PLAN_REQUESTS_PER_DAY } from '../../../../helpers/free-tier'
 import {
   DEFAULT_PLAN,
   ENTRY_VOLUME,
-  STARTING_PRICE_EUR
+  STARTING_PRICE_EUR,
+  ENTRY_CONCURRENCY
 } from '../../../../helpers/pro-plans'
 
 export const CONTENT = {
@@ -43,8 +44,8 @@ export const CONTENT = {
       },
       {
         label: '2 · Reach the long tail with a letter',
-        sdk: "const seed = 'headless browser'\nconst letters = 'abcdefghijklmnopqrstuvwxyz'.split('')\n\nconst pages = await Promise.all(\n  letters.map(letter =>\n    microlink.search(seed + ' ' + letter, {\n      type: 'autocomplete',\n      location: 'us'\n    })\n  )\n)\n\nconst longTail = Array.from(\n  new Set(pages.flatMap(({ results }) => results.map(({ value }) => value)))\n)",
-        note: 'Twenty-six requests collect the suggestions for every next letter, deduplicated with a Set. Save it for the seeds that matter, not every idea on the list.'
+        sdk: `const seed = 'headless browser'\nconst letters = 'abcdefghijklmnopqrstuvwxyz'.split('')\n\nlet pages = []\nfor (let i = 0; i < letters.length; i += ${ENTRY_CONCURRENCY}) {\n  const batch = letters.slice(i, i + ${ENTRY_CONCURRENCY}).map(letter =>\n    microlink.search(seed + ' ' + letter, {\n      type: 'autocomplete',\n      location: 'us'\n    })\n  )\n  pages = pages.concat(await Promise.all(batch))\n}\n\nconst longTail = Array.from(\n  new Set(pages.flatMap(({ results }) => results.map(({ value }) => value)))\n)`,
+        note: 'Twenty-six requests, sent in batches that fit every paid plan’s concurrency limit, collect the suggestions for every next letter, deduplicated with a Set. Save it for the seeds that matter, not every idea on the list.'
       },
       {
         label: '3 · Pull questions and related searches',

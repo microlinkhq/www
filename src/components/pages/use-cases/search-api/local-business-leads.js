@@ -2,7 +2,8 @@ import { FREE_PLAN_REQUESTS_PER_DAY } from '../../../../helpers/free-tier'
 import {
   DEFAULT_PLAN,
   ENTRY_VOLUME,
-  STARTING_PRICE_EUR
+  STARTING_PRICE_EUR,
+  ENTRY_CONCURRENCY
 } from '../../../../helpers/pro-plans'
 
 export const CONTENT = {
@@ -47,8 +48,8 @@ export const CONTENT = {
       },
       {
         label: '3 · Find the emails on each website',
-        sdk: 'const enriched = await Promise.all(\n  Array.from(byCid.values())\n    .filter(place => place.url && place.rating >= 4.5)\n    .map(async place => ({\n      name: place.title,\n      phone: place.phone?.number,\n      website: place.url,\n      emails: await microlink.emails(place.url)\n    }))\n)',
-        note: 'emails() scans the site for mailto links and addresses in plain text and returns bare strings. It is one request per website, so filter down to the leads you will contact before enriching.'
+        sdk: `const leads = Array.from(byCid.values()).filter(\n  place => place.url && place.rating >= 4.5\n)\n\nlet enriched = []\nfor (let i = 0; i < leads.length; i += ${ENTRY_CONCURRENCY}) {\n  const batch = leads.slice(i, i + ${ENTRY_CONCURRENCY}).map(async place => ({\n    name: place.title,\n    phone: place.phone?.number,\n    website: place.url,\n    emails: await microlink.emails(place.url)\n  }))\n  enriched = enriched.concat(await Promise.all(batch))\n}`,
+        note: 'emails() scans the site for mailto links and addresses in plain text and returns bare strings. It is one request per website, sent in batches that fit every paid plan’s concurrency limit, so filter down to the leads you will contact before enriching.'
       }
     ],
     params: [

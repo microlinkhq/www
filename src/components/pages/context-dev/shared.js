@@ -13,7 +13,6 @@ import {
   LOWEST_RATE_USD,
   TOP_PLAN,
   planForVolume,
-  PAID_CONCURRENCY,
   PAID_CONCURRENCY_SPAN
 } from 'helpers/pro-plans'
 import { AlternativePricingTitle } from 'components/patterns/ProductStory/alternative-section'
@@ -514,21 +513,6 @@ const WHY_SWITCH_ITEMS = [
   },
   {
     number: '05',
-    title: 'No per\u2011minute rate\u00a0limit',
-    description: (
-      <>
-        Context.dev caps concurrent requests by the plan you pay for:{' '}
-        <b>
-          {PLAN_CONCURRENCY.starter} on Starter, {PLAN_CONCURRENCY.pro} on Pro,
-          up to {PLAN_CONCURRENCY.scale} on Scale
-        </b>
-        . Microlink caps them too, {PAID_CONCURRENCY}, but sets{' '}
-        <b>no per-minute rate limit on paid plans</b>.
-      </>
-    )
-  },
-  {
-    number: '06',
     title: 'Open\u2011source core\u00a0(MIT)',
     description: (
       <>

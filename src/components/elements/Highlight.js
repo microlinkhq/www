@@ -1,6 +1,6 @@
 'use strict'
 
-import React, { useState, useCallback } from 'react'
+import React, { useState, useCallback, useEffect } from 'react'
 import { highlight } from 'components/keyframes'
 import styled, { css } from 'styled-components'
 import { usePrevious } from 'components/hook/use-previous'
@@ -23,7 +23,12 @@ const Highlight = ({ sx, ...props }) => {
   const forceUpdate = useCallback(() => updateState({}), [])
 
   const isHighlight = previous ? props.children !== previous : false
-  if (isHighlight) setTimeout(forceUpdate, HIGHLIGHT_DURATION)
+
+  useEffect(() => {
+    if (!isHighlight) return
+    const timer = setTimeout(forceUpdate, HIGHLIGHT_DURATION)
+    return () => clearTimeout(timer)
+  })
 
   return <HighlightBase $isHighlight={isHighlight} {...props} />
 }

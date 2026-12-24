@@ -1238,7 +1238,7 @@ exports[`alternative page structured data > opengraph 1`] = `
         "name": "Is there a concurrency limit?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "OpenGraph.io allows 5 concurrent requests on Developer and answers 429 above that. Microlink runs from 5 requests at a time on Hobby to 100 on Scale, with no per-minute rate limit."
+          "text": "OpenGraph.io allows 5 concurrent requests on Developer, up to 100 on bigger plans, and answers 429 above that. Microlink runs from 5 requests at a time on Hobby to 100 on Scale, with no per-minute rate limit."
         }
       },
       {
