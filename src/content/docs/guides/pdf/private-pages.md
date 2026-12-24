@@ -35,9 +35,14 @@ curl -G https://pro.microlink.io \
   -d url=https://example.com/dashboard \
   -d pdf=true \
   -d meta=false \
+  -d cacheKey=YOUR_RANDOM_VALUE \
   -H 'x-api-key: YOUR_API_TOKEN' \
   -H 'x-api-header-cookie: session=abc123'
 ```
+
+The response is cached by URL, and the forwarded cookie is not part of it. Use a `cacheKey` that is hard to guess to <Link href='/docs/guides/common/private-pages#give-each-user-a-separate-cache-entry' children='give each user a separate cache entry' />.
+
+The file is stored at a public URL, so share the link only with the user it belongs to.
 
 ## When private PDFs still fail
 

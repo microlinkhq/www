@@ -28,13 +28,14 @@ export const CONTENT = {
       {
         label: '1 · Print the authenticated invoice',
         sdk: `const { url } = await microlink.pdf('https://app.example.com/invoices/42', {
+  cacheKey: userCacheKey,
   headers: {
     'x-api-header-cookie': \`session=\${process.env.SESSION_COOKIE}\`
   },
   styles: ['nav, aside, .actions { display: none !important }'],
   filename: 'invoice-42.pdf'
 })`,
-        note: 'The SDK sends the cookie as a real HTTP header, never in the URL. Microlink strips the x-api-header- prefix and forwards it, the CSS hides the app chrome, and url points to the hosted PDF.'
+        note: 'The SDK sends the cookie as a real HTTP header, never in the URL. Microlink strips the x-api-header- prefix and forwards it, the CSS hides the app chrome, and url points to the hosted PDF. userCacheKey is a value that is hard to guess, one per customer, that [keeps each invoice in a separate cache entry](/docs/guides/common/private-pages#give-each-user-a-separate-cache-entry).'
       },
       {
         label: '2 · Set paper format and margins',
@@ -43,6 +44,7 @@ export const CONTENT = {
   {
     format: 'A4',
     margin: { top: '12mm', bottom: '16mm', left: '10mm', right: '10mm' },
+    cacheKey: userCacheKey,
     headers: {
       'x-api-header-cookie': \`session=\${process.env.SESSION_COOKIE}\`
     }
@@ -52,7 +54,7 @@ export const CONTENT = {
       },
       {
         label: '3 · The same request with curl',
-        code: "curl -G https://pro.microlink.io \\\n  -d url=https://app.example.com/invoices/42 \\\n  -d pdf=true \\\n  -d meta=false \\\n  -d filename=invoice-42.pdf \\\n  -H 'x-api-key: $MICROLINK_API_KEY' \\\n  -H 'x-api-header-cookie: session=abc123'",
+        code: "curl -G https://pro.microlink.io \\\n  -d url=https://app.example.com/invoices/42 \\\n  -d pdf=true \\\n  -d meta=false \\\n  -d filename=invoice-42.pdf \\\n  -d cacheKey=YOUR_RANDOM_VALUE \\\n  -H 'x-api-key: $MICROLINK_API_KEY' \\\n  -H 'x-api-header-cookie: session=abc123'",
         language: 'bash',
         note: 'Credentials stay in HTTP headers and the query string only carries public options. meta=false skips metadata extraction, the biggest speedup for PDF-only requests. Authenticated requests go to pro.microlink.io with your [API key](/docs/api/basics/authentication).'
       }
@@ -67,6 +69,11 @@ export const CONTENT = {
         name: 'headers',
         href: '/docs/api/parameters/headers',
         note: 'Forwards HTTP headers to the target page; send secrets as x-api-header-* request headers. Any API key.'
+      },
+      {
+        name: 'cacheKey',
+        href: '/docs/api/parameters/cacheKey',
+        note: 'Keeps each customer in a separate cache entry. Use a value that is hard to guess. Any API key.'
       },
       {
         name: 'styles',
@@ -107,7 +114,7 @@ export const CONTENT = {
         kicker: 'Authenticated, not scripted',
         title: 'Forward the session instead of automating a login.',
         body: 'A cookie or token in an x-api-header-* request header makes the browser load the invoice as that user. There is no login form to replay, no multi-factor prompt to work around and no shared password to store.',
-        note: 'Keep these calls on your backend. Every request runs in its own [isolated browser](/features/isolation), so one customer’s session never meets another’s.'
+        note: 'Keep these calls on your backend. Every request runs in its own [isolated browser](/features/isolation). The response is cached by URL, so set a cacheKey per customer and share the hosted PDF link only with that customer.'
       },
       {
         kicker: 'Ready to download',
@@ -143,7 +150,7 @@ export const CONTENT = {
       question:
         'Is my invoice PDF rendered in a browser shared with other requests?',
       answer:
-        'No. Every request runs in its own isolated browser context, so cookies, storage and forwarded headers from one render are never visible to another. Keep the API call on your backend so the session value never reaches client-side code.'
+        'No. Every request runs in its own isolated browser context, so cookies and storage are not shared between renders. The response is cached by URL, so add a cacheKey that is hard to guess for each customer. Keep the API call on your backend so the session value never reaches client-side code.'
     }
   ],
   cta: {

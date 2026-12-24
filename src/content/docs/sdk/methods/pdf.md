@@ -52,11 +52,14 @@ Print an invoice from an authenticated dashboard, hiding the sidebar, and name t
 
 ```js
 const { url } = await microlink.pdf('https://app.example.com/invoices/42', {
+  cacheKey: userCacheKey,
   headers: { 'x-api-header-cookie': `session=${sessionId}` },
   styles: ['nav, aside { display: none }'],
   filename: 'invoice-42.pdf'
 })
 ```
+
+Responses are cached by URL, and forwarded headers are not part of it. Set `cacheKey` to a value that is hard to guess to [give each user a separate cache entry](/docs/guides/common/private-pages#give-each-user-a-separate-cache-entry).
 
 ## Serving the document
 

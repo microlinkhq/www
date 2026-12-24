@@ -36,6 +36,7 @@ export const CONTENT = {
 const documents = await Promise.all(
   customers.map(({ id }) =>
     microlink.pdf(\`https://app.example.com/statements/\${id}\`, {
+      cacheKey: userCacheKey(id),
       headers: {
         'x-api-header-authorization': \`Bearer \${process.env.APP_TOKEN}\`
       },
@@ -44,7 +45,7 @@ const documents = await Promise.all(
     })
   )
 )`,
-        note: 'One request per document. The bearer token travels as a forwarded header, filename makes the output self-describing, and retry: 3 re-runs intermittent browser errors with exponential backoff. Each result carries the hosted url and the file size.'
+        note: 'One request per document. The bearer token travels as a forwarded header, userCacheKey returns a value that is [hard to guess](/docs/guides/common/private-pages#give-each-user-a-separate-cache-entry) so each statement stays in its own cache entry, filename makes the output self-describing, and retry: 3 re-runs intermittent browser errors with exponential backoff. Each result carries the hosted url and the file size.'
       },
       {
         label: '2 · Bound the concurrency on your side',
@@ -88,7 +89,7 @@ const documents = await pool(urls, 20, url => microlink.pdf(url, { ttl: '7d' }))
       {
         name: 'cacheKey',
         href: '/docs/api/parameters/cacheKey',
-        note: 'Separate cache entries for the same URL rendered per tenant or per run. Any API key.'
+        note: 'Separate cache entries for the same URL rendered per tenant or per run. When you forward a token, use a value that is [hard to guess](/docs/guides/common/private-pages#give-each-user-a-separate-cache-entry). Any API key.'
       },
       {
         name: 'meta',
@@ -123,7 +124,7 @@ const documents = await pool(urls, 20, url => microlink.pdf(url, { ttl: '7d' }))
       {
         kicker: 'Isolated and retried',
         title: 'One browser per document, retries included.',
-        body: 'Every render runs in its own isolated browser context, so a single slow page cannot stall the batch or leak a session into the next document. retry re-runs transient failures server-side with exponential backoff.',
+        body: 'Every render runs in its own isolated browser context, so a single slow page cannot stall the batch and no cookies carry over to the next document. retry re-runs transient failures server-side with exponential backoff.',
         note: 'The [isolation feature](/features/isolation) describes the sandbox each request gets. Log x-request-id from each response; it is the handle for support when a specific document misbehaves.'
       },
       {

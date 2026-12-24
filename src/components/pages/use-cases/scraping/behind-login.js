@@ -38,11 +38,11 @@ export const CONTENT = {
     headers: {
       'x-api-header-cookie': \`session=\${process.env.SESSION_COOKIE}\`
     },
-    cacheKey: \`user-\${userId}\`,
+    cacheKey: userCacheKey,
     waitForSelector: '[data-testid=balance]'
   }
 )`,
-        note: 'The SDK sends headers as real HTTP request headers, never in the URL. Forwarded headers are not part of the cache key, so cacheKey keeps each user in a separate cache entry, and waitForSelector on an element that only exists when signed in doubles as a check that the session was accepted.'
+        note: 'The SDK sends headers as real HTTP request headers, never in the URL. Forwarded headers are not part of the cache key, so userCacheKey, a value that is hard to guess, [keeps each user in a separate cache entry](/docs/guides/common/private-pages#give-each-user-a-separate-cache-entry), and waitForSelector on an element that only exists when signed in doubles as a check that the session was accepted.'
       },
       {
         label: '2 · A bearer token for an authenticated API',
@@ -54,14 +54,14 @@ export const CONTENT = {
     headers: {
       'x-api-header-authorization': \`Bearer \${process.env.APP_TOKEN}\`
     },
-    cacheKey: \`tenant-\${tenantId}\`
+    cacheKey: tenantCacheKey
   }
 )`,
         note: 'For endpoints that answer with JSON, attr json parses the whole body and returns it with its original shape. prerender: false skips the browser because there is nothing to render, and cacheKey scopes the cached response to the tenant that owns the token.'
       },
       {
         label: '3 · The same request with curl',
-        code: "curl -G https://pro.microlink.io \\\n  -d url=https://app.example.com/account \\\n  -d 'data.balance.selector=[data-testid=balance]' \\\n  -d data.balance.attr=text \\\n  -d meta=false \\\n  -d cacheKey=user-42 \\\n  -H \"x-api-key: $MICROLINK_API_KEY\" \\\n  -H 'x-api-header-cookie: session=abc123'",
+        code: "curl -G https://pro.microlink.io \\\n  -d url=https://app.example.com/account \\\n  -d 'data.balance.selector=[data-testid=balance]' \\\n  -d data.balance.attr=text \\\n  -d meta=false \\\n  -d cacheKey=YOUR_RANDOM_VALUE \\\n  -H \"x-api-key: $MICROLINK_API_KEY\" \\\n  -H 'x-api-header-cookie: session=abc123'",
         language: 'bash',
         note: 'x-api-key authenticates you against pro.microlink.io and the x-api-header-cookie value is what the target receives. The rules travel as data query parameters and the secret only as a header.'
       }
@@ -75,7 +75,7 @@ export const CONTENT = {
       {
         name: 'cacheKey',
         href: '/docs/api/parameters/cacheKey',
-        note: 'Adds a custom identifier, such as a user id, so each user gets a separate cache entry. Any API key.'
+        note: 'Keeps each user in a separate cache entry. Use a value that is hard to guess. Any API key.'
       },
       {
         name: 'waitForSelector',
@@ -110,13 +110,13 @@ export const CONTENT = {
       {
         kicker: 'Isolated',
         title: 'The session never outlives the request.',
-        body: 'Every call runs in its own incognito browser context that is destroyed when the response is sent, so no cookies or storage are shared between calls and one user’s session can never leak into another request.',
+        body: 'Every call runs in its own incognito browser context that is destroyed when the response is sent, so no cookies or storage are shared between calls. The response is cached separately, which is what cacheKey is for.',
         note: 'The [request isolation page](/features/isolation) describes the one-browser-context-per-call model, and the [custom headers feature](/features/headers) shows how values ride the HTTP layer.'
       },
       {
         kicker: 'Separate caches',
         title: 'One cache entry per user with cacheKey.',
-        body: 'The cache key is derived from the URL and the query parameters, and forwarded headers are not query parameters. Two users requesting the same account URL can share a copy, so add a cacheKey with the user id to keep their data apart.',
+        body: 'The cache key is derived from the URL and the query parameters, and forwarded headers are not query parameters. Anyone requesting the same account URL can get the cached copy, so add a cacheKey that is hard to guess for each user. A plain user id is not enough.',
         note: 'When not to: Microlink does not log in for you. If all you have is a username and password, sign in with your own backend first and forward the resulting session. Never forward a session that belongs to someone who has not authorized it.'
       }
     ]
@@ -172,7 +172,7 @@ export const CONTENT = {
       {
         title: 'Call pro.microlink.io from your backend',
         description:
-          'Point the request at pro.microlink.io with your x-api-key header, and add a cacheKey per user so cached responses stay separate.'
+          'Point the request at pro.microlink.io with your x-api-key header, and add a cacheKey that is hard to guess for each user so cached responses stay separate.'
       }
     ]
   }

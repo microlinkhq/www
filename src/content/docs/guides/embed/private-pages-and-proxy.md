@@ -36,11 +36,14 @@ curl -G https://pro.microlink.io \
   -d screenshot=true \
   -d embed=screenshot.url \
   -d meta=false \
+  -d cacheKey=YOUR_RANDOM_VALUE \
   -H 'x-api-key: YOUR_API_TOKEN' \
   -H 'x-api-header-cookie: session=abc123'
 ```
 
 The response is the screenshot bytes, usable as an `<img src>` in an internal portal or a logged-in user's email. The cookie never reaches the browser because the request lives on your backend.
+
+The response is cached by URL, and the forwarded cookie is not part of it. Use a `cacheKey` that is hard to guess to <Link href='/docs/guides/common/private-pages#give-each-user-a-separate-cache-entry' children='give each user a separate cache entry' />.
 
 For non-sensitive values like locale or accept-language, the URL-based `headers` parameter is fine:
 

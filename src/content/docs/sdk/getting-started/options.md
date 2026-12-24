@@ -114,11 +114,14 @@ Use `headers` to authenticate against the target page. Any header prefixed with 
 
 ```js
 const markdown = await microlink.markdown('https://x.com/some/article', {
+  cacheKey: 'YOUR_RANDOM_VALUE',
   headers: {
     'x-api-header-cookie': 'auth_token=…'
   }
 })
 ```
+
+Responses are cached by URL, and forwarded headers are not part of it. Use a `cacheKey` that is hard to guess to [give each user a separate cache entry](/docs/guides/common/private-pages#give-each-user-a-separate-cache-entry).
 
 See [headers](/docs/api/parameters/headers) for the full behavior.
 

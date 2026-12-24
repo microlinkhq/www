@@ -24,6 +24,8 @@ https://pro.microlink.io?url=https://example.com&screenshot=true&cacheKey=varian
 
 This is useful when you need separate cached copies of the same request, for example when A/B testing or serving different audiences from the same URL.
 
+Set it on every request that forwards a cookie or a token with [x-api-header-*](/docs/api/parameters/headers). Those values are not part of the URL, so without a `cacheKey` two users requesting the same page share one cached response. Use a value that is hard to guess, because anyone who sends the same URL and `cacheKey` gets the same copy. See how to [give each user a separate cache entry](/docs/guides/common/private-pages#give-each-user-a-separate-cache-entry).
+
 You can verify the cache is working by checking the `x-cache-status` header on the response:
 
 ```headers{6}
