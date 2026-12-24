@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
 
 const ARCHIVED_MCP_REPOSITORY = /github\.com\/microlinkhq\/mcp(?![\w-])/
-const REPOS_WITH_MCP = /const REPOS = \[[^\]]*'mcp'/
+const REPOS_WITH_MCP = /(const REPOS = |repos=\{)\[[^\]]*'mcp'/
 const SOURCES = import.meta.glob('../../../src/**/*.{js,md}', {
   eager: true,
   query: '?raw',

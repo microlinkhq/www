@@ -49,6 +49,7 @@ const PAGES = [
 ]
 
 const CONTACT = /(Anyquestions?orissues?|Otherquestions)\?/
+const NOTHING_OR_CONTACT = new RegExp(`^(${CONTACT.source}.*)?$`)
 
 describe.each(PAGES)('%s FAQ', (url, { default: Page, Head }) => {
   const faqOfPage = () => {
@@ -65,11 +66,16 @@ describe.each(PAGES)('%s FAQ', (url, { default: Page, Head }) => {
       .find(schema => schema['@type'] === 'FAQPage').mainEntity
   }
 
-  test('the schema repeats each answer as the page words it', () => {
+  test('the schema repeats each whole answer as the page words it', () => {
     const page = squash(faqOfPage())
-    for (const { name, acceptedAnswer } of questionsInSchema()) {
-      expect(page).toContain(squash(name + acceptedAnswer.text))
-    }
+    const schema = squash(
+      questionsInSchema()
+        .map(({ name, acceptedAnswer }) => name + acceptedAnswer.text)
+        .join('')
+    )
+    const start = page.indexOf(schema)
+    expect(start).toBeGreaterThan(-1)
+    expect(page.slice(start + schema.length)).toMatch(NOTHING_OR_CONTACT)
   })
 
   test('the schema lists every question but the contact one', () => {
@@ -83,4 +89,20 @@ describe.each(PAGES)('%s FAQ', (url, { default: Page, Head }) => {
     )
     for (const name of names) expect(page).toContain(squash(name))
   })
+})
+
+test('every page that derives its FAQ schema is compared here', () => {
+  const deriving = Object.entries(
+    import.meta.glob('../../../src/pages/**/*.js', {
+      eager: true,
+      query: '?raw',
+      import: 'default'
+    })
+  )
+    .filter(([, source]) => source.includes('faqStructured('))
+    .map(([path]) =>
+      path.replace('../../../src/pages', '').replace(/(\/index)?\.js$/, '')
+    )
+  const compared = PAGES.map(([url]) => url).filter(url => url !== '/pricing')
+  expect(deriving.sort()).toEqual(compared.sort())
 })

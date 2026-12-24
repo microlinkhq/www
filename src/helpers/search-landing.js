@@ -1,5 +1,6 @@
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { DEFAULT_PLAN, PLANS } from 'helpers/pro-plans'
+import { OFFER_CURRENCY } from 'helpers/schema-org'
 
 const PAGE_URL = 'https://microlink.io/search'
 const GUIDE_URL = '/docs/guides/search'
@@ -228,8 +229,8 @@ const buildSchemas = () => {
     ],
     offers: {
       '@type': 'AggregateOffer',
-      priceCurrency: 'EUR',
-      lowPrice: String(DEFAULT_PLAN.monthlyPrice.EUR),
+      priceCurrency: OFFER_CURRENCY,
+      lowPrice: String(DEFAULT_PLAN.monthlyPrice[OFFER_CURRENCY]),
       offerCount: PLANS.length,
       url: 'https://microlink.io/pricing'
     },

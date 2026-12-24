@@ -25,14 +25,14 @@ export const Head = () => {
     '@type': 'Offer',
     sku: plan.id,
     name: `${plan.name} · ${plan.reqsPerMonth} requests / month`,
-    price: plan.monthlyPrice.EUR.toFixed(2),
-    priceCurrency: 'EUR',
+    price: plan.monthlyPrice[OFFER_CURRENCY].toFixed(2),
+    priceCurrency: OFFER_CURRENCY,
     availability: 'https://schema.org/InStock',
     url: 'https://microlink.io/pricing',
     priceSpecification: {
       '@type': 'UnitPriceSpecification',
-      price: plan.monthlyPrice.EUR.toFixed(2),
-      priceCurrency: 'EUR',
+      price: plan.monthlyPrice[OFFER_CURRENCY].toFixed(2),
+      priceCurrency: OFFER_CURRENCY,
       billingIncrement: 1,
       unitCode: 'MON',
       referenceQuantity: {
