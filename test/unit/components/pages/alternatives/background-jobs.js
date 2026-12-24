@@ -152,8 +152,8 @@ describe('alternative pages say Microlink runs background jobs', () => {
 
     expect(copy.filter(text => DENIES_BACKGROUND_JOBS.test(text))).toEqual([])
     const competitorWins = [
-      page.HONESTY?.caption,
-      ...(page.HONESTY?.items ?? []).map(({ title }) => title)
+      page.HONESTY.caption,
+      ...page.HONESTY.items.map(({ title }) => title)
     ].map(plainText)
     expect(
       competitorWins.filter(text => CLAIMS_BACKGROUND_DELIVERY.test(text))
