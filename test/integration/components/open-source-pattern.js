@@ -70,9 +70,12 @@ describe('OpenSource pattern', () => {
     expect(Math.floor(OSS_NAMES.size / 10) * 10).toBeGreaterThanOrEqual(50)
   })
 
-  test.skipIf(!oss.dropped)('the committed repo list is not stale', () => {
-    expect(oss.dropped, `remove these from ${OSS_SNAPSHOT}`).toEqual([])
-  })
+  test.skipIf(!oss.dropped)(
+    'the committed repo list names only downloaded repos',
+    () => {
+      expect(oss.dropped, `remove these from ${OSS_SNAPSHOT}`).toEqual([])
+    }
+  )
 
   test.each(PAGES)('%s does not re-declare the pattern locally', page => {
     const source = read(page)

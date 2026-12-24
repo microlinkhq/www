@@ -48,9 +48,12 @@ describe('skills taxonomy is explicit', () => {
     expect(stale, `not listed in ${source}`).toEqual([])
   })
 
-  test.skipIf(!dropped)('the committed skill list is not stale', () => {
-    expect(dropped, `remove these from ${SKILLS_SNAPSHOT}`).toEqual([])
-  })
+  test.skipIf(!dropped)(
+    'the committed skill list names only downloaded skills',
+    () => {
+      expect(dropped, `remove these from ${SKILLS_SNAPSHOT}`).toEqual([])
+    }
+  )
 
   test('every assignment points at a real category', () => {
     const unknown = Object.entries(SKILL_CATEGORY)
