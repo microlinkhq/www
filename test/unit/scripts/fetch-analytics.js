@@ -3,7 +3,8 @@ import { expect, describe, it, vi } from 'vitest'
 import fetchAnalytics, {
   roundPretty,
   parseCdnEdges,
-  collectAnalytics
+  collectAnalytics,
+  sumCompleteDays
 } from '../../../scripts/fetch-data/providers/fetch-analytics'
 
 describe('roundPretty', () => {
@@ -42,8 +43,52 @@ describe('roundPretty', () => {
   })
 })
 
+const dayKey = offset =>
+  new Date(Date.UTC(2026, 11, 24 - offset)).toISOString().slice(0, 10)
+
+const daysOf = (count, reqsFor) =>
+  Object.fromEntries(
+    Array.from({ length: count }, (_, offset) => [
+      dayKey(offset),
+      { reqs: reqsFor(offset) }
+    ])
+  )
+
+describe('sumCompleteDays', () => {
+  it('adds the 30 days before today, leaving today out', () => {
+    const byDay = daysOf(40, offset => (offset === 0 ? 1e9 : offset))
+    const expected = Array.from({ length: 30 }, (_, i) => i + 1).reduce(
+      (a, b) => a + b
+    )
+    expect(sumCompleteDays(byDay, '2026-12-24')).toBe(expected)
+  })
+
+  it('does not depend on the order the API lists days in', () => {
+    const byDay = daysOf(31, () => 2)
+    const reversed = Object.fromEntries(Object.entries(byDay).reverse())
+    expect(sumCompleteDays(reversed, '2026-12-24')).toBe(60)
+  })
+
+  it('throws instead of reaching past 30 days when one is missing', () => {
+    const byDay = daysOf(40, () => 1)
+    delete byDay[dayKey(5)]
+    expect(() => sumCompleteDays(byDay, '2026-12-24')).toThrow(
+      'ANALYTICS_DAYS_MISSING'
+    )
+  })
+
+  it('throws when fewer than 30 complete days are available', () => {
+    expect(() =>
+      sumCompleteDays(
+        daysOf(30, () => 1),
+        '2026-12-24'
+      )
+    ).toThrow('ANALYTICS_DAYS_MISSING')
+  })
+})
+
 describe('collectAnalytics', () => {
-  it('formats the raw request count, ignoring the api pretty string', async () => {
+  it('counts requests over the last 30 complete days, keeping the month fields', async () => {
     const fetchMock = vi
       .spyOn(globalThis, 'fetch')
       .mockImplementation(async url => {
@@ -54,20 +99,17 @@ describe('collectAnalytics', () => {
           json: async () => ({
             byMonth: {
               current: { reqs: 1 },
-              previous: {
-                reqs: 145159956,
-                reqs_pretty: '999M',
-                bytes: 5
-              }
-            }
+              previous: { reqs: 1, reqs_pretty: '999M', bytes: 5 }
+            },
+            byDay: daysOf(31, offset => (offset === 0 ? 1e9 : 7456230))
           })
         }
       })
     try {
-      const [row] = await collectAnalytics()
+      const [row] = await collectAnalytics(new Date('2026-12-24T10:00:00Z'))
       expect(row).toMatchObject({
-        reqs: 145159956,
-        reqs_pretty: '140M',
+        reqs: 223686900,
+        reqs_pretty: '220M',
         bytes: 5,
         cdn_edges: 337
       })
@@ -105,5 +147,26 @@ describe('parseCdnEdges', () => {
     expect(() => parseCdnEdges('<p>no network data here</p>')).toThrow(
       'CDN_EDGES_NOT_FOUND'
     )
+  })
+})
+
+describe('a response without a previous month', () => {
+  it('fails the fetch instead of saving a row with no bytes', async () => {
+    const fetchMock = vi
+      .spyOn(globalThis, 'fetch')
+      .mockImplementation(async () => ({
+        text: async () => '337 cities … 13,000 regions',
+        json: async () => ({
+          byMonth: { current: { reqs: 1 } },
+          byDay: daysOf(31, () => 2)
+        })
+      }))
+    try {
+      await expect(
+        collectAnalytics(new Date('2026-12-24T10:00:00Z'))
+      ).rejects.toThrow('ANALYTICS_MONTH_MISSING')
+    } finally {
+      fetchMock.mockRestore()
+    }
   })
 })

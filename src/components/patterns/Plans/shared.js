@@ -20,7 +20,9 @@ export const formatPrice = (prices, currencyCode) => {
   return value.toFixed(0)
 }
 
-export const PLAN_CARD_MAX_WIDTH = '380px'
+const PLAN_CARD_MAX_WIDTH = '380px'
+
+const PLAN_LIST_FONT_SIZE = [1, 1, '17px', '17px']
 
 export const PricingCard = styled(Flex)`
   ${theme({
@@ -30,17 +32,14 @@ export const PricingCard = styled(Flex)`
     px: [3, 3, 4, 4],
     py: [3, 3, 4, 4],
     flex: 1,
+    width: '100%',
     minWidth: 0,
     maxWidth: ['100%', '100%', PLAN_CARD_MAX_WIDTH, PLAN_CARD_MAX_WIDTH]
   })}
   border: solid 1px ${colors.gray4};
 `
 
-export const PaidPricingCard = styled(PricingCard)`
-  ${theme({ px: 3 })}
-`
-
-export const FeaturedPricingCard = styled(PaidPricingCard)`
+export const FeaturedPricingCard = styled(PricingCard)`
   border: 2px solid transparent;
   background: linear-gradient(${colors.white}, ${colors.white}) padding-box,
     ${gradient} border-box;
@@ -67,7 +66,7 @@ export const PlanCheck = ({ children }) => (
       icon={CheckIcon}
       size='16px'
     />
-    <Text as='span' css={theme({ fontSize: [1, 1, '17px', '17px'] })}>
+    <Text as='span' css={theme({ fontSize: PLAN_LIST_FONT_SIZE })}>
       {children}
     </Text>
   </Flex>
@@ -136,6 +135,18 @@ export const PlanName = ({ as, children }) => (
 
 export const PlanTagline = ({ children }) => (
   <Text css={theme({ pt: 2, fontSize: [1, 1, 2, 2], color: 'black70' })}>
+    {children}
+  </Text>
+)
+
+export const PlanListLead = ({ children }) => (
+  <Text
+    css={theme({
+      pt: [3, 3, 4, 4],
+      fontSize: PLAN_LIST_FONT_SIZE,
+      color: 'black60'
+    })}
+  >
     {children}
   </Text>
 )

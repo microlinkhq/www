@@ -13,29 +13,27 @@ export const useDashboardHref = ({
   requests
 } = {}) => {
   const { pathname } = useLocation()
-  const [href, setHref] = useState(() =>
-    dashboardUrl(dashboardPath, { cta, product, redirect, requests, pathname })
-  )
+  const [visit, setVisit] = useState()
 
   useEffect(() => {
-    const updateHref = () =>
-      setHref(
-        dashboardUrl(dashboardPath, {
-          cta,
-          product,
-          redirect,
-          requests,
-          pathname,
-          signupPage: pathname,
-          attribution: getAttribution(),
-          search: window.location.search
-        })
-      )
-    updateHref()
-    return onAttributionChange(updateHref)
-  }, [dashboardPath, cta, product, redirect, requests, pathname])
+    const readVisit = () =>
+      setVisit({
+        attribution: getAttribution(),
+        search: window.location.search
+      })
+    readVisit()
+    return onAttributionChange(readVisit)
+  }, [pathname])
 
-  return href
+  return dashboardUrl(dashboardPath, {
+    cta,
+    product,
+    redirect,
+    requests,
+    pathname,
+    signupPage: visit && pathname,
+    ...visit
+  })
 }
 
 export const useSignupHref = options =>

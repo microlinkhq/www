@@ -67,7 +67,7 @@ const PlansFooter = ({ footer }) => {
         >
           <Stat value={formatCompactNumber(totalStars)}>GitHub stars</Stat>
           <Separator />
-          <Stat value={`${reqsPretty}+`}>requests last month</Stat>
+          <Stat value={`${reqsPretty}+`}>requests in the last 30 days</Stat>
           <Separator />
           <Stat value={`${UPTIME_SLA}%`}>SLA on paid plans</Stat>
         </Flex>

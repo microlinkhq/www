@@ -9,6 +9,7 @@ import {
   PlanAction,
   PlanCheck,
   PlanCheckList,
+  PlanListLead,
   PlanName,
   PlanTagline,
   PricingCard,
@@ -18,9 +19,11 @@ import {
 const EnterprisePlanCard = ({ nameAs }) => (
   <PricingCard id={planCardId('enterprise')}>
     <PlanName as={nameAs}>Business & Enterprise</PlanName>
-    <PlanTagline>Bought the way companies buy.</PlanTagline>
-    <PlanCheckList css={theme({ pt: [3, 3, 4, 4] })}>
-      <PlanCheck>Everything in paid plans, plus:</PlanCheck>
+    <PlanTagline>
+      Contracts, invoicing and dedicated infrastructure.
+    </PlanTagline>
+    <PlanListLead>Everything in paid plans, plus:</PlanListLead>
+    <PlanCheckList>
       <PlanCheck>
         <Link href='/enterprise#what-business-includes'>
           Card or invoice, PO number, net 30
