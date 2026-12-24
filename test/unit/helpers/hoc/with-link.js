@@ -20,6 +20,7 @@ let observers
 class FakeIntersectionObserver {
   constructor (onChange) {
     this.onChange = onChange
+    this.records = []
     observers.push(this)
   }
 
@@ -29,6 +30,23 @@ class FakeIntersectionObserver {
 
   disconnect () {
     this.node = undefined
+  }
+
+  queue (entry) {
+    this.records.push(entry)
+  }
+
+  takeRecords () {
+    return this.records.splice(0)
+  }
+
+  notify () {
+    if (this.records.length > 0) this.onChange(this.takeRecords())
+  }
+
+  intersect () {
+    this.queue({ isIntersecting: true })
+    this.notify()
   }
 }
 
@@ -49,6 +67,9 @@ const mountLink = () =>
     }
   })
 
+const classNameOf = link =>
+  link.all(node => node.nodeName === 'A')[0].attributes.class
+
 beforeEach(() => {
   observers = []
   vi.stubGlobal('IntersectionObserver', FakeIntersectionObserver)
@@ -67,13 +88,20 @@ test('a link stops watching its section once it leaves the page', async () => {
 
 test('a link that stops watching no longer counts as in view', async () => {
   const link = await mountLink()
-  const className = () =>
-    link.all(node => node.nodeName === 'A')[0].attributes.class
-
-  await act(async () => observers[0].onChange([{ isIntersecting: true }]))
-  expect(className()).toBe('active')
+  await act(async () => observers[0].intersect())
+  expect(classNameOf(link)).toBe('active')
 
   await link.rerender(pricingLink())
-  expect(className()).toBeUndefined()
+  expect(classNameOf(link)).toBeUndefined()
+  await link.unmount()
+})
+
+test('an intersection still queued when a link stops watching is dropped', async () => {
+  const link = await mountLink()
+  observers[0].queue({ isIntersecting: true })
+
+  await link.rerender(pricingLink())
+  await act(async () => observers[0].notify())
+  expect(classNameOf(link)).toBeUndefined()
   await link.unmount()
 })

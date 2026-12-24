@@ -86,6 +86,7 @@ const onView = (node, fn, opts) => {
   )
   observer.observe(node)
   return () => {
+    observer.takeRecords()
     observer.disconnect()
     fn(false)
   }
