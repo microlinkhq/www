@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { ServerStyleSheet } from 'styled-components'
+import { runInNewContext } from 'node:vm'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
 import { ProviderEmbed } from '../../../../../src/components/patterns/ProviderEmbed'
@@ -389,12 +390,12 @@ describe('ProviderEmbed document', () => {
       addEventListener: (type, listener) =>
         type === 'DOMContentLoaded' && listener()
     }
-    // eslint-disable-next-line no-new-func
-    new Function('document', 'parent', 'setTimeout', source)(
+    runInNewContext(source, {
       document,
-      { postMessage: message => posted.push(message.height) },
-      () => {}
-    )
+      parent: { postMessage: message => posted.push(message.height) },
+      setTimeout: () => {},
+      URL
+    })
     return { posted, added }
   }
 
@@ -481,7 +482,16 @@ describe('ProviderEmbed document', () => {
     expect(added).toEqual([])
   })
 
-  test.each(['text/template', 'application/json', 'importmap'])(
+  test('does not add a module the markup runs, nomodule or not', () => {
+    const { added } = runDocument({
+      html: WIDGET,
+      scripts: [{ src: WIDGET_SCRIPT }],
+      present: [{ src: WIDGET_SCRIPT, type: 'Module', noModule: true }]
+    })
+    expect(added).toEqual([])
+  })
+
+  test.each(['text/template', 'application/json', 'importmap', ' module '])(
     'adds a script the markup only holds as %s',
     type => {
       const { added } = runDocument({
