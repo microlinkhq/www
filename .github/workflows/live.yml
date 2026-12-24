@@ -13,6 +13,7 @@ permissions:
 
 jobs:
   live:
+    if: github.event_name != 'pull_request' || (github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]')
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
@@ -33,3 +34,5 @@ jobs:
           MICROLINK_API_KEY: ${{ secrets.MICROLINK_API_KEY }}
       - name: Test
         run: pnpm test
+        env:
+          MICROLINK_API_KEY: ${{ secrets.MICROLINK_API_KEY }}

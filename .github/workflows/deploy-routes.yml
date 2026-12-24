@@ -26,6 +26,6 @@ jobs:
       - name: Install
         run: pnpm install --dangerously-allow-all-builds
       - name: Test the deployed routes
-        run: pnpm test:e2e test/e2e/agent-routes.js
+        run: test -n "$AGENT_ROUTES_URL" && pnpm test:e2e test/e2e/agent-routes.js
         env:
           AGENT_ROUTES_URL: ${{ github.event.deployment_status.environment_url }}
