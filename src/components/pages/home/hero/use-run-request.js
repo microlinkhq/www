@@ -1,5 +1,5 @@
 import heroDemoRequests from 'components/pages/home/hero-demo-requests'
-import { isRateLimited } from 'helpers/api-error'
+import { isQuotaRefusal } from 'helpers/api-error'
 import { useCallback } from 'react'
 import microlink from 'helpers/microlink'
 
@@ -130,7 +130,7 @@ export const useRunRequest = ({ reqId, setReq }) =>
         )
       } catch (err) {
         if (id !== reqId.current) return
-        if (err && (isRateLimited(err.statusCode) || isRateLimited(err.code))) {
+        if (isQuotaRefusal(err)) {
           setReq({ status: 'rate-limited', D: snapshot, apiUrl })
           return
         }

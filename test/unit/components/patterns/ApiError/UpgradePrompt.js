@@ -61,6 +61,7 @@ describe('UpgradePrompt', () => {
     expect(upgradeCodeFor({ code: 'ERATE', keyed: true })).toBeNull()
     expect(upgradeCodeFor({ code: 429, keyed: true })).toBeNull()
     expect(upgradeCodeFor({ statusCode: 429, keyed: true })).toBeNull()
+    expect(upgradeCodeFor({ statusCode: 429, code: 'ECONCURRENCY' })).toBeNull()
     expect(upgradeCodeFor({ statusCode: 'ERATE', keyed: true })).toBeNull()
     expect(upgradeCodeFor({ code: 'EPROXYNEEDED', keyed: true })).toBe(
       'EPROXYNEEDED'
