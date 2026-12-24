@@ -3,6 +3,7 @@ import { afterEach, expect, test, vi } from 'vitest'
 
 import { HtmlPane } from '../../../../../../src/components/pages/embed-url/tool/html-pane'
 import { mountInFakeDom } from '../../../../../utils/fake-dom'
+import { deferred } from '../../../../../utils/tool-page'
 
 vi.mock('helpers/gtag', () => ({ trackEvent: () => {} }))
 
@@ -57,4 +58,22 @@ test('a refused second copy drops the earlier confirmation', async () => {
   await copyWith(writeText)
   await page.click(page.byLabel(COPIED))
   expect(page.byLabel(COPIED)).toBeUndefined()
+})
+
+test('an older copy that fails late keeps the newer confirmation', async () => {
+  const first = deferred()
+  const writeText = vi
+    .fn()
+    .mockReturnValueOnce(first.promise)
+    .mockResolvedValue()
+  vi.stubGlobal('navigator', { clipboard: { writeText } })
+  page = await mountInFakeDom(<HtmlPane html='<b>Card</b>' provider='x' />)
+  const click = () =>
+    page.run(() => {
+      page.props(page.byLabel(COPY) ?? page.byLabel(COPIED)).onClick()
+    })
+  await click()
+  await click()
+  await page.run(async () => first.reject(new Error('denied')))
+  expect(page.byLabel(COPIED)).toBeDefined()
 })

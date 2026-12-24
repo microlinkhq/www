@@ -26,7 +26,13 @@ vi.mock('components/hook/use-query-state', () => ({
   useQueryState: () => [{}, () => {}]
 }))
 vi.mock('components/hook/use-clipboard', () => ({
-  useClipboard: () => [() => null, args => globalThis.__copy(args)]
+  useClipboard: () => [
+    () => null,
+    async args => {
+      const copied = await globalThis.__copy(args)
+      args.onSettled?.(copied)
+    }
+  ]
 }))
 vi.mock('helpers/gtag', () => ({
   trackEvent: (...args) => globalThis.__trackEvent(...args)

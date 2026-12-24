@@ -53,13 +53,13 @@ export const ResultActions = ({
     if (SavingIcon) markSaving()
   }
 
-  const copy = async () => {
+  const copy = () => {
     onCopy?.()
-    const isWritten = await toClipboard({
+    toClipboard({
       copy: fileUrl,
-      text: Tooltip.TEXT.COPIED('URL')
+      text: Tooltip.TEXT.COPIED('URL'),
+      onSettled: confirmsCopy ? markCopied : undefined
     })
-    if (confirmsCopy) markCopied(isWritten)
   }
 
   return (

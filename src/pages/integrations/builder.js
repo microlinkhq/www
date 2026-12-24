@@ -454,12 +454,12 @@ const CopyButton = styled(Box).attrs({ as: 'button', type: 'button' })`
 const PromptSection = () => {
   const [ClipboardComponent, toClipboard] = useClipboard()
   const [copied, markCopied] = useCopiedFlag()
-  const handleCopy = async () => {
-    const isWritten = await toClipboard({
+  const handleCopy = () => {
+    toClipboard({
       copy: AI_PROMPT,
-      text: 'Prompt copied to clipboard'
+      text: 'Prompt copied to clipboard',
+      onSettled: markCopied
     })
-    markCopied(isWritten)
   }
 
   return (

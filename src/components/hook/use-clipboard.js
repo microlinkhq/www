@@ -12,17 +12,19 @@ export const useClipboard = () => {
 
   useEffect(() => () => clearTimeout(timerRef.current), [])
 
-  const toClipboard = useCallback(async ({ copy, text }) => {
+  const toClipboard = useCallback(async ({ copy, text, onSettled }) => {
     const attempt = ++latestRef.current
     setIsCopied(false)
     const copied = await copyText(copy)
-    if (!copied || attempt !== latestRef.current) return copied
+    if (attempt !== latestRef.current) return
+
+    onSettled?.(copied)
+    if (!copied) return
 
     clearTimeout(timerRef.current)
     setText(text)
     setIsCopied(true)
     timerRef.current = setTimeout(() => setIsCopied(false), TOAST_MS)
-    return true
   }, [])
 
   const ClipboardComponent = useCallback(() => {

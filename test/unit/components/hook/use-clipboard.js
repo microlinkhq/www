@@ -22,12 +22,13 @@ const mount = async writeText => {
   page = await mountInFakeDom(<Probe />)
 }
 
+const start = (text, onSettled, value = 'https://example.com') =>
+  toClipboard({ copy: value, text, onSettled })
+
 const copy = async (text = TOAST) => {
-  let copied
-  await page.run(async () => {
-    copied = await toClipboard({ copy: 'https://example.com', text })
-  })
-  return copied
+  let outcome
+  await page.run(() => start(text, copied => (outcome = copied)))
+  return outcome
 }
 
 beforeEach(() => {
@@ -55,7 +56,7 @@ test('shows no toast while the browser still decides', async () => {
   await mount(() => permission.promise)
   let pending
   await page.run(() => {
-    pending = toClipboard({ copy: 'https://example.com', text: TOAST })
+    pending = start(TOAST)
   })
   expect(page.text()).not.toContain(TOAST)
   await page.run(async () => {
@@ -96,22 +97,23 @@ test('a second copy keeps its toast up for the full time', async () => {
   expect(page.text()).not.toContain('Second copied')
 })
 
-test('an older copy that finishes last leaves the newer attempt alone', async () => {
+test('an older copy that finishes last reports nothing', async () => {
   const first = deferred()
   const writeText = vi
     .fn()
     .mockReturnValueOnce(first.promise)
     .mockRejectedValueOnce(new Error('denied'))
   await mount(writeText)
+  const onSettled = vi.fn()
   let older
   await page.run(() => {
-    older = toClipboard({ copy: 'first', text: 'First copied' })
+    older = start('First copied', onSettled, 'first')
   })
   expect(await copy('Second copied')).toBe(false)
   await page.run(async () => {
     first.resolve()
     await older
   })
-  expect(await older).toBe(true)
+  expect(onSettled).not.toHaveBeenCalled()
   expect(page.text()).not.toContain('First copied')
 })

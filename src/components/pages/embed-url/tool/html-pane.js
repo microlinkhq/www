@@ -49,13 +49,13 @@ export const HtmlPane = ({ html, provider }) => {
   const [ClipboardComponent, toClipboard] = useClipboard()
   const [copied, markCopied] = useCopiedFlag()
 
-  const handleCopy = useCallback(async () => {
+  const handleCopy = useCallback(() => {
     trackEvent('embed copy', { provider })
-    const isWritten = await toClipboard({
+    toClipboard({
       copy: html,
-      text: Tooltip.TEXT.COPIED('HTML')
+      text: Tooltip.TEXT.COPIED('HTML'),
+      onSettled: markCopied
     })
-    markCopied(isWritten)
   }, [html, toClipboard, provider, markCopied])
 
   return (

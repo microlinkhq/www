@@ -773,11 +773,10 @@ const MarkdownHistory = ({
   const [downloadedId, setDownloadedId] = useState(null)
 
   const handleCopy = useCallback(
-    async (e, entry) => {
+    (e, entry) => {
       e.stopPropagation()
       if (disabled) return
-      const isWritten = await onCopy(entry)
-      markCopied(isWritten && entry.id)
+      onCopy(entry, isWritten => markCopied(isWritten && entry.id))
     },
     [disabled, onCopy, markCopied]
   )
@@ -928,12 +927,12 @@ const MarkdownPreviewDisplay = ({
 
   const handleCopy = useCallback(() => {
     trackEvent('markdown copy')
-    ensureSavedThen(async text => {
-      const isWritten = await toClipboard({
+    ensureSavedThen(text => {
+      toClipboard({
         copy: text || '',
-        text: Tooltip.TEXT.COPIED('Markdown')
+        text: Tooltip.TEXT.COPIED('Markdown'),
+        onSettled: markCopied
       })
-      markCopied(isWritten)
     })
   }, [ensureSavedThen, toClipboard, markCopied])
 
@@ -1291,11 +1290,13 @@ const MarkdownTool = () => {
   const [HistoryClipboard, historyToClipboard] = useClipboard()
 
   const handleHistoryCopy = useCallback(
-    entry =>
+    (entry, onSettled) => {
       historyToClipboard({
         copy: entry.markdown || '',
-        text: Tooltip.TEXT.COPIED('Markdown')
-      }),
+        text: Tooltip.TEXT.COPIED('Markdown'),
+        onSettled
+      })
+    },
     [historyToClipboard]
   )
 
