@@ -14,6 +14,10 @@ const pluginEntry = require.resolve('gatsby-source-filesystem/gatsby-node.js')
 const chokidarEntry = resolveFrom(pluginEntry, 'chokidar')
 const anymatchModule = require(resolveFrom(chokidarEntry, 'anymatch'))
 const anymatch = anymatchModule.default || anymatchModule
+const { ANYMATCH_OPTS } = require(resolveFrom(
+  pluginEntry,
+  'chokidar/lib/constants'
+))
 
 const CONFIG = path.join(ROOT, 'gatsby-config.js')
 
@@ -36,7 +40,7 @@ const sourcesFor = (file, sources = filesystemSources) =>
 
 const sourcing = (file, sources) =>
   sourcesFor(file, sources).filter(
-    ({ options }) => !anymatch(options.ignore || [], file)
+    ({ options }) => !anymatch(options.ignore || [], file, ANYMATCH_OPTS)
   )
 
 const isSourced = (file, sources) => sourcing(file, sources).length > 0
@@ -54,19 +58,33 @@ describe('gatsby-config filesystem sources', () => {
     )
   })
 
-  test('a checkout under a dot folder ignores the skills folders too', () => {
-    const root = path.join(path.parse(ROOT).root, 'repo/.claude/worktrees/www')
-    const sources = filesystemSourcesAt(root)
+  test.each(['repo/.claude/worktrees/www', 'repo (old)/www'])(
+    'a checkout at %s ignores the skills folders too',
+    folder => {
+      const root = path.join(path.parse(ROOT).root, folder)
+      const sources = filesystemSourcesAt(root)
 
-    expect(
-      isSourced(path.join(root, 'data/skills-repo/x/SKILL.md'), sources)
-    ).toBe(false)
-    expect(
-      sourcing(path.join(root, 'data/skills-content/x.md'), sources).map(
-        source => source.options.name
-      )
-    ).toEqual(['skills-content'])
-    expect(isSourced(path.join(root, 'data/oss.json'), sources)).toBe(true)
+      expect(
+        isSourced(path.join(root, 'data/skills-repo/x/SKILL.md'), sources)
+      ).toBe(false)
+      expect(
+        sourcing(path.join(root, 'data/skills-content/x.md'), sources).map(
+          source => source.options.name
+        )
+      ).toEqual(['skills-content'])
+      expect(isSourced(path.join(root, 'data/oss.json'), sources)).toBe(true)
+    }
+  )
+
+  test('the blog feed lists posts of the same date in slug order', () => {
+    const { plugins } = require(CONFIG)
+    const { options } = plugins.find(
+      plugin => plugin && plugin.resolve === 'gatsby-plugin-feed'
+    )
+
+    expect(options.feeds[0].query.replace(/\s+/g, ' ')).toContain(
+      'sort: [ { frontmatter: { date: DESC } } { fields: { slug: ASC } } ]'
+    )
   })
 
   test('the data/ files read through GraphQL stay sourced', () => {

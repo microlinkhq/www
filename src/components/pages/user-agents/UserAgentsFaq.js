@@ -152,7 +152,8 @@ export const getFaqQuestions = () => {
             </li>
           </Faq.List>
           <div>
-            A bot goes in the AI list when a source files it under AI.
+            A bot goes in the AI list when a source files it under AI, or when
+            its name includes an AI vendor or model such as Claude or Gemini.
             Duplicates are merged without regard to case, and a name in the AI
             list doesn't appear again under Crawler.
           </div>

@@ -118,6 +118,14 @@ describe('the script', () => {
     expect(post).toBe(`${frontmatter(`'${image}'`)}Body\n`)
   })
 
+  it('keeps an empty frontmatter block', async () => {
+    const { image, post } = await migrate(
+      `---\n\n---\n![x](${origin}/450x300)\n`
+    )
+
+    expect(post).toBe(`---\n\n---\n![x](${image})\n`)
+  })
+
   it('leaves the frontmatter as it was when only the body has images', async () => {
     const { image, post } = await migrate(
       `${frontmatter('/images/cover.png')}![x](${origin}/450x300)\n`

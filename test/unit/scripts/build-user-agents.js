@@ -1,9 +1,10 @@
-import { expect, describe, it, vi } from 'vitest'
+import { expect, describe, it, onTestFinished, vi } from 'vitest'
 
 import {
   buildUserAgents,
   parseWellKnownBots
 } from '../../../scripts/build-user-agents'
+import { WELL_KNOWN_AI_AGENTS } from '../../utils/well-known-ai-agents'
 
 const bot = ({ categories = ['tool'], patterns = [], samples = [] }) => ({
   id: 'bot',
@@ -91,27 +92,36 @@ describe('parseWellKnownBots', () => {
 
 describe('buildUserAgents', () => {
   it('moves AI agents that a source lists as crawlers into ai', async () => {
+    const vendorBots = WELL_KNOWN_AI_AGENTS.map(
+      name => `${name.toLowerCase()}-fixturebot`
+    )
     const crawlerAgents = [
       {
         instances: [
-          'Mozilla/5.0 (compatible; Google-Gemini-CLI/1.0)',
-          'cohere-training-data-crawler (+crawler@cohere.ai)',
-          'ExampleCrawler/1.0'
+          ...vendorBots.map(name => `${name}/1.0`),
+          'ExampleCrawler/1.0',
+          'The Knowledge AI'
         ]
-      }
+      },
+      { tags: ['ai-crawler'], instances: ['TaggedTrainer/1.0', '2tagged/1.0'] },
+      { tags: ['seo'], instances: ['SeoCrawler/1.0'] }
     ]
     vi.stubGlobal('fetch', async url => ({
       ok: false,
       text: async () =>
         JSON.stringify(url.includes('crawler-user-agents') ? crawlerAgents : [])
     }))
+    onTestFinished(() => vi.unstubAllGlobals())
 
     const { ai, crawler } = await buildUserAgents()
-    vi.unstubAllGlobals()
 
-    const agents = ['cohere-training-data-crawler', 'google-gemini-cli']
+    const agents = [...vendorBots, 'taggedtrainer']
     expect(ai).toEqual(expect.arrayContaining(agents))
-    expect(crawler).toContain('examplecrawler')
+    expect(crawler).toEqual(
+      expect.arrayContaining(['examplecrawler', 'seocrawler'])
+    )
     for (const agent of agents) expect(crawler).not.toContain(agent)
+    expect(ai).not.toContain('2tagged')
+    expect([...ai, ...crawler]).not.toContain('the')
   })
 })

@@ -65,10 +65,7 @@ module.exports = {
       options: {
         name: 'data',
         path: path.join(__dirname, 'data'),
-        ignore: [
-          path.join(__dirname, 'data/skills-repo/**'),
-          path.join(__dirname, 'data/skills-content/**')
-        ]
+        ignore: ['**/skills-repo/**', '**/skills-content/**']
       }
     },
     !isDev && {
@@ -193,7 +190,10 @@ module.exports = {
             {
               allMdx(
                 filter: { fields: { slug: { regex: "/^\\/blog\\//" } } }
-                sort: { frontmatter: { date: DESC } }
+                sort: [
+                  { frontmatter: { date: DESC } }
+                  { fields: { slug: ASC } }
+                ]
                 limit: 25
               ) {
                 nodes {

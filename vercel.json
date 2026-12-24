@@ -199,6 +199,22 @@
           "value": "*"
         },
         {
+          "key": "access-control-allow-methods",
+          "value": "GET"
+        },
+        {
+          "key": "access-control-allow-headers",
+          "value": "Content-Type, If-None-Match"
+        },
+        {
+          "key": "access-control-expose-headers",
+          "value": "ETag"
+        },
+        {
+          "key": "cache-control",
+          "value": "public, max-age=3600"
+        },
+        {
           "key": "cross-origin-resource-policy",
           "value": "cross-origin"
         }

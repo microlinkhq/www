@@ -162,11 +162,17 @@ describe('MCP server card (SEP-2127)', () => {
     ])
   })
 
-  test('is served with its media type and CORS', () => {
+  test('is served with its media type, CORS and caching', () => {
     const served = headersFor('/.well-known/mcp/server-card.json')
     expect(served['content-type']).toMatch(
       /^application\/mcp-server-card\+json/
     )
+    expect(served).toMatchObject({
+      'access-control-allow-methods': 'GET',
+      'access-control-allow-headers': 'Content-Type, If-None-Match',
+      'access-control-expose-headers': 'ETag',
+      'cache-control': 'public, max-age=3600'
+    })
     expect(served['access-control-allow-origin']).toBe('*')
     expect(served['cross-origin-resource-policy']).toBe('cross-origin')
   })

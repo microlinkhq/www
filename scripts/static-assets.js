@@ -292,9 +292,10 @@ const processFile = async filepath => {
     const newFrontmatter = frontmatterChanged
       ? replaceFrontmatterImage(frontmatter, data.image)
       : frontmatter
-    const finalContent = frontmatter
-      ? withFrontmatter(newFrontmatter, newContent)
-      : newContent
+    const finalContent =
+      frontmatter === undefined
+        ? newContent
+        : withFrontmatter(newFrontmatter, newContent)
     await writeFile(filepath, finalContent, 'utf-8')
     console.log(`✓ Updated ${filepath}`)
   } else if (externalCandidates > 0) {
