@@ -10,7 +10,7 @@ const gatsbyRequire = createRequire(
   fs.realpathSync(path.resolve('node_modules/gatsby/package.json'))
 )
 const siteRequire = createRequire(path.resolve('gatsby-ssr.js'))
-const { usePageDates } = siteRequire(
+const { usePageDates, withPageDates } = siteRequire(
   './src/components/elements/Meta/page-dates.js'
 )
 
@@ -87,4 +87,12 @@ test('Gatsby renders Head with the dates of its page context', () => {
   })
 
   expect(head.map(({ props }) => JSON.parse(props.content))).toEqual([dates])
+})
+
+test('the browser wraps Head with the same dates hook', () => {
+  const browser = evaluate(path.resolve('gatsby-browser.js'), request =>
+    request.endsWith('/page-dates') ? { withPageDates } : {}
+  )
+
+  expect(browser.wrapRootElement).toBe(withPageDates)
 })

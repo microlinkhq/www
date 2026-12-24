@@ -48,6 +48,14 @@ const browserFiles = () => {
 test('no browser code imports the git timestamp files', () => {
   const files = browserFiles()
 
-  expect(files).toContain('src/components/elements/Meta/Meta.js')
+  expect(files).toEqual(
+    expect.arrayContaining([
+      'gatsby-browser.js',
+      'src/pages/index.js',
+      'src/templates/index.js',
+      'src/content/terms.md',
+      'src/components/elements/Meta/Meta.js'
+    ])
+  )
   expect(files.filter(file => /data\/git-timestamps/.test(file))).toEqual([])
 })

@@ -65,6 +65,9 @@ describe('the dates of a page', () => {
     expect(datesIn(renderHead({ dates, publishedDate: OWN }))).toEqual(
       reported(OWN, MODIFIED)
     )
+    expect(datesIn(renderHead({ dates, modifiedDate: OWN }))).toEqual(
+      reported(PUBLISHED, OWN)
+    )
   })
 
   test('fall back to the last change without a first one', () => {

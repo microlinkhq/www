@@ -1,6 +1,8 @@
 import path from 'node:path'
 import fs from 'node:fs'
 import { createRequire } from 'node:module'
+import { EventEmitter } from 'node:events'
+import vm from 'node:vm'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
 const require = createRequire(import.meta.url)
@@ -16,6 +18,10 @@ const {
   onCreatePage,
   onCreateWebpackConfig
 } = require(path.join(process.cwd(), 'gatsby-node'))
+const { addPageDates } = require(path.join(
+  process.cwd(),
+  'src/helpers/git/date.js'
+))
 
 const BASE_CONFIG = {
   devtool: 'cheap-module-source-map',
@@ -284,9 +290,9 @@ describe('mdx pages are dated from frontmatter.modified before git', () => {
   })
 })
 
-describe('embed provider pages in develop', () => {
-  const developPages = pagePath => {
-    vi.stubEnv('NODE_ENV', 'development')
+describe('embed provider pages', () => {
+  const pagesIn = (environment, pagePath) => {
+    vi.stubEnv('NODE_ENV', environment)
     const pages = new Set([pagePath])
     onCreatePage({
       page: { path: pagePath },
@@ -298,6 +304,13 @@ describe('embed provider pages in develop', () => {
     vi.unstubAllEnvs()
     return [...pages]
   }
+
+  const developPages = pagePath => pagesIn('development', pagePath)
+
+  test('all ship in production', () => {
+    const pagePath = '/tools/embed-url/23hq/'
+    expect(pagesIn('production', pagePath)).toEqual([pagePath])
+  })
 
   test.each(['youtube', 'youtube-shorts', 'twitter-or-x', 'tiktok'])(
     'keeps the hand-written %s page',
@@ -350,31 +363,59 @@ describe('the date of a file node', () => {
 })
 
 describe('pages Gatsby creates from src/pages', () => {
-  const pagesAfter = page => {
-    const pages = new Map([[page.path, page]])
-    onCreatePage({
-      page,
-      actions: {
-        deletePage: ({ path }) => pages.delete(path),
-        createPage: created => pages.set(created.path, created)
-      }
+  const gatsbyWithStatusPageCopies = () => {
+    const pages = new Map()
+    const emitter = new EventEmitter()
+    const actions = {
+      createPage: page => ({ type: 'CREATE_PAGE', payload: page }),
+      deletePage: page => ({ type: 'DELETE_PAGE', payload: page })
+    }
+    const dispatch = action => {
+      const { path: pagePath } = action.payload
+      if (action.type === 'CREATE_PAGE') pages.set(pagePath, action.payload)
+      else pages.delete(pagePath)
+      emitter.emit(action.type, action)
+    }
+    const plugin = fs.readFileSync(
+      path.join(gatsbyDir, 'dist/internal-plugins/prod-404-500/gatsby-node.js'),
+      'utf8'
+    )
+    const gatsbyRequire = createRequire(
+      path.join(fs.realpathSync(gatsbyDir), 'package.json')
+    )
+    vm.compileFunction(plugin, ['exports', 'require'])({}, request => {
+      if (request === '../../redux') return { emitter, store: { dispatch } }
+      if (request === '../../redux/actions') return { actions }
+      return gatsbyRequire(request)
     })
-    return pages
+
+    return {
+      pages,
+      actions: {
+        createPage: page => dispatch(actions.createPage(page)),
+        deletePage: page => dispatch(actions.deletePage(page))
+      }
+    }
+  }
+
+  const pagesAfter = (page, hook = onCreatePage) => {
+    const gatsby = gatsbyWithStatusPageCopies()
+    gatsby.actions.createPage(page)
+    hook({ page, actions: gatsby.actions })
+    return gatsby.pages
+  }
+
+  const DATES = {
+    publishedDate: expect.stringMatching(/Z$/),
+    modifiedDate: expect.stringMatching(/Z$/)
   }
 
   test('get their own dates next to the context they had', () => {
     const page = { path: '/pricing', component: 'c', context: { id: 1 } }
-    const dated = pagesAfter(page).get('/pricing')
 
-    expect(dated).toEqual({
+    expect(pagesAfter(page).get('/pricing')).toEqual({
       ...page,
-      context: {
-        id: 1,
-        dates: {
-          publishedDate: expect.stringMatching(/Z$/),
-          modifiedDate: expect.stringMatching(/Z$/)
-        }
-      }
+      context: { id: 1, dates: DATES }
     })
   })
 
@@ -383,10 +424,27 @@ describe('pages Gatsby creates from src/pages', () => {
     expect(pagesAfter(page).get('/dev-404-page')).toBe(page)
   })
 
-  test('the 404.html served for any unknown URL has no dates', () => {
-    const pages = pagesAfter({ path: '/404', component: 'c', context: {} })
+  test.each(['/404', '/404/'])(
+    'the 404.html served for any unknown URL has no dates, from %s',
+    pagePath => {
+      const pages = pagesAfter({ path: pagePath, component: 'c', context: {} })
 
-    expect(pages.get('/404').context.dates).toBeDefined()
-    expect(pages.get('/404.html').context).toEqual({})
-  })
+      expect(pages.get(pagePath).context).toEqual({ dates: DATES })
+      expect(pages.get('/404.html').context).toEqual({})
+    }
+  )
+
+  test.each(['/500', '/500/'])(
+    'the 500.html served for any failing URL has no dates, from %s',
+    pagePath => {
+      const dates = { modifiedDate: '2026-03-04T00:00:00.000Z' }
+      const pages = pagesAfter(
+        { path: pagePath, component: 'c', context: {} },
+        options => addPageDates({ ...options, datesOf: () => dates })
+      )
+
+      expect(pages.get(pagePath).context).toEqual({ dates })
+      expect(pages.get('/500.html').context).toEqual({})
+    }
+  )
 })

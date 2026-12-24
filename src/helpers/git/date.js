@@ -6,8 +6,7 @@ const require = createRequire(import.meta.url)
 const createdTimestamps = require('../../../data/git-timestamps-created.json')
 const modifiedTimestamps = require('../../../data/git-timestamps-modified.json')
 
-const NOT_FOUND_PATH = '/404'
-const NOT_FOUND_COPY_PATH = '/404.html'
+const STATUS_PAGE_PATH = /^\/(404|500)\/?$/
 
 const normalizePathname = pathname =>
   pathname === '/' ? pathname : pathname.replace(/\/+$/, '')
@@ -51,14 +50,13 @@ export const getPageDates = createPageDates({
   modified: modifiedTimestamps
 })
 
-export const addPageDates = ({ page, actions }) => {
-  const dates = getPageDates(page.path)
+export const addPageDates = ({ page, actions, datesOf = getPageDates }) => {
+  const dates = datesOf(page.path)
   if (!dates) return
 
   actions.deletePage(page)
   actions.createPage({ ...page, context: { ...page.context, dates } })
 
-  if (normalizePathname(page.path) === NOT_FOUND_PATH) {
-    actions.createPage({ ...page, path: NOT_FOUND_COPY_PATH })
-  }
+  const status = STATUS_PAGE_PATH.exec(page.path)?.[1]
+  if (status) actions.createPage({ ...page, path: `/${status}.html` })
 }
