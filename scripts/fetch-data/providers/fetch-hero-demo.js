@@ -171,6 +171,5 @@ module.exports = fetchHeroDemo
 module.exports.after = ['fetch-formats.js']
 module.exports.dist = DIST
 module.exports.toEntry = toEntry
-module.exports.concurrencyFor = concurrencyFor
 module.exports.snapshotKeys = snapshotKeys
 module.exports.createFetchClient = createFetchClient

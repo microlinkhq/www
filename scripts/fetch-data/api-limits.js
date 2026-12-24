@@ -32,7 +32,6 @@ const retryRateLimited = async (request, { wait = sleep } = {}) => {
 }
 
 module.exports = {
-  KEYLESS_CONCURRENCY,
   MAX_RATE_LIMIT_RETRIES,
   MAX_RETRY_AFTER_SECONDS,
   MIN_PAID_CONCURRENCY,
