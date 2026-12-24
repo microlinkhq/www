@@ -10,7 +10,10 @@ import {
   PLANS,
   pricePerThousand
 } from '../../../../../src/helpers/pro-plans'
-import { FREE_PLAN_REQUESTS_PER_DAY } from '../../../../../src/helpers/free-tier'
+import {
+  FREE_PLAN_CONCURRENT_REQUESTS,
+  FREE_PLAN_REQUESTS_PER_DAY
+} from '../../../../../src/helpers/free-tier'
 import { mountInFakeDom } from '../../../../utils/fake-dom'
 import { headingsOf } from '../../../../utils/headings'
 import { renderMarkup, textOf } from '../../../../utils/render-markup'
@@ -84,7 +87,7 @@ describe.each([
     expect(text).toContain('2,000 requests / month')
     expect(text).toContain(`${symbol}9.50 per 1,000 requests`)
     expect(requestsOf(buyHrefOf(card))).toBe('2000')
-    expect(card).toContain('aria-label="Buy Hobby"')
+    expect(textOf(card)).toContain('Get Hobby')
   })
 })
 
@@ -116,7 +119,7 @@ describe('the slider', () => {
       await page.type(slider, String(index))
 
       expect(page.text()).toContain(
-        `${plan.name}For production workloads.$${plan.monthlyPrice.USD}/month`
+        `${plan.name}Everything you need to run Microlink in production.$${plan.monthlyPrice.USD}/month`
       )
       expect(page.text()).toContain(`${plan.reqsPerMonth} requests / month`)
       expect(page.text()).toContain(
@@ -125,7 +128,7 @@ describe('the slider', () => {
       expect(requestsOf(buy.attributes.href)).toBe(
         String(plan.reqsPerMonthTotal)
       )
-      expect(buy.attributes['aria-label']).toBe(`Buy ${plan.name}`)
+      expect(buy.textContent).toBe(`Get ${plan.name}`)
       await page.unmount()
     }
   )
@@ -263,13 +266,17 @@ describe('the slider styles', () => {
 
 test('the paid card lists what every plan on the slider includes', () => {
   const text = textOf(cardOf(renderPlans(), 'paid'))
-  expect(text).toContain('Everything in Free')
-  expect(text).toContain('Automatic proxy resolution')
-  expect(text).toContain('Priority email support')
-  expect(text).toContain('90 second requests, not 30')
+  expect(text).toContain('Everything in Free, plus:')
   expect(text).toContain(
-    `No daily cap, the free key stops at ${FREE_PLAN_REQUESTS_PER_DAY} a day`
+    `A monthly volume, no ${FREE_PLAN_REQUESTS_PER_DAY} a day cap`
   )
+  expect(text).toContain(
+    `Unlimited concurrency, not ${FREE_PLAN_CONCURRENT_REQUESTS}`
+  )
+  expect(text).toContain('90 second requests, not 30')
+  expect(text).toMatch(/60 second functions ?, not 10/)
+  expect(text).toContain('99.9% uptime SLA')
+  expect(text).toContain('Priority email support')
   expect(text).toContain('Cancel anytime · No setup fees')
 })
 
@@ -316,4 +323,16 @@ describe('for a visitor in India', () => {
     expect(markup).not.toContain('Starter')
     expect(markup).not.toContain('>1K</span>')
   })
+})
+
+test('the paid card claims only what the free key lacks', () => {
+  const text = textOf(cardOf(renderPlans(), 'paid'))
+  for (const freeFeature of [
+    'Automatic proxy resolution',
+    'Configurable TTL',
+    'Custom HTTP headers',
+    'Custom cache key'
+  ]) {
+    expect(text).not.toContain(freeFeature)
+  }
 })

@@ -137,6 +137,18 @@ export const PlanTagline = ({ children }) => (
   </Text>
 )
 
+export const PlanListLead = ({ children }) => (
+  <Text
+    css={theme({
+      pt: [3, 3, 4, 4],
+      fontSize: [1, 1, '17px', '17px'],
+      color: 'black60'
+    })}
+  >
+    {children}
+  </Text>
+)
+
 export const PlanAction = ({ children }) => (
   <Flex
     css={theme({
