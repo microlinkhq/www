@@ -2,7 +2,7 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/v1/server-card.schema.json",
   "name": "io.microlink/mcp",
   "title": "Microlink",
-  "version": "2.23.2",
+  "version": "2.23.3",
   "description": "Screenshots, PDFs, Markdown, metadata and structured data from any public URL.",
   "websiteUrl": "https://microlink.io/docs/api/getting-started/mcp",
   "repository": {
