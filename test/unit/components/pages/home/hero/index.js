@@ -438,6 +438,7 @@ describe('writing a prompt', () => {
     expect(lastShared()).toEqual({ q: TYPED_PROMPT })
     live[0].succeed('live result')
     await until(() => page.text().includes('live result'))
+    expect(page.document.activeElement).not.toBe(editor())
   })
 
   test('editing drops the running request and brings back the last result', async () => {
@@ -504,6 +505,20 @@ describe('writing a prompt', () => {
 })
 
 describe('picking a product', () => {
+  test('typing after a pick reads the product from the words again', async () => {
+    await mountHero()
+    await pick('PDF')
+    await typeAndRun(TYPED_PROMPT)
+    expect(productChip().attributes['aria-label']).toContain('Screenshot')
+  })
+
+  test('a shared product decides what the field highlights', async () => {
+    await mountHero({ search: '?q=typed.example.com+pdf&product=screenshot' })
+    expect(page.all(node => 'data-prompt-action' in node.attributes)).toEqual(
+      []
+    )
+  })
+
   test('fills in its example URL and shows the start of the prompt', async () => {
     await mountHero()
     editor().scrollLeft = EDITOR_WIDTH
