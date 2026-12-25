@@ -18,9 +18,10 @@ import { comparisonRows, PLAN_NAMES } from './comparison-rows'
 import { LONGER_TIMEOUT_PLAN } from 'helpers/plan-timeouts'
 
 const PLAN_COLUMN_WIDTH = '18%'
-const PLAN_COLUMN_MIN_WIDTH = '128px'
 
 const PlansTable = styled(FeatureTable)`
+  ${theme({ minWidth: 0 })}
+
   @media (max-width: ${breakpoints[0]}) {
     tbody tr {
       display: grid;
@@ -39,11 +40,7 @@ const PlansTable = styled(FeatureTable)`
 `
 
 const PlanHeader = styled('th')`
-  ${theme({
-    textAlign: 'center',
-    width: PLAN_COLUMN_WIDTH,
-    minWidth: PLAN_COLUMN_MIN_WIDTH
-  })}
+  ${theme({ textAlign: 'center', width: PLAN_COLUMN_WIDTH })}
 `
 
 const Comparison = () => {

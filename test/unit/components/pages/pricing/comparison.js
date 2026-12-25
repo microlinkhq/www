@@ -18,6 +18,19 @@ describe('pricing comparison', () => {
       .slice(1)
       .map(cell => `<td${cell}`)
 
+  const tableClasses = html.match(/<table class="([^"]*)"/)[1].split(' ')
+  const tableRules = tableClasses
+    .flatMap(
+      name =>
+        css.match(new RegExp(`\\.${name}(?![\\w-])[^{}]*\\{[^}]*\\}`, 'g')) ??
+        []
+    )
+    .join('')
+  const phoneRules = css
+    .split('@media')
+    .filter(block => block.startsWith(' (max-width: 600px)'))
+    .join('')
+
   const marksOfRow = label =>
     cellsOfRow(label).map(cell => cell.match(/aria-label="(Yes|No)"/)?.[1])
 
@@ -47,6 +60,24 @@ describe('pricing comparison', () => {
       expect(styleOf(cell, css, 'background-color')).toBeUndefined()
       expect(styleOf(cell, css, 'color')).not.toBe(colors.secondary)
     }
+    expect(tableRules).not.toContain('background')
+    expect(tableRules).not.toContain(colors.secondary)
+  })
+
+  test('shrinks to its box, so the columns never scroll sideways', () => {
+    const table = html.match(/<table[^>]*>/)[0]
+    expect(styleOf(table, css, 'min-width')).toBe('0px')
+    for (const cell of html.match(/<th[ >][^>]*>?/g)) {
+      expect(styleOf(cell, css, 'min-width')).toBeUndefined()
+    }
+  })
+
+  test('stacks the four plans two per row on phones', () => {
+    expect(phoneRules).toContain(
+      'grid-template-columns:repeat(2, minmax(0, 1fr))'
+    )
+    expect(phoneRules).toMatch(/tbody th\{grid-column:1\s*\/\s*-1;/)
+    expect(phoneRules).toMatch(/ td\{text-align:center;/)
   })
 })
 
