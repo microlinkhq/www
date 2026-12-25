@@ -283,6 +283,11 @@ describe('auth.md', () => {
     for (const href of links) expectServed(href)
   })
 
+  test('sends MCP clients to the hosted server', () => {
+    expect(authMd).toContain(`| Hosted MCP server | \`${MCP_SERVER_URL}\` |`)
+    expect(authMd).toContain(`connect \`${MCP_SERVER_URL}\``)
+  })
+
   test('quotes the quotas from helpers/free-tier', () => {
     expect(authMd).toContain(
       `| Anonymous | \`https://api.microlink.io\` | ${KEYLESS_REQUESTS_PER_DAY} requests per day |`
