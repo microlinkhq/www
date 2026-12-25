@@ -50,16 +50,14 @@ const toSection = block => {
 }
 
 const toDocument = ({ pathname, title, description = '', markdown }) => {
-  const sections = toPlainText(markdown)
-    .split(HEADING_START)
-    .map(toSection)
-    .filter(({ text }) => text)
+  const blocks = toPlainText(markdown).split(HEADING_START).map(toSection)
+  const sections = blocks.filter(({ text }) => text)
   return {
     pathname,
     title,
     description,
     sections,
-    headings: sections.map(({ heading }) => heading).join('\n'),
+    headings: blocks.map(({ heading }) => heading).join('\n'),
     text: sections.map(({ text }) => text).join('\n')
   }
 }

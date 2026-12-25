@@ -64,6 +64,21 @@ describe('searchMarkdown', () => {
     ])
   })
 
+  test('finds a page by a heading that only holds code or other headings', () => {
+    const page = {
+      pathname: '/docs/install',
+      title: 'Setup',
+      markdown:
+        '# Setup\n\nIntro.\n\n## Homebrew\n\n```bash\nbrew install x\n```\n\n## Platforms\n\n### Linux\n\nUse apt.\n'
+    }
+    const setup = loadSearchIndex(serializeSearchIndex([page]))
+    for (const query of ['homebrew', 'platforms']) {
+      expect(urls(searchMarkdown(setup, query)), query).toEqual([
+        'https://microlink.io/docs/install.md'
+      ])
+    }
+  })
+
   test('tolerates a typo', () => {
     expect(urls(search('screenshto'))).toEqual([
       'https://microlink.io/index.md'

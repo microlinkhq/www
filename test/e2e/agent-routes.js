@@ -183,6 +183,20 @@ describe(`agent routes on ${BASE_URL}`, () => {
   )
 
   test(
+    'search answers HEAD without a body',
+    async () => {
+      const response = await fetch(`${BASE_URL}/.well-known/search?q=pdf`, {
+        method: 'HEAD',
+        signal: AbortSignal.timeout(REQUEST_ABORT_TIMEOUT)
+      })
+      expect(response.status).toBe(200)
+      expect(response.headers.get('content-type')).toMatch(/^text\/markdown/)
+      expect(await response.text()).toBe('')
+    },
+    REQUEST_TIMEOUT
+  )
+
+  test(
     'search without a query is a 400, not an HTML page',
     async () => {
       const response = await request('/.well-known/search', ACCEPT_ANY)

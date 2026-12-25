@@ -6,8 +6,6 @@ const RETRY_AFTER_SECONDS = '60'
 
 const BASE_HEADERS = {
   'content-type': 'text/markdown; charset=utf-8',
-  'access-control-allow-origin': '*',
-  'cross-origin-resource-policy': 'cross-origin',
   'x-content-type-options': 'nosniff',
   'x-robots-tag': 'noindex'
 }

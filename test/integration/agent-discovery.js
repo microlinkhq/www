@@ -326,9 +326,15 @@ describe('search for agents', () => {
     const { destination } = rewrites.find(
       ({ source }) => source === '/.well-known/search'
     )
-    expect(fs.existsSync(path.join(ROOT, `${destination.slice(1)}.js`))).toBe(
+    expect(fs.existsSync(path.join(ROOT, `${destination.slice(1)}.mjs`))).toBe(
       true
     )
+  })
+
+  test('is readable from any origin', () => {
+    const served = headersFor('/.well-known/search')
+    expect(served['access-control-allow-origin']).toBe('*')
+    expect(served['cross-origin-resource-policy']).toBe('cross-origin')
   })
 
   test('declares no functions, which fail the storybook project that shares vercel.json', () => {

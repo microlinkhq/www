@@ -15,13 +15,12 @@ const get = (search, readIndex = () => SERIALIZED) =>
 afterEach(() => vi.restoreAllMocks())
 
 describe('site search handler', () => {
-  test('answers a query with cacheable markdown any origin can read', async () => {
+  test('answers a query with cacheable markdown', async () => {
     const response = get('?q=url%20to%20pdf')
     expect(response.status).toBe(200)
     expect(response.headers.get('content-type')).toBe(
       'text/markdown; charset=utf-8'
     )
-    expect(response.headers.get('access-control-allow-origin')).toBe('*')
     expect(response.headers.get('cache-control')).toMatch(/^public/)
     const body = await response.text()
     expect(body).toMatch(/^# Search results\n/)

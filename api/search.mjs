@@ -7,4 +7,8 @@ const readIndex = () =>
   readFileSync(path.join(process.cwd(), 'api', '_site-search.json'), 'utf8')
 
 export const GET = createSearchHandler(readIndex)
-export const HEAD = GET
+
+export const HEAD = request => {
+  const { status, headers } = GET(request)
+  return new Response(null, { status, headers })
+}

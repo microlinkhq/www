@@ -255,6 +255,19 @@
       ]
     },
     {
+      "source": "/.well-known/search",
+      "headers": [
+        {
+          "key": "access-control-allow-origin",
+          "value": "*"
+        },
+        {
+          "key": "cross-origin-resource-policy",
+          "value": "cross-origin"
+        }
+      ]
+    },
+    {
       "source": "/auth.md",
       "headers": [
         {
