@@ -1,10 +1,5 @@
 {
   "installCommand": "PUPPETEER_SKIP_DOWNLOAD=true NODE_ENV=development npm install --legacy-peer-deps",
-  "functions": {
-    "api/search.js": {
-      "includeFiles": "api/_site-search.json"
-    }
-  },
   "rewrites": [
     {
       "source": "/.well-known/agent-feedback.json",

@@ -318,15 +318,20 @@ describe('llms-full.txt', () => {
 })
 
 describe('search for agents', () => {
-  test('the well-known path reaches the search function and its index', () => {
-    const { rewrites, functions } = JSON.parse(
-      fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8')
-    )
+  const { rewrites, functions } = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8')
+  )
+
+  test('the well-known path reaches the search function', () => {
     const { destination } = rewrites.find(
       ({ source }) => source === '/.well-known/search'
     )
-    const file = `${destination.slice(1)}.js`
-    expect(fs.existsSync(path.join(ROOT, file))).toBe(true)
-    expect(functions[file].includeFiles).toBe('api/_site-search.json')
+    expect(fs.existsSync(path.join(ROOT, `${destination.slice(1)}.js`))).toBe(
+      true
+    )
+  })
+
+  test('declares no functions, which fail the storybook project that shares vercel.json', () => {
+    expect(functions).toBeUndefined()
   })
 })

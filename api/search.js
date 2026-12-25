@@ -3,7 +3,8 @@ import path from 'node:path'
 
 import { createSearchHandler } from '../src/helpers/site-search-handler.js'
 
-const INDEX_PATH = path.join(process.cwd(), 'api', '_site-search.json')
+const readIndex = () =>
+  readFileSync(path.join(process.cwd(), 'api', '_site-search.json'), 'utf8')
 
-export const GET = createSearchHandler(() => readFileSync(INDEX_PATH, 'utf8'))
+export const GET = createSearchHandler(readIndex)
 export const HEAD = GET
