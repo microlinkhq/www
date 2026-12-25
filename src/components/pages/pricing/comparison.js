@@ -20,7 +20,7 @@ import { LONGER_TIMEOUT_PLAN } from 'helpers/plan-timeouts'
 const PLAN_COLUMN_WIDTH = '18%'
 
 const PlansTable = styled(FeatureTable)`
-  ${theme({ minWidth: 0 })}
+  ${theme({ minWidth: 0, fontVariantNumeric: 'tabular-nums' })}
 
   @media (max-width: ${breakpoints[0]}) {
     tbody tr {

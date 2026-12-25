@@ -72,6 +72,11 @@ describe('pricing comparison', () => {
     }
   })
 
+  test('lines up digits across the plan columns', () => {
+    const table = html.match(/<table[^>]*>/)[0]
+    expect(styleOf(table, css, 'font-variant-numeric')).toBe('tabular-nums')
+  })
+
   test('stacks the four plans two per row on phones', () => {
     expect(phoneRules).toContain(
       'grid-template-columns:repeat(2, minmax(0, 1fr))'
