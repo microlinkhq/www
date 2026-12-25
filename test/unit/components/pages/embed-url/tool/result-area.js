@@ -63,7 +63,7 @@ const mountResult = async data => {
 test('copies the height the preview measured', async () => {
   const { measure, copiedHeight } = await mountResult(embedOf('A post'))
   expect(await copiedHeight()).toBe('480')
-  await measure(731)
+  await measure(730.4)
   expect(await copiedHeight()).toBe('731')
 })
 
