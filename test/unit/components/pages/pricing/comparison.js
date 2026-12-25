@@ -3,7 +3,7 @@ import { describe, expect, test } from 'vitest'
 
 import Comparison from '../../../../../src/components/pages/pricing/comparison'
 import { CurrencyContext } from '../../../../../src/components/hook/use-currency'
-import { colors } from '../../../../../src/theme'
+import { breakpoints, colors } from '../../../../../src/theme'
 import { renderStyles, styleOf } from '../../../../utils/render-styles'
 
 const PLAN_NAMES = ['Free', 'Paid', 'Business', 'Enterprise']
@@ -28,7 +28,7 @@ describe('pricing comparison', () => {
     .join('')
   const phoneRules = css
     .split('@media')
-    .filter(block => block.startsWith(' (max-width: 600px)'))
+    .filter(block => block.startsWith(` (max-width: ${breakpoints[0]})`))
     .join('')
 
   const marksOfRow = label =>
