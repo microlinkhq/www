@@ -10,7 +10,7 @@ export const CONTENT = {
   hero: {
     title: 'Turn any website into JSON with CSS selector rules',
     intro:
-      'Microlink is an API that extracts structured data from web pages, including sites that build their content with JavaScript. Send a URL and one CSS selector per field to the [Scraping API](/features/scraping), and get typed JSON back. Every request costs the same, browser and proxy included.',
+      'Extract structured data from web pages with Microlink, including sites that build their content with JavaScript. Send a URL and one CSS selector per field to the [Scraping API](/features/scraping), and get typed JSON back. Every request costs the same, browser and proxy included.',
     cta: { label: 'Start with the Scraping API', href: '/features/scraping' }
   },
   problem: {
