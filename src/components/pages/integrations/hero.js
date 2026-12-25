@@ -44,8 +44,9 @@ export const Hero = () => (
       forwardedAs='h2'
       css={theme({ pt: [2, 2, 3, 3], maxWidth: layout.normal })}
     >
-      The MCP connector for Claude, ChatGPT and any AI agent. Any URL, returned
-      as Markdown, screenshots, PDFs or data.
+      Microlink is the MCP connector that gives Claude, ChatGPT and any AI agent
+      access to live web pages. Any public URL, returned as Markdown,
+      screenshots, PDFs or data.
     </Caption>
     <HeroBackdrop css={theme({ mt: [4, 4, 4, 4] })}>
       <ConnectCard />

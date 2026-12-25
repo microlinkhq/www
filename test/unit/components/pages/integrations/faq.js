@@ -3,6 +3,7 @@ import { describe, expect, test } from 'vitest'
 
 import { FAQ_ITEMS } from '../../../../../src/components/pages/integrations/faq'
 import { AGENT_CLIENTS } from '../../../../../src/helpers/agent-clients'
+import { MCP_SERVER_URL } from '../../../../../src/helpers/agent-setup'
 import { copyFor } from '../../../../../src/helpers/integrations-manifest'
 import { renderMarkup, textOf } from '../../../../utils/render-markup'
 
@@ -11,6 +12,9 @@ const CLIENT_LABELS = AGENT_CLIENTS.map(({ label }) => label)
 const CANNOT_ADD_ITSELF = 'You cannot add a connector to yourself.'
 
 const itemFor = question => FAQ_ITEMS.find(item => item.question === question)
+
+const proseOf = markup =>
+  markup.replaceAll('</div><div>', ' ').replace(/<[^>]+>/g, '')
 
 const supportedClients = itemFor('Which AI clients are supported?')
 const setupPrompt = itemFor('How does the setup prompt work?')
@@ -26,6 +30,14 @@ const clientLinkLabels = markup =>
   ].map(([, body]) => body.replace(/<[^>]+>/g, '').trim())
 
 describe('integrations FAQ', () => {
+  test('answers how to give an agent access to the web, naming the hosted server', () => {
+    const { text, answer } = itemFor(
+      'How can I give an AI agent access to live web pages?'
+    )
+    expect(text).toContain(`Add ${MCP_SERVER_URL} to Claude, ChatGPT`)
+    expect(proseOf(renderMarkup(<>{answer}</>))).toBe(text)
+  })
+
   test('the MCP answer links the AI agents use case', () => {
     const { answer } = itemFor('What is Microlink MCP?')
     expect(renderMarkup(<>{answer}</>)).toContain(

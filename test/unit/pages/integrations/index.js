@@ -79,7 +79,7 @@ const heroRules = (needle, tagName) => {
 }
 
 const heroTitleRules = () => heroRules('Connect your agent', 'h1')
-const heroLineRules = () => heroRules('>The MCP connector', 'h2')
+const heroLineRules = () => heroRules('>Microlink is the MCP connector', 'h2')
 
 const visibleText = markup =>
   markup
