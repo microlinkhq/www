@@ -32,7 +32,7 @@ export const comparisonRows = entryPlan => [
     label: 'Monthly quota',
     values: [
       'Daily only',
-      `${entryPlan.reqsPerMonthPretty} – ${TOP_PLAN.reqsPerMonthPretty} req/month`,
+      `${entryPlan.reqsPerMonthPretty}\u00a0–\u00a0${TOP_PLAN.reqsPerMonthPretty} req/month`,
       'Aligned to your usage',
       'Custom'
     ]
