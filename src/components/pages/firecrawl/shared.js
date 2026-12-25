@@ -15,7 +15,8 @@ import { CACHE_TTL_MAX } from 'helpers/plan-timeouts'
 
 const COMPETITOR_PRICE = 99
 const COMPETITOR_CREDITS = 100000
-const GROWTH_PRICE = 399
+const TOP_UP_PRICE = 5
+const TOP_UP_CREDITS = 3500
 const COMPETITOR_CONCURRENCY = 25
 const COMPETITOR_FREE_CREDITS = 1000
 const LLM_FORMAT_SURCHARGE = 4
@@ -52,11 +53,16 @@ const PLAIN_PLAN = planForVolume(COMPETITOR_CREDITS)
 const PLAIN_PLAN_PRICE = `$${PLAIN_PLAN.monthlyPrice.USD}`
 export const LLM_FORMAT_PLAN_CREDITS =
   PLAN.reqsPerMonthTotal * LLM_FORMAT_CREDITS
+const LLM_FORMAT_TOP_UPS = Math.ceil(
+  (LLM_FORMAT_PLAN_CREDITS - COMPETITOR_CREDITS) / TOP_UP_CREDITS
+)
+const LLM_FORMAT_COMPETITOR_PRICE =
+  COMPETITOR_PRICE + LLM_FORMAT_TOP_UPS * TOP_UP_PRICE
 const FREE_REQUESTS_PER_MONTH = formatNumber(
   FREE_PLAN_REQUESTS_PER_DAY * DAYS_PER_MONTH
 )
 
-export const DIRECT_ANSWER = `Microlink is a Firecrawl alternative for long PDFs and structured data: one request per URL, at one flat price, proxy included. Firecrawl adds 1 credit per PDF page and ${LLM_FORMAT_SURCHARGE} per JSON page, and it is the better pick for crawling whole sites or plain pages at\u00a0volume.`
+export const DIRECT_ANSWER = `Microlink is a Firecrawl alternative for long PDFs and structured data: one request per URL, at one flat price, proxy included. Firecrawl adds 1 credit per PDF page and ${LLM_FORMAT_SURCHARGE} per JSON page, but it is the better pick for scanned PDFs, crawling whole sites, or plain pages at\u00a0volume.`
 
 const PDF_JOB_MATH = `Converting ${formatNumber(
   PDF_JOB_REPORTS
@@ -83,9 +89,11 @@ const CREDIT_MATH = `If ${
   PLAN.reqsPerMonth
 } × ${LLM_FORMAT_CREDITS} = ${formatNumber(
   LLM_FORMAT_PLAN_CREDITS
-)} credits, past the ${formatNumber(
+)} credits, more than the ${formatNumber(
   COMPETITOR_CREDITS
-)}\u2011credit Standard plan and into the $${GROWTH_PRICE}\u00a0Growth\u00a0tier, while Microlink ${
+)} in the $${COMPETITOR_PRICE} Standard plan. With $${TOP_UP_PRICE} top\u2011ups of ${formatNumber(
+  TOP_UP_CREDITS
+)} credits, Standard comes to $${LLM_FORMAT_COMPETITOR_PRICE} a\u00a0month, while Microlink ${
   PLAN.name
 } covers ${PLAN.reqsPerMonth} requests for ${PLAN_PRICE}. ${PLAIN_MATH}`
 
@@ -123,7 +131,7 @@ export const PRICE_COMPARISON = {
       `JSON, question, and highlights formats: +${LLM_FORMAT_SURCHARGE}\u00a0credits per\u00a0page`,
       `${PLAN.reqsPerMonth} pages as JSON: ${formatNumber(
         LLM_FORMAT_PLAN_CREDITS
-      )}\u00a0credits, the\u00a0$${GROWTH_PRICE}\u00a0tier`,
+      )}\u00a0credits, $${LLM_FORMAT_COMPETITOR_PRICE}\u00a0with\u00a0top\u2011ups`,
       missing('Unused credits don’t roll\u00a0over')
     ],
     source: 'https://www.firecrawl.dev/pricing',
@@ -131,7 +139,7 @@ export const PRICE_COMPARISON = {
   },
   note: `At ${LLM_FORMAT_CREDITS} credits per JSON page, Firecrawl Standard covers ${formatNumber(
     LLM_FORMAT_ONLY_PAGES
-  )}\u00a0pages. ${PLAIN_MATH}`
+  )}\u00a0pages before top\u2011ups. ${PLAIN_MATH}`
 }
 
 export const CTA = {
@@ -426,7 +434,7 @@ const WHY_SWITCH_ITEMS = [
         <Link href='/use-cases/website-to-markdown/documents'>
           PDF, docx, xlsx, or&nbsp;pptx
         </Link>{' '}
-        for <b>one request</b>. {PDF_JOB_MATH}
+        file for <b>one request</b>; a PDF needs a text layer. {PDF_JOB_MATH}
       </>
     )
   },
@@ -492,6 +500,11 @@ const HONESTY_ITEMS = [
     }, the plan for that volume, is ${PLAIN_PLAN_PRICE}. If you only need markdown from many pages, Firecrawl costs\u00a0less.`
   },
   {
+    title: 'Scanned\u00a0PDFs',
+    description:
+      'Firecrawl reads image\u2011only PDFs with OCR. Microlink needs a PDF with a text layer, so a scan has to go through OCR\u00a0first.'
+  },
+  {
     title: 'Discovery and change\u00a0monitoring',
     description:
       'Firecrawl bundles search\u2011and\u2011scrape in one call, crawls whole sites, maps URL structures, and watches pages for changes with webhook, email, and Slack alerts. Microlink assumes you already know which URLs you need, and leaves scheduling and diffing to\u00a0you.'
@@ -551,6 +564,6 @@ export const HONESTY = {
     </>
   ),
   caption:
-    'Firecrawl crawls, maps, and monitors whole sites, and prices plain pages low. These are the jobs where that\u00a0wins.',
+    'Firecrawl crawls, maps, and monitors whole sites, reads scanned PDFs, and prices plain pages low. These are the jobs where that\u00a0wins.',
   items: HONESTY_ITEMS
 }

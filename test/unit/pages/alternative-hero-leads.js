@@ -177,6 +177,15 @@ test.each(LIVE_DEMOS)(
   }
 )
 
+test('the Firecrawl hero opens with the direct answer', async () => {
+  const { DIRECT_ANSWER } = await import(
+    '../../../src/components/pages/firecrawl/shared'
+  )
+  expect(plain(await renderHero('firecrawl'))).toContain(
+    DIRECT_ANSWER.replace(/\u00a0/g, ' ')
+  )
+})
+
 test('the Firecrawl demo link shows the URL it opens', async () => {
   const { Hero } = await import('../../../src/components/pages/firecrawl/hero')
   const [, href, label] = renderMarkup(<Hero />).match(

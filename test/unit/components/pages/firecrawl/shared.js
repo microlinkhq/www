@@ -52,9 +52,12 @@ describe('Firecrawl pricing claims', () => {
     expect(LLM_FORMAT_PLAN_CREDITS).toBe(125000)
     expect(LLM_FORMAT_PLAN_CREDITS).toBeGreaterThan(competitor.quota)
     expect(competitor.items.map(itemText)).toContain(
-      '25,000 pages as JSON: 125,000 credits, the $399 tier'
+      '25,000 pages as JSON: 125,000 credits, $139 with top‑ups'
     )
     expect(normalize(note)).toContain('covers 20,000 pages')
+    expect(normalize(plainText(FAQ_ITEMS[1].answer))).toContain(
+      'With $5 top‑ups of 3,500 credits, Standard comes to $139 a month'
+    )
   })
 
   test('says Firecrawl costs less for plain pages', () => {
@@ -98,7 +101,13 @@ describe('Firecrawl long PDF job', () => {
 
   test('the opening answer names who should stay on Firecrawl', () => {
     expect(normalize(DIRECT_ANSWER)).toContain(
-      'the better pick for crawling whole sites or plain pages at volume'
+      'the better pick for scanned PDFs, crawling whole sites, or plain pages at volume'
+    )
+  })
+
+  test('lists scanned PDFs where Firecrawl is the better pick', () => {
+    expect(HONESTY.items.map(item => normalize(item.title))).toContain(
+      'Scanned PDFs'
     )
   })
 })

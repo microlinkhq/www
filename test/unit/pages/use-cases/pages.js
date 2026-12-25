@@ -43,6 +43,7 @@ const landingOf = async ({ slug }) => {
     title: CONTENT.hero.title,
     intro: CONTENT.hero.intro,
     head: CONTENT.head,
+    cards: CONTENT.why.cards,
     schemaType: 'TechArticle'
   }
 }
@@ -88,7 +89,7 @@ const visibleText = html =>
 
 describe.each(ROUTES)(
   '/use-cases/$slug',
-  ({ slug, file, title, intro, head, schemaType }) => {
+  ({ slug, file, title, intro, head, schemaType, cards = [] }) => {
     const url = `/use-cases/${slug}`
 
     test('opens with its own title and lead', async () => {
@@ -102,6 +103,16 @@ describe.each(ROUTES)(
       expect(visibleText(lead).startsWith(plain(intro))).toBe(true)
       for (const [, href] of intro.matchAll(INLINE_LINK)) {
         expect(lead).toContain(`href="${href}"`)
+      }
+    })
+
+    test('renders the links of its why cards', async () => {
+      const { default: Page } = await load(pages, 'pages', file)
+      const markup = renderMarkup(<Page />, { url })
+      for (const { body, note } of cards) {
+        for (const [, href] of `${body} ${note}`.matchAll(INLINE_LINK)) {
+          expect(markup).toContain(`href="${href}"`)
+        }
       }
     })
 
