@@ -8,18 +8,19 @@ Any agent, script, or MCP client that calls Microlink API on behalf of a human o
 
 ## Methods
 
-Microlink API authenticates with an API key. There is no OAuth flow.
+Microlink API authenticates with an API key. There is no OAuth flow for the API. The hosted Microlink MCP server needs no key: the human signs in from the MCP client over OAuth.
 
 | Method | Endpoint | Limit | Registration |
 | --- | --- | --- | --- |
 | Anonymous | `https://api.microlink.io` | 5 requests per day | None |
 | Free API key | `https://pro.microlink.io` | 5 requests per day | [dashboard.microlink.io/signup](https://dashboard.microlink.io/signup) |
 | Paid API key | `https://pro.microlink.io` | Plan quota | [microlink.io/pricing](https://microlink.io/pricing) |
+| Hosted MCP server | `https://mcp.microlink.io` | Quota of the signed-in account | [microlink.io/integrations](https://microlink.io/integrations) |
 
 ## Registration
 
 1. A human signs up at [dashboard.microlink.io/signup](https://dashboard.microlink.io/signup). The free API key is issued on signup.
-2. To buy a paid plan from an agent, run [Microlink MCP](https://microlink.io/docs/api/getting-started/mcp) (`npx -y @microlink/mcp`), call `microlink_create_checkout_session`, hand the returned checkout URL to the human, then poll `microlink_get_checkout_session` until it reports `ready`. The tools never return the key: the human receives it by email and in the dashboard.
+2. To buy a paid plan from an agent, run the local [Microlink MCP](https://microlink.io/docs/api/getting-started/mcp) server (`npx -y @microlink/mcp`), call `microlink_create_checkout_session`, hand the returned checkout URL to the human, then poll `microlink_get_checkout_session` until it reports `ready`. The tools never return the key: the human receives it by email and in the dashboard. Only the local server includes these tools.
 
 Agents never create accounts on their own: registration always ends with a human.
 
@@ -35,7 +36,9 @@ curl -G https://pro.microlink.io \
 
 Keep the key out of URLs, logs, and client-side code. A key placed in a query string ends up in browser history and server logs.
 
-For the Microlink MCP server (`@microlink/mcp`), set `MICROLINK_API_KEY` in the server environment, or run the `microlink_login` tool, which signs in at the dashboard and saves a key.
+To use Microlink from an MCP client, connect `https://mcp.microlink.io` and let the human sign in. No key goes in the client configuration.
+
+Scripts, CI, and clients that only run local servers use the local MCP server (`@microlink/mcp`) instead. Set `MICROLINK_API_KEY` in the server environment. Where a human can sign in, the `microlink_login` tool signs in at the dashboard and saves a key.
 
 ## Errors
 
