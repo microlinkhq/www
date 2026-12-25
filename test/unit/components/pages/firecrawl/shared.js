@@ -20,6 +20,8 @@ const plainText = node =>
     .replace(/\s+/g, ' ')
     .trim()
 const itemText = item => normalize(item.missing ? item.text : item)
+const faqAbout = topic =>
+  FAQ_ITEMS.find(({ question }) => question.includes(topic))
 
 describe('Firecrawl pricing claims', () => {
   test('does not claim 403 or 404 pages are billed while keeping rollover limits', () => {
@@ -55,7 +57,7 @@ describe('Firecrawl pricing claims', () => {
       '25,000 pages as JSON: 125,000 credits, $139 with top‑ups'
     )
     expect(normalize(note)).toContain('covers 20,000 pages')
-    expect(normalize(plainText(FAQ_ITEMS[1].answer))).toContain(
+    expect(normalize(plainText(faqAbout('enhanced proxy').answer))).toContain(
       'With $5 top‑ups of 3,500 credits, Standard comes to $139 a month'
     )
   })
@@ -63,9 +65,7 @@ describe('Firecrawl pricing claims', () => {
   test('says Firecrawl costs less for plain pages', () => {
     const plainPages =
       '100,000 a month fit in it at $99, and on Microlink they take Growth at $399'
-    const proxyFaq = FAQ_ITEMS.find(({ question }) =>
-      question.includes('enhanced proxy')
-    )
+    const proxyFaq = faqAbout('enhanced proxy')
 
     expect(normalize(PRICE_COMPARISON.note)).toContain(plainPages)
     expect(normalize(proxyFaq.text)).toContain(plainPages)
@@ -83,17 +83,13 @@ describe('Firecrawl long PDF job', () => {
     'Converting 2,000 reports of 40 pages a month takes at least 80,000 Firecrawl credits, which fit its $99 Standard plan. On Microlink that is 2,000 requests, the $19 Hobby plan.'
 
   test('states the same cost in the reasons to switch and the FAQ', () => {
-    const pdfFaq = FAQ_ITEMS.find(({ question }) =>
-      question.includes('convert PDFs')
-    )
+    const pdfFaq = faqAbout('convert PDFs')
     expect(normalize(plainText(WHY_SWITCH.items[1].description))).toContain(JOB)
     expect(normalize(pdfFaq.text)).toContain(JOB)
   })
 
   test('says Firecrawl reads scanned PDFs and Microlink does not', () => {
-    const pdfFaq = FAQ_ITEMS.find(({ question }) =>
-      question.includes('convert PDFs')
-    )
+    const pdfFaq = faqAbout('convert PDFs')
     expect(normalize(pdfFaq.text)).toContain(
       'Firecrawl reads them with OCR, and Microlink needs a PDF with a text layer'
     )
