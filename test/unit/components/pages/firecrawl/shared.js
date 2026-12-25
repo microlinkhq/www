@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest'
 
 import {
   COMPARISON,
+  DIRECT_ANSWER,
   FAQ_ITEMS,
   HONESTY,
   LIVE_MARKDOWN_URL,
@@ -22,7 +23,7 @@ const itemText = item => normalize(item.missing ? item.text : item)
 
 describe('Firecrawl pricing claims', () => {
   test('does not claim 403 or 404 pages are billed while keeping rollover limits', () => {
-    expect(PRICE_COMPARISON.competitor.checkedAt).toBe('2026-12-19')
+    expect(PRICE_COMPARISON.competitor.checkedAt).toBe('2026-12-25')
 
     const items = PRICE_COMPARISON.competitor.items.map(itemText)
     expect(items).toContain('Unused credits don’t roll over')
@@ -70,6 +71,34 @@ describe('Firecrawl pricing claims', () => {
     )
     expect(normalize(HONESTY.items[0].description)).toContain(
       'Microlink Growth, the plan for that volume, is $399'
+    )
+  })
+})
+
+describe('Firecrawl long PDF job', () => {
+  const JOB =
+    'Converting 2,000 reports of 40 pages a month takes at least 80,000 Firecrawl credits, which fit its $99 Standard plan. On Microlink that is 2,000 requests, the $19 Hobby plan.'
+
+  test('states the same cost in the reasons to switch and the FAQ', () => {
+    const pdfFaq = FAQ_ITEMS.find(({ question }) =>
+      question.includes('convert PDFs')
+    )
+    expect(normalize(plainText(WHY_SWITCH.items[1].description))).toContain(JOB)
+    expect(normalize(pdfFaq.text)).toContain(JOB)
+  })
+
+  test('says Firecrawl reads scanned PDFs and Microlink does not', () => {
+    const pdfFaq = FAQ_ITEMS.find(({ question }) =>
+      question.includes('convert PDFs')
+    )
+    expect(normalize(pdfFaq.text)).toContain(
+      'Firecrawl reads them with OCR, and Microlink needs a PDF with a text layer'
+    )
+  })
+
+  test('the opening answer names who should stay on Firecrawl', () => {
+    expect(normalize(DIRECT_ANSWER)).toContain(
+      'the better pick for crawling whole sites or plain pages at volume'
     )
   })
 })

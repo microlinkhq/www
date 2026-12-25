@@ -21,7 +21,12 @@ const COMPETITOR_FREE_CREDITS = 1000
 const LLM_FORMAT_SURCHARGE = 4
 const LLM_FORMAT_CREDITS = 1 + LLM_FORMAT_SURCHARGE
 const DAYS_PER_MONTH = 30
-const CHECKED_AT = '2026-12-19'
+const CHECKED_AT = '2026-12-25'
+
+const PDF_JOB_REPORTS = 2000
+const PDF_JOB_PAGES = 40
+const PDF_JOB_CREDITS = PDF_JOB_REPORTS * PDF_JOB_PAGES
+const PDF_JOB_PLAN = planForVolume(PDF_JOB_REPORTS)
 
 export const MICROLINK_CARD_FACTS = [
   'Markdown, metadata, logo, and screenshot from the same\u00a0call',
@@ -50,6 +55,18 @@ export const LLM_FORMAT_PLAN_CREDITS =
 const FREE_REQUESTS_PER_MONTH = formatNumber(
   FREE_PLAN_REQUESTS_PER_DAY * DAYS_PER_MONTH
 )
+
+export const DIRECT_ANSWER = `Microlink is a Firecrawl alternative for long PDFs and structured data: one request per URL, at one flat price, proxy included. Firecrawl adds 1 credit per PDF page and ${LLM_FORMAT_SURCHARGE} per JSON page, and it is the better pick for crawling whole sites or plain pages at\u00a0volume.`
+
+const PDF_JOB_MATH = `Converting ${formatNumber(
+  PDF_JOB_REPORTS
+)} reports of ${PDF_JOB_PAGES} pages a month takes at least ${formatNumber(
+  PDF_JOB_CREDITS
+)} Firecrawl credits, which fit its $${COMPETITOR_PRICE} Standard plan. On Microlink that is ${formatNumber(
+  PDF_JOB_REPORTS
+)} requests, the $${PDF_JOB_PLAN.monthlyPrice.USD} ${
+  PDF_JOB_PLAN.name
+}\u00a0plan.`
 
 export const LAST_VERIFIED = formatCheckedAt(CHECKED_AT)
 export const FREE_CREDITS_LABEL = formatNumber(COMPETITOR_FREE_CREDITS)
@@ -201,7 +218,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can Microlink convert PDFs and office documents like Firecrawl?',
-    text: 'Yes. Point the same request at a web page, a PDF, or a docx, xlsx, or pptx file. Microlink converts the document to an HTML DOM at fetch time, so the identical markdown request works across all of them. A YouTube URL even returns the video’s caption transcript as the markdown body. Firecrawl parses web\u2011hosted and local PDFs too; the difference is that on Microlink the document case needs no separate endpoint or parameter: it is the same GET\u00a0request.'
+    text: `Yes. Point the same request at a web page, a PDF, or a docx, xlsx, or pptx file. Microlink converts the document to an HTML DOM at fetch time, so the identical markdown request works across all of them. A YouTube URL even returns the video’s caption transcript as the markdown body. Firecrawl parses web\u2011hosted and local PDFs too; the difference is the price. ${PDF_JOB_MATH} Scanned PDFs are the exception: Firecrawl reads them with OCR, and Microlink needs a PDF with a text\u00a0layer.`
   },
   {
     question: 'What about crawling, search, and monitoring?',
@@ -296,7 +313,7 @@ const COMPARISON_DATA = [
     feature: 'PDF parsing (PDF →\u00a0markdown)',
     microlink: true,
     firecrawl: true,
-    note: 'Microlink also converts docx, xlsx, and pptx documents with the same\u00a0request.'
+    note: 'Microlink also converts docx, xlsx, and pptx documents with the same request. It needs a text layer in the PDF; Firecrawl also reads scanned PDFs with\u00a0OCR.'
   },
   {
     feature: 'Structured data\u00a0extraction',
@@ -405,12 +422,11 @@ const WHY_SWITCH_ITEMS = [
     title: 'One request per document, any page\u00a0count',
     description: (
       <>
-        Firecrawl bills PDF parsing <b>per PDF page</b>, so a 40&#8209;page
-        report costs at least 40 credits. On Microlink the same GET converts a
-        PDF, docx, xlsx, or pptx for <b>one request</b>, with{' '}
-        <Link href='/features/proxy'>automatically rotating&nbsp;proxies</Link>{' '}
-        and <Link href='/features/antibot'>antibot&nbsp;detection</Link>{' '}
-        included on every API&nbsp;key.
+        Firecrawl bills PDF parsing <b>per PDF page</b>. Microlink converts a{' '}
+        <Link href='/use-cases/website-to-markdown/documents'>
+          PDF, docx, xlsx, or&nbsp;pptx
+        </Link>{' '}
+        for <b>one request</b>. {PDF_JOB_MATH}
       </>
     )
   },
@@ -498,13 +514,13 @@ const HONESTY_ITEMS = [
 ]
 
 export const META = {
-  title: 'Firecrawl Alternative: LLM-Ready Markdown, No Credit Math',
-  description: `Firecrawl credits multiply: ${LLM_FORMAT_CREDITS} per page for LLM formats, +1 per PDF page. Microlink returns markdown, metadata, and screenshots at one flat price per request.`
+  title: 'Firecrawl Alternative: Flat Price for PDFs and JSON',
+  description: `Convert long PDFs and extract JSON at one flat price per request. Firecrawl adds 1 credit per PDF page and ${LLM_FORMAT_SURCHARGE} per JSON page. Compare the monthly cost.`
 }
 
 export const STRUCTURED = alternativeStructured({
   slug: 'firecrawl',
-  name: 'Firecrawl Alternative: LLM-Ready Markdown, No Credit\u00a0Math',
+  name: META.title,
   description:
     'Compare Microlink and Firecrawl for LLM-ready web data. Microlink converts URLs, PDFs, and office documents into markdown, metadata, and screenshots at a flat per-request price, with the built-in proxy included and a free tier that renews daily.',
   faqItems: FAQ_ITEMS
