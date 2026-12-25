@@ -28,8 +28,10 @@ const rows = (
   )
 ).flat()
 
-const CONCURRENCY_ROWS = rows.filter(({ feature }) =>
-  /^rate.limit|concurren|in parallel|throughput limit/i.test(feature)
+const CONCURRENCY_ROWS = rows.filter(({ feature, microlink }) =>
+  /rate.limit|concurren|in parallel|throughput limit|on paid\s+plans/i.test(
+    `${feature} ${microlink}`
+  )
 )
 
 const span = `${DEFAULT_PLAN.concurrency} to ${TOP_PLAN.concurrency}`
@@ -43,6 +45,7 @@ describe('alternative pages state the current plan limits', () => {
     expect(CONCURRENCY_ROWS.map(({ page }) => page)).toEqual(
       expect.arrayContaining([
         'embedly',
+        'jina-reader',
         'playwright',
         'scraperapi',
         'serpapi',
@@ -67,6 +70,11 @@ describe('alternative pages state the current plan limits', () => {
       expect(note).toContain(`${DEFAULT_PLAN.concurrency} requests at a time`)
     }
   )
+
+  test('serpapi hourly row scopes only the requests at a time to paid plans', () => {
+    const { microlink } = CONCURRENCY_ROWS.find(row => row.page === 'serpapi')
+    expect(microlink).toBe(`None; ${span} at a time on paid plans`)
+  })
 
   test('serpapi free tier row matches the free daily quota', () => {
     const { microlink } = rows.find(

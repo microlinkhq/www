@@ -159,7 +159,7 @@ export const COMPARISON = {
     {
       feature: 'Hourly throughput limit',
       href: '/docs/api/basics/rate-limit',
-      microlink: `None on paid plans; ${PAID_CONCURRENCY_SPAN} at a time`,
+      microlink: `None; ${PAID_CONCURRENCY_SPAN} at a time on paid plans`,
       serpapi: '20% of plan',
       note: `SerpApi sets the hourly limit at 20% of monthly volume below a million searches: 50 an hour on Free, 6,000 on Big Data. Microlink has no hourly limit for legitimate use; paid plans run ${PAID_CONCURRENCY}.`
     },
