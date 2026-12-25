@@ -8,14 +8,11 @@ const PAGES = readdirSync('src/pages/alternative')
   .filter(file => file !== 'index.js')
   .map(file => file.replace('.js', ''))
 
-const rowsOf = node =>
-  Array.isArray(node)
-    ? node.flatMap(rowsOf)
-    : node && typeof node === 'object'
-      ? typeof node.feature === 'string'
-        ? [node]
-        : Object.values(node).flatMap(rowsOf)
-      : []
+const rowsOf = node => {
+  if (!node || typeof node !== 'object') return []
+  if (typeof node.feature === 'string') return [node]
+  return Object.values(node).flatMap(rowsOf)
+}
 
 const rows = (
   await Promise.all(
@@ -38,6 +35,10 @@ const CONCURRENCY_ROWS = rows.filter(({ feature }) =>
 const span = `${DEFAULT_PLAN.concurrency} to ${TOP_PLAN.concurrency}`
 
 describe('alternative pages state the current plan limits', () => {
+  test('every alternative page exposes its comparison rows', () => {
+    expect([...new Set(rows.map(({ page }) => page))]).toEqual(PAGES)
+  })
+
   test('the rate limit and concurrency rows are found', () => {
     expect(CONCURRENCY_ROWS.map(({ page }) => page)).toEqual(
       expect.arrayContaining([
