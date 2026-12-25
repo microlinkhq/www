@@ -1,4 +1,4 @@
-import { serializeEmbedScripts } from 'components/patterns/ProviderEmbed/embed-scripts'
+import { frameMarkup } from 'components/patterns/ProviderEmbed/frame-markup'
 import { buildCardHtml } from 'helpers/link-card'
 
 const compactHtml = html =>
@@ -8,20 +8,29 @@ const compactHtml = html =>
     .replace(/ {2,}/g, ' ')
     .trim()
 
-export const getResultPreview = ({ data, config, useCard, editOverrides }) => {
+export const getResultPreview = ({
+  data,
+  config,
+  useCard,
+  editOverrides,
+  frameHeight
+}) => {
   const apiHasIframe = Boolean(data.iframe?.html)
   const showCard = useCard || !apiHasIframe
   const iframeScripts = data.iframe?.scripts
 
   if (!showCard) {
+    const previewHtml = compactHtml(data.iframe.html)
     return {
       apiHasIframe,
       showCard,
       iframeScripts,
-      previewHtml: compactHtml(data.iframe.html),
-      copyHtml: compactHtml(
-        `${data.iframe.html}${serializeEmbedScripts(iframeScripts)}`
-      )
+      previewHtml,
+      copyHtml: frameMarkup({
+        html: previewHtml,
+        scripts: iframeScripts,
+        height: frameHeight
+      })
     }
   }
 
