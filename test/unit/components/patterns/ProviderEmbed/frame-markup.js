@@ -89,6 +89,32 @@ describe('the copied code of a player', () => {
     expect(markup).not.toMatch(/allowfullscreen| allow=|scrolling|width="/)
   })
 
+  const PLAYER_SRC = 'https://player.example/v/1'
+  const BOXED =
+    /^<div style="position:relative;width:100%;contain:layout paint">.*<\/div>$/
+
+  test.each([
+    ['fixed', `<iframe src="${PLAYER_SRC}" style="position:fixed"></iframe>`],
+    [
+      'absolute',
+      `<div style="padding-bottom:56.25%"><iframe src="${PLAYER_SRC}" style="position:Absolute"></iframe></div>`
+    ],
+    [
+      'inside a fixed wrapper',
+      `<div style="position:fixed"><iframe src="${PLAYER_SRC}"></iframe></div>`
+    ]
+  ])('keeps a player that is %s inside the preview box', (_, html) => {
+    expect(frameMarkup({ html })).toMatch(BOXED)
+  })
+
+  test('adds no box to a player that stays in the flow', () => {
+    expect(
+      frameMarkup({
+        html: `<iframe src="${PLAYER_SRC}" style="position:relative"></iframe>`
+      })
+    ).toMatch(ONE_FRAME)
+  })
+
   test('caps the width of a player the preview caps', () => {
     expect(
       frameMarkup({

@@ -11,6 +11,12 @@ import { playerOf } from './provider-player'
 
 export const DEFAULT_FRAME_HEIGHT = 480
 
+const PREVIEW_BOX_STYLE = {
+  position: 'relative',
+  width: '100%',
+  contain: 'layout paint'
+}
+
 const kebabCase = property =>
   property.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`)
 
@@ -46,10 +52,20 @@ const iframeOf = ({ style, ...attributes }) => {
   return `<iframe${entries.map(attributeOf).join('')}></iframe>`
 }
 
-const playerMarkup = ({ frame, wrapperStyle }) =>
-  wrapperStyle
-    ? `<div style="${escAttr(cssOf(wrapperStyle))}">${iframeOf(frame)}</div>`
+const divOf = (style, content) =>
+  `<div style="${escAttr(cssOf(style))}">${content}</div>`
+
+const OUT_OF_FLOW = /^(absolute|fixed)$/i
+
+const playerMarkup = ({ frame, wrapperStyle }) => {
+  const player = wrapperStyle
+    ? divOf(wrapperStyle, iframeOf(frame))
     : iframeOf(frame)
+  const leavesTheFlow = [frame.style, wrapperStyle].some(style =>
+    OUT_OF_FLOW.test(style?.position)
+  )
+  return leavesTheFlow ? divOf(PREVIEW_BOX_STYLE, player) : player
+}
 
 const heightOf = (src, measuredFrame) =>
   measuredFrame?.src === src
