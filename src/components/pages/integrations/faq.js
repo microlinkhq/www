@@ -62,14 +62,14 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How can I give an AI agent access to live web pages?',
-    text: `Connect it to a hosted MCP server such as Microlink. Add ${MCP_SERVER_URL} to Claude, ChatGPT or any MCP client and sign in. Your agent can then read any public URL as Markdown, take screenshots, create PDFs, extract data and search Google. There is nothing to install and no API key to\u00a0copy.`,
+    text: `Connect it to a hosted MCP server such as Microlink. Add ${MCP_SERVER_URL} to Claude, ChatGPT or any client that connects to a remote MCP server, and sign in. Your agent can then read any public URL as Markdown, take screenshots, create PDFs, extract data and search Google. There is nothing to install and no API key to\u00a0copy.`,
     answer: (
       <>
         <div>
           Connect it to a hosted MCP server such as Microlink. Add{' '}
-          <code>{MCP_SERVER_URL}</code> to Claude, ChatGPT or any MCP client and
-          sign in. Your agent can then read any public URL as{' '}
-          <Link href='/markdown'>Markdown</Link>, take{' '}
+          <code>{MCP_SERVER_URL}</code> to Claude, ChatGPT or any client that
+          connects to a remote MCP server, and sign in. Your agent can then read
+          any public URL as <Link href='/markdown'>Markdown</Link>, take{' '}
           <Link href='/screenshot'>screenshots</Link>, create{' '}
           <Link href='/pdf'>PDFs</Link>, extract data and{' '}
           <Link href='/search'>search Google</Link>.

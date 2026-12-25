@@ -13,6 +13,9 @@ const CANNOT_ADD_ITSELF = 'You cannot add a connector to yourself.'
 
 const itemFor = question => FAQ_ITEMS.find(item => item.question === question)
 
+const proseOf = markup =>
+  markup.replaceAll('</div><div>', ' ').replace(/<[^>]+>/g, '')
+
 const supportedClients = itemFor('Which AI clients are supported?')
 const setupPrompt = itemFor('How does the setup prompt work?')
 
@@ -32,7 +35,7 @@ describe('integrations FAQ', () => {
       'How can I give an AI agent access to live web pages?'
     )
     expect(text).toContain(`Add ${MCP_SERVER_URL} to Claude, ChatGPT`)
-    expect(textOf(renderMarkup(<>{answer}</>))).toContain(MCP_SERVER_URL)
+    expect(proseOf(renderMarkup(<>{answer}</>))).toBe(text)
   })
 
   test('the MCP answer links the AI agents use case', () => {
