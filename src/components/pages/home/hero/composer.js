@@ -35,8 +35,6 @@ const Composer = styled.div`
   }
 `
 
-const iconUrl = hostname => domainIconUrl(hostname)
-
 const PROMPT_COLORS = {
   '--prompt-action-border': colors.indigo2,
   '--prompt-action-background': colors.indigo0,
@@ -183,7 +181,7 @@ export const HeroComposer = ({
         style={PROMPT_COLORS}
         value={dText}
         prompt={prompt}
-        iconUrl={iconUrl}
+        iconUrl={domainIconUrl}
         onChange={onPromptChange}
         onClick={onEditorClick}
         onFocus={onEditorFocus}
