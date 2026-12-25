@@ -134,12 +134,12 @@ export const TOOLS = [
   {
     category: 'Images',
     description:
-      'Render your own HTML and CSS as an image. Paste the markup, set the size, and download a PNG, JPG or WebP.',
+      'Render your own HTML and CSS as an image. Paste the markup, set the size, and download a PNG or JPG.',
     tools: [
       {
         title: 'HTML to Image',
         description:
-          'Paste HTML and CSS, or start from an Open Graph template, and get a PNG, JPG or WebP image rendered in a real Chrome browser. No login required.',
+          'Paste HTML and CSS, or start from an Open Graph template, and get a PNG or JPG image rendered in a real Chrome browser. No login required.',
         href: '/tools/html-to-image',
         icon: CodeIcon,
         preview: HtmlToImagePreview

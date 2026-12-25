@@ -40,6 +40,33 @@ export const FAQ_ITEMS = [
     )
   },
   {
+    question: 'Can I convert an HTML file to JPG or PNG?',
+    text: 'Yes. Open the .html file in a text editor, copy the code and paste it into the editor above. Images, fonts and styles the file loads from your computer are not included, so link them by full URL.',
+    answer: (
+      <div>
+        Yes. Open the .html file in a text editor, copy the code and paste it
+        into the editor above. Images, fonts and styles the file loads from your
+        computer are not included, so link them by full URL.
+      </div>
+    )
+  },
+  {
+    question: 'Can I turn a web page into an image from its URL?',
+    text: 'Yes, with a different tool. This one renders HTML you paste. For a page that is already online, paste its URL in the website screenshot tool, or in the full page screenshot tool to get the page from top to bottom.',
+    answer: (
+      <div>
+        Yes, with a different tool. This one renders HTML you paste. For a page
+        that is already online, paste its URL in the{' '}
+        <Link href='/tools/website-screenshot'>website screenshot tool</Link>,
+        or in the{' '}
+        <Link href='/tools/website-screenshot/full-page'>
+          full page screenshot tool
+        </Link>{' '}
+        to get the page from top to bottom.
+      </div>
+    )
+  },
+  {
     question: 'Which formats and sizes can I export?',
     text: `PNG and JPG, at the sizes social networks use: ${SIZE_LIST}. At 2x pixel density a 1200 by 630 card exports at 2400 by 1260 for sharp results on high density screens. Turn on Fit height to capture the whole page at the chosen width.`,
     answer: (

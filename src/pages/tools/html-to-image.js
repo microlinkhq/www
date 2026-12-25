@@ -11,8 +11,8 @@ import { STRUCTURED_DATA } from 'components/pages/html-to-image/structured-data'
 
 export const Head = () => (
   <Meta
-    title='HTML to Image: Convert HTML to PNG or JPG'
-    description='Convert HTML and CSS to PNG or JPG in a real Chrome browser. Open Graph templates, live preview and an image URL that renders on demand. Free, no login.'
+    title='HTML to Image: Free HTML to PNG or JPG Converter'
+    description='Convert HTML to an image for free. Paste HTML and CSS or an Open Graph template, preview it live and download a PNG or JPG rendered in Chrome. No login.'
     structured={STRUCTURED_DATA}
   />
 )
@@ -21,7 +21,7 @@ const HtmlToImagePage = () => (
   <Layout>
     <ToolHero
       title='HTML to image converter'
-      caption='Paste HTML and CSS, preview it live, then download the image or copy a URL that renders a new one for every value you pass.'
+      caption='Paste HTML and CSS, preview it live, then download a PNG or JPG. Free, no login.'
     />
     <HtmlToImageTool />
     <HowItWorks />

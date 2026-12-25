@@ -15,6 +15,8 @@ export const SCALE_OPTIONS = [
 ]
 
 export const GENERATE_EVENT = 'html to image generate'
+export const DOWNLOAD_EVENT = 'html to image download'
+export const COPY_URL_EVENT = 'html to image copy url'
 
 export const SIZE_PRESETS = [
   {
