@@ -1,10 +1,12 @@
+import { readdirSync } from 'node:fs'
 import { describe, expect, test } from 'vitest'
 
-import { COMPARISON as EMBEDLY } from '../../../../../src/components/pages/embedly/shared'
-import { COMPARISON as IFRAMELY } from '../../../../../src/components/pages/iframely/shared'
-import { COMPARISON as SERPAPI } from '../../../../../src/components/pages/serpapi/shared'
 import { FREE_PLAN_REQUESTS_PER_DAY } from '../../../../../src/helpers/free-tier'
 import { DEFAULT_PLAN, TOP_PLAN } from '../../../../../src/helpers/pro-plans'
+
+const PAGES = readdirSync('src/pages/alternative')
+  .filter(file => file !== 'index.js')
+  .map(file => file.replace('.js', ''))
 
 const rowsOf = node =>
   Array.isArray(node)
@@ -15,22 +17,55 @@ const rowsOf = node =>
         : Object.values(node).flatMap(rowsOf)
       : []
 
-const row = (comparison, feature) =>
-  rowsOf(comparison).find(item => item.feature === feature)
+const rows = (
+  await Promise.all(
+    PAGES.map(async page => {
+      const { COMPARISON, COMPARISON_DATA } = await import(
+        `../../../../../src/components/pages/${page}/shared.js`
+      )
+      return rowsOf([COMPARISON, COMPARISON_DATA]).map(row => ({
+        page,
+        ...row
+      }))
+    })
+  )
+).flat()
+
+const CONCURRENCY_ROWS = rows.filter(({ feature }) =>
+  /^(rate.limit|concurren)/i.test(feature)
+)
+
+const span = `${DEFAULT_PLAN.concurrency} to ${TOP_PLAN.concurrency}`
 
 describe('alternative pages state the current plan limits', () => {
-  test.each([
-    ['embedly', EMBEDLY],
-    ['iframely', IFRAMELY]
-  ])('%s rate limit row names the requests at a time', (_, comparison) => {
-    const { microlink, note } = row(comparison, 'Rate\u00a0limit')
-    const range = `${DEFAULT_PLAN.concurrency} to ${TOP_PLAN.concurrency}`
-    expect(microlink).toContain(range)
-    expect(note).toContain(`${DEFAULT_PLAN.concurrency} requests at a time`)
+  test('the rate limit and concurrency rows are found', () => {
+    expect(CONCURRENCY_ROWS.map(({ page }) => page)).toEqual(
+      expect.arrayContaining(['embedly', 'iframely', 'scraperapi', 'urlbox'])
+    )
   })
 
+  test.each(CONCURRENCY_ROWS)(
+    '$page names the paid requests at a time',
+    ({ microlink }) => {
+      expect(microlink).toContain(span)
+      expect(microlink).toMatch(/paid\s+plans/)
+    }
+  )
+
+  test.each(['embedly', 'iframely'])(
+    '%s rate limit note gives the per plan range for paid plans',
+    page => {
+      const { note } = CONCURRENCY_ROWS.find(row => row.page === page)
+      expect(note).toMatch(/Paid Microlink plans/)
+      expect(note).toContain(`${DEFAULT_PLAN.concurrency} requests at a time`)
+    }
+  )
+
   test('serpapi free tier row matches the free daily quota', () => {
-    const { microlink } = row(SERPAPI, 'Free tier for search')
+    const { microlink } = rows.find(
+      ({ page, feature }) =>
+        page === 'serpapi' && feature === 'Free tier for search'
+    )
     expect(microlink).toBe(`${FREE_PLAN_REQUESTS_PER_DAY} / day`)
   })
 })

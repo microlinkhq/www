@@ -16,7 +16,8 @@ import { formatNumber } from 'helpers/format-number'
 import {
   planForVolume,
   pricePerThousand,
-  PAID_CONCURRENCY
+  PAID_CONCURRENCY,
+  PAID_CONCURRENCY_SPAN
 } from 'helpers/pro-plans'
 import {
   SCREENSHOT_PROXY_FEATURE,
@@ -402,7 +403,7 @@ const COMPARISON_DATA = [
   },
   {
     feature: 'Rate\u00a0limit',
-    microlink: 'No per\u2011minute limit on paid\u00a0plans',
+    microlink: `No per\u2011minute limit on paid\u00a0plans; ${PAID_CONCURRENCY_SPAN} at\u00a0a\u00a0time`,
     screenshotlayer: `${COMPETITOR_RATE_LIMIT}/min on\u00a0Professional`
   },
   {

@@ -13,7 +13,7 @@ import {
   DEFAULT_PLAN,
   ENTRY_VOLUME,
   PAID_CONCURRENCY,
-  PAID_CONCURRENCY_RANGE,
+  PAID_CONCURRENCY_SPAN,
   STARTING_PRICE_USD,
   perThousand,
   planForVolume,
@@ -222,9 +222,9 @@ const COMPARISON_DATA = [
   },
   {
     feature: 'Rate\u00a0limit',
-    microlink: `No per\u2011second limit; ${PAID_CONCURRENCY_RANGE} at\u00a0a\u00a0time`,
+    microlink: `No per\u2011second limit on paid\u00a0plans; ${PAID_CONCURRENCY_SPAN} at\u00a0a\u00a0time`,
     iframely: `${RATE_LIMIT_PER_SECOND}\u00a0requests/second`,
-    note: `Iframely caps all plans at ${RATE_LIMIT_PER_SECOND} requests/second by license; higher throughput is\u00a0custom\u2011only. Microlink has no per\u2011second limit and runs ${PAID_CONCURRENCY}.`
+    note: `Iframely caps all plans at ${RATE_LIMIT_PER_SECOND} requests/second by license; higher throughput is\u00a0custom\u2011only. Paid Microlink plans have no per\u2011second limit and run ${PAID_CONCURRENCY}.`
   },
   {
     feature: 'Publisher\u2011specific embed\u00a0catalog',

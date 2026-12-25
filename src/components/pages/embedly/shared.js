@@ -14,7 +14,7 @@ import {
   DEFAULT_PLAN,
   ENTRY_VOLUME,
   PAID_CONCURRENCY,
-  PAID_CONCURRENCY_RANGE,
+  PAID_CONCURRENCY_SPAN,
   PLANS,
   STARTING_PRICE_USD,
   TOP_PLAN,
@@ -263,9 +263,9 @@ const COMPARISON_DATA = [
   },
   {
     feature: 'Rate\u00a0limit',
-    microlink: `No per\u2011second limit; ${PAID_CONCURRENCY_RANGE} at\u00a0a\u00a0time`,
+    microlink: `No per\u2011second limit on paid\u00a0plans; ${PAID_CONCURRENCY_SPAN} at\u00a0a\u00a0time`,
     embedly: `${RATE_LIMIT_PER_SECOND}\u00a0URLs/second\u00a0cap`,
-    note: `Embedly caps all paid plans at ${RATE_LIMIT_PER_SECOND} URLs/second. Higher throughput needs a custom\u00a0plan. Microlink has no per\u2011second limit and runs ${PAID_CONCURRENCY}.`
+    note: `Embedly caps all paid plans at ${RATE_LIMIT_PER_SECOND} URLs/second. Higher throughput needs a custom\u00a0plan. Paid Microlink plans have no per\u2011second limit and run ${PAID_CONCURRENCY}.`
   },
   {
     feature: 'Quota separation across\u00a0APIs',

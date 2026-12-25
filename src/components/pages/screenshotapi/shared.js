@@ -10,7 +10,11 @@ import {
 import { CDN_EDGES } from 'helpers/cdn-edges'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { formatNumber } from 'helpers/format-number'
-import { planForVolume, PAID_CONCURRENCY } from 'helpers/pro-plans'
+import {
+  planForVolume,
+  PAID_CONCURRENCY,
+  PAID_CONCURRENCY_SPAN
+} from 'helpers/pro-plans'
 import {
   SCREENSHOT_PROXY_FEATURE,
   SCREENSHOT_PROXY_NOTE
@@ -308,7 +312,7 @@ const COMPARISON_DATA = [
   },
   {
     feature: 'Rate\u00a0limit',
-    microlink: 'No per\u2011minute limit on paid\u00a0plans',
+    microlink: `No per\u2011minute limit on paid\u00a0plans; ${PAID_CONCURRENCY_SPAN} at\u00a0a\u00a0time`,
     screenshotapi: `${GROWTH_RATE_LIMIT}/min on\u00a0Growth`
   },
   { feature: 'PDF\u00a0generation', microlink: true, screenshotapi: true },
