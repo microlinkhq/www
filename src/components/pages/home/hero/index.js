@@ -1,4 +1,4 @@
-import { parse, withoutUrl } from '@microlink/prompt'
+import { parse } from '@microlink/prompt'
 import Container from 'components/elements/Container'
 import Caption from 'components/patterns/Caption/Caption'
 import LineBreak from 'components/elements/LineBreak'
@@ -48,6 +48,8 @@ import { historyDirection, useRunHistory } from './use-run-history'
 
 const { shortUrl } = heroDemoRequests
 
+const REMOVE_URL_BUTTON = '[data-prompt-remove]'
+const URL_ACTION = 'screenshot'
 const INITIAL_ENTRY = { q: CYCLE[0], product: null }
 
 const useIsomorphicLayoutEffect =
@@ -127,6 +129,7 @@ const Hero = () => {
   })
   const chipRef = useRef(null)
   const editorRef = useRef(null)
+  const removingUrl = useRef(false)
   const revealPromptStart = useRef(false)
   const menuRef = useRef(null)
   const menuTimer = useRef(null)
@@ -244,15 +247,26 @@ const Hero = () => {
     runRequest(derive(entry.q, entry.product))
   }
 
-  const onPromptChange = text => {
+  const onEditorClick = e => {
+    removingUrl.current = Boolean(e.target.closest(REMOVE_URL_BUTTON))
+  }
+
+  const onUrlRemoved = text => {
+    removingUrl.current = false
+    takeOver(text)
+    writeSharedState(text, dVert)
+  }
+
+  const onPromptTyped = text => {
     reqId.current = cancelInFlight(reqId.current)
     releaseLoading()
     takeOver(text)
+    setDVert(null)
     closeMenu()
-    const removedUrl = prompt.raw && text === withoutUrl(dText, prompt.raw)
-    if (removedUrl) writeSharedState(text, dVert)
-    else setDVert(null)
   }
+
+  const onPromptChange = text =>
+    removingUrl.current ? onUrlRemoved(text) : onPromptTyped(text)
 
   const onEditorFocus = () => {
     if (!anim.current.userTook) {
@@ -276,8 +290,8 @@ const Hero = () => {
   }, [dText, isFocused])
 
   const typedUrl = () => {
-    const { action, raw, url } = prompt
-    return raw && !isBundledDemoUrl(url, action) ? raw : null
+    const { raw, url } = parse(dText, { action: URL_ACTION })
+    return raw && !isBundledDemoUrl(url, D.vertical) ? raw : null
   }
 
   const applyPick = (text, vertical) => {
@@ -355,6 +369,7 @@ const Hero = () => {
             req={req}
             canRun={canRun}
             onPromptChange={onPromptChange}
+            onEditorClick={onEditorClick}
             onEditorFocus={onEditorFocus}
             setIsFocused={setIsFocused}
             handleRun={handleRun}

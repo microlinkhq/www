@@ -464,6 +464,43 @@ describe('writing a prompt', () => {
     expect(caret).toBe('take screenshot of '.length)
     expect(lastShared().q).toBe('take screenshot of ')
   })
+
+  test('removing the URL keeps the running request', async () => {
+    await mountHero()
+    await typeAndRun(TYPED_PROMPT)
+    await page.click(page.byLabel('Remove URL'), () => {}, {
+      bubblesTo: editor()
+    })
+    await page.run(() => live[0].succeed('Still wanted'))
+    await showJson()
+    expect(page.text()).toContain('Still wanted')
+  })
+
+  test('deleting the URL by hand is an edit like any other', async () => {
+    await mountHero()
+    await pick('PDF')
+    await typeInEditor('generate PDF of typed.example.com')
+    await page.click(productChip(), () => {}, { stopPropagation () {} })
+    await pick('PDF')
+    const shared = sharedUrls.length
+    await typeInEditor('generate PDF of ')
+    expect(sharedUrls).toHaveLength(shared)
+  })
+
+  test('only the remove button counts as a removal, and only once', async () => {
+    await mountHero()
+    await typeInEditor(TYPED_PROMPT)
+    await page.click(page.byLabel('Remove URL'), () => {}, {
+      bubblesTo: editor()
+    })
+    let shared = sharedUrls.length
+    await typeInEditor('take screenshot of ab')
+    expect(sharedUrls).toHaveLength(shared)
+    await page.click(editor())
+    shared = sharedUrls.length
+    await typeInEditor('take screenshot of a')
+    expect(sharedUrls).toHaveLength(shared)
+  })
 })
 
 describe('picking a product', () => {
@@ -493,6 +530,20 @@ describe('picking a product', () => {
     await pick('PDF')
     expect(prompt()).toBe('generate PDF of typed.example.com')
     expect(live.map(({ url }) => url)).toEqual(['https://typed.example.com'])
+  })
+
+  test('search keeps a URL the visitor typed', async () => {
+    await mountHero()
+    await typeInEditor(TYPED_PROMPT)
+    await pick('Search')
+    expect(prompt()).toBe('search the web of typed.example.com')
+  })
+
+  test('keeps a URL named inside a search', async () => {
+    await mountHero()
+    await typeInEditor('search the web for typed.example.com')
+    await pick('PDF')
+    expect(prompt()).toBe('generate PDF of typed.example.com')
   })
 
   test('search needs no URL', async () => {

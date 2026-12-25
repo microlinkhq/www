@@ -9,7 +9,7 @@ import {
   DOCK_CLEARANCE,
   TOOLBAR_HEIGHT
 } from '../../../../../../src/components/patterns/BrowserToolbar/chrome'
-import { colors } from '../../../../../../src/theme'
+import { colors, timings } from '../../../../../../src/theme'
 import { ancestorsOf, styledTree } from '../../../../../utils/styled-tree'
 
 vi.mock('components/pages/home/overlay', () =>
@@ -214,6 +214,15 @@ describe('the prompt inside the address field', () => {
   test('focus shows on the field', () => {
     expect(hero.styleOf(field, ":has([contenteditable='true']:focus)")).toMatch(
       /border-color:.*box-shadow:/
+    )
+  })
+
+  test('the action pill and the URL chip keep the look of the site', () => {
+    expect(hero.styleOf(field, ' [data-prompt-action]')).toContain(
+      'padding-top:3px'
+    )
+    expect(hero.styleOf(field, ' [data-prompt-url]')).toContain(
+      `transition-timing-function:${timings.short}`
     )
   })
 

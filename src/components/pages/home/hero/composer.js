@@ -10,7 +10,7 @@ import {
 } from 'components/patterns/BrowserToolbar/chrome'
 import { domainIconUrl } from 'helpers/unavatar'
 import { RotateCw } from 'lucide-react'
-import { transition, theme, colors } from 'theme'
+import { transition, timings, theme, colors } from 'theme'
 import React from 'react'
 import styled from 'styled-components'
 
@@ -24,6 +24,14 @@ const Composer = styled.div`
 
   &:has([contenteditable='true']:focus) {
     ${addressFocus}
+  }
+
+  [data-prompt-action] {
+    ${theme({ pt: ['3px', '3px', '2px', '2px'] })};
+  }
+
+  [data-prompt-url] {
+    transition-timing-function: ${timings.short};
   }
 `
 
@@ -94,6 +102,7 @@ export const HeroComposer = ({
   req,
   canRun,
   onPromptChange,
+  onEditorClick,
   onEditorFocus,
   setIsFocused,
   handleRun,
@@ -176,6 +185,7 @@ export const HeroComposer = ({
         prompt={prompt}
         iconUrl={iconUrl}
         onChange={onPromptChange}
+        onClick={onEditorClick}
         onFocus={onEditorFocus}
         onBlur={() => setIsFocused(false)}
         onSubmit={() => {
