@@ -38,7 +38,7 @@ Keep the key out of URLs, logs, and client-side code. A key placed in a query st
 
 To use Microlink from an MCP client, connect `https://mcp.microlink.io` and let the human sign in. No key goes in the client configuration.
 
-In scripts, CI, and clients that only run local servers, use the local MCP server (`@microlink/mcp`) instead: set `MICROLINK_API_KEY` in the server environment, or run the `microlink_login` tool, which signs in at the dashboard and saves a key.
+Scripts, CI, and clients that only run local servers use the local MCP server (`@microlink/mcp`) instead. Set `MICROLINK_API_KEY` in the server environment. Where a human can sign in, the `microlink_login` tool signs in at the dashboard and saves a key.
 
 ## Errors
 
