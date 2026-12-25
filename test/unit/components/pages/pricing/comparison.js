@@ -18,8 +18,10 @@ describe('pricing comparison', () => {
       .slice(1)
       .map(cell => `<td${cell}`)
 
-  const tableClasses = html.match(/<table class="([^"]*)"/)[1].split(' ')
-  const tableRules = tableClasses
+  const tableTag = html.match(/<table[^>]*>/)[0]
+  const tableRules = tableTag
+    .match(/class="([^"]*)"/)[1]
+    .split(' ')
     .flatMap(
       name =>
         css.match(new RegExp(`\\.${name}(?![\\w-])[^{}]*\\{[^}]*\\}`, 'g')) ??
@@ -65,16 +67,14 @@ describe('pricing comparison', () => {
   })
 
   test('shrinks to its box, so the columns never scroll sideways', () => {
-    const table = html.match(/<table[^>]*>/)[0]
-    expect(styleOf(table, css, 'min-width')).toBe('0px')
+    expect(styleOf(tableTag, css, 'min-width')).toBe('0px')
     for (const cell of html.match(/<th[ >][^>]*>?/g)) {
       expect(styleOf(cell, css, 'min-width')).toBeUndefined()
     }
   })
 
   test('lines up digits across the plan columns', () => {
-    const table = html.match(/<table[^>]*>/)[0]
-    expect(styleOf(table, css, 'font-variant-numeric')).toBe('tabular-nums')
+    expect(styleOf(tableTag, css, 'font-variant-numeric')).toBe('tabular-nums')
   })
 
   test('stacks the four plans two per row on phones', () => {
