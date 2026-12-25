@@ -18,6 +18,7 @@ const CODE_FENCE = /^[ \t]*(`{3,}|~{3,})[^\n]*\n[\s\S]*?^[ \t]*\1[ \t]*$/gm
 const IMAGE = /!\[[^\]]*\]\([^)]*\)/g
 const LINK = /\[([^\]]*)\]\([^)]*\)/g
 const HEADING = /^#{1,6} +(.+)$/
+const SUBHEADING = /^#{2,6} /
 const HEADING_START = /^(?=#{1,6} )/m
 
 const toTerm = term => {
@@ -49,15 +50,20 @@ const toSection = block => {
     : { heading: '', text: block.trim() }
 }
 
+const isHeadingOnly = block => SUBHEADING.test(block) && !toSection(block).text
+
 const toDocument = ({ pathname, title, description = '', markdown }) => {
-  const blocks = toPlainText(markdown).split(HEADING_START).map(toSection)
-  const sections = blocks.filter(({ text }) => text)
+  const blocks = toPlainText(markdown).split(HEADING_START)
+  const sections = [
+    ...blocks.map(toSection).filter(({ text }) => text),
+    ...blocks.filter(isHeadingOnly).map(toSection)
+  ]
   return {
     pathname,
     title,
     description,
     sections,
-    headings: blocks.map(({ heading }) => heading).join('\n'),
+    headings: sections.map(({ heading }) => heading).join('\n'),
     text: sections.map(({ text }) => text).join('\n')
   }
 }
@@ -102,7 +108,7 @@ const toExcerpt = (sections, terms) => {
     bestMatch(paragraphs, terms, paragraph => paragraph)
   )
   const excerpt = truncate(paragraphs.slice(start).join('\n\n'))
-  return heading ? `**${heading}**\n\n${excerpt}` : excerpt
+  return [heading && `**${heading}**`, excerpt].filter(Boolean).join('\n\n')
 }
 
 const toResult = ({ id, title, description, sections, terms }) =>

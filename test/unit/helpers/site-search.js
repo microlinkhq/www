@@ -72,11 +72,23 @@ describe('searchMarkdown', () => {
         '# Setup\n\nIntro.\n\n## Homebrew\n\n```bash\nbrew install x\n```\n\n## Platforms\n\n### Linux\n\nUse apt.\n'
     }
     const setup = loadSearchIndex(serializeSearchIndex([page]))
-    for (const query of ['homebrew', 'platforms']) {
-      expect(urls(searchMarkdown(setup, query)), query).toEqual([
-        'https://microlink.io/docs/install.md'
-      ])
+    for (const heading of ['Homebrew', 'Platforms']) {
+      expect(searchMarkdown(setup, heading.toLowerCase())).toBe(
+        `# Search results\n\n## [Setup](https://microlink.io/docs/install.md)\n\n**${heading}**\n`
+      )
     }
+  })
+
+  test('prefers a section with text over a heading alone', () => {
+    const page = {
+      pathname: '/docs/install',
+      title: 'Setup',
+      markdown: '# Setup\n\n## Linux\n\n### Packages\n\nOn Linux, use apt.\n'
+    }
+    const setup = loadSearchIndex(serializeSearchIndex([page]))
+    expect(searchMarkdown(setup, 'linux')).toContain(
+      '**Packages**\n\nOn Linux, use apt.'
+    )
   })
 
   test('tolerates a typo', () => {
