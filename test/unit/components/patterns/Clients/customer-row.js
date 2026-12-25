@@ -17,9 +17,8 @@ vi.mock('../../../../../data/analytics.json', () => ({
 const CUSTOMERS = [
   ['Community', 'https://community.com', 'community.com.png'],
   ['Impact', 'https://impact.com', 'impact.com.png'],
-  ['Mirror', 'https://mirror.xyz', 'mirror.xyz.png'],
   ['Padlet', 'https://padlet.com', 'padlet.com.png'],
-  ['SkedSocial', 'https://skedsocial.com', 'skedsocial.com.png']
+  ['Sked Social', 'https://skedsocial.com', 'skedsocial.com.png']
 ]
 
 const customersOf = html =>
@@ -29,6 +28,6 @@ const customersOf = html =>
     )
   ].map(([, url, name, image]) => [name, url, image])
 
-test('the product pages show the five customers', () => {
+test('the product pages show the current customers', () => {
   expect(customersOf(renderMarkup(<Clients />))).toEqual(CUSTOMERS)
 })

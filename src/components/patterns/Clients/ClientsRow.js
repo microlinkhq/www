@@ -19,19 +19,13 @@ const CLIENTS = [
     logo: { src: '/images/clients/impact.com.png', alt: 'Impact' }
   },
   {
-    name: 'Mirror',
-    description: 'Web3 publishing platform',
-    url: 'https://mirror.xyz',
-    logo: { src: '/images/clients/mirror.xyz.png', alt: 'Mirror' }
-  },
-  {
     name: 'Padlet',
     description: 'Visual collaboration tool',
     url: 'https://padlet.com',
     logo: { src: '/images/clients/padlet.com.png', alt: 'Padlet' }
   },
   {
-    name: 'SkedSocial',
+    name: 'Sked Social',
     description: 'Marketing platform',
     url: 'https://skedsocial.com',
     logo: { src: '/images/clients/skedsocial.com.png', alt: 'Sked Social' }
@@ -60,14 +54,19 @@ const ClientLogo = styled(Flex)`
 `
 
 export const ClientsRow = () => (
-  <Flex
+  <Box
     css={theme({
+      display: 'grid',
+      gridTemplateColumns: [
+        'repeat(2, minmax(0, 1fr))',
+        'repeat(2, minmax(0, 1fr))',
+        'repeat(4, minmax(0, 1fr))',
+        'repeat(4, minmax(0, 1fr))'
+      ],
       pt: [3, 3, 4, 4],
-      px: [3, 4, 4, 0],
-      flexWrap: ['wrap', 'wrap', 'nowrap', 'nowrap'],
-      justifyContent: 'center',
-      alignItems: 'center',
-      gap: [4, 4, 5, 5],
+      columnGap: [3, 3, 4, 4],
+      rowGap: 4,
+      width: '100%',
       maxWidth: layout.large
     })}
   >
@@ -110,5 +109,5 @@ export const ClientsRow = () => (
         </Text>
       </ClientLogo>
     ))}
-  </Flex>
+  </Box>
 )
