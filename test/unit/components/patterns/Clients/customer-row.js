@@ -2,7 +2,10 @@ import React from 'react'
 import { expect, test, vi } from 'vitest'
 
 import { Clients } from '../../../../../src/components/patterns/Clients'
+import { ClientsRow } from '../../../../../src/components/patterns/Clients/ClientsRow'
+import { breakpoints, space } from '../../../../../src/theme'
 import { renderMarkup } from '../../../../utils/render-markup'
+import { renderStyles } from '../../../../utils/render-styles'
 
 vi.mock('../../../../../data/analytics.json', () => ({
   default: [
@@ -30,4 +33,14 @@ const customersOf = html =>
 
 test('the product pages show the current customers', () => {
   expect(customersOf(renderMarkup(<Clients />))).toEqual(CUSTOMERS)
+})
+
+test('the row keeps a side gutter while it spans the whole screen', () => {
+  const { html, css } = renderStyles(<ClientsRow />)
+  const [, rowClass] = html.match(/^<div class="(?:[^"]* )?([^" ]+)"/)
+  const [, tabletRules] = css.match(
+    new RegExp(`min-width: ${breakpoints[1]}\\)\\{\\.${rowClass}\\{([^}]*)\\}`)
+  )
+  expect(tabletRules).toContain(`padding-left:${space[4]};`)
+  expect(tabletRules).toContain(`padding-right:${space[4]};`)
 })

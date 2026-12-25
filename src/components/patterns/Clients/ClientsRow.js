@@ -53,23 +53,26 @@ const ClientLogo = styled(Flex)`
   }
 `
 
+const CustomerGrid = styled(Box)`
+  ${theme({
+    display: 'grid',
+    gridTemplateColumns: [
+      'repeat(2, minmax(0, 1fr))',
+      'repeat(2, minmax(0, 1fr))',
+      'repeat(4, minmax(0, 1fr))',
+      'repeat(4, minmax(0, 1fr))'
+    ],
+    pt: [3, 3, 4, 4],
+    px: [0, 0, 4, 0],
+    columnGap: [3, 3, 4, 4],
+    rowGap: 4,
+    width: '100%',
+    maxWidth: layout.large
+  })}
+`
+
 export const ClientsRow = () => (
-  <Box
-    css={theme({
-      display: 'grid',
-      gridTemplateColumns: [
-        'repeat(2, minmax(0, 1fr))',
-        'repeat(2, minmax(0, 1fr))',
-        'repeat(4, minmax(0, 1fr))',
-        'repeat(4, minmax(0, 1fr))'
-      ],
-      pt: [3, 3, 4, 4],
-      columnGap: [3, 3, 4, 4],
-      rowGap: 4,
-      width: '100%',
-      maxWidth: layout.large
-    })}
-  >
+  <CustomerGrid>
     {CLIENTS.map(({ name, description, logo, url }) => (
       <ClientLogo
         as='a'
@@ -109,5 +112,5 @@ export const ClientsRow = () => (
         </Text>
       </ClientLogo>
     ))}
-  </Box>
+  </CustomerGrid>
 )
