@@ -10,7 +10,10 @@ import { Button } from 'components/elements/Button/Button'
 import ArrowLink from 'components/patterns/ArrowLink'
 import MultiCodeEditorInteractive from 'components/patterns/MultiCodeEditor/MultiCodeEditorInteractive'
 import { useClipboard } from 'components/hook/use-clipboard'
+import { trackEvent } from 'helpers/gtag'
 import { findVariables } from 'helpers/html-to-image'
+
+import { COPY_URL_EVENT } from '../shared'
 
 export const PANEL_TITLE = 'Image URL'
 export const NO_VARIABLES_HINT =
@@ -121,7 +124,10 @@ const UrlField = ({ html, url, mqlCode, tooLarge, failed }) => {
       >
         <Button
           disabled={!url}
-          onClick={() => toClipboard({ copy: url, text: COPIED_TEXT })}
+          onClick={() => {
+            trackEvent(COPY_URL_EVENT)
+            toClipboard({ copy: url, text: COPIED_TEXT })
+          }}
         >
           Copy URL
         </Button>

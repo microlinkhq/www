@@ -9,6 +9,7 @@ import { Pane, PaneBody, PaneFooter } from 'components/pages/editor/pane'
 import { useErrorModalFocus } from 'components/hook/use-error-modal-focus'
 import { ErrorModal } from 'components/patterns/ApiError/ErrorModal'
 import { getErrorMeta } from 'helpers/api-error'
+import { trackEvent } from 'helpers/gtag'
 import {
   MAX_FIT_HEIGHT,
   MEASURE_CONTENT_HEIGHT
@@ -16,6 +17,7 @@ import {
 import { imageFilename, toRenderOptions } from 'helpers/html-to-image'
 import { visuallyHiddenCss } from 'helpers/visually-hidden'
 
+import { DOWNLOAD_EVENT } from '../shared'
 import { OutputBar } from './output-bar'
 import { useElementSize } from './use-element-size'
 
@@ -269,7 +271,12 @@ const RenderedImage = ({ image, bounds }) => {
 }
 
 const DownloadLink = ({ image }) => (
-  <Button as='a' href={image.src} download={imageFilename(image.format)}>
+  <Button
+    as='a'
+    href={image.src}
+    download={imageFilename(image.format)}
+    onClick={() => trackEvent(DOWNLOAD_EVENT, { format: image.format })}
+  >
     Download {FORMAT_LABELS[image.format]}
   </Button>
 )

@@ -7,7 +7,7 @@ export const STRUCTURED_DATA = toolStructuredData({
   name: TOOL_NAME,
   url: TOOL_URL,
   description:
-    'Convert HTML and CSS to PNG or JPG in a real Chrome browser. Open Graph templates, live preview and an image URL that renders on demand. Free, no login.',
+    'Convert HTML to an image for free. Paste HTML and CSS or an Open Graph template, preview it live and download a PNG or JPG rendered in Chrome. No login.',
   category: 'DeveloperApplication',
   keywords:
     'html to image, html to png, html to jpg, css to image, html to image converter, convert html to image, html to image api, dynamic og image, og image generator, open graph image generator, open graph image size',

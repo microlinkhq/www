@@ -9,6 +9,10 @@ import {
   presetFor,
   SIZE_PRESETS
 } from '../../../../src/components/pages/html-to-image/shared'
+import {
+  findTool,
+  TOOLS
+} from '../../../../src/components/patterns/Tools/toolCatalog'
 import { TEMPLATES } from '../../../../src/components/pages/html-to-image/templates'
 import { decodeEntities } from '../../../../src/helpers/decode-entities'
 import { fullTitle } from '../../../../src/helpers/full-title'
@@ -72,7 +76,7 @@ describe('html to image page', () => {
     const { title, noSuffix } = metaProps()
     const rendered = fullTitle({ title, name: SITE_NAME, noSuffix })
     expect(rendered).toBe(
-      'HTML to Image: Convert HTML to PNG or JPG - Microlink'
+      'HTML to Image: Free HTML to PNG or JPG Converter - Microlink'
     )
     expect(rendered.length).toBeLessThanOrEqual(TITLE_MAX_LENGTH)
   })
@@ -211,6 +215,19 @@ describe('html to image page', () => {
     for (const name of Object.keys(TEMPLATES[0].variables)) {
       expect(markup).toMatch(new RegExp(`<input[^>]*name="${name}"`))
     }
+  })
+
+  test('the API section links to the Screenshot API product page', () => {
+    expect(pageMarkup().split('id="api"')[1]).toMatch(
+      /<a[^>]*href="\/screenshot"[^>]*>Screenshot API<\/a>/
+    )
+  })
+
+  test('the tools index promises the same formats as the tool', () => {
+    const images = TOOLS.find(({ category }) => category === 'Images')
+    const copy = `${images.description} ${findTool(PAGE_URL).description}`
+    expect(copy).toMatch(/PNG or JPG/)
+    expect(copy).not.toMatch(/webp/i)
   })
 
   test('no WebP is promised anywhere, since the screenshot API cannot encode it', () => {

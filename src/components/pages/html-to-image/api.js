@@ -1,5 +1,6 @@
 import React from 'react'
 import { layout } from 'theme'
+import { Link } from 'components/elements/Link'
 import { ToolApi } from 'components/patterns/Tools/ToolApi'
 
 export const API_EXAMPLE = {
@@ -21,9 +22,11 @@ export const HtmlToImageApi = () => (
     height={220}
     caption={
       <>
-        The image URL is one API call. <b>scripts</b> writes your HTML into the
-        page and fills it from the <b>url</b>, <b>screenshot</b> captures it,
-        and <b>embed</b> answers with the image itself.
+        The image URL is one call to the{' '}
+        <Link href='/screenshot'>Screenshot API</Link>. <b>scripts</b> writes
+        your HTML into the page and fills it from the <b>url</b>,{' '}
+        <b>screenshot</b> captures it, and <b>embed</b> answers with the image
+        itself.
       </>
     }
     mqlCode={API_EXAMPLE}
