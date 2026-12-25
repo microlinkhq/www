@@ -13,7 +13,7 @@ export const getResultPreview = ({
   config,
   useCard,
   editOverrides,
-  frameHeight
+  measuredFrame
 }) => {
   const apiHasIframe = Boolean(data.iframe?.html)
   const showCard = useCard || !apiHasIframe
@@ -29,7 +29,7 @@ export const getResultPreview = ({
       copyHtml: frameMarkup({
         html: previewHtml,
         scripts: iframeScripts,
-        height: frameHeight
+        measuredFrame
       })
     }
   }

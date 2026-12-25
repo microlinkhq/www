@@ -35,11 +35,6 @@ describe('getResultPreview', () => {
     expect(preview.copyHtml).toContain('embed.js')
   })
 
-  test('copies the height the preview measured', () => {
-    const { copyHtml } = getPreview({ data: EMBED, frameHeight: 731 })
-    expect(copyHtml).toContain(' height="731"')
-  })
-
   test('shows the card when chosen, or when there is no iframe', () => {
     expect(getPreview({ data: EMBED, useCard: true })).toMatchObject({
       apiHasIframe: true,

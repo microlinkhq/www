@@ -269,6 +269,7 @@ export const ResultArea = ({
   const [useCard, setUseCard] = useState(false)
   const [editOverrides, setEditOverrides] = useState({})
   const { editHint, showEditHint } = useEditHint(data)
+  const [frameSrc, setFrameSrc] = useState()
   const [frameHeight, setFrameHeight] = useState()
   const [prevData, setPrevData] = useState(data)
 
@@ -276,7 +277,6 @@ export const ResultArea = ({
     setPrevData(data)
     setUseCard(false)
     setEditOverrides({})
-    setFrameHeight(undefined)
   }
 
   const onEditField = useCallback((field, value) => {
@@ -284,6 +284,11 @@ export const ResultArea = ({
       if ((prev[field] ?? '') === value) return prev
       return { ...prev, [field]: value }
     })
+  }, [])
+
+  const onFrameHeight = useCallback((height, src) => {
+    setFrameHeight(height)
+    setFrameSrc(src)
   }, [])
 
   const handleReset = useCallback(() => {
@@ -305,7 +310,7 @@ export const ResultArea = ({
       config,
       useCard,
       editOverrides,
-      frameHeight
+      measuredFrame: { src: frameSrc, height: frameHeight }
     })
 
   return (
@@ -342,7 +347,7 @@ export const ResultArea = ({
           iframeScripts={iframeScripts}
           hoverTarget={hoverTarget}
           onEditField={onEditField}
-          onFrameHeight={setFrameHeight}
+          onFrameHeight={onFrameHeight}
         />
       </ResultGrid>
       <HtmlPane html={copyHtml} provider={provider} />

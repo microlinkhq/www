@@ -1,6 +1,11 @@
 import { escAttr } from 'helpers/link-card'
 
-import { documentUrl, SANDBOX_PERMISSIONS } from './document-url'
+import {
+  documentUrl,
+  FRAME_MIN_HEIGHT,
+  SANDBOX_PERMISSIONS
+} from './document-url'
+import { cappedWidthOf } from './frame-width'
 import { FRAME_ALLOW, FRAME_TITLE } from './provider-frame'
 import { playerOf } from './provider-player'
 
@@ -21,11 +26,22 @@ const attributeOf = ([name, value]) => {
     : ` ${name.toLowerCase()}="${escAttr(value)}"`
 }
 
+const previewStyleOf = (src, style) => {
+  const cappedWidth = cappedWidthOf(src)
+  return {
+    display: 'block',
+    marginInline: 'auto',
+    maxWidth: '100%',
+    ...style,
+    ...(cappedWidth && { maxWidth: cappedWidth })
+  }
+}
+
 const iframeOf = ({ style, ...attributes }) => {
   const entries = Object.entries({
     ...attributes,
     loading: 'lazy',
-    style: cssOf({ maxWidth: '100%', ...style })
+    style: cssOf(previewStyleOf(attributes.src, style))
   })
   return `<iframe${entries.map(attributeOf).join('')}></iframe>`
 }
@@ -35,18 +51,20 @@ const playerMarkup = ({ frame, wrapperStyle }) =>
     ? `<div style="${escAttr(cssOf(wrapperStyle))}">${iframeOf(frame)}</div>`
     : iframeOf(frame)
 
-export const frameMarkup = ({
-  html,
-  scripts,
-  height = DEFAULT_FRAME_HEIGHT
-}) => {
+const heightOf = (src, measuredFrame) =>
+  measuredFrame?.src === src
+    ? Math.max(measuredFrame.height, FRAME_MIN_HEIGHT)
+    : DEFAULT_FRAME_HEIGHT
+
+export const frameMarkup = ({ html, scripts, measuredFrame }) => {
   const player = playerOf(html, scripts)
   if (player) return playerMarkup(player)
+  const src = documentUrl(html, scripts)
   return iframeOf({
-    src: documentUrl(html, scripts),
+    src,
     title: FRAME_TITLE,
     width: '100%',
-    height,
+    height: heightOf(src, measuredFrame),
     sandbox: SANDBOX_PERMISSIONS,
     allow: FRAME_ALLOW,
     style: { border: 0 }

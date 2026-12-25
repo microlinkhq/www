@@ -37,14 +37,27 @@ describe('the copied code of a widget', () => {
     }
   )
 
-  test('takes the measured height, or a default before there is one', () => {
-    expect(attribute(markup, 'height')).toBe(String(DEFAULT_FRAME_HEIGHT))
-    expect(
-      attribute(
-        frameMarkup({ html: WIDGET, scripts: SCRIPTS, height: 731 }),
-        'height'
-      )
-    ).toBe('731')
+  const heightWith = measuredFrame =>
+    attribute(
+      frameMarkup({ html: WIDGET, scripts: SCRIPTS, measuredFrame }),
+      'height'
+    )
+
+  test('takes the height measured on this document', () => {
+    const src = attribute(markup, 'src')
+    expect(heightWith({ src, height: 731 })).toBe('731')
+  })
+
+  test('is never shorter than the frame the preview shows', () => {
+    const src = attribute(markup, 'src')
+    expect(heightWith({ src, height: 150 })).toBe('240')
+  })
+
+  test.each([
+    ['before there is a measurement', undefined],
+    ['after one from another document', { src: 'data:,', height: 731 }]
+  ])('takes a default height %s', (_, measuredFrame) => {
+    expect(heightWith(measuredFrame)).toBe(String(DEFAULT_FRAME_HEIGHT))
   })
 })
 
@@ -56,7 +69,7 @@ describe('the copied code of a player', () => {
         scripts: []
       })
     ).toBe(
-      '<div style="position:relative;padding-bottom:56.25%"><iframe src="https://player.example/v/1?a=1&amp;b=2" title="A &quot;video&quot;" width="640" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy" style="max-width:100%;border:0;aspect-ratio:16 / 9"></iframe></div>'
+      '<div style="position:relative;padding-bottom:56.25%"><iframe src="https://player.example/v/1?a=1&amp;b=2" title="A &quot;video&quot;" width="640" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy" style="display:block;margin-inline:auto;max-width:100%;border:0;aspect-ratio:16 / 9"></iframe></div>'
     )
   })
 
@@ -66,5 +79,21 @@ describe('the copied code of a player', () => {
     })
     expect(markup).toMatch(ONE_FRAME)
     expect(markup).not.toMatch(/onload|track|data-id/)
+  })
+
+  test('keeps an empty sandbox, and adds no permission it lacks', () => {
+    const markup = frameMarkup({
+      html: '<iframe src="https://player.example/v/1" sandbox=""></iframe>'
+    })
+    expect(markup).toContain(' sandbox=""')
+    expect(markup).not.toMatch(/allowfullscreen| allow=|scrolling|width="/)
+  })
+
+  test('caps the width of a player the preview caps', () => {
+    expect(
+      frameMarkup({
+        html: '<iframe src="https://www.nytimes.com/svc/oembed/?url=a" style="max-width:600px"></iframe>'
+      })
+    ).toContain('max-width:min(100%,440px)')
   })
 })

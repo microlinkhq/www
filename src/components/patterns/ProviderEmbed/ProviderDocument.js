@@ -2,13 +2,17 @@ import React, { useEffect, useMemo, useRef, useState } from 'react'
 import styled from 'styled-components'
 
 import { RESIZE_MESSAGE_TYPE } from './document-runtime'
-import { documentUrl, SANDBOX_PERMISSIONS } from './document-url'
+import {
+  documentUrl,
+  FRAME_MIN_HEIGHT,
+  SANDBOX_PERMISSIONS
+} from './document-url'
 import { FRAME_ALLOW, FRAME_TITLE } from './provider-frame'
 
 const Frame = styled('iframe')`
   display: block;
   width: 100%;
-  min-height: 240px;
+  min-height: ${FRAME_MIN_HEIGHT}px;
   border: 0;
   background: transparent;
 `
@@ -24,11 +28,11 @@ const SizedFrame = ({ src, onHeight }) => {
       const next = Number(data.height)
       if (!Number.isFinite(next) || next <= 0) return
       setHeight(Math.ceil(next))
-      onHeight?.(Math.ceil(next))
+      onHeight?.(Math.ceil(next), src)
     }
     window.addEventListener('message', onMessage)
     return () => window.removeEventListener('message', onMessage)
-  }, [onHeight])
+  }, [onHeight, src])
 
   return (
     <Frame

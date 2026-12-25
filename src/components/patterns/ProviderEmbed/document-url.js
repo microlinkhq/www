@@ -3,6 +3,8 @@ import { FRAME_WIDTH_CSS } from './frame-width'
 
 const BASE_URL = 'https://microlink.io/'
 
+export const FRAME_MIN_HEIGHT = 240
+
 export const SANDBOX_PERMISSIONS =
   'allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox allow-forms allow-presentation'
 
