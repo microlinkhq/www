@@ -5,6 +5,7 @@ import { Button } from 'components/elements/Button/Button'
 import { popIn, popOut } from 'components/keyframes'
 import { theme, transition, colors, touchTargets, speed } from 'theme'
 import { Link } from 'components/elements/Link'
+import { linkStyle } from 'components/elements/Link/base'
 import styled from 'styled-components'
 import Text from 'components/elements/Text'
 import Flex from 'components/elements/Flex'
@@ -96,21 +97,24 @@ const Panel = styled(Flex)`
 `
 
 const DeclineButton = styled('button')`
+  ${linkStyle};
   touch-action: manipulation;
   -webkit-tap-highlight-color: transparent;
 
   ${theme({
     fontFamily: 'sans',
     fontSize: 1,
-    fontWeight: 'bold',
-    color: 'black',
+    lineHeight: 0,
+    color: 'link',
     bg: 'transparent',
     border: 0,
     borderRadius: 2,
     px: 3,
     py: '12px',
     minHeight: touchTargets.minHeight,
-    cursor: 'pointer'
+    _hover: {
+      color: 'hoverLink'
+    }
   })}
 
   &:focus-visible {
