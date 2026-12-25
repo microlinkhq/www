@@ -31,8 +31,6 @@ describe('tool error panel', () => {
     expect(source).toContain("src: 'https://www.nytimes.com/svc/oembed/'")
     expect(source).toContain("maxWidth: '440px'")
     expect(embed('index').split('FRAME_WIDTH_CSS').length - 1).toBe(2)
-    expect(embed('ProviderDocument').split('FRAME_WIDTH_CSS').length - 1).toBe(
-      2
-    )
+    expect(embed('document-url').split('FRAME_WIDTH_CSS').length - 1).toBe(2)
   })
 })

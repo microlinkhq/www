@@ -204,7 +204,8 @@ const PreviewResultColumn = ({
   previewHtml,
   iframeScripts,
   hoverTarget,
-  onEditField
+  onEditField,
+  onFrameHeight
 }) => (
   <PreviewColumn>
     <Flex
@@ -236,6 +237,7 @@ const PreviewResultColumn = ({
         hoverTarget={hoverTarget}
         scripts={!showCard ? iframeScripts : undefined}
         onEditField={onEditField}
+        onFrameHeight={onFrameHeight}
       />
       {showCard && editHint !== 'idle'
         ? (
@@ -267,6 +269,8 @@ export const ResultArea = ({
   const [useCard, setUseCard] = useState(false)
   const [editOverrides, setEditOverrides] = useState({})
   const { editHint, showEditHint } = useEditHint(data)
+  const [frameSrc, setFrameSrc] = useState()
+  const [frameHeight, setFrameHeight] = useState()
   const [prevData, setPrevData] = useState(data)
 
   if (data !== prevData) {
@@ -280,6 +284,11 @@ export const ResultArea = ({
       if ((prev[field] ?? '') === value) return prev
       return { ...prev, [field]: value }
     })
+  }, [])
+
+  const onFrameHeight = useCallback((height, src) => {
+    setFrameHeight(height)
+    setFrameSrc(src)
   }, [])
 
   const handleReset = useCallback(() => {
@@ -296,7 +305,13 @@ export const ResultArea = ({
   if (!data) return null
 
   const { apiHasIframe, showCard, iframeScripts, previewHtml, copyHtml } =
-    getResultPreview({ data, config, useCard, editOverrides })
+    getResultPreview({
+      data,
+      config,
+      useCard,
+      editOverrides,
+      measuredFrame: { src: frameSrc, height: frameHeight }
+    })
 
   return (
     <Flex
@@ -332,6 +347,7 @@ export const ResultArea = ({
           iframeScripts={iframeScripts}
           hoverTarget={hoverTarget}
           onEditField={onEditField}
+          onFrameHeight={onFrameHeight}
         />
       </ResultGrid>
       <HtmlPane html={copyHtml} provider={provider} />

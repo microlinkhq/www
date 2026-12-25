@@ -22,7 +22,7 @@ const getPreview = props =>
   })
 
 describe('getResultPreview', () => {
-  test('shows the iframe and only copies its scripts', () => {
+  test('shows the iframe and copies it in a frame of its own', () => {
     const preview = getPreview({ data: EMBED })
     expect(preview).toMatchObject({
       apiHasIframe: true,
@@ -31,7 +31,8 @@ describe('getResultPreview', () => {
     })
     expect(preview.previewHtml).toContain('https://player.example')
     expect(preview.previewHtml).not.toContain('embed.js')
-    expect(preview.copyHtml).toContain('https://player.example/embed.js')
+    expect(preview.copyHtml).toMatch(/^<iframe [^<>]*><\/iframe>$/)
+    expect(preview.copyHtml).toContain('embed.js')
   })
 
   test('shows the card when chosen, or when there is no iframe', () => {

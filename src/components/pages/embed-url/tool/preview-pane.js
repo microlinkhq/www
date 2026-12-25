@@ -140,7 +140,8 @@ export const PreviewPane = ({
   hasIframe,
   hoverTarget,
   scripts,
-  onEditField
+  onEditField,
+  onFrameHeight
 }) => {
   const cardRef = useRef(null)
 
@@ -205,7 +206,11 @@ export const PreviewPane = ({
       {hasIframe
         ? (
           <IframePreviewFrame>
-            <ProviderEmbed html={html} scripts={scripts} />
+            <ProviderEmbed
+              html={html}
+              scripts={scripts}
+              onHeight={onFrameHeight}
+            />
           </IframePreviewFrame>
           )
         : (

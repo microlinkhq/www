@@ -57,6 +57,18 @@ export const FRAME_TITLE = 'Provider embed'
 
 export const FRAME_ALLOW = FRAME_FEATURES.join('; ')
 
+export const EMBED_BOX_STYLE = {
+  position: 'relative',
+  width: '100%',
+  contain: 'layout paint'
+}
+
+export const EMBED_FRAME_STYLE = {
+  display: 'block',
+  maxWidth: '100%',
+  marginInline: 'auto'
+}
+
 export const attributesOf = source => {
   const pairs = Array.from(
     source.matchAll(ATTRIBUTE),
