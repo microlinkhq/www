@@ -1,6 +1,7 @@
 import React from 'react'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
+import { htmlToMarkdown } from '../../../src/helpers/html-to-markdown'
 import { getCustomer } from '../../../src/components/patterns/CustomerStory/customers'
 import PricingPage from '../../../src/pages/pricing'
 import { colors } from '../../../src/theme'
@@ -20,7 +21,9 @@ vi.mock('components/patterns/Plans/Plans', () => ({
   default: () => <section id='pricing-plans' />
 }))
 vi.mock('components/pages/pricing/hero', () => ({ default: () => null }))
-vi.mock('components/pages/pricing/book-call', () => ({ default: () => null }))
+vi.mock('components/pages/pricing/book-call', () => ({
+  default: () => <section id='book-call' />
+}))
 vi.mock('components/pages/pricing/comparison', () => ({ default: () => null }))
 vi.mock('components/pages/pricing/build-vs-buy', () => ({
   default: () => null
@@ -46,14 +49,29 @@ describe('pricing page testimonials', () => {
     expect(styleOf(section, css, 'display')).not.toBe('none')
   })
 
-  test('follows the plans', () => {
+  test('sits between the plans and the call booking', () => {
     const ids = [...html.matchAll(/<section[^>]*id="([^"]+)"/g)]
-    expect(ids.map(([, id]) => id)).toEqual(['pricing-plans', 'testimonials'])
+    expect(ids.map(([, id]) => id)).toEqual([
+      'pricing-plans',
+      'testimonials',
+      'book-call'
+    ])
   })
 
   test('outlines each card softly', () => {
     const [card] = html.match(/<figure[^>]*>/)
     expect(styleOf(card, css, 'border-color')).toBe(colors.black10)
+  })
+
+  test('leaves the photos out of the Markdown version', () => {
+    const markdown = htmlToMarkdown({
+      html,
+      selectors: ['main'],
+      url: 'https://microlink.io/pricing'
+    })
+
+    expect(markdown).toContain(`> ${QUOTED[0].quote}`)
+    expect(markdown).not.toContain('![')
   })
 
   test('quotes published customer stories word for word', async () => {

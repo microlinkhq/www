@@ -87,6 +87,7 @@ const Testimonial = ({ quote, author, role, name, avatar }) => (
       <Avatar
         src={avatar}
         alt=''
+        aria-hidden='true'
         width={AVATAR_SIZE}
         height={AVATAR_SIZE}
         loading='lazy'
@@ -134,8 +135,7 @@ const Testimonials = () => (
         <span css={theme({ color: 'secondary' })}>production</span>.
       </Subhead>
       <Caption forwardedAs='div' css={theme({ pt: [3, 3, 4, 4] })}>
-        Engineers, founders and platform teams pick Microlink because it just
-        works.
+        What Microlink does in their products, in their words.
       </Caption>
     </Box>
     <Flex
