@@ -17,10 +17,10 @@ const rowsOf = node => {
 const rows = (
   await Promise.all(
     PAGES.map(async page => {
-      const { COMPARISON, COMPARISON_DATA } = await import(
+      const { COMPARISON } = await import(
         `../../../../../src/components/pages/${page}/shared.js`
       )
-      return rowsOf([COMPARISON, COMPARISON_DATA]).map(row => ({
+      return rowsOf(COMPARISON).map(row => ({
         page,
         ...row
       }))
