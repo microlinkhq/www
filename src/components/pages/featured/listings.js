@@ -154,5 +154,17 @@ export const LISTINGS = [
     url: 'https://factchecktool.com/en/tools/data-analysis/microlink',
     logo: '/images/featured/factchecktool.png',
     description: 'Directory of tools with user reviews.'
+  },
+  {
+    name: 'Zapier',
+    url: 'https://zapier.com/apps/microlink/integrations',
+    logo: '/images/featured/zapier.png',
+    description: 'App directory, with the Microlink integration.'
+  },
+  {
+    name: 'NCNodes',
+    url: 'https://ncnodes.com/package/n8n-nodes-microlink',
+    logo: '/images/featured/ncnodes.png',
+    description: 'Directory of n8n community nodes.'
   }
 ]
