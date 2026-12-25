@@ -18,4 +18,5 @@ test('the title is the only heading of the markdown hero intro', () => {
     { level: 1, text: 'URL to Markdown API' }
   ])
   expect(markup).toContain('80% fewer tokens than raw HTML')
+  expect(markup).toContain('Every request costs the same.')
 })
