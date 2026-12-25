@@ -479,9 +479,7 @@ describe('writing a prompt', () => {
 
   test('deleting the URL by hand is an edit like any other', async () => {
     await mountHero()
-    await pick('PDF')
-    await typeInEditor('generate PDF of typed.example.com')
-    await page.click(productChip(), () => {}, { stopPropagation () {} })
+    await typeInEditor(TYPED_PROMPT)
     await pick('PDF')
     const shared = sharedUrls.length
     await typeInEditor('generate PDF of ')
