@@ -16,7 +16,6 @@ import Comparison from 'components/pages/pricing/comparison'
 import Capabilities from 'components/pages/pricing/capabilities'
 import BuildVsBuy from 'components/pages/pricing/build-vs-buy'
 import Testimonials from 'components/pages/pricing/testimonials'
-import Clients from 'components/pages/pricing/clients'
 import Cta from 'components/pages/pricing/cta'
 import { OFFER_CURRENCY } from 'helpers/schema-org'
 
@@ -83,10 +82,9 @@ const PricingPage = () => {
         <Box css={theme({ position: 'relative', zIndex: 1 })}>
           <Hero />
           <Plans footer='stats' nameAs='h2' />
+          <Testimonials />
           <BookCall />
           <Comparison />
-          <Testimonials />
-          <Clients />
           <BuildVsBuy />
           <Capabilities />
           <PricingFaq />
