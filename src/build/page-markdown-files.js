@@ -19,6 +19,8 @@ const {
 const { htmlToMarkdown } = require('../helpers/html-to-markdown')
 const { prependTitle } = require('../helpers/markdown-title')
 const { buildLlmsTxt, pageLabel } = require('../helpers/llms-txt')
+const { withAgentFrontMatter } = require('../helpers/agent-search')
+const { serializeSearchIndex } = require('../helpers/site-search')
 const { pageMetadata } = require('../helpers/og-card-metadata')
 const { readPageHtml } = require('./read-page-html')
 
@@ -60,10 +62,24 @@ const removeStaleMarkdownFiles = () => {
   return staleFiles.length
 }
 
+const writeSearchIndex = pages => {
+  const outputDir = path.join(process.cwd(), 'api')
+  mkdirSync(outputDir, { recursive: true })
+  writeFileSync(
+    path.join(outputDir, '_site-search.json'),
+    serializeSearchIndex(
+      pages.map(page => ({ ...page, title: pageLabel(page) }))
+    )
+  )
+}
+
 const createPageMarkdownFiles = async ({ graphql, reporter }) => {
   const removedCount = removeStaleMarkdownFiles()
   reporter.info(`Removed ${removedCount} markdown files before writing pages`)
-  writeFileSync(path.join(process.cwd(), 'public', '404.md'), notFoundMarkdown)
+  writeFileSync(
+    path.join(process.cwd(), 'public', '404.md'),
+    withAgentFrontMatter(notFoundMarkdown)
+  )
 
   const query = `
   {
@@ -124,8 +140,9 @@ const createPageMarkdownFiles = async ({ graphql, reporter }) => {
       )
       const title = docsTitles.get(pathname) || pageLabel(page)
       mkdirSync(path.dirname(outputPath), { recursive: true })
-      writeFileSync(outputPath, prependTitle(title, markdown))
-      return page
+      const titledMarkdown = prependTitle(title, markdown)
+      writeFileSync(outputPath, withAgentFrontMatter(titledMarkdown))
+      return { ...page, markdown: titledMarkdown }
     }
   )
   const duration = Date.now() - startTime
@@ -138,6 +155,9 @@ const createPageMarkdownFiles = async ({ graphql, reporter }) => {
     buildLlmsTxt(pages)
   )
   reporter.info(`Generated llms.txt with ${pages.length} pages`)
+
+  writeSearchIndex(pages)
+  reporter.info(`Generated the search index with ${pages.length} pages`)
 }
 
 module.exports = { createPageMarkdownFiles }

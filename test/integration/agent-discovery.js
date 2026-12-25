@@ -316,3 +316,17 @@ describe('llms-full.txt', () => {
     ).toBe(false)
   })
 })
+
+describe('search for agents', () => {
+  test('the well-known path reaches the search function and its index', () => {
+    const { rewrites, functions } = JSON.parse(
+      fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8')
+    )
+    const { destination } = rewrites.find(
+      ({ source }) => source === '/.well-known/search'
+    )
+    const file = `${destination.slice(1)}.js`
+    expect(fs.existsSync(path.join(ROOT, file))).toBe(true)
+    expect(functions[file].includeFiles).toBe('api/_site-search.json')
+  })
+})

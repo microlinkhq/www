@@ -23,6 +23,9 @@ export const toMarkdownPath = pathname =>
 
 export const SITE_URL = 'https://microlink.io'
 
+export const toMarkdownUrl = pathname =>
+  `${SITE_URL}/${toMarkdownPath(pathname)}`
+
 export const notFoundLinks = [
   { href: '/', label: 'Home' },
   { href: '/docs', label: 'Documentation' },

@@ -1,6 +1,8 @@
 import React from 'react'
 import PropTypes from 'prop-types'
 
+import { AGENT_SEARCH } from './helpers/agent-search'
+
 export default function HTML (props) {
   return (
     <html lang='en' {...props.htmlAttributes}>
@@ -12,6 +14,9 @@ export default function HTML (props) {
         />
         <meta name='theme-color' content='#fff' />
         <meta name='color-scheme' content='light' />
+        {Object.entries(AGENT_SEARCH).map(([key, content]) => (
+          <meta key={key} name={`agent:${key}`} content={content} />
+        ))}
 
         <link rel='preconnect' href='https://fonts.googleapis.com' />
         <link

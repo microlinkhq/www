@@ -13,6 +13,7 @@ static/data/
 data/*.json
 data/skills-content/
 data/skills-repo/
+api/_site-search.json
 !data/healthcheck.json
 !data/git-timestamps-modified.json
 !data/git-timestamps-created.json
