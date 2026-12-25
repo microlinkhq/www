@@ -3,17 +3,14 @@ import styled from 'styled-components'
 
 import { FRAME_WIDTH_CSS } from './frame-width'
 import { ProviderDocument } from './ProviderDocument'
+import { EMBED_BOX_STYLE, EMBED_FRAME_STYLE } from './provider-frame'
 import { playerOf } from './provider-player'
 
 const EmbedBox = styled('div')`
-  position: relative;
-  width: 100%;
-  contain: layout paint;
+  ${EMBED_BOX_STYLE};
 
   & iframe {
-    display: block;
-    max-width: 100%;
-    margin-inline: auto;
+    ${EMBED_FRAME_STYLE};
   }
 
   ${FRAME_WIDTH_CSS}

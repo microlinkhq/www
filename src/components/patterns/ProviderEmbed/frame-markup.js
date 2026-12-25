@@ -6,16 +6,15 @@ import {
   SANDBOX_PERMISSIONS
 } from './document-url'
 import { cappedWidthOf } from './frame-width'
-import { FRAME_ALLOW, FRAME_TITLE } from './provider-frame'
+import {
+  EMBED_BOX_STYLE,
+  EMBED_FRAME_STYLE,
+  FRAME_ALLOW,
+  FRAME_TITLE
+} from './provider-frame'
 import { playerOf } from './provider-player'
 
 export const DEFAULT_FRAME_HEIGHT = 480
-
-const PREVIEW_BOX_STYLE = {
-  position: 'relative',
-  width: '100%',
-  contain: 'layout paint'
-}
 
 const kebabCase = property =>
   property.replace(/[A-Z]/g, letter => `-${letter.toLowerCase()}`)
@@ -35,9 +34,7 @@ const attributeOf = ([name, value]) => {
 const previewStyleOf = (src, style) => {
   const cappedWidth = cappedWidthOf(src)
   return {
-    display: 'block',
-    marginInline: 'auto',
-    maxWidth: '100%',
+    ...EMBED_FRAME_STYLE,
     ...style,
     ...(cappedWidth && { maxWidth: cappedWidth })
   }
@@ -53,7 +50,7 @@ const iframeOf = ({ style, ...attributes }) => {
 }
 
 const divOf = (style, content) =>
-  `<div style="${escAttr(cssOf(style))}">${content}</div>`
+  `<div${attributeOf(['style', cssOf(style) || undefined])}>${content}</div>`
 
 const OUT_OF_FLOW = /^(absolute|fixed)$/i
 
@@ -64,7 +61,7 @@ const playerMarkup = ({ frame, wrapperStyle }) => {
   const leavesTheFlow = [frame.style, wrapperStyle].some(style =>
     OUT_OF_FLOW.test(style?.position)
   )
-  return leavesTheFlow ? divOf(PREVIEW_BOX_STYLE, player) : player
+  return leavesTheFlow ? divOf(EMBED_BOX_STYLE, player) : player
 }
 
 const heightOf = (src, measuredFrame) =>

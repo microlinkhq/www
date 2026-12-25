@@ -69,8 +69,16 @@ describe('the copied code of a player', () => {
         scripts: []
       })
     ).toBe(
-      '<div style="position:relative;padding-bottom:56.25%"><iframe src="https://player.example/v/1?a=1&amp;b=2" title="A &quot;video&quot;" width="640" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy" style="display:block;margin-inline:auto;max-width:100%;border:0;aspect-ratio:16 / 9"></iframe></div>'
+      '<div style="position:relative;padding-bottom:56.25%"><iframe src="https://player.example/v/1?a=1&amp;b=2" title="A &quot;video&quot;" width="640" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen loading="lazy" style="display:block;max-width:100%;margin-inline:auto;border:0;aspect-ratio:16 / 9"></iframe></div>'
     )
+  })
+
+  test('writes a wrapper with no layout of its own as a plain one', () => {
+    expect(
+      frameMarkup({
+        html: '<div class="player"><iframe src="https://player.example/v/1"></iframe></div>'
+      })
+    ).toMatch(/^<div><iframe [^<>]*><\/iframe><\/div>$/)
   })
 
   test('drops attributes that are not about showing the player', () => {
