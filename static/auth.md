@@ -8,7 +8,7 @@ Any agent, script, or MCP client that calls Microlink API on behalf of a human o
 
 ## Methods
 
-Microlink API authenticates with an API key. There is no OAuth flow for the API. The hosted Microlink MCP server needs no key: the human signs in from the MCP client.
+Microlink API authenticates with an API key. There is no OAuth flow for the API. The hosted Microlink MCP server needs no key: the human signs in from the MCP client over OAuth.
 
 | Method | Endpoint | Limit | Registration |
 | --- | --- | --- | --- |
@@ -38,7 +38,7 @@ Keep the key out of URLs, logs, and client-side code. A key placed in a query st
 
 To use Microlink from an MCP client, connect `https://mcp.microlink.io` and let the human sign in. No key goes in the client configuration.
 
-For the local MCP server (`@microlink/mcp`), set `MICROLINK_API_KEY` in the server environment, or run the `microlink_login` tool, which signs in at the dashboard and saves a key.
+In scripts, CI, and clients that only run local servers, use the local MCP server (`@microlink/mcp`) instead: set `MICROLINK_API_KEY` in the server environment, or run the `microlink_login` tool, which signs in at the dashboard and saves a key.
 
 ## Errors
 
