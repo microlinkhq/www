@@ -48,12 +48,13 @@ const landingOf = async ({ slug }) => {
   }
 }
 
-const industryOf = ({ slug, h1, intro, head }) => ({
+const industryOf = ({ slug, h1, intro, head, pipeline }) => ({
   slug,
   file: slug,
   title: h1,
   intro,
   head,
+  cards: pipeline.cards,
   schemaType: 'WebPage'
 })
 
