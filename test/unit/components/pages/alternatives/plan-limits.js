@@ -29,7 +29,7 @@ const rows = (
 ).flat()
 
 const CONCURRENCY_ROWS = rows.filter(({ feature, microlink }) =>
-  /rate.limit|concurren|in parallel|throughput limit|on paid\s+plans/i.test(
+  /rate.limit|concurren|in parallel|throughput limit|limit on paid/i.test(
     `${feature} ${microlink}`
   )
 )
