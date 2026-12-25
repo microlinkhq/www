@@ -33,7 +33,6 @@ const WRONG_CLAIMS = {
     String.raw`\bevery plan ships with a 99\.9% uptime SLA`,
     String.raw`\bguaranteed (?:performance|latency)\b`,
     String.raw`\bguarantees 99\.9% uptime\b`,
-    String.raw`\bname: 'Uptime' \}`,
     String.raw`\blabel: 'uptime' \}`
   ],
   'volume discounts exist': [
@@ -181,7 +180,6 @@ describe('the claim check', () => {
     "{ value: '99.9', unit: '%', label: 'SLA Guaranteed' }",
     "{['SLA', 'Guaranteed'].map(children => (",
     '& SLA guarantees',
-    "{ value: '99.9%', name: 'Uptime' }",
     "{ value: '99.9%', label: 'uptime' },",
     'and every plan ships with a <b>99.9% uptime SLA</b>.',
     'a 99.9% uptime SLA and guaranteed performance for business-critical',

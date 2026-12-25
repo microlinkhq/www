@@ -9,7 +9,7 @@ import {
 import { missing } from 'components/patterns/ProductStory/price-comparison'
 import { AlternativePricingTitle } from 'components/patterns/ProductStory/alternative-section'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
-import { planForVolume } from 'helpers/pro-plans'
+import { planForVolume, PAID_CONCURRENCY_SPAN } from 'helpers/pro-plans'
 import {
   SCREENSHOT_PROXY_FEATURE,
   SCREENSHOT_PROXY_NOTE
@@ -266,7 +266,7 @@ const COMPARISON_DATA = [
   },
   {
     feature: 'Rate\u00a0limit',
-    microlink: 'No per\u2011minute limit on paid\u00a0plans',
+    microlink: `No per\u2011minute limit on paid\u00a0plans; ${PAID_CONCURRENCY_SPAN} at\u00a0a\u00a0time`,
     cloudflare: `${QUICK_ACTIONS_RATE_LIMIT}/s on Quick\u00a0Actions`
   },
   { feature: 'PDF generation', microlink: true, cloudflare: true },

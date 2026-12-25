@@ -13,13 +13,14 @@ import { formatNumber } from 'helpers/format-number'
 import {
   DEFAULT_PLAN,
   ENTRY_VOLUME,
+  PAID_CONCURRENCY,
+  PAID_CONCURRENCY_SPAN,
   PLANS,
   STARTING_PRICE_USD,
   TOP_PLAN,
   perThousand,
   planForVolume,
-  pricePerThousand,
-  PAID_CONCURRENCY
+  pricePerThousand
 } from 'helpers/pro-plans'
 import { CDN_EDGES } from 'helpers/cdn-edges'
 import { PROXY_LOCATION_COUNTRIES } from 'helpers/proxy-locations'
@@ -262,9 +263,9 @@ const COMPARISON_DATA = [
   },
   {
     feature: 'Rate\u00a0limit',
-    microlink: 'No per\u2011second limit on paid\u00a0plans',
+    microlink: `No per\u2011second limit on paid\u00a0plans; ${PAID_CONCURRENCY_SPAN} at\u00a0a\u00a0time`,
     embedly: `${RATE_LIMIT_PER_SECOND}\u00a0URLs/second\u00a0cap`,
-    note: `Embedly caps all paid plans at ${RATE_LIMIT_PER_SECOND} URLs/second. Higher throughput needs a custom\u00a0plan.`
+    note: `Embedly caps all paid plans at ${RATE_LIMIT_PER_SECOND} URLs/second. Higher throughput needs a custom\u00a0plan. Paid Microlink plans have no per\u2011second limit and run ${PAID_CONCURRENCY}.`
   },
   {
     feature: 'Quota separation across\u00a0APIs',

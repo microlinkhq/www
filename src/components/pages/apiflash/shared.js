@@ -8,7 +8,11 @@ import {
 } from 'components/patterns/ProductStory'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { formatNumber } from 'helpers/format-number'
-import { DEFAULT_PLAN, planForVolume } from 'helpers/pro-plans'
+import {
+  DEFAULT_PLAN,
+  planForVolume,
+  PAID_CONCURRENCY_SPAN
+} from 'helpers/pro-plans'
 import {
   SCREENSHOT_PROXY_FEATURE,
   SCREENSHOT_PROXY_NOTE
@@ -204,7 +208,7 @@ const COMPARISON_DATA = [
   },
   {
     feature: 'Rate\u00a0limit',
-    microlink: 'No per\u2011minute limit on paid\u00a0plans',
+    microlink: `No per\u2011minute limit on paid\u00a0plans; ${PAID_CONCURRENCY_SPAN} at\u00a0a\u00a0time`,
     apiflash: `${PRICING_FACTS.competitorRateLimit}/s, burst\u00a0${PRICING_FACTS.competitorBurst}`
   },
   { feature: 'WebP\u00a0output', microlink: true, apiflash: true },

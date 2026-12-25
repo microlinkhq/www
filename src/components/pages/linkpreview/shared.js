@@ -26,7 +26,8 @@ import {
   STARTING_PRICE_USD,
   UPTIME_SLA,
   planForVolume,
-  PAID_CONCURRENCY
+  PAID_CONCURRENCY,
+  PAID_CONCURRENCY_SPAN
 } from 'helpers/pro-plans'
 
 const CHECKED_AT = '2026-12-03'
@@ -199,7 +200,7 @@ const COMPARISON_DATA = [
   },
   {
     feature: 'Rate\u00a0limit',
-    microlink: 'None on paid\u00a0plans',
+    microlink: `None on paid\u00a0plans; ${PAID_CONCURRENCY_SPAN} at\u00a0a\u00a0time`,
     linkpreview: `${perHour(PRO)} on\u00a0${PRO.name}`,
     note: `LinkPreview.net also allows ${REQUESTS_PER_SECOND_PER_DOMAIN} request per second to a single domain, except for a few high-throughput sites such as YouTube and\u00a0Amazon.`
   },

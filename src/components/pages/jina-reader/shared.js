@@ -19,7 +19,8 @@ import {
   TOP_PLAN,
   TOP_PRICE_USD,
   TOP_VOLUME,
-  PAID_CONCURRENCY
+  PAID_CONCURRENCY,
+  PAID_CONCURRENCY_SPAN
 } from 'helpers/pro-plans'
 import { SLA_STAT } from 'components/patterns/ProductStory/sla-stat'
 import { CACHE_TTL_RANGE } from 'helpers/plan-timeouts'
@@ -173,7 +174,7 @@ export const COMPARISON = {
     {
       feature: 'Requests per minute',
       href: '/docs/api/basics/rate-limit',
-      microlink: 'No per-minute limit on paid plans',
+      microlink: `No per-minute limit on paid plans; ${PAID_CONCURRENCY_SPAN} at a time`,
       jina: '20 to 5,000',
       note: `Paid Microlink plans run ${PAID_CONCURRENCY}; the free API key runs ${FREE_PLAN_CONCURRENT_REQUESTS} at a time. Reader publishes 20 RPM without a key and 5,000 RPM on its premium key.`
     },

@@ -283,7 +283,7 @@ const COMPARISON_DATA = [
   },
   {
     feature: 'Rate\u00a0limit',
-    microlink: `${PAID_CONCURRENCY_SPAN}\u00a0concurrent`,
+    microlink: `${PAID_CONCURRENCY_SPAN}\u00a0concurrent on paid\u00a0plans`,
     firecrawl: '5 to 100\u00a0concurrent',
     note: 'Firecrawl caps concurrency per plan: 2 Free, 5 Hobby, 25 Standard, 50 Growth, 100\u00a0Scale.'
   },

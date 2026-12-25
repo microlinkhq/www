@@ -392,7 +392,7 @@ const COMPARISON_DATA = [
   },
   {
     feature: 'Rate\u00a0limit',
-    microlink: `${PAID_CONCURRENCY_SPAN}\u00a0concurrent`,
+    microlink: `${PAID_CONCURRENCY_SPAN}\u00a0concurrent on paid\u00a0plans`,
     contextdev: `${PLAN_CONCURRENCY.starter} to ${PLAN_CONCURRENCY.scale}\u00a0concurrent`,
     note: `Context.dev caps concurrent requests by plan: ${PLAN_CONCURRENCY.starter} on Starter, ${PLAN_CONCURRENCY.pro} on Pro, up to ${PLAN_CONCURRENCY.scale} on\u00a0Scale.`
   },

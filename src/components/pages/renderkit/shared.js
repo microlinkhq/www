@@ -25,7 +25,8 @@ import {
   perThousand,
   planForVolume,
   pricePerThousand,
-  PAID_CONCURRENCY
+  PAID_CONCURRENCY,
+  PAID_CONCURRENCY_SPAN
 } from 'helpers/pro-plans'
 
 const CHECKED_AT = '2026-12-05'
@@ -241,7 +242,7 @@ const COMPARISON_DATA = [
   },
   {
     feature: 'Rate\u00a0limit',
-    microlink: 'None on paid\u00a0plans',
+    microlink: `None on paid\u00a0plans; ${PAID_CONCURRENCY_SPAN} at\u00a0a\u00a0time`,
     renderkit: `${GROWTH.requestsPerMinute}/minute on\u00a0${GROWTH.name}`
   },
   {
