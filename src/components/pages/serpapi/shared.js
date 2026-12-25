@@ -227,7 +227,7 @@ export const COMPARISON = {
     {
       feature: 'Free tier for search',
       href: '/pricing',
-      microlink: '100 / month',
+      microlink: `${FREE_PLAN_REQUESTS_PER_DAY} / day`,
       serpapi: '250 / month',
       note: `SerpApi gives 250 searches a month at no cost. A free Microlink API key gives ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests a day, proxy included, shared with every other product.`
     },

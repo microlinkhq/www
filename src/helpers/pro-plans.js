@@ -97,6 +97,8 @@ export const INDIA_PLAN = createPlan({
 
 export const ENTRY_CONCURRENCY = DEFAULT_PLAN.concurrency
 export const PAID_CONCURRENCY_SPAN = `${DEFAULT_PLAN.concurrency} to ${TOP_PLAN.concurrency}`
+export const PAID_CONCURRENCY_RANGE = `${DEFAULT_PLAN.concurrency} to ${TOP_PLAN.concurrency}`
+
 export const PAID_CONCURRENCY = `from ${DEFAULT_PLAN.concurrency} requests at a time on ${DEFAULT_PLAN.name} to ${TOP_PLAN.concurrency} on ${TOP_PLAN.name}`
 
 export const entryPlanFor = region =>

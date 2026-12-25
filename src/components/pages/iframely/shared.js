@@ -12,11 +12,12 @@ import { formatNumber } from 'helpers/format-number'
 import {
   DEFAULT_PLAN,
   ENTRY_VOLUME,
+  PAID_CONCURRENCY,
+  PAID_CONCURRENCY_RANGE,
   STARTING_PRICE_USD,
   perThousand,
   planForVolume,
-  pricePerThousand,
-  PAID_CONCURRENCY
+  pricePerThousand
 } from 'helpers/pro-plans'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { CDN_EDGES } from 'helpers/cdn-edges'
@@ -221,9 +222,9 @@ const COMPARISON_DATA = [
   },
   {
     feature: 'Rate\u00a0limit',
-    microlink: 'No per\u2011second limit on paid\u00a0plans',
+    microlink: `No per\u2011second limit; ${PAID_CONCURRENCY_RANGE} at\u00a0a\u00a0time`,
     iframely: `${RATE_LIMIT_PER_SECOND}\u00a0requests/second`,
-    note: `Iframely caps all plans at ${RATE_LIMIT_PER_SECOND} requests/second by license; higher throughput is\u00a0custom\u2011only.`
+    note: `Iframely caps all plans at ${RATE_LIMIT_PER_SECOND} requests/second by license; higher throughput is\u00a0custom\u2011only. Microlink has no per\u2011second limit and runs ${PAID_CONCURRENCY}.`
   },
   {
     feature: 'Publisher\u2011specific embed\u00a0catalog',
