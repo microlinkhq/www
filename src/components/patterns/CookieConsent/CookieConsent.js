@@ -104,6 +104,7 @@ const DeclineButton = styled('button')`
   ${theme({
     fontFamily: 'sans',
     fontSize: 1,
+    lineHeight: 0,
     color: 'link',
     bg: 'transparent',
     border: 0,
