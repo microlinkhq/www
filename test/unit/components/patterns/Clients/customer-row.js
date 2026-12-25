@@ -1,7 +1,6 @@
 import React from 'react'
 import { expect, test, vi } from 'vitest'
 
-import PricingClients from '../../../../../src/components/pages/pricing/clients'
 import { Clients } from '../../../../../src/components/patterns/Clients'
 import { renderMarkup } from '../../../../utils/render-markup'
 
@@ -30,9 +29,6 @@ const customersOf = html =>
     )
   ].map(([, url, name, image]) => [name, url, image])
 
-test.each([
-  ['the product pages', Clients],
-  ['the pricing page', PricingClients]
-])('%s show the five customers', (_, Row) => {
-  expect(customersOf(renderMarkup(<Row />))).toEqual(CUSTOMERS)
+test('the product pages show the five customers', () => {
+  expect(customersOf(renderMarkup(<Clients />))).toEqual(CUSTOMERS)
 })

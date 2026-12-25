@@ -59,7 +59,7 @@ const ClientLogo = styled(Flex)`
   }
 `
 
-export const ClientsRow = ({ width }) => (
+export const ClientsRow = () => (
   <Flex
     css={theme({
       pt: [3, 3, 4, 4],
@@ -68,8 +68,7 @@ export const ClientsRow = ({ width }) => (
       justifyContent: 'center',
       alignItems: 'center',
       gap: [4, 4, 5, 5],
-      maxWidth: layout.large,
-      width
+      maxWidth: layout.large
     })}
   >
     {CLIENTS.map(({ name, description, logo, url }) => (

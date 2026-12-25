@@ -7,8 +7,9 @@ import Flex from 'components/elements/Flex'
 import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
 import Caption from 'components/patterns/Caption/Caption'
+import { Avatar } from 'components/patterns/CustomerStory/CustomerCard'
+import { getCustomer } from 'components/patterns/CustomerStory/customers'
 import {
-  borders,
   layout,
   theme,
   transition,
@@ -16,37 +17,9 @@ import {
   SECTION_VERTICAL_SPACING
 } from 'theme'
 
-const TESTIMONIALS = [
-  {
-    quote:
-      'We swapped our headless cluster for the Microlink API in an afternoon. Costs dropped, p99 latency halved, on-call pages went away.',
-    author: 'Alex Rivera',
-    role: 'Staff Engineer',
-    company: 'Beam Analytics'
-  },
-  {
-    quote:
-      'Pricing is the part nobody likes about infra APIs. With Microlink we know exactly what we pay before we ship, and the unit price is hard to beat.',
-    author: 'Priya Patel',
-    role: 'Head of Platform',
-    company: 'Spool'
-  },
-  {
-    quote:
-      'Free plan got us to MVP. Pro carried us to product-market fit. Now Enterprise runs the whole pipeline. One vendor for the entire journey.',
-    author: 'Marco Bianchi',
-    role: 'Co-founder & CTO',
-    company: 'Lumen Labs'
-  }
-]
+const TESTIMONIALS = ['mymahi', 'r-advertising', 'techtailors'].map(getCustomer)
 
-const initialsOf = name =>
-  name
-    .split(' ')
-    .map(p => p[0])
-    .slice(0, 2)
-    .join('')
-    .toUpperCase()
+const AVATAR_SIZE = 40
 
 const TestimonialCard = styled(Flex)`
   ${theme({
@@ -56,9 +29,10 @@ const TestimonialCard = styled(Flex)`
     bg: 'white',
     borderRadius: 3,
     p: [3, 3, 4, 4],
+    border: 1,
+    borderColor: 'black10',
     position: 'relative'
   })}
-  border: ${borders[1]};
   box-shadow: ${shadows[1]};
   transition: box-shadow ${transition.short};
 
@@ -88,22 +62,7 @@ const QuoteGlyph = styled(Text)`
   pointer-events: none;
 `
 
-const Avatar = styled(Flex)`
-  ${theme({
-    width: '40px',
-    height: '40px',
-    borderRadius: 6,
-    alignItems: 'center',
-    justifyContent: 'center',
-    bg: 'pinkest',
-    color: 'secondary',
-    fontWeight: 'bold',
-    fontSize: 1,
-    flexShrink: 0
-  })}
-`
-
-const Testimonial = ({ quote, author, role, company }) => (
+const Testimonial = ({ quote, author, role, name, avatar }) => (
   <TestimonialCard as='figure' css={{ margin: 0 }}>
     <QuoteGlyph aria-hidden='true' as='span'>
       &ldquo;
@@ -123,9 +82,17 @@ const Testimonial = ({ quote, author, role, company }) => (
     </Text>
     <Flex
       as='figcaption'
-      css={theme({ pt: [3, 3, 4, 4], gap: 3, alignItems: 'center' })}
+      css={theme({ pt: [3, 3, 4, 4], gap: 2, alignItems: 'center' })}
     >
-      <Avatar aria-hidden='true'>{initialsOf(author)}</Avatar>
+      <Avatar
+        src={avatar}
+        alt=''
+        aria-hidden='true'
+        width={AVATAR_SIZE}
+        height={AVATAR_SIZE}
+        loading='lazy'
+        decoding='async'
+      />
       <Box>
         <Text
           css={theme({
@@ -137,7 +104,7 @@ const Testimonial = ({ quote, author, role, company }) => (
           {author}
         </Text>
         <Text css={theme({ fontSize: 0, color: 'black60' })}>
-          {role} · {company}
+          {role} · {name}
         </Text>
       </Box>
     </Flex>
@@ -149,7 +116,6 @@ const Testimonials = () => (
     as='section'
     id='testimonials'
     css={theme({
-      display: 'none', // Remove this once we have real testimonials
       bg: 'white',
       maxWidth: '100%',
       py: SECTION_VERTICAL_SPACING,
@@ -169,8 +135,7 @@ const Testimonials = () => (
         <span css={theme({ color: 'secondary' })}>production</span>.
       </Subhead>
       <Caption forwardedAs='div' css={theme({ pt: [3, 3, 4, 4] })}>
-        Engineers, founders and platform teams pick Microlink because it just
-        works.
+        What Microlink does in their products, in their words.
       </Caption>
     </Box>
     <Flex
@@ -179,11 +144,11 @@ const Testimonials = () => (
         maxWidth: layout.large,
         flexDirection: ['column', 'column', 'row', 'row'],
         alignItems: 'stretch',
-        gap: [3, 3, 4, 4]
+        gap: 3
       })}
     >
       {TESTIMONIALS.map(t => (
-        <Testimonial key={t.author} {...t} />
+        <Testimonial key={t.slug} {...t} />
       ))}
     </Flex>
   </Container>
