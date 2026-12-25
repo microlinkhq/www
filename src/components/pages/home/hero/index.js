@@ -1,3 +1,4 @@
+import { parse } from '@microlink/prompt'
 import Container from 'components/elements/Container'
 import Caption from 'components/patterns/Caption/Caption'
 import LineBreak from 'components/elements/LineBreak'
@@ -21,20 +22,12 @@ import {
   PROMPTS,
   demoPick,
   derive,
-  isBundledDemoUrl,
-  parseLocal
+  isBundledDemoUrl
 } from './constants'
-import {
-  HeroComposer,
-  getCaretOffset,
-  readComposerText,
-  scrollCaretIntoView,
-  setCaretOffset
-} from './composer'
+import { HeroComposer, scrollCaretIntoView } from './composer'
 import { HeroActions } from './actions'
 import { HeroHeadline } from './headline'
 import { fadeIn, reduceMotion } from './primitives'
-import { promptSegments } from './prompt-segments'
 import { riseIn } from 'helpers/rise-in'
 import { INITIAL_REQ, INITIAL_SNAPSHOT } from './requests'
 import { readSharedState, writeSharedState } from './share-state'
@@ -42,7 +35,6 @@ import { ResultPanel } from './result-panel'
 import { useSwapVeil } from './use-swap-veil'
 import { useAttractCycle } from './use-attract-cycle'
 import { usePrecacheDemos } from './use-precache-demos'
-import { getBrandHostname, useDomainBrand } from './use-domain-brand'
 import { nextMenuItem } from './menu-navigation'
 import { useMenuBehavior } from './use-menu-behavior'
 import {
@@ -56,6 +48,8 @@ import { historyDirection, useRunHistory } from './use-run-history'
 
 const { shortUrl } = heroDemoRequests
 
+const REMOVE_URL_BUTTON = '[data-prompt-remove]'
+const URL_ACTION = 'screenshot'
 const INITIAL_ENTRY = { q: CYCLE[0], product: null }
 
 const useIsomorphicLayoutEffect =
@@ -135,7 +129,7 @@ const Hero = () => {
   })
   const chipRef = useRef(null)
   const editorRef = useRef(null)
-  const pendingCaret = useRef(null)
+  const removingUrl = useRef(false)
   const revealPromptStart = useRef(false)
   const menuRef = useRef(null)
   const menuTimer = useRef(null)
@@ -224,17 +218,10 @@ const Hero = () => {
   const D = useMemo(() => derive(dText, dVert), [dText, dVert])
   const canRun = dText.trim().length > 0 && req.status !== 'loading'
 
-  const dSegments = useMemo(
-    () => promptSegments(dText, D.vertical),
+  const prompt = useMemo(
+    () => parse(dText, { action: D.vertical }),
     [dText, D.vertical]
   )
-
-  const brandHostname = useMemo(
-    () =>
-      D.vertical === 'search' ? '' : getBrandHostname(parseLocal(dText).url),
-    [dText, D.vertical]
-  )
-  const brand = useDomainBrand(brandHostname)
 
   const handleRun = () => {
     if (!canRun) return
@@ -260,22 +247,30 @@ const Hero = () => {
     runRequest(derive(entry.q, entry.product))
   }
 
-  const onEditorInput = () => {
-    const el = editorRef.current
-    if (!el) return
+  const onEditorClick = e => {
+    removingUrl.current = Boolean(e.target.closest(REMOVE_URL_BUTTON))
+  }
+
+  const onUrlRemoved = text => {
+    removingUrl.current = false
+    takeOver(text)
+    writeSharedState(text, dVert)
+  }
+
+  const onPromptTyped = text => {
     reqId.current = cancelInFlight(reqId.current)
     releaseLoading()
-    const text = readComposerText(el)
-    pendingCaret.current = getCaretOffset(el)
     takeOver(text)
     setDVert(null)
     closeMenu()
   }
 
+  const onPromptChange = text =>
+    removingUrl.current ? onUrlRemoved(text) : onPromptTyped(text)
+
   const onEditorFocus = () => {
     if (!anim.current.userTook) {
       const target = CYCLE[anim.current.ci]
-      if (dText !== target) pendingCaret.current = target.length
       takeOver(target)
       runRequest(derive(target))
     } else {
@@ -283,13 +278,6 @@ const Hero = () => {
     }
     setIsFocused(true)
   }
-
-  useIsomorphicLayoutEffect(() => {
-    const el = editorRef.current
-    if (!el || pendingCaret.current == null) return
-    if (document.activeElement === el) setCaretOffset(el, pendingCaret.current)
-    pendingCaret.current = null
-  })
 
   useIsomorphicLayoutEffect(() => {
     if (isFocused) return
@@ -301,35 +289,21 @@ const Hero = () => {
     scrollCaretIntoView(editorRef.current)
   }, [dText, isFocused])
 
-  const removeUrl = () => {
-    const { raw } = parseLocal(dText)
-    if (!raw) return
-    const text = dText.replace(raw, '').replace(/ {2,}/g, ' ')
-    if (editorRef.current) {
-      editorRef.current.focus()
-      pendingCaret.current = text.length
-    }
-    takeOver(text)
-    writeSharedState(text, dVert)
-  }
-
   const typedUrl = () => {
-    const p = parseLocal(dText)
-    if (!p.raw) return null
-    const v = dVert || p.vertical
-    return isBundledDemoUrl(p.url, v) ? null : p.raw
+    const { raw, url } = parse(dText, { action: URL_ACTION })
+    return raw && !isBundledDemoUrl(url, D.vertical) ? raw : null
   }
 
-  const applyPick = (prompt, vertical) => {
-    if (prompt !== dText) revealPromptStart.current = true
+  const applyPick = (text, vertical) => {
+    if (text !== dText) revealPromptStart.current = true
     else if (editorRef.current) editorRef.current.scrollLeft = 0
-    takeOver(prompt)
+    takeOver(text)
     setDVert(vertical)
     closeMenu()
     if (chipRef.current) chipRef.current.focus()
-    writeSharedState(prompt, vertical)
-    runHistory.visit(prompt, vertical)
-    runRequest(derive(prompt, vertical))
+    writeSharedState(text, vertical)
+    runHistory.visit(text, vertical)
+    runRequest(derive(text, vertical))
   }
 
   const pickVertical = k => {
@@ -340,13 +314,13 @@ const Hero = () => {
   }
 
   const pickProvider = ({ key, demo }) => {
-    const { prompt, vertical } = demoPick(demo)
+    const { prompt: text, vertical } = demoPick(demo)
     trackEvent('hero run request', {
       product: vertical,
       provider: key,
       source: 'menu'
     })
-    applyPick(prompt, vertical)
+    applyPick(text, vertical)
   }
 
   const onMenuKeyDown = e => {
@@ -387,19 +361,17 @@ const Hero = () => {
             editorRef={editorRef}
             chipRef={chipRef}
             menuRef={menuRef}
-            dSegments={dSegments}
-            brand={brand}
-            isFocused={isFocused}
+            prompt={prompt}
             dText={dText}
             D={D}
             menuState={menuState}
             menuVisible={menuVisible}
             req={req}
             canRun={canRun}
-            onEditorInput={onEditorInput}
+            onPromptChange={onPromptChange}
+            onEditorClick={onEditorClick}
             onEditorFocus={onEditorFocus}
             setIsFocused={setIsFocused}
-            removeUrl={removeUrl}
             handleRun={handleRun}
             stopTyping={stopTyping}
             toggleMenu={toggleMenu}

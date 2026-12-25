@@ -1,3 +1,5 @@
+import { readFileSync } from 'fs'
+import { createRequire } from 'module'
 import React from 'react'
 import { describe, expect, test, vi } from 'vitest'
 
@@ -9,7 +11,7 @@ import {
   DOCK_CLEARANCE,
   TOOLBAR_HEIGHT
 } from '../../../../../../src/components/patterns/BrowserToolbar/chrome'
-import { colors } from '../../../../../../src/theme'
+import { colors, timings } from '../../../../../../src/theme'
 import { ancestorsOf, styledTree } from '../../../../../utils/styled-tree'
 
 vi.mock('components/pages/home/overlay', () =>
@@ -22,6 +24,10 @@ vi.mock('components/pages/home/hero/result-panel', () =>
   import('components/pages/home/hero/result-panel?css-prop')
 )
 
+const PROMPT_CSS = readFileSync(
+  createRequire(import.meta.url).resolve('@microlink/prompt/style.css'),
+  'utf8'
+)
 const PHONE = 'max-width'
 const REDUCED_MOTION = 'prefers-reduced-motion'
 const DECLARES_OVERFLOW = /(^|;)overflow(-[xy])?:/
@@ -206,41 +212,41 @@ describe('the prompt inside the address field', () => {
 
   test('the URL is one locked chip in an editable field', () => {
     expect(editor.attributes.contenteditable).toBe('true')
-    const chip = hero.find(node => 'data-url-tag' in node.attributes)
+    const chip = hero.find(node => 'data-prompt-url' in node.attributes)
     expect(chip.attributes.contenteditable).toBe('false')
     expect(chip.textContent).toBe('react.dev/learn')
   })
 
-  test('focus shows on the field, never as an outline around the text', () => {
-    expect(hero.styleOf(editor, ':focus-visible')).toContain('outline:none')
+  test('focus shows on the field', () => {
     expect(hero.styleOf(field, ":has([contenteditable='true']:focus)")).toMatch(
       /border-color:.*box-shadow:/
     )
   })
 
-  test('the chip draws the brand icon and tint, with a neutral fallback', () => {
-    const icon = hero.styleOf(editor, ' [data-url-tag]::before')
-    expect(icon).toContain("content:''")
-    expect(icon).toMatch(/background:white var\(--brand-icon,\s*url\(/)
-    expect(icon).toMatch(/width:\d+px/)
-    const chip = hero.styleOf(editor, ' [data-url-tag]')
-    expect(chip).toMatch(/(^|;)color:var\(--brand-color,\s*#/)
-    expect(chip).toMatch(/background-color:var\(--brand-background,\s*#/)
-    expect(chip).toMatch(/border-color:var\(--brand-border,\s*#/)
+  test('the action pill and the URL chip keep the look of the site', () => {
+    expect(hero.styleOf(field, ' [data-prompt-action]')).toContain(
+      'padding-top:3px'
+    )
+    expect(hero.styleOf(field, ' [data-prompt-url]')).toContain(
+      `transition-timing-function:${timings.short}`
+    )
   })
 
-  test('the action is a tinted pill, inline so Home and End cross it', () => {
-    const pill = hero.styleOf(editor, ' [data-action-tag]')
-    expect(pill).toContain('display:inline;')
-    expect(pill).toContain(`border-color:${colors.indigo2}`)
-    expect(pill).toContain(`background-color:${colors.indigo0}`)
-    expect(pill).toContain(`color:${colors.indigo8}`)
-  })
-
-  test('the remove button of the chip shows on hover', () => {
-    expect(hero.styleOf(editor, ' [data-url-action]')).toContain('display:none')
-    expect(
-      hero.styleOf(editor, ' [data-url-tag]:hover [data-url-action]')
-    ).toContain('display:inline-flex')
+  test('every prompt color the package reads comes from the theme', () => {
+    const read = new Set(PROMPT_CSS.match(/--prompt-(?!url)[a-z-]+/g))
+    const themed = {
+      '--prompt-action-border': colors.indigo2,
+      '--prompt-action-background': colors.indigo0,
+      '--prompt-action-color': colors.indigo8,
+      '--prompt-placeholder': colors.gray4,
+      '--prompt-caret': colors.secondary
+    }
+    expect([...read].sort()).toEqual(Object.keys(themed).sort())
+    for (const [name, color] of Object.entries(themed)) {
+      expect(editor.attributes.style).toContain(`${name}:${color}`)
+    }
+    expect(editor.attributes['aria-placeholder']).toBe(
+      'Tell Microlink what to do…'
+    )
   })
 })

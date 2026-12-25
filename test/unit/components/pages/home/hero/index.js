@@ -165,7 +165,6 @@ const mountHeroWithNothingSaved = async fetch => {
 
 const editor = () => page.byLabel('Tell Microlink what to do')
 const prompt = () => editor().textContent.replace(/\u00a0/g, ' ')
-const drawnCaret = () => page.all(node => 'data-caret' in node.attributes)[0]
 const isStale = () =>
   page.all(node => 'data-stale' in node.attributes)[0].attributes[
     'data-stale'
@@ -242,7 +241,6 @@ describe('the hero before anyone touches it', () => {
   test('opens on the first example with its saved result and no request', async () => {
     await mountHero()
     expect(prompt()).toBe(CYCLE[0])
-    expect(drawnCaret()).toBeDefined()
     expect(page.text()).toContain('Saved markdown')
     expect(live).toEqual([])
   })
@@ -417,7 +415,6 @@ describe('writing a prompt', () => {
     await until(() => prompt() === CYCLE[1].slice(0, 6))
     await page.focus(editor())
     expect(prompt()).toBe(CYCLE[1])
-    expect(drawnCaret()).toBeUndefined()
     expect(caret).toBe(CYCLE[1].length)
     await page.wait(10000)
     expect(prompt()).toBe(CYCLE[1])
@@ -441,6 +438,7 @@ describe('writing a prompt', () => {
     expect(lastShared()).toEqual({ q: TYPED_PROMPT })
     live[0].succeed('live result')
     await until(() => page.text().includes('live result'))
+    expect(page.document.activeElement).not.toBe(editor())
   })
 
   test('editing drops the running request and brings back the last result', async () => {
@@ -467,9 +465,58 @@ describe('writing a prompt', () => {
     expect(caret).toBe('take screenshot of '.length)
     expect(lastShared().q).toBe('take screenshot of ')
   })
+
+  test('removing the URL keeps the running request', async () => {
+    await mountHero()
+    await typeAndRun(TYPED_PROMPT)
+    await page.click(page.byLabel('Remove URL'), () => {}, {
+      bubblesTo: editor()
+    })
+    await page.run(() => live[0].succeed('Still wanted'))
+    await showJson()
+    expect(page.text()).toContain('Still wanted')
+  })
+
+  test('deleting the URL by hand is an edit like any other', async () => {
+    await mountHero()
+    await typeInEditor(TYPED_PROMPT)
+    await pick('PDF')
+    const shared = sharedUrls.length
+    await typeInEditor('generate PDF of ')
+    expect(sharedUrls).toHaveLength(shared)
+  })
+
+  test('only the remove button counts as a removal, and only once', async () => {
+    await mountHero()
+    await typeInEditor(TYPED_PROMPT)
+    await page.click(page.byLabel('Remove URL'), () => {}, {
+      bubblesTo: editor()
+    })
+    let shared = sharedUrls.length
+    await typeInEditor('take screenshot of ab')
+    expect(sharedUrls).toHaveLength(shared)
+    await page.click(editor())
+    shared = sharedUrls.length
+    await typeInEditor('take screenshot of a')
+    expect(sharedUrls).toHaveLength(shared)
+  })
 })
 
 describe('picking a product', () => {
+  test('typing after a pick reads the product from the words again', async () => {
+    await mountHero()
+    await pick('PDF')
+    await typeAndRun(TYPED_PROMPT)
+    expect(productChip().attributes['aria-label']).toContain('Screenshot')
+  })
+
+  test('a shared product decides what the field highlights', async () => {
+    await mountHero({ search: '?q=typed.example.com+pdf&product=screenshot' })
+    expect(page.all(node => 'data-prompt-action' in node.attributes)).toEqual(
+      []
+    )
+  })
+
   test('fills in its example URL and shows the start of the prompt', async () => {
     await mountHero()
     editor().scrollLeft = EDITOR_WIDTH
@@ -498,6 +545,20 @@ describe('picking a product', () => {
     expect(live.map(({ url }) => url)).toEqual(['https://typed.example.com'])
   })
 
+  test('search keeps a URL the visitor typed', async () => {
+    await mountHero()
+    await typeInEditor(TYPED_PROMPT)
+    await pick('Search')
+    expect(prompt()).toBe('search the web of typed.example.com')
+  })
+
+  test('keeps a URL named inside a search', async () => {
+    await mountHero()
+    await typeInEditor('search the web for typed.example.com')
+    await pick('PDF')
+    expect(prompt()).toBe('generate PDF of typed.example.com')
+  })
+
   test('search needs no URL', async () => {
     await mountHero()
     await pick('Search')
@@ -512,7 +573,7 @@ describe('the address chip', () => {
     await typeInEditor('take screenshot of chip.example.com')
     const [text] = editor().childNodes
     await page.wait(BRAND_SETTLE_MS)
-    expect(page.props(editor()).style['--brand-icon']).toContain(
+    expect(page.props(editor()).style['--prompt-url-icon']).toContain(
       'chip.example.com'
     )
     expect(editor().childNodes[0]).toBe(text)
