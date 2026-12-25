@@ -4,6 +4,10 @@
     {
       "source": "/.well-known/agent-feedback.json",
       "destination": "https://feedback.microlink.io/.well-known/agent-feedback.json"
+    },
+    {
+      "source": "/.well-known/search",
+      "destination": "/api/search"
     }
   ],
   "headers": [
@@ -239,6 +243,19 @@
     },
     {
       "source": "/.well-known/agent-skills/(.*)",
+      "headers": [
+        {
+          "key": "access-control-allow-origin",
+          "value": "*"
+        },
+        {
+          "key": "cross-origin-resource-policy",
+          "value": "cross-origin"
+        }
+      ]
+    },
+    {
+      "source": "/.well-known/search",
       "headers": [
         {
           "key": "access-control-allow-origin",

@@ -1,5 +1,5 @@
 import { VERTICALS } from '../components/patterns/UseCaseStory/registry/verticals.js'
-import { SITE_URL, toMarkdownPath } from './page-markdown.js'
+import { toMarkdownUrl } from './page-markdown.js'
 
 const HEADING = '# Microlink'
 
@@ -8,6 +8,7 @@ const SUMMARY =
 
 const MACHINE_READABLE = `## Machine-readable
 
+- [Search](https://microlink.io/.well-known/search?q={query}): Search every page with GET, results in Markdown
 - [OpenAPI](https://microlink.io/openapi.json): Microlink API specification
 - [API catalog](https://microlink.io/.well-known/api-catalog): RFC 9727 linkset of Microlink APIs
 - [MCP server](https://registry.modelcontextprotocol.io/v0.1/servers/io.microlink%2Fmcp/versions/latest): Microlink MCP server in the official MCP Registry
@@ -57,9 +58,6 @@ export const sectionFor = pathname => {
   }
   return 'Pages'
 }
-
-export const toMarkdownUrl = pathname =>
-  `${SITE_URL}/${toMarkdownPath(pathname)}`
 
 export const pageLabel = ({ pathname, title }) =>
   title ? cleanTitle(title) : titleFromPathname(pathname)

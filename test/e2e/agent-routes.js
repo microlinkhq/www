@@ -59,6 +59,32 @@ const request = async (pathname, accept, { follow = false } = {}) => {
   }
 }
 
+const SEARCH_ENDPOINT = 'https://microlink.io/.well-known/search?q={query}'
+
+const EXPECTED_SEARCH_RESULTS = [
+  ['full page screenshot', '/tools/website-screenshot/full-page'],
+  [
+    'how do I block cookie banners',
+    '/use-cases/website-screenshot/block-cookie-banners-and-ads'
+  ],
+  ['pricing', '/pricing'],
+  ['convert url to pdf', '/pdf'],
+  ['rate limit 429', '/docs/api/basics/rate-limit'],
+  ['webhook', '/docs/api/parameters/detach/webhook'],
+  ['firecrawl alternative', '/alternative/firecrawl'],
+  ['how to authenticate with an api key', '/docs/api/basics/authentication']
+]
+
+const TOP_RESULTS = 3
+
+const search = query =>
+  request(`/.well-known/search?q=${encodeURIComponent(query)}`, ACCEPT_ANY)
+
+const topResults = body =>
+  [...body.matchAll(/^## \[.*\]\((.+)\)$/gm)]
+    .map(([, url]) => url)
+    .slice(0, TOP_RESULTS)
+
 const varyTokens = ({ vary }) =>
   vary.split(',').map(token => token.trim().toLowerCase())
 
@@ -117,6 +143,74 @@ describe(`agent routes on ${BASE_URL}`, () => {
       expect(response.type).toMatch(/^text\/markdown/)
       expect(varyTokens(response)).toContain('accept')
       expect(isHtmlDocument(response)).toBe(false)
+    },
+    REQUEST_TIMEOUT
+  )
+
+  test(
+    'pages and their .md advertise the search endpoint',
+    async () => {
+      const [html, markdown] = await Promise.all([
+        request('/pricing', ACCEPT_HTML),
+        request('/pricing.md', ACCEPT_ANY)
+      ])
+      expect(html.body).toMatch(
+        new RegExp(
+          `<meta[^>]+name="agent:endpoint"[^>]+content="${RegExp.escape(
+            SEARCH_ENDPOINT
+          )}"`
+        )
+      )
+      expect(markdown.body.startsWith('---\nagent:\n')).toBe(true)
+      expect(markdown.body).toContain(`endpoint: "${SEARCH_ENDPOINT}"`)
+    },
+    REQUEST_TIMEOUT
+  )
+
+  test(
+    'search answers with markdown results',
+    async () => {
+      const response = await search('screenshot')
+      expect(response.status).toBe(200)
+      expect(response.type).toMatch(/^text\/markdown/)
+      expect(response.body.startsWith('# Search results\n')).toBe(true)
+      expect(response.headers.get('access-control-allow-origin')).toBe('*')
+      expect(response.headers.get('cross-origin-resource-policy')).toBe(
+        'cross-origin'
+      )
+    },
+    REQUEST_TIMEOUT
+  )
+
+  test(
+    'search answers HEAD without a body',
+    async () => {
+      const response = await fetch(`${BASE_URL}/.well-known/search?q=pdf`, {
+        method: 'HEAD',
+        signal: AbortSignal.timeout(REQUEST_ABORT_TIMEOUT)
+      })
+      expect(response.status).toBe(200)
+      expect(response.headers.get('content-type')).toMatch(/^text\/markdown/)
+      expect(await response.text()).toBe('')
+    },
+    REQUEST_TIMEOUT
+  )
+
+  test(
+    'search without a query is a 400, not an HTML page',
+    async () => {
+      const response = await request('/.well-known/search', ACCEPT_ANY)
+      expect(response.status).toBe(400)
+      expect(response.type).toMatch(/^text\/markdown/)
+    },
+    REQUEST_TIMEOUT
+  )
+
+  test.each(EXPECTED_SEARCH_RESULTS)(
+    'search for "%s" finds %s in the first results',
+    async (query, pathname) => {
+      const { body } = await search(query)
+      expect(topResults(body)).toContain(`https://microlink.io${pathname}.md`)
     },
     REQUEST_TIMEOUT
   )

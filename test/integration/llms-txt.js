@@ -4,9 +4,9 @@ import {
   buildLlmsTxt,
   cleanTitle,
   sectionFor,
-  titleFromPathname,
-  toMarkdownUrl
+  titleFromPathname
 } from '../../src/helpers/llms-txt.js'
+import { toMarkdownUrl } from '../../src/helpers/page-markdown.js'
 
 const PAGES = [
   {

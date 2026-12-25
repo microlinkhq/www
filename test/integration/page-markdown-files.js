@@ -12,9 +12,16 @@ import {
   vi
 } from 'vitest'
 
+import {
+  loadSearchIndex,
+  searchMarkdown
+} from '../../src/helpers/site-search.js'
+
 const require = createRequire(import.meta.url)
 
 const GATSBY_NODE = path.join(process.cwd(), 'gatsby-node')
+
+const FRONT_MATTER = /^---\nagent:\n(?: {2}.+\n)+---\n\n/
 
 const CONTENT = 'Body without a page heading.'
 
@@ -128,6 +135,12 @@ describe.each(['production', 'preview'])(
     const readPublic = file =>
       fs.readFileSync(path.join(root, 'public', file), 'utf8')
 
+    const readPage = file => {
+      const page = readPublic(file)
+      expect(page, `${file} advertises the search`).toMatch(FRONT_MATTER)
+      return page.replace(FRONT_MATTER, '')
+    }
+
     beforeAll(async () => {
       root = fs.mkdtempSync(path.join(os.tmpdir(), 'page-markdown-'))
       writeFixture(root, 'data/git-timestamps-modified.json', '{}')
@@ -192,7 +205,7 @@ describe.each(['production', 'preview'])(
         'Link Preview API: URL Unfurling & Open Graph Metadata'
       ]
     ])('%s opens with the name llms.txt lists it under', (file, title) => {
-      expect(readPublic(file)).toBe(`# ${title}\n\n${CONTENT}\n`)
+      expect(readPage(file)).toBe(`# ${title}\n\n${CONTENT}\n`)
       expect(readPublic('llms.txt')).toContain(
         `[${title}](https://microlink.io/${file})`
       )
@@ -203,7 +216,7 @@ describe.each(['production', 'preview'])(
     })
 
     test('names a page that has no title after its path', () => {
-      expect(readPublic('about.md')).toBe(`# About\n\n${CONTENT}\n`)
+      expect(readPage('about.md')).toBe(`# About\n\n${CONTENT}\n`)
     })
 
     test('never creates an API client', () => {
@@ -236,7 +249,7 @@ describe.each(['production', 'preview'])(
       expect(fs.existsSync(path.join(root, 'public', '404.html.md'))).toBe(
         false
       )
-      expect(readPublic('404.md')).toContain('# Page not found')
+      expect(readPage('404.md')).toMatch(/^# Page not found\n/)
       expect(readPublic('llms.txt')).not.toContain('404')
     })
 
@@ -276,27 +289,36 @@ describe.each(['production', 'preview'])(
     })
 
     test('names a docs page with an empty frontmatter title after its metadata', () => {
-      expect(readPublic('docs/sdk.md')).toBe(`# SDK\n\n${CONTENT}\n`)
+      expect(readPage('docs/sdk.md')).toBe(`# SDK\n\n${CONTENT}\n`)
     })
 
     test('lists the home page under its own route', () => {
       expect(readPublic('llms.txt')).toContain(
-        `[${readPublic('index.md')
+        `[${readPage('index.md')
           .split('\n')[0]
           .slice(2)}](https://microlink.io/index.md)`
       )
-      expect(readPublic('index.md')).toMatch(/^# Home\n/)
+      expect(readPage('index.md')).toMatch(/^# Home\n/)
     })
 
     test('keeps the frontmatter title of a docs page', () => {
-      expect(readPublic('docs/api/parameters/meta.md')).toBe(
+      expect(readPage('docs/api/parameters/meta.md')).toBe(
         `# meta\n\n${CONTENT}\n`
       )
     })
 
     test('keeps the frontmatter title of a docs page converted from the main landmark', () => {
-      expect(readPublic('docs/guides/metadata.md')).toBe(
+      expect(readPage('docs/guides/metadata.md')).toBe(
         `# Metadata\n\n${CONTENT}\n`
+      )
+    })
+
+    test('indexes the built pages for the search endpoint', () => {
+      const index = loadSearchIndex(
+        fs.readFileSync(path.join(root, 'api', '_site-search.json'), 'utf8')
+      )
+      expect(searchMarkdown(index, 'google goto')).toBe(
+        `# Search results\n\n## [Google Goto URLs, explained](https://microlink.io/blog/google-goto.md)\n\n**Google Goto URLs, explained**\n\n${CONTENT}\n`
       )
     })
   }

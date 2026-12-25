@@ -316,3 +316,28 @@ describe('llms-full.txt', () => {
     ).toBe(false)
   })
 })
+
+describe('search for agents', () => {
+  const { rewrites, functions } = JSON.parse(
+    fs.readFileSync(path.join(ROOT, 'vercel.json'), 'utf8')
+  )
+
+  test('the well-known path reaches the search function', () => {
+    const { destination } = rewrites.find(
+      ({ source }) => source === '/.well-known/search'
+    )
+    expect(fs.existsSync(path.join(ROOT, `${destination.slice(1)}.mjs`))).toBe(
+      true
+    )
+  })
+
+  test('is readable from any origin', () => {
+    const served = headersFor('/.well-known/search')
+    expect(served['access-control-allow-origin']).toBe('*')
+    expect(served['cross-origin-resource-policy']).toBe('cross-origin')
+  })
+
+  test('declares no functions, which fail the storybook project that shares vercel.json', () => {
+    expect(functions).toBeUndefined()
+  })
+})
