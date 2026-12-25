@@ -27,8 +27,9 @@ const SizedFrame = ({ src, onHeight }) => {
       if (data?.type !== RESIZE_MESSAGE_TYPE) return
       const next = Number(data.height)
       if (!Number.isFinite(next) || next <= 0) return
-      setHeight(Math.ceil(next))
-      onHeight?.(Math.ceil(next), src)
+      const reportedHeight = Math.ceil(next)
+      setHeight(reportedHeight)
+      onHeight?.(reportedHeight, src)
     }
     window.addEventListener('message', onMessage)
     return () => window.removeEventListener('message', onMessage)
