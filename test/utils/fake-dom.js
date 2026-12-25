@@ -46,6 +46,13 @@ const reactProps = node => {
   return key ? node[key] : {}
 }
 
+const eventOn = (node, event) => ({
+  target: node,
+  currentTarget: node,
+  nativeEvent: {},
+  ...event
+})
+
 class FakeNode {
   constructor (name, ownerDocument, text = '') {
     this.nodeType = name === '#text' ? 3 : 1
@@ -188,14 +195,14 @@ class FakeNode {
     this.ownerDocument.activeElement?.blur()
     this.ownerDocument.activeElement = this
     this.focusRuns = (this.focusRuns ?? 0) + 1
-    reactProps(this).onFocus?.({ target: this })
+    reactProps(this).onFocus?.(eventOn(this))
   }
 
   blur () {
     if (this.ownerDocument.activeElement !== this) return
     this.ownerDocument.activeElement = null
     this.blurRuns = (this.blurRuns ?? 0) + 1
-    reactProps(this).onBlur?.({ target: this })
+    reactProps(this).onBlur?.(eventOn(this))
   }
 }
 
@@ -301,6 +308,7 @@ export const mountInFakeDom = async (
     run(() => {
       let keepsFocus = false
       reactProps(handledBy).onMouseDown?.({
+        ...eventOn(handledBy),
         target: node,
         preventDefault: () => {
           keepsFocus = true
@@ -326,9 +334,8 @@ export const mountInFakeDom = async (
     press: (node, key, event) =>
       run(() =>
         reactProps(node).onKeyDown({
+          ...eventOn(node),
           key,
-          target: node,
-          currentTarget: node,
           preventDefault () {},
           ...event
         })
@@ -344,13 +351,19 @@ export const mountInFakeDom = async (
     run,
     rerender,
     fireError: node => run(() => reactProps(node).onError({ target: node })),
-    input: node => run(() => reactProps(node).onInput({ target: node })),
+    input: node => run(() => reactProps(node).onInput(eventOn(node))),
     click: async (node, whileHeld, { bubblesTo = node, ...event } = {}) => {
       if (reactProps(node).disabled) return
       node.clickRuns = (node.clickRuns ?? 0) + 1
       await pressMouse(node, bubblesTo)
       await whileHeld?.()
-      await run(() => reactProps(bubblesTo).onClick({ target: node, ...event }))
+      await run(() =>
+        reactProps(bubblesTo).onClick({
+          ...eventOn(bubblesTo),
+          target: node,
+          ...event
+        })
+      )
     },
     fireOnDocument: (type, event) =>
       run(() =>

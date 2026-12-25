@@ -165,7 +165,6 @@ const mountHeroWithNothingSaved = async fetch => {
 
 const editor = () => page.byLabel('Tell Microlink what to do')
 const prompt = () => editor().textContent.replace(/\u00a0/g, ' ')
-const drawnCaret = () => page.all(node => 'data-caret' in node.attributes)[0]
 const isStale = () =>
   page.all(node => 'data-stale' in node.attributes)[0].attributes[
     'data-stale'
@@ -242,7 +241,6 @@ describe('the hero before anyone touches it', () => {
   test('opens on the first example with its saved result and no request', async () => {
     await mountHero()
     expect(prompt()).toBe(CYCLE[0])
-    expect(drawnCaret()).toBeDefined()
     expect(page.text()).toContain('Saved markdown')
     expect(live).toEqual([])
   })
@@ -417,7 +415,6 @@ describe('writing a prompt', () => {
     await until(() => prompt() === CYCLE[1].slice(0, 6))
     await page.focus(editor())
     expect(prompt()).toBe(CYCLE[1])
-    expect(drawnCaret()).toBeUndefined()
     expect(caret).toBe(CYCLE[1].length)
     await page.wait(10000)
     expect(prompt()).toBe(CYCLE[1])
@@ -512,7 +509,7 @@ describe('the address chip', () => {
     await typeInEditor('take screenshot of chip.example.com')
     const [text] = editor().childNodes
     await page.wait(BRAND_SETTLE_MS)
-    expect(page.props(editor()).style['--brand-icon']).toContain(
+    expect(page.props(editor()).style['--prompt-url-icon']).toContain(
       'chip.example.com'
     )
     expect(editor().childNodes[0]).toBe(text)

@@ -1,3 +1,4 @@
+import { ACTIONS, parse } from '@microlink/prompt'
 import { MAPS_EXAMPLE, SEARCH_EXAMPLE } from 'data/google-examples'
 import { PRODUCTS } from 'data/products'
 import {
@@ -157,122 +158,9 @@ const CODE_TAB = {
 
 CODE_TAB.preview = CODE_TAB.metadata
 
-const PROMPTS = {
-  screenshot: 'take screenshot',
-  animated: 'record animated screenshot',
-  preview: 'generate link preview',
-  embed: 'build embed',
-  markdown: 'get markdown',
-  html: 'get HTML',
-  text: 'extract text',
-  metadata: 'extract metadata',
-  lighthouse: 'run lighthouse audit',
-  technologies: 'detect technologies',
-  extract: 'extract product data',
-  sitemap: 'get the sitemap',
-  function: 'run function',
-  search: 'search the web',
-  pdf: 'generate PDF',
-  brand: 'get brand',
-  video: 'extract video',
-  audio: 'extract audio'
-}
-
-const PARSE_RULES = [
-  ['sitemap', /sitemap|every url|all (the )?urls|list (the )?pages/],
-  ['animated', /\banimated\b|animation|screen ?cast|\bgif\b|\brecord\b/],
-  [
-    'screenshot',
-    /screenshot|screen ?shot|capture|snap|take a (pic|photo|picture|shot)|image of|how .* looks?/
-  ],
-  ['pdf', /\bpdf\b|print|printable|to a doc|as a doc/],
-  [
-    'brand',
-    /\bbrand\b|\blogo\b|favicon|\bicon of\b|design ?system|colou?r palette|\bfonts?\b|typography|style ?guide/
-  ],
-  [
-    'lighthouse',
-    /lighthouse|performance|page ?speed|web ?vitals|\binsights?\b|audit|core web/
-  ],
-  [
-    'technologies',
-    /technolog|tech ?stack|built ?with|wappalyzer|frameworks? used|stack of/
-  ],
-  ['html', /\bhtml\b|raw html|page source|source code|markup/],
-  [
-    'function',
-    /\bfunction\b|run (a |some )?(code|js|script)|custom (js|code|script)|evaluate|execute|\$\$?eval/
-  ],
-  [
-    'extract',
-    /product data|\bprices?\b|\bamazon\b|structured (data|json)|css selectors?/
-  ],
-  ['video', /\bvideo\b|\bmp4\b|extract video|video from/],
-  ['audio', /\baudio\b|\bmp3\b|\bsound\b|podcast/],
-  [
-    'text',
-    /plain ?text|readable text|extract (the )?text|just the text|\btext of\b|\btext from\b/
-  ],
-  [
-    'metadata',
-    /metadata|meta ?data|\bmeta\b|open ?graph|\bog:?\b|\bseo\b|title and description/
-  ],
-  [
-    'markdown',
-    /markdown|\bmd\b|clean text|readable|article text|page content|content of|in markdown|lyrics|transcript|subtitles|captions/
-  ],
-  [
-    'search',
-    /\bsearch\b|google maps|google|serp|results for|look up|find .* (about|on)/
-  ],
-  ['embed', /\bembed\b|embeddable|\biframe\b|oembed/],
-  ['preview', /preview|unfurl|link ?card|rich card/]
-]
-
-const PROMPT_VERTICALS = Object.keys(PROMPTS)
-
-const TRANSCRIPT_INTENT = /lyrics|transcript|subtitles|captions/
-
-const keywordVertical = text => {
-  const vertical = (PARSE_RULES.find(([, rule]) => rule.test(text)) || [
-    'screenshot'
-  ])[0]
-  return (vertical === 'video' || vertical === 'audio') &&
-    TRANSCRIPT_INTENT.test(text)
-    ? 'markdown'
-    : vertical
-}
-
-const hasPhrase = (text, phrase) => {
-  const needle = phrase.toLowerCase()
-  let from = 0
-  while (from <= text.length) {
-    const at = text.indexOf(needle, from)
-    if (at < 0) return false
-    const before = at === 0 || /\W/.test(text[at - 1])
-    const end = at + needle.length
-    const after = end === text.length || /\W/.test(text[end])
-    if (before && after) return true
-    from = at + 1
-  }
-}
-
-const parseLocal = text => {
-  const src = text || ''
-  const m =
-    src.match(/https?:\/\/[^\s]+/) ||
-    src.match(/[a-z0-9][a-z0-9-]*(?:\.[a-z0-9-]+)*\.[a-z]{2,}(?:\/[^\s]*)?/i)
-  const raw = m ? m[0] : ''
-  let url = ''
-  if (m) {
-    url = raw
-    if (!/^https?:\/\//.test(url)) url = 'https://' + url
-  }
-  const t = (raw ? src.replace(raw, ' ') : src).toLowerCase()
-  const phrase = PROMPT_VERTICALS.find(key => hasPhrase(t, PROMPTS[key]))
-  const vertical = phrase || keywordVertical(t)
-  return { vertical, url, raw, hasUrl: !!url }
-}
+const PROMPTS = Object.fromEntries(
+  ACTIONS.map(({ id, phrase }) => [id, phrase])
+)
 
 const DEFAULT_URLS = {
   ...heroDemoRequests.DEMO_URLS,
@@ -338,7 +226,6 @@ assertProductParity('REQUEST_OPTS', REQUEST_OPTS)
 assertProductParity('CODE_TAB', CODE_TAB)
 assertProductParity('PROMPTS', PROMPTS)
 assertProductParity('DEFAULT_URLS', DEFAULT_URLS)
-assertProductParity('PARSE_RULES', Object.fromEntries(PARSE_RULES))
 
 const promptFor = key => {
   const searchDemo = SEARCH_DEMOS[key]
@@ -376,13 +263,12 @@ const CYCLE = [
 const VERT_BORDER_ACTIVE = rgba(colors.grape7, 0.45)
 
 const derive = (text, override) => {
-  const p = parseLocal(text)
-  const v = override || p.vertical
+  const { action: v, url } = parse(text, { action: override })
   const fullUrl =
     v === 'search'
       ? searchDemoFor(text).url
-      : p.url
-        ? canonicalDemoUrl(p.url, v)
+      : url
+        ? canonicalDemoUrl(url, v)
         : DEFAULT_URLS[v]
   return {
     vertical: v,
@@ -397,8 +283,6 @@ export {
   INSTALL_COMMENT,
   CODE_TAB,
   PROMPTS,
-  PARSE_RULES,
-  parseLocal,
   DEFAULT_URLS,
   CYCLE,
   demoPick,

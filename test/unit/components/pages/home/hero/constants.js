@@ -1,3 +1,4 @@
+import { parse } from '@microlink/prompt'
 import { describe, expect, test } from 'vitest'
 
 import { SEARCH_EXAMPLE } from '../../../../../../src/data/google-examples'
@@ -6,8 +7,7 @@ import {
   CODE_TAB,
   CYCLE,
   PROMPTS,
-  derive,
-  parseLocal
+  derive
 } from '../../../../../../src/components/pages/home/hero/constants'
 import { AGENT_TASK } from '../../../../../../src/helpers/agent-prompt'
 
@@ -23,7 +23,7 @@ describe('home hero prompts', () => {
 
   test('every product prompt parses back to its vertical', () => {
     for (const [vertical, prompt] of Object.entries(PROMPTS)) {
-      expect({ prompt, vertical: parseLocal(prompt).vertical }).toEqual({
+      expect({ prompt, vertical: parse(prompt).action }).toEqual({
         prompt,
         vertical
       })
@@ -45,7 +45,7 @@ describe('home hero prompts', () => {
     ]
     expect(want).toHaveLength(CYCLE.length)
     CYCLE.forEach((text, i) => {
-      expect(parseLocal(text).vertical).toBe(want[i])
+      expect(parse(text).action).toBe(want[i])
     })
   })
 
@@ -62,7 +62,7 @@ describe('home hero prompts', () => {
     'style guide of stripe.com',
     'styleguide of stripe.com'
   ])('"%s" picks the brand vertical', text => {
-    expect(parseLocal(text).vertical).toBe('brand')
+    expect(parse(text).action).toBe('brand')
   })
 
   test.each([
@@ -75,21 +75,19 @@ describe('home hero prompts', () => {
     'get brand favicon of stripe.com',
     'get brand icon of stripe.com'
   ])('"%s" picks the brand vertical, which carries the logo', text => {
-    expect(parseLocal(text).vertical).toBe('brand')
+    expect(parse(text).action).toBe('brand')
   })
 
   test('a pdf phrase stays pdf when the sentence also says logo', () => {
-    expect(parseLocal('generate PDF of the logo at stripe.com').vertical).toBe(
-      'pdf'
-    )
+    expect(parse('generate PDF of the logo at stripe.com').action).toBe('pdf')
   })
 
   test('a pdf keyword stays pdf when the sentence also says logo', () => {
-    expect(parseLocal('pdf of the logo at stripe.com').vertical).toBe('pdf')
+    expect(parse('pdf of the logo at stripe.com').action).toBe('pdf')
   })
 
   test('a screenshot keyword stays screenshot when the sentence also says logo', () => {
-    expect(parseLocal('screenshot of the logo at stripe.com').vertical).toBe(
+    expect(parse('screenshot of the logo at stripe.com').action).toBe(
       'screenshot'
     )
   })
@@ -115,7 +113,7 @@ describe('home hero prompts', () => {
   test('every typed prompt resolves to its own bundled result, so cycling never calls the API', () => {
     const keys = CYCLE.map(text => {
       expect(text).not.toMatch(/\/$/)
-      const { vertical, url } = parseLocal(text)
+      const { action: vertical, url } = parse(text)
       if (vertical === 'search') return 'search'
       return heroDemoRequests.snapshotKeyFor(
         vertical,
@@ -127,9 +125,7 @@ describe('home hero prompts', () => {
     expect(keys).toContain('instagram')
     expect(keys).toContain('xarticle')
     expect(keys).toContain('lyrics')
-    expect(CYCLE.map(text => parseLocal(text).vertical)).not.toContain(
-      'lighthouse'
-    )
+    expect(CYCLE.map(text => parse(text).action)).not.toContain('lighthouse')
   })
 
   test('the markdown request skips metadata and the table of contents, so it opens on the page content', () => {
@@ -142,44 +138,40 @@ describe('home hero prompts', () => {
   test('lyrics and transcript prompts parse to markdown, the YouTube transcript', () => {
     const lyrics = CYCLE.find(text => text.startsWith('get lyrics of '))
     expect(lyrics).toBe('get lyrics of youtube.com/watch?v=dQw4w9WgXcQ')
-    expect(parseLocal(lyrics)).toMatchObject({
-      vertical: 'markdown',
+    expect(parse(lyrics)).toMatchObject({
+      action: 'markdown',
       url: 'https://youtube.com/watch?v=dQw4w9WgXcQ'
     })
-    expect(
-      parseLocal('get the transcript of youtube.com/watch?v=abc').vertical
-    ).toBe('markdown')
+    expect(parse('get the transcript of youtube.com/watch?v=abc').action).toBe(
+      'markdown'
+    )
   })
 
   test('product data prompts parse to data extraction', () => {
     expect(
-      parseLocal('extract product data of amazon.com/dp/0735211299').vertical
+      parse('extract product data of amazon.com/dp/0735211299').action
     ).toBe('extract')
-    expect(parseLocal('get the price of amazon.com/dp/B0C').vertical).toBe(
-      'extract'
-    )
+    expect(parse('get the price of amazon.com/dp/B0C').action).toBe('extract')
     expect(
-      parseLocal('extract metadata of linkedin.com/in/satyanadella').vertical
+      parse('extract metadata of linkedin.com/in/satyanadella').action
     ).toBe('metadata')
     expect(
-      parseLocal('extract video of youtube.com/watch?v=dQw4w9WgXcQ').vertical
+      parse('extract video of youtube.com/watch?v=dQw4w9WgXcQ').action
     ).toBe('video')
   })
 
   test('a typed product phrase wins over keywords inside the query', () => {
-    expect(
-      parseLocal('search the web for technical seo checklist').vertical
-    ).toBe('search')
-    expect(parseLocal('search the web for open graph tags').vertical).toBe(
+    expect(parse('search the web for technical seo checklist').action).toBe(
       'search'
     )
-    expect(parseLocal('seo tags of vercel.com').vertical).toBe('metadata')
+    expect(parse('search the web for open graph tags').action).toBe('search')
+    expect(parse('seo tags of vercel.com').action).toBe('metadata')
   })
 
   test('the search prompt types the bundled query, with no URL', () => {
-    const search = CYCLE.find(text => parseLocal(text).vertical === 'search')
+    const search = CYCLE.find(text => parse(text).action === 'search')
     expect(search).toBe(`search the web for ${SEARCH_EXAMPLE.query}`)
-    expect(parseLocal(search).url).toBeFalsy()
+    expect(parse(search).url).toBeFalsy()
   })
 
   test('the main example gets markdown', () => {
@@ -187,34 +179,32 @@ describe('home hero prompts', () => {
   })
 
   test('a product phrase matches its own case and word boundaries', () => {
-    expect(parseLocal('get HTML of example.com').vertical).toBe('html')
-    expect(parseLocal('get html of example.com').vertical).toBe('html')
-    expect(parseLocal('get HTML for a screenshot').vertical).toBe('html')
-    expect(parseLocal('generate PDF of example.com').vertical).toBe('pdf')
-    expect(parseLocal('generate PDF of the screenshot').vertical).toBe('pdf')
-    expect(parseLocal('search the web for a screenshot').vertical).toBe(
-      'search'
-    )
-    expect(parseLocal('screenshot via search the web').vertical).toBe('search')
-    expect(parseLocal('research the web').vertical).toBe('screenshot')
-    expect(parseLocal('research the web for open graph tags').vertical).toBe(
+    expect(parse('get HTML of example.com').action).toBe('html')
+    expect(parse('get html of example.com').action).toBe('html')
+    expect(parse('get HTML for a screenshot').action).toBe('html')
+    expect(parse('generate PDF of example.com').action).toBe('pdf')
+    expect(parse('generate PDF of the screenshot').action).toBe('pdf')
+    expect(parse('search the web for a screenshot').action).toBe('search')
+    expect(parse('screenshot via search the web').action).toBe('search')
+    expect(parse('research the web').action).toBe('screenshot')
+    expect(parse('research the web for open graph tags').action).toBe(
       'metadata'
     )
     expect(
-      parseLocal('research the web for open graph, then search the web')
-        .vertical
+      parse('research the web for open graph, then search the web').action
     ).toBe('search')
-    expect(parseLocal('search the webextra for screenshots').vertical).toBe(
+    expect(parse('research the webextra for screenshots').action).toBe(
       'screenshot'
     )
+    expect(parse('search for pdf generators').action).toBe('search')
   })
 
   test('a keyword that is not a typed phrase still picks that product', () => {
-    expect(parseLocal('pdf of example.com').vertical).toBe('pdf')
+    expect(parse('pdf of example.com').action).toBe('pdf')
   })
 
   test('text with no product phrase or keyword stays on screenshot', () => {
-    expect(parseLocal('hello there').vertical).toBe('screenshot')
+    expect(parse('hello there').action).toBe('screenshot')
   })
 })
 

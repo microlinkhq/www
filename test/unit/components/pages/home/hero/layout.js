@@ -206,41 +206,23 @@ describe('the prompt inside the address field', () => {
 
   test('the URL is one locked chip in an editable field', () => {
     expect(editor.attributes.contenteditable).toBe('true')
-    const chip = hero.find(node => 'data-url-tag' in node.attributes)
+    const chip = hero.find(node => 'data-prompt-url' in node.attributes)
     expect(chip.attributes.contenteditable).toBe('false')
     expect(chip.textContent).toBe('react.dev/learn')
   })
 
-  test('focus shows on the field, never as an outline around the text', () => {
-    expect(hero.styleOf(editor, ':focus-visible')).toContain('outline:none')
+  test('focus shows on the field', () => {
     expect(hero.styleOf(field, ":has([contenteditable='true']:focus)")).toMatch(
       /border-color:.*box-shadow:/
     )
   })
 
-  test('the chip draws the brand icon and tint, with a neutral fallback', () => {
-    const icon = hero.styleOf(editor, ' [data-url-tag]::before')
-    expect(icon).toContain("content:''")
-    expect(icon).toMatch(/background:white var\(--brand-icon,\s*url\(/)
-    expect(icon).toMatch(/width:\d+px/)
-    const chip = hero.styleOf(editor, ' [data-url-tag]')
-    expect(chip).toMatch(/(^|;)color:var\(--brand-color,\s*#/)
-    expect(chip).toMatch(/background-color:var\(--brand-background,\s*#/)
-    expect(chip).toMatch(/border-color:var\(--brand-border,\s*#/)
-  })
-
-  test('the action is a tinted pill, inline so Home and End cross it', () => {
-    const pill = hero.styleOf(editor, ' [data-action-tag]')
-    expect(pill).toContain('display:inline;')
-    expect(pill).toContain(`border-color:${colors.indigo2}`)
-    expect(pill).toContain(`background-color:${colors.indigo0}`)
-    expect(pill).toContain(`color:${colors.indigo8}`)
-  })
-
-  test('the remove button of the chip shows on hover', () => {
-    expect(hero.styleOf(editor, ' [data-url-action]')).toContain('display:none')
-    expect(
-      hero.styleOf(editor, ' [data-url-tag]:hover [data-url-action]')
-    ).toContain('display:inline-flex')
+  test('the prompt takes its colors from the theme', () => {
+    expect(editor.attributes.style).toContain(
+      `--prompt-action-background:${colors.indigo0}`
+    )
+    expect(editor.attributes.style).toContain(
+      `--prompt-caret:${colors.secondary}`
+    )
   })
 })

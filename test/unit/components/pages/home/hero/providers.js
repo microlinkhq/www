@@ -1,3 +1,4 @@
+import { parse } from '@microlink/prompt'
 import { describe, expect, test } from 'vitest'
 
 import heroDemoRequests from '../../../../../../src/components/pages/home/hero-demo-requests'
@@ -9,7 +10,6 @@ import {
   derive,
   isBundledDemoUrl,
   isDemoSite,
-  parseLocal,
   searchDemoByUrl
 } from '../../../../../../src/components/pages/home/hero/constants'
 import { PROVIDERS } from '../../../../../../src/components/pages/home/hero/providers'
@@ -175,20 +175,20 @@ describe('google maps search demo', () => {
   test('transcript words beat the video keyword', () => {
     const youtube = 'https://www.youtube.com/watch?v=dQw4w9WgXcQ'
     for (const word of ['lyrics', 'transcript', 'subtitles', 'captions']) {
-      expect(
-        parseLocal(`get the ${word} of this video ${youtube}`).vertical
-      ).toBe('markdown')
-    }
-    expect(parseLocal(`video from ${youtube}`).vertical).toBe('video')
-    expect(parseLocal('screenshot of the lyrics').vertical).toBe('screenshot')
-    expect(parseLocal('pdf of the transcript').vertical).toBe('pdf')
-    expect(parseLocal('logo of the captions').vertical).toBe('brand')
-    for (const word of ['audio', 'mp3', 'sound', 'podcast']) {
-      expect(parseLocal(`get the transcript of this ${word}`).vertical).toBe(
+      expect(parse(`get the ${word} of this video ${youtube}`).action).toBe(
         'markdown'
       )
     }
-    expect(parseLocal('mp3 from example.com').vertical).toBe('audio')
+    expect(parse(`video from ${youtube}`).action).toBe('video')
+    expect(parse('screenshot of the lyrics').action).toBe('screenshot')
+    expect(parse('pdf of the transcript').action).toBe('pdf')
+    expect(parse('logo of the captions').action).toBe('brand')
+    for (const word of ['audio', 'mp3', 'sound', 'podcast']) {
+      expect(parse(`get the transcript of this ${word}`).action).toBe(
+        'markdown'
+      )
+    }
+    expect(parse('mp3 from example.com').action).toBe('audio')
   })
 
   test('an unknown search URL falls back to web search', () => {
