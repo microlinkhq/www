@@ -146,8 +146,8 @@ const REASON_TO_USE = [
         No Chrome extensions, no desktop apps, no sign-ups required to start.
         <br />
         <br />
-        Capture any website for free. It's a full page screen capture online,
-        with no hidden limits or trials.
+        Capture any public website for free, up to {KEYLESS_REQUESTS_PER_DAY}
+        &nbsp;times a day without an account.
       </>
     )
   },
@@ -183,7 +183,7 @@ const REASON_TO_USE = [
         <Link href='/docs/guides/screenshot/page-interaction'>
           block ads and cookie banners
         </Link>{' '}
-        before the rendering. No timeouts, no broken renders.
+        before the rendering.
       </>
     )
   }
@@ -298,7 +298,7 @@ const ScreenshotTool = () => {
 const Hero = () => (
   <ToolHero
     title='Full page screenshot'
-    caption='Paste a URL and get the whole page in one image, from header to footer.'
+    caption='Paste a URL and get the whole page in one image, free and with no login.'
   />
 )
 
@@ -469,6 +469,38 @@ const FAQ_QUESTIONS = [
     )
   },
   {
+    question: 'How do I take a scrolling screenshot of a web page?',
+    answer: (
+      <>
+        <div>
+          Paste the URL in the tool above and click <b>Generate screenshot</b>.
+          It captures the whole page, including the part below the fold, so you
+          don&apos;t scroll or stitch images together.
+        </div>
+        <div>
+          Pick <b>Tablet</b> or <b>Mobile</b> under Device to get the layout
+          people see on those screens. For specific phone models, use the{' '}
+          <Link href='/tools/website-screenshot/mobile'>
+            mobile screenshot tool
+          </Link>
+          .
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'Can I save a full page screenshot as a PDF?',
+    answer: (
+      <>
+        <div>
+          This tool downloads PNG or JPG. To get the page as a PDF, paste the
+          same URL in the{' '}
+          <Link href='/tools/website-to-pdf'>website to PDF converter</Link>.
+        </div>
+      </>
+    )
+  },
+  {
     question: "What's the maximum screenshot size?",
     answer: (
       <>
@@ -557,8 +589,8 @@ const ProductInformation = () => (
 
 export const Head = () => (
   <Meta
-    title='Full Page Screenshot'
-    description='Take a full page screenshot of any website. Paste a URL and get one long image of the entire webpage, top to bottom. Free, no extension needed.'
+    title='Full Page Screenshot of Any Website for Free'
+    description='Take a full page screenshot for free. Paste a URL and download the entire web page, top to bottom, as one long PNG or JPG. No extension, no login.'
     schemaType='SoftwareApplication'
     structured={[
       {

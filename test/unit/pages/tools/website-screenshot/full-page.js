@@ -6,6 +6,7 @@ import FullPagePage, {
   Head
 } from '../../../../../src/pages/tools/website-screenshot/full-page'
 import { decodeEntities } from '../../../../../src/helpers/decode-entities'
+import { KEYLESS_REQUESTS_PER_DAY } from '../../../../../src/helpers/free-tier'
 import { fullTitle } from '../../../../../src/helpers/full-title'
 import { renderMarkup } from '../../../../utils/render-markup'
 
@@ -64,6 +65,18 @@ describe('full page screenshot tool', () => {
     const rendered = fullTitle({ title, name: SITE_NAME, noSuffix })
     expect(rendered.length).toBeLessThanOrEqual(TITLE_MAX_LENGTH)
     expect(description.length).toBeLessThanOrEqual(DESCRIPTION_MAX_LENGTH)
+  })
+
+  test('the title opens with the search and says it is free', () => {
+    expect(metaProps().title).toMatch(/^Full Page Screenshot\b.*\bFree$/)
+  })
+
+  test('the page states the daily limit and promises no more than it does', () => {
+    const copy = textOf(pageMarkup())
+    expect(copy).toContain(
+      `up to ${KEYLESS_REQUESTS_PER_DAY} times a day without an account`
+    )
+    expect(copy).not.toMatch(/no hidden limits|no timeouts/i)
   })
 
   test('FAQ schema lists every visible question except the contact one', () => {
