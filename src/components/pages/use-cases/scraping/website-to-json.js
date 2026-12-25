@@ -3,14 +3,14 @@ import { FREE_PLAN_REQUESTS_PER_DAY } from '../../../../helpers/free-tier'
 export const CONTENT = {
   slug: 'scraping/website-to-json',
   head: {
-    title: 'Scrape any website to JSON with CSS selectors',
+    title: 'Website to JSON API: Extract Structured Data',
     description:
-      'Turn any web page into typed JSON: declare each field as a CSS selector rule and get one key per rule back, with null when the page lacks it.'
+      'Extract structured data from web pages, JavaScript sites included. Send a URL and one CSS selector per field, and get typed JSON back.'
   },
   hero: {
     title: 'Turn any website into JSON with CSS selector rules',
     intro:
-      'A website to JSON API should return the fields you asked for, typed, and nothing else. Catalog imports, lead lists, content migrations and internal dashboards all start with the same job: read a few values off a page and store them as data. With the [Scraping API](/features/scraping) you describe each field as a rule and the response is the JSON object you described.',
+      'Microlink is an API that extracts structured data from web pages, including sites that build their content with JavaScript. Send a URL and one CSS selector per field to the [Scraping API](/features/scraping), and get typed JSON back. Every request costs the same, browser and proxy included.',
     cta: { label: 'Start with the Scraping API', href: '/features/scraping' }
   },
   problem: {
@@ -22,16 +22,16 @@ export const CONTENT = {
       'The [data](/docs/api/parameters/data) parameter turns that into a schema. Each key is a rule: a CSS selector for the element, an attr for what to read and a type to validate it. Microlink fetches the page, renders it in a browser only when it needs to, applies the rules and returns one key per rule. The [extract method](/docs/sdk/methods/extract) is the same grammar from the SDK.'
     ],
     live: {
-      label: 'Open the live JSON for the Hacker News front page',
+      label: 'Open the live JSON of a page built with JavaScript',
       request: {
-        url: 'https://news.ycombinator.com',
+        url: 'https://quotes.toscrape.com/js/',
         params: {
           data: {
-            stories: {
-              selectorAll: '.athing',
+            quotes: {
+              selectorAll: '.quote',
               attr: {
-                title: { selector: '.titleline > a', attr: 'text' },
-                url: { selector: '.titleline > a', attr: 'href', type: 'url' }
+                text: { selector: '.text', attr: 'text' },
+                author: { selector: '.author', attr: 'text' }
               }
             }
           },
@@ -129,6 +129,12 @@ export const CONTENT = {
   },
   faq: [
     {
+      question:
+        'Which API extracts structured data from JavaScript-heavy websites?',
+      answer:
+        'Microlink does. Send the URL with one CSS selector rule per field. It renders the page in a real browser when the content needs JavaScript, applies the rules and returns typed JSON, at the same price as any other request. You write the selectors, so choose an AI extractor if you would rather describe the fields in plain language.'
+    },
+    {
       question: 'How do I convert a website to JSON with an API?',
       answer:
         'Send the URL with a data object where each key is a field and each value is a rule with a CSS selector, the attr to read and an optional type. The response contains one key per rule. From JavaScript, microlink.extract(url, rules) does the same and returns only your fields.'
@@ -142,11 +148,6 @@ export const CONTENT = {
       question: 'Can I use the HTML to JSON API without the JavaScript SDK?',
       answer:
         'Yes. The rules flatten into query parameters such as data.title.selector=h1 and data.title.attr=text, so any language or HTTP client can call the API. The [data extraction guide](/docs/guides/data-extraction) shows the raw URL form next to every example.'
-    },
-    {
-      question: 'How do I get only my own fields in the JSON response?',
-      answer:
-        'Pass meta: false. Without it the API also returns normalized metadata such as title, description and image next to your fields. The SDK extract method skips it for you, while metadata() keeps both in one response.'
     },
     {
       question: 'Does scraping a website to JSON work on the free API key?',
