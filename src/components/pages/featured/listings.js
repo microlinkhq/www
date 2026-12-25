@@ -66,12 +66,6 @@ export const LISTINGS = [
     description: 'API catalog for AI agents.'
   },
   {
-    name: 'Datacircle',
-    url: 'https://datacircle.dev/provider/microlink',
-    logo: '/images/featured/datacircle.png',
-    description: 'Web scraping APIs compared by price per plan.'
-  },
-  {
     name: 'Geekflare',
     url: 'https://geekflare.com/guides/best-screenshot-apis/',
     logo: '/images/featured/geekflare.svg',
