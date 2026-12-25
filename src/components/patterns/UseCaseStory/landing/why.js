@@ -6,7 +6,6 @@ import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Subhead from 'components/elements/Subhead'
 import Text from 'components/elements/Text'
-import { withBrandLogos } from 'components/patterns/BrandName'
 
 import { Eyebrow } from 'components/patterns/CustomerStory/chrome'
 import {
@@ -49,7 +48,7 @@ export const WhySection = ({ why, eyebrow = 'Why it works' }) => (
               number={index + 1}
               kicker={kicker}
               title={title}
-              body={withBrandLogos(body)}
+              body={inline(body)}
             />
             {note && <UseCaseItem>{inline(note)}</UseCaseItem>}
           </React.Fragment>

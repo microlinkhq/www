@@ -15,13 +15,19 @@ import { CACHE_TTL_MAX } from 'helpers/plan-timeouts'
 
 const COMPETITOR_PRICE = 99
 const COMPETITOR_CREDITS = 100000
-const GROWTH_PRICE = 399
+const TOP_UP_PRICE = 5
+const TOP_UP_CREDITS = 3500
 const COMPETITOR_CONCURRENCY = 25
 const COMPETITOR_FREE_CREDITS = 1000
 const LLM_FORMAT_SURCHARGE = 4
 const LLM_FORMAT_CREDITS = 1 + LLM_FORMAT_SURCHARGE
 const DAYS_PER_MONTH = 30
-const CHECKED_AT = '2026-12-19'
+const CHECKED_AT = '2026-12-25'
+
+const PDF_JOB_REPORTS = 2000
+const PDF_JOB_PAGES = 40
+const PDF_JOB_CREDITS = PDF_JOB_REPORTS * PDF_JOB_PAGES
+const PDF_JOB_PLAN = planForVolume(PDF_JOB_REPORTS)
 
 export const MICROLINK_CARD_FACTS = [
   'Markdown, metadata, logo, and screenshot from the same\u00a0call',
@@ -47,9 +53,26 @@ const PLAIN_PLAN = planForVolume(COMPETITOR_CREDITS)
 const PLAIN_PLAN_PRICE = `$${PLAIN_PLAN.monthlyPrice.USD}`
 export const LLM_FORMAT_PLAN_CREDITS =
   PLAN.reqsPerMonthTotal * LLM_FORMAT_CREDITS
+const LLM_FORMAT_TOP_UPS = Math.ceil(
+  (LLM_FORMAT_PLAN_CREDITS - COMPETITOR_CREDITS) / TOP_UP_CREDITS
+)
+const LLM_FORMAT_COMPETITOR_PRICE =
+  COMPETITOR_PRICE + LLM_FORMAT_TOP_UPS * TOP_UP_PRICE
 const FREE_REQUESTS_PER_MONTH = formatNumber(
   FREE_PLAN_REQUESTS_PER_DAY * DAYS_PER_MONTH
 )
+
+export const DIRECT_ANSWER = `Microlink is a Firecrawl alternative for long PDFs and structured data: one request per URL, at one flat price, proxy included. Firecrawl adds 1 credit per PDF page and ${LLM_FORMAT_SURCHARGE} per JSON page, but it is the better pick for scanned PDFs, crawling whole sites, or plain pages at\u00a0volume.`
+
+const PDF_JOB_MATH = `Converting ${formatNumber(
+  PDF_JOB_REPORTS
+)} reports of ${PDF_JOB_PAGES} pages a month takes at least ${formatNumber(
+  PDF_JOB_CREDITS
+)} Firecrawl credits, which fit its $${COMPETITOR_PRICE} Standard plan. On Microlink that is ${formatNumber(
+  PDF_JOB_REPORTS
+)} requests, the $${PDF_JOB_PLAN.monthlyPrice.USD} ${
+  PDF_JOB_PLAN.name
+}\u00a0plan.`
 
 export const LAST_VERIFIED = formatCheckedAt(CHECKED_AT)
 export const FREE_CREDITS_LABEL = formatNumber(COMPETITOR_FREE_CREDITS)
@@ -66,9 +89,11 @@ const CREDIT_MATH = `If ${
   PLAN.reqsPerMonth
 } × ${LLM_FORMAT_CREDITS} = ${formatNumber(
   LLM_FORMAT_PLAN_CREDITS
-)} credits, past the ${formatNumber(
+)} credits, more than the ${formatNumber(
   COMPETITOR_CREDITS
-)}\u2011credit Standard plan and into the $${GROWTH_PRICE}\u00a0Growth\u00a0tier, while Microlink ${
+)} in the $${COMPETITOR_PRICE} Standard plan. With $${TOP_UP_PRICE} top\u2011ups of ${formatNumber(
+  TOP_UP_CREDITS
+)} credits, Standard comes to $${LLM_FORMAT_COMPETITOR_PRICE} a\u00a0month, while Microlink ${
   PLAN.name
 } covers ${PLAN.reqsPerMonth} requests for ${PLAN_PRICE}. ${PLAIN_MATH}`
 
@@ -106,7 +131,7 @@ export const PRICE_COMPARISON = {
       `JSON, question, and highlights formats: +${LLM_FORMAT_SURCHARGE}\u00a0credits per\u00a0page`,
       `${PLAN.reqsPerMonth} pages as JSON: ${formatNumber(
         LLM_FORMAT_PLAN_CREDITS
-      )}\u00a0credits, the\u00a0$${GROWTH_PRICE}\u00a0tier`,
+      )}\u00a0credits, $${LLM_FORMAT_COMPETITOR_PRICE}\u00a0with\u00a0top\u2011ups`,
       missing('Unused credits don’t roll\u00a0over')
     ],
     source: 'https://www.firecrawl.dev/pricing',
@@ -114,7 +139,7 @@ export const PRICE_COMPARISON = {
   },
   note: `At ${LLM_FORMAT_CREDITS} credits per JSON page, Firecrawl Standard covers ${formatNumber(
     LLM_FORMAT_ONLY_PAGES
-  )}\u00a0pages. ${PLAIN_MATH}`
+  )}\u00a0pages before top\u2011ups. ${PLAIN_MATH}`
 }
 
 export const CTA = {
@@ -201,7 +226,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can Microlink convert PDFs and office documents like Firecrawl?',
-    text: 'Yes. Point the same request at a web page, a PDF, or a docx, xlsx, or pptx file. Microlink converts the document to an HTML DOM at fetch time, so the identical markdown request works across all of them. A YouTube URL even returns the video’s caption transcript as the markdown body. Firecrawl parses web\u2011hosted and local PDFs too; the difference is that on Microlink the document case needs no separate endpoint or parameter: it is the same GET\u00a0request.'
+    text: `Yes. Point the same request at a web page, a PDF, or a docx, xlsx, or pptx file. Microlink converts the document to an HTML DOM at fetch time, so the identical markdown request works across all of them. A YouTube URL even returns the video’s caption transcript as the markdown body. Firecrawl parses web\u2011hosted and local PDFs too; the difference is the price. ${PDF_JOB_MATH} Scanned PDFs are the exception: Firecrawl reads them with OCR, and Microlink needs a PDF with a text\u00a0layer.`
   },
   {
     question: 'What about crawling, search, and monitoring?',
@@ -296,7 +321,7 @@ const COMPARISON_DATA = [
     feature: 'PDF parsing (PDF →\u00a0markdown)',
     microlink: true,
     firecrawl: true,
-    note: 'Microlink also converts docx, xlsx, and pptx documents with the same\u00a0request.'
+    note: 'Microlink also converts docx, xlsx, and pptx documents with the same request. It needs a text layer in the PDF; Firecrawl also reads scanned PDFs with\u00a0OCR.'
   },
   {
     feature: 'Structured data\u00a0extraction',
@@ -405,12 +430,11 @@ const WHY_SWITCH_ITEMS = [
     title: 'One request per document, any page\u00a0count',
     description: (
       <>
-        Firecrawl bills PDF parsing <b>per PDF page</b>, so a 40&#8209;page
-        report costs at least 40 credits. On Microlink the same GET converts a
-        PDF, docx, xlsx, or pptx for <b>one request</b>, with{' '}
-        <Link href='/features/proxy'>automatically rotating&nbsp;proxies</Link>{' '}
-        and <Link href='/features/antibot'>antibot&nbsp;detection</Link>{' '}
-        included on every API&nbsp;key.
+        Firecrawl bills PDF parsing <b>per PDF page</b>. Microlink converts a{' '}
+        <Link href='/use-cases/website-to-markdown/documents'>
+          PDF, docx, xlsx, or&nbsp;pptx
+        </Link>{' '}
+        file for <b>one request</b>; a PDF needs a text layer. {PDF_JOB_MATH}
       </>
     )
   },
@@ -476,6 +500,11 @@ const HONESTY_ITEMS = [
     }, the plan for that volume, is ${PLAIN_PLAN_PRICE}. If you only need markdown from many pages, Firecrawl costs\u00a0less.`
   },
   {
+    title: 'Scanned\u00a0PDFs',
+    description:
+      'Firecrawl reads image\u2011only PDFs with OCR. Microlink needs a PDF with a text layer, so a scan has to go through OCR\u00a0first.'
+  },
+  {
     title: 'Discovery and change\u00a0monitoring',
     description:
       'Firecrawl bundles search\u2011and\u2011scrape in one call, crawls whole sites, maps URL structures, and watches pages for changes with webhook, email, and Slack alerts. Microlink assumes you already know which URLs you need, and leaves scheduling and diffing to\u00a0you.'
@@ -498,13 +527,13 @@ const HONESTY_ITEMS = [
 ]
 
 export const META = {
-  title: 'Firecrawl Alternative: LLM-Ready Markdown, No Credit Math',
-  description: `Firecrawl credits multiply: ${LLM_FORMAT_CREDITS} per page for LLM formats, +1 per PDF page. Microlink returns markdown, metadata, and screenshots at one flat price per request.`
+  title: 'Firecrawl Alternative: Flat Price for PDFs and JSON',
+  description: `Convert long PDFs and extract JSON at one flat price per request. Firecrawl adds 1 credit per PDF page and ${LLM_FORMAT_SURCHARGE} per JSON page. Compare the monthly cost.`
 }
 
 export const STRUCTURED = alternativeStructured({
   slug: 'firecrawl',
-  name: 'Firecrawl Alternative: LLM-Ready Markdown, No Credit\u00a0Math',
+  name: META.title,
   description:
     'Compare Microlink and Firecrawl for LLM-ready web data. Microlink converts URLs, PDFs, and office documents into markdown, metadata, and screenshots at a flat per-request price, with the built-in proxy included and a free tier that renews daily.',
   faqItems: FAQ_ITEMS
@@ -535,6 +564,6 @@ export const HONESTY = {
     </>
   ),
   caption:
-    'Firecrawl crawls, maps, and monitors whole sites, and prices plain pages low. These are the jobs where that\u00a0wins.',
+    'Firecrawl crawls, maps, and monitors whole sites, reads scanned PDFs, and prices plain pages low. These are the jobs where that\u00a0wins.',
   items: HONESTY_ITEMS
 }

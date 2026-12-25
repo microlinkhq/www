@@ -2,6 +2,7 @@ import { describe, expect, test } from 'vitest'
 
 import {
   COMPARISON,
+  DIRECT_ANSWER,
   FAQ_ITEMS,
   HONESTY,
   LIVE_MARKDOWN_URL,
@@ -19,10 +20,12 @@ const plainText = node =>
     .replace(/\s+/g, ' ')
     .trim()
 const itemText = item => normalize(item.missing ? item.text : item)
+const faqAbout = topic =>
+  FAQ_ITEMS.find(({ question }) => question.includes(topic))
 
 describe('Firecrawl pricing claims', () => {
   test('does not claim 403 or 404 pages are billed while keeping rollover limits', () => {
-    expect(PRICE_COMPARISON.competitor.checkedAt).toBe('2026-12-19')
+    expect(PRICE_COMPARISON.competitor.checkedAt).toBe('2026-12-25')
 
     const items = PRICE_COMPARISON.competitor.items.map(itemText)
     expect(items).toContain('Unused credits don’t roll over')
@@ -51,17 +54,18 @@ describe('Firecrawl pricing claims', () => {
     expect(LLM_FORMAT_PLAN_CREDITS).toBe(125000)
     expect(LLM_FORMAT_PLAN_CREDITS).toBeGreaterThan(competitor.quota)
     expect(competitor.items.map(itemText)).toContain(
-      '25,000 pages as JSON: 125,000 credits, the $399 tier'
+      '25,000 pages as JSON: 125,000 credits, $139 with top‑ups'
     )
     expect(normalize(note)).toContain('covers 20,000 pages')
+    expect(normalize(plainText(faqAbout('enhanced proxy').answer))).toContain(
+      'With $5 top‑ups of 3,500 credits, Standard comes to $139 a month'
+    )
   })
 
   test('says Firecrawl costs less for plain pages', () => {
     const plainPages =
       '100,000 a month fit in it at $99, and on Microlink they take Growth at $399'
-    const proxyFaq = FAQ_ITEMS.find(({ question }) =>
-      question.includes('enhanced proxy')
-    )
+    const proxyFaq = faqAbout('enhanced proxy')
 
     expect(normalize(PRICE_COMPARISON.note)).toContain(plainPages)
     expect(normalize(proxyFaq.text)).toContain(plainPages)
@@ -70,6 +74,36 @@ describe('Firecrawl pricing claims', () => {
     )
     expect(normalize(HONESTY.items[0].description)).toContain(
       'Microlink Growth, the plan for that volume, is $399'
+    )
+  })
+})
+
+describe('Firecrawl long PDF job', () => {
+  const JOB =
+    'Converting 2,000 reports of 40 pages a month takes at least 80,000 Firecrawl credits, which fit its $99 Standard plan. On Microlink that is 2,000 requests, the $19 Hobby plan.'
+
+  test('states the same cost in the reasons to switch and the FAQ', () => {
+    const pdfFaq = faqAbout('convert PDFs')
+    expect(normalize(plainText(WHY_SWITCH.items[1].description))).toContain(JOB)
+    expect(normalize(pdfFaq.text)).toContain(JOB)
+  })
+
+  test('says Firecrawl reads scanned PDFs and Microlink does not', () => {
+    const pdfFaq = faqAbout('convert PDFs')
+    expect(normalize(pdfFaq.text)).toContain(
+      'Firecrawl reads them with OCR, and Microlink needs a PDF with a text layer'
+    )
+  })
+
+  test('the opening answer names who should stay on Firecrawl', () => {
+    expect(normalize(DIRECT_ANSWER)).toContain(
+      'the better pick for scanned PDFs, crawling whole sites, or plain pages at volume'
+    )
+  })
+
+  test('lists scanned PDFs where Firecrawl is the better pick', () => {
+    expect(HONESTY.items.map(item => normalize(item.title))).toContain(
+      'Scanned PDFs'
     )
   })
 })

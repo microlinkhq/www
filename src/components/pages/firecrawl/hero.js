@@ -5,6 +5,7 @@ import { HeroLiveDemo } from 'components/patterns/ProductStory/alternative-hero-
 import { AlternativeHeroPlans } from 'components/patterns/ProductStory/alternative-hero-plans'
 import Box from 'components/elements/Box'
 import {
+  DIRECT_ANSWER,
   FIRECRAWL_CARD_FACTS,
   FIRECRAWL_CARD_FOOTNOTE,
   LIVE_MARKDOWN_URL,
@@ -20,13 +21,7 @@ export const Hero = () => (
     slug='firecrawl'
     competitor='Firecrawl'
     headline={<>for one flat price per&nbsp;request</>}
-    caption={
-      <>
-        Firecrawl credits multiply with the output: LLM formats add 4 per page,
-        PDFs bill per&nbsp;page. Microlink returns markdown, metadata, and
-        screenshots at one flat price per request, proxy&nbsp;included.
-      </>
-    }
+    caption={DIRECT_ANSWER}
     secondaryHref='/markdown'
     secondaryLabel='Explore the Markdown API'
   >
