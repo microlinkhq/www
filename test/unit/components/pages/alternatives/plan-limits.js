@@ -32,7 +32,7 @@ const rows = (
 ).flat()
 
 const CONCURRENCY_ROWS = rows.filter(({ feature }) =>
-  /^(rate.limit|concurren)/i.test(feature)
+  /^rate.limit|concurren|in parallel|throughput limit/i.test(feature)
 )
 
 const span = `${DEFAULT_PLAN.concurrency} to ${TOP_PLAN.concurrency}`
@@ -40,7 +40,13 @@ const span = `${DEFAULT_PLAN.concurrency} to ${TOP_PLAN.concurrency}`
 describe('alternative pages state the current plan limits', () => {
   test('the rate limit and concurrency rows are found', () => {
     expect(CONCURRENCY_ROWS.map(({ page }) => page)).toEqual(
-      expect.arrayContaining(['embedly', 'iframely', 'scraperapi', 'urlbox'])
+      expect.arrayContaining([
+        'embedly',
+        'playwright',
+        'scraperapi',
+        'serpapi',
+        'urlbox'
+      ])
     )
   })
 

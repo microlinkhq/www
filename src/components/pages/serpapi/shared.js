@@ -22,7 +22,8 @@ import {
   UPTIME_SLA,
   planForVolume,
   pricePerThousand,
-  PAID_CONCURRENCY
+  PAID_CONCURRENCY,
+  PAID_CONCURRENCY_SPAN
 } from 'helpers/pro-plans'
 import { formatNumber } from 'helpers/format-number'
 import { OFFER_CURRENCY } from 'helpers/schema-org'
@@ -158,7 +159,7 @@ export const COMPARISON = {
     {
       feature: 'Hourly throughput limit',
       href: '/docs/api/basics/rate-limit',
-      microlink: 'None',
+      microlink: `None on paid plans; ${PAID_CONCURRENCY_SPAN} at a time`,
       serpapi: '20% of plan',
       note: `SerpApi sets the hourly limit at 20% of monthly volume below a million searches: 50 an hour on Free, 6,000 on Big Data. Microlink has no hourly limit for legitimate use; paid plans run ${PAID_CONCURRENCY}.`
     },
