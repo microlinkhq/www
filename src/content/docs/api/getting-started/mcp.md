@@ -103,20 +103,18 @@ Call `microlink_docs` before you use a product tool with parameters that you don
 
 `microlink_extract` returns all the fields you ask for in one call, and the call counts as one request. Set each field to `true`:
 
-| Option | Result |
-| --- | --- |
-| `emails` | Every email address on the page. |
-| `links` | Every link, as `{ url, text }`. |
-| `images`, `videos`, `audios` | Every image, video or audio file URL. |
-| `text` | The readable text of the page. |
-| `html` | The HTML of the page. |
-| `logo` | The logo of the site. `{ "square": true }` prefers the icon version. |
-| `video`, `audio` | The main playable video or audio. |
-| `embed` | The player or post to embed, as `{ html, scripts }`. It also takes `{ "maxWidth": 350 }` and `maxHeight`. |
-| `insights` | `{ "technologies": true, "lighthouse": false }` returns the technologies that the site uses. `true` also runs a Lighthouse audit. |
-| `product` | The name, SKU and offers of the product on the page. |
-| `meta`, `screenshot`, `pdf` | The metadata, a screenshot or a PDF of the page. |
-| `data` | Your own fields, with the [rules](/docs/api/parameters/data) of the API. |
+- **emails**: Every email address on the page.
+- **links**: Every link, as `{ url, text }`.
+- **images**, **videos**, **audios**: Every image, video or audio file URL.
+- **text**: The readable text of the page.
+- **html**: The HTML of the page.
+- **logo**: The logo of the site. `{ "square": true }` prefers the icon version.
+- **video**, **audio**: The main playable video or audio.
+- **embed**: The player or post to embed, as `{ html, scripts }`. It also takes `{ "maxWidth": 350 }` and `maxHeight`.
+- **insights**: `{ "technologies": true, "lighthouse": false }` returns the technologies that the site uses. `true` also runs a Lighthouse audit.
+- **product**: The name, SKU and offers of the product on the page.
+- **meta**, **screenshot**, **pdf**: The metadata, a screenshot or a PDF of the page.
+- **data**: Your own fields, with the [rules](/docs/api/parameters/data) of the API.
 
 `emails`, `links`, `images`, `videos` and `audios` return an empty list when the page has none. The other fields return `null`.
 
@@ -164,20 +162,18 @@ Each item of `stories` is an object with a `title` and an `href`. In this tool, 
 
 Version 3 of `@microlink/mcp` removes the 12 tools that returned one field each. Use these options of `microlink_extract` instead:
 
-| Removed tool | Option |
-| --- | --- |
-| `microlink_emails` | `"emails": true` |
-| `microlink_links` | `"links": true` |
-| `microlink_images` | `"images": true` |
-| `microlink_videos` | `"videos": true` |
-| `microlink_audios` | `"audios": true` |
-| `microlink_text` | `"text": true` |
-| `microlink_html` | `"html": true` |
-| `microlink_video` | `"video": true` |
-| `microlink_audio` | `"audio": true` |
-| `microlink_embed` | `"embed": true` |
-| `microlink_technologies` | `"insights": { "technologies": true, "lighthouse": false }` |
-| `microlink_logo` | `"logo": true` |
+- `microlink_emails`: `"emails": true`
+- `microlink_links`: `"links": true`
+- `microlink_images`: `"images": true`
+- `microlink_videos`: `"videos": true`
+- `microlink_audios`: `"audios": true`
+- `microlink_text`: `"text": true`
+- `microlink_html`: `"html": true`
+- `microlink_video`: `"video": true`
+- `microlink_audio`: `"audio": true`
+- `microlink_embed`: `"embed": true`
+- `microlink_technologies`: `"insights": { "technologies": true, "lighthouse": false }`
+- `microlink_logo`: `"logo": true`
 
 Two results are different:
 
