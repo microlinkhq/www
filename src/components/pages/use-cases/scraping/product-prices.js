@@ -52,7 +52,7 @@ export const CONTENT = {
       {
         label: '2 · Fallbacks across templates',
         sdk: "const rules = {\n  price: [\n    { selector: '[itemprop=price]', attr: 'content', type: 'number' },\n    { selector: '.price-now', attr: 'text', type: 'number' },\n    { selector: '.price', attr: 'text', type: 'number' }\n  ],\n  currency: { selector: '[itemprop=priceCurrency]', attr: 'content' }\n}\n\nconst { price, currency } = await microlink.extract(url, rules)",
-        note: 'The rules run in order and the first one that yields a valid number wins, so structured microdata is preferred and the visible label is the safety net. The currency travels as its own field.'
+        note: 'The rules run in order and the first one that yields a valid number wins, so structured microdata is preferred and the visible label is the safety net. Keep that order: 1.299 € without cents reads as 1.299 from the label, while microdata usually carries 1299.00. The currency travels as its own field.'
       },
       {
         label: '3 · Client-rendered stores',
@@ -64,7 +64,7 @@ export const CONTENT = {
       {
         name: 'type',
         href: '/docs/sdk/methods/extract/type',
-        note: 'number returns a numeric price. A value that is not a valid number becomes null.'
+        note: 'number reads US and European prices: 51,77 € returns 51.77 and $1,234 returns 1234. A text without a number becomes null.'
       },
       {
         name: 'selector',
@@ -109,7 +109,7 @@ export const CONTENT = {
       {
         kicker: 'Resilient',
         title: 'Fallback chains survive redesigns.',
-        body: 'When a store renames its price class, the next rule in the array takes over. When every rule fails, the field is null rather than a stale or wrong number, which is the signal to update the selectors.',
+        body: 'When a store renames its price class, the next rule in the array takes over. When every rule fails, the field is null rather than a stale number, which is the signal to update the selectors.',
         note: 'The [data extraction troubleshooting guide](/docs/guides/data-extraction/troubleshooting) covers null fields, wrong selectors and pages that were not ready yet.'
       },
       {
@@ -124,7 +124,7 @@ export const CONTENT = {
     {
       question: 'How do I scrape a product price as a number?',
       answer:
-        'Write a rule with the price element as selector, attr text and type number. The value comes back as a number, or null when the element is missing or its text is not a valid price.'
+        'Write a rule with the price element as selector, attr text and type number. The value comes back as a number, or null when the element is missing or its text has no number. European prices work too: 1.234,56 € returns 1234.56.'
     },
     {
       question: 'Can an ecommerce price scraper keep the currency?',

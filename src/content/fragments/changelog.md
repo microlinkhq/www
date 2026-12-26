@@ -1,5 +1,6 @@
 ### December 2026
 
+- **Fixed** [Microlink API](/docs/api/parameters/data#numbers-and-prices): The `number` [type](/docs/sdk/methods/extract/type#numbers-and-prices) reads European prices, so `51,77 €` returns `51.77`.
 - **New** [Microlink MCP](/docs/api/getting-started/mcp): Added a tool for each site, such as Amazon, YouTube, X and GitHub, plus SEO checks and load metrics.
 - **New** [Microlink](/pricing): Visitors in India get a $4 Starter plan with 1,000 requests a month.
 - **Improved** [Microlink](/pricing): The free API key includes 5 requests a day instead of 25.
