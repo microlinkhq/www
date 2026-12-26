@@ -1,5 +1,9 @@
 import { existsSync, readdirSync, readFileSync } from 'fs'
+import GithubSlugger, { slug } from 'github-slugger'
+import { fromMarkdown } from 'mdast-util-from-markdown'
+import { toString } from 'mdast-util-to-string'
 import path from 'path'
+import { visit } from 'unist-util-visit'
 import { expect, test } from 'vitest'
 
 import { dists } from '../../scripts/fetch-data/clean'
@@ -29,6 +33,11 @@ const JSX_LINK = new RegExp(
   'g'
 )
 const PATH_SUFFIX = /[?#].*$/
+const ANCHOR = /#(.+)$/
+const FRONTMATTER = /^---\n[\s\S]*?\n---\n/
+const HEADING_COMPONENT = /<H([1-6])[^>]*>([\s\S]*?)<\/H\1>/g
+const ELEMENT_ID = /\bid=["']([^"']+)["']/g
+const TAG = /<[^>]*>/g
 const TRAILING_SLASH = /(.)\/+$/
 const DYNAMIC_SEGMENT = /[[:*(]/
 const NAMED_SEGMENT = /^\/[\w/-]*:\w+/
@@ -153,6 +162,50 @@ const collectLinks = (files, pattern) =>
     )
   )
 
+const anchorsIn = source => {
+  const markdown = source.replace(FRONTMATTER, '')
+  const slugger = new GithubSlugger()
+  const anchors = new Set()
+
+  visit(fromMarkdown(markdown), node => {
+    if (node.type === 'heading') {
+      anchors.add(slugger.slug(toString(node, { includeHtml: false }).trim()))
+    }
+    if (node.type === 'html') {
+      for (const [, , title] of node.value.matchAll(HEADING_COMPONENT)) {
+        anchors.add(slug(title.replace(TAG, '').trim()))
+      }
+      for (const [, id] of node.value.matchAll(ELEMENT_ID)) anchors.add(id)
+    }
+  })
+
+  return anchors
+}
+
+const contentFiles = new Map(
+  listFiles(CONTENT_DIR, MARKDOWN_EXTENSION).map(file => [
+    toRoute(CONTENT_DIR, file, MARKDOWN_EXTENSION),
+    file
+  ])
+)
+
+const contentAnchors = new Map()
+
+const anchorsOf = route => {
+  if (!contentAnchors.has(route)) {
+    const source = readFileSync(contentFiles.get(route), 'utf8')
+    contentAnchors.set(route, anchorsIn(source))
+  }
+  return contentAnchors.get(route)
+}
+
+const landsOnHeading = link => {
+  const [, anchor] = link.match(ANCHOR) ?? []
+  const route = normalize(link).replace(/\.md$/, '')
+  if (!anchor || !contentFiles.has(route)) return true
+  return anchorsOf(route).has(safeDecode(anchor))
+}
+
 const internalLinks = [
   ...collectLinks(listFiles(CONTENT_DIR, MARKDOWN_EXTENSION), MARKDOWN_LINK),
   ...collectLinks(
@@ -173,6 +226,37 @@ test('scans internal links from markdown content and JSX pages', () => {
 test('every internal link resolves to a page, static file or redirect', () => {
   const broken = internalLinks.filter(({ link }) => !resolves(link))
   expect(broken).toEqual([])
+})
+
+test('every anchor of an internal link is a heading of its page', () => {
+  const lost = internalLinks.filter(({ link }) => !landsOnHeading(link))
+  expect(lost).toEqual([])
+})
+
+test('the anchors of a page are the ids its headings render', () => {
+  const source = [
+    '---',
+    "title: 'Page'",
+    '---',
+    '## Phone numbers',
+    '## Give each user a key <ProBadge />',
+    '### [Linked](/pricing) `code` & more',
+    '## Phone numbers',
+    '<H3>page</H3>',
+    "<div id='tool' />",
+    '```md',
+    '## Not a heading',
+    '```'
+  ].join('\n')
+
+  expect([...anchorsIn(source)]).toEqual([
+    'phone-numbers',
+    'give-each-user-a-key',
+    'linked-code--more',
+    'phone-numbers-1',
+    'page',
+    'tool'
+  ])
 })
 
 test('no internal link points at a redirect instead of its destination', () => {

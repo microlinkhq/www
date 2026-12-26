@@ -82,7 +82,7 @@ const { isFulfilled, value } = await microlink.function(
       }
     ],
     outro:
-      'The first run of a new dependency set shows a high install time in profiling.phases; later runs with the same dependencies skip installation and it drops to zero. The [function reference](/docs/api/parameters/function#npm-packages) documents the install, build, spawn and run phases.'
+      'The first run of a new dependency set shows a high install time in profiling.phases; later runs with the same dependencies skip installation and it drops to zero. The [function reference](/docs/api/parameters/function#response) documents the install, build, spawn and run phases.'
   },
   why: {
     title: 'Why a remote function beats deploying a script per job',

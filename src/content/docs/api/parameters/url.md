@@ -53,7 +53,7 @@ Here are examples of different URL types you can process:
 
 **URLs with fragments**
 
-<MultiCodeEditorInteractive mqlCode={{ url: 'https://microlink.io/docs/api/getting-started/overview#url-requirements' }} />
+<MultiCodeEditorInteractive mqlCode={{ url: 'https://microlink.io/docs/api/parameters/url#url-requirements' }} />
 
 **Internationalized domain names**
 
