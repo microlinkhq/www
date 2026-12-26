@@ -23,7 +23,12 @@ describe('image extractor page', () => {
     expect(productFromPath(TOOL_PATH)).toBe('extract')
   })
 
-  test('keeps the ZIP library out of the page bundle', () => {
+  test('loads the ZIP library only when it is needed', () => {
+    const downloads = read(
+      'src/components/pages/image-extractor/result/use-image-downloads.js'
+    )
+    expect(downloads).toMatch(/await import\('helpers\/zip-files'\)/)
+    expect(downloads).not.toMatch(/from 'helpers\/zip-files'/)
     expect(read('src/helpers/image-extractor.js')).not.toMatch(/zip-files/)
   })
 })

@@ -286,6 +286,25 @@ describe('ImagesResult', () => {
     expect(links).toHaveLength(2)
   })
 
+  test('offers the download again once a retry works', async () => {
+    state.direct = refuse('a', 'b')
+    await mount()
+    await click('Download 3')
+    expect(button('Download a.png')).toBeUndefined()
+    state.direct = refuse('b')
+    await click('Download 3')
+    expect(button('Download a.png')).toBeTruthy()
+    expect(button('Download b.png')).toBeUndefined()
+  })
+
+  test('keeps the link of an image only the API can read', async () => {
+    state.direct = refuse('b')
+    await mount()
+    await click('Download 3')
+    await click('Use 1 API request')
+    expect(button('Download b.png')).toBeUndefined()
+  })
+
   test('says a dead image is missing, without offering to spend requests', async () => {
     state.direct = url => {
       if (url.endsWith('/b.png')) {

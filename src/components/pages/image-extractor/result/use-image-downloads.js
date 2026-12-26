@@ -47,24 +47,32 @@ export const useImageDownloads = archive => {
     const result = await readImages(images, read, { concurrency, signal })
     if (signal.aborted) return
 
-    const { files, blocked, unavailable } = result
+    const { files } = result
     const outcome = { ...toOutcome(result), saved: files.length }
     try {
       await saveFiles(files, { archive, signal })
     } catch {
       outcome.isZipFailed = true
     }
-
-    const notSaved = [...blocked, ...unavailable]
-      .filter(({ inline }) => !inline)
-      .map(({ url }) => url)
-    setOpenOnly(current => new Set([...current, ...notSaved]))
     setState({ ...IDLE, ...outcome })
+    return result
   }
 
-  const download = (images, busy) => {
+  const updateOpenOnly = (images, { blocked, unavailable }) => {
+    const notSaved = [...blocked, ...unavailable].filter(
+      ({ inline }) => !inline
+    )
+    setOpenOnly(current => {
+      const next = new Set(current)
+      for (const { url } of images) next.delete(url)
+      for (const { url } of notSaved) next.add(url)
+      return next
+    })
+  }
+
+  const download = async (images, busy) => {
     trackEvent('image extractor download', { images: images.length })
-    return save({
+    const result = await save({
       images,
       busy,
       read: readDirect,
@@ -74,6 +82,7 @@ export const useImageDownloads = archive => {
         failed: unavailable
       })
     })
+    if (result) updateOpenOnly(images, result)
   }
 
   return {

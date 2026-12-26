@@ -231,6 +231,18 @@ describe('reading a file', () => {
     })
   })
 
+  test.each(['application/octet-stream', 'binary/octet-stream'])(
+    'through the API, accepts a file served as %s',
+    async type => {
+      const body = new TextEncoder().encode('bytes').buffer
+      microlink.request.mockResolvedValue({
+        body,
+        headers: new Headers({ 'content-type': type })
+      })
+      expect((await readThroughApi(CAT)).size).toBe(5)
+    }
+  )
+
   test.each([
     ['another type', { 'content-type': 'application/json' }],
     ['no type', {}],

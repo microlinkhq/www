@@ -113,7 +113,7 @@ const unavailable = message =>
 const REFUSED_STATUSES = [401, 403, 429]
 
 const isImageType = type =>
-  !type || type.startsWith('image/') || UNKNOWN_BINARY.test(type)
+  type.startsWith('image/') || UNKNOWN_BINARY.test(type)
 
 export const readDirect = async (
   { url },
@@ -131,7 +131,9 @@ export const readDirect = async (
   }
   if (!response.ok) throw unavailable(`The site answered ${response.status}.`)
   const blob = await response.blob()
-  if (!isImageType(blob.type)) throw unavailable('The link is not an image.')
+  if (blob.type && !isImageType(blob.type)) {
+    throw unavailable('The link is not an image.')
+  }
   return blob
 }
 
@@ -143,7 +145,7 @@ const contentTypeOf = headers =>
 export const readThroughApi = async ({ url }) => {
   const { body, headers } = await microlink.request(url, { embed: 'image.url' })
   const type = contentTypeOf(headers)
-  if (!type.startsWith('image/')) throw new Error('The API found no image.')
+  if (!isImageType(type)) throw new Error('The API found no image.')
   return new Blob([body], { type })
 }
 
