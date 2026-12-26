@@ -23,6 +23,10 @@ describe('uniqueNames', () => {
       ['AbC', 'abc-2']
     ],
     [
+      ['abc', 'AbC'],
+      ['abc', 'AbC-2']
+    ],
+    [
       ['Post', 'post', 'POST-2'],
       ['Post', 'post-3', 'POST-2']
     ]

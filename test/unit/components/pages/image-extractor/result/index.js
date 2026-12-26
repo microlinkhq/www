@@ -155,6 +155,7 @@ describe('ImagesResult', () => {
     expect(state.zipped).toEqual([['a.png', 'b.png', 'c.png']])
     expect(state.saved).toEqual(['example.com-images.zip'])
     expect(text()).toContain('Saved 3 images.')
+    expect(text()).not.toContain('The browser couldn’t save')
     expect(trackEvent).toHaveBeenCalledWith('image extractor download', {
       images: 3
     })
@@ -206,6 +207,7 @@ describe('ImagesResult', () => {
     await mount()
     await click('Download b.png')
     expect(button('Download b.png').textContent).toContain('Downloading…')
+    expect(button('Download b.png').childNodes).toHaveLength(2)
     expect(button('Download a.png').textContent).toBe('Download')
     expect(button('Download a.png').attributes['aria-disabled']).toBe('true')
     expect(page.props(button('Download 3')).disabled).toBe(true)
@@ -295,6 +297,8 @@ describe('ImagesResult', () => {
     await click('Download 3')
     expect(text()).toContain('1 image couldn’t be downloaded.')
     expect(button('Use ')).toBeUndefined()
+    expect(button('Download b.png')).toBeUndefined()
+    expect(page.byLabel('Open image b.png in a new tab')).toBeTruthy()
   })
 
   test('a broken embedded image gets no dead link and no API offer', async () => {
