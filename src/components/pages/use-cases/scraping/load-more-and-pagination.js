@@ -128,7 +128,7 @@ const quotes = results.flatMap(result => result.quotes)`,
         kicker: 'Bounded',
         title: 'Every run has a clear ceiling.',
         body: `The free plan gives a function ${FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds and 64 MB, a paid plan ${PAID_FUNCTION_TIMEOUT_SPAN} seconds by plan and 128 MB. Hitting a limit returns isFulfilled false with a named error instead of hanging.`,
-        note: 'When not to: infinite feeds with thousands of items do not fit in one call. Look for the JSON endpoint the page calls as you scroll and read it page by page as [cached JSON](/use-cases/scraping/json-endpoints) instead.'
+        note: 'When not to: infinite feeds with thousands of items do not fit in one call. [Find the API the page calls](/use-cases/scraping/page-api-data) as you scroll and read it page by page as [cached JSON](/use-cases/scraping/json-endpoints) instead.'
       }
     ]
   },

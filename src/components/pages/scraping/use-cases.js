@@ -8,7 +8,7 @@ const USE_CASES = [
   'scraping/product-prices',
   'scraping/tables-and-lists',
   'scraping/javascript-rendered-pages',
-  'scraping/links-and-emails',
+  'scraping/page-api-data',
   'scraping/load-more-and-pagination'
 ]
 
