@@ -55,15 +55,25 @@ describe('code editor copy action', () => {
     expect(stylesOf(block)).not.toMatch(FIRST_LINE_RESERVED_FOR_ICON)
   })
 
-  test('a block with custom actions keeps them in the header', () => {
+  test.each([
+    ['grows with its code', { language: 'js', autoHeight: true }],
+    ['holds one command', { language: 'shell' }]
+  ])('a block that %s keeps custom actions in the header', (_, props) => {
     const ActionComponent = () => <nav>language tabs</nav>
     const block = (
-      <CodeEditor language='js' autoHeight ActionComponent={ActionComponent}>
-        {'const a = 1\nconst b = 2'}
+      <CodeEditor {...props} ActionComponent={ActionComponent}>
+        npm install a
       </CodeEditor>
     )
     expect(renderMarkup(block)).toContain(HEADER_SPACER)
     expect(stylesOf(block)).not.toMatch(FIRST_LINE_RESERVED_FOR_ICON)
+    expect(stylesOf(block)).not.toMatch(RESERVED_FOR_ICON)
+  })
+
+  test('one command in a fixed height block floats the icon beside it', () => {
+    const block = <CodeEditor language='shell'>npm install a</CodeEditor>
+    expect(renderMarkup(block)).not.toContain(HEADER_SPACER)
+    expect(stylesOf(block)).toMatch(RESERVED_FOR_ICON)
   })
 
   test('a block with a fixed height keeps the icon above the scrolling code', () => {
