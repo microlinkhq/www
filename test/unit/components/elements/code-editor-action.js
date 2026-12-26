@@ -33,6 +33,9 @@ describe('code editor copy action', () => {
     expect(stylesOf(editor('npm install microlink.io'))).toMatch(
       RESERVED_FOR_ICON
     )
+    expect(stylesOf(editor('npm install microlink.io'))).not.toMatch(
+      FIRST_LINE_RESERVED_FOR_ICON
+    )
   })
 
   test('several commands share the first row with the icon', () => {
@@ -49,6 +52,17 @@ describe('code editor copy action', () => {
       </CodeEditor>
     )
     expect(renderMarkup(block)).toContain('response.json</')
+    expect(stylesOf(block)).not.toMatch(FIRST_LINE_RESERVED_FOR_ICON)
+  })
+
+  test('a block with custom actions keeps them in the header', () => {
+    const ActionComponent = () => <nav>language tabs</nav>
+    const block = (
+      <CodeEditor language='js' autoHeight ActionComponent={ActionComponent}>
+        {'const a = 1\nconst b = 2'}
+      </CodeEditor>
+    )
+    expect(renderMarkup(block)).toContain(HEADER_SPACER)
     expect(stylesOf(block)).not.toMatch(FIRST_LINE_RESERVED_FOR_ICON)
   })
 

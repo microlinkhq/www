@@ -102,8 +102,7 @@ const TerminalTitle = ({ children }) => (
 
 const firstLineBesideAction = css`
   .code-line:first-child {
-    box-sizing: border-box;
-    padding-right: ${space[4]};
+    ${theme({ boxSizing: 'border-box', pr: 4 })}
   }
 `
 
