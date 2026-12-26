@@ -52,6 +52,7 @@ describe('search', () => {
     ['+ 34', ['ES']],
     ['0034', ['ES']],
     ['39', ['IT', 'VA']],
+    ['38', ['BA', 'HR', 'XK', 'ME', 'MK', 'RS', 'SI', 'UA']],
     ['turke', ['TR']],
     ['ivory coast', ['CI']],
     ['Czech Republic', ['CZ']],
@@ -78,6 +79,13 @@ describe('search', () => {
   test('a name that starts with the text comes before one that contains it', () => {
     const names = search('ni').map(({ name }) => name)
     expect(names.indexOf('Nigeria')).toBeLessThan(names.indexOf('Albania'))
+  })
+
+  test('a word that starts with the text comes before one that contains it', () => {
+    const names = search('is').map(({ name }) => name)
+    expect(names.indexOf('Cayman Islands')).toBeLessThan(
+      names.indexOf('Afghanistan')
+    )
   })
 
   test.each([[''], ['  '], ['+'], ['00']])(

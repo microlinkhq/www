@@ -65,10 +65,8 @@ export const listCountries = () =>
     name: countryName(code)
   })).sort((a, b) => a.name.localeCompare(b.name, 'en'))
 
-const rankCallingCode = ({ callingCode }, digits) => {
-  if (callingCode === digits) return 0
-  return callingCode.startsWith(digits) ? 1 : NO_MATCH
-}
+const rankCallingCode = ({ callingCode }, digits) =>
+  callingCode.startsWith(digits) ? 0 : NO_MATCH
 
 const rankName = ({ code, name }, query) => {
   const alias = ALIASES[code]

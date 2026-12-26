@@ -166,7 +166,6 @@ export const CountryList = ({
 }) => {
   const [query, setQuery] = useState('')
   const popupRef = useRef(null)
-  const searchRef = useRef(null)
   const countries = useMemo(listCountries, [])
   const matches = useMemo(
     () => searchCountries(countries, query),
@@ -211,13 +210,11 @@ export const CountryList = ({
             id={id}
             ref={popupRef}
             aria-label={label}
-            initialFocus={() =>
-              openedByTapRef.current ? popupRef.current : searchRef.current}
+            initialFocus={popupRef}
             finalFocus={triggerRef}
             onFocus={keepKeyboardClosed}
           >
             <Search
-              ref={searchRef}
               aria-label='Search countries'
               placeholder='e.g. United States…'
               autoComplete='off'
@@ -230,8 +227,7 @@ export const CountryList = ({
             </Status>
             <Results tabIndex={-1}>
               <Empty>
-                {matches.length === 0 &&
-                  `No country matches “${query.trim()}”. Try its name or its calling code.`}
+                {`No country matches “${query.trim()}”. Try its name or its calling code.`}
               </Empty>
               <List aria-label={label}>
                 {country => (

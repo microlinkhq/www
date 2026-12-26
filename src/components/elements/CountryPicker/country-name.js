@@ -1,6 +1,3 @@
-let regionNames
+const regionNames = new Intl.DisplayNames(['en'], { type: 'region' })
 
-export const countryName = code => {
-  regionNames ??= new Intl.DisplayNames(['en'], { type: 'region' })
-  return regionNames.of(code)
-}
+export const countryName = code => regionNames.of(code)

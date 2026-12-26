@@ -126,6 +126,10 @@ test('choosing a country reads the pasted text again', async () => {
   await vi.waitFor(() =>
     expect(view.pasted.result.phones).toEqual(['+16172531000'])
   )
+  expect(globalThis.__setQuery).toHaveBeenLastCalledWith(
+    { input: 'text', country: 'US' },
+    { replace: true, navigate: false }
+  )
   expect(navigateInPlace.mock.calls).toEqual([
     [{ input: 'text', country: 'US' }]
   ])

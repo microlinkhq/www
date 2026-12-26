@@ -210,6 +210,9 @@ describe('email extractor hero', () => {
     expect(page.byLabel('Phone country, chosen').textContent).toBe(
       'United StatesUnited KingdomSpain'
     )
+    expect(
+      page.all(node => node.attributes['aria-haspopup'])[0].textContent
+    ).toContain('Add a country…')
     await page.click(page.byLabel('Remove United Kingdom'))
     expect(hero.state.handleCountries.mock.calls).toEqual([[['US', 'ES']]])
   })

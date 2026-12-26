@@ -168,6 +168,10 @@ export const CountryPicker = ({
     setIsOpen(true)
   }
 
+  const cancelPendingOpen = () => {
+    if (!CountryList) setIsOpen(false)
+  }
+
   const remove = index => {
     onChange(value.filter((_, position) => position !== index))
     triggerRef.current.focus()
@@ -200,9 +204,11 @@ export const CountryPicker = ({
           onPointerDown={event => {
             openedByTapRef.current = event.pointerType !== 'mouse'
           }}
-          onKeyDown={() => {
+          onKeyDown={event => {
             openedByTapRef.current = false
+            if (event.key === 'Escape') cancelPendingOpen()
           }}
+          onBlur={cancelPendingOpen}
           onClick={toggle}
         >
           <span>

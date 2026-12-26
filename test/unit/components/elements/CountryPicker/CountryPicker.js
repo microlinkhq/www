@@ -73,7 +73,9 @@ const type = text =>
       'value'
     )
     set.call(search(), text)
-    search().dispatchEvent(new Event('input', { bubbles: true }))
+    search().dispatchEvent(
+      new window.InputEvent('input', { bubbles: true, inputType: 'insertText' })
+    )
   })
 
 const open = async () => {
@@ -103,13 +105,18 @@ test('is closed and asks for a country until one is chosen', async () => {
   expect(trigger().textContent).toBe('Phone country…')
   expect(trigger().getAttribute('aria-expanded')).toBe('false')
   expect(popup()).toBeNull()
+  expect(trigger().hasAttribute('aria-controls')).toBe(false)
   expect(document.querySelectorAll('img')).toHaveLength(0)
+  expect(document.querySelector('[role="list"]')).toBeNull()
 })
 
 test('opens on the search field, with a flag, a name and a calling code per row', async () => {
   await mount()
   await open()
   expect(trigger().getAttribute('aria-expanded')).toBe('true')
+  expect(trigger().getAttribute('aria-controls')).toBe(popup().id)
+  expect(trigger().getAttribute('aria-busy')).toBe('false')
+  expect(popup().textContent).not.toContain('Remove one')
   expect(search().placeholder).toBe('e.g. United States…')
   expect(row('Spain').textContent).toBe('Spain+34')
   expect(row('Spain').querySelector('img').getAttribute('src')).toBe(
@@ -165,7 +172,6 @@ test('chooses a match with the keyboard', async () => {
   await mount()
   await open()
   await type('+34')
-  await press(search(), 'ArrowDown')
   await press(search(), 'Enter')
   expect(onChange.mock.calls).toEqual([[['ES']]])
 })
@@ -207,6 +213,35 @@ test('Escape closes it and returns to the field', async () => {
   await settled(() => expect(popup()).toBeNull())
   expect(document.activeElement).toBe(trigger())
   expect(trigger().getAttribute('aria-expanded')).toBe('false')
+})
+
+test('Escape returns to a field that never had the focus', async () => {
+  await mount()
+  await act(async () => trigger().click())
+  await settled(() => expect(document.activeElement).toBe(search()))
+  await press(search(), 'Escape')
+  await settled(() => expect(document.activeElement).toBe(trigger()))
+})
+
+test('Escape pressed on the field closes it', async () => {
+  await mount()
+  await open()
+  await press(trigger(), 'Escape')
+  await settled(() => expect(popup()).toBeNull())
+})
+
+test('pressing outside closes it', async () => {
+  await mount()
+  await open()
+  await click(document.body)
+  await settled(() => expect(popup()).toBeNull())
+})
+
+test('pressing the list returns to the search field', async () => {
+  await mount()
+  await open()
+  await act(async () => popup().focus())
+  expect(document.activeElement).toBe(search())
 })
 
 test('pressing the field again closes it', async () => {
