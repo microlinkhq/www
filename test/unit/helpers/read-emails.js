@@ -50,12 +50,28 @@ describe('readEmails', () => {
   test.each([1, 4, 5, 20, 40])(
     'reads many runs of %i undecodable bytes without freezing',
     bytes => {
-      const text = `${'%ab'.repeat(bytes)} `.repeat(3000)
+      const text = `${'%aB'.repeat(bytes)} `.repeat(3000)
       const startedAt = performance.now()
       expect(readEmails(`${text}a@example.com`)).toEqual(['a@example.com'])
       expect(performance.now() - startedAt).toBeLessThan(MAX_READ_MS)
     }
   )
+
+  test('finds an address joined to a long word', () => {
+    expect(readEmails(`jane@example.com+${'a-'.repeat(1000)}`)).toEqual([
+      'jane@example.com'
+    ])
+  })
+
+  test('finds an encoded address joined to bytes that cannot be decoded', () => {
+    const encoded = [...'jane@example.com']
+      .map(letter => `%${letter.charCodeAt(0).toString(16)}`)
+      .join('')
+    const undecodable = '%E9'.repeat(5)
+    expect(readEmails(`${undecodable}${encoded}${undecodable}`)).toEqual([
+      'jane@example.com'
+    ])
+  })
 
   test('decodes a text once', () => {
     expect(readEmails('jane%40example.com')).toEqual(['jane@example.com'])
