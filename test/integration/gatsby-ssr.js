@@ -5,7 +5,7 @@ import vm from 'node:vm'
 import { transform } from 'sucrase'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
-import { updateConsent } from '../../src/helpers/gtag.js'
+import { PASTED_LINK_KEYS, updateConsent } from '../../src/helpers/gtag.js'
 
 const require = createRequire(path.join(process.cwd(), 'gatsby-ssr.js'))
 
@@ -54,6 +54,21 @@ const consentSentToGtag = localStorage => {
   return consent.analytics_storage
 }
 
+const shareQueryKeys = () => {
+  const source = path.join(process.cwd(), 'src')
+  return fs
+    .readdirSync(source, { recursive: true })
+    .filter(file => file.endsWith('.js'))
+    .flatMap(file =>
+      Array.from(
+        fs
+          .readFileSync(path.join(source, file), 'utf8')
+          .matchAll(/SHARE_QUERY_KEY = '([^']+)'/g),
+        ([, key]) => key
+      )
+    )
+}
+
 const addressSentToGtag = page => {
   const commands = commandsSentToGtag(page)
   const index = commands.findIndex(
@@ -89,6 +104,12 @@ describe('the address the page starts with', () => {
       })
     expect(location).toBe('https://microlink.io/tools/sitemap?utm_source=news')
     expect(referrer).toBe('https://microlink.io/pdf?product=pdf')
+  })
+
+  test('knows every key a share link writes typed text under', () => {
+    const keys = shareQueryKeys()
+    expect(keys.length).toBeGreaterThan(0)
+    expect(PASTED_LINK_KEYS).toEqual(expect.arrayContaining(keys))
   })
 
   test('keeps an address with no pasted link as it was written', () => {
