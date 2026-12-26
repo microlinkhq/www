@@ -21,7 +21,7 @@ const NERD_STATS_STORAGE_KEY = 'screenshot-nerd-stats'
 
 export const buildSdkQuery = (url, opts) => {
   const { apiKey, ...rest } = opts
-  return `${sdkPreamble(usesApiKey(opts))}
+  return `${sdkPreamble(usesApiKey({ url, ...opts }))}
 
 ${sdkCall(url, rest)}`
 }

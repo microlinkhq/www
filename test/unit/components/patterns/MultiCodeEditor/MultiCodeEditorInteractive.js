@@ -82,6 +82,11 @@ test.each([
     'an example that needs a key does not, even when it passes none',
     { url: 'https://example.com', network: 'https://example.com/*' },
     false
+  ],
+  [
+    'a store that needs a proxy does not, since the API refuses it keyless',
+    { url: 'https://www.amazon.de/dp/B0' },
+    false
   ]
 ])('%s', (_, mqlCode, opens) => {
   const html = renderMarkup(
@@ -234,6 +239,28 @@ describe('running an example', () => {
 
   test('signed out, one that needs a key asks to sign in and sends nothing', async () => {
     await run(NETWORK_EXAMPLE)
+    expect(promptShown()).toBe(true)
+    expect(request).not.toHaveBeenCalled()
+  })
+
+  test.each([
+    ['a keyed example offers a free key', NETWORK_EXAMPLE, 'create a free one'],
+    [
+      'an AI prompt asks for a paid plan, which a free key does not cover',
+      { url: 'https://example.com', prompt: 'the price' },
+      'see the plans'
+    ]
+  ])('signed out, %s', async (_, example, offer) => {
+    await run(example)
+    expect(page.all(node => node.textContent === offer)).not.toHaveLength(0)
+    expect(request).not.toHaveBeenCalled()
+  })
+
+  test.each([
+    'https://www.amazon.de/dp/B0',
+    'https://microlink.google/search?q=a'
+  ])('signed out, %s asks to sign in and sends nothing', async url => {
+    await run({ url })
     expect(promptShown()).toBe(true)
     expect(request).not.toHaveBeenCalled()
   })

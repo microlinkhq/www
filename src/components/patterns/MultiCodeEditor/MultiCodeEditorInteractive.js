@@ -108,7 +108,7 @@ function MultiCodeEditorInteractive ({
     [activeView, isExpanded]
   )
 
-  const opensInBrowser = !usesApiKey(mqlOpts)
+  const opensInBrowser = !usesApiKey({ url, ...mqlOpts })
 
   const handleOpenInBrowser = useCallback(() => {
     const apiUrl = `https://api.microlink.io?${getApiQuery({ url, mqlOpts })}`

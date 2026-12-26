@@ -19,7 +19,7 @@ export const mqlCode = (url, options = {}) => {
   const cliCommand = generateCliCommand(url, publicOptions)
   const { apiKey, ...query } = publicOptions
   const params = { url, ...flattenObject(query) }
-  const request = { keyed: usesApiKey(publicOptions), params }
+  const request = { keyed: usesApiKey({ url, ...publicOptions }), params }
 
   const codeSnippets = {
     ...(cliCommand && { CLI: cliCommand }),
@@ -436,7 +436,7 @@ export const sdkCall = (url, options = {}) =>
     .join('\n\n')
 
 const generateJavaScriptCode = (url, options = {}) =>
-  `${sdkPreamble(usesApiKey(options))}\n\n${sdkCall(url, options)}`
+  `${sdkPreamble(usesApiKey({ url, ...options }))}\n\n${sdkCall(url, options)}`
 
 const NEEDS_JSON_ESCAPE = /[\\\n\r]/
 

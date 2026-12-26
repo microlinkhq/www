@@ -1,6 +1,6 @@
 import { useCallback, useLayoutEffect, useRef } from 'react'
 import microlink from 'helpers/microlink'
-import { needsApiKey } from 'helpers/needs-api-key'
+import { needsApiKey, needsPaidPlan } from 'helpers/needs-api-key'
 import { isSignedIn } from 'helpers/session-request'
 import { toRawResponse } from './raw-response'
 
@@ -9,12 +9,14 @@ export const withoutSnippetKey = options =>
     Object.entries(options).filter(([key]) => key !== 'apiKey')
   )
 
-export const SIGN_IN_REQUIRED = {
+const SIGN_IN_REQUIRED = {
   status: 'rejected',
   signInRequired: true,
   headers: {},
   body: new Uint8Array()
 }
+
+const PAID_PLAN_REQUIRED = { ...SIGN_IN_REQUIRED, paidPlan: true }
 
 const NEEDS_KEY_FOR_SITE = 'EPROXYNEEDED'
 
@@ -33,8 +35,10 @@ export const useExecuteRequest = ({
 
   return useCallback(async () => {
     const options = withoutSnippetKey(mqlOpts)
-    if (needsApiKey(options) && !isSignedIn()) {
-      setResponseData(SIGN_IN_REQUIRED)
+    if (needsApiKey({ url, ...options }) && !isSignedIn()) {
+      setResponseData(
+        needsPaidPlan(options) ? PAID_PLAN_REQUIRED : SIGN_IN_REQUIRED
+      )
       return true
     }
     const startedKey = requestKey

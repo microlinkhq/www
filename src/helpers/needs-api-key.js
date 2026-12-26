@@ -22,6 +22,30 @@ const KEYED_LIGHTHOUSE_SETTINGS = ['emulatedUserAgent', 'extraHeaders']
 
 const DEFAULT_TTLS = ['24h', '1d', 24 * 60 * 60 * 1000]
 
+const INTEGRATION_HOSTNAME = /(?:^|\.)microlink\.google$/
+
+const AMAZON_STORE_HOSTNAME =
+  /^(?:www\.|smile\.|m\.)?amazon\.(?:com?\.)?[a-z]+$/
+
+const AMAZON_HOME_STORE_HOSTNAME = /amazon\.com$/
+
+const hostnameOf = url => {
+  try {
+    return new URL(url).hostname
+  } catch {
+    return ''
+  }
+}
+
+const isKeyedSite = url => {
+  const hostname = hostnameOf(url)
+  return (
+    INTEGRATION_HOSTNAME.test(hostname) ||
+    (AMAZON_STORE_HOSTNAME.test(hostname) &&
+      !AMAZON_HOME_STORE_HOSTNAME.test(hostname))
+  )
+}
+
 const isSet = value => value !== undefined && value !== null && value !== false
 
 const valueAt = (options, path) =>
@@ -43,6 +67,7 @@ const evaluates = rules =>
     )
 
 export const needsApiKey = (options = {}) =>
+  isKeyedSite(options.url) ||
   hasAny(options, KEYED_OPTIONS) ||
   isSet(options.staleTtl) ||
   (isSet(options.ttl) && !DEFAULT_TTLS.includes(options.ttl)) ||
@@ -52,6 +77,9 @@ export const needsApiKey = (options = {}) =>
   hasAny(options.insights?.lighthouse, KEYED_LIGHTHOUSE_SETTINGS) ||
   isSet(options.detach?.webhook) ||
   evaluates(options.data)
+
+export const needsPaidPlan = options =>
+  isSet(options.prompt) && !isSet(options.function)
 
 export const usesApiKey = ({ apiKey, ...options } = {}) =>
   Boolean(apiKey) || needsApiKey(options)

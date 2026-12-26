@@ -57,7 +57,12 @@ const ContentArea = React.memo(
     }, [responseData])
 
     if (responseData?.signInRequired && activeView !== 'code') {
-      return <SignInPrompt {...viewPanelProps(viewsId, activeView)} />
+      return (
+        <SignInPrompt
+          paidPlan={responseData.paidPlan}
+          {...viewPanelProps(viewsId, activeView)}
+        />
+      )
     }
 
     return (

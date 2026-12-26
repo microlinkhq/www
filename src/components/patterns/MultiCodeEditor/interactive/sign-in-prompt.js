@@ -8,7 +8,15 @@ import { theme } from 'theme'
 
 const CTA = 'code-example'
 
-export const SignInPrompt = props => (
+const PlansLink = () => <Link href='/#pricing'>see the plans</Link>
+
+const FreeKeyLink = () => (
+  <SignupLink cta={CTA} component={Link}>
+    create a free one
+  </SignupLink>
+)
+
+export const SignInPrompt = ({ paidPlan, ...props }) => (
   <Flex
     css={theme({
       height: '100%',
@@ -27,13 +35,9 @@ export const SignInPrompt = props => (
         whiteSpace: 'normal'
       })}
     >
-      This example needs an API key.{' '}
+      This example needs {paidPlan ? 'a paid plan' : 'an API key'}.{' '}
       <DashboardLink cta={CTA}>Sign in</DashboardLink> to run it on your
-      account, or{' '}
-      <SignupLink cta={CTA} component={Link}>
-        create a free one
-      </SignupLink>
-      .
+      account, or {paidPlan ? <PlansLink /> : <FreeKeyLink />}.
     </Text>
   </Flex>
 )

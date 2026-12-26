@@ -960,6 +960,12 @@ const { value } = await microlink.function(
       expect(snippet).not.toMatch(/import os|"os"/)
     })
 
+    test.each(LANGUAGES)('%s reads it for a store that needs one', language => {
+      expect(mqlCode('https://www.amazon.de/dp/B0')[language]).toContain(
+        READS_KEY[language]
+      )
+    })
+
     test('never prints the key it was given', () => {
       const snippets = mqlCode(testUrl, {
         apiKey: 'my-api-key-123',

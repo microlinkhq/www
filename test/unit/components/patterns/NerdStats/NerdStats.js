@@ -22,5 +22,8 @@ const microlink = createClient({ apiKey: process.env.MICROLINK_API_KEY })
 
 const data = await microlink.screenshot('https://example.com')`)
     expect(query).not.toContain('secret-key')
+    expect(buildSdkQuery('https://www.amazon.de/dp/B0', {})).toContain(
+      'process.env.MICROLINK_API_KEY'
+    )
   })
 })
