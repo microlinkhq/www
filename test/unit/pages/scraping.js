@@ -9,6 +9,8 @@ import {
   OUTPUTS,
   TYPES
 } from '../../../src/components/pages/scraping/shared'
+import { getVertical } from '../../../src/components/patterns/UseCaseStory/use-cases'
+import { PRODUCTS } from '../../../src/data/products'
 import ScrapingPage, { Head } from '../../../src/pages/scraping'
 import { renderMarkup, textOf } from '../../utils/render-markup'
 
@@ -40,6 +42,15 @@ describe('/scraping', () => {
     LIVE_EXAMPLES.forEach(({ request }) => {
       expect(text).toContain(request.url)
     })
+  })
+
+  test('checks against the live API every example it shows', () => {
+    expect(html.split('>response.json<').length - 1).toBe(LIVE_EXAMPLES.length)
+  })
+
+  test('is where the product menu and the use cases lead', () => {
+    expect(PRODUCTS.extract.href).toBe('/scraping')
+    expect(getVertical('scraping').productHref).toBe('/scraping')
   })
 
   test('asks to sign in only where the example needs an API key', () => {
