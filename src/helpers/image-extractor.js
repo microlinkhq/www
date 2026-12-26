@@ -216,6 +216,7 @@ export const readImages = async (images, read, { concurrency, signal }) => {
       try {
         blobs.set(image, await read(image, { signal }))
       } catch (error) {
+        if (signal?.aborted) return
         if (isQuotaRefusal(error)) {
           quotaError = normalizeApiError.fromMql(error)
         } else if (isTemporary(error)) {

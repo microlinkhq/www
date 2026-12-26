@@ -398,6 +398,21 @@ describe('readImages', () => {
     expect(read).toHaveBeenCalledTimes(1)
   })
 
+  test('leaves a read that was cancelled midway to be read', async () => {
+    const controller = new AbortController()
+    const read = async () => {
+      controller.abort()
+      throw controller.signal.reason
+    }
+    const result = await readImages(IMAGES, read, {
+      concurrency: 1,
+      signal: controller.signal
+    })
+    expect(result.unread).toEqual(IMAGES)
+    expect(result.blocked).toEqual([])
+    expect(result.unavailable).toEqual([])
+  })
+
   test.each([
     'ECONCURRENCY',
     'ETIMEOUT',
