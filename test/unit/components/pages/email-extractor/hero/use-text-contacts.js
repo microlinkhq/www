@@ -83,6 +83,30 @@ test('an empty text drops the read before it and its result', async () => {
   expect(globalThis.__readContacts).toHaveBeenCalledTimes(1)
 })
 
+test('an empty text stops the spinner at once', async () => {
+  await act(async () => {
+    view.read('older', [])
+  })
+  let release
+  vi.resetModules()
+  vi.doMock('helpers/read-contacts', async () => {
+    await new Promise(resolve => {
+      release = resolve
+    })
+    return { readContacts: () => FOUND }
+  })
+  await act(async () => {
+    view.read('older', [])
+  })
+  await vi.waitFor(() => expect(release).toBeDefined())
+  expect(view.isLoading).toBe(true)
+  await read(' ')
+  expect(view.isLoading).toBe(false)
+  await act(async () => release())
+  expect(view.result).toBeNull()
+  vi.doUnmock('helpers/read-contacts')
+})
+
 test('an empty text drops the failure before it', async () => {
   globalThis.__readContacts.mockImplementationOnce(() => {
     throw new Error('offline')

@@ -21,6 +21,7 @@ export const useTextContacts = () => {
     if (!text) {
       setInputError(EMPTY_TEXT)
       setResult(null)
+      setIsLoading(false)
       return
     }
     setIsLoading(true)
