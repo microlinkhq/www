@@ -262,13 +262,19 @@ describe('the JavaScript example sends the same request as the API example', () 
     await expectSameRequest({ network: ['https://a.com/*', 'https://b.com/*'] })
   })
 
-  test('extract names its own fields and the ones of meta', () => {
+  test.each([
+    [{}, '{ price, title }'],
+    [{ embed: 'title' }, '{ title }'],
+    [{ embed: 'price' }, '{ price }'],
+    [{ filter: 'title', embed: 'price' }, '{ title }']
+  ])('extract with meta and %j names %s', (picked, names) => {
     const options = {
       data: { price: { selector: 'b' } },
-      meta: { title: true, image: false }
+      meta: { title: true, image: false },
+      ...picked
     }
     expect(sdkCall(URL_TO_REQUEST, options)).toContain(
-      'const { price, title } = await microlink.extract('
+      `const ${names} = await microlink.extract(`
     )
   })
 })
