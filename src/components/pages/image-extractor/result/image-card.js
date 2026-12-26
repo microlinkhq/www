@@ -124,7 +124,7 @@ const dimensionsOf = ({ width, height }) =>
 const fileOf = ({ format, size }) =>
   [format.toUpperCase(), size].filter(Boolean).join(' · ')
 
-export const detailsOf = image => [
+const detailsOf = image => [
   dimensionsOf(image) ?? 'Unknown dimensions',
   fileOf(image) || 'Unknown format'
 ]

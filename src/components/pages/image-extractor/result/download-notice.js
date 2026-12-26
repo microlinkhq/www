@@ -18,7 +18,7 @@ const ZIP_FAILED =
 
 const API_COST = `Open them from the list, or get them through the API: one request per image, and the free plan has ${FREE_PLAN_REQUESTS_PER_DAY} a day.`
 
-export const noticeText = ({ saved, blocked, failed, isZipFailed }) => {
+const noticeText = ({ saved, blocked, failed, isZipFailed }) => {
   if (isZipFailed) return ZIP_FAILED
   return [
     saved > 0 && `Saved ${countImages(saved)}.`,
@@ -40,8 +40,8 @@ const phaseOf = ({ isSavingSelection, isSavingThroughApi }) => {
 
 const NOTICE_STYLE = { pt: 3, px: [3, 0], fontSize: 1, color: 'black80' }
 
-export const DownloadNotice = ({ downloads, onDownloadBlocked }) => {
-  const { blocked, error, isSavingThroughApi } = downloads
+export const DownloadNotice = ({ downloads }) => {
+  const { blocked, error, isSavingThroughApi, downloadBlocked } = downloads
   const statusRef = useRecoverFocus(phaseOf(downloads))
   const text = isSavingThroughApi
     ? 'Getting the images through the API…'
@@ -54,7 +54,7 @@ export const DownloadNotice = ({ downloads, onDownloadBlocked }) => {
       </Box>
       {blocked.length > 0 && (
         <Box css={theme({ pt: 3, px: [3, 0] })}>
-          <Button type='button' onClick={onDownloadBlocked}>
+          <Button type='button' onClick={downloadBlocked}>
             Use {countRequests(blocked.length)}
           </Button>
         </Box>

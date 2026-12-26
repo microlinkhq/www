@@ -8,10 +8,10 @@ import {
 import { trackEvent } from 'helpers/gtag'
 import { fetchImages } from 'helpers/image-extractor'
 
-export const FETCH_FAILED = 'We couldn’t open this page.'
-export const EMPTY_INPUT = 'Paste the link of a page with images.'
-export const INVALID_INPUT = 'Enter a valid URL, like example.com/gallery.'
-export const FETCH_EVENT = 'image extractor fetch'
+const FETCH_FAILED = 'We couldn’t open this page.'
+const EMPTY_INPUT = 'Paste the link of a page with images.'
+const INVALID_INPUT = 'Enter a valid URL, like example.com/gallery.'
+const FETCH_EVENT = 'image extractor fetch'
 
 const toQuery = url => (url ? { url } : {})
 

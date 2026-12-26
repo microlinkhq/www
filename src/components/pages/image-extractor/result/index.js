@@ -70,8 +70,7 @@ const ImageGrid = ({ images, pageUrl }) => {
   const [selected, setSelected] = useState(() => allUrls(images))
   const [ClipboardComponent, toClipboard] = useClipboard()
   const downloads = useImageDownloads(archiveName(pageUrl))
-  const { busy, openOnly, downloadOne, downloadSelection, downloadBlocked } =
-    downloads
+  const { busy, openOnly, downloadOne, downloadSelection } = downloads
   const selectedImages = images.filter(({ url }) => selected.has(url))
   const linkedUrls = selectedImages
     .filter(({ inline }) => !inline)
@@ -146,10 +145,7 @@ const ImageGrid = ({ images, pageUrl }) => {
           </Button>
         </Flex>
       </Flex>
-      <DownloadNotice
-        downloads={downloads}
-        onDownloadBlocked={downloadBlocked}
-      />
+      <DownloadNotice downloads={downloads} />
       <Box
         as='ul'
         css={theme({
