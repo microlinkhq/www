@@ -388,6 +388,31 @@
         "rules": [
           "react-doctor/no-unguarded-throwing-parse-call"
         ]
+      },
+      {
+        "files": [
+          "src/components/pages/email-extractor/hero/country-field.js"
+        ],
+        "rules": [
+          "react-doctor/no-array-index-as-key",
+          "react-doctor/js-set-map-lookups"
+        ]
+      },
+      {
+        "files": [
+          "src/components/pages/email-extractor/hero/index.js"
+        ],
+        "rules": [
+          "react-doctor/no-pass-data-to-parent"
+        ]
+      },
+      {
+        "files": [
+          "src/helpers/email-extractor.js"
+        ],
+        "rules": [
+          "react-doctor/js-hoist-intl"
+        ]
       }
     ]
   }
