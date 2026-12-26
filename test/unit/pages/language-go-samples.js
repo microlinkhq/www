@@ -53,6 +53,10 @@ const FILE_WRITE = /os\.WriteFile\(/g
 const CHECKED_FILE_WRITE =
   /return os\.WriteFile\(|if err := os\.WriteFile\([^\n]+\); err != nil \{\n\s+(?:panic|log\.Printf)\(/g
 
+const SAMPLES_WRITING_A_FILE = SAMPLES.filter(({ source }) =>
+  source.includes('os.WriteFile(')
+)
+
 const SAMPLES_SAVING_A_DOWNLOAD = SAMPLES.filter(({ source }) =>
   source.includes('io.Copy(')
 )
@@ -80,11 +84,14 @@ describe('Go samples', () => {
     }
   )
 
-  test.each(SAMPLES)('$name checks every file it writes', ({ source }) => {
-    expect(source.match(CHECKED_FILE_WRITE)?.length).toBe(
-      source.match(FILE_WRITE)?.length
-    )
-  })
+  test.each(SAMPLES_WRITING_A_FILE)(
+    '$name checks every file it writes',
+    ({ source }) => {
+      expect(source.match(CHECKED_FILE_WRITE)).toHaveLength(
+        source.match(FILE_WRITE).length
+      )
+    }
+  )
 
   test.each(SAMPLES_SAVING_A_DOWNLOAD)(
     '$name stops on a download that failed before it saves it',
