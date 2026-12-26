@@ -179,7 +179,7 @@ export const BROWSER_EXAMPLES = [
     id: 'click',
     title: 'A click before the rules',
     description:
-      'This page is empty until someone presses its button. The request presses it, and the rule reads what appears.',
+      'This page starts with an empty list and a button that adds to it. The request presses the button, and the rule reads what appears.',
     request: {
       url: 'https://the-internet.herokuapp.com/add_remove_elements/',
       click: '.example button',
