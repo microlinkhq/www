@@ -53,6 +53,13 @@ describe('/scraping', () => {
     expect(getVertical('scraping').productHref).toBe('/scraping')
   })
 
+  test.each(['waitForSelector', 'click', 'scroll', 'network'])(
+    'has an example of %s',
+    option => {
+      expect(LIVE_EXAMPLES.some(({ request }) => option in request)).toBe(true)
+    }
+  )
+
   test('asks to sign in only where the example needs an API key', () => {
     LIVE_EXAMPLES.forEach(({ id, description = '', request }) => {
       expect(description.includes('sign in'), id).toBe('apiKey' in request)

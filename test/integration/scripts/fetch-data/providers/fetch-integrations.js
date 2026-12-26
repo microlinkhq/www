@@ -70,6 +70,7 @@ describe('integrations manifest cache', () => {
   test.each([
     ['/features/scraping', '/scraping'],
     ['/features/scraping/', '/scraping'],
+    ['/features/%73craping', '/scraping'],
     ['/features/scraping?ref=mcp#faq', '/scraping?ref=mcp#faq']
   ])(
     'links a use case at %s to the new address of the page',

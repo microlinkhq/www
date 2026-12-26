@@ -5,7 +5,7 @@ const { readFile } = require('fs/promises')
 const jsonFuture = require('json-future')
 
 const { redirects } = require('../../../vercel.json')
-const { SITE_ORIGIN, pageExists } = require('../page-exists')
+const { SITE_ORIGIN, pageExists, routeOf } = require('../page-exists')
 
 const MANIFEST_URL =
   'https://raw.githubusercontent.com/microlinkhq/microlink/master/packages/integrations/integrations.json'
@@ -79,8 +79,8 @@ const validateManifest = manifest => {
 }
 
 const currentAddress = href => {
-  const { pathname, search, hash } = new URL(href, SITE_ORIGIN)
-  const destination = MOVED_PAGES.get(pathname.replace(/\/+$/, ''))
+  const { search, hash } = new URL(href, SITE_ORIGIN)
+  const destination = MOVED_PAGES.get(routeOf(href))
   return destination ? `${destination}${search}${hash}` : href
 }
 
