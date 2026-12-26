@@ -43,8 +43,11 @@ const IMPORT_SPECIFIER = /^import\s[^'"]*?from\s+['"]([^'"]+)['"]/gm
 const PAGE_COMPONENT = 'components/pages/'
 const REQUEST_CARD_ID = /<RequestCard\s+id=["']([^"']+)["']/g
 const FRAGMENTS_ROUTE = '/fragments/'
-const HASH_LINK =
-  /\]\((#[^)\s]+)\)|href=["'](#[^"']+)["']|^\[[^\]]+\]:\s*(#\S+)/gm
+const HASH_LINK = new RegExp(
+  String.raw`\]\((#[^)\s]+)${LINK_TITLE}\)|href=["'](#[^"']+)["']|^\[[^\]]+\]:\s*(#\S+)`,
+  'gm'
+)
+const CODE = /^[ \t]*(`{3,}|~{3,})[\s\S]*?^[ \t]*\1|`[^`\n]*`/gm
 const ANCHOR_PARSE_TIMEOUT = 60_000
 const TRAILING_SLASH = /(.)\/+$/
 const DYNAMIC_SEGMENT = /[[:*(]/
@@ -160,14 +163,19 @@ const resolves = link => {
   )
 }
 
-const collectLinks = (files, pattern) =>
+const linksIn = (source, pattern) =>
+  [...source.matchAll(pattern)].flatMap(([, ...groups]) =>
+    groups.filter(Boolean)
+  )
+
+const withoutCode = source => source.replace(CODE, '')
+
+const collectLinks = (files, pattern, prepare = source => source) =>
   files.flatMap(file =>
-    [...readFileSync(file, 'utf8').matchAll(pattern)].flatMap(([, ...groups]) =>
-      groups.filter(Boolean).map(link => ({
-        file: path.relative(ROOT, file),
-        link
-      }))
-    )
+    linksIn(prepare(readFileSync(file, 'utf8')), pattern).map(link => ({
+      file: path.relative(ROOT, file),
+      link
+    }))
   )
 
 const internalLinks = [
@@ -198,7 +206,7 @@ const jsxAnchor = ({ name, attributes, children }) => {
     .map(child => child.value)
     .join('')
     .trim()
-  if (props.id || !text || props.slug?.value === 'false') return props.id
+  if (props.id || props.slug?.value === 'false') return props.id
   return slug(text)
 }
 
@@ -234,8 +242,8 @@ const resolveImport = (specifier, importer) => {
 }
 
 const filesOfPage = file =>
-  [...readFileSync(file, 'utf8').matchAll(IMPORT_SPECIFIER)]
-    .map(([, specifier]) => resolveImport(specifier, file))
+  linksIn(withoutCode(readFileSync(file, 'utf8')), IMPORT_SPECIFIER)
+    .map(specifier => resolveImport(specifier, file))
     .filter(Boolean)
     .reduce((files, imported) => files.concat(filesOfPage(imported)), [file])
 
@@ -275,14 +283,16 @@ const landsOnHeading = link => {
   return anchorsOf(route).has(safeDecode(anchor))
 }
 
-const samePageLinks = [...contentFiles]
-  .filter(([route]) => !route.startsWith(FRAGMENTS_ROUTE))
-  .flatMap(([route, page]) =>
-    collectLinks(filesOfPage(page), HASH_LINK).map(({ file, link }) => ({
-      file,
-      link: `${route}${link}`
-    }))
-  )
+const samePageLinksOf = pages =>
+  pages
+    .filter(([route]) => !route.startsWith(FRAGMENTS_ROUTE))
+    .flatMap(([route, page]) =>
+      collectLinks(filesOfPage(page), HASH_LINK, withoutCode).map(
+        ({ file, link }) => ({ file, link: `${route}${link}` })
+      )
+    )
+
+const samePageLinks = samePageLinksOf([...contentFiles])
 
 test('every internal link resolves to a page, static file or redirect', () => {
   const broken = internalLinks.filter(({ link }) => !resolves(link))
@@ -338,18 +348,53 @@ test('the anchors of a page are the ids its headings render', () => {
   ])
 })
 
-test('a page has the anchors of the fragments and sections it imports', () => {
-  expect(anchorsOf('/docs/sdk/methods/extract')).toContain('phone-numbers')
-  expect(anchorsOf('/docs/sdk/methods/search')).toContain('page-extras')
-  expect(anchorsOf('/dpa')).toContain('request-signed')
-  expect(anchorsOf('/dpa')).toContain('request-signed-title')
-})
+test(
+  'a page has the anchors of the fragments and sections it imports',
+  { timeout: ANCHOR_PARSE_TIMEOUT },
+  () => {
+    expect(anchorsOf('/docs/sdk/methods/extract')).toContain('phone-numbers')
+    expect(anchorsOf('/docs/sdk/methods/search')).toContain('page-extras')
+    expect(anchorsOf('/dpa')).toContain('request-signed')
+    expect(anchorsOf('/dpa')).toContain('request-signed-title')
+    expect(
+      filesOfPage(
+        contentFiles.get('/docs/guides/embed/custom-previews-with-ai')
+      )
+    ).toContain(path.join(SRC_DIR, 'components/pages/embed/index.js'))
+  }
+)
 
 test('a link to the same page is checked against that page', () => {
   expect(samePageLinks).toContainEqual({
     file: 'src/content/docs/sdk/methods/extract/index.md',
     link: '/docs/sdk/methods/extract#nested-rules'
   })
+  expect(
+    samePageLinksOf([
+      ['/fragments/x', contentFiles.get('/docs/sdk/methods/extract')]
+    ])
+  ).toEqual([])
+})
+
+test('same-page links and imports are read outside code', () => {
+  const source = [
+    '[a](#a "Title") <a href="#b">b</a> [`code`](#c)',
+    '[d]: #d',
+    "import Real from './real.md'",
+    '`[inline](#inline)`',
+    '```html',
+    "<a href='#fenced'>x</a>",
+    "import Sample from './sample.md'",
+    '```'
+  ].join('\n')
+
+  expect(linksIn(withoutCode(source), HASH_LINK)).toEqual([
+    '#a',
+    '#b',
+    '#c',
+    '#d'
+  ])
+  expect(linksIn(withoutCode(source), IMPORT_SPECIFIER)).toEqual(['./real.md'])
 })
 
 test('no internal link points at a redirect instead of its destination', () => {
@@ -404,10 +449,7 @@ test('a docs href passed as a prop is a link', () => {
 })
 
 test('a linked image keeps the image and the href', () => {
-  const linksOf = (pattern, sample) =>
-    [...sample.matchAll(pattern)].flatMap(([, ...groups]) =>
-      groups.filter(Boolean)
-    )
+  const linksOf = (pattern, sample) => linksIn(sample, pattern)
   expect(linksOf(MARKDOWN_LINK, '[![](/images/pic.png)](/blog/gone)')).toEqual([
     '/images/pic.png',
     '/blog/gone'
