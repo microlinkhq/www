@@ -1,6 +1,13 @@
 import { createProcessor } from '@mdx-js/mdx'
-import { existsSync, readdirSync, readFileSync } from 'fs'
+import {
+  existsSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  writeFileSync
+} from 'fs'
 import { slug } from 'github-slugger'
+import { tmpdir } from 'os'
 import path from 'path'
 import { visit } from 'unist-util-visit'
 import { expect, test } from 'vitest'
@@ -376,25 +383,53 @@ test('a link to the same page is checked against that page', () => {
   ).toEqual([])
 })
 
-test('same-page links and imports are read outside code', () => {
-  const source = [
-    '[a](#a "Title") <a href="#b">b</a> [`code`](#c)',
-    '[d]: #d',
-    "import Real from './real.md'",
-    '`[inline](#inline)`',
-    '```html',
-    "<a href='#fenced'>x</a>",
-    "import Sample from './sample.md'",
-    '```'
-  ].join('\n')
+const writeFixture = files => {
+  const dir = mkdtempSync(path.join(tmpdir(), 'internal-links-'))
+  for (const [name, lines] of Object.entries(files)) {
+    writeFileSync(path.join(dir, name), lines.join('\n'))
+  }
+  return name => path.join(dir, name)
+}
 
-  expect(linksIn(withoutCode(source), HASH_LINK)).toEqual([
-    '#a',
-    '#b',
-    '#c',
-    '#d'
+test('same-page links and imports are read outside code', () => {
+  const fixture = writeFixture({
+    'page.md': [
+      "import Real from './real.md'",
+      '',
+      '## Café',
+      '[a](#a "Title") <a href="#b">b</a> [`code`](#c)',
+      '[d]: #d',
+      '`[inline](#inline)`',
+      '```html',
+      "<a href='#fenced'>x</a>",
+      "import Sample from './sample.md'",
+      '```',
+      '  ~~~md',
+      '[tilde](#tilde)',
+      '  ~~~'
+    ],
+    'real.md': ["import Nested from './nested.md'", '', '[e](#e)'],
+    'nested.md': ['## Nested']
+  })
+  const page = fixture('page.md')
+
+  expect(filesOfPage(page)).toEqual(
+    ['page.md', 'real.md', 'nested.md'].map(fixture)
+  )
+  expect(samePageLinksOf([['/page', page]]).map(({ link }) => link)).toEqual([
+    '/page#a',
+    '/page#b',
+    '/page#c',
+    '/page#d',
+    '/page#e'
   ])
-  expect(linksIn(withoutCode(source), IMPORT_SPECIFIER)).toEqual(['./real.md'])
+  expect(samePageLinksOf([['/fragments/page', page]])).toEqual([])
+
+  contentFiles.set('/fixture', page)
+  expect(landsOnHeading('/fixture#nested')).toBe(true)
+  expect(landsOnHeading('/fixture.md#caf%C3%A9')).toBe(true)
+  expect(landsOnHeading('/fixture.md#gone')).toBe(false)
+  contentFiles.delete('/fixture')
 })
 
 test('no internal link points at a redirect instead of its destination', () => {
