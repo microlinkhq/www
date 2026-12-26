@@ -611,7 +611,8 @@ const FAQ_QUESTIONS = [
         </div>
         <div>
           To save several pages, list their URLs with the{' '}
-          <Link href='/tools/sitemap'>sitemap tool</Link> and paste them in the{' '}
+          <Link href='/tools/sitemap'>sitemap tool</Link> and paste up to
+          25&nbsp;URLs at a time in the{' '}
           <Link href='/tools/website-to-pdf/bulk'>bulk PDF tool</Link>, which
           puts every PDF in one ZIP.
         </div>
