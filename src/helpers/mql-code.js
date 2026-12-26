@@ -128,7 +128,7 @@ const isContentConversion = data => {
 }
 
 const withCountryAsOption = rule => {
-  if (!Array.isArray(rule.type) || rule.type[0] !== 'phone') return rule
+  if (rule.type?.[0] !== 'phone') return rule
   const [type, options] = rule.type
   const { country, ...unsupported } = options ?? {}
   return isEmptyOptionObject(unsupported) ? { ...rule, type, country } : rule

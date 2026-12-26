@@ -772,7 +772,16 @@ const phones = await microlink.phones('https://example.com', {
           }
         }
       ],
-      [{ emails: { attr: 'html', type: ['email', { country: 'US' }] } }],
+      [
+        {
+          emails: {
+            selector: 'html',
+            attr: 'html',
+            type: ['email', { country: 'US' }]
+          }
+        }
+      ],
+      [{ phones: { selector: 'body' } }],
       [
         {
           phones: { selector: 'body', type: 'phone' },
