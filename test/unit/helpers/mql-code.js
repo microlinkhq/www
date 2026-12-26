@@ -1367,13 +1367,46 @@ const data = await microlink.screenshot('https://github.com')`)
   describe('network', () => {
     const network = 'https://github.com/api/*'
 
-    test('keeps metadata off in the SDK call when asked to', () => {
+    test('calls the network method when the responses are all it asks for', () => {
       const { JavaScript } = mqlCode(testUrl, { network, meta: false })
       expect(JavaScript).toContain(
-        `const data = await microlink.metadata('${testUrl}', {`
+        `const responses = await microlink.network('${testUrl}', "${network}")`
       )
+    })
+
+    test('passes a list of patterns and keeps the other options', () => {
+      const patterns = [network, 'https://docs.rs/crate/*']
+      const { JavaScript } = mqlCode(testUrl, {
+        network: patterns,
+        meta: false,
+        waitForSelector: 'main'
+      })
+      expect(JavaScript).toContain(
+        `const responses = await microlink.network('${testUrl}', [\n  "${network}",\n  "https://docs.rs/crate/*"\n], {\n  waitForSelector: "main"\n})`
+      )
+    })
+
+    test('reads the responses next to the metadata in one metadata call', () => {
+      const { JavaScript } = mqlCode(testUrl, { network })
+      expect(JavaScript).toContain('const data = await microlink.metadata(')
+    })
+
+    test.each([
+      'screenshot',
+      'pdf',
+      'video',
+      'audio',
+      'insights',
+      'iframe',
+      'brand'
+    ])('stays on one metadata call next to %s', flag => {
+      const { JavaScript } = mqlCode(testUrl, {
+        network,
+        meta: false,
+        [flag]: true
+      })
+      expect(JavaScript).toContain('const data = await microlink.metadata(')
       expect(JavaScript).toContain('meta: false')
-      expect(JavaScript).toContain(network)
     })
 
     test('binds the whole data next to a data rule', () => {
@@ -1413,13 +1446,36 @@ const data = await microlink.screenshot('https://github.com')`)
       expect(result.JavaScript).toContain('layout: false')
     })
 
-    test('turns metadata off in the SDK call when asked to', () => {
+    test('calls the brand method when the design is all it asks for', () => {
       expect(
         mqlCode(testUrl, { brand: true, meta: false }).JavaScript
-      ).toContain('meta: false')
-      expect(mqlCode(testUrl, { brand: true }).JavaScript).not.toContain(
-        'meta:'
+      ).toContain(`const brand = await microlink.brand('${testUrl}')`)
+    })
+
+    test('passes the groups of a brand object to the brand method', () => {
+      const { JavaScript } = mqlCode(testUrl, {
+        brand: { layout: false },
+        meta: false,
+        colorScheme: 'dark'
+      })
+      expect(JavaScript).toContain(
+        `const brand = await microlink.brand('${testUrl}', {\n  layout: false,\n  colorScheme: "dark"\n})`
       )
+    })
+
+    test('keeps one metadata call when sdkMethod asks for it', () => {
+      const { JavaScript } = mqlCode(testUrl, {
+        brand: true,
+        meta: false,
+        sdkMethod: 'metadata'
+      })
+      expect(JavaScript).toContain('microlink.metadata(')
+    })
+
+    test('reads the design next to the metadata in one metadata call', () => {
+      const { JavaScript } = mqlCode(testUrl, { brand: true })
+      expect(JavaScript).toContain('microlink.metadata(')
+      expect(JavaScript).not.toContain('meta:')
     })
 
     test('leaves the screenshot call alone when brand is false', () => {
