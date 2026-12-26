@@ -8,7 +8,7 @@
 | `$1,234` | `1234` |
 | `4.5 out of 5` | `4.5` |
 
-A single separator before exactly three digits is ambiguous. A comma is read as a thousands separator, and a dot as a decimal point:
+A text like `1,234` or `1.234` is ambiguous, because the separator can mark thousands or decimals. The comma is read as a thousands separator, and the dot as a decimal point:
 
 | Text | Value |
 |------|-------|
