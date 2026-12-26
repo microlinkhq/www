@@ -1,6 +1,8 @@
 import { readFileSync, readdirSync } from 'node:fs'
 import { describe, expect, test } from 'vitest'
 
+import { sdkCall } from '../../src/helpers/mql-code.js'
+
 const METHOD_DOCS = 'src/content/docs/sdk/methods'
 
 const METHODS = readdirSync(METHOD_DOCS)
@@ -27,4 +29,44 @@ describe('every documented SDK method is listed', () => {
     )
     expect(names.sort()).toEqual(METHODS)
   })
+})
+
+const GENERATOR = 'src/helpers/mql-code.js'
+
+const PRODUCTS_WITH_THEIR_OWN_BRANCH = [
+  ...new Set(
+    Array.from(
+      readFileSync(GENERATOR, 'utf8').matchAll(
+        /^ {2}if \((?:typeof )?rest\.(\w+)(?:\)| === | && )/gm
+      ),
+      ([, name]) => name
+    )
+  )
+]
+
+const PRODUCT_VALUES = {
+  data: { title: { selector: 'h1' } },
+  function: '() => 1'
+}
+
+describe('the SDK snippet keeps every product asked for', () => {
+  test('the product branches are found', () => {
+    expect(PRODUCTS_WITH_THEIR_OWN_BRANCH).toContain('screenshot')
+  })
+
+  test.each(
+    PRODUCTS_WITH_THEIR_OWN_BRANCH.flatMap(product =>
+      ['brand', 'network'].map(method => [method, product])
+    )
+  )(
+    '%s does not take over a request that also asks for %s',
+    (method, product) => {
+      const snippet = sdkCall('https://example.com', {
+        meta: false,
+        [method]: 'https://example.com/api/*',
+        [product]: PRODUCT_VALUES[product] ?? true
+      })
+      expect(snippet).not.toContain(`microlink.${method}(`)
+    }
+  )
 })
