@@ -25,7 +25,7 @@ It enables specific data extraction over the target [url](/docs/api/parameters/u
   }} 
 />
 
-<Figcaption children="A rule targets elements with a CSS selector; without one it reads the whole page, serialized by attr." />
+<Figcaption children="A rule targets elements with a CSS selector; a top-level rule without one reads the whole page, serialized by attr." />
 
 ## Response structure
 

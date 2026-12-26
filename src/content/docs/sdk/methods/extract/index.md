@@ -41,7 +41,7 @@ A rule is defined by a handful of primitives. Each one answers a single question
 | [type](#type) | How to validate and normalize the value | `'image'` |
 | [evaluate](#evaluate) | Run JavaScript in the page instead of querying the DOM | `'window.next.version'` |
 
-A rule needs at least a query (`selector`, `selectorAll`, or `evaluate`) or an `attr` alone to serialize the whole page. Omitted primitives fall back to `attr: 'html'` and `type: 'auto'`.
+A top-level rule needs at least a query (`selector`, `selectorAll`, or `evaluate`) or an `attr` alone to serialize the whole page. A [nested rule](#nested-rules) without a query reads the element its parent matched. Omitted primitives fall back to `attr: 'html'` and `type: 'auto'`.
 
 Rules compose in two ways: an object under `attr` builds [nested](#nested-rules) structures, and an array of rules defines [fallbacks](#fallback-rules) evaluated in order until one yields a value.
 
