@@ -50,7 +50,8 @@ const GUARDED_EMPTY_FIELD = new RegExp(
 )
 
 const FILE_WRITE = /os\.WriteFile\(/g
-const CHECKED_FILE_WRITE = /(?:return |if err := )os\.WriteFile\(/g
+const CHECKED_FILE_WRITE =
+  /return os\.WriteFile\(|if err := os\.WriteFile\([^\n]+\); err != nil \{\n\s+(?:panic|log\.Printf)\(/g
 
 const SAMPLES_SAVING_A_DOWNLOAD = SAMPLES.filter(({ source }) =>
   source.includes('io.Copy(')
