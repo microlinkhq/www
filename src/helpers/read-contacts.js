@@ -13,6 +13,8 @@ const URL_IN_TEXT = /(?:https?:\/\/|www\.)\S+/gi
 const URL_WITHOUT_SCHEME = /\.[a-z]{2,}\//i
 const WORD = /\S+/g
 const EMAIL_CANDIDATE = /[^\s,;|<>()]+/g
+const LONG_BLANK = /\s{3,}/g
+const SHORT_BLANK = '  '
 
 const withoutUrlsAndEmails = text =>
   text
@@ -65,7 +67,11 @@ const readPhones = (value, countries) => {
 }
 
 const readEmails = value => [
-  ...new Set(extractEmail(value).map(({ email }) => email))
+  ...new Set(
+    extractEmail(value.replace(LONG_BLANK, SHORT_BLANK)).map(
+      ({ email }) => email
+    )
+  )
 ]
 
 export const readContacts = (text, countries = []) => ({

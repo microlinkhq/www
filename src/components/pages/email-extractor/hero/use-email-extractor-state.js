@@ -21,6 +21,11 @@ const toQuery = (url, countries) => ({
   ...(countries.length > 0 && { country: countries.join(',') })
 })
 
+const toInputQuery = (input, url, countries) =>
+  input === TEXT_INPUT
+    ? { input: TEXT_INPUT, ...toQuery('', countries) }
+    : toQuery(url, countries)
+
 const CONTACTS_REQUEST = {
   ...WEB_URL,
   keyOf: (value, countries) => `${WEB_URL.keyOf(value)} ${countries}`,
@@ -38,21 +43,25 @@ export const useEmailExtractorState = () => {
   const [countries, setCountries] = useState([])
   const page = useUrlRequest(CONTACTS_REQUEST)
   const pasted = useTextContacts()
+  const { readAgain } = pasted
   const { query, setQuery, setInputUrl, setInputError, load, isCurrent } = page
 
   const open = useCallback(
     (nextInput, url, nextCountries) => {
       setInput(nextInput)
       setCountries(nextCountries)
-      setInputUrl(url || '')
+      readAgain(nextCountries)
+      if (nextInput === TEXT_INPUT || isCurrent(url, nextCountries)) return
+      setInputUrl(url)
       load(url, nextCountries)
     },
-    [load, setInputUrl]
+    [isCurrent, load, readAgain, setInputUrl]
   )
 
   useQueryLoad({
     onOpen: useCallback(
-      () => open(inputOf(query.input), query.url, countriesOf(query.country)),
+      () =>
+        open(inputOf(query.input), query.url || '', countriesOf(query.country)),
       [open, query.input, query.url, query.country]
     ),
     onPopState: useCallback(
@@ -60,28 +69,20 @@ export const useEmailExtractorState = () => {
         const url = params.get('url') || ''
         const nextInput = inputOf(params.get('input'))
         const nextCountries = countriesOf(params.get('country'))
-        if (isCurrent(url, nextCountries)) {
-          setInput(nextInput)
-          setCountries(nextCountries)
-          return
-        }
-        setQuery(toQuery(url, nextCountries), {
+        setQuery(toInputQuery(nextInput, url, nextCountries), {
           replace: true,
           navigate: false
         })
         open(nextInput, url, nextCountries)
       },
-      [isCurrent, open, setQuery]
+      [open, setQuery]
     )
   })
 
   const syncQuery = (nextInput, nextCountries) =>
-    setQuery(
-      nextInput === TEXT_INPUT
-        ? { input: TEXT_INPUT, ...toQuery('', nextCountries) }
-        : toQuery(page.currentUrl, nextCountries),
-      { replace: true }
-    )
+    setQuery(toInputQuery(nextInput, page.currentUrl, nextCountries), {
+      replace: true
+    })
 
   const submitUrl = value => {
     trackEvent(FETCH_EVENT)
@@ -139,9 +140,7 @@ export const useEmailExtractorState = () => {
     handleCountries: nextCountries => {
       setCountries(nextCountries)
       syncQuery(input, nextCountries)
-      if (input === TEXT_INPUT && pasted.result) {
-        pasted.read(pasted.text, nextCountries)
-      }
+      readAgain(nextCountries)
     }
   }
 }

@@ -5,9 +5,19 @@ import { trackEvent } from 'helpers/gtag'
 import { useEmailExtractorState } from '../../../../../../src/components/pages/email-extractor/hero/use-email-extractor-state'
 import { createHeadlessRoot } from '../../../../../utils/headless-root'
 
-vi.mock('components/hook/use-query-state', () => ({
-  useQueryState: () => [globalThis.__query, globalThis.__setQuery]
-}))
+vi.mock('components/hook/use-query-state', async () => {
+  const { useState } = await import('react')
+  return {
+    useQueryState: () => {
+      const [query, setQuery] = useState(globalThis.__query)
+      const set = (next, options) => {
+        globalThis.__setQuery(next, options)
+        setQuery(options?.replace ? next : { ...query, ...next })
+      }
+      return [query, set]
+    }
+  }
+})
 vi.mock('helpers/gtag', () => ({ trackEvent: vi.fn() }))
 vi.mock('helpers/microlink', () => ({
   default: { request: (...args) => globalThis.__request(...args) }
@@ -44,9 +54,17 @@ const mount = async query => {
   await run(() => root.render(createElement(Probe)))
 }
 
+const typeText = text =>
+  run(() => view.pasted.handleChange({ target: { value: text } }))
+
+const goTo = search => {
+  location.search = search
+  return run(() => popstate())
+}
+
 const paste = async text => {
   await run(() => view.handleInput('text'))
-  await run(() => view.pasted.handleChange({ target: { value: text } }))
+  await typeText(text)
   await run(() => view.pasted.handleSubmit(submit))
   await vi.waitFor(() => expect(view.pasted.isLoading).toBe(false))
 }
@@ -106,6 +124,35 @@ test('choosing a country reads the pasted text again', async () => {
   )
 })
 
+test('a country chosen while the text is being read is used', async () => {
+  await run(() => view.handleInput('text'))
+  await typeText(SECRET_TEXT)
+  await act(async () => {
+    view.pasted.handleSubmit(submit)
+    view.handleCountries(['US'])
+  })
+  await vi.waitFor(() => expect(view.pasted.isLoading).toBe(false))
+  expect(view.pasted.result).toMatchObject({
+    phones: ['+16172531000'],
+    countries: ['US']
+  })
+})
+
+test('choosing a country reads only the text that was submitted', async () => {
+  await run(() => view.handleInput('text'))
+  await typeText(SECRET_TEXT)
+  await run(() => view.handleCountries(['GB']))
+  expect(view.pasted.isLoading).toBe(false)
+  expect(view.pasted.result).toBeNull()
+  await paste(SECRET_TEXT)
+  await typeText('')
+  await run(() => view.handleCountries(['US']))
+  await vi.waitFor(() =>
+    expect(view.pasted.result.phones).toEqual(['+16172531000'])
+  )
+  expect(view.pasted.inputError).toBe('')
+})
+
 test('an empty text is refused', async () => {
   await paste('  \n')
   expect(view.pasted.inputError).toBeTruthy()
@@ -143,10 +190,42 @@ test('a failed page can be tried again', async () => {
 
 test('going back restores the input, the page and the countries', async () => {
   await paste(SECRET_TEXT)
-  location.search = `?url=${encodeURIComponent(PAGE)}&country=GB`
-  await run(() => popstate())
+  await goTo(`?url=${encodeURIComponent(PAGE)}&country=GB`)
   expect(view.input).toBe('page')
   expect(view.countries).toEqual(['GB'])
   expect(view.page.inputUrl).toBe(PAGE)
+  expect(globalThis.__request).toHaveBeenCalledTimes(1)
+  await vi.waitFor(() => expect(view.pasted.result.countries).toEqual(['GB']))
+})
+
+test('a shared text link opens the text and requests nothing', async () => {
+  await run(() => root.unmount())
+  await mount({ input: 'text', url: PAGE, country: 'US' })
+  expect(view.input).toBe('text')
+  expect(view.countries).toEqual(['US'])
+  expect(globalThis.__request).not.toHaveBeenCalled()
+})
+
+test('going back to the text reads it with the countries of that moment', async () => {
+  await run(() => view.page.handleExample(PAGE))
+  await paste(SECRET_TEXT)
+  await run(() => view.handleCountries(['US']))
+  await vi.waitFor(() =>
+    expect(view.pasted.result.phones).toEqual(['+16172531000'])
+  )
+  await goTo('?input=text')
+  await vi.waitFor(() => expect(view.pasted.result.phones).toEqual([]))
+  expect(view.input).toBe('text')
+  expect(view.countries).toEqual([])
+  expect(view.page.result.emails).toEqual(['a@example.com'])
+})
+
+test('going back to an open page keeps its result and its link', async () => {
+  await run(() => view.page.handleExample(PAGE))
+  await run(() => view.handleInput('text'))
+  await goTo(`?url=${encodeURIComponent(PAGE)}`)
+  expect(view.input).toBe('page')
+  expect(view.page.inputUrl).toBe(PAGE)
+  expect(view.page.result.emails).toEqual(['a@example.com'])
   expect(globalThis.__request).toHaveBeenCalledTimes(1)
 })

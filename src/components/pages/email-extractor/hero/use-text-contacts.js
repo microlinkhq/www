@@ -11,12 +11,14 @@ export const useTextContacts = () => {
   const [error, setError] = useState(null)
   const [isLoading, setIsLoading] = useState(false)
   const latestRef = useRef(0)
+  const submittedTextRef = useRef('')
 
   const read = useCallback(async (value, countries) => {
     if (!value.trim()) {
       setInputError(EMPTY_TEXT)
       return
     }
+    submittedTextRef.current = value
     const attempt = ++latestRef.current
     const isLatest = () => attempt === latestRef.current
     setInputError('')
@@ -36,6 +38,13 @@ export const useTextContacts = () => {
     }
   }, [])
 
+  const readAgain = useCallback(
+    countries => {
+      if (submittedTextRef.current) read(submittedTextRef.current, countries)
+    },
+    [read]
+  )
+
   return {
     text,
     inputError,
@@ -43,6 +52,7 @@ export const useTextContacts = () => {
     error,
     isLoading,
     read,
+    readAgain,
     handleChange: event => {
       setInputError('')
       setText(event.target.value)
