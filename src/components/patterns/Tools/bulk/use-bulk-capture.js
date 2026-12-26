@@ -6,7 +6,7 @@ import { createHistoryEntry } from 'components/patterns/Tools/history/create-ent
 import { getResponseDetails } from 'components/patterns/Tools/response-details'
 import { isRateLimited, normalizeApiError } from 'helpers/api-error'
 import microlink from 'helpers/microlink'
-import { uniqueNames } from 'helpers/zip-files'
+import { uniqueNames } from 'helpers/unique-names'
 
 import { createSkippedResult } from './batch-results'
 import { useBulkHistory } from './use-bulk-history'

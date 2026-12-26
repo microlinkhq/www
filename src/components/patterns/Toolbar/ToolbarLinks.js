@@ -15,6 +15,7 @@ import {
   Box as BoxIcon,
   Code,
   Image,
+  Images,
   Map,
   Search as SearchIcon,
   SlidersVertical,
@@ -405,6 +406,13 @@ export const NAVIGATION_SECTIONS = [
             actively: 'exact',
             description: 'Render HTML and CSS as an image',
             icon: Image
+          }),
+          createNavigationItem({
+            label: 'Image Extractor',
+            href: '/tools/image-extractor',
+            actively: 'exact',
+            description: 'Download the images of a page',
+            icon: Images
           }),
           createNavigationItem({
             label: 'Embed URL',

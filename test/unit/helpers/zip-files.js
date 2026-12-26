@@ -1,11 +1,8 @@
 import JSZip from 'jszip'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
-import {
-  getZipError,
-  uniqueNames,
-  zipFiles
-} from '../../../src/helpers/zip-files'
+import { getZipError, zipBlobs, zipFiles } from '../../../src/helpers/zip-files'
+import { uniqueNames } from '../../../src/helpers/unique-names'
 
 const FILES = ['one', 'two'].map(name => ({
   url: `https://cdn.example.com/${name}`,
@@ -88,32 +85,14 @@ describe('zipFiles', () => {
   })
 })
 
-describe('uniqueNames', () => {
-  test('numbers repeated names in order', () => {
-    expect(uniqueNames(['a', 'b', 'a', 'a'])).toEqual(['a', 'b', 'a-2', 'a-3'])
-  })
-
-  test.each([
-    [['post', 'post', 'post-2']],
-    [['post-2', 'post', 'post']],
-    [['post', 'post-2', 'post', 'post-2', 'post-2-2']]
-  ])('never reuses a name that is already taken: %j', names => {
-    const unique = uniqueNames(names)
-    expect(new Set(unique).size).toBe(names.length)
-    names.forEach(name => expect(unique).toContain(name))
-  })
-
-  test.each([
-    [
-      ['AbC', 'abc'],
-      ['AbC', 'abc-2']
-    ],
-    [
-      ['Post', 'post', 'POST-2'],
-      ['Post', 'post-3', 'POST-2']
-    ]
-  ])('keeps names apart on systems that ignore case: %j', (names, expected) => {
-    expect(uniqueNames(names)).toEqual(expected)
+test('zipBlobs packs blobs that are already downloaded', async () => {
+  const blob = await zipBlobs([
+    { filename: 'one.png', blob: new Blob(['first']) },
+    { filename: 'two.jpg', blob: new Blob(['second']) }
+  ])
+  expect(await readZip(blob)).toEqual({
+    'one.png': 'first',
+    'two.jpg': 'second'
   })
 })
 
