@@ -15,8 +15,7 @@ import { UrlForm } from 'components/patterns/Tools/UrlForm'
 import { useReferrerPolicy } from 'components/hook/use-referrer-policy'
 import { visuallyHiddenCss } from 'helpers/visually-hidden'
 import { ImagesResult } from '../result'
-import { countImages } from '../result/download-notice'
-import { EXAMPLES, TOOL_PATH } from '../shared'
+import { EXAMPLES, TOOL_PATH, countImages } from '../shared'
 import { useImageExtractorState } from './use-image-extractor-state'
 
 const LOADING_WIDTH = 860

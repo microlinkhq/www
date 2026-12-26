@@ -5,10 +5,8 @@ import { Button } from 'components/elements/Button/Button'
 import Text from 'components/elements/Text'
 import { ToolError } from 'components/patterns/ApiError/ToolError'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { countImages } from '../shared'
 import { useRecoverFocus } from './use-recover-focus'
-
-export const countImages = count =>
-  `${count} ${count === 1 ? 'image' : 'images'}`
 
 const countRequests = count =>
   `${count} API ${count === 1 ? 'request' : 'requests'}`
@@ -18,8 +16,8 @@ const ZIP_FAILED =
 
 const API_COST = `Open them from the list, or get them through the API: one request per image, and the free plan has ${FREE_PLAN_REQUESTS_PER_DAY} a day.`
 
-const noticeText = ({ saved, blocked, failed, isZipFailed }) => {
-  return [
+const noticeText = ({ saved, blocked, failed, isZipFailed }) =>
+  [
     isZipFailed ? ZIP_FAILED : saved > 0 && `Saved ${countImages(saved)}.`,
     failed.length > 0 &&
       `${countImages(failed.length)} couldn’t be downloaded.`,
@@ -30,7 +28,6 @@ const noticeText = ({ saved, blocked, failed, isZipFailed }) => {
   ]
     .filter(Boolean)
     .join(' ')
-}
 
 const phaseOf = ({ isSavingSelection, isSavingThroughApi }) => {
   if (isSavingSelection) return 'selection'

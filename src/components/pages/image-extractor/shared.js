@@ -7,3 +7,6 @@ export const EXAMPLES = [
   { label: 'GitHub organization', url: 'https://github.com/microlinkhq' },
   { label: 'News site', url: 'https://www.theverge.com' }
 ]
+
+export const countImages = count =>
+  `${count} ${count === 1 ? 'image' : 'images'}`
