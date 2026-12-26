@@ -1,4 +1,5 @@
-import { createElement } from 'react'
+import { redirectTo } from '@gatsbyjs/reach-router'
+import { createElement, Suspense } from 'react'
 import { renderToPipeableStream, renderToString } from 'react-dom/server'
 import { PassThrough } from 'stream'
 import { text } from 'stream/consumers'
@@ -7,6 +8,7 @@ import { describe, expect, test } from 'vitest'
 import { renderBody } from '../../../src/helpers/render-body'
 
 const NUL = '\0'
+const SEPARATE_NUL_RUNS = /\0[^\0]+\0/
 
 const LEADING_TEXT = ['a'.repeat(600), 'b'.repeat(600), 'c'.repeat(600)]
 
@@ -16,7 +18,7 @@ const page = extraBytes =>
     null,
     ...LEADING_TEXT,
     'd'.repeat(extraBytes),
-    'it’s 10\u00a0MB · more’s to come '.repeat(16),
+    ...Array(240).fill('it’s 10\u00a0MB · more’s to come '),
     'the end'
   )
 
@@ -36,7 +38,7 @@ describe('renderBody', () => {
   test('React still sends bytes it did not write, so this helper is needed', async () => {
     const pages = await Promise.all(pagesAcrossReactBuffer.map(renderAsReact))
 
-    expect(pages.some(html => html.includes(NUL))).toBe(true)
+    expect(pages.some(html => SEPARATE_NUL_RUNS.test(html))).toBe(true)
   })
 
   test('keeps the text whole, with no stray bytes, across React’s buffer', async () => {
@@ -49,13 +51,29 @@ describe('renderBody', () => {
     expect(pages.filter(html => html.includes(NUL))).toEqual([])
   })
 
-  test('fails when the page fails', async () => {
-    const Broken = () => {
-      throw new Error('broken page')
-    }
+  const Broken = () => {
+    throw new Error('broken page')
+  }
 
-    await expect(renderBody(createElement(Broken))).rejects.toThrow(
-      'broken page'
-    )
+  const Redirected = () => redirectTo('/elsewhere')
+
+  const inBoundary = component =>
+    createElement(Suspense, { fallback: 'loading' }, createElement(component))
+
+  test.each([
+    ['the page', createElement(Broken)],
+    ['a part with a fallback', inBoundary(Broken)]
+  ])('fails when %s fails', async (_, element) => {
+    await expect(renderBody(element)).rejects.toThrow('broken page')
   })
+
+  test.each([
+    ['the page', createElement(Redirected)],
+    ['a part with a fallback', inBoundary(Redirected)]
+  ])(
+    'leaves the body empty, so Gatsby handles it, when %s redirects',
+    async (_, element) => {
+      await expect(renderBody(element)).resolves.toBe('')
+    }
+  )
 })
