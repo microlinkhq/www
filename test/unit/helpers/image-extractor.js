@@ -49,15 +49,17 @@ describe('toImages', () => {
     ['no images', { images: [] }],
     ['images without a url', { images: [null, {}, { url: null }] }]
   ])('is empty for %s', (_, data) => {
-    expect(toImages(data)).toEqual([])
+    expect(toImages(data, 'https://a.example/gallery/')).toEqual([])
   })
 
   test('lists a repeated image once and drops tracking pixels', () => {
     const pixel = { url: 'https://t.example/p.gif', width: 1, height: 1 }
     const line = { url: 'https://t.example/line.png', width: 400, height: 1 }
-    expect(filenames(CAT, pixel, CAT, line)).toEqual([
+    const rule = { url: 'https://t.example/rule.png', width: 1, height: 400 }
+    expect(filenames(CAT, pixel, CAT, line, rule)).toEqual([
       'cat-photo.jpg',
-      'line.png'
+      'line.png',
+      'rule.png'
     ])
   })
 
@@ -432,6 +434,7 @@ describe('readImages', () => {
   )
 
   test.each([
+    ['EFATALCLIENT', 200],
     ['EFATALCLIENT', 408],
     ['EFATALCLIENT', 500],
     ['EFATALCLIENT', 502],
