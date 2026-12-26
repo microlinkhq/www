@@ -172,7 +172,9 @@ describe('the bot wall check', () => {
     'Screenshots and PDFs use a proxy only when the caller sets one.',
     'A Microlink screenshot does not go through a proxy on its own either.',
     'On by default for HTML fetches (not for screenshots or PDFs).',
-    'A PDF uses a proxy only when you ask.'
+    'A PDF uses a proxy only when you ask.',
+    'A screenshot goes through a proxy only when you set proxy.url.',
+    'To use a proxy for screenshots and PDFs, pass proxy.location.'
   ])('catches: %s', copy => {
     expect(deniesBotWallHelp(copy)).toBeTruthy()
   })
