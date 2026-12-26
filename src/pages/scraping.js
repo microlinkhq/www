@@ -7,21 +7,16 @@ import OpenSource, { getRepoStars } from 'components/patterns/OpenSource'
 import {
   ProductFaq,
   ProductPricing,
-  Subhead,
   productStructured,
   toFaqQuestions
 } from 'components/patterns/ProductStory'
-import { ProductUseCases } from 'components/patterns/UseCaseStory/hub/product-use-cases'
+import { BrowserPages } from 'components/pages/scraping/browser-pages'
 import { Hero } from 'components/pages/scraping/hero'
+import { HowItWorks } from 'components/pages/scraping/how-it-works'
+import { Limits } from 'components/pages/scraping/limits'
+import { Outputs } from 'components/pages/scraping/outputs'
 import { Playground } from 'components/pages/scraping/playground'
-import {
-  BrowserPages,
-  HowItWorks,
-  Limits,
-  Outputs,
-  Rules,
-  Types
-} from 'components/pages/scraping/sections'
+import { Rules } from 'components/pages/scraping/rules'
 import {
   ACCENT,
   CTA,
@@ -30,15 +25,8 @@ import {
   META,
   PRICING_CAPTION
 } from 'components/pages/scraping/shared'
-
-const USE_CASES = [
-  'scraping/website-to-json',
-  'scraping/product-prices',
-  'scraping/tables-and-lists',
-  'scraping/javascript-rendered-pages',
-  'scraping/links-and-emails',
-  'scraping/load-more-and-pagination'
-]
+import { Types } from 'components/pages/scraping/types'
+import { UseCases } from 'components/pages/scraping/use-cases'
 
 const REPOS = ['browserless', 'html-get', 'metascraper']
 
@@ -70,12 +58,7 @@ const ScrapingPage = () => (
     <Playground />
     <ProductPricing title='One page, one request' caption={PRICING_CAPTION} />
     <Limits />
-    <ProductUseCases
-      vertical='scraping'
-      slugs={USE_CASES}
-      title={<Subhead>Scraping, in practice.</Subhead>}
-      caption='One job per page, with the rules that do it, code to paste, and the limits to plan for.'
-    />
+    <UseCases />
     <OpenSource
       repos={REPOS}
       accent={ACCENT}

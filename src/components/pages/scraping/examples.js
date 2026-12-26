@@ -3,14 +3,6 @@ const API_KEY_PLACEHOLDER = 'YOUR_API_TOKEN'
 const BOOK_PAGE =
   'https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html'
 
-const QUOTES = {
-  selectorAll: '.quote',
-  attr: {
-    author: { selector: '.author', attr: 'text' },
-    text: { selector: '.text', attr: 'text' }
-  }
-}
-
 export const LIST_EXAMPLE = {
   id: 'list',
   request: {
@@ -158,7 +150,15 @@ export const BROWSER_EXAMPLES = [
     request: {
       url: 'https://quotes.toscrape.com/js-delayed/?delay=3000',
       waitForSelector: '.quote',
-      data: { quotes: QUOTES },
+      data: {
+        quotes: {
+          selectorAll: '.quote',
+          attr: {
+            author: { selector: '.author', attr: 'text' },
+            text: { selector: '.text', attr: 'text' }
+          }
+        }
+      },
       meta: false
     },
     response: {
