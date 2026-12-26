@@ -133,6 +133,10 @@ const ROUTES_SDK = [
         href: '/docs/sdk/methods/metadata/'
       },
       {
+        name: '.network',
+        href: '/docs/sdk/methods/network/'
+      },
+      {
         name: '.pdf',
         href: '/docs/sdk/methods/pdf/'
       },

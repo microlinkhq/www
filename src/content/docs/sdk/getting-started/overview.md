@@ -57,6 +57,7 @@ Every product is a method on the client. URL-based methods share the `method(url
 - [logo](/docs/sdk/methods/logo): the brand logo behind any URL.
 - [brand](/docs/sdk/methods/brand): the design of a page, from its logo variants and colors to its fonts, layout and component styles.
 - [embed](/docs/sdk/methods/embed): oEmbed-style iframe HTML for rich cards.
+- [network](/docs/sdk/methods/network): the data a page loads in the background, usually clean JSON.
 - [extract](/docs/sdk/methods/extract): typed values pulled with your own CSS selector rules.
 - [function](/docs/sdk/methods/function): your own JavaScript executed against a live page, with full Puppeteer access.
 - [search](/docs/sdk/methods/search): Google results as structured data, with a `type` per surface ([news](/docs/sdk/methods/search/news), [images](/docs/sdk/methods/search/images), [shopping](/docs/sdk/methods/search/shopping), …), pagination, and per-result expansion.
