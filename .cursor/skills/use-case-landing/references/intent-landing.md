@@ -152,7 +152,7 @@ export default UseCaseMobileScreenshotPage
   a day, 2 at a time). Paid plans have a 99.9% SLA and no throttling. The cache lasts 24 h by
   default and `ttl` goes from 1 min to 7 d (14 d on Growth and Scale). `ttl`, `proxy` and `headers` need an API key, and
   the free one works. Automatic proxy resolution comes with any API key, for
-  requests that fetch HTML; a screenshot or PDF blocked by a bot wall is redrawn from that HTML.
+  requests that fetch HTML; a screenshot or PDF blocked by a bot wall is retried from that HTML.
   `proxy.location` takes ISO country codes. Never say autoscaling.
 - Task-shaped, verb-first titles that name the output and the constraint. Never
   "Free", "Tool", "Generator" (owned by `/tools`) nor the "<X> API:" prefix (owned by `/features`).

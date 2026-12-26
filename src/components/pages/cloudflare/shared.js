@@ -152,7 +152,7 @@ export const FAQ_ITEMS = [
   {
     question:
       'Why doesn’t Cloudflare’s screenshot endpoint include a proxy for blocked pages?',
-    text: `Cloudflare is the world’s largest bot-protection vendor. The walls that block screenshot requests are often Cloudflare’s own product. Its Browser Run docs are explicit that the configurable user agent does not bypass bot protection. With any API key, free included, a Microlink screenshot blocked by a bot wall is redrawn from the page HTML fetched through proxy tiers. To route the whole capture, set proxy.location for a proxy in one of ${PROXY_LOCATION_COUNTRIES} countries, or proxy.url for your own server. Both work on every API key, free\u00a0included.`,
+    text: `Cloudflare is the world’s largest bot-protection vendor. The walls that block screenshot requests are often Cloudflare’s own product. Its Browser Run docs are explicit that the configurable user agent does not bypass bot protection. With any API key, free included, a Microlink screenshot blocked by a bot wall is retried from the page HTML fetched through proxy tiers. If the wall holds, the request returns EPROXYNEEDED. To route the whole capture, set proxy.location for a proxy in one of ${PROXY_LOCATION_COUNTRIES} countries, or proxy.url for your own server. Both work on every API key, free\u00a0included.`,
     answer: (
       <>
         <div>
@@ -163,8 +163,9 @@ export const FAQ_ITEMS = [
         </div>
         <div>
           With any API key, free included, a Microlink screenshot blocked by a
-          bot wall is redrawn from the page HTML fetched through proxy tiers. To
-          route the whole capture, set{' '}
+          bot wall is retried from the page HTML fetched through proxy tiers. If
+          the wall holds, the request returns EPROXYNEEDED. To route the whole
+          capture, set{' '}
           <Link href='/docs/api/parameters/proxy/location'>proxy.location</Link>{' '}
           for a proxy in one of {PROXY_LOCATION_COUNTRIES} countries, or{' '}
           <Link href='/docs/api/parameters/proxy/url'>proxy.url</Link> for your

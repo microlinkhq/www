@@ -145,7 +145,7 @@ describe('the automatic proxy check', () => {
   })
 
   test.each([
-    'With any API key, free included, a capture blocked by a bot wall is redrawn from the page HTML Microlink fetches through its proxy tiers. Set proxy.location (181 countries) or proxy.url to route the whole capture through a proxy.',
+    'With any API key, free included, a capture blocked by a bot wall is retried from the page HTML Microlink fetches through its proxy tiers. Set proxy.location (181 countries) or proxy.url to route the whole capture through a proxy.',
     'Set proxy.location and the capture goes through a proxy in one of 181 countries.',
     'Cookie banners are blocked by default, and proxy.location is opt-in.',
     'ScreenshotOne routes IP location through datacenter proxies on Growth and Scale.'
@@ -173,7 +173,7 @@ describe('the bot wall check', () => {
   })
 
   test.each([
-    'A screenshot or PDF blocked by a bot wall is redrawn from that HTML.',
+    'A screenshot or PDF blocked by a bot wall is retried from that HTML.',
     'Set proxy.location or proxy.url to route the whole capture through a proxy.'
   ])('allows: %s', copy => {
     expect(deniesBotWallHelp(copy)).toBeUndefined()

@@ -13,7 +13,7 @@ It sets the proxy HTTP server for resolving any internal sub-requests over the t
 
 ![](/images/proxy.png)
 
-We provide an **automatic proxy resolution** included with any [API key](/docs/api/basics/authentication), the free one too. It can retry detected antibot blocks when Microlink fetches a page's HTML, as for metadata, Markdown, text, HTML and data extraction. With an API key, a screenshot or PDF blocked by a bot wall is redrawn from the HTML that got through. If that fails too, the request returns [EPROXYNEEDED](/docs/api/basics/error-codes#eproxyneeded). Set `proxy.location` or `proxy.url` to route the whole capture through a proxy.
+We provide an **automatic proxy resolution** included with any [API key](/docs/api/basics/authentication), the free one too. It can retry detected antibot blocks when Microlink fetches a page's HTML, as for metadata, Markdown, text, HTML and data extraction. With an API key, a screenshot or PDF blocked by a bot wall is retried from the HTML that got through. If that fails too, the request returns [EPROXYNEEDED](/docs/api/basics/error-codes#eproxyneeded). Set `proxy.location` or `proxy.url` to route the whole capture through a proxy.
 
 Our automatic proxy resolution is well-tested against [Top 500](/blog/microlink-proxy-how-it-works) most popular worldwide websites.
 

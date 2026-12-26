@@ -25,7 +25,7 @@ export const OVERVIEW = {
       an API key can retry through proxy tiers up to residential IPs. Without a
       key, it fails with <code>EPROXYNEEDED</code>. This covers metadata,
       markdown, text, HTML and extraction. With a key, a screenshot or PDF
-      blocked by a bot wall is redrawn from that HTML. Set{' '}
+      blocked by a bot wall is retried from that HTML. Set{' '}
       <Link href='/docs/api/parameters/proxy'>proxy</Link> to a country or your
       own server to route the whole capture.
     </>
@@ -36,7 +36,7 @@ export const OVERVIEW = {
     'Detects Cloudflare, DataDome, Akamai and similar defenses',
     'EPROXYNEEDED: a blocked page or video, without an API key',
     'Automatic for metadata, markdown, text, HTML and extraction',
-    'Blocked screenshots and PDFs are redrawn from that HTML'
+    'Blocked screenshots and PDFs are retried from that HTML'
   ]
 }
 
@@ -169,7 +169,7 @@ export const FAQ_ITEMS = faqFromItems([
   },
   {
     question: 'When do I need a proxy?',
-    text: 'When a target blocks direct access, as sites behind Cloudflare, DataDome or Akamai often do. For page HTML, a request with an API key can retry through the proxy automatically. Without one, it returns EPROXYNEEDED, which is your signal to add a key. With one, a blocked screenshot or PDF is redrawn from that HTML. Set proxy.location or proxy.url to route the whole capture through a proxy.'
+    text: 'When a target blocks direct access, as sites behind Cloudflare, DataDome or Akamai often do. For page HTML, a request with an API key can retry through the proxy automatically. Without one, it returns EPROXYNEEDED, which is your signal to add a key. With one, a blocked screenshot or PDF is retried from that HTML. If the wall holds, the request returns EPROXYNEEDED. Set proxy.location or proxy.url to route the whole capture through a proxy.'
   },
   {
     question: 'Is proxy available on the free plan?',

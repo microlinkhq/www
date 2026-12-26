@@ -23,7 +23,7 @@ Not every site needs one. Use a proxy when you encounter:
 
 ## Automatic proxy <ProBadge />
 
-Every API key, the free one included, comes with **[automatic proxy resolution](/features/proxy)**. You do not need to supply a proxy URL. When Microlink detects an antibot block on a page's HTML, it can retry the request through proxy tiers automatically. This covers metadata, Markdown, text, HTML and data extraction. With an API key, a screenshot or PDF blocked by a bot wall is redrawn from the HTML that got through. If that fails too, the request returns [EPROXYNEEDED](/docs/api/basics/error-codes#eproxyneeded). Set [proxy.location](/docs/api/parameters/proxy/location) or [proxy.url](/docs/api/parameters/proxy/url) to route the whole capture through a proxy.
+Every API key, the free one included, comes with **[automatic proxy resolution](/features/proxy)**. You do not need to supply a proxy URL. When Microlink detects an antibot block on a page's HTML, it can retry the request through proxy tiers automatically. This covers metadata, Markdown, text, HTML and data extraction. With an API key, a screenshot or PDF blocked by a bot wall is retried from the HTML that got through. If that fails too, the request returns [EPROXYNEEDED](/docs/api/basics/error-codes#eproxyneeded). Set [proxy.location](/docs/api/parameters/proxy/location) or [proxy.url](/docs/api/parameters/proxy/url) to route the whole capture through a proxy.
 
 Microlink chooses proxy tiers based on the domain or the type of block. Read more about [antibot detection](/blog/antibot-detection-at-scale). Some sites may still block it. We test against the [Top 500](/blog/microlink-proxy-how-it-works) most popular websites worldwide.
 

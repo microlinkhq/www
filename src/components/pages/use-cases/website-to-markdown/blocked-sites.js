@@ -85,7 +85,7 @@ export const CONTENT = {
         kicker: 'Provider-aware routing',
         title: 'Microlink identifies who is blocking and routes accordingly.',
         body: 'Rather than blindly rotating IPs, the API escalates through proxy tiers after a 403, up to residential exits, and caches the tier that worked per domain. The next page on the same site skips the climb.',
-        note: 'The same API key unblocks [link previews for bot-protected sites](/use-cases/website-metadata/blocked-sites), so one fix covers every HTML workflow that touches the same domain. A screenshot blocked by a bot wall is redrawn from the HTML that got through. Set [proxy.location](/use-cases/website-screenshot/proxy-geolocation) or proxy.url to route the whole capture.'
+        note: 'The same API key unblocks [link previews for bot-protected sites](/use-cases/website-metadata/blocked-sites), so one fix covers every HTML workflow that touches the same domain. A screenshot blocked by a bot wall is retried from the HTML that got through. Set [proxy.location](/use-cases/website-screenshot/proxy-geolocation) or proxy.url to route the whole capture.'
       },
       {
         kicker: 'A signal you can act on',

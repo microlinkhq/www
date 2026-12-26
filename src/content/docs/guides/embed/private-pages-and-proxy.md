@@ -75,7 +75,7 @@ For the architecture in detail, see <Link href='/docs/guides/common/private-page
 
 If the target page returns a CAPTCHA, an antibot challenge, or `EPROXYNEEDED`, you need a proxy.
 
-Every API key, the free one included, comes with **automatic proxy resolution** when Microlink fetches a page's HTML. A screenshot or PDF blocked by a bot wall is redrawn from that HTML. To route the whole capture through a proxy, choose a country:
+Every API key, the free one included, comes with **automatic proxy resolution** when Microlink fetches a page's HTML. A screenshot or PDF blocked by a bot wall is retried from that HTML. To route the whole capture through a proxy, choose a country:
 
 <MultiCodeEditorInteractive height={220} mqlCode={{
   url: 'https://difficult-target.example',

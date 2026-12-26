@@ -18,7 +18,7 @@ export const CONTENT = {
     paragraphs: [
       'Antibot services such as Cloudflare, DataDome and Akamai answer datacenter traffic with a challenge or a 403. A headless browser printing to PDF does not know the difference, so it prints whatever it received. The job reports a valid file, the file lands in the archive, and nobody notices until someone opens it months later looking for the original.',
       'Fixing it yourself means putting a proxy between your print server and the web: buying exits, deciding which sites need residential ones, relaunching Chrome with the right flags, and adding a check that the output is not a challenge page. Printing already needs a full browser; stacking proxy management on top turns one job into two systems that fail in different ways.',
-      'With any API key, the PDF request is unblocked automatically. When a page answers with a 403 antibot wall, the API escalates through its [proxy tiers](/docs/api/parameters/proxy), ending with residential IPs, and remembers per domain which tier worked. The PDF is then printed from that page with its print stylesheet, [adblock](/features/adblock) removes the consent banners, and the result is a hosted PDF of the real content.'
+      'With any API key, the PDF request is unblocked automatically. When a page answers with a 403 antibot wall, the API escalates through its [proxy tiers](/docs/api/parameters/proxy), ending with residential IPs, and remembers per domain which tier worked. The PDF is then printed from that page with its print stylesheet, [adblock](/features/adblock) removes the consent banners, and the result is a hosted PDF of the real content. If the wall holds, the request returns EPROXYNEEDED.'
     ]
   },
   how: {
