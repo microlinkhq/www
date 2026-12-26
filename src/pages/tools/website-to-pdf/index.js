@@ -429,7 +429,7 @@ const PdfTool = () => {
 
 const Hero = () => (
   <ToolHero
-    title='Save HTML webpage as PDF'
+    title='Website to PDF converter'
     caption='Paste a URL and get the page as a PDF, rendered in a real browser. Free, no login, on the same PDF API apps and AI agents call.'
   />
 )
@@ -579,6 +579,42 @@ const FAQ_QUESTIONS = [
         <div>
           See the <Link href='/docs/guides/pdf'>getting started guide</Link> for
           a full walkthrough.
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'How do I convert HTML to PDF?',
+    answer: (
+      <>
+        <div>
+          If the HTML is online, paste its URL and click <b>Generate PDF</b>.
+          The page is rendered in a real browser, with its CSS, fonts and
+          JavaScript.
+        </div>
+        <div>
+          For an HTML file on your computer, open it in your browser, press
+          Ctrl+P (Cmd+P on Mac) and choose <b>Save as PDF</b>. This tool needs a
+          public URL and doesn&apos;t take pasted HTML. To convert pages from
+          your code, use the <Link href='/pdf'>HTML to PDF API</Link>.
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'Can I convert a whole website to PDF?',
+    answer: (
+      <>
+        <div>
+          Each URL gives you one PDF of that page, from top to bottom. It does
+          not follow the links to the rest of the site.
+        </div>
+        <div>
+          To save several pages, list their URLs with the{' '}
+          <Link href='/tools/sitemap'>sitemap tool</Link> and paste up to
+          25&nbsp;URLs at a time in the{' '}
+          <Link href='/tools/website-to-pdf/bulk'>bulk PDF tool</Link>, which
+          puts every PDF in one ZIP.
         </div>
       </>
     )
@@ -747,9 +783,8 @@ const ProductInformation = () => (
 
 export const Head = () => (
   <Meta
-    title='Link to PDF Converter: Save a Webpage as PDF for Free'
-    noSuffix
-    description='Convert a link to PDF online. Paste a webpage URL and download it as a PDF with custom margins and paper size. Free, no login, with an HTML to PDF API.'
+    title='Website to PDF: Free Link to PDF Converter'
+    description='Convert a website to PDF for free. Paste a link to any public page, set the paper size and margins, and download the PDF. HTML to PDF by URL, no login.'
     schemaType='SoftwareApplication'
     structured={[
       {
