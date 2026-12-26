@@ -20,8 +20,7 @@ const API_COST = `Open them from the list, or get them through the API: one requ
 
 const noticeText = ({ saved, blocked, failed, isZipFailed }) => {
   return [
-    isZipFailed && ZIP_FAILED,
-    !isZipFailed && saved > 0 && `Saved ${countImages(saved)}.`,
+    isZipFailed ? ZIP_FAILED : saved > 0 && `Saved ${countImages(saved)}.`,
     failed.length > 0 &&
       `${countImages(failed.length)} couldn’t be downloaded.`,
     blocked.length > 0 &&
