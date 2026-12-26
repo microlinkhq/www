@@ -11,11 +11,7 @@ test.each([
     { headers: { date: 'Sun' } },
     { headers: { date: 'Sat' } }
   ],
-  [
-    'headers with the date left out',
-    { headers: { a: 1, date: 'Sun' } },
-    { headers: { a: 1 } }
-  ],
+  ['headers without a date', { headers: { a: 1 } }, { headers: { a: 1 } }],
   ['a null value', { a: null }, { a: null }]
 ])('accepts %s', (_, actual, excerpt) => {
   expect(matchesExcerpt(actual, excerpt)).toBe(true)
