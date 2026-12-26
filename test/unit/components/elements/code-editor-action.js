@@ -16,6 +16,12 @@ const stylesOf = element => {
 
 const RESERVED_FOR_ICON = new RegExp(`padding-right:\\s*${space[5]}`)
 
+const FIRST_LINE_RESERVED_FOR_ICON = new RegExp(
+  `\\.code-line:first-child\\s*{[^}]*padding-right:\\s*${space[4]}`
+)
+
+const HEADER_SPACER = '<div aria-hidden="true"'
+
 const editor = source => (
   <CodeEditor language='shell' autoHeight showTitle={false}>
     {source}
@@ -29,9 +35,25 @@ describe('code editor copy action', () => {
     )
   })
 
-  test('several commands keep the icon in the header above them', () => {
-    expect(stylesOf(editor('npm install a\nnpm install b'))).not.toMatch(
-      RESERVED_FOR_ICON
+  test('several commands share the first row with the icon', () => {
+    const block = editor('npm install a\nnpm install b')
+    expect(renderMarkup(block)).not.toContain(HEADER_SPACER)
+    expect(stylesOf(block)).toMatch(FIRST_LINE_RESERVED_FOR_ICON)
+    expect(stylesOf(block)).not.toMatch(RESERVED_FOR_ICON)
+  })
+
+  test('a titled block keeps the icon in its header', () => {
+    const block = (
+      <CodeEditor language='json' autoHeight title='response.json'>
+        {'{ "a": 1 }'}
+      </CodeEditor>
     )
+    expect(renderMarkup(block)).toContain('response.json</')
+    expect(stylesOf(block)).not.toMatch(FIRST_LINE_RESERVED_FOR_ICON)
+  })
+
+  test('a block with a fixed height keeps the icon above the scrolling code', () => {
+    const block = <CodeEditor language='json'>{'{ "a": 1 }'}</CodeEditor>
+    expect(renderMarkup(block)).toContain(HEADER_SPACER)
   })
 })
