@@ -188,6 +188,6 @@ A language model bills the text it reads, so a long page costs more than a short
 
 - Try the rules on your own page in the [web scraping playground](/scraping).
 - See every type and its options in the [type reference](/docs/sdk/methods/extract/type).
-- Copy a full example: [product prices](/use-cases/scraping/product-prices), [tables and lists](/use-cases/scraping/tables-and-lists), or [links and emails](/use-cases/scraping/links-and-emails).
+- Copy a full example: [product prices](/use-cases/scraping/product-prices), [a page's own API](/use-cases/scraping/page-api-data), [tables and lists](/use-cases/scraping/tables-and-lists), or [links and emails](/use-cases/scraping/links-and-emails).
 
 The free plan has {FREE_PLAN_REQUESTS_PER_DAY} requests per day, no credit card required.
