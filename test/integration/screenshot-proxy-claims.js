@@ -33,6 +33,12 @@ const AUTOMATIC_PROXY_CLAIMS = [
   /\bprox(?:y|ies)\b[^.]{0,60}\bon by default\b/i
 ]
 
+const NO_HELP_WITH_BOT_WALLS = [
+  /\b(?:screenshots?|captures?|pdfs?)\b[^.]{0,60}\bonly\b[^.]{0,30}\bwhen you (?:set|ask)\b/i,
+  /\bto use a proxy for screenshots and pdfs\b/i,
+  /\b(?:for )?screenshots(?: and pdfs)?[,:] set proxy\.(?:location|url)\b/i
+]
+
 const RENDERED_TEXT = [
   [/<\/?[A-Za-z][^>]*>/g, ''],
   [/\{' '\}/g, ' '],
@@ -55,14 +61,27 @@ const automaticProxyClaim = source => {
   )?.[0]
 }
 
-const SCREENSHOT_SOURCES = execFileSync(
-  'git',
-  ['ls-files', '-z', '--', ...SCREENSHOT_PAGE_PATHS],
-  { encoding: 'utf8' }
-)
-  .split('\0')
-  .filter(Boolean)
-  .map(file => ({ file, source: fs.readFileSync(file, 'utf8') }))
+const deniesBotWallHelp = source => {
+  const prose = toProse(source)
+  return NO_HELP_WITH_BOT_WALLS.map(pattern => prose.match(pattern)).find(
+    Boolean
+  )?.[0]
+}
+
+const readSources = paths =>
+  execFileSync('git', ['ls-files', '-z', '--', ...paths], { encoding: 'utf8' })
+    .split('\0')
+    .filter(file => /\.(?:js|md|mdx)$/.test(file))
+    .map(file => ({ file, source: fs.readFileSync(file, 'utf8') }))
+
+const SCREENSHOT_SOURCES = readSources(SCREENSHOT_PAGE_PATHS)
+
+const COPY_SOURCES = readSources([
+  'src/components/',
+  'src/content/docs/',
+  'src/helpers/',
+  'src/pages/'
+])
 
 test('the scan reaches every screenshot alternative page', () => {
   for (const slug of SCREENSHOT_ALTERNATIVES) {
@@ -78,6 +97,14 @@ test('the scan reaches every screenshot alternative page', () => {
 test('no screenshot page claims a proxy that turns on by itself', () => {
   const found = SCREENSHOT_SOURCES.flatMap(({ file, source }) => {
     const claim = automaticProxyClaim(source)
+    return claim ? [`${file}: ${claim}`] : []
+  })
+  expect(found).toEqual([])
+})
+
+test('no page says a screenshot or PDF gets no help with a bot wall', () => {
+  const found = COPY_SOURCES.flatMap(({ file, source }) => {
+    const claim = deniesBotWallHelp(source)
     return claim ? [`${file}: ${claim}`] : []
   })
   expect(found).toEqual([])
@@ -120,11 +147,30 @@ describe('the automatic proxy check', () => {
   })
 
   test.each([
-    'A Microlink capture goes through a proxy only when you set proxy.location (181 countries) or proxy.url, on every API key, free included.',
+    'With any API key, free included, a capture blocked by a bot wall is redrawn from the page HTML Microlink fetches through its proxy tiers. Set proxy.location (181 countries) or proxy.url to route the whole capture through a proxy.',
     'Set proxy.location and the capture goes through a proxy in one of 181 countries.',
     'Cookie banners are blocked by default, and proxy.location is opt-in.',
     'ScreenshotOne routes IP location through datacenter proxies on Growth and Scale.'
   ])('allows: %s', copy => {
     expect(automaticProxyClaim(copy)).toBeUndefined()
+  })
+})
+
+describe('the bot wall check', () => {
+  test.each([
+    'A Microlink capture goes through a proxy only when you set proxy.location (181 countries) or proxy.url.',
+    'Screenshots and PDFs only use a proxy when you set one.',
+    'To use a proxy for screenshots and PDFs, set proxy.location or proxy.url.',
+    "'Screenshots and PDFs: set proxy.location or proxy.url'",
+    "for screenshots, set{' '} <Link href='/docs'>proxy.location</Link>"
+  ])('catches: %s', copy => {
+    expect(deniesBotWallHelp(copy)).toBeTruthy()
+  })
+
+  test.each([
+    'A screenshot or PDF blocked by a bot wall is redrawn from that HTML.',
+    'Set proxy.location or proxy.url to route the whole capture through a proxy.'
+  ])('allows: %s', copy => {
+    expect(deniesBotWallHelp(copy)).toBeUndefined()
   })
 })

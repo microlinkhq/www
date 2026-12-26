@@ -122,7 +122,7 @@ Microlink is the right tool when you need browser rendering without owning brows
 
 ### Automatic proxy resolution <ProBadge />
 
-Many websites actively block automated requests through IP rate limiting, CAPTCHAs, [anti-bot shields](/features/antibot), or geo-restrictions. With any API key, the free one included, Microlink includes **automatic proxy resolution**: when Microlink fetches a page's HTML, it can retry detected antibot blocks through proxy tiers, up to residential IPs. Screenshots and PDFs only use a proxy when you set one.
+Many websites actively block automated requests through IP rate limiting, CAPTCHAs, [anti-bot shields](/features/antibot), or geo-restrictions. With any API key, the free one included, Microlink includes **automatic proxy resolution**: when Microlink fetches a page's HTML, it can retry detected antibot blocks through proxy tiers, up to residential IPs. A screenshot or PDF blocked by a bot wall is redrawn from that HTML.
 
 This helps you extract data from sites that resist scraping without paying for a separate proxy service. Some sites may still block the request. The proxy infrastructure is [well-tested against the top 500 most popular websites worldwide](/blog/microlink-proxy-how-it-works).
 

@@ -180,7 +180,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Does Microlink handle bot-protected pages better than ApiFlash?',
-    text: `Not on its own. ApiFlash says some strict bot protections may still block access and recommends supplying your own proxy through the proxy parameter. A Microlink screenshot also goes through a proxy only when you ask: proxy.location routes the capture through a proxy in one of ${PROXY_LOCATION_COUNTRIES} countries with no proxy account of your own, and proxy.url takes your own server. Both work on every API key, free\u00a0included.`
+    text: `With an API key, yes. ApiFlash says some strict bot protections may still block access and recommends supplying your own proxy through the proxy parameter. A Microlink screenshot blocked by a bot wall is redrawn from the page HTML fetched through proxy tiers. To route the whole capture, proxy.location sends it through a proxy in one of ${PROXY_LOCATION_COUNTRIES} countries with no proxy account of your own, and proxy.url takes your own server. Both work on every API key, free\u00a0included.`
   },
   {
     question:

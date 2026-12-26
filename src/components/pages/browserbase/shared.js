@@ -320,7 +320,7 @@ export const COMPARISON = {
       href: '/features/proxy',
       microlink: true,
       browserbase: true,
-      note: 'With any Microlink API key, blocked page HTML can be retried through proxy tiers up to residential IPs, included in the request price. To use a proxy for screenshots and PDFs, set proxy.location or proxy.url. Browserbase bills proxy traffic per GB.'
+      note: 'With any Microlink API key, blocked page HTML can be retried through proxy tiers up to residential IPs, included in the request price. Blocked screenshots and PDFs are redrawn from that HTML. Browserbase bills proxy traffic per GB.'
     },
     {
       feature: 'MCP server',
@@ -537,7 +537,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What happens on pages behind Cloudflare, DataDome, or Akamai?',
-    text: 'With any API key, the free one included, Microlink can detect a block on page HTML and retry through proxy tiers up to residential IPs. Without a key, a detected block returns EPROXYNEEDED. To use a proxy for screenshots and PDFs, set proxy.location or proxy.url. Browserbase also offers proxies, enabled per request and billed per GB.',
+    text: 'With any API key, the free one included, Microlink can detect a block on page HTML and retry through proxy tiers up to residential IPs. Without a key, a detected block returns EPROXYNEEDED. With one, a blocked screenshot or PDF is redrawn from that HTML. Browserbase also offers proxies, enabled per request and billed per GB.',
     answer: (
       <>
         <div>
@@ -545,8 +545,8 @@ export const FAQ_ITEMS = [
           <Link href='/features/antibot'>detect a block</Link> on page HTML and
           retry through <Link href='/features/proxy'>proxy tiers</Link> up to
           residential IPs. Without a key, a detected block returns{' '}
-          <b>EPROXYNEEDED</b>. To use a proxy for screenshots and PDFs, set
-          proxy.location or proxy.url.
+          <b>EPROXYNEEDED</b>. With one, a blocked screenshot or PDF is redrawn
+          from that HTML.
         </div>
         <div>
           Browserbase also offers proxies, enabled per request and billed per

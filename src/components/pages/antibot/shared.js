@@ -96,14 +96,13 @@ export const FAQ_ITEMS = faqFromItems([
       <div>
         With any API key, the free one included, Microlink can retry a block on
         page HTML through <Link href='/docs/api/parameters/proxy'>proxy</Link>{' '}
-        tiers up to residential IPs automatically. To use a proxy for
-        screenshots and PDFs, set{' '}
+        tiers up to residential IPs automatically. A screenshot or PDF blocked
+        by a bot wall is redrawn from that HTML. Set{' '}
         <Link href='/docs/api/parameters/proxy/location'>proxy.location</Link>{' '}
-        or proxy.url. For page HTML, set proxy.location when you need a specific
-        country.
+        when you need a specific country.
       </div>
     ),
-    text: 'With any API key, the free one included, Microlink can retry a block on page HTML through proxy tiers up to residential IPs automatically. To use a proxy for screenshots and PDFs, set proxy.location or proxy.url. For page HTML, set proxy.location when you need a specific country.'
+    text: 'With any API key, the free one included, Microlink can retry a block on page HTML through proxy tiers up to residential IPs automatically. A screenshot or PDF blocked by a bot wall is redrawn from that HTML. Set proxy.location when you need a specific country.'
   },
   {
     question: 'Can I choose which country the proxy exits from?',

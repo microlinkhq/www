@@ -35,7 +35,7 @@ export const OVERVIEW = {
     'Detects Cloudflare, DataDome, Akamai and similar defenses',
     'EPROXYNEEDED: a blocked page or video, without an API key',
     'Automatic for metadata, markdown, text, HTML and extraction',
-    'Screenshots and PDFs: set proxy.location or proxy.url'
+    'Blocked screenshots and PDFs are redrawn from that HTML'
   ]
 }
 
@@ -168,7 +168,7 @@ export const FAQ_ITEMS = faqFromItems([
   },
   {
     question: 'When do I need a proxy?',
-    text: 'When a target blocks direct access, as sites behind Cloudflare, DataDome or Akamai often do. For page HTML, a request with an API key can retry through the proxy automatically. Without one, it returns EPROXYNEEDED, which is your signal to add a key. For screenshots and PDFs, set proxy.location or proxy.url.'
+    text: 'When a target blocks direct access, as sites behind Cloudflare, DataDome or Akamai often do. For page HTML, a request with an API key can retry through the proxy automatically. Without one, it returns EPROXYNEEDED, which is your signal to add a key. With one, a blocked screenshot or PDF is redrawn from that HTML. Set proxy.location or proxy.url to route the whole capture through a proxy.'
   },
   {
     question: 'Is proxy available on the free plan?',
