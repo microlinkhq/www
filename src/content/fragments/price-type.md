@@ -9,6 +9,8 @@
 | `US$20` | `20` | `USD` | `US$` |
 | `$20` | `20` | `null` | `$` |
 
+Shop prices rarely have three decimals, so `price` reads `1.299` as a thousand. For a price per unit such as `$1.250`, use `number`, which returns `1.25`.
+
 Several countries use `$`, so a bare `$` has `currency: null`. The same goes for `¥` and `kr`.
 
 The text must have exactly one price. Two different prices (`$20 $15`), a range (`$10 - $20`), a number without a currency (`20`) and a text without a price (`Free`) return `null`.
