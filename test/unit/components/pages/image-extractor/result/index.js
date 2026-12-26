@@ -349,6 +349,18 @@ describe('ImagesResult', () => {
     await mount()
   })
 
+  test('saves nothing when a direct download ends after leaving', async () => {
+    const { read, release } = deferred()
+    state.direct = read
+    await mount()
+    await click('Download b.png')
+    await page.unmount()
+    release()
+    await settle()
+    expect(state.saved).toEqual([])
+    await mount()
+  })
+
   test('saves no ZIP that finishes after leaving', async () => {
     let finish
     state.zipping = new Promise(resolve => {
