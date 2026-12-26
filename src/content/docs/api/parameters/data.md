@@ -139,7 +139,7 @@ For complex DOM structures, use [nested rules](/docs/sdk/methods/extract/attr#ne
 
 <Figcaption children="Nested rules let each matched item return a structured object instead of a single value." />
 
-A nested rule without a `selector` reads the element its parent matched:
+A nested rule without a `selector` or `selectorAll` reads the element its parent matched:
 
 <MultiCodeEditorInteractive
   mqlCode={{

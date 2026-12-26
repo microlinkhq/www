@@ -43,7 +43,7 @@ Any [HTML attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Attribute
 
 ## Whole-page serialization
 
-When a top-level rule omits [selector](/docs/sdk/methods/extract/selector), `attr` operates on the entire page. This is useful for serializing a full page into a new output format:
+When a top-level rule omits [selector](/docs/sdk/methods/extract/selector) and [selectorAll](/docs/sdk/methods/extract/selectorAll), `attr` operates on the entire page. This is useful for serializing a full page into a new output format:
 
 ```js
 const { content } = await microlink.extract('https://example.com', {
@@ -151,7 +151,7 @@ const { stories } = await microlink.extract('https://news.ycombinator.com', {
 console.log(stories[0]) // => { title: '…', url: 'https://…' }
 ```
 
-A nested rule without a `selector` reads the element its parent matched. Use it when the values are on that element, such as the address and the text of a link:
+A nested rule without a `selector` or `selectorAll` reads the element its parent matched. Use it when the values are on that element, such as the address and the text of a link:
 
 ```js
 const { links } = await microlink.extract('https://quotes.toscrape.com', {

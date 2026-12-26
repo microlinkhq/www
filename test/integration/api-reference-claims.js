@@ -126,7 +126,14 @@ const CLAIMS = [
     wrong: [/; without one it reads the whole page/],
     right: [
       'a top-level rule without one reads the whole page',
-      'A nested rule without a `selector` reads the element its parent matched'
+      'A nested rule without a `selector` or `selectorAll` reads the element its parent matched'
+    ]
+  },
+  {
+    file: 'src/content/docs/sdk/methods/extract/attr.md',
+    wrong: [],
+    right: [
+      'A nested rule without a `selector` or `selectorAll` reads the element its parent matched'
     ]
   },
   {
