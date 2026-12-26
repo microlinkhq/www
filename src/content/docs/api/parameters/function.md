@@ -96,9 +96,9 @@ The page has the size of the [viewport](/docs/api/parameters/viewport) in the re
   function: '({ page }) => page.evaluate(() => window.innerWidth)'
 }} />
 
-<Figcaption children="The function returns 500, the width of the viewport." />
+<Figcaption>The function returns 500, the width of the viewport.</Figcaption>
 
-Without a `viewport`, the page is 1280×800 with a `deviceScaleFactor` of 2.
+By default, the page is 1280×800 with a `deviceScaleFactor` of 2.
 
 Additionally, we provide methods that extend the page:
 
