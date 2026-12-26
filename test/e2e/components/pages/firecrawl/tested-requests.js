@@ -9,8 +9,8 @@ const TEST_TIMEOUT = 60_000
 
 const run = async ({ apiKey, ...query }) => {
   const url = new URL('https://pro.microlink.io')
-  Object.entries(flattenObject(query)).forEach(([key, value]) =>
-    url.searchParams.set(key, value)
+  Object.entries(flattenObject({ ...query, force: true })).forEach(
+    ([key, value]) => url.searchParams.set(key, value)
   )
   const response = await fetch(url, { headers: { 'x-api-key': API_KEY } })
   return response.json()
