@@ -478,12 +478,12 @@ const FAQ_QUESTIONS = [
           don&apos;t scroll or stitch images together.
         </div>
         <div>
-          Pick <b>Tablet</b> or <b>Mobile</b> under Device to get the layout
-          people see on those screens. For specific phone models, use the{' '}
+          Pick <b>Tablet</b> or <b>Mobile</b> under Device to capture the page
+          at that screen width. For the screen size of a specific phone, use the{' '}
           <Link href='/tools/website-screenshot/mobile'>
             mobile screenshot tool
-          </Link>
-          .
+          </Link>{' '}
+          and turn on <b>Full page screenshot</b>.
         </div>
       </>
     )
