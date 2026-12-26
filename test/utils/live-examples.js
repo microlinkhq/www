@@ -3,10 +3,10 @@ import { describe, expect, test } from 'vitest'
 import { flattenObject } from '../../src/helpers/mql-code'
 import { matchesExcerpt } from './match-excerpt'
 
-const API_KEY = process.env.MICROLINK_API_KEY
-const TEST_TIMEOUT = 60_000
+export const API_KEY = process.env.MICROLINK_API_KEY
+export const TEST_TIMEOUT = 60_000
 
-const run = async ({ apiKey, ...query }) => {
+export const run = async ({ apiKey, ...query }) => {
   const url = new URL('https://pro.microlink.io')
   Object.entries(flattenObject({ ...query, force: true })).forEach(
     ([key, value]) => url.searchParams.set(key, value)

@@ -60,6 +60,14 @@ describe('/scraping', () => {
     }
   )
 
+  test('waits for the content before it scrolls', () => {
+    LIVE_EXAMPLES.filter(({ request }) => request.scroll).forEach(
+      ({ id, request }) => {
+        expect(request.waitForSelector, id).toBeTruthy()
+      }
+    )
+  })
+
   test('asks to sign in only where the example needs an API key', () => {
     LIVE_EXAMPLES.forEach(({ id, description = '', request }) => {
       expect(description.includes('sign in'), id).toBe('apiKey' in request)
@@ -80,6 +88,17 @@ describe('/scraping', () => {
 
   test.each(OUTPUTS.items)('links to the $title page', ({ href }) => {
     expect(html).toContain(`href="${href}"`)
+  })
+
+  test.each([
+    'website-to-json',
+    'product-prices',
+    'tables-and-lists',
+    'javascript-rendered-pages',
+    'page-api-data',
+    'load-more-and-pagination'
+  ])('links to the %s use case', slug => {
+    expect(html).toContain(`href="/use-cases/scraping/${slug}"`)
   })
 
   test('says what it does not do, and that a call is one request', () => {
