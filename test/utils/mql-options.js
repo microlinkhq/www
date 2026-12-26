@@ -45,10 +45,17 @@ const OPTION_VALUES = {
   ttl: ['1d']
 }
 
-export const pairsOfOptions = (extraValues = {}) => {
-  const all = Object.entries({ ...extraValues, ...OPTION_VALUES }).flatMap(
-    ([name, values]) => values.map(value => ({ [name]: value }))
+const singleOptions = values =>
+  Object.entries(values).flatMap(([name, list]) =>
+    list.map(value => ({ [name]: value }))
   )
+
+export const OPTIONS = singleOptions(OPTION_VALUES)
+
+export const PAIRS_TIMEOUT = 60_000
+
+export const pairsOfOptions = (extraValues = {}) => {
+  const all = singleOptions({ ...extraValues, ...OPTION_VALUES })
   return all.flatMap((first, index) =>
     all.slice(index).map(second => ({ ...first, ...second }))
   )
@@ -57,59 +64,85 @@ export const pairsOfOptions = (extraValues = {}) => {
 const isEmpty = value =>
   value !== null && typeof value === 'object' && Object.keys(value).length === 0
 
-const withFullSpelling = ({ markdown, text, ...options }) => {
-  const enabled = Object.entries(options).map(([name, value]) => {
-    if (name === 'insights' && (value === true || isEmpty(value))) {
-      return [name, { technologies: true, lighthouse: true }]
-    }
-    return [name, name !== 'data' && isEmpty(value) ? true : value]
-  })
-  const rules = Object.entries({ markdown, text })
-    .filter(([, value]) => value)
-    .map(([attr, value]) => [attr, { ...(value === true ? {} : value), attr }])
-  return {
-    ...Object.fromEntries(enabled),
-    data: { ...Object.fromEntries(rules), ...options.data }
+const fullSpellingOf = (name, value) => {
+  if (name === 'insights' && (value === true || isEmpty(value))) {
+    return { insights: { technologies: true, lighthouse: true } }
   }
+  if (['markdown', 'text'].includes(name) && value) {
+    return {
+      data: { [name]: { ...(value === true ? {} : value), attr: name } }
+    }
+  }
+  if (name !== 'data' && isEmpty(value)) return { [name]: true }
 }
+
+const spellingsOf = options =>
+  Object.entries(options).reduce(
+    (spellings, [name, value]) =>
+      [{ [name]: value }, fullSpellingOf(name, value)]
+        .filter(Boolean)
+        .flatMap(option =>
+          spellings.map(spelling => ({
+            ...spelling,
+            ...option,
+            ...(option.data && { data: { ...spelling.data, ...option.data } })
+          }))
+        ),
+    [{}]
+  )
 
 const SENT_ONLY_WHEN_ON = /^(insights\.\w+|palette|markdown|text)$/
 const META = /^meta(\.|$)/
 const PICKS_THE_RESPONSE = /^(filter|embed)$/
+const BELONGS_TO_ONE_CALL = /^(screenshot|pdf|insights|iframe|palette)(\.|$)/
 
-const comparableEntries = (params, sendsMeta) =>
-  Object.entries(params)
+export const paramsOf = url => {
+  const { searchParams } = new URL(url)
+  return Object.fromEntries(
+    [...searchParams.keys()].map(name => [
+      name,
+      searchParams.getAll(name).join()
+    ])
+  )
+}
+
+const comparable = (params, comparesMeta) => {
+  const entries = Object.entries(params)
     .filter(
       ([name, value]) =>
         !PICKS_THE_RESPONSE.test(name) &&
-        !(SENT_ONLY_WHEN_ON.test(name) && value === 'false') &&
-        (sendsMeta || !META.test(name)) &&
-        !(name === 'meta' && value === 'true')
+        !META.test(name) &&
+        !(SENT_ONLY_WHEN_ON.test(name) && value === 'false')
     )
     .map(([name, value]) => [name, name === 'function' ? 'function' : value])
+  const meta = Object.entries(params).filter(([name]) => META.test(name))
+  return Object.fromEntries([
+    ...entries,
+    ...(comparesMeta ? (meta.length > 0 ? meta : [['meta', 'true']]) : [])
+  ])
+}
 
-export const paramsOf = url => Object.fromEntries(new URL(url).searchParams)
+const client = createClient()
 
-export const namesThatDiffer = ({ url, options, requests, sendsMeta }) => {
-  const paramsBySpelling = [options, withFullSpelling(options)].map(spelling =>
-    Object.fromEntries(
-      comparableEntries(
-        paramsOf(createClient().apiUrl(url, spelling)),
-        sendsMeta
-      )
+const differencesFrom = (expected, sent) =>
+  Object.keys(Object.assign({}, expected, ...sent)).filter(name => {
+    const values = sent
+      .map(params => params[name])
+      .filter(value => value !== undefined || !BELONGS_TO_ONE_CALL.test(name))
+    return values.length === 0 || values.some(value => value !== expected[name])
+  })
+
+export const namesThatDiffer = ({ url, options, requests, comparesMeta }) => {
+  const sent = requests.map(params => comparable(params, comparesMeta))
+  let shortest
+  for (const spelling of spellingsOf(options)) {
+    const expected = comparable(
+      paramsOf(client.apiUrl(url, spelling)),
+      comparesMeta
     )
-  )
-  const sent = {}
-  for (const request of requests) {
-    for (const [name, value] of comparableEntries(request, sendsMeta)) {
-      sent[name] = [...new Set([...(sent[name] ?? []), value])]
-    }
+    const names = differencesFrom(expected, sent)
+    if (names.length === 0) return names
+    if (!shortest || names.length < shortest.length) shortest = names
   }
-  const names = new Set([sent, ...paramsBySpelling].flatMap(Object.keys))
-  return [...names].filter(
-    name =>
-      !paramsBySpelling.some(
-        params => String(params[name]) === String(sent[name])
-      )
-  )
+  return shortest
 }

@@ -229,18 +229,26 @@ const toForwardedHeaders = headers =>
     ])
   )
 
-const getFieldList = (meta, filter) => {
-  if (typeof filter === 'string') {
-    const fields = filter
+const getFilterFields = filter => {
+  if (typeof filter !== 'string') return []
+  return toFieldNames(
+    filter
       .split(',')
       .map(field => field.trim())
       .filter(field => field && field !== 'insights')
-    if (fields.length > 0) return toFieldNames(fields)
-  }
-  if (meta !== null && typeof meta === 'object') {
-    const fields = Object.keys(meta).filter(key => meta[key])
-    if (fields.length > 0) return toFieldNames(fields)
-  }
+  )
+}
+
+const getMetaFields = meta =>
+  isOptionObject(meta)
+    ? toFieldNames(Object.keys(meta).filter(key => meta[key]))
+    : []
+
+const getExtractFields = ({ data, embed, filter, meta }) => {
+  const filterFields = getFilterFields(filter)
+  if (filterFields.length > 0) return filterFields
+  if (embed) return toFieldNames([embed])
+  return [...new Set([...Object.keys(data), ...getMetaFields(meta)])]
 }
 
 const DATA_PRODUCTS = [
@@ -255,6 +263,8 @@ const DATA_PRODUCTS = [
   'brand',
   'network'
 ]
+
+const DATA_PRODUCTS_WITH_METHOD = ['screenshot', 'pdf', 'video', 'audio']
 
 const soleProductOf = options => {
   const products = DATA_PRODUCTS.filter(name => options[name])
@@ -296,11 +306,12 @@ const methodsSendSameOptions = ({ insights, ...options }) =>
 
 const translateToSdkCalls = ({ sdkMethod, ...options }) => {
   const { apiKey, meta, filter, embed, ...rest } = options
-  const fieldList = getFieldList(meta, filter)
 
   if (rest.headers !== null && typeof rest.headers === 'object') {
     rest.headers = toForwardedHeaders(rest.headers)
   }
+
+  const withMeta = opts => (meta ? { meta, ...opts } : opts)
 
   const metadataCall = {
     method: 'metadata',
@@ -352,46 +363,14 @@ const translateToSdkCalls = ({ sdkMethod, ...options }) => {
       : [screenshotCall, pdfCall]
   }
 
-  if (rest.screenshot) {
-    const { screenshot, ...shared } = rest
+  const product = DATA_PRODUCTS_WITH_METHOD.find(name => rest[name])
+  if (product) {
+    const { [product]: value, ...shared } = rest
     return [
       {
-        method: 'screenshot',
+        method: product,
         binding: 'data',
-        opts: { ...toOwnOptions(screenshot), ...shared }
-      }
-    ]
-  }
-
-  if (rest.pdf) {
-    const { pdf, ...shared } = rest
-    return [
-      {
-        method: 'pdf',
-        binding: 'data',
-        opts: { ...toOwnOptions(pdf), ...shared }
-      }
-    ]
-  }
-
-  if (rest.video) {
-    const { video, ...shared } = rest
-    return [
-      {
-        method: 'video',
-        binding: 'data',
-        opts: { ...toOwnOptions(video), ...shared }
-      }
-    ]
-  }
-
-  if (rest.audio) {
-    const { audio, ...shared } = rest
-    return [
-      {
-        method: 'audio',
-        binding: 'data',
-        opts: { ...toOwnOptions(audio), ...shared }
+        opts: { ...toOwnOptions(value), ...shared }
       }
     ]
   }
@@ -419,7 +398,7 @@ const translateToSdkCalls = ({ sdkMethod, ...options }) => {
       calls.push({
         method: 'metadata',
         binding: '{ image, logo }',
-        opts: { palette }
+        opts: { palette, ...shared }
       })
     }
     return calls
@@ -452,14 +431,13 @@ const translateToSdkCalls = ({ sdkMethod, ...options }) => {
         }
       ]
     }
-    const names =
-      fieldList || (embed ? toFieldNames([embed]) : Object.keys(data))
+    const names = getExtractFields({ data, embed, filter, meta })
     return [
       {
         method: 'extract',
         binding: `{ ${names.join(', ')} }`,
         input: data,
-        opts: shared
+        opts: withMeta(shared)
       }
     ]
   }
@@ -467,7 +445,12 @@ const translateToSdkCalls = ({ sdkMethod, ...options }) => {
   if (typeof rest.function === 'string') {
     const { function: fn, binding, ...shared } = rest
     return [
-      { method: 'function', binding: binding || '{ value }', fn, opts: shared }
+      {
+        method: 'function',
+        binding: binding || '{ value }',
+        fn,
+        opts: withMeta(shared)
+      }
     ]
   }
 
@@ -547,7 +530,7 @@ const formatJavaScriptObject = (obj, indent = 0) => {
 
     const formattedEntries = entries.map(([key, value]) => {
       const needsQuotes = !/^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(key)
-      const formattedKey = needsQuotes ? `"${key}"` : key
+      const formattedKey = needsQuotes ? JSON.stringify(key) : key
       const formattedValue = formatJavaScriptObject(value, indent + 2)
       return `${' '.repeat(indent + 2)}${formattedKey}: ${formattedValue}`
     })

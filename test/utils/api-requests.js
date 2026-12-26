@@ -25,7 +25,7 @@ export const stubApiRequests = () => {
           requests.push({
             query,
             url: params.get('url'),
-            scale: params.get('scale'),
+            scale: params.get('pdf.scale'),
             kind: params.has('data.html.attr') ? 'html' : 'markdown',
             signal,
             succeed: data => resolve(okResponse(data)),

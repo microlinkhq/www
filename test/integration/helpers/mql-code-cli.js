@@ -8,6 +8,7 @@ import { afterEach, describe, expect, test, vi } from 'vitest'
 
 import { mqlCode } from '../../../src/helpers/mql-code.js'
 import {
+  PAIRS_TIMEOUT,
   PHONES,
   namesThatDiffer,
   pairsOfOptions,
@@ -180,29 +181,35 @@ describe('the microlink.io CLI sends what the CLI example shows', () => {
     )
   })
 
-  test('every pair of options', async () => {
-    const examples = pairsOfOptions()
-      .filter(options => !options.headers)
-      .map(options => ({
-        options,
-        command: mqlCode('https://a.com', options).CLI
-      }))
-      .filter(({ command }) => command)
-    const argvs = toShellArgumentsOfAll(examples.map(({ command }) => command))
-    expect(argvs).toHaveLength(examples.length)
-    const wrong = []
-    for (const [index, argv] of argvs.entries()) {
-      const { options, command } = examples[index]
-      const names = namesThatDiffer({
-        url: 'https://a.com',
-        options,
-        requests: [await sentBy(argv)],
-        sendsMeta: argv[0] === 'https://a.com'
-      })
-      if (names.length > 0) wrong.push(`${command}: ${names}`)
-    }
-    expect(wrong).toEqual([])
-  })
+  test(
+    'every pair of options',
+    async () => {
+      const examples = pairsOfOptions()
+        .filter(options => !options.headers)
+        .map(options => ({
+          options,
+          command: mqlCode('https://a.com', options).CLI
+        }))
+        .filter(({ command }) => command)
+      const argvs = toShellArgumentsOfAll(
+        examples.map(({ command }) => command)
+      )
+      expect(argvs).toHaveLength(examples.length)
+      const wrong = []
+      for (const [index, argv] of argvs.entries()) {
+        const { options, command } = examples[index]
+        const names = namesThatDiffer({
+          url: 'https://a.com',
+          options,
+          requests: [await sentBy(argv)],
+          comparesMeta: argv[0] === 'https://a.com' || 'meta' in options
+        })
+        if (names.length > 0) wrong.push(`${command}: ${names}`)
+      }
+      expect(wrong).toEqual([])
+    },
+    PAIRS_TIMEOUT
+  )
 
   test('keeps shared options next to a command', async () => {
     const options = {

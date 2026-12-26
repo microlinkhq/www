@@ -4,6 +4,8 @@ import { afterEach, describe, expect, test, vi } from 'vitest'
 
 import { sdkCall } from '../../../src/helpers/mql-code.js'
 import {
+  OPTIONS,
+  PAIRS_TIMEOUT,
   PHONES,
   namesThatDiffer,
   pairsOfOptions,
@@ -177,19 +179,37 @@ describe('the JavaScript example sends the same request as the API example', () 
   })
 
   test.each([
-    [{ meta: { title: true } }, {}, ['meta.title']],
-    [{ meta: { title: true } }, { 'meta.title': 'true' }, []],
-    [{ meta: { image: false } }, {}, ['meta.image']],
-    [{ meta: false }, {}, ['meta']],
-    [{ meta: true }, {}, []],
-    [{ palette: true }, {}, ['palette']]
-  ])('the comparison of %j with %j finds %j', (options, params, names) => {
-    const compare = sendsMeta =>
+    [{ meta: { title: true } }, [{}], ['meta.title', 'meta']],
+    [{ meta: { title: true } }, [{ 'meta.title': 'true' }], []],
+    [{ meta: false }, [{}], ['meta']],
+    [{ meta: true }, [{}], []],
+    [{ meta: true }, [{ meta: 'false' }], ['meta']],
+    [{ palette: true }, [{}], ['palette']],
+    [{ markdown: true }, [{}], ['markdown']],
+    [
+      { markdown: { selector: 'main' } },
+      [{ 'data.markdown.attr': 'markdown' }],
+      ['data.markdown.selector']
+    ],
+    [{ insights: true }, [{}], ['insights']],
+    [
+      { insights: true },
+      [{ 'insights.technologies': 'true' }],
+      ['insights.lighthouse']
+    ],
+    [
+      { screenshot: true, pdf: true, ttl: '1d' },
+      [{ screenshot: 'true', ttl: '1d' }, { pdf: 'true' }],
+      ['ttl']
+    ],
+    [{ network: ['a', 'b'] }, [{ network: 'b' }], ['network']]
+  ])('the comparison of %j with %j finds %j', (options, requests, names) => {
+    const compare = comparesMeta =>
       namesThatDiffer({
         url: URL_TO_REQUEST,
-        options: { ...options, ttl: '1d' },
-        requests: [{ url: URL_TO_REQUEST, ttl: '1d', ...params }],
-        sendsMeta
+        options,
+        requests: requests.map(params => ({ url: URL_TO_REQUEST, ...params })),
+        comparesMeta
       })
     expect(compare(true)).toEqual(names)
     expect(compare(false)).toEqual(
@@ -197,20 +217,58 @@ describe('the JavaScript example sends the same request as the API example', () 
     )
   })
 
-  test('every pair of options', async () => {
+  const methodOptions = Object.fromEntries(
+    METHOD_OPTIONS.map(([, name]) => [name, ['a']])
+  )
+
+  const wrongRequestsOf = async examples => {
     const wrong = []
-    const methodOptions = Object.fromEntries(
-      METHOD_OPTIONS.map(([, name]) => [name, ['a']])
-    )
-    for (const options of pairsOfOptions(methodOptions)) {
+    for (const options of examples) {
       const names = namesThatDiffer({
         url: URL_TO_REQUEST,
         options,
         requests: await requestsOfSnippet(options),
-        sendsMeta: methodOf(options) === 'metadata'
+        comparesMeta:
+          methodOf(options) === 'metadata' ||
+          ('meta' in options &&
+            ['extract', 'function'].includes(methodOf(options)))
       })
       if (names.length > 0) wrong.push(`${JSON.stringify(options)}: ${names}`)
     }
-    expect(wrong).toEqual([])
+    return wrong
+  }
+
+  test(
+    'every pair of options',
+    async () => {
+      expect(await wrongRequestsOf(pairsOfOptions(methodOptions))).toEqual([])
+    },
+    PAIRS_TIMEOUT
+  )
+
+  test.each([
+    [{ screenshot: true, pdf: true }],
+    [{ iframe: true, palette: true }],
+    [{ insights: true }]
+  ])('every option next to the calls of %j', async products => {
+    const examples = OPTIONS.map(options => ({
+      ...options,
+      ...products
+    }))
+    expect(await wrongRequestsOf(examples)).toEqual([])
+  })
+
+  test('a list of network patterns', async () => {
+    await expectSameRequest({ network: ['https://a.com/*', 'https://b.com/*'] })
+  })
+
+  test('extract names its own fields and the ones of meta', () => {
+    const options = {
+      data: { price: { selector: 'b' } },
+      meta: { title: true, image: false }
+    }
+    expect(sdkCall(URL_TO_REQUEST, options)).toContain(
+      'const { price, title } = await microlink.extract('
+    )
   })
 })
