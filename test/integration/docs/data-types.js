@@ -20,7 +20,7 @@ const typesInUnknownTypeAnswer = namesOf(
   /`(\w+)`/g
 )
 
-const RULE_KEY = /\b(?:selector|selectorAll|attr)['"]?:/.source
+const RULE_KEY = /\b(?:selector\w*|attr)['"]?:/.source
 const TYPE_VALUE = /\btype['"]?:\s*\[?\s*['"]([\w/]+)['"]/.source
 
 const RULE_TYPES = [
