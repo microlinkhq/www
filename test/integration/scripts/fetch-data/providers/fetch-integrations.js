@@ -83,7 +83,7 @@ describe('integrations manifest cache', () => {
     }
   )
 
-  test('does not follow a temporary redirect', async () => {
+  test('follows only a redirect marked as permanent', async () => {
     const manifest = clone()
     manifest.useCases[5].href = '/scroll'
     publish(manifest)

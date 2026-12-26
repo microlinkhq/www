@@ -78,12 +78,6 @@ const validateManifest = manifest => {
   return manifest
 }
 
-const fetchManifest = async () => {
-  const response = await fetch(MANIFEST_URL)
-  if (!response.ok) fail(`HTTP ${response.status}`)
-  return validateManifest(await response.json())
-}
-
 const currentAddress = href => {
   const { pathname, search, hash } = new URL(href, SITE_ORIGIN)
   const destination = MOVED_PAGES.get(pathname.replace(/\/+$/, ''))
@@ -97,6 +91,12 @@ const followMovedPages = manifest => ({
     href: currentAddress(useCase.href)
   }))
 })
+
+const fetchManifest = async () => {
+  const response = await fetch(MANIFEST_URL)
+  if (!response.ok) fail(`HTTP ${response.status}`)
+  return followMovedPages(validateManifest(await response.json()))
+}
 
 const requirePages = manifest => {
   manifest.useCases.forEach(({ href }, index) => {
@@ -116,8 +116,7 @@ const isCurrent = async dist => {
 
 module.exports = async ({ dist = DIST } = {}) => {
   if (await isCurrent(dist)) return
-  const manifest = followMovedPages(await fetchManifest())
-  return jsonFuture.saveAsync(dist, requirePages(manifest))
+  return jsonFuture.saveAsync(dist, requirePages(await fetchManifest()))
 }
 
 module.exports.dist = DIST
