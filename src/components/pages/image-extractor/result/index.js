@@ -97,7 +97,7 @@ const ImageGrid = ({ images, pageUrl }) => {
           justifyContent: 'space-between',
           flexWrap: 'wrap',
           gap: 3,
-          px: [3, 0]
+          px: [3, 3, 3, 0]
         })}
       >
         <Box css={theme({ minWidth: 0 })}>
@@ -152,7 +152,7 @@ const ImageGrid = ({ images, pageUrl }) => {
           m: 0,
           mt: 3,
           p: 0,
-          px: [3, 0]
+          px: [3, 3, 3, 0]
         })}
       >
         {images.map(image => (

@@ -34,7 +34,7 @@ const phaseOf = ({ isSavingSelection, isSavingThroughApi }) => {
   return isSavingThroughApi ? 'api' : null
 }
 
-const NOTICE_STYLE = { pt: 3, px: [3, 0], fontSize: 1, color: 'black80' }
+const NOTICE_STYLE = { pt: 3, px: [3, 3, 3, 0], fontSize: 1, color: 'black80' }
 
 export const DownloadNotice = ({ downloads }) => {
   const { blocked, error, isSavingThroughApi, downloadBlocked } = downloads
@@ -49,7 +49,7 @@ export const DownloadNotice = ({ downloads }) => {
         {text && <Text css={theme(NOTICE_STYLE)}>{text}</Text>}
       </Box>
       {blocked.length > 0 && (
-        <Box css={theme({ pt: 3, px: [3, 0] })}>
+        <Box css={theme({ pt: 3, px: [3, 3, 3, 0] })}>
           <Button type='button' onClick={downloadBlocked}>
             Use {countRequests(blocked.length)}
           </Button>
