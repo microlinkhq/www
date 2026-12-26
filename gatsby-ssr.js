@@ -1,7 +1,11 @@
 'use strict'
 
 const React = require('react')
-const { CONSENT_STORAGE_KEY } = require('./src/helpers/gtag')
+const {
+  CONSENT_STORAGE_KEY,
+  PASTED_LINK_KEYS,
+  withoutPastedLinks
+} = require('./src/helpers/gtag')
 const { withPageDates } = require('./src/components/elements/Meta/page-dates')
 
 const isDevelopment = (process.env.NODE_ENV || 'development') === 'development'
@@ -30,6 +34,10 @@ exports.onRenderBody = ({ setHeadComponents, setPostBodyComponents }) => {
 var consent='granted';try{if(localStorage.getItem('${CONSENT_STORAGE_KEY}')==='denied')consent='denied'}catch(e){}
 gtag('consent','default',{ad_storage:consent,ad_user_data:consent,ad_personalization:consent,analytics_storage:consent});
 gtag('set','ads_data_redaction',consent==='denied');
+var withoutPastedLinks=${withoutPastedLinks},pastedLinkKeys=${JSON.stringify(
+            PASTED_LINK_KEYS
+          )};
+gtag('set',{page_location:withoutPastedLinks(location.href,pastedLinkKeys),page_referrer:withoutPastedLinks(document.referrer,pastedLinkKeys)});
 gtag('js',new Date());
 gtag('config','${GA_TRACKING_ID}');
 gtag('config','${GOOGLE_ADS_ID}');`

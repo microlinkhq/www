@@ -1,5 +1,17 @@
 export const CONSENT_STORAGE_KEY = 'microlink-cookie-consent'
 
+export const PASTED_LINK_KEYS = ['url', 'q']
+
+export const withoutPastedLinks = (address, keys) => {
+  try {
+    const cleaned = new URL(address)
+    keys.forEach(key => cleaned.searchParams.delete(key))
+    return cleaned.href
+  } catch {
+    return undefined
+  }
+}
+
 const CONSENT_SIGNALS = [
   'ad_storage',
   'ad_user_data',

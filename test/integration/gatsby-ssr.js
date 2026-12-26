@@ -32,13 +32,36 @@ const storage = () => {
   }
 }
 
-const consentSentToGtag = localStorage => {
+const commandsSentToGtag = ({
+  localStorage = storage(),
+  href = 'https://microlink.io/',
+  referrer = ''
+} = {}) => {
   const script = headComponents().find(({ key }) => key === 'gtag-init')
-  const browser = vm.createContext({ localStorage })
+  const browser = vm.createContext({
+    localStorage,
+    URL,
+    location: { href },
+    document: { referrer }
+  })
   browser.window = vm.runInContext('globalThis', browser)
   vm.runInContext(script.props.dangerouslySetInnerHTML.__html, browser)
-  const [, , consent] = Array.from(browser.window.dataLayer[0])
+  return browser.window.dataLayer.map(command => Array.from(command))
+}
+
+const consentSentToGtag = localStorage => {
+  const [[, , consent]] = commandsSentToGtag({ localStorage })
   return consent.analytics_storage
+}
+
+const addressSentToGtag = page => {
+  const commands = commandsSentToGtag(page)
+  const index = commands.findIndex(
+    ([name, values]) => name === 'set' && 'page_location' in Object(values)
+  )
+  const firstConfig = commands.findIndex(([name]) => name === 'config')
+  expect(index).toBeLessThan(firstConfig)
+  return commands[index][1]
 }
 
 afterEach(() => vi.unstubAllGlobals())
@@ -53,5 +76,22 @@ describe('the consent the page starts with', () => {
 
   test('is granted before the visitor answers', () => {
     expect(consentSentToGtag(storage())).toBe('granted')
+  })
+})
+
+describe('the address the page starts with', () => {
+  test.each(['url', 'q'])('leaves out the link pasted in %s', key => {
+    const pasted = `${key}=${encodeURIComponent('https://a.com/?token=1')}`
+    const { page_location: location, page_referrer: referrer } =
+      addressSentToGtag({
+        href: `https://microlink.io/tools/sitemap?utm_source=news&${pasted}`,
+        referrer: `https://microlink.io/pdf?${pasted}&product=pdf`
+      })
+    expect(location).toBe('https://microlink.io/tools/sitemap?utm_source=news')
+    expect(referrer).toBe('https://microlink.io/pdf?product=pdf')
+  })
+
+  test('has no referrer on a direct visit', () => {
+    expect(addressSentToGtag({}).page_referrer).toBeUndefined()
   })
 })
