@@ -236,7 +236,7 @@ const CodeEditor = ({
           : { width: TERMINAL_WIDTH }
       )}
       blinkCursor={false}
-      compactAction={showBlinkCursor || (autoHeight && !props.ActionComponent)}
+      compactAction={!props.ActionComponent && (showBlinkCursor || autoHeight)}
       centerAction={showBlinkCursor}
       {...props}
     >
