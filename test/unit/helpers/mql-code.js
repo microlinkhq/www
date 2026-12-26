@@ -160,26 +160,10 @@ const data = await microlink.screenshot('https://github.com', {
 const microlink = createClient()`)
     })
 
-    test('produces an executable preamble with apiKey', () => {
-      expect(sdkPreamble('MICROLINK_API_KEY'))
-        .toBe(`import createClient from 'microlink.io'
+    test('reads the key from the environment', () => {
+      expect(sdkPreamble(true)).toBe(`import createClient from 'microlink.io'
 
-const microlink = createClient({ apiKey: "MICROLINK_API_KEY" })`)
-    })
-
-    test('serializes keys with quotes, backslashes and line breaks', () => {
-      expect(sdkPreamble("secret'key"))
-        .toBe(`import createClient from 'microlink.io'
-
-const microlink = createClient({ apiKey: "secret'key" })`)
-      expect(sdkPreamble('back\\slash'))
-        .toBe(`import createClient from 'microlink.io'
-
-const microlink = createClient({ apiKey: "back\\\\slash" })`)
-      expect(sdkPreamble('line\nbreak'))
-        .toBe(`import createClient from 'microlink.io'
-
-const microlink = createClient({ apiKey: "line\\nbreak" })`)
+const microlink = createClient({ apiKey: process.env.MICROLINK_API_KEY })`)
     })
   })
 
@@ -191,7 +175,7 @@ const microlink = createClient({ apiKey: "line\\nbreak" })`)
 
       expect(result.JavaScript).toBe(`import createClient from 'microlink.io'
 
-const microlink = createClient()
+const microlink = createClient({ apiKey: process.env.MICROLINK_API_KEY })
 
 const { value } = await microlink.function(
   'https://github.com',
@@ -206,7 +190,7 @@ const { value } = await microlink.function(
 
       expect(result.JavaScript).toBe(`import createClient from 'microlink.io'
 
-const microlink = createClient()
+const microlink = createClient({ apiKey: process.env.MICROLINK_API_KEY })
 
 const { value } = await microlink.function(
   'https://github.com',
@@ -222,7 +206,7 @@ const { value } = await microlink.function(
 
       expect(result.JavaScript).toBe(`import createClient from 'microlink.io'
 
-const microlink = createClient()
+const microlink = createClient({ apiKey: process.env.MICROLINK_API_KEY })
 
 const { value } = await microlink.function(
   'https://github.com',
@@ -235,7 +219,7 @@ const { value } = await microlink.function(
 
       expect(result.JavaScript).toBe(`import createClient from 'microlink.io'
 
-const microlink = createClient()
+const microlink = createClient({ apiKey: process.env.MICROLINK_API_KEY })
 
 const { value } = await microlink.function('https://github.com', () => 42)`)
     })
@@ -249,7 +233,7 @@ const { value } = await microlink.function('https://github.com', () => 42)`)
 
       expect(result.JavaScript).toBe(`import createClient from 'microlink.io'
 
-const microlink = createClient()
+const microlink = createClient({ apiKey: process.env.MICROLINK_API_KEY })
 
 const { profiling } = await microlink.function(
   'https://github.com',
@@ -266,7 +250,7 @@ const { profiling } = await microlink.function(
 
       expect(result.JavaScript).toBe(`import createClient from 'microlink.io'
 
-const microlink = createClient()
+const microlink = createClient({ apiKey: process.env.MICROLINK_API_KEY })
 
 const { value } = await microlink.function(
   'https://microlink.io',
@@ -287,7 +271,7 @@ const { value } = await microlink.function(
 
       expect(result.JavaScript).toBe(`import createClient from 'microlink.io'
 
-const microlink = createClient()
+const microlink = createClient({ apiKey: process.env.MICROLINK_API_KEY })
 
 const data = await microlink.screenshot('https://github.com', {
   function: '({ page }) => page.click("#btn")'
@@ -860,7 +844,7 @@ const data = await microlink.metadata('https://github.com', {
 
       expect(result.JavaScript).toBe(`import createClient from 'microlink.io'
 
-const microlink = createClient()
+const microlink = createClient({ apiKey: process.env.MICROLINK_API_KEY })
 
 const data = await microlink.screenshot('https://github.com', {
   headers: {
@@ -881,7 +865,7 @@ const data = await microlink.screenshot('https://github.com', {
 
       expect(result.JavaScript).toBe(`import createClient from 'microlink.io'
 
-const microlink = createClient()
+const microlink = createClient({ apiKey: process.env.MICROLINK_API_KEY })
 
 const { value } = await microlink.function(
   'https://github.com',
@@ -900,7 +884,8 @@ const { value } = await microlink.function(
         scripts: ['https://code.jquery.com/jquery-3.5.0.min.js']
       })
 
-      expect(result.cURL).toBe(`curl -G "https://api.microlink.io" \\
+      expect(result.cURL).toBe(`curl -G "https://pro.microlink.io" \\
+  -H "x-api-key: $MICROLINK_API_KEY" \\
   -d "url=https://github.com" \\
   -d "function=(%7B%20page%20%7D)%20%3D%3E%20page.evaluate(%22jQuery.fn.jquery%22)" \\
   -d "scripts.0=https://code.jquery.com/jquery-3.5.0.min.js"`)
@@ -944,78 +929,57 @@ const { value } = await microlink.function(
     })
   })
 
-  describe('apiKey special handling', () => {
-    const testApiKey = 'my-api-key-123'
+  describe('a request that uses an API key', () => {
+    const READS_KEY = {
+      cURL: '-H "x-api-key: $MICROLINK_API_KEY"',
+      JavaScript: 'createClient({ apiKey: process.env.MICROLINK_API_KEY })',
+      Python: '"x-api-key": os.environ["MICROLINK_API_KEY"]',
+      Ruby: "request['x-api-key'] = ENV['MICROLINK_API_KEY']",
+      PHP: '"x-api-key: " . getenv("MICROLINK_API_KEY")',
+      Golang: 'req.Header.Set("x-api-key", os.Getenv("MICROLINK_API_KEY"))'
+    }
+    const IMPORTS_ENVIRONMENT = { Python: 'import os\n', Golang: '    "os"\n' }
+    const LANGUAGES = Object.keys(READS_KEY)
 
-    test('should pass apiKey to createClient in the JavaScript snippet', () => {
-      const result = mqlCode(testUrl, { apiKey: testApiKey, screenshot: true })
-
-      expect(result.JavaScript).toBe(`import createClient from 'microlink.io'
-
-const microlink = createClient({ apiKey: "${testApiKey}" })
-
-const data = await microlink.screenshot('https://github.com')`)
+    test.each(LANGUAGES)('%s reads it from the environment', language => {
+      const snippet = mqlCode(testUrl, { network: 'https://github.com/*' })[
+        language
+      ]
+      expect(snippet).toContain(READS_KEY[language])
+      expect(snippet).toContain(IMPORTS_ENVIRONMENT[language] ?? '')
+      if (language !== 'JavaScript') {
+        expect(snippet).toContain('https://pro.microlink.io')
+        expect(snippet).not.toContain('https://api.microlink.io')
+      }
     })
 
-    test('should handle apiKey in CLI as flag', () => {
-      const result = mqlCode(testUrl, { apiKey: testApiKey, screenshot: true })
-
-      expect(result.CLI).toBe(
-        `microlink screenshot https://github.com --api-key ${testApiKey}`
-      )
+    test.each(LANGUAGES)('%s leaves it out when none is needed', language => {
+      const snippet = mqlCode(testUrl, { screenshot: true })[language]
+      expect(snippet).not.toContain('MICROLINK_API_KEY')
+      expect(snippet).not.toContain('pro.microlink.io')
+      expect(snippet).not.toMatch(/import os|"os"/)
     })
 
-    test('passes a boolean api key as the word true', () => {
-      expect(mqlCode(testUrl, { apiKey: true }).CLI).toBe(
-        'microlink https://github.com --api-key true'
-      )
-    })
-
-    test('keeps a numeric api key', () => {
-      expect(mqlCode(testUrl, { apiKey: '007' }).CLI).toBe(
-        'microlink https://github.com --api-key 007'
-      )
-    })
-
-    test('should handle apiKey in cURL as header', () => {
-      const result = mqlCode(testUrl, { apiKey: testApiKey, screenshot: true })
-
-      expect(result.cURL).toBe(`curl -G "https://pro.microlink.io" \\
-  -H "x-api-key: ${testApiKey}" \\
+    test('never prints the key it was given', () => {
+      const snippets = mqlCode(testUrl, {
+        apiKey: 'my-api-key-123',
+        screenshot: true
+      })
+      for (const snippet of Object.values(snippets)) {
+        expect(snippet).not.toContain('my-api-key-123')
+        expect(snippet).not.toMatch(/apiKey=|api-key=/)
+      }
+      expect(snippets.JavaScript).toContain(READS_KEY.JavaScript)
+      expect(snippets.cURL).toBe(`curl -G "https://pro.microlink.io" \\
+  -H "x-api-key: $MICROLINK_API_KEY" \\
   -d "url=https://github.com" \\
   -d "screenshot=true"`)
     })
 
-    test('should handle apiKey in Python with header', () => {
-      const result = mqlCode(testUrl, { apiKey: testApiKey })
-
-      expect(result.Python).toContain('x-api-key')
-      expect(result.Python).toContain(testApiKey)
-    })
-
-    test('should handle apiKey in Ruby with header', () => {
-      const result = mqlCode(testUrl, { apiKey: testApiKey })
-
-      expect(result.Ruby).toContain('x-api-key')
-      expect(result.Ruby).toContain(testApiKey)
-      expect(result.Ruby).toContain("request['x-api-key'] = ")
-    })
-
-    test('should handle apiKey in PHP with header', () => {
-      const result = mqlCode(testUrl, { apiKey: testApiKey })
-
-      expect(result.PHP).toContain('x-api-key')
-      expect(result.PHP).toContain(testApiKey)
-      expect(result.PHP).toContain('CURLOPT_HTTPHEADER')
-    })
-
-    test('should not include apiKey in query parameters for non-JavaScript languages', () => {
-      const result = mqlCode(testUrl, { apiKey: testApiKey, screenshot: true })
-
-      expect(result.cURL).not.toContain('-d "apiKey=')
-      expect(result.cURL).not.toContain('-d "api-key=')
-
-      expect(result.cURL).toContain('-H "x-api-key:')
+    test('the CLI reads the same variable, so it takes no flag', () => {
+      expect(
+        mqlCode(testUrl, { apiKey: 'my-api-key-123', screenshot: true }).CLI
+      ).toBe('microlink screenshot https://github.com')
     })
   })
 
@@ -1029,7 +993,7 @@ const data = await microlink.screenshot('https://github.com')`)
       expect(result.Python).toContain('querystring = {')
       expect(result.Python).toContain('import requests')
       expect(result.Python).toContain(
-        'response = requests.get(url, params=querystring)'
+        'response = requests.get(url, params=querystring, headers=headers)'
       )
       expect(result.Python).toContain('print(response.json())')
       expect(result.Python).toContain(
@@ -1103,7 +1067,7 @@ const data = await microlink.screenshot('https://github.com')`)
       )
       expect(result.Golang).toContain('q.Set("function", fn)')
       expect(result.Golang).toContain('q.Set("url",')
-      expect(result.Golang).toContain('baseURL := "https://api.microlink.io"')
+      expect(result.Golang).toContain('baseURL := "https://pro.microlink.io"')
     })
 
     test('should generate Golang code with individual query parameters instead of encoded URL', () => {

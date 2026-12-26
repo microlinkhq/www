@@ -4,6 +4,7 @@ import { theme } from 'theme'
 import { useCodeLanguage } from 'components/hook/use-code-language'
 import React, { useState, useCallback, useId, useMemo } from 'react'
 import { mqlCode } from 'helpers/mql-code'
+import { usesApiKey } from 'helpers/needs-api-key'
 
 import Terminal, { TERMINAL_WIDTH } from 'components/elements/Terminal/Terminal'
 
@@ -107,7 +108,7 @@ function MultiCodeEditorInteractive ({
     [activeView, isExpanded]
   )
 
-  const opensInBrowser = !mqlOpts.apiKey
+  const opensInBrowser = !usesApiKey(mqlOpts)
 
   const handleOpenInBrowser = useCallback(() => {
     const apiUrl = `https://api.microlink.io?${getApiQuery({ url, mqlOpts })}`

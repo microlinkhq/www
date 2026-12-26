@@ -161,7 +161,7 @@ To authenticate, pass your API key as `x-api-key`:
   apiKey: 'YOUR_API_TOKEN'
 }} />
 
-<Figcaption>You can enter your API key in any interactive example by clicking the key icon in the terminal toolbar.</Figcaption>
+<Figcaption>Sign in to Microlink, and every interactive example runs on your own API key.</Figcaption>
 
 See <Link href='/docs/api/basics/authentication' children='authentication' /> and <Link href='/docs/api/basics/rate-limit' children='rate limit' /> for the full details.
 

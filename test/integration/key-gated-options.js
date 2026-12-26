@@ -1,17 +1,23 @@
 import { describe, expect, test } from 'vitest'
 
+import { mqlCode } from '../../src/helpers/mql-code'
 import {
-  CARRIES_KEY,
   DOCS,
   codeFences,
   firstLine,
-  keylessExamples,
   mqlObjects,
   optionKey,
   read
 } from '../utils/mql-examples'
 
 const KEY_GATED_OPTIONS = ['scripts', 'modules', 'evaluate', 'network']
+
+const GATED_REQUESTS = {
+  scripts: { scripts: 'https://example.com/a.js' },
+  modules: { modules: 'https://example.com/a.mjs' },
+  evaluate: { data: { title: { evaluate: 'document.title' } } },
+  network: { network: 'https://example.com/*' }
+}
 
 const CREATES_CLIENT = /\bcreateClient\(/
 
@@ -45,8 +51,17 @@ const keylessClientSnippets = option =>
   )
 
 describe.each(KEY_GATED_OPTIONS)('%s needs an API key', option => {
-  test('every example object carries an apiKey', () => {
-    expect(keylessExamples(option)).toEqual([])
+  test('every generated snippet reads it from the environment', () => {
+    const { CLI, ...snippets } = mqlCode(
+      'https://example.com',
+      GATED_REQUESTS[option]
+    )
+    for (const [language, snippet] of Object.entries(snippets)) {
+      expect([language, snippet]).toEqual([
+        language,
+        expect.stringContaining('MICROLINK_API_KEY')
+      ])
+    }
   })
 
   test('no client snippet sends it without an apiKey', () => {
@@ -121,11 +136,5 @@ describe('the scanner', () => {
     const keyless = " scripts: 'y' "
     const text = `const A = {${keyed}}\nconst A =\n{${keyless}}\n<X mqlCode={A} />`
     expect(mqlObjects(text)).toEqual([keyed, keyless])
-  })
-
-  test('reads a key from apiKey or pro', () => {
-    expect(CARRIES_KEY.test("url: 'u', apiKey: 'k'")).toBe(true)
-    expect(CARRIES_KEY.test("url: 'u', pro: true")).toBe(true)
-    expect(CARRIES_KEY.test("url: 'u'")).toBe(false)
   })
 })

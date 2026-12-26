@@ -10,6 +10,7 @@ import { colors, fontSizes, fontWeights, theme, transition } from 'theme'
 import InteractiveCodeEditor from './interactive-code-editor'
 import { contentTypeOf } from './hooks'
 import { Content, fontStyles } from './content'
+import { SignInPrompt } from './sign-in-prompt'
 import { viewPanelProps } from './view-navigation'
 
 const ViewPanel = ({ viewsId, view, ...props }) => (
@@ -54,6 +55,10 @@ const ContentArea = React.memo(
       setImageUrl(url)
       return () => URL.revokeObjectURL(url)
     }, [responseData])
+
+    if (responseData?.signInRequired && activeView !== 'code') {
+      return <SignInPrompt {...viewPanelProps(viewsId, activeView)} />
+    }
 
     return (
       <Choose>

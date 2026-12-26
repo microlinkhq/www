@@ -119,7 +119,7 @@ To authenticate, pass your API key as the `x-api-key` header:
 
 <MultiCodeEditorInteractive height={200} mqlCode={{ url: 'https://github.com/microlinkhq', screenshot: true, meta: false, apiKey: 'YOUR_API_TOKEN' }} />
 
-<Figcaption>You can enter your API key in any interactive example by clicking the key icon in the terminal toolbar.</Figcaption>
+<Figcaption>Sign in to Microlink, and every interactive example runs on your own API key.</Figcaption>
 
 Throughout this guide, <ProBadge /> marks the features that need an API key, the free one included.
 

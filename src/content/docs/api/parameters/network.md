@@ -103,7 +103,7 @@ In a raw URL, repeat the parameter:
 
 ```bash
 curl -G https://pro.microlink.io \
-  -H 'x-api-key: YOUR_API_TOKEN' \
+  -H "x-api-key: $MICROLINK_API_KEY" \
   -d url=https://crates.io/crates/serde \
   -d 'network=https://crates.io/api/v1/crates/serde/*' \
   -d 'network=https://docs.rs/crate/*' \
@@ -151,7 +151,7 @@ To send a cookie, use the `x-api-header-cookie` request header with a [cacheKey]
 
 ```bash
 curl -G https://pro.microlink.io \
-  -H 'x-api-key: YOUR_API_TOKEN' \
+  -H "x-api-key: $MICROLINK_API_KEY" \
   -H 'x-api-header-cookie: session=YOUR_SESSION_COOKIE' \
   -d url=https://quotes.toscrape.com/scroll \
   -d 'network=https://quotes.toscrape.com/api/*' \

@@ -1,11 +1,22 @@
 import { useCallback, useLayoutEffect, useRef } from 'react'
 import microlink from 'helpers/microlink'
+import { needsApiKey } from 'helpers/needs-api-key'
+import { isSignedIn } from 'helpers/session-request'
 import { toRawResponse } from './raw-response'
 
 export const withoutSnippetKey = options =>
   Object.fromEntries(
     Object.entries(options).filter(([key]) => key !== 'apiKey')
   )
+
+export const SIGN_IN_REQUIRED = {
+  status: 'rejected',
+  signInRequired: true,
+  headers: {},
+  body: new Uint8Array()
+}
+
+const NEEDS_KEY_FOR_SITE = 'EPROXYNEEDED'
 
 export const useExecuteRequest = ({
   url,
@@ -21,15 +32,23 @@ export const useExecuteRequest = ({
   }, [requestKey])
 
   return useCallback(async () => {
+    const options = withoutSnippetKey(mqlOpts)
+    if (needsApiKey(options) && !isSignedIn()) {
+      setResponseData(SIGN_IN_REQUIRED)
+      return true
+    }
     const startedKey = requestKey
     setIsLoading(true)
     let applied = false
     try {
       const result = await (async () => {
         try {
-          const raw = await microlink.request(url, withoutSnippetKey(mqlOpts))
+          const raw = await microlink.request(url, options)
           return { status: 'fulfilled', ...toRawResponse(raw) }
         } catch (error) {
+          if (error.code === NEEDS_KEY_FOR_SITE && !isSignedIn()) {
+            return SIGN_IN_REQUIRED
+          }
           const {
             headers,
             name,

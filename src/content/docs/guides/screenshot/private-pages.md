@@ -36,7 +36,7 @@ curl -G https://pro.microlink.io \
   -d screenshot=true \
   -d meta=false \
   -d cacheKey=YOUR_RANDOM_VALUE \
-  -H 'x-api-key: YOUR_API_TOKEN' \
+  -H "x-api-key: $MICROLINK_API_KEY" \
   -H 'x-api-header-cookie: session=abc123'
 ```
 

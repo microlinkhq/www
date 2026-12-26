@@ -18,7 +18,7 @@ const data = await microlink.screenshot('https://example.com')`)
     const query = buildSdkQuery(URL, { apiKey: 'secret-key', screenshot: true })
     expect(query).toBe(`import createClient from 'microlink.io'
 
-const microlink = createClient({ apiKey: "MICROLINK_API_KEY" })
+const microlink = createClient({ apiKey: process.env.MICROLINK_API_KEY })
 
 const data = await microlink.screenshot('https://example.com')`)
     expect(query).not.toContain('secret-key')

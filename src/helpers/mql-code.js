@@ -1,8 +1,12 @@
+import { usesApiKey } from './needs-api-key'
+
+const API_KEY_VARIABLE = 'MICROLINK_API_KEY'
+
 const MICROLINK_FREE_API_URL = 'https://api.microlink.io'
 const MICROLINK_PRO_API_URL = 'https://pro.microlink.io'
 
-const getApiUrl = apiKey =>
-  apiKey ? MICROLINK_PRO_API_URL : MICROLINK_FREE_API_URL
+const getApiUrl = keyed =>
+  keyed ? MICROLINK_PRO_API_URL : MICROLINK_FREE_API_URL
 
 export const mqlCode = (url, options = {}) => {
   if (!url || typeof url !== 'string') {
@@ -15,7 +19,7 @@ export const mqlCode = (url, options = {}) => {
   const cliCommand = generateCliCommand(url, publicOptions)
   const { apiKey, ...query } = publicOptions
   const params = { url, ...flattenObject(query) }
-  const request = { apiKey, params }
+  const request = { keyed: usesApiKey(publicOptions), params }
 
   const codeSnippets = {
     ...(cliCommand && { CLI: cliCommand }),
@@ -30,10 +34,10 @@ export const mqlCode = (url, options = {}) => {
   return codeSnippets
 }
 
-export const sdkPreamble = apiKey => `import createClient from 'microlink.io'
+export const sdkPreamble = keyed => `import createClient from 'microlink.io'
 
 const microlink = createClient(${
-  apiKey ? `{ apiKey: ${JSON.stringify(apiKey)} }` : ''
+  keyed ? `{ apiKey: process.env.${API_KEY_VARIABLE} }` : ''
 })`
 
 const CONTENT_OPTIONS = ['selector', 'selectorAll', 'type']
@@ -432,7 +436,7 @@ export const sdkCall = (url, options = {}) =>
     .join('\n\n')
 
 const generateJavaScriptCode = (url, options = {}) =>
-  `${sdkPreamble(options.apiKey)}\n\n${sdkCall(url, options)}`
+  `${sdkPreamble(usesApiKey(options))}\n\n${sdkCall(url, options)}`
 
 const NEEDS_JSON_ESCAPE = /[\\\n\r]/
 
@@ -475,7 +479,7 @@ const formatJavaScriptObject = (obj, indent = 0) => {
   return String(obj)
 }
 
-const generatePythonCode = ({ apiKey, params }) => {
+const generatePythonCode = ({ keyed, params }) => {
   const querystringEntries = Object.entries(params)
     .map(([key, value]) => {
       const formattedValue = toPythonString(value)
@@ -483,19 +487,19 @@ const generatePythonCode = ({ apiKey, params }) => {
     })
     .join(',\n')
 
-  let pythonCode = `import requests
+  let pythonCode = `${keyed ? 'import os\n' : ''}import requests
 
-url = "${getApiUrl(apiKey)}/"
+url = "${getApiUrl(keyed)}/"
 
 querystring = {
 ${querystringEntries}
 }`
 
-  if (apiKey) {
+  if (keyed) {
     pythonCode += `
 
 headers = {
-    "x-api-key": "${apiKey}"
+    "x-api-key": os.environ["${API_KEY_VARIABLE}"]
 }
 
 response = requests.get(url, params=querystring, headers=headers)`
@@ -512,7 +516,7 @@ print(response.${pythonResponseBody(params.embed)})`
   return pythonCode
 }
 
-const generateRubyCode = ({ apiKey, params }) => {
+const generateRubyCode = ({ keyed, params }) => {
   const paramsEntries = Object.entries(params)
     .map(([key, value]) => {
       const name = IDENTIFIER.test(key) ? key : toRubyString(key)
@@ -523,7 +527,7 @@ const generateRubyCode = ({ apiKey, params }) => {
   let rubyCode = `require 'uri'
 require 'net/http'
 
-base_url = "${getApiUrl(apiKey)}/"
+base_url = "${getApiUrl(keyed)}/"
 
 params = {
 ${paramsEntries}
@@ -537,9 +541,9 @@ http.use_ssl = true
 
 request = Net::HTTP::Get.new(uri)`
 
-  if (apiKey) {
+  if (keyed) {
     rubyCode += `
-request['x-api-key'] = "${apiKey}"`
+request['x-api-key'] = ENV['${API_KEY_VARIABLE}']`
   }
 
   rubyCode += `
@@ -550,7 +554,7 @@ puts response.body`
   return rubyCode
 }
 
-const generatePhpCode = ({ apiKey, params }) => {
+const generatePhpCode = ({ keyed, params }) => {
   const paramsEntries = Object.entries(params)
     .map(([key, value]) => {
       return `    ${toQuotedString(key)} => ${toQuotedString(value)}`
@@ -559,7 +563,7 @@ const generatePhpCode = ({ apiKey, params }) => {
 
   let phpCode = `<?php
 
-$baseUrl = "${getApiUrl(apiKey)}/";
+$baseUrl = "${getApiUrl(keyed)}/";
 
 $params = [
 ${paramsEntries}
@@ -579,10 +583,10 @@ curl_setopt_array($curl, [
     CURLOPT_HTTP_VERSION => CURL_HTTP_VERSION_1_1,
     CURLOPT_CUSTOMREQUEST => "GET"`
 
-  if (apiKey) {
+  if (keyed) {
     phpCode += `,
     CURLOPT_HTTPHEADER => [
-        "x-api-key: ${apiKey}"
+        "x-api-key: " . getenv("${API_KEY_VARIABLE}")
     ]`
   }
 
@@ -603,7 +607,7 @@ if ($err) {
   return phpCode
 }
 
-const generateGolangCode = ({ apiKey, params }) => {
+const generateGolangCode = ({ keyed, params }) => {
   const variables = []
   const paramLines = Object.entries(params).map(([key, value]) => {
     const goString = toGoString(value)
@@ -617,8 +621,8 @@ const generateGolangCode = ({ apiKey, params }) => {
 
   const variableSection =
     variables.length > 0 ? `\n${variables.join('\n')}\n` : ''
-  const apiKeyHeader = apiKey
-    ? `\n\n    req.Header.Set("x-api-key", "${apiKey}")`
+  const apiKeyHeader = keyed
+    ? `\n\n    req.Header.Set("x-api-key", os.Getenv("${API_KEY_VARIABLE}"))`
     : ''
 
   return `package main
@@ -627,11 +631,11 @@ import (
     "fmt"
     "net/http"
     "net/url"
-    "io"
+    "io"${keyed ? '\n    "os"' : ''}
 )
 
 func main() {
-    baseURL := "${getApiUrl(apiKey)}"
+    baseURL := "${getApiUrl(keyed)}"
 
     u, err := url.Parse(baseURL)
     if err != nil {
@@ -895,19 +899,18 @@ const generateCliCommand = (url, { apiKey, ...options }) => {
     method,
     url,
     ...(data ? toCliFlag(['data', JSON.stringify(data)]) : []),
-    ...entries.flatMap(toCliFlag),
-    ...(apiKey ? toCliFlag(['api-key', apiKey]) : [])
+    ...entries.flatMap(toCliFlag)
   ].filter(Boolean)
   if (args.some(arg => arg.includes('\0'))) return
 
   return ['microlink', ...args.map(toShellArgument)].join(' ')
 }
 
-const generateCurlCommand = ({ apiKey, params }) => {
-  const parts = [`curl -G "${getApiUrl(apiKey)}"`]
+const generateCurlCommand = ({ keyed, params }) => {
+  const parts = [`curl -G "${getApiUrl(keyed)}"`]
 
-  if (apiKey) {
-    parts.push(`  -H "x-api-key: ${apiKey}"`)
+  if (keyed) {
+    parts.push(`  -H "x-api-key: $${API_KEY_VARIABLE}"`)
   }
 
   Object.entries(params).forEach(([key, value]) => {
