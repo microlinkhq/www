@@ -46,9 +46,11 @@ const data = await microlink.metadata('https://github.com')`)
 
 const microlink = createClient()
 
-const data = await microlink.screenshot('https://github.com', {
-  type: "jpeg",
-  quality: 100,
+const data = await microlink.metadata('https://github.com', {
+  screenshot: {
+    type: "jpeg",
+    quality: 100
+  },
   fullPage: true
 })`)
   })

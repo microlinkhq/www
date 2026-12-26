@@ -122,7 +122,12 @@ describe('the microlink.io CLI sends what the CLI example shows', () => {
     const clashing = { ...options, [flag]: 'a b' }
     expect(
       await sentBy(toShellArguments(mqlCode('https://a.com', clashing).CLI))
-    ).toEqual(expectedParams('https://a.com', clashing))
+    ).toEqual(
+      expectedParams('https://a.com', {
+        ...clashing,
+        ...(option === 'data' && { meta: false })
+      })
+    )
   })
 
   test.each([
