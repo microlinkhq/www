@@ -9,7 +9,10 @@ vi.mock(
   '../../../../../src/components/elements/CountryPicker/CountryList',
   () => ({
     get CountryList () {
-      if (globalThis.__isOffline) throw new Error('offline')
+      if (globalThis.__isOffline) {
+        globalThis.__failedLoad()
+        throw new Error('offline')
+      }
       return ({ isOpen }) => <p>{isOpen ? 'the list' : 'loaded'}</p>
     }
   })
@@ -20,6 +23,7 @@ let container
 
 beforeEach(async () => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)
+  vi.stubGlobal('__failedLoad', vi.fn())
   container = document.body.appendChild(document.createElement('div'))
   root = createRoot(container)
   await act(async () =>
@@ -72,7 +76,8 @@ test.each(Object.keys(reachFor))(
     globalThis.__isOffline = true
     act(() => reachFor[way]())
     expect(trigger().getAttribute('aria-busy')).toBe('false')
-    await act(async () => new Promise(resolve => setTimeout(resolve, 20)))
+    await settled(() => expect(globalThis.__failedLoad).toHaveBeenCalled())
+    await act(async () => {})
     expect(alert()).toBeUndefined()
     globalThis.__isOffline = false
     act(() => trigger().blur())
