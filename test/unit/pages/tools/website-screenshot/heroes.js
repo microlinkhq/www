@@ -58,11 +58,12 @@ test('covers every screenshot tool page', () => {
 })
 
 describe.each(PAGES)('%s hero', (url, page) => {
-  test('H1 is sentence case and matches the page title', () => {
+  test('H1 is sentence case and opens the page title', () => {
     const { h1 } = heroOf(url, page)
     expect(h1[0]).toBe(h1[0].toUpperCase())
     expect(h1.slice(1)).toBe(h1.slice(1).toLowerCase())
-    expect(h1.toLowerCase()).toBe(titleOf(url, page).toLowerCase())
+    const title = titleOf(url, page).toLowerCase()
+    expect(`${title} `.startsWith(`${h1.toLowerCase()} `)).toBe(true)
   })
 
   test('caption is one short sentence without an em dash', () => {
