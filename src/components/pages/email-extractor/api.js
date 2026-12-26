@@ -17,8 +17,8 @@ export const ContactsApi = ({ request }) => {
       caption={
         <>
           A link takes one call to the{' '}
-          <Link href='/features/scraping'>web scraping API</Link>. Two rules
-          read the page, and the answer has both lists as JSON.
+          <Link href='/scraping'>web scraping API</Link>. Two rules read the
+          page, and the answer has both lists as JSON.
         </>
       }
       mqlCode={{ url: pageUrl, ...contactsQuery(countries) }}
