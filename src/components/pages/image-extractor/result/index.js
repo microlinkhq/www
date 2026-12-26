@@ -12,6 +12,10 @@ import { hostnameOf } from 'helpers/extract-domain'
 import { trackEvent } from 'helpers/gtag'
 import { archiveName } from 'helpers/image-extractor'
 import { countImages } from '../shared'
+import {
+  CARD_MARGIN_ON_TABLET,
+  SIDE_PADDING_BELOW_DESKTOP
+} from '../side-margin'
 import { DownloadNotice } from './download-notice'
 import { ImageCard } from './image-card'
 import { useImageDownloads } from './use-image-downloads'
@@ -27,7 +31,13 @@ const allUrls = images => new Set(images.map(({ url }) => url))
 
 const NoImages = ({ pageUrl }) => (
   <ToolSurface
-    css={theme({ mt: 4, px: [3, 4], py: [4, 5], textAlign: 'center' })}
+    css={theme({
+      mt: 4,
+      mx: CARD_MARGIN_ON_TABLET,
+      px: [3, 4],
+      py: [4, 5],
+      textAlign: 'center'
+    })}
   >
     <Text css={theme({ fontWeight: 'bold' })}>
       No images found on this page
@@ -97,7 +107,7 @@ const ImageGrid = ({ images, pageUrl }) => {
           justifyContent: 'space-between',
           flexWrap: 'wrap',
           gap: 3,
-          px: [3, 3, 3, 0]
+          px: SIDE_PADDING_BELOW_DESKTOP
         })}
       >
         <Box css={theme({ minWidth: 0 })}>
@@ -152,7 +162,7 @@ const ImageGrid = ({ images, pageUrl }) => {
           m: 0,
           mt: 3,
           p: 0,
-          px: [3, 3, 3, 0]
+          px: SIDE_PADDING_BELOW_DESKTOP
         })}
       >
         {images.map(image => (
