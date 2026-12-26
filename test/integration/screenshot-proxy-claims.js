@@ -34,9 +34,11 @@ const AUTOMATIC_PROXY_CLAIMS = [
 ]
 
 const NO_HELP_WITH_BOT_WALLS = [
-  /\b(?:screenshots?|captures?|pdfs?)\b[^.]{0,60}\bonly\b[^.]{0,30}\bwhen you (?:set|ask)\b/i,
+  /\b(?:screenshots?|captures?|pdfs?)\b[^.]{0,60}\bonly\b[^.]{0,30}\bwhen (?:you|the caller) (?:sets?|asks?)\b/i,
   /\bto use a proxy for screenshots and pdfs\b/i,
-  /\b(?:for )?screenshots(?: and pdfs)?[,:] set proxy\.(?:location|url)\b/i
+  /\bscreenshots(?: and pdfs)?[,:] set proxy\b/i,
+  /\bdoes not go through a proxy on its own\b/i,
+  /\bnot for screenshots or pdfs\b/i
 ]
 
 const RENDERED_TEXT = [
@@ -71,17 +73,12 @@ const deniesBotWallHelp = source => {
 const readSources = paths =>
   execFileSync('git', ['ls-files', '-z', '--', ...paths], { encoding: 'utf8' })
     .split('\0')
-    .filter(file => /\.(?:js|md|mdx)$/.test(file))
+    .filter(file => /\.(?:js|md)$/.test(file))
     .map(file => ({ file, source: fs.readFileSync(file, 'utf8') }))
 
 const SCREENSHOT_SOURCES = readSources(SCREENSHOT_PAGE_PATHS)
 
-const COPY_SOURCES = readSources([
-  'src/components/',
-  'src/content/docs/',
-  'src/helpers/',
-  'src/pages/'
-])
+const COPY_SOURCES = readSources(['src/', '.cursor/skills/'])
 
 test('the scan reaches every screenshot alternative page', () => {
   for (const slug of SCREENSHOT_ALTERNATIVES) {
@@ -92,6 +89,14 @@ test('the scan reaches every screenshot alternative page', () => {
       slug
     ).toBe(true)
   }
+})
+
+test.each([
+  'src/components/pages/proxy/shared.js',
+  'src/content/docs/guides/common/proxy.md',
+  '.cursor/skills/alternative-landing/references/microlink-features.md'
+])('the bot wall scan reaches %s', path => {
+  expect(COPY_SOURCES.map(({ file }) => file)).toContain(path)
 })
 
 test('no screenshot page claims a proxy that turns on by itself', () => {
@@ -162,7 +167,12 @@ describe('the bot wall check', () => {
     'Screenshots and PDFs only use a proxy when you set one.',
     'To use a proxy for screenshots and PDFs, set proxy.location or proxy.url.',
     "'Screenshots and PDFs: set proxy.location or proxy.url'",
-    "for screenshots, set{' '} <Link href='/docs'>proxy.location</Link>"
+    "for screenshots, set{' '} <Link href='/docs'>proxy.location</Link>",
+    "For screenshots and PDFs, set{' '} <Link href='/docs'>proxy</Link> to a country.",
+    'Screenshots and PDFs use a proxy only when the caller sets one.',
+    'A Microlink screenshot does not go through a proxy on its own either.',
+    'On by default for HTML fetches (not for screenshots or PDFs).',
+    'A PDF uses a proxy only when you ask.'
   ])('catches: %s', copy => {
     expect(deniesBotWallHelp(copy)).toBeTruthy()
   })

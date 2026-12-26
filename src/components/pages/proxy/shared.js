@@ -24,9 +24,10 @@ export const OVERVIEW = {
       When Microlink detects an antibot block on a page’s HTML, a request with
       an API key can retry through proxy tiers up to residential IPs. Without a
       key, it fails with <code>EPROXYNEEDED</code>. This covers metadata,
-      markdown, text, HTML and extraction. For screenshots and PDFs, set{' '}
+      markdown, text, HTML and extraction. With a key, a screenshot or PDF
+      blocked by a bot wall is redrawn from that HTML. Set{' '}
       <Link href='/docs/api/parameters/proxy'>proxy</Link> to a country or your
-      own server.
+      own server to route the whole capture.
     </>
   ),
   bullets: [

@@ -245,7 +245,7 @@ exports[`alternative page structured data > cloudflare 1`] = `
         "name": "Why doesn’t Cloudflare’s screenshot endpoint include a proxy for blocked pages?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Cloudflare is the world’s largest bot-protection vendor. The walls that block screenshot requests are often Cloudflare’s own product. Its Browser Run docs are explicit that the configurable user agent does not bypass bot protection. A Microlink screenshot does not go through a proxy on its own either. Set proxy.location and the capture goes through a proxy in one of 181 countries, or set proxy.url for your own server. Both work on every API key, free included."
+          "text": "Cloudflare is the world’s largest bot-protection vendor. The walls that block screenshot requests are often Cloudflare’s own product. Its Browser Run docs are explicit that the configurable user agent does not bypass bot protection. With any API key, free included, a Microlink screenshot blocked by a bot wall is redrawn from the page HTML fetched through proxy tiers. To route the whole capture, set proxy.location for a proxy in one of 181 countries, or proxy.url for your own server. Both work on every API key, free included."
         }
       },
       {

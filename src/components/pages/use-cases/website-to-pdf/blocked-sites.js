@@ -35,16 +35,14 @@ export const CONTENT = {
         note: 'No proxy option: the API key is enough. The response is the hosted PDF with its url and size, printed from the real page; retry: 3 absorbs intermittent challenges.'
       },
       {
-        label: '2 · Record the route with the file',
-        sdk: `const mode = microlink.last.response.headers.get('x-fetch-mode')
-
-const record = {
-  source: 'https://news.example.com/2026/report',
-  pdf: url,
-  viaProxy: mode.endsWith('-proxy'),
-  savedAt: new Date().toISOString()
+        label: '2 · Handle a page that stays blocked',
+        sdk: `try {
+  await microlink.pdf('https://news.example.com/2026/report')
+} catch (error) {
+  if (error.code !== 'EPROXYNEEDED') throw error
+  console.error(error.description)
 }`,
-        note: 'x-fetch-mode ends in -proxy, for example prerender-proxy, when the page was reached through the proxy. Storing it with the file tells you later which archived PDFs came from protected sites.'
+        note: 'Some sites stay blocked. The request then fails with EPROXYNEEDED instead of returning a PDF of the challenge, so keep that URL out of the archive and try it again later.'
       },
       {
         label: '3 · The same request in any language',
@@ -57,7 +55,7 @@ const record = {
           },
           pro: true
         },
-        note: 'The pro.microlink.io endpoint with your x-api-key header prints through the proxy when the site requires it. Keep the call server-side: an API key never belongs in a public PDF link.'
+        note: 'The pro.microlink.io endpoint with your x-api-key header prints the page the proxy reached when the site blocks the capture. Keep the call server-side: an API key never belongs in a public PDF link.'
       }
     ],
     params: [
@@ -158,9 +156,9 @@ const record = {
           'Call the PDF method with format, margin and a retry of 3 using your API key. No proxy option is needed; the page is reached through the proxy when it is protected.'
       },
       {
-        title: 'Record the route with the file',
+        title: 'Handle a page that stays blocked',
         description:
-          'Read the x-fetch-mode header of the last response and store whether it ends in -proxy next to the PDF URL and the source.'
+          'Catch EPROXYNEEDED, the error for a page the proxy tiers cannot get past, and keep that URL out of the archive.'
       },
       {
         title: 'Call the same request as a URL',
