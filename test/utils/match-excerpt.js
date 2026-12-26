@@ -1,6 +1,5 @@
 const ELLIPSIS = '…'
 const REMAINING_ITEMS = /^… (\d+) more$/
-const CHANGES_ON_EVERY_REQUEST = ['date']
 
 const matchesText = (actual, excerpt) =>
   excerpt.endsWith(ELLIPSIS)
@@ -19,12 +18,15 @@ const matchesList = (actual, excerpt) => {
   )
 }
 
+const matchesHeaders = (actual, { date, ...stableHeaders }) =>
+  (date === undefined || actual?.date !== undefined) &&
+  matchesObject(actual, stableHeaders)
+
 const matchesObject = (actual, excerpt) =>
-  Object.entries(excerpt).every(([key, value]) =>
-    CHANGES_ON_EVERY_REQUEST.includes(key)
-      ? actual?.[key] !== undefined
-      : matchesExcerpt(actual?.[key], value)
-  )
+  Object.entries(excerpt).every(([key, value]) => {
+    const matches = key === 'headers' ? matchesHeaders : matchesExcerpt
+    return matches(actual?.[key], value)
+  })
 
 export const matchesExcerpt = (actual, excerpt) => {
   if (typeof excerpt === 'string') return matchesText(actual, excerpt)

@@ -20,10 +20,10 @@ describe.skipIf(!API_KEY)('requests on the Firecrawl page', () => {
   test.concurrent.each(TESTED_REQUESTS)(
     '$id returns what the page shows',
     async ({ request, response }) => {
-      const payload = await run(request)
+      const { data, code, message } = await run(request)
       expect(
-        matchesExcerpt(payload.data, response),
-        JSON.stringify(payload).slice(0, 2000)
+        matchesExcerpt(data, response),
+        code ? `${code}: ${message}` : 'the response differs from the page'
       ).toBe(true)
     },
     TEST_TIMEOUT

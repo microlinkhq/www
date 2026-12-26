@@ -6,7 +6,16 @@ test.each([
   ['a cut text', 'one two', 'one…'],
   ['a cut list', ['a', 'b', 'c'], ['a', '… 2 more']],
   ['an object with fields left out', { a: 1, b: 2 }, { a: 1 }],
-  ['a header that changes on every request', { date: 'Sun' }, { date: 'Sat' }],
+  [
+    'a date header, which changes on every request',
+    { headers: { date: 'Sun' } },
+    { headers: { date: 'Sat' } }
+  ],
+  [
+    'headers with the date left out',
+    { headers: { a: 1, date: 'Sun' } },
+    { headers: { a: 1 } }
+  ],
   ['a null value', { a: null }, { a: null }]
 ])('accepts %s', (_, actual, excerpt) => {
   expect(matchesExcerpt(actual, excerpt)).toBe(true)
@@ -20,8 +29,10 @@ test.each([
   ['a missing list', undefined, ['a']],
   ['a list with another item', ['b'], ['a']],
   ['a missing field', {}, { a: 1 }],
-  ['a missing header', {}, { date: 'Sat' }],
-  ['missing headers', undefined, { date: 'Sat' }],
+  ['a date outside the headers', { date: 'Sun' }, { date: 'Sat' }],
+  ['a missing date header', { headers: {} }, { headers: { date: 'Sat' } }],
+  ['missing headers', {}, { headers: { date: 'Sat' } }],
+  ['another header', { headers: { a: 1 } }, { headers: { a: 2 } }],
   ['a missing object', null, { a: 1 }],
   ['a number written as text', '51.77', 51.77]
 ])('rejects %s', (_, actual, excerpt) => {

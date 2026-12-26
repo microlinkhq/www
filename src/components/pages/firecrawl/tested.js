@@ -20,10 +20,6 @@ const TESTED_ON = new Intl.DateTimeFormat('en-US', {
   timeZone: 'UTC'
 }).format(new Date(TESTED_AT))
 
-const FULL_WIDTH_EDITOR = {
-  '& > div, & > div > div:first-child': { width: '100%' }
-}
-
 const TestedRequest = ({ title, description, request, response }) => (
   <Box as='li' css={theme({ minWidth: 0 })}>
     <Text
@@ -47,7 +43,12 @@ const TestedRequest = ({ title, description, request, response }) => (
         gap: 3
       })}
     >
-      <Box css={[theme({ minWidth: 0 }), FULL_WIDTH_EDITOR]}>
+      <Box
+        css={theme({
+          minWidth: 0,
+          '& > div, & > div > div:first-child': { width: '100%' }
+        })}
+      >
         <MultiCodeEditorInteractive height={EDITOR_HEIGHT} mqlCode={request} />
       </Box>
       <CodeEditor autoHeight language='json' title='response.json'>
