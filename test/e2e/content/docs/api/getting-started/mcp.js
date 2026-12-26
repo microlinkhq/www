@@ -10,6 +10,7 @@ import {
 
 const PAGE_PATH = path.resolve('src/content/docs/api/getting-started/mcp.md')
 const UPDATE_SECTION = /^## Update from version 2$[\s\S]*?(?=^## )/m
+const LAST_VERSION_2 = '2.23.4'
 const REPLACEMENT_ITEM = /^- `(microlink_\w+)`: /gm
 const CONNECTOR_URL_LINE = /^(https:\/\/mcp\.microlink\.io)$/m
 const RESOURCE_METADATA = /resource_metadata="([^"]+)"/
@@ -42,16 +43,19 @@ test(
 )
 
 test(
-  'the update section lists only tools that the published package removed',
+  'the update section lists every tool of version 2 that is gone and no others',
   async () => {
     const [section] = readFileSync(PAGE_PATH, 'utf8').match(UPDATE_SECTION)
-    const removedTools = uniqueMatches(section, REPLACEMENT_ITEM)
-    const publishedTools = await fetchPublishedTools()
-
-    expect(removedTools).toHaveLength(12)
-    expect(removedTools.filter(name => publishedTools.includes(name))).toEqual(
-      []
+    const [publishedTools, version2Tools] = await Promise.all([
+      fetchPublishedTools(),
+      fetchPublishedTools(LAST_VERSION_2)
+    ])
+    const removedTools = version2Tools.filter(
+      name => !publishedTools.includes(name)
     )
+
+    expect(uniqueMatches(section, REPLACEMENT_ITEM)).toEqual(removedTools)
+    expect(section).toContain(`removes the ${removedTools.length} tools`)
   },
   PUBLISHED_TOOLS_TIMEOUT
 )
