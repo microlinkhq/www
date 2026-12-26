@@ -20,11 +20,19 @@ const typesInUnknownTypeAnswer = namesOf(
   /`(\w+)`/g
 )
 
-const RULE_TYPE =
-  /\b(?:selector|selectorAll|attr):[^{}]*?\btype:\s*\[?\s*'([^']+)'/g
+const RULE_KEY = /\b(?:selector|selectorAll|attr)['"]?:/.source
+const TYPE_VALUE = /\btype['"]?:\s*\[?\s*['"]([\w/]+)['"]/.source
+
+const RULE_TYPES = [
+  new RegExp(`${RULE_KEY}[^{}]*?${TYPE_VALUE}`, 'g'),
+  new RegExp(`${TYPE_VALUE}[^{}]*?${RULE_KEY}`, 'g')
+]
 
 const ruleTypes = SOURCES.flatMap(path =>
-  namesOf(read(path), RULE_TYPE).map(type => ({ path, type }))
+  RULE_TYPES.flatMap(pattern => namesOf(read(path), pattern)).map(type => ({
+    path,
+    type
+  }))
 )
 
 describe('data rule types', () => {
