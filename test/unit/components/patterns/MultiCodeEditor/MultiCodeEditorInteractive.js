@@ -266,6 +266,13 @@ describe('running an example', () => {
     expect(request).not.toHaveBeenCalled()
   })
 
+  test('the paid prompt links to the pricing page', async () => {
+    await run({ url: 'https://example.com', prompt: 'the price' })
+    expect(
+      page.all(node => node.attributes.href === '/pricing')
+    ).not.toHaveLength(0)
+  })
+
   test('signed out, any other failure shows the API answer', async () => {
     request.mockRejectedValue(
       Object.assign(new Error('nope'), { code: 'EINVALURL' })

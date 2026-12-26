@@ -8,7 +8,7 @@ import { theme } from 'theme'
 
 const CTA = 'code-example'
 
-const PlansLink = () => <Link href='/#pricing'>see the plans</Link>
+const PlansLink = () => <Link href='/pricing'>see the plans</Link>
 
 const FreeKeyLink = () => (
   <SignupLink cta={CTA} component={Link}>
