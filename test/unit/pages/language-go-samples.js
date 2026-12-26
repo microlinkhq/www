@@ -23,8 +23,8 @@ const SAMPLES = Object.entries(CONFIGS).flatMap(([file, config]) =>
     }))
 )
 
-const METADATA_SAMPLES = SAMPLES.filter(({ name }) =>
-  name.startsWith('metadata ')
+const SAMPLES_READING_THE_API = SAMPLES.filter(({ name }) =>
+  /^(?:html|markdown|metadata) /.test(name)
 )
 const EXITING_BLOCK = String.raw`\{\n(?:\s+[^\n{}]+\n)*?\s+(?:panic\([^\n]*\)|return(?: [^\n]+)?|continue)\n\s+\}`
 
@@ -34,9 +34,9 @@ const GUARDED_REQUEST = new RegExp(
   'g'
 )
 
-const DECODE = /\.Decode\(&/g
-const GUARDED_DECODE = new RegExp(
-  String.raw`err :?= json\.NewDecoder\(res\.Body\)\.Decode\(&\w+\)(?:; err != nil|\n\s+res\.Body\.Close\(\)\n\s+if err != nil) ${EXITING_BLOCK}`,
+const READ = /\.Decode\(&|io\.ReadAll\(/g
+const GUARDED_READ = new RegExp(
+  String.raw`\w+, err :?= io\.ReadAll\(res\.Body\)[^\n]*\n\s+if err != nil ${EXITING_BLOCK}|err :?= json\.NewDecoder\(res\.Body\)\.Decode\(&\w+\)(?:; err != nil|\n\s+res\.Body\.Close\(\)\n\s+if err != nil) ${EXITING_BLOCK}`,
   'g'
 )
 
@@ -60,7 +60,7 @@ describe('Go samples', () => {
     }
   )
 
-  test.each(METADATA_SAMPLES)(
+  test.each(SAMPLES_READING_THE_API)(
     '$name stops on a failed request or an error status before it reads the response',
     ({ source }) => {
       expect(source.match(GUARDED_REQUEST)).toHaveLength(
@@ -69,12 +69,10 @@ describe('Go samples', () => {
     }
   )
 
-  test.each(METADATA_SAMPLES)(
+  test.each(SAMPLES_READING_THE_API)(
     '$name stops on a response it cannot read',
     ({ source }) => {
-      expect(source.match(GUARDED_DECODE)).toHaveLength(
-        source.match(DECODE).length
-      )
+      expect(source.match(GUARDED_READ)).toHaveLength(source.match(READ).length)
     }
   )
 })

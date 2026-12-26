@@ -40,13 +40,18 @@ func main() {
     panic(err)
   }
   defer res.Body.Close()
+  if res.StatusCode != http.StatusOK {
+    panic(res.Status)
+  }
 
   var payload struct {
     Data struct {
       Markdown string \`json:"markdown"\`
     } \`json:"data"\`
   }
-  json.NewDecoder(res.Body).Decode(&payload)
+  if err := json.NewDecoder(res.Body).Decode(&payload); err != nil {
+    panic(err)
+  }
 
   fmt.Println(payload.Data.Markdown)
 }`
@@ -76,13 +81,18 @@ func main() {
     panic(err)
   }
   defer res.Body.Close()
+  if res.StatusCode != http.StatusOK {
+    panic(res.Status)
+  }
 
   var payload struct {
     Data struct {
       Markdown string \`json:"markdown"\`
     } \`json:"data"\`
   }
-  json.NewDecoder(res.Body).Decode(&payload)
+  if err := json.NewDecoder(res.Body).Decode(&payload); err != nil {
+    panic(err)
+  }
 
   fmt.Println(payload.Data.Markdown)
 }`
@@ -114,13 +124,18 @@ func main() {
     panic(err)
   }
   defer res.Body.Close()
+  if res.StatusCode != http.StatusOK {
+    panic(res.Status)
+  }
 
   var payload struct {
     Data struct {
       Markdown string \`json:"markdown"\`
     } \`json:"data"\`
   }
-  json.NewDecoder(res.Body).Decode(&payload)
+  if err := json.NewDecoder(res.Body).Decode(&payload); err != nil {
+    panic(err)
+  }
 
   fmt.Println(payload.Data.Markdown)
 }`
@@ -150,8 +165,14 @@ func main() {
     panic(err)
   }
   defer res.Body.Close()
+  if res.StatusCode != http.StatusOK {
+    panic(res.Status)
+  }
 
-  markdown, _ := io.ReadAll(res.Body)
+  markdown, err := io.ReadAll(res.Body)
+  if err != nil {
+    panic(err)
+  }
 
   os.WriteFile("page.md", markdown, 0o644)
 }`
@@ -199,8 +220,16 @@ func main() {
       return
     }
     defer res.Body.Close()
+    if res.StatusCode != http.StatusOK {
+      c.Status(http.StatusBadGateway)
+      return
+    }
 
-    markdown, _ := io.ReadAll(res.Body)
+    markdown, err := io.ReadAll(res.Body)
+    if err != nil {
+      c.Status(http.StatusBadGateway)
+      return
+    }
 
     c.Data(http.StatusOK, "text/markdown; charset=utf-8", markdown)
   })
@@ -242,8 +271,14 @@ func main() {
       return echo.ErrBadGateway
     }
     defer res.Body.Close()
+    if res.StatusCode != http.StatusOK {
+      return echo.ErrBadGateway
+    }
 
-    markdown, _ := io.ReadAll(res.Body)
+    markdown, err := io.ReadAll(res.Body)
+    if err != nil {
+      return echo.ErrBadGateway
+    }
 
     return c.Blob(http.StatusOK, "text/markdown; charset=utf-8", markdown)
   })
@@ -285,14 +320,23 @@ func main() {
       log.Printf("fetch %s: %v", target, err)
       continue
     }
+    if res.StatusCode != http.StatusOK {
+      log.Printf("fetch %s: %s", target, res.Status)
+      res.Body.Close()
+      continue
+    }
 
     var payload struct {
       Data struct {
         Markdown string \`json:"markdown"\`
       } \`json:"data"\`
     }
-    json.NewDecoder(res.Body).Decode(&payload)
+    err = json.NewDecoder(res.Body).Decode(&payload)
     res.Body.Close()
+    if err != nil {
+      log.Printf("decode %s: %v", target, err)
+      continue
+    }
 
     name := url.QueryEscape(target) + ".md"
     os.WriteFile(name, []byte(payload.Data.Markdown), 0o644)
@@ -329,13 +373,18 @@ func main() {
     panic(err)
   }
   defer res.Body.Close()
+  if res.StatusCode != http.StatusOK {
+    panic(res.Status)
+  }
 
   var payload struct {
     Data struct {
       Markdown string \`json:"markdown"\`
     } \`json:"data"\`
   }
-  json.NewDecoder(res.Body).Decode(&payload)
+  if err := json.NewDecoder(res.Body).Decode(&payload); err != nil {
+    panic(err)
+  }
 
   fmt.Println(payload.Data.Markdown)
 }`

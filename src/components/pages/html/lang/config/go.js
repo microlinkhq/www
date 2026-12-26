@@ -35,13 +35,18 @@ func main() {
     panic(err)
   }
   defer res.Body.Close()
+  if res.StatusCode != http.StatusOK {
+    panic(res.Status)
+  }
 
   var payload struct {
     Data struct {
       HTML string \`json:"html"\`
     } \`json:"data"\`
   }
-  json.NewDecoder(res.Body).Decode(&payload)
+  if err := json.NewDecoder(res.Body).Decode(&payload); err != nil {
+    panic(err)
+  }
 
   fmt.Println(len(payload.Data.HTML)) // full rendered document
 }`
@@ -70,13 +75,18 @@ func main() {
     panic(err)
   }
   defer res.Body.Close()
+  if res.StatusCode != http.StatusOK {
+    panic(res.Status)
+  }
 
   var payload struct {
     Data struct {
       HTML string \`json:"html"\`
     } \`json:"data"\`
   }
-  json.NewDecoder(res.Body).Decode(&payload)
+  if err := json.NewDecoder(res.Body).Decode(&payload); err != nil {
+    panic(err)
+  }
 
   // No nav, no footer, just the content you asked for
   fmt.Println(payload.Data.HTML)
@@ -107,13 +117,18 @@ func main() {
     panic(err)
   }
   defer res.Body.Close()
+  if res.StatusCode != http.StatusOK {
+    panic(res.Status)
+  }
 
   var payload struct {
     Data struct {
       HTML string \`json:"html"\`
     } \`json:"data"\`
   }
-  json.NewDecoder(res.Body).Decode(&payload)
+  if err := json.NewDecoder(res.Body).Decode(&payload); err != nil {
+    panic(err)
+  }
 
   fmt.Println(payload.Data.HTML)
 }`
@@ -142,8 +157,14 @@ func main() {
     panic(err)
   }
   defer res.Body.Close()
+  if res.StatusCode != http.StatusOK {
+    panic(res.Status)
+  }
 
-  html, _ := io.ReadAll(res.Body) // ready to serve or store
+  html, err := io.ReadAll(res.Body) // ready to serve or store
+  if err != nil {
+    panic(err)
+  }
   fmt.Println(string(html))
 }`
     }
@@ -183,13 +204,20 @@ func main() {
       return
     }
     defer res.Body.Close()
+    if res.StatusCode != http.StatusOK {
+      c.Status(http.StatusBadGateway)
+      return
+    }
 
     var payload struct {
       Data struct {
         HTML string \`json:"html"\`
       } \`json:"data"\`
     }
-    json.NewDecoder(res.Body).Decode(&payload)
+    if err := json.NewDecoder(res.Body).Decode(&payload); err != nil {
+      c.Status(http.StatusBadGateway)
+      return
+    }
 
     c.Data(http.StatusOK, "text/html; charset=utf-8", []byte(payload.Data.HTML))
   })
@@ -229,13 +257,18 @@ func main() {
       return echo.ErrBadGateway
     }
     defer res.Body.Close()
+    if res.StatusCode != http.StatusOK {
+      return echo.ErrBadGateway
+    }
 
     var payload struct {
       Data struct {
         HTML string \`json:"html"\`
       } \`json:"data"\`
     }
-    json.NewDecoder(res.Body).Decode(&payload)
+    if err := json.NewDecoder(res.Body).Decode(&payload); err != nil {
+      return echo.ErrBadGateway
+    }
 
     return c.HTML(http.StatusOK, payload.Data.HTML)
   })
@@ -254,6 +287,7 @@ func main() {
 
 import (
   "encoding/json"
+  "fmt"
   "net/http"
   "net/url"
   "os"
@@ -271,6 +305,9 @@ func archive(target, path string) error {
     return err
   }
   defer res.Body.Close()
+  if res.StatusCode != http.StatusOK {
+    return fmt.Errorf("fetch %s: %s", target, res.Status)
+  }
 
   var payload struct {
     Data struct {
@@ -313,13 +350,18 @@ func main() {
     panic(err)
   }
   defer res.Body.Close()
+  if res.StatusCode != http.StatusOK {
+    panic(res.Status)
+  }
 
   var payload struct {
     Data struct {
       HTML string \`json:"html"\`
     } \`json:"data"\`
   }
-  json.NewDecoder(res.Body).Decode(&payload)
+  if err := json.NewDecoder(res.Body).Decode(&payload); err != nil {
+    panic(err)
+  }
 
   fmt.Println(payload.Data.HTML)
 }`
