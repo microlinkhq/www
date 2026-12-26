@@ -25,7 +25,7 @@ const faqAbout = topic =>
 
 describe('Firecrawl pricing claims', () => {
   test('does not claim 403 or 404 pages are billed while keeping rollover limits', () => {
-    expect(PRICE_COMPARISON.competitor.checkedAt).toBe('2026-12-25')
+    expect(PRICE_COMPARISON.competitor.checkedAt).toBe('2026-12-26')
 
     const items = PRICE_COMPARISON.competitor.items.map(itemText)
     expect(items).toContain('Unused credits don’t roll over')
@@ -130,6 +130,43 @@ describe('Firecrawl comparison rows', () => {
     const lastShared = COMPARISON.rows.findLastIndex(row => !firecrawlOnly(row))
     expect(COMPARISON.rows.slice(lastShared + 1)).toHaveLength(4)
     expect(plainText(COMPARISON.caption)).toContain('last four rows')
+  })
+})
+
+describe('Firecrawl features that shipped on both sides', () => {
+  const rowOf = feature =>
+    COMPARISON.rows.find(row => normalize(row.feature) === feature)
+  const noteOf = feature => plainText(rowOf(feature).note)
+
+  test('says Firecrawl also has CSS rules at the base price', () => {
+    expect(noteOf('Structured data extraction')).toContain(
+      'Both read a page with CSS‑selector rules at the base price'
+    )
+    expect(normalize(faqAbout('flat per-request pricing').text)).toContain(
+      'Its CSS rules, emails, and phone numbers add nothing'
+    )
+  })
+
+  test.each([
+    'Phone numbers',
+    'Data a page loads in the background',
+    'Emails, links, images, text, and HTML in one request'
+  ])('%s is on both sides, with a note on the difference', feature => {
+    expect(noteOf(feature)).not.toBe('')
+    expect(rowOf(feature)).toMatchObject({ microlink: true, firecrawl: true })
+  })
+
+  test('credits Firecrawl for the prices and checks it does have', () => {
+    expect(rowOf('Prices with currency and checked values')).toMatchObject({
+      microlink: true,
+      firecrawl: 'Partial'
+    })
+  })
+
+  test('says a prompt has no equivalent on Microlink', () => {
+    expect(normalize(faqAbout('scrape formats').text)).toContain(
+      'The json format with a prompt has no equivalent'
+    )
   })
 })
 

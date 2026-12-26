@@ -623,7 +623,7 @@ ${paramLines.join('\n')}
 }`
 }
 
-const flattenObject = (obj, prefix = '') =>
+export const flattenObject = (obj, prefix = '') =>
   Object.entries(obj).reduce((flattened, [key, value]) => {
     if (value === null || value === undefined) return flattened
     const name = prefix ? `${prefix}.${key}` : key
