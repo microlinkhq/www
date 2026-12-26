@@ -6,6 +6,7 @@ description: 'Define custom data extraction rules using CSS selectors. Extract s
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
 import { Figcaption } from 'components/markdown/Figcaption'
 import { Type } from 'components/markdown/Type'
+import NumberType from 'content/fragments/number-type.md'
 
 Type: <Type children='<object>'/>
 
@@ -59,6 +60,28 @@ Each data rule accepts the following properties:
 | [evaluate](/docs/sdk/methods/extract/evaluate) | `function` | JavaScript function to transform the extracted value |
 
 A rule with `evaluate` needs an [API key](/docs/api/basics/authentication), and the free one works. Without one, the request fails with [EEVALUATE](/docs/api/basics/error-codes#eevaluate) before anything runs.
+
+## Numbers and prices
+
+Set `type` to `number` to get a price as a number:
+
+<MultiCodeEditorInteractive
+  mqlCode={{
+    url: 'https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html',
+    data: {
+      price: {
+        selector: '.product_main .price_color',
+        attr: 'text',
+        type: 'number'
+      }
+    },
+    meta: false
+  }}
+/>
+
+<Figcaption children="The page shows £51.77, and the rule returns 51.77." />
+
+<NumberType />
 
 ## Extracting multiple fields
 
