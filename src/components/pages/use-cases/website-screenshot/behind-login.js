@@ -134,7 +134,7 @@ export const CONTENT = {
       question: 'Why does my screenshot still show the login form?',
       answer: [
         'Check that the cookie name and domain match what the application sets, that the session has not expired, and that you are sending the request to pro.microlink.io with a valid x-api-key.',
-        'If the site also uses antibot protection, route the capture through a proxy: set [proxy.location](/use-cases/website-screenshot/proxy-geolocation) to a country code or proxy.url to your own server. A screenshot uses a proxy only when you set one of them.'
+        'If the site also uses antibot protection, a blocked capture is retried from the page HTML Microlink fetches through its proxy tiers. If the wall holds, the request returns EPROXYNEEDED. To route the whole capture through a proxy, set [proxy.location](/use-cases/website-screenshot/proxy-geolocation) to a country code or proxy.url to your own server.'
       ]
     },
     {

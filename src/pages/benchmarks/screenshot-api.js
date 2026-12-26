@@ -1337,10 +1337,9 @@ const WhyLatencyMatters = () => (
         <Link href='/docs/api/parameters/proxy'>proxy</Link> retries page HTML
         hit by{' '}
         <Link href='/blog/antibot-detection-at-scale'>anti-bot blocking</Link>{' '}
-        (403s, CAPTCHAs) automatically; for screenshots, set{' '}
-        <Link href='/docs/api/parameters/proxy/location'>proxy.location</Link>.
-        This gets your agents reliable access to target URLs without you having
-        to maintain complex, failing proxy&nbsp;pools.
+        (403s, CAPTCHAs) automatically, and a blocked screenshot is retried from
+        that HTML. This gets your agents reliable access to target URLs without
+        you having to maintain complex, failing proxy&nbsp;pools.
       </Text>
       <Subhead
         forwardedAs='h3'
