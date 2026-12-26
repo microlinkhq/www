@@ -40,7 +40,7 @@ const microlink = createClient({
 })
 ```
 
-[search](/docs/sdk/methods/search) and [function](/docs/sdk/methods/function) are the exceptions: they require an `apiKey` on every request. So do the [scripts](/docs/api/parameters/scripts) and [modules](/docs/api/parameters/modules) options and the [evaluate](/docs/sdk/methods/extract/evaluate) rule property.
+[search](/docs/sdk/methods/search) and [function](/docs/sdk/methods/function) are the exceptions: they require an `apiKey` on every request. So do the [scripts](/docs/api/parameters/scripts), [modules](/docs/api/parameters/modules) and [network](/docs/api/parameters/network) options and the [evaluate](/docs/sdk/methods/extract/evaluate) rule property.
 
 Any other option passed to `createClient` is merged into every API call, which makes it the right place for defaults such as [ttl](/docs/api/parameters/ttl) or [prerender](/docs/api/parameters/prerender). See [options](/docs/sdk/getting-started/options) for the full list.
 

@@ -27,7 +27,7 @@ const KEY_REQUIREMENT_STATEMENTS = {
   'src/content/docs/sdk/methods/extract/evaluate.md':
     'A rule with `evaluate` needs a client created with an `apiKey`, and the free one works',
   'src/content/docs/sdk/getting-started/overview.md':
-    'So do the [scripts](/docs/api/parameters/scripts) and [modules](/docs/api/parameters/modules) options and the [evaluate](/docs/sdk/methods/extract/evaluate) rule property.'
+    'So do the [scripts](/docs/api/parameters/scripts), [modules](/docs/api/parameters/modules) and [network](/docs/api/parameters/network) options and the [evaluate](/docs/sdk/methods/extract/evaluate) rule property.'
 }
 
 const keylessClientSnippets = option =>
