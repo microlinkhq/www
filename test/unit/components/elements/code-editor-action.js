@@ -30,12 +30,9 @@ const editor = source => (
 
 describe('code editor copy action', () => {
   test('one command keeps room for the icon on its own row', () => {
-    expect(stylesOf(editor('npm install microlink.io'))).toMatch(
-      RESERVED_FOR_ICON
-    )
-    expect(stylesOf(editor('npm install microlink.io'))).not.toMatch(
-      FIRST_LINE_RESERVED_FOR_ICON
-    )
+    const block = editor('npm install microlink.io')
+    expect(stylesOf(block)).toMatch(RESERVED_FOR_ICON)
+    expect(stylesOf(block)).not.toMatch(FIRST_LINE_RESERVED_FOR_ICON)
   })
 
   test('several commands share the first row with the icon', () => {
