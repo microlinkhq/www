@@ -701,7 +701,7 @@ exports[`alternative page structured data > firecrawl 1`] = `
         "name": "Is there a Firecrawl alternative with flat per-request pricing?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes, Microlink charges one flat price per request, whatever the request does. Firecrawl bills in credits that multiply: a basic scrape is 1 credit, JSON, question, and highlights formats add 4 per page, PDFs add 1 per PDF page, search costs 2 per 10 results, and browser interaction costs 2 to 7 per minute. On Microlink, routing through the built-in proxy, extracting metadata, or returning markdown never changes what a request costs. Cache hits are free on top."
+          "text": "Yes, Microlink charges one flat price per request, whatever the request does. Firecrawl bills in credits that multiply: a basic scrape is 1 credit, JSON, question, and highlights formats add 4 per page, PDFs add 1 per PDF page, search costs 2 per 10 results, and browser interaction costs 2 to 7 per minute. Its CSS rules, emails, and phone numbers add nothing. On Microlink, routing through the built-in proxy, extracting metadata, or returning markdown never changes what a request costs. Cache hits are free on top."
         }
       },
       {
@@ -726,6 +726,14 @@ exports[`alternative page structured data > firecrawl 1`] = `
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "Yes. Point the same request at a web page, a PDF, or a docx, xlsx, or pptx file. Microlink converts the document to an HTML DOM at fetch time, so the identical markdown request works across all of them. A YouTube URL even returns the video’s caption transcript as the markdown body. Firecrawl parses web-hosted and local PDFs too; the difference is the price. Converting 2,000 reports of 40 pages a month takes at least 80,000 Firecrawl credits, which fit its $99 Standard plan. On Microlink that is 2,000 requests, the $19 Hobby plan. Scanned PDFs are the exception: Firecrawl reads them with OCR, and Microlink needs a PDF with a text layer."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Which Firecrawl scrape formats can I move to Microlink?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Emails, phone numbers, links, images, HTML, and Markdown each become one data rule, and all of them fit in one request. CSS rules from the parse format become data rules too, and those can also return a price with its currency or check a value against a list, a range, or a pattern. The network format becomes the network parameter, which returns every response header and needs an API key. The json format with a prompt has no equivalent: you write the selectors yourself."
         }
       },
       {
@@ -757,7 +765,7 @@ exports[`alternative page structured data > firecrawl 1`] = `
         "name": "How do the free tiers compare?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Firecrawl’s free plan is 1,000 credits every month with 2 concurrent requests and no card. That is more monthly volume than Microlink’s free tier of 5 requests/day, about 150 over a 30-day month. Microlink’s free plan renews daily and needs no credit card, so one heavy test session never locks you out until the next billing cycle. The free API key takes a minute to get and the built-in proxy is included, so blocked pages work from the first request."
+          "text": "Firecrawl’s free plan is 1,000 credits every month with 2 concurrent requests and no card, and a card buys 2,500 more for $5. That is more monthly volume than Microlink’s free tier of 5 requests/day, about 150 over a 30-day month. Microlink’s free plan renews daily and needs no credit card, so one heavy test session never locks you out until the next billing cycle. The free API key takes a minute to get and the built-in proxy is included, so blocked pages work from the first request."
         }
       }
     ]

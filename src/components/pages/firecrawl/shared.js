@@ -17,12 +17,13 @@ const COMPETITOR_PRICE = 99
 const COMPETITOR_CREDITS = 100000
 const TOP_UP_PRICE = 5
 const TOP_UP_CREDITS = 3500
+const FREE_TOP_UP_CREDITS = 2500
 const COMPETITOR_CONCURRENCY = 25
 const COMPETITOR_FREE_CREDITS = 1000
 const LLM_FORMAT_SURCHARGE = 4
 const LLM_FORMAT_CREDITS = 1 + LLM_FORMAT_SURCHARGE
 const DAYS_PER_MONTH = 30
-const CHECKED_AT = '2026-12-25'
+const CHECKED_AT = '2026-12-26'
 
 const PDF_JOB_REPORTS = 2000
 const PDF_JOB_PAGES = 40
@@ -62,7 +63,7 @@ const FREE_REQUESTS_PER_MONTH = formatNumber(
   FREE_PLAN_REQUESTS_PER_DAY * DAYS_PER_MONTH
 )
 
-export const DIRECT_ANSWER = `Microlink is a Firecrawl alternative for long PDFs and structured data: one request per URL, at one flat price, proxy included. Firecrawl adds 1 credit per PDF page and ${LLM_FORMAT_SURCHARGE} per JSON page, but it is the better pick for scanned PDFs, crawling whole sites, or plain pages at\u00a0volume.`
+export const DIRECT_ANSWER = `Microlink is a Firecrawl alternative for long PDFs and structured data: one request per URL, at one flat price, proxy included. Firecrawl adds 1 credit per PDF page and ${LLM_FORMAT_SURCHARGE} per page to extract JSON with AI, but it is the better pick for scanned PDFs, crawling whole sites, or plain pages at\u00a0volume.`
 
 const PDF_JOB_MATH = `Converting ${formatNumber(
   PDF_JOB_REPORTS
@@ -161,7 +162,7 @@ export const FAQ_CAPTION =
 export const FAQ_ITEMS = [
   {
     question: 'Is there a Firecrawl alternative with flat per-request pricing?',
-    text: `Yes, Microlink charges one flat price per request, whatever the request does. Firecrawl bills in credits that multiply: a basic scrape is 1 credit, JSON, question, and highlights formats add ${LLM_FORMAT_SURCHARGE} per page, PDFs add 1 per PDF page, search costs 2 per 10 results, and browser interaction costs 2 to 7 per minute. On Microlink, routing through the built-in proxy, extracting metadata, or returning markdown never changes what a request costs. Cache hits are free on\u00a0top.`,
+    text: `Yes, Microlink charges one flat price per request, whatever the request does. Firecrawl bills in credits that multiply: a basic scrape is 1 credit, JSON, question, and highlights formats add ${LLM_FORMAT_SURCHARGE} per page, PDFs add 1 per PDF page, search costs 2 per 10 results, and browser interaction costs 2 to 7 per minute. Its CSS rules, emails, and phone numbers add nothing. On Microlink, routing through the built-in proxy, extracting metadata, or returning markdown never changes what a request costs. Cache hits are free on\u00a0top.`,
     answer: (
       <>
         <div>
@@ -169,8 +170,8 @@ export const FAQ_ITEMS = [
           request does. Firecrawl bills in credits that multiply: a basic scrape
           is 1 credit, JSON, question, and highlights formats add{' '}
           {LLM_FORMAT_SURCHARGE} per page, PDFs add 1 per PDF page, search costs
-          2 per 10 results, and browser interaction costs 2 to 7
-          per&nbsp;minute.
+          2 per 10 results, and browser interaction costs 2 to 7 per minute. Its
+          CSS rules, emails, and phone numbers add&nbsp;nothing.
         </div>
         <div>
           On Microlink, routing through the{' '}
@@ -229,6 +230,28 @@ export const FAQ_ITEMS = [
     text: `Yes. Point the same request at a web page, a PDF, or a docx, xlsx, or pptx file. Microlink converts the document to an HTML DOM at fetch time, so the identical markdown request works across all of them. A YouTube URL even returns the video’s caption transcript as the markdown body. Firecrawl parses web\u2011hosted and local PDFs too; the difference is the price. ${PDF_JOB_MATH} Scanned PDFs are the exception: Firecrawl reads them with OCR, and Microlink needs a PDF with a text\u00a0layer.`
   },
   {
+    question: 'Which Firecrawl scrape formats can I move to Microlink?',
+    text: 'Emails, phone numbers, links, images, HTML, and Markdown each become one data rule, and all of them fit in one request. CSS rules from the parse format become data rules too, and those can also return a price with its currency or check a value against a list, a range, or a pattern. The network format becomes the network parameter, which returns every response header and needs an API key. The json format with a prompt has no equivalent: you write the selectors\u00a0yourself.',
+    answer: (
+      <>
+        <div>
+          Emails, phone numbers, links, images, HTML, and Markdown each become
+          one <Link href='/docs/api/parameters/data'>data</Link> rule, and all
+          of them fit in one request. CSS rules from the <b>parse</b> format
+          become data rules too, and those can also return a price with its
+          currency or check a value against a list, a range, or a&nbsp;pattern.
+        </div>
+        <div>
+          The <b>network</b> format becomes the{' '}
+          <Link href='/docs/api/parameters/network'>network</Link> parameter,
+          which returns every response header and needs an API key. The{' '}
+          <b>json</b> format with a prompt has no equivalent: you write the
+          selectors&nbsp;yourself.
+        </div>
+      </>
+    )
+  },
+  {
     question: 'What about crawling, search, and monitoring?',
     text: 'Crawling and monitoring are Firecrawl’s territory: Microlink converts one URL per call and does not watch pages for changes. You bring the URL list and own the\u00a0diffing. Search is covered: Microlink Search returns normalized JSON for AI agents across 10 surfaces, where every result exposes a lazy .markdown() helper to expand top matches into LLM-ready\u00a0content.',
     answer: (
@@ -279,7 +302,9 @@ export const FAQ_ITEMS = [
     question: 'How do the free tiers compare?',
     text: `Firecrawl’s free plan is ${formatNumber(
       COMPETITOR_FREE_CREDITS
-    )} credits every month with 2 concurrent requests and no card. That is more monthly volume than Microlink’s free tier of ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, about ${FREE_REQUESTS_PER_MONTH} over a ${DAYS_PER_MONTH}-day month. Microlink’s free plan renews daily and needs no credit card, so one heavy test session never locks you out until the next billing cycle. The free API key takes a minute to get and the built-in proxy is included, so blocked pages work from the first\u00a0request.`
+    )} credits every month with 2 concurrent requests and no card, and a card buys ${formatNumber(
+      FREE_TOP_UP_CREDITS
+    )} more for $${TOP_UP_PRICE}. That is more monthly volume than Microlink’s free tier of ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, about ${FREE_REQUESTS_PER_MONTH} over a ${DAYS_PER_MONTH}-day month. Microlink’s free plan renews daily and needs no credit card, so one heavy test session never locks you out until the next billing cycle. The free API key takes a minute to get and the built-in proxy is included, so blocked pages work from the first\u00a0request.`
   }
 ]
 
@@ -301,10 +326,10 @@ const COMPARISON_DATA = [
     note: 'Firecrawl: JSON, question, and highlights formats +4 credits per page, PDFs +1 per PDF page, search 2 credits per 10 results, browser interaction 2 to 7 per\u00a0minute.'
   },
   {
-    feature: 'Free tier that renews\u00a0daily',
+    feature: 'Free API key that renews\u00a0daily',
     microlink: true,
     firecrawl: false,
-    note: `Firecrawl’s free plan refills ${FREE_CREDITS_LABEL} credits once a month. Microlink’s free plan is ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit\u00a0card.`
+    note: `Firecrawl’s free plan refills ${FREE_CREDITS_LABEL} credits once a month, and its keyless access has a daily limit per IP address. Microlink’s free plan is ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit\u00a0card.`
   },
   {
     feature: 'Rate\u00a0limit',
@@ -327,7 +352,38 @@ const COMPARISON_DATA = [
     feature: 'Structured data\u00a0extraction',
     microlink: true,
     firecrawl: true,
-    note: 'Firecrawl uses AI prompts or JSON Schema; Microlink uses MQL CSS\u2011selector rules at the flat request\u00a0price.'
+    note: `Both read a page with CSS\u2011selector rules at the base price. Firecrawl also takes an AI prompt or a JSON Schema, for +${LLM_FORMAT_SURCHARGE} credits per\u00a0page.`
+  },
+  {
+    feature: 'Prices with currency and checked\u00a0values',
+    microlink: true,
+    firecrawl: 'Partial',
+    note: `A Microlink rule returns a price with its currency, or a value only when it fits a list, a range, or a pattern. Firecrawl’s CSS rules return text, HTML, or an attribute. Its product format reads prices on product pages, and its JSON format takes a schema for +${LLM_FORMAT_SURCHARGE}\u00a0credits.`
+  },
+  {
+    feature: 'Phone\u00a0numbers',
+    microlink: true,
+    firecrawl: true,
+    note: 'Firecrawl’s docs cover international numbers. Microlink also reads local ones, for up to 5 countries you\u00a0name.'
+  },
+  {
+    feature: 'Data a page loads in the\u00a0background',
+    note: (
+      <>
+        Microlink’s <Link href='/docs/api/parameters/network'>network</Link>{' '}
+        returns every response header and needs an API key. Firecrawl returns
+        only the content type, and also matches scripts, documents,
+        and&nbsp;iframes.
+      </>
+    ),
+    microlink: true,
+    firecrawl: true
+  },
+  {
+    feature: 'Emails, links, images, text, and HTML in one\u00a0request',
+    microlink: true,
+    firecrawl: true,
+    note: 'Firecrawl returns the text as\u00a0Markdown.'
   },
   {
     feature: 'Built\u2011in rotating\u00a0proxy',
@@ -445,7 +501,7 @@ const WHY_SWITCH_ITEMS = [
       <>
         Firecrawl’s free plan is <b>{FREE_CREDITS_LABEL} credits per month</b>,
         more monthly volume than Microlink’s, but once spent you wait for the
-        next cycle. Microlink’s free plan is{' '}
+        next cycle or add a card and buy&nbsp;more. Microlink’s free plan is{' '}
         <b>{FREE_PLAN_REQUESTS_PER_DAY} requests/day</b>, renews daily, no
         credit card, with proxy, headers and&nbsp;ttl.
       </>
@@ -470,9 +526,9 @@ const WHY_SWITCH_ITEMS = [
     description: (
       <>
         Microlink caches responses with a <b>TTL of up to {CACHE_TTL_MAX}</b> on
-        every API key, and <b>cache hits don’t spend your quota</b>. Firecrawl
-        credits work the other way around: below Scale they don’t roll over, so
-        capacity you paid for disappears at the end of the&nbsp;month.
+        every API key, and <b>cache hits don’t spend your quota</b>. On
+        Firecrawl, a cached result still costs 1&nbsp;credit per page, and below
+        Scale the credits in your plan don’t roll&nbsp;over.
       </>
     )
   },
@@ -493,7 +549,7 @@ const WHY_SWITCH_ITEMS = [
 const HONESTY_ITEMS = [
   {
     title: 'Plain pages at\u00a0volume',
-    description: `A page with no LLM format is 1 credit, so $${COMPETITOR_PRICE} covers ${formatNumber(
+    description: `A page with no LLM format is 1 credit, CSS rules included, so $${COMPETITOR_PRICE} covers ${formatNumber(
       COMPETITOR_CREDITS
     )} of them on Standard. Microlink ${
       PLAIN_PLAN.name
@@ -512,7 +568,7 @@ const HONESTY_ITEMS = [
   {
     title: 'Natural\u2011language\u00a0extraction',
     description:
-      'Firecrawl extracts structured data from a plain\u2011English prompt or a JSON Schema. Microlink MQL is CSS\u2011selector based: precise and deterministic, but you write the\u00a0selectors.'
+      'Firecrawl extracts structured data from a plain\u2011English prompt or a JSON Schema, on top of its own CSS rules. Microlink only takes CSS selectors: precise and deterministic, but you write\u00a0them.'
   },
   {
     title: 'Self\u2011hosting the whole\u00a0platform',
@@ -528,7 +584,7 @@ const HONESTY_ITEMS = [
 
 export const META = {
   title: 'Firecrawl Alternative: Flat Price for PDFs and JSON',
-  description: `Convert long PDFs and extract JSON at one flat price per request. Firecrawl adds 1 credit per PDF page and ${LLM_FORMAT_SURCHARGE} per JSON page. Compare the monthly cost.`
+  description: `Convert long PDFs and extract JSON at one flat price per request. Firecrawl adds 1 credit per PDF page and ${LLM_FORMAT_SURCHARGE} to extract JSON with AI. Compare the monthly cost.`
 }
 
 export const STRUCTURED = alternativeStructured({
