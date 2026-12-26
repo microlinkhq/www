@@ -115,6 +115,9 @@ export const useEmailExtractorState = () => {
       handleSubmit: event => {
         event.preventDefault()
         page.skipBlurRef.current = true
+        if (!WEB_URL.resolve(page.inputUrl.trim())) {
+          event.currentTarget.elements.url.focus()
+        }
         submitUrl(page.inputUrl)
       },
       handleExample: submitUrl,
@@ -129,6 +132,7 @@ export const useEmailExtractorState = () => {
       handleChange: pasted.handleChange,
       handleSubmit: event => {
         event.preventDefault()
+        if (!pasted.text.trim()) event.currentTarget.elements.text.focus()
         submitText()
       },
       retry: submitText

@@ -37,7 +37,13 @@ const Probe = () => {
 }
 
 const run = fn => act(async () => fn())
-const submit = { preventDefault () {} }
+const focus = { url: vi.fn(), text: vi.fn() }
+const submit = {
+  preventDefault () {},
+  currentTarget: {
+    elements: { url: { focus: focus.url }, text: { focus: focus.text } }
+  }
+}
 
 const mount = async query => {
   globalThis.__query = query
@@ -157,6 +163,46 @@ test('an empty text is refused', async () => {
   await paste('  \n')
   expect(view.pasted.inputError).toBeTruthy()
   expect(view.pasted.result).toBeNull()
+  expect(focus.text).toHaveBeenCalledTimes(1)
+})
+
+test.each(['', 'not a url'])('a link like "%s" is refused', async url => {
+  await run(() => view.page.handleChange({ target: { value: url } }))
+  await run(() => view.page.handleSubmit(submit))
+  expect(view.page.inputError).toBeTruthy()
+  expect(focus.url).toHaveBeenCalledTimes(1)
+  expect(globalThis.__request).not.toHaveBeenCalled()
+})
+
+test('only a refused input takes the focus back', async () => {
+  await run(() => view.page.handleChange({ target: { value: PAGE } }))
+  await run(() => view.page.handleSubmit(submit))
+  await paste(SECRET_TEXT)
+  expect(focus.url).not.toHaveBeenCalled()
+  expect(focus.text).not.toHaveBeenCalled()
+})
+
+test('only the last text submitted is shown', async () => {
+  await run(() => view.handleInput('text'))
+  await typeText('first@example.com')
+  const submitFirst = view.pasted.handleSubmit
+  await typeText('last@example.com')
+  await act(async () => {
+    submitFirst(submit)
+    view.pasted.handleSubmit(submit)
+  })
+  await vi.waitFor(() => expect(view.pasted.isLoading).toBe(false))
+  expect(view.pasted.result.emails).toEqual(['last@example.com'])
+})
+
+test('submitting an open page again clears a refused link', async () => {
+  await run(() => view.page.handleExample(PAGE))
+  await run(() => view.page.handleChange({ target: { value: 'not a url' } }))
+  await run(() => view.page.handleSubmit(submit))
+  await run(() => view.page.handleExample(PAGE))
+  expect(view.page.inputError).toBe('')
+  expect(view.page.inputUrl).toBe(PAGE)
+  expect(globalThis.__request).toHaveBeenCalledTimes(1)
 })
 
 test('choosing a country does not spend a request until Extract', async () => {
