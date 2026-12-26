@@ -76,7 +76,7 @@ describe('full page screenshot tool', () => {
     expect(copy).toContain(
       `up to ${KEYLESS_REQUESTS_PER_DAY} times a day without an account`
     )
-    expect(copy).not.toMatch(/no hidden limits|no timeouts/i)
+    expect(copy).not.toMatch(/no hidden limits|no timeouts|no broken renders/i)
   })
 
   test('FAQ schema lists every visible question except the contact one', () => {
