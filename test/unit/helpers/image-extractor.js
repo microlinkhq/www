@@ -357,7 +357,7 @@ describe('readImages', () => {
       blocked: [IMAGES[1]],
       unavailable: [],
       unread: [],
-      quotaError: null
+      error: null
     })
   })
 
@@ -395,6 +395,36 @@ describe('readImages', () => {
     expect(read).toHaveBeenCalledTimes(1)
   })
 
+  test.each([
+    'ECONCURRENCY',
+    'ETIMEOUT',
+    'EBRWSRTIMEOUT',
+    'EFATALCLIENT',
+    'EACCOUNT'
+  ])('leaves an image refused with %s to ask again', async code => {
+    const read = async ({ url }) => {
+      if (url === 'b') throw Object.assign(new Error('busy'), { code })
+      return url
+    }
+    const result = await readImages(IMAGES, read, { concurrency: 1 })
+    expect(result.files).toHaveLength(3)
+    expect(result.unread).toEqual([IMAGES[1]])
+    expect(result.blocked).toEqual([])
+    expect(result.error).toMatchObject({ code, message: 'busy' })
+  })
+
+  test('tells the daily limit before a temporary refusal', async () => {
+    const codes = { a: 'ERATE', b: 'ECONCURRENCY' }
+    const read = async ({ url }) => {
+      throw Object.assign(new Error('no'), { code: codes[url] })
+    }
+    const result = await readImages(IMAGES.slice(0, 2), read, {
+      concurrency: 2
+    })
+    expect(result.error).toMatchObject({ code: 'ERATE' })
+    expect(result.unread).toEqual(IMAGES.slice(0, 2))
+  })
+
   test('stops asking once the daily limit is reached', async () => {
     const quota = Object.assign(new Error('limit'), { statusCode: 429 })
     const read = vi.fn(async ({ url }) => {
@@ -403,7 +433,7 @@ describe('readImages', () => {
     })
     const result = await readImages(IMAGES, read, { concurrency: 1 })
     expect(read).toHaveBeenCalledTimes(2)
-    expect(result.quotaError).toMatchObject({ code: 'ERATE' })
+    expect(result.error).toMatchObject({ code: 'ERATE' })
     expect(result.unread).toEqual(IMAGES.slice(1))
     expect(result.blocked).toEqual([])
   })

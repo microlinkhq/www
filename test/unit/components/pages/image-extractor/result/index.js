@@ -469,6 +469,24 @@ describe('ImagesResult', () => {
     expect(state.zipped).toEqual([['b.png', 'c.png']])
   })
 
+  test('can ask the API again after it was too busy', async () => {
+    state.direct = refuse('b')
+    state.api = () => {
+      throw Object.assign(new Error('Too many requests at once.'), {
+        code: 'ECONCURRENCY'
+      })
+    }
+    await mount()
+    await click('Download 3')
+    await click('Use 1 API request')
+    expect(text()).toContain('Too many requests at once.')
+    expect(text()).not.toContain('couldn’t be downloaded')
+    state.api = () => 'blob'
+    await click('Use 1 API request')
+    expect(state.saved).toContain('b.png')
+    expect(text()).not.toContain('Too many requests at once.')
+  })
+
   test('says when the ZIP fails and can be tried again', async () => {
     state.zipFails = true
     await mount()

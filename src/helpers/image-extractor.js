@@ -2,6 +2,7 @@ import { isQuotaRefusal, normalizeApiError } from './api-error'
 import { hostnameOf } from './extract-domain'
 import { FREE_PLAN_CONCURRENT_REQUESTS } from './free-tier'
 import microlink from './microlink'
+import { ACCOUNT_ERROR_CODE } from './session-request'
 import { uniqueNames } from './unique-names'
 
 export const IMAGES_QUERY = {
@@ -131,6 +132,14 @@ const unavailable = message =>
 
 const REFUSED_STATUSES = [401, 403, 429]
 
+const TEMPORARY_CODES = [
+  'ECONCURRENCY',
+  'ETIMEOUT',
+  'EBRWSRTIMEOUT',
+  'EFATALCLIENT',
+  ACCOUNT_ERROR_CODE
+]
+
 const isImageType = type =>
   type.startsWith('image/') || UNKNOWN_BINARY.test(type)
 
@@ -186,6 +195,7 @@ export const readImages = async (images, read, { concurrency, signal }) => {
   const failed = new Set()
   const pending = [...images]
   let quotaError = null
+  let temporaryError = null
 
   const work = async () => {
     while (pending.length > 0 && !quotaError && !signal?.aborted) {
@@ -195,6 +205,8 @@ export const readImages = async (images, read, { concurrency, signal }) => {
       } catch (error) {
         if (isQuotaRefusal(error)) {
           quotaError = normalizeApiError.fromMql(error)
+        } else if (TEMPORARY_CODES.includes(error?.code)) {
+          temporaryError = normalizeApiError.fromMql(error)
         } else if (error?.isUnavailable || image.inline) {
           unavailable.add(image)
         } else {
@@ -216,6 +228,6 @@ export const readImages = async (images, read, { concurrency, signal }) => {
       image =>
         !blobs.has(image) && !failed.has(image) && !unavailable.has(image)
     ),
-    quotaError
+    error: quotaError ?? temporaryError
   }
 }
