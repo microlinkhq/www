@@ -43,10 +43,9 @@ const METHOD_OPTIONS = Object.keys(REQUESTS).flatMap(method =>
   optionsOf(method).map(name => [method, name])
 )
 
-const paramsOf = url => {
-  const { meta, ...params } = Object.fromEntries(new URL(url).searchParams)
-  return params
-}
+const paramsOf = url => Object.fromEntries(new URL(url).searchParams)
+
+const withoutMeta = ({ meta, ...params }) => params
 
 const requestOf = options =>
   paramsOf(createClient().apiUrl(URL_TO_REQUEST, options))
@@ -71,6 +70,14 @@ const sentBySnippet = async options => {
 const methodOf = options =>
   sdkCall(URL_TO_REQUEST, options).match(/microlink\.(\w+)\(/)[1]
 
+const expectSameRequest = async options => {
+  const comparable =
+    methodOf(options) === 'metadata' ? params => params : withoutMeta
+  expect(comparable(await sentBySnippet(options))).toEqual(
+    comparable(requestOf(options))
+  )
+}
+
 afterEach(() => vi.unstubAllGlobals())
 
 describe('the JavaScript example sends the same request as the API example', () => {
@@ -82,7 +89,7 @@ describe('the JavaScript example sends the same request as the API example', () 
 
   test.each(METHOD_OPTIONS)('%s with its own %s', async (method, name) => {
     const options = REQUESTS[method]({ [name]: 'a' })
-    expect(await sentBySnippet(options)).toEqual(requestOf(options))
+    await expectSameRequest(options)
   })
 
   test.each(METHOD_OPTIONS)(
@@ -95,7 +102,7 @@ describe('the JavaScript example sends the same request as the API example', () 
           { [`${name}.nested`]: 'b' }
         ]) {
           const options = { ...REQUESTS[method](own), ...shared }
-          expect(await sentBySnippet(options)).toEqual(requestOf(options))
+          await expectSameRequest(options)
         }
       }
     }
@@ -106,7 +113,7 @@ describe('the JavaScript example sends the same request as the API example', () 
     async method => {
       const options = { ...REQUESTS[method](), viewport: { width: 1280 } }
       expect(methodOf(options)).toBe(method)
-      expect(await sentBySnippet(options)).toEqual(requestOf(options))
+      await expectSameRequest(options)
     }
   )
 
@@ -120,10 +127,27 @@ describe('the JavaScript example sends the same request as the API example', () 
     [{ insights: { lighthouse: { preset: 'desktop' } } }],
     [{ insights: { technologies: { unknown: 'a' } } }],
     [{ screenshot: true, pdf: true, palette: true }],
-    [{ insights: true, output: 'html' }]
+    [{ insights: true, output: 'html' }],
+    [{ insights: {}, output: 'html' }],
+    [{ insights: { technologies: false, lighthouse: false } }],
+    [{ insights: { lighthouse: false } }],
+    [{ insights: { unknown: 'a' } }],
+    [{ insights: { technologies: true, unknown: 'a' } }],
+    [{ screenshot: { clip: 'a' }, meta: { title: true } }]
   ])('no method can send %j', async options => {
     expect(methodOf(options)).toBe('metadata')
-    expect(await sentBySnippet(options)).toEqual(requestOf(options))
+    await expectSameRequest(options)
+  })
+
+  test.each([
+    [{ meta: false }],
+    [{ meta: { title: true, author: true } }],
+    [{ meta: { image: false } }],
+    [{ meta: false, palette: true }],
+    [{ meta: { title: true }, brand: true }]
+  ])('metadata keeps the meta of %j', async options => {
+    expect(methodOf(options)).toBe('metadata')
+    await expectSameRequest(options)
   })
 
   test.each([
@@ -133,7 +157,7 @@ describe('the JavaScript example sends the same request as the API example', () 
     [{ toString: { selector: 'a' } }, 'extract']
   ])('%j uses %s', async (data, method) => {
     expect(methodOf({ data })).toBe(method)
-    expect(await sentBySnippet({ data })).toEqual(requestOf({ data }))
+    await expectSameRequest({ data })
   })
 
   test('a top-level country does not replace the country of the rule', async () => {
@@ -142,6 +166,6 @@ describe('the JavaScript example sends the same request as the API example', () 
     }
     const options = { data, country: 'FR' }
     expect(methodOf(options)).toBe('extract')
-    expect(await sentBySnippet(options)).toEqual(requestOf(options))
+    await expectSameRequest(options)
   })
 })

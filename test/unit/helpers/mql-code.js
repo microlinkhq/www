@@ -298,7 +298,7 @@ const data = await microlink.screenshot('https://github.com', {
   })
 
   describe('SDK method translation in JavaScript', () => {
-    test('meta object still resolves to a plain metadata call', () => {
+    test('meta object is sent by the metadata call', () => {
       const result = mqlCode(testUrl, {
         meta: { title: true, description: true }
       })
@@ -307,7 +307,18 @@ const data = await microlink.screenshot('https://github.com', {
 
 const microlink = createClient()
 
-const data = await microlink.metadata('https://github.com')`)
+const data = await microlink.metadata('https://github.com', {
+  meta: {
+    title: true,
+    description: true
+  }
+})`)
+    })
+
+    test('meta: true is the default, so the metadata call leaves it out', () => {
+      expect(mqlCode(testUrl, { meta: true }).JavaScript).toContain(
+        "const data = await microlink.metadata('https://github.com')"
+      )
     })
 
     test('filter still resolves to a plain metadata call', () => {
@@ -901,16 +912,21 @@ const microlink = createClient()
 const data = await microlink.audio('https://soundcloud.com/tycho/tycho-awake')`)
     })
 
-    test('insights with both selections false emits no calls', () => {
+    test('insights with both selections false sends them in the metadata call', () => {
       const result = mqlCode(testUrl, {
         insights: { technologies: false, lighthouse: false }
       })
 
-      expect(result.JavaScript).not.toContain('await microlink.')
-      expect(result.JavaScript.trim())
-        .toBe(`import createClient from 'microlink.io'
+      expect(result.JavaScript).toBe(`import createClient from 'microlink.io'
 
-const microlink = createClient()`)
+const microlink = createClient()
+
+const data = await microlink.metadata('https://github.com', {
+  insights: {
+    technologies: false,
+    lighthouse: false
+  }
+})`)
     })
 
     test('insights as an empty object still emits both calls', () => {

@@ -261,6 +261,20 @@ const soleProductOf = options => {
 const combinesIntoMetadata = options =>
   Boolean(options.brand || (options.network && !isFunctionRequest(options)))
 
+const INSIGHT_BINDINGS = { technologies: 'technologies', lighthouse: 'report' }
+
+const INSIGHT_METHODS = Object.keys(INSIGHT_BINDINGS)
+
+const insightsByMethod = insights => {
+  if (insights === true || isEmptyOptionObject(insights)) {
+    return INSIGHT_METHODS.map(method => [method, true])
+  }
+  const entries = Object.entries(insights ?? {})
+  return entries.every(([name]) => INSIGHT_METHODS.includes(name))
+    ? entries.filter(([, value]) => value)
+    : []
+}
+
 const methodsSendSameOptions = ({ insights, ...options }) =>
   [
     ['screenshot', options.screenshot],
@@ -269,8 +283,7 @@ const methodsSendSameOptions = ({ insights, ...options }) =>
     ['embed', options.iframe],
     ['video', options.video],
     ['audio', options.audio],
-    ['technologies', insights?.technologies],
-    ['lighthouse', insights === true || insights?.lighthouse]
+    ...insightsByMethod(insights)
   ]
     .filter(([, value]) => value)
     .every(
@@ -289,10 +302,12 @@ const translateToSdkCalls = ({ sdkMethod, ...options }) => {
   const metadataCall = {
     method: 'metadata',
     binding: 'data',
-    opts: meta === false ? { meta, ...rest } : rest
+    opts: meta === false || isOptionObject(meta) ? { meta, ...rest } : rest
   }
 
-  if (sdkMethod === 'metadata' || !methodsSendSameOptions(rest)) { return [metadataCall] }
+  if (sdkMethod === 'metadata' || !methodsSendSameOptions(rest)) {
+    return [metadataCall]
+  }
 
   const soleProduct = meta === false ? soleProductOf(rest) : undefined
 
@@ -378,34 +393,14 @@ const translateToSdkCalls = ({ sdkMethod, ...options }) => {
     ]
   }
 
-  if (rest.insights) {
+  const insightMethods = insightsByMethod(rest.insights)
+  if (insightMethods.length > 0) {
     const { insights, ...shared } = rest
-    const calls = []
-    if (insights === true || insights.technologies) {
-      calls.push({
-        method: 'technologies',
-        binding: 'technologies',
-        opts: shared
-      })
-    }
-    if (insights === true || insights.lighthouse) {
-      calls.push({
-        method: 'lighthouse',
-        binding: 'report',
-        opts: { ...toOwnOptions(insights.lighthouse), ...shared }
-      })
-    }
-    if (
-      calls.length === 0 &&
-      typeof insights === 'object' &&
-      Object.keys(insights).length === 0
-    ) {
-      calls.push(
-        { method: 'technologies', binding: 'technologies', opts: shared },
-        { method: 'lighthouse', binding: 'report', opts: shared }
-      )
-    }
-    return calls
+    return insightMethods.map(([method, value]) => ({
+      method,
+      binding: INSIGHT_BINDINGS[method],
+      opts: { ...toOwnOptions(value), ...shared }
+    }))
   }
 
   if (rest.iframe) {
@@ -473,7 +468,7 @@ const translateToSdkCalls = ({ sdkMethod, ...options }) => {
     ]
   }
 
-  return [{ method: 'metadata', binding: 'data', opts: rest }]
+  return [metadataCall]
 }
 
 const toJsUrl = url =>
