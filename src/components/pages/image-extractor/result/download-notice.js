@@ -19,9 +19,9 @@ const ZIP_FAILED =
 const API_COST = `Open them from the list, or get them through the API: one request per image, and the free plan has ${FREE_PLAN_REQUESTS_PER_DAY} a day.`
 
 const noticeText = ({ saved, blocked, failed, isZipFailed }) => {
-  if (isZipFailed) return ZIP_FAILED
   return [
-    saved > 0 && `Saved ${countImages(saved)}.`,
+    isZipFailed && ZIP_FAILED,
+    !isZipFailed && saved > 0 && `Saved ${countImages(saved)}.`,
     failed.length > 0 &&
       `${countImages(failed.length)} couldn’t be downloaded.`,
     blocked.length > 0 &&

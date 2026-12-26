@@ -11,7 +11,9 @@ const fetchFile = async url => {
 
 export const zipBlobs = files => {
   const zip = new JSZip()
-  for (const { filename, blob } of files) zip.file(filename, blob)
+  for (const { filename, blob } of files) {
+    zip.file(filename, blob.arrayBuffer())
+  }
   return zip.generateAsync({ type: 'blob' })
 }
 

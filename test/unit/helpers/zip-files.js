@@ -87,8 +87,8 @@ describe('zipFiles', () => {
 
 test('zipBlobs packs blobs that are already downloaded', async () => {
   const blob = await zipBlobs([
-    { filename: 'one.png', blob: await new Response('first').arrayBuffer() },
-    { filename: 'two.jpg', blob: await new Response('second').arrayBuffer() }
+    { filename: 'one.png', blob: new Blob(['first']) },
+    { filename: 'two.jpg', blob: new Blob(['second']) }
   ])
   expect(await readZip(blob)).toEqual({
     'one.png': 'first',

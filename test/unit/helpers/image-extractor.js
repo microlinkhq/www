@@ -79,6 +79,43 @@ describe('toImages', () => {
     ).toEqual(['a.png', 'b.svg'])
   })
 
+  test.each([
+    'apng',
+    'avif',
+    'bmp',
+    'gif',
+    'heic',
+    'heif',
+    'ico',
+    'jfif',
+    'jxl',
+    'png',
+    'svg',
+    'tif',
+    'tiff',
+    'webp'
+  ])('reads %s from the file name', format => {
+    expect(filenames({ url: `https://a.example/a.${format}` })).toEqual([
+      `a.${format}`
+    ])
+  })
+
+  test.each(['jpg', 'jpeg'])('reads %s from the file name as jpg', format => {
+    expect(filenames({ url: `https://a.example/a.${format}` })).toEqual([
+      'a.jpg'
+    ])
+  })
+
+  test.each(['php', 'aspx', 'html'])(
+    'does not take the .%s of a script for an image format',
+    extension => {
+      const [image] = toImages({
+        images: [{ url: `https://a.example/thumb.${extension}?id=1` }]
+      })
+      expect(image).toMatchObject({ format: '', filename: 'thumb' })
+    }
+  )
+
   test('gives files with the same name different names', () => {
     expect(
       filenames(
@@ -191,6 +228,13 @@ describe('reading a file', () => {
     expect(fetcher.mock.calls.at(-1)[1].signal.aborted).toBe(true)
   })
 
+  test('directly, asks for nothing once the visitor has left', async () => {
+    const fetcher = vi.fn(async (_, { signal }) => signal.throwIfAborted())
+    await expect(
+      readDirect(CAT, { fetcher, signal: AbortSignal.abort() })
+    ).rejects.toMatchObject({ name: 'AbortError' })
+  })
+
   test('directly, gives up on a site that never answers', async () => {
     const timeout = new AbortController()
     vi.spyOn(AbortSignal, 'timeout').mockReturnValueOnce(timeout.signal)
@@ -274,6 +318,14 @@ describe('reading a file', () => {
       expect((await readThroughApi(CAT)).size).toBe(5)
     }
   )
+
+  test('through the API, accepts a type in any case', async () => {
+    microlink.request.mockResolvedValue({
+      body: new ArrayBuffer(2),
+      headers: new Headers({ 'content-type': 'Image/PNG' })
+    })
+    expect((await readThroughApi(CAT)).type).toBe('image/png')
+  })
 
   test.each([
     ['another type', { 'content-type': 'application/json' }],

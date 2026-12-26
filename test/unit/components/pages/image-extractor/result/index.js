@@ -468,6 +468,17 @@ describe('ImagesResult', () => {
     await mount()
     await click('Download 3')
     expect(text()).toContain('We couldn’t create the ZIP.')
+    expect(text()).not.toContain('Saved')
     expect(page.props(button('Download 3')).disabled).toBe(false)
+  })
+
+  test('explains the blocked images even when the ZIP fails', async () => {
+    state.zipFails = true
+    state.direct = refuse('c')
+    await mount()
+    await click('Download 3')
+    expect(text()).toContain('We couldn’t create the ZIP.')
+    expect(text()).toContain('The browser couldn’t save 1 image')
+    expect(button('Use 1 API request')).toBeTruthy()
   })
 })

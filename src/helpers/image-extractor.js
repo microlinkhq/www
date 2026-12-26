@@ -24,6 +24,24 @@ const NOT_NAME_SAFE = /[^\p{L}\p{M}\p{N}_-]+/gu
 const EDGE_DASHES = /^-+|-+$/g
 const FILE_EXTENSION = /\.([a-z0-9]{2,5})$/i
 const EXTENSIONS = { jpeg: 'jpg', 'svg+xml': 'svg' }
+const IMAGE_EXTENSIONS = new Set([
+  'apng',
+  'avif',
+  'bmp',
+  'gif',
+  'heic',
+  'heif',
+  'ico',
+  'jfif',
+  'jpeg',
+  'jpg',
+  'jxl',
+  'png',
+  'svg',
+  'tif',
+  'tiff',
+  'webp'
+])
 
 const isInline = url => url.startsWith(INLINE_PROTOCOL)
 
@@ -64,12 +82,13 @@ const toName = segment =>
     .join('')
     .replace(EDGE_DASHES, '') || DEFAULT_NAME
 
+const imageExtensionOf = segment => {
+  const extension = segment.match(FILE_EXTENSION)?.[1].toLowerCase()
+  return IMAGE_EXTENSIONS.has(extension) ? extension : ''
+}
+
 const toFormat = ({ type }, segment) => {
-  const format = (
-    type ||
-    segment.match(FILE_EXTENSION)?.[1] ||
-    ''
-  ).toLowerCase()
+  const format = type ? type.toLowerCase() : imageExtensionOf(segment)
   return EXTENSIONS[format] ?? format
 }
 
@@ -118,6 +137,7 @@ const isImageType = type =>
 const abortedByAny = signals => {
   const controller = new AbortController()
   for (const signal of signals) {
+    if (signal.aborted) controller.abort(signal.reason)
     signal.addEventListener('abort', () => controller.abort(signal.reason), {
       once: true
     })
@@ -155,9 +175,9 @@ const contentTypeOf = headers =>
 
 export const readThroughApi = async ({ url }) => {
   const { body, headers } = await microlink.request(url, { embed: 'image.url' })
-  const type = contentTypeOf(headers)
-  if (!isImageType(type)) throw new Error('The API found no image.')
-  return new Blob([body], { type })
+  const blob = new Blob([body], { type: contentTypeOf(headers) })
+  if (!isImageType(blob.type)) throw new Error('The API found no image.')
+  return blob
 }
 
 export const readImages = async (images, read, { concurrency, signal }) => {
