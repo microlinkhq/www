@@ -108,7 +108,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can Microlink return the same iframe HTML that Iframely does?',
-    text: 'For oEmbed providers, yes. Microlink’s embed API returns the provider iframe HTML plus normalized title, description, image, logo, and color palette. Iframely advertises 1,900+ publishers with proprietary discovery on top of oEmbed; Microlink covers 300+ oEmbed providers plus universal Open Graph and Twitter Card\u00a0fallback.',
     answer: (
       <>
         <div>
@@ -133,7 +132,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Does Microlink replace a separate proxy service?',
-    text: 'Yes, on every API key, free included. Microlink ships a built-in proxy layer, on by default, that resolves and rotates proxies automatically when a target site blocks the request, and detects the antibot or CAPTCHA provider in the way. Detection logic is open source as is-antibot. Supported antibot providers: Cloudflare, DataDome, Akamai, PerimeterX, Kasada, Imperva, AWS WAF, Vercel Attack Mode, Shape Security. Every response carries an x-fetch-mode header that shows whether the proxy\u00a0was\u00a0used.',
     answer: (
       <>
         <div>
@@ -159,7 +157,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How hard is it to migrate from Iframely to Microlink?',
-    text: 'For the data shape, it is short. Iframely returns title, description, thumbnail, oEmbed-style media, and links. Microlink returns the same normalized fields plus image palettes, logos, and color metadata. For the iframe.ly/api/iframely endpoint, swap to api.microlink.io with the same url parameter and add a paid plan API key if you need higher\u00a0limits.',
     answer: (
       <>
         <div>
@@ -185,7 +182,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Is Microlink open source?',
-    text: 'The core is. Metascraper (metadata extraction), MQL (the query language), and Browserless (the headless browser layer) are all published on GitHub under the MIT license. The hosted API at microlink.io bundles those components with managed proxies, antibot tooling, edge caching, and a 99.9% SLA on paid plans. Iframely also publishes its URL engine under the MIT license, with some parsers kept private to its cloud service; its open-source code stops at metadata and embeds, while Microlink’s includes the headless browser\u00a0layer.',
     answer: (
       <>
         <div>

@@ -5,6 +5,7 @@ import Box from 'components/elements/Box'
 import Meta from 'components/elements/Meta/Meta'
 import { Hero } from 'components/pages/sharing-debugger/hero'
 import Faq from 'components/patterns/Faq/Faq'
+import faqStructured from 'components/patterns/Faq/faq-structured'
 import { Link } from 'components/elements/Link'
 import { SharingDebuggerExtensionBanner } from 'components/patterns/ChromeExtensionBanner/ChromeExtensionBanner'
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
@@ -13,7 +14,6 @@ import { OFFER_CURRENCY } from 'helpers/schema-org'
 const TOP_FAQ_ITEMS = [
   {
     question: 'How do I debug a broken link preview for any URL?',
-    text: 'Paste any URL into the sharing debugger to inspect its title, description, image, favicon, canonical URL, locale, and platform previews. Then compare the detected metadata with the recommended fixes and re-run the check after updating your tags.',
     answer: (
       <>
         <div>
@@ -41,7 +41,6 @@ const TOP_FAQ_ITEMS = [
   {
     question:
       'Why is my URL showing the wrong title or description when shared?',
-    text: 'The wrong sharing text usually comes from missing Open Graph tags, conflicting metadata sources, stale platform caches, or JavaScript-injected tags that are not rendered consistently. Check title, meta description, og:title, og:description, and canonical URL together to find the mismatch.',
     answer: (
       <>
         <div>
@@ -68,7 +67,6 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'Is this a Twitter card validator?',
-    text: "Yes. X's own Card Validator no longer shows a card preview, so paste your URL here instead. You get a Twitter card preview next to Facebook, LinkedIn, WhatsApp, and Slack, and every missing title, description, or image comes with a ready-to-paste fix that includes the right twitter:card tag.",
     answer: (
       <>
         <div>
@@ -86,7 +84,6 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'Why is my og:image missing or not showing?',
-    text: 'A missing social image usually means og:image is absent, blocked, too large, too small, or cached incorrectly by the platform. Use a valid public image URL, ideally around 1200x630, and verify that both Open Graph and Twitter image tags point to the right file.',
     answer: (
       <>
         <div>
@@ -362,18 +359,9 @@ export const Head = () => (
         ]
       },
       {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
+        ...faqStructured(TOP_FAQ_ITEMS),
         '@id': 'https://microlink.io/tools/sharing-debugger#faq',
-        url: 'https://microlink.io/tools/sharing-debugger',
-        mainEntity: TOP_FAQ_ITEMS.map(({ question, text }) => ({
-          '@type': 'Question',
-          name: question,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text
-          }
-        }))
+        url: 'https://microlink.io/tools/sharing-debugger'
       }
     ]}
   />

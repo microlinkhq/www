@@ -343,7 +343,6 @@ export const FAQ_CAPTION =
 export const FAQ_ITEMS = [
   {
     question: 'When did the Clearbit Logo API shut down?',
-    text: `On ${CLEARBIT_SHUTDOWN_DATE}. HubSpot, which owns Clearbit, deprecated the free logo.clearbit.com endpoint in 2025, ran a planned 24-hour outage on November 12, 2025, and turned it off for good on ${CLEARBIT_SHUTDOWN_DATE}. An earlier notice gave December 1, 2025; the later notice moved it to December 8. Requests to logo.clearbit.com no longer return logos.`,
     answer: (
       <div>
         On {CLEARBIT_SHUTDOWN_DATE}. HubSpot, which owns Clearbit, deprecated
@@ -359,9 +358,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What replaces logo.clearbit.com in an img tag?',
-    text: `For a public page, resolve the logo on your server with your API key, store the file and serve it yourself, or point the img at unavatar.io/{domain} with a publishable token. To test, point the src at api.microlink.io with the site URL encoded in url and embed=logo.url added, for example ${microlinkLogoUrl(
-      EXAMPLE_SITE
-    )}. That URL returns the logo file itself, but without a key it answers ${KEYLESS_REQUESTS_PER_DAY} requests a day per visitor.`,
     answer: (
       <div>
         For a public page, resolve the logo on your server with your API key,
@@ -378,7 +374,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Is Logo.dev the official Clearbit replacement?',
-    text: 'HubSpot recommends it in its sunset notice, and Logo.dev says the team that built the Clearbit Logo API builds it. It keeps the closest URL shape: change the host to img.logo.dev and add a publishable token. Clearbit itself pointed paying customers to its authenticated Company Enrichment and Name to Domain APIs, which return a logo field.',
     answer: (
       <div>
         HubSpot recommends it in its sunset notice, and Logo.dev says the team
@@ -392,7 +387,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can I get the brand colors with the logo?',
-    text: 'Yes. Add palette=true and the logo gains a palette array ordered from most dominant color to least, plus background_color, color and alternative_color picked for WCAG contrast. It is the same request, at the same price.',
     answer: (
       <div>
         Yes. Add <Link href='/docs/api/parameters/palette'>palette=true</Link>{' '}
@@ -408,7 +402,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Do I need an API key?',
-    text: `Not to try it: ${KEYLESS_REQUESTS_PER_DAY} requests a day need no key. The free API key covers the same ${FREE_PLAN_REQUESTS_PER_DAY} requests a day, ${FREE_PLAN_CONCURRENT_REQUESTS} at a time, with no card. Keys go in the x-api-key header, so for a public page, resolve the logo on your server and store the image file, or put the key behind a proxy.`,
     answer: (
       <div>
         Not to try it: {KEYLESS_REQUESTS_PER_DAY}&nbsp;requests a day need no
@@ -422,7 +415,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What happens when a site has no logo?',
-    text: 'Microlink checks the page markup first, then the BIMI record in DNS, then the favicon, so nearly every site returns something. When none exists, data.logo is null and you render your own placeholder. Logo.dev generates a monogram instead unless fallback=404 is set.',
     answer: (
       <div>
         Microlink checks the page markup first, then the{' '}
@@ -438,7 +430,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Is there a Microlink option that keeps a plain image URL?',
-    text: 'unavatar.io, built by the Microlink team, resolves a domain such as unavatar.io/reddit.com to a logo from BIMI, DuckDuckGo, Google and Microlink, and takes a publishable pk_ token in img tags. Anonymous requests get a small daily allowance per IP, and free plans need an attribution link.',
     answer: (
       <div>
         <Link href={SOURCES.unavatar}>unavatar.io</Link>, built by the Microlink

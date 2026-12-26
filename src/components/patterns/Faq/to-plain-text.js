@@ -14,6 +14,10 @@ const walk = node => {
   return ''
 }
 
-const toPlainText = node => walk(node).replace(/\s+/g, ' ').trim()
+const toPlainText = node =>
+  walk(node)
+    .replace(/\u2011/g, '-')
+    .replace(/\s+/g, ' ')
+    .trim()
 
 export default toPlainText

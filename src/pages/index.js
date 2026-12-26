@@ -7,7 +7,7 @@ import { useSiteMetadata } from 'components/hook/use-site-meta'
 import Layout from 'components/patterns/Layout'
 import LazyRender from 'components/elements/IntersectionObserver'
 import { CurrencyProvider } from 'components/hook/use-currency'
-import toPlainText from 'components/patterns/Faq/to-plain-text'
+import faqStructured from 'components/patterns/Faq/faq-structured'
 import React, { lazy, Suspense, useEffect, useState } from 'react'
 import { OFFER_CURRENCY } from 'helpers/schema-org'
 
@@ -129,18 +129,9 @@ export const Head = () => {
   })
 
   const faqStructuredData = JSON.stringify({
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
+    ...faqStructured(getFaqQuestions()),
     '@id': 'https://microlink.io/#faq',
-    url: 'https://microlink.io',
-    mainEntity: getFaqQuestions().map(({ question, answer }) => ({
-      '@type': 'Question',
-      name: question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text: toPlainText(answer)
-      }
-    }))
+    url: 'https://microlink.io'
   })
 
   return (

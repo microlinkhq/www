@@ -119,7 +119,6 @@ export const FAQ_CAPTION =
 export const FAQ_ITEMS = [
   {
     question: 'What does the brand API return?',
-    text: 'Five groups from one render: logo (icon, wordmark and dark variant), colors (roles, palette with the share of the page each color covers, and the CSS variables), typography (font families with their files and the type scale), layout (spacing, radius, shadows, container width, breakpoints and motion) and components (buttons, links, inputs, cards and the navigation bar, with hover and focus states).',
     answer: (
       <>
         <div>
@@ -142,7 +141,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can I extract design tokens from a website?',
-    text: 'Yes. Colors come back by role next to the CSS variables that set colors, lengths and fonts, typography as a scale from display to small, and layout as spacing, radius, shadow, breakpoint and motion scales. Map them to your own tokens, or turn them into a DESIGN.md file with the DESIGN.md generator.',
     answer: (
       <>
         <div>
@@ -160,7 +158,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can I ask for the logo only?',
-    text: 'Yes. Ask for the logo group alone and the response carries only the logo: the icon, the wordmark and the dark variant, each with its URL, format and size.',
     answer: (
       <>
         <div>
@@ -178,7 +175,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can I get the dark theme?',
-    text: 'Yes. Set colorScheme to dark and the page is rendered in its dark theme. The response says which scheme it measured, and the dark answer is cached apart from the light one.',
     answer: (
       <>
         <div>
@@ -195,7 +191,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can I ask only for the groups I need?',
-    text: 'Yes. Pass an object instead of true, such as brand.layout=false in a query string. A skipped group is not extracted, so the request does less work. A brand that reads only the logo opens no browser page at all.',
     answer: (
       <>
         <div>
@@ -213,7 +208,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How do I use it with an AI agent?',
-    text: 'Give the agent the JSON response, or call the API from the Microlink MCP server. To hand a coding agent a file, the DESIGN.md generator turns the same answer into a DESIGN.md.',
     answer: (
       <>
         <div>
@@ -234,7 +228,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How much does a brand request cost?',
-    text: `A brand request counts as one request, like a screenshot, and adding a screenshot to it still counts as one. It works on every plan, and the free API key allows the same ${FREE_PLAN_REQUESTS_PER_DAY} requests per day as the free endpoint.`,
     answer: (
       <>
         <div>

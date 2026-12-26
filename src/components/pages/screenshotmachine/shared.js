@@ -118,7 +118,6 @@ const SPEED_ANSWER = `Both services produce high-quality screenshots. Microlink 
 export const FAQ_ITEMS = [
   {
     question: 'Is there a free Screenshot\u00a0Machine alternative?',
-    text: `Yes. Microlink’s free tier gives you ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card, with proxy, headers and ttl, served from the same ${CDN_EDGES} edge network as paid plans. Screenshot\u00a0Machine’s free tier is ${COMPETITOR_FREE_VOLUME} fresh screenshots per\u00a0month.`,
     answer: (
       <>
         <div>
@@ -137,7 +136,6 @@ export const FAQ_ITEMS = [
   {
     question:
       'How does Microlink compare to Screenshot\u00a0Machine for screenshot quality?',
-    text: `${SPEED_ANSWER} Our comparison of six screenshot APIs covers price per 1,000 as well.`,
     answer: (
       <div>
         {SPEED_ANSWER} Our{' '}
@@ -150,7 +148,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can I migrate from Screenshot\u00a0Machine to Microlink easily?',
-    text: 'Yes. Screenshot\u00a0Machine uses a simple GET API with parameters like url, dimension, device, format, delay, and zoom. Microlink accepts the same capture concepts under its own parameter names. Most migrations involve updating the API endpoint and key. The screenshot docs cover every parameter with examples. Paste your existing code into any LLM and ask it to migrate to Microlink. Or email hello@microlink.io and we’ll help\u00a0directly.',
     answer: (
       <>
         <div>
@@ -191,7 +188,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How does Microlink handle sites with cookie banners or ads?',
-    text: 'Microlink supports ad blocking via the adblock parameter and custom CSS/JS injection to dismiss consent dialogs before the screenshot is taken. Screenshot\u00a0Machine supports cookie-banner handling through its click and hide selector parameters, but it does not advertise a dedicated ad-blocking or cookie-blocking rules\u00a0engine.',
     answer: (
       <div>
         Microlink supports ad blocking via the{' '}

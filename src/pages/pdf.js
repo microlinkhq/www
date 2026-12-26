@@ -18,7 +18,6 @@ import {
   ProductInformation,
   getFaqQuestions
 } from 'components/pages/pdf/product-information'
-import toPlainText from 'components/patterns/Faq/to-plain-text'
 import { UseCases } from 'components/pages/pdf/use-cases'
 import { Timings } from 'components/pages/pdf/timings'
 import Subhead from 'components/elements/Subhead'
@@ -31,6 +30,7 @@ import {
   STARTING_PRICE_EUR
 } from 'helpers/pro-plans'
 import { OFFER_CURRENCY, ORGANIZATION, WEBSITE } from 'helpers/schema-org'
+import faqStructured from 'components/patterns/Faq/faq-structured'
 
 const FEATURES = [
   {
@@ -145,16 +145,8 @@ export const Head = () => (
           ]
         },
         {
-          '@type': 'FAQPage',
-          '@id': 'https://microlink.io/pdf#faq',
-          mainEntity: getFaqQuestions().map(({ question, answer }) => ({
-            '@type': 'Question',
-            name: question,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: toPlainText(answer)
-            }
-          }))
+          ...faqStructured(getFaqQuestions()),
+          '@id': 'https://microlink.io/pdf#faq'
         }
       ]
     }}

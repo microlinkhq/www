@@ -56,7 +56,7 @@ exports[`alternative page structured data > apiflash 1`] = `
         "name": "Can I migrate from ApiFlash urltoimage to Microlink quickly?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Usually, yes. ApiFlash uses a urltoimage endpoint with parameters like url, full_page, format, wait_for, headers, and cookies. Microlink supports the same capture concepts, even though some parameter names differ. In practice, most migrations are endpoint-and-parameter mapping work."
+          "text": "Usually, yes. ApiFlash uses a urltoimage endpoint with parameters like url, full_page, format, wait_for, headers, and cookies. Microlink supports the same capture concepts, even though some parameter names differ. In practice, most migrations are endpoint-and-parameter mapping work. Start from the screenshot docs and adapt your existing request shape."
         }
       },
       {
@@ -141,7 +141,7 @@ exports[`alternative page structured data > clearbit 1`] = `
         "name": "When did the Clearbit Logo API shut down?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "On December 8, 2025. HubSpot, which owns Clearbit, deprecated the free logo.clearbit.com endpoint in 2025, ran a planned 24-hour outage on November 12, 2025, and turned it off for good on December 8, 2025. An earlier notice gave December 1, 2025; the later notice moved it to December 8. Requests to logo.clearbit.com no longer return logos."
+          "text": "On December 8, 2025. HubSpot, which owns Clearbit, deprecated the free logo.clearbit.com endpoint in 2025, ran a planned 24-hour outage on November 12, 2025, and turned it off for good on December 8, 2025, as the HubSpot developer changelog and the Clearbit changelog record. An earlier notice gave December 1, 2025; the later notice moved it to December 8. Requests to logo.clearbit.com no longer return logos."
         }
       },
       {
@@ -157,7 +157,7 @@ exports[`alternative page structured data > clearbit 1`] = `
         "name": "Is Logo.dev the official Clearbit replacement?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "HubSpot recommends it in its sunset notice, and Logo.dev says the team that built the Clearbit Logo API builds it. It keeps the closest URL shape: change the host to img.logo.dev and add a publishable token. Clearbit itself pointed paying customers to its authenticated Company Enrichment and Name to Domain APIs, which return a logo field."
+          "text": "HubSpot recommends it in its sunset notice, and Logo.dev says the team that built the Clearbit Logo API builds it. It keeps the closest URL shape: change the host to img.logo.dev and add a publishable token, as its migration guide shows. Clearbit itself pointed paying customers to its authenticated Company Enrichment and Name to Domain APIs, which return a logo field."
         }
       },
       {
@@ -165,7 +165,7 @@ exports[`alternative page structured data > clearbit 1`] = `
         "name": "Can I get the brand colors with the logo?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Add palette=true and the logo gains a palette array ordered from most dominant color to least, plus background_color, color and alternative_color picked for WCAG contrast. It is the same request, at the same price."
+          "text": "Yes. Add palette=true and the logo gains a palette array ordered from most dominant color to least, plus background_color, color and alternative_color picked for WCAG contrast. It is the same request, at the same price. See brand colors from any website."
         }
       },
       {
@@ -173,7 +173,7 @@ exports[`alternative page structured data > clearbit 1`] = `
         "name": "Do I need an API key?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Not to try it: 5 requests a day need no key. The free API key covers the same 5 requests a day, 2 at a time, with no card. Keys go in the x-api-key header, so for a public page, resolve the logo on your server and store the image file, or put the key behind a proxy."
+          "text": "Not to try it: 5 requests a day need no key. The free API key covers 5 requests a day, 2 at a time, with no card. Keys go in the x-api-key header, so for a public page, resolve the logo on your server and store the image file, or put the key behind a proxy."
         }
       },
       {
@@ -237,7 +237,7 @@ exports[`alternative page structured data > cloudflare 1`] = `
         "name": "Can I embed a Cloudflare Browser Run screenshot directly in an image tag?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Not directly. Cloudflare’s endpoint is an authenticated POST: the request carries your API token, so it can never run from a browser tag. Every capture has to route through your backend, and storing, caching, and serving the binary is your job. Microlink screenshots are plain GET URLs that return a CDN-hosted image, so you can drop them into an image tag, a CSS background, or an Open Graph meta tag with no backend at all."
+          "text": "Not directly. Cloudflare’s endpoint is an authenticated POST: the request carries your API token, so it can never run from a browser tag. Every capture has to route through your backend, and storing, caching, and serving the binary is your job. Microlink screenshots are plain GET URLs that return a CDN-hosted image, so you can drop them into an image tag, a CSS background, or an Open Graph meta tag with no backend at all. See the screenshot docs for the embed patterns."
         }
       },
       {
@@ -245,7 +245,7 @@ exports[`alternative page structured data > cloudflare 1`] = `
         "name": "Why doesn’t Cloudflare’s screenshot endpoint include a proxy for blocked pages?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Cloudflare is the world’s largest bot-protection vendor. The walls that block screenshot requests are often Cloudflare’s own product. Its Browser Run docs are explicit that the configurable user agent does not bypass bot protection. With any API key, free included, a Microlink screenshot blocked by a bot wall is retried from the page HTML fetched through proxy tiers. If the wall holds, the request returns EPROXYNEEDED. To route the whole capture, set proxy.location for a proxy in one of 181 countries, or proxy.url for your own server. Both work on every API key, free included."
+          "text": "Cloudflare is the world’s largest bot-protection vendor. The walls that block screenshot requests are often Cloudflare’s own product. Its Browser Run docs are explicit that the configurable user agent “does not bypass bot protection.” With any API key, free included, a Microlink screenshot blocked by a bot wall is retried from the page HTML fetched through proxy tiers. If the wall holds, the request returns EPROXYNEEDED. To route the whole capture, set proxy.location for a proxy in one of 181 countries, or proxy.url for your own server. Both work on every API key, free included."
         }
       },
       {
@@ -261,7 +261,7 @@ exports[`alternative page structured data > cloudflare 1`] = `
         "name": "How do I migrate from the Cloudflare screenshot endpoint to Microlink?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The capture concepts map one-to-one: url stays url, fullPage becomes screenshot.fullPage, selector becomes screenshot.element, and viewport, waitForSelector, cookies, and setExtraHTTPHeaders all have direct equivalents. The main change is simpler plumbing: Microlink is a GET request with query parameters instead of an authenticated POST with a JSON body, and the response is a hosted image URL instead of a binary you need to store."
+          "text": "The capture concepts map one-to-one: url stays url, fullPage becomes screenshot.fullPage, selector becomes screenshot.element, and viewport, waitForSelector, cookies, and setExtraHTTPHeaders all have direct equivalents. The main change is simpler plumbing: Microlink is a GET request with query parameters instead of an authenticated POST with a JSON body, and the response is a hosted image URL instead of a binary you need to store. Start from the screenshot guide."
         }
       },
       {
@@ -341,7 +341,7 @@ exports[`alternative page structured data > context-dev 1`] = `
         "name": "Can Microlink extract logos and brand assets like Context.dev?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. The metadata engine, Metascraper, has been extracting logos, brand images, and publisher data in the open for years, and the logo API adds detection with color palettes and sizing information. Need a hotlinkable asset? embed=logo.url turns the API URL into the logo itself. The response mimics the original resource’s headers and body, so it drops straight into an image tag."
+          "text": "Yes. The metadata engine, Metascraper, has been extracting logos, brand images, and publisher data in the open for years, and the brand API adds detection with color palettes and sizing information. Need a hotlinkable asset? embed=logo.url turns the API URL into the logo itself. The response mimics the original resource’s headers and body, so it drops straight into an image tag."
         }
       },
       {
@@ -349,7 +349,7 @@ exports[`alternative page structured data > context-dev 1`] = `
         "name": "Does Microlink return LLM-ready markdown like Context.dev?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Any URL (a web page, a PDF, or a docx, xlsx, or pptx document) converts to clean markdown with about 80% fewer tokens than raw HTML, via the API or the one-line shortcut endpoint markdown.microlink.io/{url}. Adblock ships enabled by default, so ads, trackers, and cookie banners are stripped before conversion."
+          "text": "Yes. Any URL (a web page, a PDF, or a docx, xlsx, or pptx document) converts to clean markdown with about 80% fewer tokens than raw HTML. See the URL to markdown guide, or use the one-line shortcut endpoint markdown.microlink.io/{url}. Adblock ships enabled by default, so ads, trackers, and cookie banners are stripped before conversion."
         }
       },
       {
@@ -373,7 +373,7 @@ exports[`alternative page structured data > context-dev 1`] = `
         "name": "How do I migrate from Context.dev to Microlink?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Migration is mostly request rewriting: swap the Bearer header for x-api-key, turn a POST /web/scrape body (or the older GET /web/scrape/markdown?url= route) into ?url= plus data.markdown.attr=markdown, and delete the separate Retrieve Brand call. Metadata comes standard and screenshot is a parameter on the same request."
+          "text": "Migration is mostly request rewriting: swap the Bearer header for x-api-key, turn a POST /web/scrape body (or the older GET /web/scrape/markdown?url= route) into ?⁠url= plus data.markdown.attr=markdown, and delete the separate Retrieve Brand call. Metadata comes standard and screenshot is a parameter on the same request. Start from the markdown guide and the metadata guide."
         }
       },
       {
@@ -421,7 +421,7 @@ exports[`alternative page structured data > convertapi 1`] = `
         "name": "How does ConvertAPI bill?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "ConvertAPI’s pricing page bills per conversion. Business is $390 a month for 50,000 conversions, and every plan charges $0.05 per extra conversion, $50 per 1,000. Microlink counts one request per PDF, from a web page or an office file."
+          "text": "ConvertAPI’s pricing page bills per conversion. Business is $390/month for 50,000 conversions, and every plan charges $0.05 per extra conversion, $50 per 1,000. Microlink counts one request per PDF, from a web page or an office file."
         }
       },
       {
@@ -429,7 +429,7 @@ exports[`alternative page structured data > convertapi 1`] = `
         "name": "What do 50,000 PDFs a month cost on ConvertAPI and Microlink?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "ConvertAPI Business is $390 a month for 50,000 conversions, $7.80 per 1,000, or $325 a month billed annually, $6.50 per 1,000. Microlink Growth is $399 a month for 300,000 requests, $1.33 per 1,000 if you use them all. At exactly 50,000 PDFs ConvertAPI costs $9 less, or $74 less billed annually. Its extra conversions cost $0.05 each, so on monthly billing Microlink costs less from 50,181 PDFs."
+          "text": "ConvertAPI Business is $390/month for 50,000 conversions, $7.80 per 1,000, or $325/month billed annually, $6.50 per 1,000. Microlink Growth is $399/month for 300,000 requests, $1.33 per 1,000 if you use them all. At exactly 50,000 PDFs ConvertAPI costs $9 less, or $74 less billed annually. Its extra conversions cost $0.05 each, so on monthly billing Microlink costs less from 50,181 PDFs."
         }
       },
       {
@@ -517,7 +517,7 @@ exports[`alternative page structured data > docraptor 1`] = `
         "name": "What do 40,000 PDFs a month cost on each?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "DocRaptor Silver is $1,000 a month for 40,000 documents, $25.00 per 1,000. Microlink Growth is $399 a month for 300,000 requests, $1.33 per 1,000 if you use them all. Both count one unit per document, so the gap holds whatever the PDFs weigh."
+          "text": "DocRaptor Silver is $1,000/month for 40,000 documents, $25.00 per 1,000. Microlink Growth is $399/month for 300,000 requests, $1.33 per 1,000 if you use them all. Both count one unit per document, so the gap holds whatever the PDFs weigh."
         }
       },
       {
@@ -525,7 +525,7 @@ exports[`alternative page structured data > docraptor 1`] = `
         "name": "What about lower volumes?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "DocRaptor Basic is $15 a month for 125 documents ($120.00 per 1,000, $0.12 each after that), and Max is $149 for 5,000 ($29.80 per 1,000, $0.03 each after that). Microlink Hobby is $19 a month for 2,000 requests and Plus is $59 for 10,000, $90 less than Max. Up to 125 documents a month, DocRaptor Basic costs $4 less than Hobby. Microlink’s free plan gives 5 requests/day, renews daily, no credit card."
+          "text": "DocRaptor Basic is $15/month for 125 documents ($120.00 per 1,000, $0.12 each after that), and Max is $149/month for 5,000 ($29.80 per 1,000, $0.03 each after that). Microlink Hobby is $19/month for 2,000 requests and Plus is $59/month for 10,000, $90 less than Max. Up to 125 documents a month, DocRaptor Basic costs $4 less than Hobby. Microlink’s free plan gives 5 requests/day, renews daily, no credit card."
         }
       },
       {
@@ -565,7 +565,7 @@ exports[`alternative page structured data > docraptor 1`] = `
         "name": "How much work is it to move from DocRaptor?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "For URL sources, send the same URL to Microlink with pdf=true and set paper size and margins with pdf.format and pdf.margin. Layout that lives in CSS paged media rules, such as running headers or a table of contents, will not carry over, so check those documents first."
+          "text": "For URL sources, send the same URL to Microlink with pdf=true and set paper size and margins with pdf.format and pdf.margin. Layout that lives in CSS paged media rules, such as running headers or a table of contents, will not carry over, so check those documents first. Start from the PDF guide."
         }
       }
     ]
@@ -629,7 +629,7 @@ exports[`alternative page structured data > embedly 1`] = `
         "name": "Can Microlink replace Embedly’s Embed, Extract, and Display APIs?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Embed and Extract: yes. Microlink’s metadata endpoint returns the same normalized fields Extract does and the same iframe HTML payload Embed returns for supported providers. Display: partial. Embedly Display is an on-the-fly image transform API. Microlink does not provide equivalent image-transform capabilities. Pair Microlink with a dedicated image CDN if you need image optimization."
+          "text": "Embed and Extract: yes. Microlink’s metadata endpoint returns the same normalized fields Extract does (title, description, image, author, publisher, oEmbed-style media) and the same iframe HTML payload Embed returns for supported providers. Pass any URL to the embed API and the response covers both jobs. Display: partial. Embedly Display is an on-the-fly image transform API (resize, crop, format conversion). Microlink does not provide equivalent image-transform capabilities. If image optimization is a load-bearing part of your stack, pair Microlink with a dedicated image CDN (Cloudinary, Imgix, ImageKit)."
         }
       },
       {
@@ -637,7 +637,7 @@ exports[`alternative page structured data > embedly 1`] = `
         "name": "Does Microlink replace a separate proxy service?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes, on every API key, free included. Microlink ships a built-in proxy layer, on by default, that resolves and rotates proxies automatically when a target site blocks the request, and detects the antibot or CAPTCHA provider in the way. Detection logic is open source as is-antibot. Supported antibot providers: Cloudflare, DataDome, Akamai, PerimeterX, Kasada, Imperva, AWS WAF, Vercel Attack Mode, Shape Security. Embedly does not advertise any equivalent capability."
+          "text": "Yes, on every API key, free included. Microlink ships a built-in proxy layer, on by default, that resolves and rotates proxies automatically when a target site blocks the request, and detects the antibot or CAPTCHA provider in the way. The detection logic is open source as is-antibot. Supported antibot providers: Cloudflare, DataDome, Akamai, PerimeterX, Kasada, Imperva, AWS WAF, Vercel Attack Mode, Shape Security. The full breakdown lives on the proxy feature page. Embedly does not advertise any equivalent capability."
         }
       },
       {
@@ -645,7 +645,7 @@ exports[`alternative page structured data > embedly 1`] = `
         "name": "How do I migrate from Embedly to Microlink?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The data shapes are close enough that most card components only need a thin adapter. Embedly returns title, description, thumbnail, oEmbed-style media, and provider info; Microlink returns the same fields plus color palette, logo URL, and dominant color metadata. At the network layer, swap i.embed.ly/1/oembed?url=…&key=… for pro.microlink.io?url=… with your free Microlink API key (5 requests/day, renews daily, no credit card)."
+          "text": "The data shapes are close enough that most card components only need a thin adapter. Embedly returns title, description, thumbnail, oEmbed-style media, and provider info; Microlink returns the same fields plus color palette, logo URL, and dominant color metadata. At the network layer, swap i.embed.ly/1/oembed?url=…&key=… for pro.microlink.io?url=… with your free Microlink API key (5 requests/day, renews daily, no credit card). The embed guide walks through the full mapping."
         }
       },
       {
@@ -661,7 +661,7 @@ exports[`alternative page structured data > embedly 1`] = `
         "name": "Is Microlink open source?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The core is. Metascraper (metadata extraction), MQL (the query language), and Browserless (the headless browser layer) are all published on GitHub under the MIT license. The hosted API at microlink.io bundles those components with managed proxies, antibot tooling, edge caching, and a 99.9% SLA on paid plans. Embedly’s pipeline is fully proprietary today."
+          "text": "The core is. Metascraper (metadata extraction), MQL (the query language), and Browserless (the headless browser layer) are all published on GitHub under the MIT license, so you can audit, fork, or self-host the underlying pipeline. The hosted API at microlink.io bundles those components with managed proxies, antibot tooling, edge caching, and a 99.9% SLA on paid plans. Embedly’s pipeline is fully proprietary today."
         }
       }
     ]
@@ -717,7 +717,7 @@ exports[`alternative page structured data > firecrawl 1`] = `
         "name": "Does Microlink return LLM-ready markdown like Firecrawl?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. One GET request returns any URL as clean markdown. Because adblock ships enabled by default, ads, trackers, and cookie banners are stripped before conversion, so the markdown arrives free of consent noise. The token math matters for LLM workloads: markup, scripts and styles are dropped, so the same page costs about 80% fewer tokens than raw HTML."
+          "text": "Yes. One GET request returns any URL as clean markdown. See the URL to markdown guide. Because adblock ships enabled by default, ads, trackers, and cookie banners are stripped before conversion, so the markdown arrives free of consent noise. The token math matters for LLM workloads: markup, scripts and styles are dropped, so the same page costs about 80% fewer tokens than raw HTML."
         }
       },
       {
@@ -757,7 +757,7 @@ exports[`alternative page structured data > firecrawl 1`] = `
         "name": "How do I migrate from Firecrawl’s scrape endpoint to Microlink?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Swap the authenticated POST for a plain GET. Firecrawl’s formats: [markdown] becomes data.markdown.attr=markdown (add embed=markdown to receive raw markdown instead of JSON), and the metadata Firecrawl returns alongside the content is included in Microlink’s standard response by default. Screenshots, headers, and browser automation map to query parameters too."
+          "text": "Swap the authenticated POST for a plain GET. Firecrawl’s formats: [\\"markdown\\"] becomes data.markdown.attr=markdown (add embed=markdown to receive raw markdown instead of JSON), and the metadata Firecrawl returns alongside the content is included in Microlink’s standard response by default. Screenshots, headers, and browser automation map to query parameters too. Start from the markdown guide and adapt one request at a time."
         }
       },
       {
@@ -866,7 +866,7 @@ exports[`alternative page structured data > gotenberg 1`] = `
         "name": "How do I try Microlink without paying?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Microlink gives you 5 requests/day, renews daily, no credit card, with proxy, headers and ttl, and a 30 second request timeout instead of up to 90. Point it at the URL you convert with Gotenberg today and compare the PDF."
+          "text": "Microlink gives you 5 requests/day, renews daily, no credit card, with proxy, headers and ttl, and a 30 second request timeout instead of up to 90. Point it at the URL you convert with Gotenberg today and compare the PDF. Start from the PDF guide."
         }
       }
     ]
@@ -930,7 +930,7 @@ exports[`alternative page structured data > iframely 1`] = `
         "name": "Can Microlink return the same iframe HTML that Iframely does?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "For oEmbed providers, yes. Microlink’s embed API returns the provider iframe HTML plus normalized title, description, image, logo, and color palette. Iframely advertises 1,900+ publishers with proprietary discovery on top of oEmbed; Microlink covers 300+ oEmbed providers plus universal Open Graph and Twitter Card fallback."
+          "text": "For oEmbed providers, yes. Pass the URL to Microlink’s embed API and the response includes the provider’s iframe HTML along with the normalized title, description, image, logo, and color palette, ready to paste or render through the SDK. What differs is publisher coverage breadth: Iframely advertises 1,900+ publishers with proprietary discovery on top of oEmbed. Microlink covers 300+ oEmbed providers plus a universal Open Graph and Twitter Card fallback for anything else."
         }
       },
       {
@@ -946,7 +946,7 @@ exports[`alternative page structured data > iframely 1`] = `
         "name": "Does Microlink replace a separate proxy service?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes, on every API key, free included. Microlink ships a built-in proxy layer, on by default, that resolves and rotates proxies automatically when a target site blocks the request, and detects the antibot or CAPTCHA provider in the way. Detection logic is open source as is-antibot. Supported antibot providers: Cloudflare, DataDome, Akamai, PerimeterX, Kasada, Imperva, AWS WAF, Vercel Attack Mode, Shape Security. Every response carries an x-fetch-mode header that shows whether the proxy was used."
+          "text": "Yes, on every API key, free included. Microlink ships a built-in proxy layer, on by default, that resolves and rotates proxies automatically when a target site blocks the request, and detects the antibot or CAPTCHA provider in the way. The detection logic is open source as is-antibot and the supported list (Cloudflare, DataDome, Akamai, PerimeterX, Kasada, Imperva, AWS WAF, Vercel Attack Mode, Shape Security) plus the CAPTCHA coverage are documented on the proxy feature page. Every response carries an x-fetch-mode header that shows whether the proxy was used."
         }
       },
       {
@@ -954,7 +954,7 @@ exports[`alternative page structured data > iframely 1`] = `
         "name": "How hard is it to migrate from Iframely to Microlink?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "For the data shape, it is short. Iframely returns title, description, thumbnail, oEmbed-style media, and links. Microlink returns the same normalized fields plus image palettes, logos, and color metadata. For the iframe.ly/api/iframely endpoint, swap to api.microlink.io with the same url parameter and add a paid plan API key if you need higher limits."
+          "text": "For the data shape, it is short. Iframely returns title, description, thumbnail, oEmbed-style media, and links. Microlink returns the same normalized fields plus image palettes, logos, and color metadata. Most card components require a thin adapter and not a rewrite. For the iframe.ly/api/iframely endpoint, swap to api.microlink.io with the same url parameter and add a paid plan API key if you need higher limits. The embed guide walks through the full mapping."
         }
       },
       {
@@ -970,7 +970,7 @@ exports[`alternative page structured data > iframely 1`] = `
         "name": "Is Microlink open source?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The core is. Metascraper (metadata extraction), MQL (the query language), and Browserless (the headless browser layer) are all published on GitHub under the MIT license. The hosted API at microlink.io bundles those components with managed proxies, antibot tooling, edge caching, and a 99.9% SLA on paid plans. Iframely also publishes its URL engine under the MIT license, with some parsers kept private to its cloud service; its open-source code stops at metadata and embeds, while Microlink’s includes the headless browser layer."
+          "text": "The core is. Metascraper (metadata extraction), MQL (the query language), and Browserless (the headless browser layer) are all published on GitHub under the MIT license, so you can audit, fork, or self-host the underlying pipeline. The hosted API at microlink.io bundles those components with managed proxies, antibot tooling, edge caching, and a 99.9% SLA on paid plans. Iframely also publishes its URL engine under the MIT license, with some parsers kept private to its cloud service; its open-source code stops at metadata and embeds, while Microlink’s includes the headless browser layer."
         }
       }
     ]
@@ -1022,7 +1022,7 @@ exports[`alternative page structured data > jina-reader 1`] = `
         "name": "Is Microlink a drop-in replacement for r.jina.ai?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. Reader is a URL prefix with its options in request headers; Microlink is an API endpoint with query parameters and an SDK. The migration is usually one module: the prefixed URL becomes api.microlink.io with url and data.markdown.attr=markdown, X-Target-Selector becomes a selector on that field, X-Timeout becomes timeout and X-Proxy-Url becomes proxy. The converted page arrives in data.markdown instead of the response body."
+          "text": "No. Reader is a URL prefix with its options in request headers. Microlink is an API endpoint with query parameters and an SDK. The migration is usually one module: the prefixed URL becomes a request with url and data.markdown.attr=markdown, X-Target-Selector becomes a selector on that field, X-Timeout becomes timeout and X-Proxy-Url becomes proxy. The converted page arrives in data.markdown instead of the response body."
         }
       },
       {
@@ -1038,7 +1038,7 @@ exports[`alternative page structured data > jina-reader 1`] = `
         "name": "Can Microlink read a PDF or a Word file as Markdown?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Point url at a PDF, docx, xlsx or pptx file and Microlink converts it to an HTML DOM at fetch time, so the same markdown request returns readable Markdown. The file has to live at a URL Microlink can fetch; Reader also accepts a file uploaded in the request body."
+          "text": "Yes. Point the request at a PDF, docx, xlsx or pptx file and Microlink converts it to an HTML DOM at fetch time, so the same Markdown request returns readable Markdown. The file has to live at a URL Microlink can fetch; Reader also accepts a file uploaded in the request body."
         }
       },
       {
@@ -1310,7 +1310,7 @@ exports[`alternative page structured data > pdfcrowd 1`] = `
         "name": "What does Enterprise 50 buy against Microlink Pro?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "PDFCrowd Enterprise 50 is $221 a month for 50,000 credits, $4.42 per 1,000 credits. With 1 MB PDFs those credits cover 25,000 documents, $8.84 per 1,000 PDFs. Microlink Pro is $99 a month for 25,000 requests, $3.96 per 1,000 PDFs of any size. If every PDF stays within 0.5 MB, the credits cover 50,000 documents, and Microlink needs Growth at $399, $178 more."
+          "text": "PDFCrowd Enterprise 50 is $221/month for 50,000 credits, $4.42 per 1,000 credits. With 1 MB PDFs those credits cover 25,000 documents, $8.84 per 1,000 PDFs. Microlink Pro is $99/month for 25,000 requests, $3.96 per 1,000 PDFs of any size. If every PDF stays within 0.5 MB, the credits cover 50,000 documents, and Microlink needs Growth at $399, $178 more."
         }
       },
       {
@@ -1358,7 +1358,7 @@ exports[`alternative page structured data > pdfcrowd 1`] = `
         "name": "What changes when I move URL conversions from PDFCrowd?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Each conversion becomes one Microlink request with the page URL and pdf=true, plus pdf.format, pdf.margin, pdf.landscape, pdf.pageRanges, or pdf.displayHeaderFooter with pdf.headerTemplate and pdf.footerTemplate when you need them. HTML strings have to be served at a URL first, and watermarks have to live in the page itself."
+          "text": "Each conversion becomes one Microlink request with the page URL and pdf=true, plus pdf.format, pdf.margin, pdf.landscape, pdf.pageRanges, or pdf.displayHeaderFooter with pdf.headerTemplate and pdf.footerTemplate when you need them. HTML strings have to be served at a URL first, and watermarks have to live in the page itself. Start from the PDF guide."
         }
       }
     ]
@@ -1398,7 +1398,7 @@ exports[`alternative page structured data > pdfshift 1`] = `
         "name": "How does PDFShift count credits?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "PDFShift’s pricing page says one credit is consumed per document, counted per 5 MB of generated data, so a 12 MB PDF costs 3 credits. Microlink counts one request per PDF whatever it weighs."
+          "text": "PDFShift’s pricing page says one credit is consumed per document, counted per 5 MB of generated data, so a 12 MB PDF costs 3 credits. Microlink counts one request per PDF, whatever it weighs, so a report full of photos counts the same as a one-page receipt."
         }
       },
       {
@@ -1406,7 +1406,7 @@ exports[`alternative page structured data > pdfshift 1`] = `
         "name": "What do 50,000 PDFs a month cost on each?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "PDFShift Shift 50k is $149 a month for 50,000 credits, $2.98 per 1,000. Microlink Growth is $399 a month for 300,000 requests, $1.33 per 1,000 if you use them all. So for 50,000 PDFs of 5 MB or less, PDFShift costs $250 less. Heavier PDFs turn that around: at 12 MB each, Shift 50k covers 16,666 PDFs, and Microlink Pro covers 25,000 for $99."
+          "text": "PDFShift Shift 50k is $149/month for 50,000 credits, $2.98 per 1,000. Microlink Growth is $399/month for 300,000 requests, $1.33 per 1,000 if you use them all. So for 50,000 PDFs of 5 MB or less, PDFShift costs $250 less. Heavier PDFs turn that around: at 12 MB each, Shift 50k covers 16,666 PDFs, and Microlink Pro covers 25,000 for $99."
         }
       },
       {
@@ -1430,7 +1430,7 @@ exports[`alternative page structured data > pdfshift 1`] = `
         "name": "Does Microlink support headers, footers and page numbers?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Set pdf.displayHeaderFooter to true and pass HTML in pdf.headerTemplate and pdf.footerTemplate. Elements with the pageNumber and totalPages classes print the page number and the total page count, like PDFShift’s page variables."
+          "text": "Yes. Set pdf.displayHeaderFooter to true and pass HTML in pdf.headerTemplate and pdf.footerTemplate. Elements with the pageNumber and totalPages classes print the page number and the total page count, like PDFShift’s page variables. See displayHeaderFooter."
         }
       },
       {
@@ -1454,7 +1454,7 @@ exports[`alternative page structured data > pdfshift 1`] = `
         "name": "How much work is it to move from PDFShift?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "PDFShift takes a POST with a source and options such as format, margin, landscape, pages and use_print. Microlink takes the URL plus pdf.format, pdf.margin, pdf.landscape, pdf.pageRanges and mediaType. For URL sources, the move is mostly renaming parameters."
+          "text": "PDFShift takes a POST with a source and options such as format, margin, landscape, pages and use_print. Microlink takes the URL plus pdf.format, pdf.margin, pdf.landscape, pdf.pageRanges and mediaType. For URL sources, the move is mostly renaming parameters. Start from the PDF guide."
         }
       }
     ]
@@ -1522,7 +1522,7 @@ exports[`alternative page structured data > playwright 1`] = `
         "name": "Does Microlink support Firefox or WebKit?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. Microlink runs Chrome for every request, because one engine has to produce the screenshot, the PDF and the DOM consistently. If you need to see how a page renders in Safari or Firefox, run Playwright for that check."
+          "text": "No. Microlink runs Chrome for every request, because one engine has to produce the screenshot, the PDF and the DOM consistently. The reasons are in Why we still run Chrome. If you need to see how a page renders in Safari or Firefox, run Playwright for that check."
         }
       },
       {
@@ -1546,7 +1546,7 @@ exports[`alternative page structured data > playwright 1`] = `
         "name": "What are the rate limits?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Paid plans have no per-minute rate limit and run from 5 requests at a time on Hobby to 100 on Scale. The free API key runs 2 requests at a time against 5 requests a day, and the same 5 screenshot, PDF or metadata requests a day work with no key at all. Functions need the key."
+          "text": "Paid plans have no per-minute rate limit and run from 5 requests at a time on Hobby to 100 on Scale. The free API key runs 2 requests at a time against 5 requests a day, and 5 screenshot, PDF or metadata requests a day work with no key at all. Functions need the key."
         }
       },
       {
@@ -1606,7 +1606,7 @@ exports[`alternative page structured data > puppeteer 1`] = `
         "name": "Can I run my existing Puppeteer script on Microlink?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Mostly as is. Remove puppeteer.launch() and page.goto(), take page from the function arguments and return the result. Everything after navigation, from page.click() to page.$$eval(), works unchanged because page is a full Puppeteer Page. The function can require() npm packages, and the result comes back under data.function."
+          "text": "Mostly as is. Remove puppeteer.launch() and page.goto(), take page from the function arguments and return the result. Everything after navigation, from page.click() to page.$$eval(), works unchanged because page is a full Puppeteer Page. The function can require() npm packages, and the result comes back under data.function. See function and writing functions."
         }
       },
       {
@@ -1614,7 +1614,7 @@ exports[`alternative page structured data > puppeteer 1`] = `
         "name": "Is there a Puppeteer screenshot API without writing code?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Set screenshot: true on a request and Microlink returns a hosted image URL, with full page, element, device and viewport as parameters. pdf: true does the same for page.pdf(). No function is needed for either."
+          "text": "Yes. Set screenshot: true on a request and Microlink returns a hosted image URL, with full page, element, device and viewport as parameters. pdf: true does the same for page.pdf(). No function is needed for either. See the Screenshot API and the PDF API."
         }
       },
       {
@@ -1622,7 +1622,7 @@ exports[`alternative page structured data > puppeteer 1`] = `
         "name": "Which browser runs my code?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Chrome. Microlink drives it through browserless, its open-source driver on top of Puppeteer, and keeps Chrome as the engine because the same rendering produces the screenshots, PDFs and DOM the API returns. Firefox is not available."
+          "text": "Chrome. Microlink drives it through browserless, its open-source driver on top of Puppeteer, and keeps Chrome as the engine because the same rendering produces the screenshots, PDFs and DOM the API returns. Firefox is not available. Read why we still run Chrome."
         }
       },
       {
@@ -1630,7 +1630,7 @@ exports[`alternative page structured data > puppeteer 1`] = `
         "name": "What are the limits of a function call?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "On paid plans a function gets 30 to 90 seconds by plan, 128 MB of memory, unlimited code size and unrestricted outgoing requests. On the free plan it gets 10 seconds, 64 MB, 5120 bytes of code, 2 concurrent requests and same-origin requests only. Hitting a limit returns a named error such as TimeoutError instead of failing the whole request."
+          "text": "On paid plans a function gets 30 to 90 seconds by plan, 128 MB of memory, unlimited code size and unrestricted outgoing requests. On the free plan it gets 10 seconds, 64 MB, 5120 bytes of code, 2 concurrent requests and same-origin requests only. Hitting a limit returns a named error such as TimeoutError instead of failing the whole request. See function troubleshooting."
         }
       },
       {
@@ -1638,7 +1638,7 @@ exports[`alternative page structured data > puppeteer 1`] = `
         "name": "Why not run Puppeteer on AWS Lambda?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "You can, with work. Lambda caps a zip deployment at 250 MB unzipped including layers, and the Chrome for Testing build Puppeteer downloads is about 282 MB on Linux. One path is a container image, which Lambda accepts up to 10 GB, at the price of a larger cold start. The other is a trimmed build such as @sparticuz/chromium, with fonts added through a layer because the runtime ships none. Either way every cold start pays a browser launch."
+          "text": "You can, with work. Lambda caps a zip deployment at 250 MB unzipped including layers (AWS quotas), and the Chrome for Testing build Puppeteer downloads is about 282 MB on Linux (Puppeteer docs). One path is a container image, which Lambda accepts up to 10 GB, at the price of a larger cold start. The other is a trimmed build such as @sparticuz/chromium, with fonts added through a layer because the runtime ships none. Either way every cold start pays a browser launch."
         }
       },
       {
@@ -1799,7 +1799,7 @@ exports[`alternative page structured data > scraperapi 1`] = `
         "name": "How do credits compare to requests?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "A ScraperAPI credit is not a page. A flat fetch is 1 credit, an Amazon, Walmart or eBay page is 5, a Google or Bing page is 25, a LinkedIn page is 30, rendering is 10, an anti-bot bypass is 10, and an ultra premium proxy with rendering is 75. Microlink charges one request per API call whatever the call does, so the number on the plan is the number of pages. Compare by pages, not by the headline credit figure: for the pages the $49 plan buys at 1 to 30 credits each, the Microlink plan that covers them costs more. At 75 credits that plan buys 1,333 pages, and Hobby at $19 covers them."
+          "text": "A credit is not a page. On ScraperAPI a flat fetch is 1 credit, an Amazon, Walmart or eBay page is 5, a Google or Bing page is 25, a LinkedIn page is 30, rendering is 10, an anti-bot bypass is 10, and an ultra premium proxy with rendering is 75. Microlink charges one request per API call whatever the call does, so the number on the plan is the number of pages. Compare by pages, not by the headline credit figure: for the pages the $49 plan buys at 1 to 30 credits each, the Microlink plan that covers them costs more. At 75 credits that plan buys 1,333 pages, and Hobby at $19 covers them."
         }
       },
       {
@@ -1823,7 +1823,7 @@ exports[`alternative page structured data > scraperapi 1`] = `
         "name": "Do cached responses still cost a request?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. A response served from cache inside its ttl window does not count against your usage: no browser boots, and the stored response returns from the edge in milliseconds. Set ttl anywhere from 1 minute to 7 days (14 on Growth and Scale) to decide how often a URL is fetched again. ScraperAPI caching applies only to requests carrying ultra_premium and serves values no older than 10 minutes."
+          "text": "No. A response served from cache inside its ttl window does not count against your usage: no browser boots, and the stored response returns from the edge in milliseconds. Set ttl anywhere from 1 minute to 7 days (14 on Growth and Scale) to decide how often a URL is fetched again. ScraperAPI caching applies only to requests carrying ultra_premium and serves values no older than 10 minutes. See caching."
         }
       },
       {
@@ -1888,7 +1888,7 @@ exports[`alternative page structured data > scrapingbee 1`] = `
         "name": "Is Microlink a drop-in replacement for ScrapingBee?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. The request shape is different. ScrapingBee takes url plus flags such as render_js and premium_proxy; Microlink takes url plus the products you want back, such as screenshot, pdf or a data block. Most migrations are a single call site: the target URL stays the same, render_js becomes the default behaviour, premium_proxy becomes proxy, and js_scenario becomes click, scroll and waitForSelector."
+          "text": "No. The request shape is different. ScrapingBee takes a url plus flags such as render_js and premium_proxy; Microlink takes a url plus the products you want back, such as screenshot, pdf or a data block. Most migrations are a single call site: the target URL stays the same, render_js becomes the default behaviour, premium_proxy becomes proxy, and js_scenario becomes click, scroll and waitForSelector."
         }
       },
       {
@@ -1912,7 +1912,7 @@ exports[`alternative page structured data > scrapingbee 1`] = `
         "name": "Can I bring my own proxy?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Pass your own proxy server as proxy.url with any API key, the free one included. If page HTML is still blocked, Microlink may retry it through its managed proxy. The x-fetch-mode response header shows how the HTML was fetched, not how a screenshot or PDF was routed."
+          "text": "Yes. Pass your own proxy server as proxy.url with any API key, the free one included. If page HTML is still blocked, Microlink may retry it through its managed proxy. The x-fetch-mode response header shows how the HTML was fetched, not how a screenshot or PDF was routed. See proxy resolution."
         }
       },
       {
@@ -1920,7 +1920,7 @@ exports[`alternative page structured data > scrapingbee 1`] = `
         "name": "What does the free tier include?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "A free API key with 5 requests per day, no credit card. Screenshot, PDF, metadata, markdown, search, insights and the SDK are all included, along with the global edge cache, proxy and adblock. The allowance renews daily, so an evaluation picks up again the next morning."
+          "text": "A free API key with 5 requests per day, no credit card. Screenshot, PDF, metadata, markdown, search, insights and the SDK are all included, along with the global edge cache, proxy and adblock. The allowance renews daily, so an evaluation picks up again the next morning."
         }
       },
       {
@@ -1928,7 +1928,7 @@ exports[`alternative page structured data > scrapingbee 1`] = `
         "name": "Do cached responses still cost a request?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. A response served from cache inside its ttl window does not count against your usage: no browser boots, and the stored response returns from the edge in milliseconds. Set the ttl parameter anywhere from 1 minute to 7 days (14 on Growth and Scale) to decide how often a URL is fetched again. ScrapingBee states that it does not cache requests at all, so the same URL scraped twice is billed twice."
+          "text": "No. A response served from cache inside its ttl window does not count against your usage: no browser boots, and the stored response returns from the edge in milliseconds. Set ttl anywhere from 1 minute to 7 days (14 on Growth and Scale) to decide how often a URL is fetched again. ScrapingBee states that it does not cache requests at all, so the same URL scraped twice is billed twice. See caching."
         }
       },
       {
@@ -2120,7 +2120,7 @@ exports[`alternative page structured data > screenshotlayer 1`] = `
         "name": "Why does this benchmark exclude framer.com?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "This page excludes framer.com because Screenshotlayer returned 400 Bad Request on that URL in the April 2026 benchmark run. To keep the comparison fair, the benchmark section only compares the 6 URLs both providers completed."
+          "text": "Because Screenshotlayer returned 400 Bad Request on framer.com in the April 2026 benchmark run. To keep the comparison fair, this page only compares the 6 URLs both providers completed. That still leaves Microlink ahead on every shared URL in the dataset."
         }
       },
       {
@@ -2128,7 +2128,7 @@ exports[`alternative page structured data > screenshotlayer 1`] = `
         "name": "How do Microlink and Screenshotlayer differ on rate limits and concurrency?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Screenshotlayer publishes explicit per-minute caps: 2 requests per minute on Free, 30 per minute on Basic, and 45 per minute on Professional and Enterprise. The docs also recommend limiting paid plans to about 1 request every 2 seconds for best performance. Microlink has no per-minute rate limit on paid plans, which run from 5 requests at a time on Hobby to 100 on Scale."
+          "text": "Screenshotlayer publishes explicit per-minute caps: 2 requests/minute on Free, 30/minute on Basic, and 45/minute on Professional and Enterprise. The docs also recommend limiting paid plans to about 1 request every 2 seconds for best performance. Microlink has no per-minute rate limit on paid plans, which run from 5 requests at a time on Hobby to 100 on Scale."
         }
       },
       {
@@ -2136,7 +2136,7 @@ exports[`alternative page structured data > screenshotlayer 1`] = `
         "name": "How does pricing compare once I outgrow the free plan?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Screenshotlayer Professional is $59.99 per month for 30,000 snapshots. That is the lower price if you stay inside it. Microlink Growth is $399 per month for 300,000 requests, $1.33 per 1,000 against $2.00. Screenshotlayer’s published overage on Professional is $8 per 1,000 extra snapshots, so 80,000 snapshots come to $459.94."
+          "text": "Screenshotlayer Professional is $59.99/month for 30,000 snapshots. That is the lower price if you stay inside it. Microlink Growth is $399/month for 300,000 requests, $1.33 per 1,000 against $2.00. Screenshotlayer’s published overage on Professional is $8 per 1,000 extra snapshots, so 80,000 snapshots come to $459.94."
         }
       },
       {
@@ -2144,7 +2144,7 @@ exports[`alternative page structured data > screenshotlayer 1`] = `
         "name": "Can I migrate from Screenshotlayer signed URLs to Microlink easily?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Usually, yes. Screenshotlayer already uses a simple URL-based request model with parameters like url, viewport, fullpage, format, and css_url. Microlink supports the same core screenshot intent, so most migrations are endpoint-and-parameter mapping work."
+          "text": "Usually, yes. Screenshotlayer already uses a simple URL-based request model with parameters like url, viewport, fullpage, format, and css_url. Microlink supports the same core screenshot intent, even if some parameter names differ. In practice, most migrations are endpoint-and-parameter mapping work. Start from the screenshot guide and adapt your existing request builder around Microlink’s query shape."
         }
       },
       {
@@ -2152,7 +2152,7 @@ exports[`alternative page structured data > screenshotlayer 1`] = `
         "name": "What if I rely on Screenshotlayer S3 export?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Screenshotlayer documents direct export to AWS S3 or FTP on its Professional and Enterprise plans. Microlink does not offer native storage export, so you would need to add that storage step yourself after the API response."
+          "text": "Screenshotlayer documents direct export to AWS S3 or FTP on its Professional and Enterprise plans. Microlink does not offer native storage export, so if your current workflow is “capture and push straight to S3 or FTP”, you would need to add that storage step yourself after the API response."
         }
       },
       {
@@ -2368,7 +2368,7 @@ exports[`alternative page structured data > screenshotone 1`] = `
         "name": "How does Microlink handle sites with cookie banners or ads?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Both Microlink and ScreenshotOne support ad blocking and cookie banner removal. In Microlink you enable them with the adblock parameter and custom CSS/JS injection to dismiss consent dialogs before the screenshot is taken."
+          "text": "Both Microlink and ScreenshotOne support ad blocking and cookie banner removal. In Microlink you enable them with adblock and custom CSS/JS injection to dismiss consent dialogs before the screenshot is taken."
         }
       },
       {
@@ -2428,7 +2428,7 @@ exports[`alternative page structured data > serpapi 1`] = `
         "name": "Is Microlink a drop-in replacement for SerpApi?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. SerpApi is an HTTP endpoint that takes an engine parameter and a query, and returns a payload shaped per engine. Microlink Search is a method of the JavaScript SDK that takes a query plus a type, and always resolves to page.results. A migration is usually one module: the engine name becomes type, the per-engine unwrapping goes away, and the field names change once. The lookup table above maps every Google engine and parameter."
+          "text": "No. SerpApi is an HTTP endpoint that takes an engine parameter and a query, and returns a payload shaped per engine. Microlink Search is the search method of the JavaScript SDK: it takes a query plus a type, and always resolves to page.results. A migration is usually one module: the engine name becomes type, the per-engine unwrapping goes away, and the field names change once. The lookup table maps every Google engine and parameter."
         }
       },
       {
@@ -2436,7 +2436,7 @@ exports[`alternative page structured data > serpapi 1`] = `
         "name": "Is Microlink Search cheaper than SerpApi?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "At most volumes, yes, comparing the smallest plan on each side that covers the month. For 1,000 searches, SerpApi Starter is $25 and Microlink Hobby is $19. For 15,000, Production is $150 and Microlink Pro is $99. For 100,000, Searcher is $725 and Microlink Growth is $399. Between 25,001 and 30,000 SerpApi is cheaper: Big Data is $275 and Microlink Growth is $399. Microlink self-serve stops at 750,000 requests a month. SerpApi keeps going, at $3.75 per 1,000 for a million searches. The units are not identical: a Microlink request also pays for screenshots, PDFs and page expansions, while SerpApi does not charge for errored searches or one-hour cache hits."
+          "text": "At most volumes, yes, comparing the smallest plan on each side that covers the month. For 1,000 searches, SerpApi Starter is $25 and Microlink Hobby is $19. For 15,000, Production is $150 and Microlink Pro is $99. For 100,000, Searcher is $725 and Microlink Growth is $399. Between 25,001 and 30,000 SerpApi is cheaper: Big Data is $275 and Microlink Growth is $399. Microlink self-serve stops at 750,000 requests a month. SerpApi keeps going, at $3.75 per 1,000 for a million searches. The units are not identical: a Microlink request also pays for screenshots, PDFs and page expansions, while SerpApi does not charge for errored searches or one-hour cache hits. The plan table has the arithmetic."
         }
       },
       {
@@ -2444,7 +2444,7 @@ exports[`alternative page structured data > serpapi 1`] = `
         "name": "Which Google surfaces are supported?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Ten: web search, news, images, videos, places, maps, shopping, scholar, patents and autocomplete. Omit type and you get web search. Each surface keeps its own result shape, so shopping returns parsed prices and scholar returns citation counts, but the call and the pagination are identical."
+          "text": "Ten: web search, news, images, videos, places, maps, shopping, scholar, patents and autocomplete. Omit type and you get web search. Each surface keeps its own result shape, so shopping returns parsed prices and scholar returns citation counts, but the call and the pagination are identical. See the Search guide for a page per surface."
         }
       },
       {
@@ -2452,7 +2452,7 @@ exports[`alternative page structured data > serpapi 1`] = `
         "name": "How does a search count against the quota?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "One search is one request, whether it returns ten results or none. Expanding a result with .markdown() or .html() fetches that linked page and counts as one more request, which is why expansion is explicit rather than automatic. The quota is monthly and shared with every other Microlink product."
+          "text": "One search is one request, whether it returns ten results or none. Expanding a result with .markdown() or .html() fetches that linked page and counts as one more request, which is why expansion is explicit rather than automatic. The quota is monthly and shared with every other product on your plan."
         }
       },
       {
@@ -2460,7 +2460,7 @@ exports[`alternative page structured data > serpapi 1`] = `
         "name": "Are there hourly rate limits to plan around?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "No. Microlink has no hourly limit: paid plans run from 5 requests at a time on Hobby to 100 on Scale, and the quota resets monthly. This applies to legitimate use: traffic that is fraudulent, illegal or aimed at third parties is restricted. Every response carries x-rate-limit-limit, x-rate-limit-remaining and x-rate-limit-reset, and requests return HTTP 429 once the quota is spent. SerpApi instead sets an hourly throughput limit on each plan, 20% of the monthly volume below a million searches."
+          "text": "No. Microlink has no hourly limit: paid plans run from 5 requests at a time on Hobby to 100 on Scale, and the quota resets monthly. This applies to legitimate use: traffic that is fraudulent, illegal or aimed at third parties is restricted. Every response carries x-rate-limit-limit, x-rate-limit-remaining and x-rate-limit-reset, and requests return HTTP 429 once the quota is spent. See rate limit. SerpApi instead sets an hourly throughput limit on each plan, 20% of the monthly volume below a million searches."
         }
       },
       {
@@ -2468,7 +2468,7 @@ exports[`alternative page structured data > serpapi 1`] = `
         "name": "Is there a free tier for Search?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Sign up for a free API key and you get 5 requests a day with proxy, headers, ttl and Search included, no credit card. The same allowance covers screenshot, PDF, metadata, markdown and insights, and paid plans add volume."
+          "text": "Yes. Sign up for a free API key and you get 5 requests a day with proxy, headers, ttl and Search included, no credit card. The same allowance covers screenshot, PDF, metadata, markdown and insights."
         }
       },
       {
@@ -2484,7 +2484,7 @@ exports[`alternative page structured data > serpapi 1`] = `
         "name": "Can I read the pages behind the results, not just the snippets?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes, and that is the difference that matters for grounding an answer. Any result with a URL exposes markdown() and html(), which fetch that page through Microlink and resolve to its content, so an agent reads only the three results worth reading. Pass markdown: true or html: true to fetch everything up front instead."
+          "text": "Yes, and that is the difference that matters for grounding an answer. Any result with a URL exposes markdown() and html(), which fetch that page through Microlink and resolve to its content, so an agent reads only the three results worth reading. Pass markdown: true or html: true to fetch everything up front instead. See RAG grounding."
         }
       }
     ]
@@ -2620,7 +2620,7 @@ exports[`alternative page structured data > url2png 1`] = `
         "name": "Why is there no live URL2PNG benchmark on this page?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "We did not publish a benchmark because URL2PNG’s public signup page resolved back to the plans view during review, and the public site did not expose a normal self-serve evaluation flow for provisioning a new test account. Since the docs say the API key is assigned during signup, we limited this page to verified docs and pricing."
+          "text": "We did not publish a benchmark because URL2PNG’s public signup page resolved back to the plans view during review, and the public site did not expose a normal self-serve evaluation flow for provisioning a new test account. Since the docs say the API key is assigned during signup, we limited this page to verified docs and pricing. If their public signup flow reopens, this page can be benchmarked later."
         }
       },
       {
@@ -2628,7 +2628,7 @@ exports[`alternative page structured data > url2png 1`] = `
         "name": "What does Microlink cover that URL2PNG’s public docs do not mention?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Microlink goes well beyond screenshot capture. One integration also gives you PDF generation, metadata extraction, link previews, remote JavaScript execution, browser chrome overlays, and built-in tooling for blocked pages. URL2PNG’s public docs focus on screenshot parameters like viewport, fullpage, custom CSS, delay, user agent, language override, TTL, and cache-busting, which is a much narrower API surface."
+          "text": "Microlink goes well beyond screenshot capture. One integration also gives you PDF generation, metadata extraction, link previews, remote JavaScript execution, browser chrome overlays, and built-in tooling for blocked pages. URL2PNG’s public docs focus on screenshot parameters like viewport, fullpage, custom CSS, delay, user agent, language override, TTL, and cache-busting. That is fine for screenshot-only workloads, but it is a much narrower API surface."
         }
       },
       {
@@ -2636,7 +2636,7 @@ exports[`alternative page structured data > url2png 1`] = `
         "name": "How different is the pricing once you get close to 50,000 screenshots?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "URL2PNG’s Killinit plan is $199 per month for 50,000 freshly generated screenshots. Microlink Growth is $399 per month for 300,000 requests. At 50,000, URL2PNG costs $200 less. With overage, Killinit matches the Microlink price at 100,000 screenshots and would reach $1,199 at 300,000. Per 1,000 requests, a full Microlink Growth plan lands at $1.33 against $3.98 on the URL2PNG plan."
+          "text": "URL2PNG’s Killinit plan is $199/month for 50,000 freshly generated screenshots. Microlink Growth is $399/month for 300,000 requests. At 50,000, URL2PNG costs $200 less. With overage, Killinit matches the Microlink price at 100,000 screenshots and would reach $1,199 at 300,000. Per 1,000 requests, a full Microlink Growth plan lands at $1.33 against $3.98 on the URL2PNG plan."
         }
       },
       {
@@ -2644,7 +2644,7 @@ exports[`alternative page structured data > url2png 1`] = `
         "name": "Can I evaluate Microlink without paying first?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Microlink gives you 5 requests/day, renews daily, no credit card, with proxy, headers and ttl. URL2PNG’s plans page says it does not offer free accounts, so Microlink is much easier to evaluate gradually."
+          "text": "Yes. Microlink gives you 5 requests/day, renews daily, no credit card, with proxy, headers and ttl. You can test the same screenshot API surface before moving to a paid plan. URL2PNG’s plans page says it does not offer free accounts, so Microlink is much easier to evaluate gradually."
         }
       },
       {
@@ -2652,7 +2652,7 @@ exports[`alternative page structured data > url2png 1`] = `
         "name": "How hard is it to move from URL2PNG signed URLs to Microlink?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "URL2PNG already uses a signed request model with a URL target plus query params like viewport, fullpage, delay, and custom_css_url. Microlink supports the same high-level capture concepts, even if the parameter names differ. In practice, migrations are mostly endpoint-and-parameter mapping work."
+          "text": "URL2PNG already uses a signed request model with a URL target plus query params like viewport, fullpage, delay, and custom_css_url. Microlink supports the same high-level capture concepts, even if the parameter names differ. In practice, migrations are mostly endpoint-and-parameter mapping work. Start from the screenshot guide and adapt your existing request builder around the new query shape."
         }
       },
       {
@@ -2660,7 +2660,7 @@ exports[`alternative page structured data > url2png 1`] = `
         "name": "Does URL2PNG document cookies or arbitrary request headers?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Not in the public material we reviewed. The docs explicitly mention user_agent and accept_languages, which gives you some header control, but we did not find documented cookie injection or arbitrary custom header support on the public docs pages. Microlink supports custom cookies and arbitrary request headers."
+          "text": "Not in the public material we reviewed. The docs explicitly mention user_agent and accept_languages, which gives you some header control, but we did not find documented cookie injection or arbitrary custom header support on the public docs pages. Microlink supports custom cookies and arbitrary request headers, which matters once you need authenticated captures, localization tests, or more realistic browser state."
         }
       },
       {
@@ -2668,7 +2668,7 @@ exports[`alternative page structured data > url2png 1`] = `
         "name": "When is URL2PNG still a reasonable choice?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "URL2PNG still looks reasonable when your workload is strictly screenshot-first and you value a very simple signed image URL model, long cache TTLs, hotlink-friendly delivery, and dedicated worker plans. Its public site also emphasizes no queued images, Fastly CDN delivery, and high-fidelity rendering for canvas, webfonts, CSS3, SVG, and video pages."
+          "text": "URL2PNG still looks reasonable when your workload is strictly screenshot-first and you value a very simple signed image URL model, long cache TTLs, hotlink-friendly delivery, and dedicated worker plans. Its public site also emphasizes no queued images, Fastly CDN delivery, and high-fidelity rendering for canvas, webfonts, CSS3, SVG, and video pages. If those basics are enough, a broader browser platform may be unnecessary."
         }
       },
       {
@@ -2676,7 +2676,7 @@ exports[`alternative page structured data > url2png 1`] = `
         "name": "Can Microlink replace screenshot plus metadata and preview tooling with one API?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Microlink can return screenshots, generate PDFs, extract metadata, power link previews through SDKs, and execute browser-side JavaScript from the same platform. URL2PNG is centered on screenshot delivery, so Microlink covers those jobs with the same API key once your workflow expands."
+          "text": "Yes. Microlink can return screenshots, generate PDFs, extract metadata, power link previews through SDKs, and execute browser-side JavaScript from the same platform. URL2PNG is centered on screenshot delivery. If your screenshot pipeline keeps expanding into product previews, metadata, or browser automation, Microlink covers those jobs with the same API key."
         }
       }
     ]
@@ -2772,7 +2772,7 @@ exports[`alternative page structured data > urlbox 1`] = `
         "name": "How does Microlink handle sites with cookie banners or ads?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Both Microlink and Urlbox support ad blocking and cookie banner removal. Microlink uses the adblock parameter and custom CSS/JS injection to dismiss consent dialogs before the screenshot is taken. You can also use styles to hide specific elements with CSS."
+          "text": "Both Microlink and Urlbox support ad blocking and cookie banner removal. Microlink uses the adblock parameter and custom CSS/JS injection to dismiss consent dialogs before the screenshot is taken. Use styles to hide specific elements with CSS: sticky banners, chat widgets, or any overlay that clutters the capture."
         }
       },
       {

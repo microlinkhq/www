@@ -333,7 +333,6 @@ export const FAQ_CAPTION =
 export const FAQ_ITEMS = [
   {
     question: 'Is Microlink a drop-in replacement for r.jina.ai?',
-    text: 'No. Reader is a URL prefix with its options in request headers; Microlink is an API endpoint with query parameters and an SDK. The migration is usually one module: the prefixed URL becomes api.microlink.io with url and data.markdown.attr=markdown, X-Target-Selector becomes a selector on that field, X-Timeout becomes timeout and X-Proxy-Url becomes proxy. The converted page arrives in data.markdown instead of the response body.',
     answer: (
       <div>
         No. Reader is a URL prefix with its options in request headers.
@@ -350,7 +349,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Does Microlink charge by tokens?',
-    text: `No. Microlink bills one request per API call, from ${ENTRY_RATE_USD} per 1,000 requests on ${DEFAULT_PLAN.name} (${STARTING_PRICE_USD} for ${ENTRY_VOLUME}) to ${LOWEST_RATE_USD} on ${TOP_PLAN.name} (${TOP_PRICE_USD} for ${TOP_VOLUME}). A 200-word page and a 20,000-word page cost the same one request, and a cache hit costs nothing at all. Reader bills the tokens its response contains, so page length decides the invoice.`,
     answer: (
       <div>
         No. Microlink bills one <Link href='/pricing'>request</Link> per API
@@ -364,7 +362,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can Microlink read a PDF or a Word file as Markdown?',
-    text: 'Yes. Point url at a PDF, docx, xlsx or pptx file and Microlink converts it to an HTML DOM at fetch time, so the same markdown request returns readable Markdown. The file has to live at a URL Microlink can fetch; Reader also accepts a file uploaded in the request body.',
     answer: (
       <div>
         Yes. Point the request at a PDF, docx, xlsx or pptx file and Microlink
@@ -379,7 +376,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What are the rate limits?',
-    text: `Microlink has no per-minute rate limit on paid plans, which run ${PAID_CONCURRENCY}. The free API key runs ${FREE_PLAN_CONCURRENT_REQUESTS} requests at a time against a daily quota. Reader publishes 20 requests per minute without an API key and 5,000 per minute on its premium key.`,
     answer: (
       <div>
         Microlink has no per-minute rate limit on paid plans, which run{' '}
@@ -392,7 +388,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Is there a search API like s.jina.ai?',
-    text: 'Yes. Microlink Search returns Google results as JSON and comes with every API key, the free one included, drawing on the same request quota as every other product. Reader search needs a key, is blocked without one, and bills a fixed amount per request starting from 10,000 tokens for the top five results.',
     answer: (
       <div>
         Yes. <Link href='/search'>Microlink Search</Link> returns Google results
@@ -405,7 +400,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Is the free API key enough to evaluate it?',
-    text: `It covers ${FREE_PLAN_REQUESTS_PER_DAY} requests a day with markdown, screenshot, PDF, metadata, search, insights, the SDK, the edge cache, adblock and proxy retries for page HTML, up to residential IPs. No credit card, and the allowance renews daily, so an evaluation picks up again the next morning.`,
     answer: (
       <div>
         It covers {FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests a day with

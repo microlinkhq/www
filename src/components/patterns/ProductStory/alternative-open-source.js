@@ -8,7 +8,6 @@ export const openSourceFaqItem = ({
   closedSource
 }) => ({
   question: 'Is Microlink open source?',
-  text: `The core engine components are ${license}: Metascraper (metadata extraction), MQL (${mqlDescription}), and Browserless (headless browser). Read the code, fork it, or run it yourself. ${closedSource}`,
   answer: (
     <>
       <div>

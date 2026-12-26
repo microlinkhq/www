@@ -98,7 +98,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Should I use text or markdown?',
-    text: 'Use text when you want the smallest possible payload for embeddings, classification or summarisation. Use markdown when the structure matters: headings, lists, links and code blocks are preserved so a model can follow the document hierarchy.',
     answer: (
       <>
         <div>

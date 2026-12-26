@@ -321,7 +321,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Does this benchmark include Thum.io’s streamed GIF behavior?',
-    text: 'No. This benchmark measures final cold-start completion time: when the requested screenshot payload was fully ready. It does not score how fast a loading spinner or animated initial render appears. That distinction matters with Thum.io because its main differentiator is perceived speed during streaming. For synchronous server-side screenshot workflows, the final completion time is usually the more important\u00a0number.',
     answer: (
       <>
         <div>
@@ -341,7 +340,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How hard is it to migrate from Thum.io URLs to Microlink?',
-    text: 'Thum.io encodes options as path segments like fullpage, viewportWidth, wait, and device names. Microlink takes the same capture options as query parameters. The migration is mostly mapping screenshot intent to Microlink parameters. Start from the screenshot docs, then adapt any Thum.io-specific loader or prefetch logic\u00a0separately.',
     answer: (
       <>
         <div>
@@ -360,7 +358,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'When does Thum.io still make more sense than Microlink?',
-    text: 'When the job is high-volume website preview images, with a streamed initial render and a direct image URL. Thum.io also has image resizing and PDF-to-image conversion, which Microlink does\u00a0not.',
     answer: (
       <>
         <div>
@@ -381,7 +378,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How does pricing compare for simple thumbnail embeds?',
-    text: `Thum.io’s paid screenshot tier is priced at ${HIT_PRICING} screenshot hits with a ${COMPETITOR_PRICE_LABEL} monthly minimum, built for embedded website preview images. At ${PLAN.reqsPerMonth} a month that is ${COMPETITOR_BILL_LABEL}, against ${PLAN_PRICE_LABEL} on Microlink ${PLAN.name}, so Thum.io costs far less for thumbnails. For smaller volumes, Microlink ${DEFAULT_PLAN.name} is ${ENTRY_PRICE_LABEL}/month for ${DEFAULT_PLAN.reqsPerMonth} requests. Each Microlink request can also return metadata, run browser logic, and handle blocked\u00a0pages.`,
     answer: (
       <>
         <div>
@@ -407,7 +403,6 @@ export const FAQ_ITEMS = [
   {
     question:
       'Do both Microlink and Thum.io support signed URLs and direct embeds?',
-    text: 'Yes. Thum.io documents signed requests and simple img src embeds. Microlink also supports signed request URLs and direct embed flows, so both products can power frontend-friendly image delivery. The difference is what happens after the image request. Microlink keeps going into metadata, PDFs, proxies, selectors, and browser automation features that Thum.io does not\u00a0document.',
     answer: (
       <>
         <div>

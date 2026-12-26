@@ -16,7 +16,6 @@ import {
   ProductInformation,
   getFaqQuestions
 } from 'components/pages/markdown/product-information'
-import toPlainText from 'components/patterns/Faq/to-plain-text'
 import { UseCases } from 'components/pages/markdown/use-cases'
 import { Sources } from 'components/pages/markdown/sources'
 import { Timings } from 'components/pages/markdown/timings'
@@ -24,6 +23,7 @@ import { TokenSavings } from 'components/pages/markdown/token-savings'
 import { useRequestTimings } from 'components/hook/use-request-timings'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { OFFER_CURRENCY, ORGANIZATION, WEBSITE } from 'helpers/schema-org'
+import faqStructured from 'components/patterns/Faq/faq-structured'
 
 const REPOS = ['browserless', 'html-get', 'metascraper']
 
@@ -90,16 +90,8 @@ export const Head = () => (
           ]
         },
         {
-          '@type': 'FAQPage',
-          '@id': 'https://microlink.io/markdown#faq',
-          mainEntity: getFaqQuestions().map(({ question, answer }) => ({
-            '@type': 'Question',
-            name: question,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: toPlainText(answer)
-            }
-          }))
+          ...faqStructured(getFaqQuestions()),
+          '@id': 'https://microlink.io/markdown#faq'
         }
       ]
     }}

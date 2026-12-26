@@ -14,7 +14,6 @@ import {
 export const TOP_FAQ_ITEMS = [
   {
     question: 'What is a website metadata API and how does it work?',
-    text: 'A website metadata API takes any URL as input, loads the page (in a full headless browser when it needs JavaScript), and returns a unified JSON response containing the title, description, image, logo, favicon, language, author, date, and other structured fields. Think of it as a programmable link to metadata: one URL in, fully normalized metadata out. Microlink merges Open Graph, Twitter Cards, JSON-LD, oEmbed, microdata, RDFa, and HTML tags in one call, so you never have to pick a single source.',
     answer: (
       <>
         <div>
@@ -31,7 +30,6 @@ export const TOP_FAQ_ITEMS = [
   },
   {
     question: 'Which metadata sources does Microlink normalize?',
-    text: 'Microlink normalizes Open Graph, Twitter Cards, JSON-LD, oEmbed, microdata, RDFa, and HTML head tags into one unified JSON response. The API prioritizes the most accurate source per field automatically, so you always get the best title, description, image, logo, author, date, language, and palette without writing custom parsing logic.',
     answer: (
       <>
         <div>
@@ -54,7 +52,6 @@ export const TOP_FAQ_ITEMS = [
   },
   {
     question: 'How do I convert a URL to metadata or a link preview?',
-    text: 'Use the metadata API as a URL preview and link preview endpoint: send an HTTPS GET request to https://api.microlink.io?url=<your-url> and you will receive JSON with the normalized metadata, including og:title, og:description, og:image, og:type, and og:site_name. With a free API key, send the request to https://pro.microlink.io and put the key in the x-api-key header. The response merges Open Graph with Twitter Cards, JSON-LD, and HTML fallbacks so you always get a complete preview.',
     answer: (
       <>
         <div>
@@ -78,7 +75,6 @@ export const TOP_FAQ_ITEMS = [
   },
   {
     question: 'Does Microlink handle JavaScript-rendered metadata?',
-    text: 'Yes. Unlike regex-based scrapers, Microlink renders pages that need JavaScript in a full Chromium headless browser, so React, Vue, Next.js, and other SPAs that inject meta tags at runtime are captured correctly. This means metadata added by frameworks like next/head, react-helmet, or useHead hooks is detected just as reliably as server-rendered tags.',
     answer: (
       <>
         <div>
@@ -98,7 +94,6 @@ export const TOP_FAQ_ITEMS = [
   },
   {
     question: 'Can I extract favicons, logos, and brand color palettes?',
-    text: 'Yes. Microlink returns the logo and favicon URLs for every page, with dimensions and MIME type. Add palette=true to the query and you also get the dominant color palette extracted from the og:image or the logo, perfect for theming link preview cards, chat unfurls, and brand-aware UI without manual design work.',
     answer: (
       <>
         <div>
@@ -116,7 +111,6 @@ export const TOP_FAQ_ITEMS = [
   },
   {
     question: 'Why use a metadata API instead of scraping the HTML myself?',
-    text: 'Metadata extraction looks simple until it is not. Social networks use inconsistent tag naming, some sites inject tags at runtime, JSON-LD can be deeply nested, oEmbed requires provider-specific endpoints, and encoding bugs are everywhere. Microlink handles headless browser rendering, rule-based normalization with metascraper, proxy rotation, caching, and concurrency at scale, so you ship features instead of fighting the long tail of the web.',
     answer: (
       <>
         <div>
@@ -139,7 +133,6 @@ export const TOP_FAQ_ITEMS = [
   },
   {
     question: 'Is there a free tier for the metadata API?',
-    text: `Yes. Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day, no credit card. Call the endpoint with the key and get normalized metadata back. Automatic proxy rotation, custom headers and configurable TTL are included; for higher volume and priority support, see our plans: ${DEFAULT_PLAN.name} is ${STARTING_PRICE_EUR} a month for ${ENTRY_VOLUME} requests.`,
     answer: (
       <>
         <div>

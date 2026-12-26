@@ -303,7 +303,6 @@ export const FAQ_CAPTION =
 export const FAQ_ITEMS = [
   {
     question: 'Is Microlink a drop-in replacement for ScrapingBee?',
-    text: 'No. The request shape is different. ScrapingBee takes url plus flags such as render_js and premium_proxy; Microlink takes url plus the products you want back, such as screenshot, pdf or a data block. Most migrations are a single call site: the target URL stays the same, render_js becomes the default behaviour, premium_proxy becomes proxy, and js_scenario becomes click, scroll and waitForSelector.',
     answer: (
       <div>
         No. The request shape is different. ScrapingBee takes a url plus flags
@@ -331,7 +330,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Does Microlink render JavaScript?',
-    text: 'Yes. Requests run in a real browser, so single-page apps return the content a visitor would see. The prerender parameter defaults to auto, which decides per URL whether a browser is needed or a plain HTTP fetch already returns the content (the fast path when the page does not need a browser).',
     answer: (
       <div>
         Yes. Requests run in a real browser, so single-page apps return the
@@ -345,7 +343,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can I bring my own proxy?',
-    text: 'Yes. Pass your own proxy server as proxy.url with any API key, the free one included. If page HTML is still blocked, Microlink may retry it through its managed proxy. The x-fetch-mode response header shows how the HTML was fetched, not how a screenshot or PDF was routed.',
     answer: (
       <div>
         Yes. Pass your own proxy server as{' '}
@@ -364,7 +361,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Do cached responses still cost a request?',
-    text: `No. A response served from cache inside its ttl window does not count against your usage: no browser boots, and the stored response returns from the edge in milliseconds. Set the ttl parameter anywhere from ${CACHE_TTL_RANGE} to decide how often a URL is fetched again. ScrapingBee states that it does not cache requests at all, so the same URL scraped twice is billed twice.`,
     answer: (
       <div>
         No. A response served from cache inside its{' '}
@@ -380,7 +376,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Does Microlink support geotargeting like country_code?',
-    text: `Yes. proxy.location takes any of ${PROXY_LOCATION_COUNTRIES} ISO country codes with any API key, the free one included, so country_code maps to it one to one, and proxy.url routes through a proxy server you supply instead. ScrapingBee lets you pick an exit country with country_code from the Startup plan up.`,
     answer: (
       <div>
         Yes.{' '}
@@ -405,6 +400,5 @@ export const STRUCTURED = alternativeStructured({
   name: META.title,
   description: META.description,
   webApi: {},
-  faqItems: FAQ_ITEMS,
-  keepFaqSpacing: true
+  faqItems: FAQ_ITEMS
 })

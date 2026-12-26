@@ -120,7 +120,6 @@ const SPEED_ANSWER = `Both services produce high-quality screenshots using Chrom
 export const FAQ_ITEMS = [
   {
     question: 'Is there a free Urlbox alternative?',
-    text: `Yes. Microlink’s free tier includes ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card, with proxy, headers and ttl, served from the same ${CDN_EDGES} edge network as paid plans. Urlbox does not offer a free plan. Its entry point is a 7-day free trial on paid plans, after which you need a subscription starting at\u00a0$${ENTRY_PRICE}/month.`,
     answer: (
       <>
         <div>
@@ -139,7 +138,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How does Microlink compare to Urlbox for screenshot quality?',
-    text: `${SPEED_ANSWER} See how six screenshot APIs compare on speed and price.`,
     answer: (
       <div>
         {SPEED_ANSWER} See{' '}
@@ -152,7 +150,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can I migrate from Urlbox to Microlink easily?',
-    text: 'Yes. Urlbox uses render links and a REST API with parameters like url, width, full_page, format, and selector. Microlink accepts the same capture concepts under its own parameter names. Most migrations are endpoint-and-key swaps. The screenshot docs cover every parameter with examples. Paste your Urlbox integration into any LLM and ask it to migrate to Microlink. Or email hello@microlink.io and we’ll help\u00a0directly.',
     answer: (
       <>
         <div>
@@ -182,16 +179,6 @@ export const FAQ_ITEMS = [
   }),
   {
     question: 'How much does Urlbox cost compared to Microlink?',
-    text: `Urlbox Hi-Fi is $${COMPETITOR_PRICE}/month for ${COMPETITOR_RENDERS} renders ($${COMPETITOR_PRICE_PER_1000} per 1,000). Urlbox Ultra is $${ULTRA_PRICE}/month for ${formatNumber(
-      ULTRA_VOLUME
-    )} renders ($${ULTRA_PRICE_PER_1000} per 1,000). Microlink ${PLAN_NAME} is $${PLAN_PRICE}/month for ${MICROLINK_REQUESTS} requests ($${MICROLINK_PRICE_PER_1000} per 1,000), and ${
-      ULTRA_PLAN.name
-    } is $${ULTRA_PLAN.monthlyPrice.USD}/month for ${
-      ULTRA_PLAN.reqsPerMonth
-    } ($${pricePerThousand(
-      ULTRA_PLAN,
-      'USD'
-    )} per 1,000), with no per-minute rate limit on paid plans. Against Hi-Fi that is $${PRICE_GAP} more for ${VOLUME_RATIO}× the volume. Against Ultra it is ${ULTRA_VOLUME_RATIO}× the volume for the same\u00a0price.`,
     answer: (
       <>
         <div>
@@ -219,7 +206,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How does Microlink handle sites with cookie banners or ads?',
-    text: 'Both Microlink and Urlbox support ad blocking and cookie banner removal. Microlink uses the adblock parameter and custom CSS/JS injection to dismiss consent dialogs before the screenshot is taken. You can also use styles to hide specific elements with\u00a0CSS.',
     answer: (
       <>
         <div>

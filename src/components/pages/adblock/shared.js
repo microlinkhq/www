@@ -205,7 +205,6 @@ export const FAQ_ITEMS = faqFromItems([
   },
   {
     question: 'A cookie banner still appears in my screenshot. Why?',
-    text: 'No consent strategy covers every site. Adblock refuses consent-service requests and opts out of dialogs from supported consent providers, but a custom dialog it does not recognize still renders. Dismiss it with click and the CSS selector of the accept button, or hide it by injecting a display: none rule with styles.',
     answer: (
       <div>
         No consent strategy covers every site. Adblock refuses consent-service
@@ -223,7 +222,6 @@ export const FAQ_ITEMS = faqFromItems([
   },
   {
     question: 'Which blocking engine is used?',
-    text: 'Two open-source projects. The Ghostery adblocker engine refuses ad and tracker requests, and DuckDuckGo’s autoconsent opts out of cookie dialogs. Both ship as part of the API, so there is nothing to install, host or keep up to date.',
     answer: (
       <div>
         Two open-source projects.{' '}

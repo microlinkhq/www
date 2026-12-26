@@ -1,11 +1,7 @@
 import React from 'react'
 import { Link } from 'components/elements/Link'
 
-import {
-  faqFromItems,
-  ProxyHeadersTtlLinks,
-  sdkExample
-} from 'components/patterns/FeatureStory'
+import { faqFromItems, sdkExample } from 'components/patterns/FeatureStory'
 
 export const META = {
   title: 'Request Isolation: One Browser Context Per Call, SSRF Blocked',
@@ -122,7 +118,6 @@ export const RELATED = {
 export const FAQ_ITEMS = faqFromItems([
   {
     question: 'What does “isolated browser context per request” mean?',
-    text: 'Every call that renders gets its own incognito browser context, created for the call and destroyed when the response is sent. No cookies, storage, or browser state are shared between calls. Responses are cached by URL, so add a cacheKey that is hard to guess when a request forwards a cookie or a token.',
     answer: (
       <>
         Every call that renders gets its own incognito browser context, created
@@ -150,12 +145,13 @@ export const FAQ_ITEMS = faqFromItems([
   },
   {
     question: 'Do these guarantees apply on the free plan?',
-    text: 'Yes. Per-request isolation and SSRF protection apply to every request on every plan, with no configuration required. They hold the same when you add proxy, headers, or ttl with any API key.',
     answer: (
       <div>
         Yes. Per-request isolation and SSRF protection apply to every request on
         every plan, with no configuration required. They hold the same when you
-        add <ProxyHeadersTtlLinks ttlLabel='ttl' /> with any API key.
+        add <Link href='/docs/api/parameters/proxy'>proxy</Link>,{' '}
+        <Link href='/docs/api/parameters/headers'>headers</Link> and{' '}
+        <Link href='/docs/api/parameters/ttl'>ttl</Link> with any API key.
       </div>
     )
   }

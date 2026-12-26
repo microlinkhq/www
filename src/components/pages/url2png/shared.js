@@ -117,7 +117,6 @@ export const FAQ_CAPTION =
 export const FAQ_ITEMS = [
   {
     question: 'Why is there no live URL2PNG benchmark on this page?',
-    text: 'We did not publish a benchmark because URL2PNG’s public signup page resolved back to the plans view during review, and the public site did not expose a normal self-serve evaluation flow for provisioning a new test account. Since the docs say the API key is assigned during signup, we limited this page to verified docs and\u00a0pricing.',
     answer: (
       <>
         <div>
@@ -144,7 +143,6 @@ export const FAQ_ITEMS = [
   {
     question:
       'What does Microlink cover that URL2PNG’s public docs do not mention?',
-    text: 'Microlink goes well beyond screenshot capture. One integration also gives you PDF generation, metadata extraction, link previews, remote JavaScript execution, browser chrome overlays, and built-in tooling for blocked pages. URL2PNG’s public docs focus on screenshot parameters like viewport, fullpage, custom CSS, delay, user agent, language override, TTL, and cache-busting, which is a much narrower API\u00a0surface.',
     answer: (
       <>
         <div>
@@ -166,17 +164,6 @@ export const FAQ_ITEMS = [
     question: `How different is the pricing once you get close to ${formatNumber(
       COMPETITOR_VOLUME
     )} screenshots?`,
-    text: `URL2PNG’s Killinit plan is $${COMPETITOR_PRICE} per month for ${formatNumber(
-      COMPETITOR_VOLUME
-    )} freshly generated screenshots. Microlink ${
-      PLAN.name
-    } is $${PLAN_PRICE} per month for ${
-      PLAN.reqsPerMonth
-    } requests. At ${COMPETITOR_VOLUME_LABEL}, URL2PNG costs ${EXTRA_MONTHLY_COST_LABEL} less. With overage, Killinit matches the Microlink price at ${BREAK_EVEN_LABEL} screenshots and would reach ${COMPETITOR_COST_LABEL} at ${
-      PLAN.reqsPerMonth
-    }. Per 1,000 requests, a full Microlink ${
-      PLAN.name
-    } plan lands at $${MICROLINK_PRICE_PER_1000} against $${COMPETITOR_PRICE_PER_1000} on the URL2PNG\u00a0plan.`,
     answer: (
       <>
         <div>
@@ -199,7 +186,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can I evaluate Microlink without paying first?',
-    text: `Yes. Microlink gives you ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card, with proxy, headers and ttl. URL2PNG’s plans page says it does not offer free accounts, so Microlink is much easier to evaluate\u00a0gradually.`,
     answer: (
       <>
         <div>
@@ -221,7 +207,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How hard is it to move from URL2PNG signed URLs to Microlink?',
-    text: 'URL2PNG already uses a signed request model with a URL target plus query params like viewport, fullpage, delay, and custom_css_url. Microlink supports the same high-level capture concepts, even if the parameter names differ. In practice, migrations are mostly endpoint-and-parameter mapping\u00a0work.',
     answer: (
       <>
         <div>
@@ -241,7 +226,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Does URL2PNG document cookies or arbitrary request headers?',
-    text: 'Not in the public material we reviewed. The docs explicitly mention user_agent and accept_languages, which gives you some header control, but we did not find documented cookie injection or arbitrary custom header support on the public docs pages. Microlink supports custom cookies and arbitrary request\u00a0headers.',
     answer: (
       <>
         <div>
@@ -260,7 +244,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'When is URL2PNG still a reasonable choice?',
-    text: 'URL2PNG still looks reasonable when your workload is strictly screenshot-first and you value a very simple signed image URL model, long cache TTLs, hotlink-friendly delivery, and dedicated worker plans. Its public site also emphasizes no queued images, Fastly CDN delivery, and high-fidelity rendering for canvas, webfonts, CSS3, SVG, and video\u00a0pages.',
     answer: (
       <>
         <div>
@@ -281,7 +264,6 @@ export const FAQ_ITEMS = [
   {
     question:
       'Can Microlink replace screenshot plus metadata and preview tooling with one API?',
-    text: 'Yes. Microlink can return screenshots, generate PDFs, extract metadata, power link previews through SDKs, and execute browser-side JavaScript from the same platform. URL2PNG is centered on screenshot delivery, so Microlink covers those jobs with the same API key once your workflow\u00a0expands.',
     answer: (
       <>
         <div>

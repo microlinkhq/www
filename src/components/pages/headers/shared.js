@@ -169,7 +169,6 @@ export const FAQ_ITEMS = faqFromItems([
   },
   {
     question: 'Are responses to authenticated requests cached?',
-    text: 'Yes. Responses are cached by URL, and x-api-header-* values are not part of it, so anyone requesting the same URL can get the cached copy. Add a cacheKey that is hard to guess for each user to keep their responses apart. It needs an API key, the free one included.',
     answer: (
       <>
         Yes. Responses are cached by URL, and x-api-header-* values are not part

@@ -98,7 +98,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Do I get an embed code or an actual file?',
-    text: 'An actual file URL. If you want embeddable player markup instead, the embed product returns a ready-to-drop iframe for the same URL.',
     answer: (
       <>
         <div>

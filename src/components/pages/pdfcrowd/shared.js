@@ -272,7 +272,6 @@ export const FAQ_CAPTION =
 export const FAQ_ITEMS = [
   {
     question: 'What limits does PDFCrowd put on conversions?',
-    text: `PDFCrowd’s pricing page lists ${COMPETITOR_PER_MINUTE} conversions per minute and a ${COMPETITOR_CONVERSION_LIMIT_SECONDS} second limit per conversion on ${COMPETITOR_PLAN}, and ${ENTRY_PER_MINUTE} per minute on ${ENTRY_PLAN}. Microlink publishes no conversions-per-minute figure. Its paid plans run ${PAID_CONCURRENCY}. ${PDF_TIME_BUDGET}`,
     answer: (
       <>
         <div>
@@ -294,7 +293,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How many credits does one PDF take on PDFCrowd?',
-    text: `One credit per ${COMPETITOR_MB_PER_CREDIT} MB of output, so any PDF over ${COMPETITOR_MB_PER_CREDIT} MB takes two credits or more and a ${SAMPLE_PDF_MB} MB PDF takes ${SAMPLE_CREDITS}. Microlink counts one request per PDF, whatever it weighs.`,
     answer: (
       <>
         <div>
@@ -310,21 +308,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: `What does ${COMPETITOR_PLAN} buy against Microlink ${SAMPLE_OFFER.name}?`,
-    text: `PDFCrowd ${COMPETITOR_PLAN} is $${COMPETITOR_PRICE} a month for ${formatNumber(
-      COMPETITOR_VOLUME
-    )} credits, $${COMPETITOR_PER_THOUSAND} per 1,000 credits. With ${SAMPLE_PDF_MB} MB PDFs those credits cover ${formatNumber(
-      SAMPLE_PDFS
-    )} documents, $${SAMPLE_PER_THOUSAND} per 1,000 PDFs. Microlink ${
-      SAMPLE_OFFER.name
-    } is $${SAMPLE_OFFER.price} a month for ${
-      SAMPLE_OFFER.volumeLabel
-    } requests, $${
-      SAMPLE_OFFER.perThousand
-    } per 1,000 PDFs of any size. If every PDF stays within ${COMPETITOR_MB_PER_CREDIT} MB, the credits cover ${formatNumber(
-      COMPETITOR_VOLUME
-    )} documents, and Microlink needs ${LIGHT_OFFER.name} at $${
-      LIGHT_OFFER.price
-    }, ${LIGHT_EXTRA_COST} more.`,
     answer: (
       <>
         <div>
@@ -350,7 +333,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Does Microlink accept an HTML string instead of a URL?',
-    text: 'No. Microlink renders a URL it can reach, so an invoice or report your app builds has to be reachable at a URL first. PDFCrowd converts both URLs and raw HTML, which suits apps that never publish the page.',
     answer: (
       <>
         <div>
@@ -366,7 +348,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can Microlink add watermarks, passwords or PDF/A?',
-    text: 'No. Microlink returns the rendered PDF with layout options such as paper size, margins, scale and page ranges. PDFCrowd adds watermarks, password protection and PDF/A, so a workflow that depends on them is a reason to stay.',
     answer: (
       <>
         <div>
@@ -382,7 +363,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Does Microlink turn office documents into PDFs?',
-    text: `Yes. Give it the URL of a Word, Excel or PowerPoint file (.docx, .xlsx, .pptx) and set pdf=true. The answer is a PDF of that document, billed as one request like any web page. ${OFFICE_FIDELITY}`,
     answer: (
       <>
         <div>
@@ -399,7 +379,6 @@ export const FAQ_ITEMS = [
   LONG_DOCUMENT_FAQ,
   {
     question: 'How do I test both before paying?',
-    text: `Microlink gives you ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card, ${FREE_PLAN_SCOPE}. PDFCrowd gives ${COMPETITOR_TRIAL_CREDITS} test credits that stay valid for one month.`,
     answer: (
       <>
         <div>
@@ -415,7 +394,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What changes when I move URL conversions from PDFCrowd?',
-    text: 'Each conversion becomes one Microlink request with the page URL and pdf=true, plus pdf.format, pdf.margin, pdf.landscape, pdf.pageRanges, or pdf.displayHeaderFooter with pdf.headerTemplate and pdf.footerTemplate when you need them. HTML strings have to be served at a URL first, and watermarks have to live in the page itself.',
     answer: (
       <>
         <div>

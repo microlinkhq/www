@@ -256,7 +256,6 @@ export const FAQ_ITEMS = [
   {
     question:
       'Is there a free Screenshotlayer alternative with more room to test?',
-    text: `Yes. Microlink’s free plan is ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card, with proxy, headers and ttl included, plus PDF, metadata and browser automation. Screenshotlayer’s free plan is ${COMPETITOR_FREE_VOLUME} screenshots per\u00a0month.`,
     answer: (
       <>
         <div>
@@ -274,7 +273,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Why does this benchmark exclude framer.com?',
-    text: `This page excludes framer.com because Screenshotlayer returned 400 Bad Request on that URL in the ${SPEED.run} benchmark run. To keep the comparison fair, the benchmark section only compares the ${SPEED.urls} URLs both providers\u00a0completed.`,
     answer: (
       <>
         <div>
@@ -292,7 +290,6 @@ export const FAQ_ITEMS = [
   {
     question:
       'How do Microlink and Screenshotlayer differ on rate limits and concurrency?',
-    text: `Screenshotlayer publishes explicit per-minute caps: 2 requests per minute on Free, 30 per minute on Basic, and 45 per minute on Professional and Enterprise. The docs also recommend limiting paid plans to about 1 request every 2 seconds for best performance. Microlink has no per-minute rate limit on paid plans, which run ${PAID_CONCURRENCY}.`,
     answer: (
       <>
         <div>
@@ -311,7 +308,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How does pricing compare once I outgrow the free plan?',
-    text: `Screenshotlayer Professional is ${COMPETITOR_PRICE_LABEL} per month for ${COMPETITOR_VOLUME_LABEL} snapshots. That is the lower price if you stay inside it. Microlink ${PLAN.name} is ${MICROLINK_PRICE_LABEL} per month for ${MICROLINK_VOLUME_LABEL} requests, ${MICROLINK_PER_THOUSAND_LABEL} per 1,000 against ${PLAN_PER_THOUSAND_LABEL}. Screenshotlayer’s published overage on Professional is ${OVERAGE_LABEL}, so ${OVERAGE_EXAMPLE_VOLUME_LABEL} snapshots come to\u00a0${OVERAGE_EXAMPLE_COST_LABEL}.`,
     answer: (
       <>
         <div>
@@ -341,7 +337,6 @@ export const FAQ_ITEMS = [
   {
     question:
       'Can I migrate from Screenshotlayer signed URLs to Microlink easily?',
-    text: 'Usually, yes. Screenshotlayer already uses a simple URL-based request model with parameters like url, viewport, fullpage, format, and css_url. Microlink supports the same core screenshot intent, so most migrations are endpoint-and-parameter mapping\u00a0work.',
     answer: (
       <>
         <div>
@@ -363,7 +358,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What if I rely on Screenshotlayer S3 export?',
-    text: 'Screenshotlayer documents direct export to AWS S3 or FTP on its Professional and Enterprise plans. Microlink does not offer native storage export, so you would need to add that storage step yourself after the API\u00a0response.',
     answer: (
       <>
         <div>

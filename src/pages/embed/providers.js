@@ -68,6 +68,7 @@ import Text from 'components/elements/Text'
 
 import Caption from 'components/patterns/Caption/Caption'
 import Faq from 'components/patterns/Faq/Faq'
+import faqStructured from 'components/patterns/Faq/faq-structured'
 import Layout from 'components/patterns/Layout'
 import { UNAVATAR_TOKEN } from 'helpers/unavatar'
 
@@ -2052,6 +2053,58 @@ const CatchAll = () => (
   </Container>
 )
 
+const FAQ_ITEMS = [
+  {
+    question: 'How many embed providers are supported?',
+    answer: (
+      <>
+        <div>
+          Over 300 verified oEmbed providers are supported, including YouTube,
+          Instagram, Twitter / X, TikTok, Figma, Spotify, and many more. The
+          list grows automatically, no SDK upgrade needed.
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'What if my provider is not listed?',
+    answer: (
+      <>
+        <div>
+          Use the{' '}
+          <Link href='/tools/embed-url'>universal embed code generator</Link>.
+          It works for any URL. If the site supports oEmbed, you get the native
+          player. Otherwise, you get a styled preview card.
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'Are the provider-specific tools different from the main tool?',
+    answer: (
+      <>
+        <div>
+          They use the same embed engine. The provider pages offer tailored
+          guidance, pre-filled example URLs, and provider-specific FAQs to help
+          you get started faster.
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'Is the embed tool free?',
+    answer: (
+      <>
+        <div>
+          Yes. A free API key gives you {FREE_PLAN_REQUESTS_PER_DAY}
+          &nbsp;requests per day, no credit card. For production volume, see the{' '}
+          <Link href='/pricing'>paid plans</Link>.
+        </div>
+      </>
+    )
+  }
+]
+
 const ProductInformation = () => (
   <Faq
     title='FAQ'
@@ -2060,60 +2113,7 @@ const ProductInformation = () => (
       pt: [5, 5, 6, 6],
       pb: 4
     })}
-    questions={[
-      {
-        question: 'How many embed providers are supported?',
-        answer: (
-          <>
-            <div>
-              Over 300 verified oEmbed providers are supported, including
-              YouTube, Instagram, Twitter / X, TikTok, Figma, Spotify, and many
-              more. The list grows automatically, no SDK upgrade needed.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'What if my provider is not listed?',
-        answer: (
-          <>
-            <div>
-              Use the{' '}
-              <Link href='/tools/embed-url'>
-                universal embed code generator
-              </Link>
-              . It works for any URL. If the site supports oEmbed, you get the
-              native player. Otherwise, you get a styled preview card.
-            </div>
-          </>
-        )
-      },
-      {
-        question:
-          'Are the provider-specific tools different from the main tool?',
-        answer: (
-          <>
-            <div>
-              They use the same embed engine. The provider pages offer tailored
-              guidance, pre-filled example URLs, and provider-specific FAQs to
-              help you get started faster.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Is the embed tool free?',
-        answer: (
-          <>
-            <div>
-              Yes. A free API key gives you {FREE_PLAN_REQUESTS_PER_DAY}
-              &nbsp;requests per day, no credit card. For production volume, see
-              the <Link href='/pricing'>paid plans</Link>.
-            </div>
-          </>
-        )
-      }
-    ]}
+    questions={FAQ_ITEMS}
   />
 )
 
@@ -2147,36 +2147,7 @@ export const Head = () => (
           description: `Free API key with ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day`
         }
       },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: [
-          {
-            '@type': 'Question',
-            name: 'How many embed providers are supported?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Over 300 verified oEmbed providers are supported, including YouTube, Instagram, Twitter / X, TikTok, Figma, Spotify, and many more.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'What if my provider is not listed?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: 'Use the universal embed code generator. It works for any URL. If the site supports oEmbed, you get the native player. Otherwise, you get a styled preview card.'
-            }
-          },
-          {
-            '@type': 'Question',
-            name: 'Is the embed tool free?',
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: `Yes. A free API key gives you ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day, no credit card. For production volume, see the paid plans.`
-            }
-          }
-        ]
-      }
+      faqStructured(FAQ_ITEMS)
     ]}
   />
 )

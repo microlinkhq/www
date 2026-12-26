@@ -1,6 +1,10 @@
 import React from 'react'
 import { describe, expect, test, vi } from 'vitest'
 
+import * as benchmark from '../../../src/pages/benchmarks/screenshot-api'
+import * as providers from '../../../src/pages/embed/providers'
+import * as designMd from '../../../src/pages/tools/design-md'
+import * as sitemap from '../../../src/pages/tools/sitemap'
 import * as embed from '../../../src/pages/embed'
 import * as integrations from '../../../src/pages/integrations'
 import * as n8n from '../../../src/pages/integrations/n8n'
@@ -15,6 +19,7 @@ import * as pdf from '../../../src/pages/tools/website-to-pdf'
 import * as pdfBulk from '../../../src/pages/tools/website-to-pdf/bulk'
 import * as markdown from '../../../src/pages/tools/url-to-markdown'
 import { headingsOf } from '../../utils/headings'
+import { collapse, textOfMarkup } from '../../utils/faq-text'
 import { renderMarkup } from '../../utils/render-markup'
 
 vi.mock('styles/main.scss', () => ({}))
@@ -25,6 +30,10 @@ vi.mock('components/hook/use-oss-total-stars', () => ({
 vi.mock('components/patterns/Layout', () => ({
   default: ({ children }) => children
 }))
+vi.mock('components/patterns/FunctionExampleCard', () => ({
+  FunctionExampleCard: () => null
+}))
+
 vi.mock('components/elements/Meta/Meta', () => ({
   default: ({ structured }) => {
     globalThis.__structured = structured
@@ -32,27 +41,22 @@ vi.mock('components/elements/Meta/Meta', () => ({
   }
 }))
 
-const ENTITIES = {
-  '&#x27;': "'",
-  '&quot;': '"',
-  '&lt;': '<',
-  '&gt;': '>',
-  '&amp;': '&'
-}
+const PAGES_WITH_BUILD_DATA = [
+  '/',
+  '/link-preview',
+  '/markdown',
+  '/metadata',
+  '/pdf',
+  '/screenshot'
+]
 
-const INLINE = /<svg[\s\S]*?<\/svg>|<\/?(a|b|code|span)\b[^>]*>/g
-
-const collapse = text => text.replace(/\s+/g, ' ').trim()
-
-const textOfMarkup = markup =>
-  collapse(
-    markup
-      .replace(INLINE, '')
-      .replace(/<[^>]+>/g, ' ')
-      .replace(/&#x27;|&quot;|&lt;|&gt;|&amp;/g, entity => ENTITIES[entity])
-  )
+const PAGES_WITH_CODE_IN_ANSWERS = ['/tools/sharing-debugger', '/user-agents']
 
 const PAGES = [
+  ['/benchmarks/screenshot-api', benchmark],
+  ['/embed/providers', providers],
+  ['/tools/design-md', designMd],
+  ['/tools/sitemap', sitemap],
   ['/embed', embed],
   ['/integrations', integrations],
   ['/integrations/n8n', n8n],
@@ -107,7 +111,7 @@ describe.each(PAGES)('%s FAQ', (url, { default: Page, Head }) => {
   })
 })
 
-test('every page that derives its FAQ schema is compared here', () => {
+test('every page that derives its FAQ schema is compared here or named as an exception', () => {
   const deriving = Object.entries(
     import.meta.glob('../../../src/pages/**/*.js', {
       eager: true,
@@ -116,9 +120,16 @@ test('every page that derives its FAQ schema is compared here', () => {
     })
   )
     .filter(([, source]) => source.includes('faqStructured('))
-    .map(([path]) =>
-      path.replace('../../../src/pages', '').replace(/(\/index)?\.js$/, '')
+    .map(
+      ([path]) =>
+        path.replace('../../../src/pages', '').replace(/(\/index)?\.js$/, '') ||
+        '/'
     )
   const compared = PAGES.map(([url]) => url).filter(url => url !== '/pricing')
-  expect(deriving.sort()).toEqual(compared.sort())
+  const known = [
+    ...compared,
+    ...PAGES_WITH_BUILD_DATA,
+    ...PAGES_WITH_CODE_IN_ANSWERS
+  ]
+  expect(deriving.sort()).toEqual(known.sort())
 })
