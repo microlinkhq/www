@@ -66,13 +66,8 @@ const readPhones = (value, countries) => {
   return [...new Set(inOrder.map(({ number }) => number.number))]
 }
 
-const readEmails = value => [
-  ...new Set(
-    extractEmail(value.replace(LONG_BLANK, SHORT_BLANK)).map(
-      ({ email }) => email
-    )
-  )
-]
+const readEmails = value =>
+  extractEmail(value.replace(LONG_BLANK, SHORT_BLANK)).map(({ email }) => email)
 
 export const readContacts = (text, countries = []) => ({
   emails: readEmails(text),
