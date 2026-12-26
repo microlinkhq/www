@@ -16,6 +16,7 @@ import {
   Layers,
   PanelsTopLeft,
   Link2,
+  Phone,
   EighthNotes,
   Play,
   Printer,
@@ -199,6 +200,11 @@ export const METHOD_GROUPS = [
         title: 'emails',
         icon: AtSign,
         description: 'Addresses found in mailto links and plain text.'
+      },
+      {
+        title: 'phones',
+        icon: Phone,
+        description: 'Phone numbers of the page in international format.'
       }
     ]
   }

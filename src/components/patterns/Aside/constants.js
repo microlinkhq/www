@@ -141,6 +141,10 @@ const ROUTES_SDK = [
         href: '/docs/sdk/methods/pdf/'
       },
       {
+        name: '.phones',
+        href: '/docs/sdk/methods/phones/'
+      },
+      {
         name: '.screenshot',
         href: '/docs/sdk/methods/screenshot/'
       },

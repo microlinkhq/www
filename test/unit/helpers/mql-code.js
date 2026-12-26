@@ -696,6 +696,42 @@ const emails = await microlink.emails('https://example.com', {
 })`)
     })
 
+    test('phones collection rule becomes the phones method', () => {
+      const result = mqlCode('https://microlink.io', {
+        data: { phones: { selector: 'body', type: 'phone' } }
+      })
+
+      expect(result.JavaScript).toBe(`import createClient from 'microlink.io'
+
+const microlink = createClient()
+
+const phones = await microlink.phones('https://microlink.io')`)
+      expect(result.CLI).toBe('microlink phones https://microlink.io')
+    })
+
+    test('the country of a phone rule becomes an option of the phones method', () => {
+      const result = mqlCode('https://example.com', {
+        data: {
+          phones: {
+            selector: 'footer',
+            type: ['phone', { country: ['US', 'ES'] }]
+          }
+        }
+      })
+
+      expect(result.JavaScript).toBe(`import createClient from 'microlink.io'
+
+const microlink = createClient()
+
+const phones = await microlink.phones('https://example.com', {
+  selector: "footer",
+  country: [
+    "US",
+    "ES"
+  ]
+})`)
+    })
+
     test('data rules become extract with shared options as third argument', () => {
       const result = mqlCode(testUrl, {
         data: { title: { selector: 'main h1', attr: 'text' } },

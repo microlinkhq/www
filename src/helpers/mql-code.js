@@ -105,6 +105,7 @@ const expandFormatShorthands = options => {
 
 const COLLECTION_METHODS = {
   emails: { selector: 'html', attr: 'html', type: 'email' },
+  phones: { selector: 'body', type: 'phone' },
   links: { selectorAll: 'a', attr: 'href', type: 'url' },
   images: { selectorAll: 'img', attr: 'src', type: 'url' }
 }
@@ -124,12 +125,18 @@ const isContentConversion = data => {
   )
 }
 
+const withCountryAsOption = rule => {
+  if (!Array.isArray(rule?.type) || rule.type[0] !== 'phone') return rule
+  const [type, options] = rule.type
+  return { ...rule, type, ...options }
+}
+
 const collectionMethodOf = data => {
   const keys = Object.keys(data)
   if (keys.length !== 1) return null
   const method = keys[0]
   const defaults = COLLECTION_METHODS[method]
-  const rule = data[method]
+  const rule = withCountryAsOption(data[method])
   if (
     !defaults ||
     !rule ||
@@ -358,7 +365,7 @@ const translateToSdkCalls = ({ sdkMethod, ...options }) => {
     const collection = collectionMethodOf(data)
     if (collection) {
       const extras = collectionExtras(
-        data[collection],
+        withCountryAsOption(data[collection]),
         COLLECTION_METHODS[collection]
       )
       return [
@@ -790,6 +797,7 @@ const CLI_PRODUCTS = {
   html: toCliContent('html'),
   text: toCliContent('text'),
   emails: toCliCollection('emails'),
+  phones: toCliCollection('phones'),
   links: toCliCollection('links'),
   images: toCliCollection('images')
 }
