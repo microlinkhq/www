@@ -5,7 +5,8 @@ const KEYED_OPTIONS = [
   'cacheKey',
   'headers',
   'proxy',
-  'filename'
+  'filename',
+  'staleTtl'
 ]
 
 const INJECTED_OPTIONS = ['scripts', 'modules']
@@ -69,7 +70,6 @@ const evaluates = rules =>
 export const needsApiKey = (options = {}) =>
   isKeyedSite(options.url) ||
   hasAny(options, KEYED_OPTIONS) ||
-  isSet(options.staleTtl) ||
   (isSet(options.ttl) && !DEFAULT_TTLS.includes(options.ttl)) ||
   INJECTED_OPTION_PATHS.some(path =>
     hasAny(valueAt(options, path), INJECTED_OPTIONS)
@@ -81,5 +81,5 @@ export const needsApiKey = (options = {}) =>
 export const needsPaidPlan = options =>
   isSet(options.prompt) && !isSet(options.function)
 
-export const usesApiKey = ({ apiKey, ...options } = {}) =>
-  Boolean(apiKey) || needsApiKey(options)
+export const usesApiKey = options =>
+  Boolean(options.apiKey) || needsApiKey(options)
