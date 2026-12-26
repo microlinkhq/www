@@ -14,19 +14,22 @@ export const useTextContacts = () => {
   const submittedTextRef = useRef('')
 
   const read = useCallback(async (value, countries) => {
-    if (!value.trim()) {
+    const attempt = ++latestRef.current
+    const text = value.trim()
+    submittedTextRef.current = text
+    setError(null)
+    if (!text) {
       setInputError(EMPTY_TEXT)
+      setResult(null)
       return
     }
-    submittedTextRef.current = value
-    const attempt = ++latestRef.current
-    setError(null)
     setIsLoading(true)
     try {
       const { readContacts } = await import('helpers/read-contacts')
       if (attempt !== latestRef.current) return
-      setResult({ ...readContacts(value, countries), countries })
+      setResult({ ...readContacts(text, countries), countries })
     } catch {
+      if (attempt !== latestRef.current) return
       setResult(null)
       setError({ message: READER_FAILED })
     } finally {

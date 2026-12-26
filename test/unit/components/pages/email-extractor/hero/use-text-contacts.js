@@ -68,3 +68,42 @@ test('typing clears the message about an empty text', async () => {
   expect(view.inputError).toBe('')
   expect(view.text).toBe('a')
 })
+
+test('an empty text drops the read before it and its result', async () => {
+  await read('a@example.com')
+  await act(async () => {
+    view.read('older', [])
+    view.read(' ', [])
+  })
+  expect(view.result).toBeNull()
+  expect(view.inputError).not.toBe('')
+  expect(view.isLoading).toBe(false)
+  await act(async () => view.readAgain(['US']))
+  expect(view.result).toBeNull()
+  expect(globalThis.__readContacts).toHaveBeenCalledTimes(1)
+})
+
+test('an empty text drops the failure before it', async () => {
+  globalThis.__readContacts.mockImplementationOnce(() => {
+    throw new Error('offline')
+  })
+  await read('a@example.com')
+  await read(' ')
+  expect(view.error).toBeNull()
+})
+
+test('a reader that does not load says nothing about a dropped text', async () => {
+  vi.resetModules()
+  vi.doMock('helpers/read-contacts', () => {
+    throw new Error('offline')
+  })
+  await read('a@example.com')
+  await vi.waitFor(() => expect(view.error).not.toBeNull())
+  await act(async () => {
+    view.read('older', [])
+    view.read(' ', [])
+  })
+  await vi.waitFor(() => expect(view.isLoading).toBe(false))
+  expect(view.error).toBeNull()
+  vi.doUnmock('helpers/read-contacts')
+})

@@ -13,7 +13,14 @@ const URL_IN_TEXT = /(?:https?:\/\/|www\.)\S+/gi
 const URL_WITHOUT_SCHEME = /\.[a-z]{2,}\//i
 const WORD = /\S+/g
 const EMAIL_CANDIDATE = /[^\s,;|<>()]+/g
-const LONG_BLANK = /\s{3,}/g
+const ENCODED_BLANK = '%20|%0[9ad]'
+const KEYCAP = '[\\d#*]\\uFE0F?\\u20E3'
+const EMOJI_PART =
+  '[\\p{Extended_Pictographic}\\p{Emoji_Modifier}\\p{Regional_Indicator}\\u{E0020}-\\u{E007F}]|\\u200D|\\uFE0F'
+const LONG_BLANK = new RegExp(
+  `(?:\\s|${ENCODED_BLANK}|${KEYCAP}|${EMOJI_PART}){50,}`,
+  'giu'
+)
 const SHORT_BLANK = '  '
 
 const withoutUrlsAndEmails = text =>

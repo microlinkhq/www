@@ -18,21 +18,32 @@ describe('readContacts', () => {
     expect(readContacts('')).toEqual({ emails: [], phones: [] })
   })
 
-  test.each([' ', '\t', '\n', '\u00a0'])(
-    'reads past a long run of %j without freezing',
-    blank => {
-      const text = `a@example.com${blank.repeat(BLANK_RUN)}b at example.com`
-      const startedAt = performance.now()
-      expect(readContacts(text).emails).toEqual([
-        'a@example.com',
-        'b@example.com'
-      ])
-      expect(performance.now() - startedAt).toBeLessThan(MAX_READ_MS)
-    }
-  )
+  test.each([
+    ' ',
+    '\t',
+    '\n',
+    '\u00a0',
+    '%20',
+    '%0A',
+    '😀',
+    '❤️',
+    '1️⃣',
+    '🇪🇸',
+    '👍🏽',
+    '👨‍👩‍👧',
+    '🏴󠁧󠁢󠁥󠁮󠁧󠁿'
+  ])('reads past a long run of %j without freezing', blank => {
+    const text = `a@example.com${blank.repeat(BLANK_RUN)} b at example.com`
+    const startedAt = performance.now()
+    expect(readContacts(text).emails).toEqual([
+      'a@example.com',
+      'b@example.com'
+    ])
+    expect(performance.now() - startedAt).toBeLessThan(MAX_READ_MS)
+  })
 
-  test('keeps letters apart that are more than one space apart', () => {
-    expect(readContacts('a   b at example.com').emails).toEqual([
+  test('keeps letters apart that a long blank separates', () => {
+    expect(readContacts(`a${' '.repeat(60)}b at example.com`).emails).toEqual([
       'b@example.com'
     ])
   })
