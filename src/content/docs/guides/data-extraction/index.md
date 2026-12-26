@@ -99,7 +99,7 @@ If `meta` stays enabled, your custom fields live alongside normalized metadata s
 | A structured object or list of objects | Nested `attr` rules | Keeps related fields grouped together |
 | Serialized page content | `attr: 'text'`, `attr: 'html'`, or `attr: 'markdown'` | Useful for indexing, content pipelines, and exports |
 | A JSON endpoint | `attr: 'json'` | Parses the response body and returns structured data |
-| Data the page loads from its own API | [network](/docs/api/parameters/network) | Returns the API's answer, with no selectors to maintain |
+| Data the page loads from its own API | [network](/docs/api/parameters/network) <ProBadge /> | Returns the API's answer, with no selectors to maintain |
 | A computed or awkward value | `evaluate` or fallback rules | Helps when one selector is not enough |
 
 If your main goal is HTML-to-Markdown conversion, jump to <Link href='/docs/guides/content-conversion/url-to-markdown' children='Web page to Markdown' />. This guide focuses on the broader `data` utility.

@@ -66,10 +66,11 @@ Send the page as `url` and the pattern as `network`:
 `data.network` is a list, because a pattern can match several calls. Each item has the `url`, `status`, `headers` and `body` of one response, and `body` is already parsed when it is JSON:
 
 ```js
-import mql from '@microlink/mql'
+import createClient from 'microlink.io'
 
-const { data } = await mql('https://quotes.toscrape.com/scroll', {
-  apiKey: process.env.MICROLINK_API_KEY,
+const microlink = createClient({ apiKey: process.env.MICROLINK_API_KEY })
+
+const data = await microlink.metadata('https://quotes.toscrape.com/scroll', {
   network: 'https://quotes.toscrape.com/api/quotes*',
   meta: false
 })
@@ -78,7 +79,7 @@ const quotes = data.network
   .filter(({ body }) => body !== null)
   .flatMap(({ body }) => body.quotes)
 
-console.log(quotes.length, quotes[0].author.name)
+console.log(quotes.length, quotes[0]?.author.name)
 // 10 Albert Einstein
 ```
 
