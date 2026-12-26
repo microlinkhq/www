@@ -91,6 +91,14 @@ describe('the address the page starts with', () => {
     expect(referrer).toBe('https://microlink.io/pdf?product=pdf')
   })
 
+  test('keeps an address with no pasted link as it was written', () => {
+    const href = 'https://microlink.io/pdf?palette&utm_term=web%20api&gclid=a~b'
+    const { page_location: location, page_referrer: referrer } =
+      addressSentToGtag({ href, referrer: href })
+    expect(location).toBe(href)
+    expect(referrer).toBe(href)
+  })
+
   test('has no referrer on a direct visit', () => {
     expect(addressSentToGtag({}).page_referrer).toBeUndefined()
   })

@@ -5,7 +5,9 @@ export const PASTED_LINK_KEYS = ['url', 'q']
 export const withoutPastedLinks = (address, keys) => {
   try {
     const cleaned = new URL(address)
-    keys.forEach(key => cleaned.searchParams.delete(key))
+    keys
+      .filter(key => cleaned.searchParams.has(key))
+      .forEach(key => cleaned.searchParams.delete(key))
     return cleaned.href
   } catch {
     return undefined
