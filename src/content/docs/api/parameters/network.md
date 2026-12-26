@@ -120,7 +120,7 @@ One request returns:
 - up to 20 responses with a body.
 - up to 2 MiB in each body, and 8 MiB in all of them together.
 
-A response over a limit keeps its `url`, `status` and `headers`. Its `body` is `null`, and `error` says which limit it passed:
+Responses after the first 100 are not in the list. A response over a body limit is, with its `url`, `status` and `headers`. Its `body` is `null`, and `error` says which limit it passed:
 
 ```json
 {
@@ -159,6 +159,10 @@ curl -G https://pro.microlink.io \
   -d cacheKey=YOUR_RANDOM_VALUE
 ```
 
-The header keeps the cookie out of the request URL. The `cacheKey` is required: the response is cached by URL, and the cookie is not part of it. Use a different value for each user, hard to guess, as the [private pages guide](/docs/guides/common/private-pages#give-each-user-a-separate-cache-entry) explains.
+The header keeps the cookie out of the request URL. A `network` response to a request with a cookie is not cached, so each one loads the page again.
+
+The `cacheKey` is still required. Without it, the request can get a copy that was cached earlier for the same URL, made without the cookie. Use a different value for each user, hard to guess, as the [private pages guide](/docs/guides/common/private-pages#give-each-user-a-separate-cache-entry) explains.
+
+The cookie goes only to the host of the `url`. When the page at `app.example.com` calls `api.example.com`, that call does not carry it.
 
 Send the request from your server, never from the browser.

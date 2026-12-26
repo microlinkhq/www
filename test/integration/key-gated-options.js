@@ -61,6 +61,22 @@ describe('key requirement statements', () => {
   )
 })
 
+describe('the SDK shared options', () => {
+  const options = read('src/content/docs/sdk/getting-started/options.md')
+
+  test.each(['scripts', 'modules', 'network'])(
+    'list %s and say it needs a key',
+    option => {
+      const entry = options
+        .split('\n')
+        .find(line =>
+          line.startsWith(`- [${option}](/docs/api/parameters/${option})`)
+        )
+      expect(entry).toContain('It needs an `apiKey`.')
+    }
+  )
+})
+
 describe('the scanner', () => {
   test.each(KEY_GATED_OPTIONS)(
     'spots %s first or after another key',
