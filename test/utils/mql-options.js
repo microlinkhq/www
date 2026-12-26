@@ -74,6 +74,7 @@ const withFullSpelling = ({ markdown, text, ...options }) => {
 }
 
 const SENT_ONLY_WHEN_ON = /^(insights\.\w+|palette|markdown|text)$/
+const META = /^meta(\.|$)/
 const PICKS_THE_RESPONSE = /^(filter|embed)$/
 
 const comparableEntries = (params, sendsMeta) =>
@@ -82,7 +83,8 @@ const comparableEntries = (params, sendsMeta) =>
       ([name, value]) =>
         !PICKS_THE_RESPONSE.test(name) &&
         !(SENT_ONLY_WHEN_ON.test(name) && value === 'false') &&
-        !(name.startsWith('meta') && (!sendsMeta || value === 'true'))
+        (sendsMeta || !META.test(name)) &&
+        !(name === 'meta' && value === 'true')
     )
     .map(([name, value]) => [name, name === 'function' ? 'function' : value])
 

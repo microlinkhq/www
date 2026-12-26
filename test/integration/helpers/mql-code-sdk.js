@@ -176,6 +176,27 @@ describe('the JavaScript example sends the same request as the API example', () 
     await expectSameRequest(options)
   })
 
+  test.each([
+    [{ meta: { title: true } }, {}, ['meta.title']],
+    [{ meta: { title: true } }, { 'meta.title': 'true' }, []],
+    [{ meta: { image: false } }, {}, ['meta.image']],
+    [{ meta: false }, {}, ['meta']],
+    [{ meta: true }, {}, []],
+    [{ palette: true }, {}, ['palette']]
+  ])('the comparison of %j with %j finds %j', (options, params, names) => {
+    const compare = sendsMeta =>
+      namesThatDiffer({
+        url: URL_TO_REQUEST,
+        options: { ...options, ttl: '1d' },
+        requests: [{ url: URL_TO_REQUEST, ttl: '1d', ...params }],
+        sendsMeta
+      })
+    expect(compare(true)).toEqual(names)
+    expect(compare(false)).toEqual(
+      names.filter(name => !name.startsWith('meta'))
+    )
+  })
+
   test('every pair of options', async () => {
     const wrong = []
     const methodOptions = Object.fromEntries(
