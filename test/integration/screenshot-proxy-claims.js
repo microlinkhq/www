@@ -56,19 +56,14 @@ const toProse = source =>
     source
   )
 
-const automaticProxyClaim = source => {
+const claimIn = patterns => source => {
   const prose = toProse(source)
-  return AUTOMATIC_PROXY_CLAIMS.map(pattern => prose.match(pattern)).find(
-    Boolean
-  )?.[0]
+  return patterns.map(pattern => prose.match(pattern)).find(Boolean)?.[0]
 }
 
-const deniesBotWallHelp = source => {
-  const prose = toProse(source)
-  return NO_HELP_WITH_BOT_WALLS.map(pattern => prose.match(pattern)).find(
-    Boolean
-  )?.[0]
-}
+const automaticProxyClaim = claimIn(AUTOMATIC_PROXY_CLAIMS)
+
+const deniesBotWallHelp = claimIn(NO_HELP_WITH_BOT_WALLS)
 
 const readSources = paths =>
   execFileSync('git', ['ls-files', '-z', '--', ...paths], { encoding: 'utf8' })
@@ -79,6 +74,12 @@ const readSources = paths =>
 const SCREENSHOT_SOURCES = readSources(SCREENSHOT_PAGE_PATHS)
 
 const COPY_SOURCES = readSources(['src/', '.cursor/skills/'])
+
+const filesClaiming = (sources, claimOf) =>
+  sources.flatMap(({ file, source }) => {
+    const claim = claimOf(source)
+    return claim ? [`${file}: ${claim}`] : []
+  })
 
 test('the scan reaches every screenshot alternative page', () => {
   for (const slug of SCREENSHOT_ALTERNATIVES) {
@@ -100,19 +101,11 @@ test.each([
 })
 
 test('no screenshot page claims a proxy that turns on by itself', () => {
-  const found = SCREENSHOT_SOURCES.flatMap(({ file, source }) => {
-    const claim = automaticProxyClaim(source)
-    return claim ? [`${file}: ${claim}`] : []
-  })
-  expect(found).toEqual([])
+  expect(filesClaiming(SCREENSHOT_SOURCES, automaticProxyClaim)).toEqual([])
 })
 
 test('no page says a screenshot or PDF gets no help with a bot wall', () => {
-  const found = COPY_SOURCES.flatMap(({ file, source }) => {
-    const claim = deniesBotWallHelp(source)
-    return claim ? [`${file}: ${claim}`] : []
-  })
-  expect(found).toEqual([])
+  expect(filesClaiming(COPY_SOURCES, deniesBotWallHelp)).toEqual([])
 })
 
 test.each(SCREENSHOT_ALTERNATIVES)(
