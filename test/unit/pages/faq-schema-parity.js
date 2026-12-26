@@ -40,12 +40,16 @@ const ENTITIES = {
   '&amp;': '&'
 }
 
-const squash = text => text.replace(/\s+/g, '')
+const INLINE =
+  /<!--.*?-->|<svg[\s\S]*?<\/svg>|<\/?(a|b|code|em|i|kbd|small|span|strong|sub|sup)\b[^>]*>/g
+
+const collapse = text => text.replace(/\s+/g, ' ').trim()
 
 const textOfMarkup = markup =>
-  squash(
+  collapse(
     markup
-      .replace(/<[^>]+>/g, '')
+      .replace(INLINE, '')
+      .replace(/<[^>]+>/g, ' ')
       .replace(/&#x27;|&quot;|&lt;|&gt;|&amp;/g, entity => ENTITIES[entity])
   )
 
@@ -65,8 +69,8 @@ const PAGES = [
   ['/tools/url-to-markdown', markdown]
 ]
 
-const CONTACT = /(Anyquestions?orissues?|Otherquestions)\?/
-const NOTHING_OR_CONTACT = new RegExp(`^(${CONTACT.source}.*)?$`)
+const CONTACT = /(Any questions? or issues?|Other questions)\?/
+const NOTHING_OR_CONTACT = new RegExp(`^( ?${CONTACT.source}.*)?$`)
 
 describe.each(PAGES)('%s FAQ', (url, { default: Page, Head }) => {
   const faqOfPage = () => {
@@ -86,10 +90,10 @@ describe.each(PAGES)('%s FAQ', (url, { default: Page, Head }) => {
 
   test('the schema repeats each whole answer as the page words it', () => {
     const page = textOfMarkup(faqOfPage())
-    const schema = squash(
+    const schema = collapse(
       questionsInSchema()
-        .map(({ name, acceptedAnswer }) => name + acceptedAnswer.text)
-        .join('')
+        .map(({ name, acceptedAnswer }) => `${name} ${acceptedAnswer.text}`)
+        .join(' ')
     )
     const start = page.indexOf(schema)
     expect(start).toBeGreaterThan(-1)
