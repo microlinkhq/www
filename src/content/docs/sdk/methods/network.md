@@ -1,5 +1,6 @@
 ---
 title: 'network'
+isPro: true
 description: 'Get the data a page loads in the background with the Microlink SDK: the XHR and fetch responses that match your URL patterns, usually clean JSON.'
 ---
 
