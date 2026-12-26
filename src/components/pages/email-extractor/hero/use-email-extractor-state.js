@@ -105,7 +105,6 @@ export const useEmailExtractorState = () => {
     page: {
       inputUrl: page.inputUrl,
       inputError: page.inputError,
-      currentUrl: page.currentUrl,
       result: page.result,
       error: page.error,
       isLoading: page.isLoading,
@@ -115,7 +114,7 @@ export const useEmailExtractorState = () => {
       handleSubmit: event => {
         event.preventDefault()
         page.skipBlurRef.current = true
-        if (!WEB_URL.resolve(page.inputUrl.trim())) {
+        if (!WEB_URL.resolve(page.inputUrl)) {
           event.currentTarget.elements.url.focus()
         }
         submitUrl(page.inputUrl)
