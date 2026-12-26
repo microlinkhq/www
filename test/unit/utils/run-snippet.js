@@ -1,6 +1,6 @@
 import { describe, expect, test } from 'vitest'
 
-import { printedBy, runSnippet } from '../../utils/run-snippet'
+import { printedBy, printsMore, runSnippet } from '../../utils/run-snippet'
 
 describe('printedBy', () => {
   test('reads the output comments and skips the code around them', () => {
@@ -10,12 +10,26 @@ describe('printedBy', () => {
     ])
   })
 
+  test('reads an indented output comment', () => {
+    expect(printedBy('if (a) {\n  // a\n}')).toEqual(['a'])
+  })
+
   test('skips the mark that stands for more output', () => {
     expect(printedBy('// a\n// …')).toEqual(['a'])
   })
 
   test('finds nothing in a snippet that shows no output', () => {
     expect(printedBy('const a = 1')).toEqual([])
+  })
+})
+
+describe('printsMore', () => {
+  test.each([
+    ['// a\n// …', true],
+    ['// a', false],
+    ["console.log('…')", false]
+  ])('%j → %s', (snippet, expected) => {
+    expect(printsMore(snippet)).toBe(expected)
   })
 })
 

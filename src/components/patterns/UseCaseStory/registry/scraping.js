@@ -118,6 +118,29 @@ export const SCRAPING = [
     ]
   },
   {
+    slug: 'scraping/page-api-data',
+    vertical,
+    category,
+    name: 'Data from a page’s own API',
+    cta: 'Read a page’s own API',
+    blurb:
+      'Match the calls a page makes in the background and get their answers as JSON, with no selectors to maintain.',
+    keywords: [
+      'how to find api of a website',
+      'scrape hidden api',
+      'intercept xhr requests',
+      'scrape infinite scroll'
+    ],
+    related: [
+      'scraping/json-endpoints',
+      'scraping/javascript-rendered-pages',
+      'scraping/load-more-and-pagination',
+      'scraping/website-to-json',
+      'scraping/behind-login',
+      'website-metadata/custom-fields'
+    ]
+  },
+  {
     slug: 'scraping/links-and-emails',
     vertical,
     category,
@@ -161,29 +184,6 @@ export const SCRAPING = [
       'scraping/tables-and-lists',
       'website-to-markdown/bulk-conversion',
       'website-metadata/high-volume-link-previews'
-    ]
-  },
-  {
-    slug: 'scraping/page-api-data',
-    vertical,
-    category,
-    name: 'Data from a page’s own API',
-    cta: 'Read a page’s own API',
-    blurb:
-      'Match the calls a page makes in the background and get their answers as JSON, with no selectors to maintain.',
-    keywords: [
-      'how to find api of a website',
-      'scrape hidden api',
-      'intercept xhr requests',
-      'scrape infinite scroll'
-    ],
-    related: [
-      'scraping/json-endpoints',
-      'scraping/javascript-rendered-pages',
-      'scraping/load-more-and-pagination',
-      'scraping/website-to-json',
-      'scraping/behind-login',
-      'website-metadata/custom-fields'
     ]
   },
   {

@@ -10,7 +10,11 @@ import {
   TEST_TIMEOUT,
   testLiveExamples
 } from '../../../../../utils/live-examples'
-import { printedBy, runSnippet } from '../../../../../utils/run-snippet'
+import {
+  printedBy,
+  printsMore,
+  runSnippet
+} from '../../../../../utils/run-snippet'
 
 const microlink = {
   network: async (url, network, options) => {
@@ -35,7 +39,7 @@ describe.skipIf(!API_KEY)('snippets on the page API use case', () => {
       const shown = printedBy(sdk)
       expect(shown).not.toEqual([])
       expect(await runSnippet(sdk, microlink)).toEqual(
-        expect.arrayContaining(shown)
+        printsMore(sdk) ? expect.arrayContaining(shown) : shown
       )
     },
     TEST_TIMEOUT
