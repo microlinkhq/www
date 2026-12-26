@@ -9,15 +9,19 @@ import { updateConsent } from '../../src/helpers/gtag.js'
 
 const require = createRequire(path.join(process.cwd(), 'gatsby-ssr.js'))
 
-const headComponents = () => {
+const loadGatsbySsr = () => {
   const { code } = transform(
     fs.readFileSync(path.join(process.cwd(), 'gatsby-ssr.js'), 'utf8'),
     { transforms: ['jsx'] }
   )
   const exports = {}
   vm.compileFunction(code, ['exports', 'require'])(exports, require)
+  return exports
+}
+
+const headComponents = () => {
   const head = []
-  exports.onRenderBody({
+  loadGatsbySsr().onRenderBody({
     setHeadComponents: components => head.push(...components),
     setPostBodyComponents: () => {}
   })
@@ -42,6 +46,35 @@ const consentSentToGtag = localStorage => {
 }
 
 afterEach(() => vi.unstubAllGlobals())
+
+describe('the page body', () => {
+  test('reaches Gatsby without the bytes React leaves unwritten', async () => {
+    const { createElement } = require('react')
+    const text = 'a'.repeat(600)
+    const bodies = []
+
+    for (let extra = 0; extra < 8; extra++) {
+      await loadGatsbySsr().replaceRenderer({
+        bodyComponent: createElement(
+          'main',
+          null,
+          text,
+          text,
+          text,
+          'd'.repeat(extra),
+          '’·'.repeat(150)
+        ),
+        replaceBodyHTMLString: html => bodies.push(html)
+      })
+    }
+
+    expect(bodies).toHaveLength(8)
+    for (const html of bodies) {
+      expect(html).toContain('’·'.repeat(150))
+      expect(html).not.toContain('\0')
+    }
+  })
+})
 
 describe('the consent the page starts with', () => {
   test.each(['denied', 'granted'])('follows a visitor who %s it', value => {
