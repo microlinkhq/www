@@ -42,6 +42,12 @@ describe('/scraping', () => {
     })
   })
 
+  test('asks to sign in only where the example needs an API key', () => {
+    LIVE_EXAMPLES.forEach(({ id, description = '', request }) => {
+      expect(description.includes('sign in'), id).toBe('apiKey' in request)
+    })
+  })
+
   test('explains every type', () => {
     expect(TYPES.rows.map(({ type }) => type)).toEqual([
       'number',

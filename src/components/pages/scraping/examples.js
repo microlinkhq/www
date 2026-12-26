@@ -180,7 +180,7 @@ export const BROWSER_EXAMPLES = [
     id: 'network',
     title: 'Scroll, and keep the data the page loads',
     description:
-      'Often the page gets its data as JSON. Match the address and you get each response, with no selector to maintain. Here the scroll loads a second batch.',
+      'Often the page gets its data as JSON. Match the address and you get each response, with no selector to maintain. Here the scroll loads a second batch. It needs an API key, and the free one works: sign in before you press\u00a0play.',
     request: {
       url: 'https://quotes.toscrape.com/scroll',
       apiKey: API_KEY_PLACEHOLDER,
@@ -207,7 +207,7 @@ export const BROWSER_EXAMPLES = [
     id: 'bot-protection',
     title: 'Pages behind bot protection',
     description:
-      'A test page that shows a Cloudflare check to every visitor. With an API key, the request is tried again through a proxy, with nothing to set.',
+      'A test page that shows a Cloudflare check to every visitor. With an API key, the free one included, the request is tried again through a proxy, with nothing to set. To run it here, sign in before you press\u00a0play.',
     request: {
       url: 'https://www.scrapingcourse.com/cloudflare-challenge',
       apiKey: API_KEY_PLACEHOLDER,
