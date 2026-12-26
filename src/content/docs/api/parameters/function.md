@@ -8,6 +8,7 @@ import {
   PAID_FUNCTION_TIMEOUT_SPAN
 } from 'helpers/plan-timeouts'
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
+import { Figcaption } from 'components/markdown/Figcaption'
 import { Type } from 'components/markdown/Type'
 import {
   FREE_PLAN_CONCURRENT_REQUESTS,
@@ -84,6 +85,20 @@ A [Puppeteer Page](https://pptr.dev/api/puppeteer.page) for the URL you asked fo
 }} />
 
 The [page API](https://pptr.dev/api/puppeteer.page) is supported, so any method on that object is available.
+
+The page has the size of the [viewport](/docs/api/parameters/viewport) in the request:
+
+<MultiCodeEditorInteractive mqlCode={{
+  apiKey: 'YOUR_API_TOKEN',
+  url: 'https://example.com',
+  meta: false,
+  viewport: { width: 500, height: 700 },
+  function: '({ page }) => page.evaluate(() => window.innerWidth)'
+}} />
+
+<Figcaption children="The function returns 500, the width of the viewport." />
+
+Without a `viewport`, the page is 1280×800 with a `deviceScaleFactor` of 2.
 
 Additionally, we provide methods that extend the page:
 
