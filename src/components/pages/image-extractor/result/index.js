@@ -70,14 +70,8 @@ const ImageGrid = ({ images, pageUrl }) => {
   const [selected, setSelected] = useState(() => allUrls(images))
   const [ClipboardComponent, toClipboard] = useClipboard()
   const downloads = useImageDownloads(archiveName(pageUrl))
-  const {
-    busy,
-    openOnly,
-    lastOpenOnly,
-    downloadOne,
-    downloadSelection,
-    downloadBlocked
-  } = downloads
+  const { busy, openOnly, downloadOne, downloadSelection, downloadBlocked } =
+    downloads
   const selectedImages = images.filter(({ url }) => selected.has(url))
   const linkedUrls = selectedImages
     .filter(({ inline }) => !inline)
@@ -175,7 +169,6 @@ const ImageGrid = ({ images, pageUrl }) => {
             image={image}
             isSelected={selected.has(image.url)}
             isOpenOnly={openOnly.has(image.url)}
-            focusOpen={lastOpenOnly === image.url}
             isSaving={busy === image.url}
             isDisabled={isBusy}
             onToggle={toggle}

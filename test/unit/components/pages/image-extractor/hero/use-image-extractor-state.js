@@ -1,11 +1,12 @@
 import { act, createElement } from 'react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 
+import { trackEvent } from 'helpers/gtag'
 import { useImageExtractorState } from '../../../../../../src/components/pages/image-extractor/hero/use-image-extractor-state'
 import { createHeadlessRoot } from '../../../../../utils/headless-root'
 
 vi.mock('components/hook/use-query-state', () => ({
-  useQueryState: () => [{}, () => {}]
+  useQueryState: () => [globalThis.__query, globalThis.__setQuery]
 }))
 vi.mock('helpers/gtag', () => ({ trackEvent: vi.fn() }))
 vi.mock('helpers/image-extractor', () => ({
@@ -31,6 +32,8 @@ beforeEach(async () => {
     '__fetchImages',
     vi.fn(async () => [])
   )
+  vi.stubGlobal('__query', {})
+  vi.stubGlobal('__setQuery', vi.fn())
   location = { search: '' }
   root = createHeadlessRoot({
     window: {
@@ -47,6 +50,39 @@ beforeEach(async () => {
 afterEach(async () => {
   await run(() => root.unmount())
   vi.unstubAllGlobals()
+  vi.clearAllMocks()
+})
+
+test('starts empty', () => {
+  expect(view.inputUrl).toBe('')
+  expect(globalThis.__fetchImages).not.toHaveBeenCalled()
+})
+
+test('a loaded page is counted and kept in the address', async () => {
+  await run(() => view.handleExample(EXAMPLE))
+  expect(trackEvent).toHaveBeenCalledWith('image extractor fetch')
+  expect(globalThis.__setQuery.mock.calls).toEqual([[{ url: EXAMPLE }]])
+})
+
+test('submitting keeps the page and the error the submit left', async () => {
+  const preventDefault = vi.fn()
+  await run(() => view.handleExample(EXAMPLE))
+  await run(() => view.handleChange({ target: { value: 'nope' } }))
+  await run(() => view.handleSubmit({ preventDefault }))
+  await run(() => view.handleBlur({ target: { value: EXAMPLE } }))
+  expect(preventDefault).toHaveBeenCalledTimes(1)
+  expect(view.inputError).toBeTruthy()
+})
+
+test('going back to the empty tool clears the page', async () => {
+  await run(() => view.handleExample(EXAMPLE))
+  await run(() => popstate())
+  expect(view.images).toBeNull()
+  expect(view.inputUrl).toBe('')
+  expect(globalThis.__setQuery).toHaveBeenLastCalledWith(
+    {},
+    { replace: true, navigate: false }
+  )
 })
 
 test('an example already on screen does not spend another request', async () => {
@@ -90,6 +126,13 @@ test('going back to another page loads its images', async () => {
   expect(globalThis.__fetchImages).toHaveBeenLastCalledWith(
     'https://other.example'
   )
+})
+
+test('a failed page can be tried again', async () => {
+  globalThis.__fetchImages.mockRejectedValueOnce(new Error('down'))
+  await run(() => view.handleExample(EXAMPLE))
+  await run(() => view.retry())
+  expect(view.images).toEqual([])
 })
 
 test('an example can be asked again after it fails', async () => {

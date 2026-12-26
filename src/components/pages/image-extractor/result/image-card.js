@@ -129,9 +129,9 @@ export const detailsOf = image => [
   fileOf(image) || 'Unknown format'
 ]
 
-const OpenImage = ({ image, focus }) => (
+const OpenImage = ({ image }) => (
   <OpenAction
-    ref={useRecoverFocus(focus ? 'replaced' : null)}
+    ref={useRecoverFocus('replaced')}
     href={image.url}
     target='_blank'
     rel='noopener noreferrer'
@@ -165,7 +165,6 @@ export const ImageCard = ({
   image,
   isSelected,
   isOpenOnly,
-  focusOpen,
   isSaving,
   isDisabled,
   onToggle,
@@ -208,7 +207,7 @@ export const ImageCard = ({
       </Text>
       {isOpenOnly
         ? (
-          <OpenImage image={image} focus={focusOpen} />
+          <OpenImage image={image} />
           )
         : (
           <DownloadAction

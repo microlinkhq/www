@@ -61,6 +61,24 @@ describe('toImages', () => {
     ])
   })
 
+  test('keeps an image whose dimensions are unknown', () => {
+    const unknown = {
+      url: 'https://a.example/a.png',
+      width: null,
+      height: null
+    }
+    expect(filenames(unknown)).toEqual(['a.png'])
+  })
+
+  test('reads the format from the file name when the API has none', () => {
+    expect(
+      filenames(
+        { url: 'https://a.example/a.PNG' },
+        { url: 'https://a.example/b', type: 'svg+xml' }
+      )
+    ).toEqual(['a.png', 'b.svg'])
+  })
+
   test('gives files with the same name different names', () => {
     expect(
       filenames(
@@ -75,19 +93,31 @@ describe('toImages', () => {
     ['https://a.example/%E0%A4%A.png', 'E0-A4-A.png'],
     ['https://a.example/avatar?v=4', 'avatar'],
     ['https://a.example/%2E%2E%2Fetc.png', 'etc.png'],
+    ['https://a.example/фото_1.png', 'фото_1.png'],
+    ['https://a.example/किताब.png', 'किताब.png'],
+    [`https://a.example/${'𠮷'.repeat(100)}.gif`, `${'𠮷'.repeat(80)}.gif`],
     [`https://a.example/${'a'.repeat(200)}.gif`, `${'a'.repeat(80)}.gif`]
   ])('names %s safely', (url, filename) => {
     expect(filenames({ url })).toEqual([filename])
   })
 
   test('resolves relative links and drops the ones a browser can’t save', () => {
-    const images = ['/a.png', '//c.example/b.png', 'blob:x', 'about:blank'].map(
-      url => ({ url })
-    )
+    const images = [
+      '/a.png',
+      '//c.example/b.png',
+      'http://d.example/c.png',
+      'http://[',
+      'blob:x',
+      'about:blank'
+    ].map(url => ({ url }))
     images.push({ url: ['java', 'script:alert(1)'].join('') })
     expect(
       toImages({ images }, 'https://a.example/gallery/').map(({ url }) => url)
-    ).toEqual(['https://a.example/a.png', 'https://c.example/b.png'])
+    ).toEqual([
+      'https://a.example/a.png',
+      'https://c.example/b.png',
+      'http://d.example/c.png'
+    ])
   })
 
   test('marks an embedded image as having no link', () => {
@@ -95,6 +125,15 @@ describe('toImages', () => {
       images: [{ url: 'data:image/png;base64,AAAA', type: 'png' }]
     })
     expect(image).toMatchObject({ inline: true, filename: 'image.png' })
+  })
+})
+
+test('asks for the lazy-loaded address before the placeholder one', () => {
+  expect(IMAGES_QUERY).toEqual({
+    data: {
+      images: { selectorAll: 'img', attr: ['data-src', 'src'], type: 'image' }
+    },
+    meta: false
   })
 })
 
@@ -120,7 +159,9 @@ describe('reading a file', () => {
     )
     const blob = await readDirect(CAT, { fetcher })
     expect(await blob.text()).toBe('bytes')
-    expect(fetcher.mock.calls[0][1].referrerPolicy).toBe('no-referrer')
+    const [, options] = fetcher.mock.calls[0]
+    expect(options.referrerPolicy).toBe('no-referrer')
+    expect(options.signal).toBeInstanceOf(AbortSignal)
   })
 
   test('directly, asks again without the cache when the preview blocks it', async () => {
@@ -140,15 +181,26 @@ describe('reading a file', () => {
     }
   )
 
-  test('directly, fails when the site refuses', async () => {
-    const fetcher = async () => new Response('no', { status: 403 })
-    await expect(readDirect(CAT, { fetcher })).rejects.toThrow('403')
+  test('directly, accepts a file served without a type', async () => {
+    const fetcher = async () => new Response(new Blob(['bytes']))
+    expect((await readDirect(CAT, { fetcher })).size).toBe(5)
   })
+
+  test.each([401, 403, 429])(
+    'directly, reports a %s as blocked rather than not available',
+    async status => {
+      const fetcher = async () => new Response('no', { status })
+      const error = await readDirect(CAT, { fetcher }).catch(error => error)
+      expect(error.message).toContain(status)
+      expect(error.isUnavailable).toBeUndefined()
+    }
+  )
 
   test.each([404, 500])(
     'directly, reports a %s as not available rather than blocked',
     async status => {
-      const fetcher = async () => new Response('no', { status })
+      const fetcher = async () =>
+        new Response('no', { status, headers: { 'content-type': 'image/png' } })
       await expect(readDirect(CAT, { fetcher })).rejects.toMatchObject({
         isUnavailable: true
       })
@@ -174,14 +226,18 @@ describe('reading a file', () => {
     const blob = await readThroughApi(CAT)
     expect(blob.type).toBe('image/png')
     expect(await blob.text()).toBe('bytes')
+    expect(microlink.request).toHaveBeenCalledWith(CAT.url, {
+      embed: 'image.url'
+    })
   })
 
-  test('through the API, refuses an answer that is not an image', async () => {
-    microlink.request.mockResolvedValue({
-      body: new ArrayBuffer(2),
-      headers: { 'content-type': 'application/json' }
-    })
-    await expect(readThroughApi(CAT)).rejects.toThrow()
+  test.each([
+    ['another type', { 'content-type': 'application/json' }],
+    ['no type', {}],
+    ['no headers', undefined]
+  ])('through the API, refuses an answer with %s', async (_, headers) => {
+    microlink.request.mockResolvedValue({ body: new ArrayBuffer(2), headers })
+    await expect(readThroughApi(CAT)).rejects.toThrow('The API found no image.')
   })
 })
 

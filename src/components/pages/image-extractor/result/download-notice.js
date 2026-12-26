@@ -41,7 +41,7 @@ const phaseOf = ({ isSavingSelection, isSavingThroughApi }) => {
 const NOTICE_STYLE = { pt: 3, px: [3, 0], fontSize: 1, color: 'black80' }
 
 export const DownloadNotice = ({ downloads, onDownloadBlocked }) => {
-  const { blocked, error, isSavingThroughApi, busy } = downloads
+  const { blocked, error, isSavingThroughApi } = downloads
   const statusRef = useRecoverFocus(phaseOf(downloads))
   const text = isSavingThroughApi
     ? 'Getting the images through the API…'
@@ -52,7 +52,7 @@ export const DownloadNotice = ({ downloads, onDownloadBlocked }) => {
       <Box ref={statusRef} role='status' aria-live='polite' tabIndex={-1}>
         {text && <Text css={theme(NOTICE_STYLE)}>{text}</Text>}
       </Box>
-      {blocked.length > 0 && !busy && (
+      {blocked.length > 0 && (
         <Box css={theme({ pt: 3, px: [3, 0] })}>
           <Button type='button' onClick={onDownloadBlocked}>
             Use {countRequests(blocked.length)}

@@ -93,9 +93,9 @@ export const toImages = (data, pageUrl) => {
       inline: isInline(image.url),
       filename: format ? `${names[index]}.${format}` : names[index],
       format,
-      width: image.width || null,
-      height: image.height || null,
-      size: image.size_pretty || null
+      width: image.width,
+      height: image.height,
+      size: image.size_pretty
     }
   })
 }

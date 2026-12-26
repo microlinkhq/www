@@ -35,7 +35,6 @@ const saveFiles = async (files, { archive, signal }) => {
 export const useImageDownloads = archive => {
   const [state, setState] = useState(IDLE)
   const [openOnly, setOpenOnly] = useState(() => new Set())
-  const [lastOpenOnly, setLastOpenOnly] = useState(null)
   const controllerRef = useRef(null)
 
   useEffect(() => () => controllerRef.current?.abort(), [])
@@ -53,15 +52,13 @@ export const useImageDownloads = archive => {
     try {
       await saveFiles(files, { archive, signal })
     } catch {
-      Object.assign(outcome, { saved: 0, isZipFailed: true })
+      outcome.isZipFailed = true
     }
-    if (signal.aborted) return
 
     const notSaved = [...blocked, ...unavailable]
       .filter(({ inline }) => !inline)
       .map(({ url }) => url)
     setOpenOnly(current => new Set([...current, ...notSaved]))
-    setLastOpenOnly(images.length === 1 ? notSaved[0] : null)
     setState({ ...IDLE, ...outcome })
   }
 
@@ -82,7 +79,6 @@ export const useImageDownloads = archive => {
   return {
     ...state,
     openOnly,
-    lastOpenOnly,
     isSavingSelection: state.busy === SELECTION,
     isSavingThroughApi: state.busy === API,
     downloadOne: image => download([image], image.url),
@@ -96,8 +92,8 @@ export const useImageDownloads = archive => {
         busy: API,
         read: readThroughApi,
         concurrency: API_CONCURRENCY,
-        toOutcome: ({ blocked, unavailable, quotaError }) => ({
-          failed: [...blocked, ...unavailable],
+        toOutcome: ({ blocked, quotaError }) => ({
+          failed: blocked,
           error: quotaError
         })
       })
