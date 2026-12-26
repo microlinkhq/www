@@ -88,7 +88,7 @@ const imageExtensionOf = segment => {
 }
 
 const toFormat = ({ type }, segment) => {
-  const format = type ? type.toLowerCase() : imageExtensionOf(segment)
+  const format = type || imageExtensionOf(segment)
   return EXTENSIONS[format] ?? format
 }
 

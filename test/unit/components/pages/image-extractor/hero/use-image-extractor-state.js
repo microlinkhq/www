@@ -58,6 +58,18 @@ test('starts empty', () => {
   expect(globalThis.__fetchImages).not.toHaveBeenCalled()
 })
 
+test('a shared link opens its page', async () => {
+  await run(() => root.unmount())
+  globalThis.__query = { url: EXAMPLE }
+  root = createHeadlessRoot({
+    window: { location, addEventListener () {}, removeEventListener () {} }
+  })
+  await run(() => root.render(createElement(Probe)))
+  expect(globalThis.__fetchImages.mock.calls).toEqual([[EXAMPLE]])
+  expect(view.inputUrl).toBe(EXAMPLE)
+  expect(view.images).toEqual([])
+})
+
 test('a loaded page is counted and kept in the address', async () => {
   await run(() => view.handleExample(EXAMPLE))
   expect(trackEvent).toHaveBeenCalledWith('image extractor fetch')

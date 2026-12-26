@@ -130,6 +130,12 @@ describe('ImagesResult', () => {
     expect(text()).toContain('Unknown format')
   })
 
+  test('has no download outcome to tell before the first download', async () => {
+    await mount()
+    const notice = page.all(node => node.attributes?.role === 'status')[1]
+    expect(notice.childNodes).toHaveLength(0)
+  })
+
   test('replaces a preview that does not load', async () => {
     await mount([IMAGES[0]])
     const preview = () => page.all(node => node.nodeName === 'IMG')[0]

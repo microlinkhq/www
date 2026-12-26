@@ -61,12 +61,12 @@ describe('toImages', () => {
     ])
   })
 
-  test('keeps an image whose dimensions are unknown', () => {
-    const unknown = {
-      url: 'https://a.example/a.png',
-      width: null,
-      height: null
-    }
+  test.each([
+    { width: null, height: null },
+    { width: 1, height: null },
+    { width: null, height: 1 }
+  ])('keeps an image whose dimensions are not all known: %j', dimensions => {
+    const unknown = { url: 'https://a.example/a.png', ...dimensions }
     expect(filenames(unknown)).toEqual(['a.png'])
   })
 
@@ -359,6 +359,15 @@ describe('readImages', () => {
       unread: [],
       quotaError: null
     })
+  })
+
+  test('does not report a missing image as one left to read', async () => {
+    const read = async () => {
+      throw Object.assign(new Error('404'), { isUnavailable: true })
+    }
+    const result = await readImages(IMAGES, read, { concurrency: 2 })
+    expect(result.unavailable).toEqual(IMAGES)
+    expect(result.unread).toEqual([])
   })
 
   test('never reads more than the limit at once', async () => {
