@@ -36,7 +36,7 @@ export const OVERVIEW = {
     'Detects Cloudflare, DataDome, Akamai and similar defenses',
     'EPROXYNEEDED: a blocked page or video, without an API key',
     'Automatic for metadata, markdown, text, HTML and extraction',
-    'Blocked screenshots and PDFs are retried from that HTML'
+    'With a key, blocked screenshots and PDFs are retried from that HTML'
   ]
 }
 

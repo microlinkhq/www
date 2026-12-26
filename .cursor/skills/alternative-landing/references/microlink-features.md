@@ -102,7 +102,7 @@ Wording that stays identical on every page:
 
 - "No rate limit on paid plans"
 - Free plan: "<FREE_PLAN_REQUESTS_PER_DAY> requests/day, renews daily, no credit card"
-- A built-in rotating proxy, on by default for HTML fetches; blocked screenshots and PDFs are retried from that HTML
+- A built-in rotating proxy, on by default for HTML fetches; with an API key, blocked screenshots and PDFs are retried from that HTML
 - 99.9% SLA, open-source core (MIT: Metascraper, MQL, Browserless)
 
 "Pro" is one specific plan, not a name for every paid plan. Annual billing is 10% off. Never publish an enterprise price.
