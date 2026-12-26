@@ -1,16 +1,17 @@
+import { createProcessor } from '@mdx-js/mdx'
 import { existsSync, readdirSync, readFileSync } from 'fs'
-import GithubSlugger, { slug } from 'github-slugger'
-import { fromMarkdown } from 'mdast-util-from-markdown'
-import { toString } from 'mdast-util-to-string'
+import { slug } from 'github-slugger'
 import path from 'path'
 import { visit } from 'unist-util-visit'
 import { expect, test } from 'vitest'
 
 import { dists } from '../../scripts/fetch-data/clean'
 import { SKILL_CATEGORY } from '../../src/components/pages/skills/taxonomy'
+import mdxOptions from '../../src/plugins/mdx-options'
 
 const ROOT = path.resolve(__dirname, '../..')
 const CONTENT_DIR = path.join(ROOT, 'src/content')
+const SRC_DIR = path.join(ROOT, 'src')
 const PAGES_DIR = path.join(ROOT, 'src/pages')
 const COMPONENTS_DIR = path.join(ROOT, 'src/components')
 const SKILLS_DIR = path.join(ROOT, 'data/skills-content')
@@ -29,15 +30,22 @@ const MARKDOWN_LINK = new RegExp(
   'gm'
 )
 const JSX_LINK = new RegExp(
-  String.raw`\b(?:href(?:=|: )|docsHref: |productHref: |DOCS_HREF = )'${SITE_ORIGIN}(\/(?!\/)[^']*)'|\[[^\]\n]*\]\(${SITE_ORIGIN}(\/(?!\/)[^)\s]*)\)`,
+  String.raw`\b(?:href(?:=|: )|docsHref(?:=|: )|productHref: |DOCS_HREF = )'${SITE_ORIGIN}(\/(?!\/)[^']*)'|\[[^\]\n]*\]\(${SITE_ORIGIN}(\/(?!\/)[^)\s]*)\)`,
   'g'
 )
 const PATH_SUFFIX = /[?#].*$/
 const ANCHOR = /#(.+)$/
 const FRONTMATTER = /^---\n[\s\S]*?\n---\n/
-const HEADING_COMPONENT = /<H([1-6])[^>]*>([\s\S]*?)<\/H\1>/g
-const ELEMENT_ID = /\bid=["']([^"']+)["']/g
-const TAG = /<[^>]*>/g
+const HEADING_TAG = /^H[1-6]$/
+const DOM_TAG = /^[a-z]/
+const LITERAL_ID = /(?<![\w-])id=["']([^"']+)["']/g
+const IMPORT_SPECIFIER = /^import\s[^'"]*?from\s+['"]([^'"]+)['"]/gm
+const PAGE_COMPONENT = 'components/pages/'
+const REQUEST_CARD_ID = /<RequestCard\s+id=["']([^"']+)["']/g
+const FRAGMENTS_ROUTE = '/fragments/'
+const HASH_LINK =
+  /\]\((#[^)\s]+)\)|href=["'](#[^"']+)["']|^\[[^\]]+\]:\s*(#\S+)/gm
+const ANCHOR_PARSE_TIMEOUT = 60_000
 const TRAILING_SLASH = /(.)\/+$/
 const DYNAMIC_SEGMENT = /[[:*(]/
 const NAMED_SEGMENT = /^\/[\w/-]*:\w+/
@@ -162,50 +170,6 @@ const collectLinks = (files, pattern) =>
     )
   )
 
-const anchorsIn = source => {
-  const markdown = source.replace(FRONTMATTER, '')
-  const slugger = new GithubSlugger()
-  const anchors = new Set()
-
-  visit(fromMarkdown(markdown), node => {
-    if (node.type === 'heading') {
-      anchors.add(slugger.slug(toString(node, { includeHtml: false }).trim()))
-    }
-    if (node.type === 'html') {
-      for (const [, , title] of node.value.matchAll(HEADING_COMPONENT)) {
-        anchors.add(slug(title.replace(TAG, '').trim()))
-      }
-      for (const [, id] of node.value.matchAll(ELEMENT_ID)) anchors.add(id)
-    }
-  })
-
-  return anchors
-}
-
-const contentFiles = new Map(
-  listFiles(CONTENT_DIR, MARKDOWN_EXTENSION).map(file => [
-    toRoute(CONTENT_DIR, file, MARKDOWN_EXTENSION),
-    file
-  ])
-)
-
-const contentAnchors = new Map()
-
-const anchorsOf = route => {
-  if (!contentAnchors.has(route)) {
-    const source = readFileSync(contentFiles.get(route), 'utf8')
-    contentAnchors.set(route, anchorsIn(source))
-  }
-  return contentAnchors.get(route)
-}
-
-const landsOnHeading = link => {
-  const [, anchor] = link.match(ANCHOR) ?? []
-  const route = normalize(link).replace(/\.md$/, '')
-  if (!anchor || !contentFiles.has(route)) return true
-  return anchorsOf(route).has(safeDecode(anchor))
-}
-
 const internalLinks = [
   ...collectLinks(listFiles(CONTENT_DIR, MARKDOWN_EXTENSION), MARKDOWN_LINK),
   ...collectLinks(
@@ -223,15 +187,118 @@ test('scans internal links from markdown content and JSX pages', () => {
   expect(internalLinks.length).toBeGreaterThan(1000)
 })
 
+const jsxAnchor = ({ name, attributes, children }) => {
+  const props = Object.fromEntries(
+    attributes.map(attribute => [attribute.name, attribute.value])
+  )
+  if (DOM_TAG.test(name)) return props.id
+  if (!HEADING_TAG.test(name)) return
+  const text = children
+    .filter(child => child.type === 'text')
+    .map(child => child.value)
+    .join('')
+    .trim()
+  if (props.id || !text || props.slug?.value === 'false') return props.id
+  return slug(text)
+}
+
+const collectAnchors = () => (tree, file) => {
+  visit(tree, node => {
+    const anchor = node.attributes ? jsxAnchor(node) : node.properties?.id
+    if (anchor) file.data.anchors.add(anchor)
+  })
+}
+
+const mdx = createProcessor({
+  ...mdxOptions,
+  rehypePlugins: [...mdxOptions.rehypePlugins, collectAnchors]
+})
+
+const anchorsIn = source =>
+  mdx.processSync({
+    value: source.replace(FRONTMATTER, ''),
+    data: { anchors: new Set() }
+  }).data.anchors
+
+const resolveImport = (specifier, importer) => {
+  if (MARKDOWN_EXTENSION.test(specifier)) {
+    return specifier.startsWith('.')
+      ? path.resolve(path.dirname(importer), specifier)
+      : path.join(SRC_DIR, specifier)
+  }
+  if (specifier.startsWith(PAGE_COMPONENT)) {
+    return [`${specifier}.js`, `${specifier}/index.js`]
+      .map(candidate => path.join(SRC_DIR, candidate))
+      .find(existsSync)
+  }
+}
+
+const filesOfPage = file =>
+  [...readFileSync(file, 'utf8').matchAll(IMPORT_SPECIFIER)]
+    .map(([, specifier]) => resolveImport(specifier, file))
+    .filter(Boolean)
+    .reduce((files, imported) => files.concat(filesOfPage(imported)), [file])
+
+const anchorsInSection = source => [
+  ...[...source.matchAll(LITERAL_ID)].map(([, id]) => id),
+  ...[...source.matchAll(REQUEST_CARD_ID)].map(([, id]) => `${id}-title`)
+]
+
+const anchorsOfFile = file => {
+  const source = readFileSync(file, 'utf8')
+  return MARKDOWN_EXTENSION.test(file)
+    ? [...anchorsIn(source)]
+    : anchorsInSection(source)
+}
+
+const contentFiles = new Map(
+  listFiles(CONTENT_DIR, MARKDOWN_EXTENSION).map(file => [
+    toRoute(CONTENT_DIR, file, MARKDOWN_EXTENSION),
+    file
+  ])
+)
+
+const contentAnchors = new Map()
+
+const anchorsOf = route => {
+  if (!contentAnchors.has(route)) {
+    const files = filesOfPage(contentFiles.get(route))
+    contentAnchors.set(route, new Set(files.flatMap(anchorsOfFile)))
+  }
+  return contentAnchors.get(route)
+}
+
+const landsOnHeading = link => {
+  const [, anchor] = link.match(ANCHOR) ?? []
+  const route = normalize(link).replace(/\.md$/, '')
+  if (!anchor || !contentFiles.has(route)) return true
+  return anchorsOf(route).has(safeDecode(anchor))
+}
+
+const samePageLinks = [...contentFiles]
+  .filter(([route]) => !route.startsWith(FRAGMENTS_ROUTE))
+  .flatMap(([route, page]) =>
+    collectLinks(filesOfPage(page), HASH_LINK).map(({ file, link }) => ({
+      file,
+      link: `${route}${link}`
+    }))
+  )
+
 test('every internal link resolves to a page, static file or redirect', () => {
   const broken = internalLinks.filter(({ link }) => !resolves(link))
   expect(broken).toEqual([])
 })
 
-test('every anchor of an internal link is a heading of its page', () => {
-  const lost = internalLinks.filter(({ link }) => !landsOnHeading(link))
-  expect(lost).toEqual([])
-})
+test(
+  'every anchor of an internal link is a heading of its page',
+  { timeout: ANCHOR_PARSE_TIMEOUT },
+  () => {
+    const lost = [...internalLinks, ...samePageLinks].filter(
+      ({ link }) => !landsOnHeading(link)
+    )
+    expect(lost).toEqual([])
+  }
+)
 
 test('the anchors of a page are the ids its headings render', () => {
   const source = [
@@ -243,7 +310,16 @@ test('the anchors of a page are the ids its headings render', () => {
     '### [Linked](/pricing) `code` & more',
     '## Phone numbers',
     '<H3>page</H3>',
+    "<H2 forwardedAs='h3'>Providers <ProBadge>new</ProBadge></H2>",
+    "<H2 id='custom'>Renamed</H2>",
+    '<H2 slug={false}>Unlinked</H2>',
     "<div id='tool' />",
+    "<div data-id='data' />",
+    "<Tool id='prop' />",
+    "{/* <div id='comment' /> */}",
+    '<div>',
+    '## Inside a tag',
+    '</div>',
     '```md',
     '## Not a heading',
     '```'
@@ -255,8 +331,25 @@ test('the anchors of a page are the ids its headings render', () => {
     'linked-code--more',
     'phone-numbers-1',
     'page',
-    'tool'
+    'providers',
+    'custom',
+    'tool',
+    'inside-a-tag'
   ])
+})
+
+test('a page has the anchors of the fragments and sections it imports', () => {
+  expect(anchorsOf('/docs/sdk/methods/extract')).toContain('phone-numbers')
+  expect(anchorsOf('/docs/sdk/methods/search')).toContain('page-extras')
+  expect(anchorsOf('/dpa')).toContain('request-signed')
+  expect(anchorsOf('/dpa')).toContain('request-signed-title')
+})
+
+test('a link to the same page is checked against that page', () => {
+  expect(samePageLinks).toContainEqual({
+    file: 'src/content/docs/sdk/methods/extract/index.md',
+    link: '/docs/sdk/methods/extract#nested-rules'
+  })
 })
 
 test('no internal link points at a redirect instead of its destination', () => {
@@ -304,6 +397,10 @@ test('absolute site links are found with and without a path', () => {
       ].join('\n')
     )
   ).toEqual(['/', '/', '/pricing', '/blog/x#h', '/#features', '/?ref=blog'])
+})
+
+test('a docs href passed as a prop is a link', () => {
+  expect([..."docsHref='/docs/a#b'".matchAll(JSX_LINK)][0][1]).toBe('/docs/a#b')
 })
 
 test('a linked image keeps the image and the href', () => {
