@@ -61,7 +61,7 @@ export const Head = () => (
         '@id': PAGE_URL,
         name: 'Microlink MCP',
         description:
-          'An MCP server that gives Claude, ChatGPT, and any AI client access to screenshots, PDFs, web scraping, markdown conversion, metadata, media extraction, Lighthouse audits, and structured Google search. One server URL, twenty-two product tools.',
+          'An MCP server that gives Claude, ChatGPT, and any AI client access to screenshots, PDFs, web scraping, markdown conversion, metadata, media extraction, Lighthouse audits, and structured Google search. One server URL, twenty-two tools.',
         url: PAGE_URL,
         applicationCategory: ['DeveloperApplication', 'API'],
         keywords: [

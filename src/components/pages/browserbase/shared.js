@@ -114,7 +114,7 @@ export const CAPABILITIES = {
       description: (
         <>
           The <Link href='/integrations'>Microlink MCP</Link> server gives an
-          agent 22 web tools in natural language (screenshot, PDF, Markdown,
+          agent 22 tools in natural language (screenshot, PDF, Markdown,
           extract, and more) that return results instead of browser state.
         </>
       )
@@ -325,7 +325,7 @@ export const COMPARISON = {
     {
       feature: 'MCP server',
       href: '/integrations',
-      microlink: '22 product tools',
+      microlink: '22 tools',
       browserbase: '6 tools',
       note: 'Microlink tools each return a finished artifact. Browserbase tools drive a session: start, end, navigate, act, observe, extract.'
     },
@@ -516,7 +516,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Both ship an MCP server. What is the difference?',
-    text: `The Browserbase MCP server exposes six tools that operate a session (start, end, navigate, act, observe, and extract), so the agent is still driving a browser, one step at a time. Microlink MCP exposes 22 product tools that each return a finished artifact: screenshot, PDF, Markdown, metadata, media, Lighthouse insights, and Google search. A free API key covers every tool, Search included, with ${FREE_PLAN_REQUESTS_PER_DAY} requests a day.`,
+    text: `The Browserbase MCP server exposes six tools that operate a session (start, end, navigate, act, observe, and extract), so the agent is still driving a browser, one step at a time. Microlink MCP exposes 22 tools that return a finished result: screenshot, PDF, Markdown, metadata, media, Lighthouse insights, and Google search. A free API key covers Search and every other tool except the SEO checks and reading X posts and profiles, with ${FREE_PLAN_REQUESTS_PER_DAY} requests a day.`,
     answer: (
       <>
         <div>
@@ -525,11 +525,12 @@ export const FAQ_ITEMS = [
           still driving a browser, one step at a time.
         </div>
         <div>
-          <Link href='/integrations'>Microlink MCP</Link> exposes 22 product
-          tools that each return a finished artifact: screenshot, PDF, Markdown,
-          metadata, media, Lighthouse insights, and Google search. A free API
-          key covers every tool, <Link href='/search'>Search</Link> included,
-          with {FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests a day.
+          <Link href='/integrations'>Microlink MCP</Link> exposes 22 tools that
+          return a finished result: screenshot, PDF, Markdown, metadata, media,
+          Lighthouse insights, and Google search. A free API key covers{' '}
+          <Link href='/search'>Search</Link> and every other tool except the SEO
+          checks and reading X posts and profiles, with{' '}
+          {FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests a day.
         </div>
       </>
     )

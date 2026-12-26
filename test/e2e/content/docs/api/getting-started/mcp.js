@@ -9,6 +9,8 @@ import {
 } from '../../../../../utils/mcp-tool-names'
 
 const PAGE_PATH = path.resolve('src/content/docs/api/getting-started/mcp.md')
+const UPDATE_SECTION = /^## Update from version 2$[\s\S]*?(?=^## )/m
+const REPLACEMENT_ROW = /^\| `(microlink_\w+)` \|/gm
 const CONNECTOR_URL_LINE = /^(https:\/\/mcp\.microlink\.io)$/m
 const RESOURCE_METADATA = /resource_metadata="([^"]+)"/
 const CONNECTOR_TIMEOUT = 15_000
@@ -32,7 +34,24 @@ test(
     expect(uniqueMatches(page, /\*\*(microlink_\w+)\*\*/g)).toEqual(
       publishedTools
     )
-    expect(uniqueMatches(page, /\b(microlink_\w+)/g)).toEqual(publishedTools)
+    expect(
+      uniqueMatches(page.replace(UPDATE_SECTION, ''), /\b(microlink_\w+)/g)
+    ).toEqual(publishedTools)
+  },
+  PUBLISHED_TOOLS_TIMEOUT
+)
+
+test(
+  'the update section lists only tools that the published package removed',
+  async () => {
+    const [section] = readFileSync(PAGE_PATH, 'utf8').match(UPDATE_SECTION)
+    const removedTools = uniqueMatches(section, REPLACEMENT_ROW)
+    const publishedTools = await fetchPublishedTools()
+
+    expect(removedTools).toHaveLength(12)
+    expect(removedTools.filter(name => publishedTools.includes(name))).toEqual(
+      []
+    )
   },
   PUBLISHED_TOOLS_TIMEOUT
 )
