@@ -178,7 +178,7 @@ Version 3 of `@microlink/mcp` removes the 12 tools that returned one field each.
 Two results are different:
 
 - `links` includes the text of each link. It also keeps links that redirect or do not answer.
-- The removed tools took `selector`, `selectorAll`, `attr` and `type`. Write them as a rule in `data` instead. For example, this rule reads only the menu links: `"links": { "selectorAll": "nav a", "attr": "href", "type": "url" }`.
+- The tools that returned a list, text or HTML took options such as `selector` and `type`. Write them as a rule in `data` instead. For example, this rule reads only the menu links: `"links": { "selectorAll": "nav a", "attr": "href", "type": "url" }`.
 
 ## Response format
 
