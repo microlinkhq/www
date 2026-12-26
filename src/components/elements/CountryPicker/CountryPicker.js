@@ -164,6 +164,7 @@ export const CountryPicker = ({
       setIsOpen(open => !open)
       return
     }
+    triggerRef.current.focus()
     load()
     setIsOpen(true)
   }

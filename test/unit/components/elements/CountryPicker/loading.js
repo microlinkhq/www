@@ -94,10 +94,8 @@ const leave = {
 test.each(Object.keys(leave))(
   '%s while the list loads cancels the opening, and the next press opens it',
   async way => {
-    act(() => {
-      trigger().focus()
-      trigger().click()
-    })
+    act(() => trigger().click())
+    expect(document.activeElement).toBe(trigger())
     expect(trigger().getAttribute('aria-busy')).toBe('true')
     act(() => leave[way]())
     expect(trigger().getAttribute('aria-busy')).toBe('false')
