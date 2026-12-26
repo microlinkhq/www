@@ -8,10 +8,12 @@ import { Figcaption } from 'components/markdown/Figcaption'
 import { Type } from 'components/markdown/Type'
 import EnumType from 'content/fragments/enum-type.md'
 import NumberType from 'content/fragments/number-type.md'
+import PatternType from 'content/fragments/pattern-type.md'
 import PhoneType from 'content/fragments/phone-type.md'
 import PriceType from 'content/fragments/price-type.md'
 import RangeType from 'content/fragments/range-type.md'
 import SalePrice from 'content/fragments/sale-price.md'
+import UnknownType from 'content/fragments/unknown-type.md'
 
 Type: <Type children='<object>'/>
 
@@ -65,6 +67,8 @@ Each data rule accepts the following properties:
 | [evaluate](/docs/sdk/methods/extract/evaluate) | `function` | JavaScript function to transform the extracted value |
 
 A rule with `evaluate` needs an [API key](/docs/api/basics/authentication), and the free one works. Without one, the request fails with [EEVALUATE](/docs/api/basics/error-codes#eevaluate) before anything runs.
+
+<UnknownType />
 
 ## Numbers and prices
 
@@ -186,6 +190,28 @@ Set `type` to `range` with `min`, `max` or both to accept only the numbers betwe
 <Figcaption children="The page shows £51.77, and the rule returns 51.77. With a max of 50, it returns null." />
 
 <RangeType />
+
+## Text that matches a pattern
+
+Set `type` to `pattern` with a regular expression to accept only the text it matches:
+
+<MultiCodeEditorInteractive
+  mqlCode={{
+    url: 'https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html',
+    data: {
+      upc: {
+        selector: '.table tr:first-child td',
+        attr: 'text',
+        type: ['pattern', '^[a-z0-9]{16}$']
+      }
+    },
+    meta: false
+  }}
+/>
+
+<Figcaption children="The product code has 16 letters and digits, so the rule returns a897fe39b1053632." />
+
+<PatternType />
 
 ## Extracting multiple fields
 

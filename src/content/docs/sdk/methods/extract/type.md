@@ -6,14 +6,16 @@ description: 'Validate and cast extracted values into specific data types like s
 import { Type, TypeContainer } from 'components/markdown/Type'
 import EnumType from 'content/fragments/enum-type.md'
 import NumberType from 'content/fragments/number-type.md'
+import PatternType from 'content/fragments/pattern-type.md'
 import PhoneType from 'content/fragments/phone-type.md'
 import PriceType from 'content/fragments/price-type.md'
 import RangeType from 'content/fragments/range-type.md'
 import SalePrice from 'content/fragments/sale-price.md'
+import UnknownType from 'content/fragments/unknown-type.md'
 
 Type: <TypeContainer><Type children='<string>'/> | <Type children='<array>'/></TypeContainer><br/>
 Default: <Type children="'auto'"/><br/>
-Values: <TypeContainer><Type children="'audio'"/> | <Type children="'author'"/> | <Type children="'auto'"/> | <Type children="'boolean'"/> | <Type children="'date'"/> | <Type children="'description'"/> | <Type children="'email'"/> | <Type children="'enum'"/> | <Type children="'image'"/> | <Type children="'ip'"/> | <Type children="'lang'"/> | <Type children="'logo'"/> | <Type children="'number'"/> | <Type children="'object'"/> | <Type children="'phone'"/> | <Type children="'price'"/> | <Type children="'publisher'"/> | <Type children="'range'"/> | <Type children="'regexp'"/> | <Type children="'string'"/> | <Type children="'title'"/> | <Type children="'url'"/> | <Type children="'video'"/></TypeContainer>
+Values: <TypeContainer><Type children="'audio'"/> | <Type children="'author'"/> | <Type children="'auto'"/> | <Type children="'boolean'"/> | <Type children="'date'"/> | <Type children="'description'"/> | <Type children="'email'"/> | <Type children="'enum'"/> | <Type children="'image'"/> | <Type children="'ip'"/> | <Type children="'lang'"/> | <Type children="'logo'"/> | <Type children="'number'"/> | <Type children="'object'"/> | <Type children="'pattern'"/> | <Type children="'phone'"/> | <Type children="'price'"/> | <Type children="'publisher'"/> | <Type children="'range'"/> | <Type children="'regexp'"/> | <Type children="'string'"/> | <Type children="'title'"/> | <Type children="'url'"/> | <Type children="'video'"/></TypeContainer>
 
 It defines how the value extracted should be considered.
 
@@ -44,7 +46,9 @@ console.log(`'${name}' has ${upvotes} upvotes`)
 
 The data shape ensures that the extracted value will only be considered as valid when it's of the declared shape: a rule whose value doesn't match its `type` resolves to `null`, which is what lets [fallback rules](/docs/sdk/methods/extract#fallback-rules) move on to the next candidate.
 
-Types with options go in an array, with the options second: `['range', { min: 10 }]`. `enum` and `range` always need them.
+Types with options go in an array, with the options second: `['range', { min: 10 }]`. `enum`, `range` and `pattern` always need them.
+
+<UnknownType />
 
 ## Numbers and prices
 
@@ -116,6 +120,23 @@ console.log(price)
 ```
 
 <RangeType />
+
+## Text that matches a pattern
+
+```js
+const { upc } = await microlink.extract('https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html', {
+  upc: {
+    selector: '.table tr:first-child td',
+    attr: 'text',
+    type: ['pattern', '^[a-z0-9]{16}$']
+  }
+})
+
+console.log(upc)
+// => 'a897fe39b1053632'
+```
+
+<PatternType />
 
 ## Sale price or normal price
 

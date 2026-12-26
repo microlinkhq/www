@@ -15,6 +15,6 @@
 | `1,234` | `1234` |
 | `1.234` | `1.234` |
 
-So `1.299 €`, a European price without cents, returns `1.299`. When a store writes prices that way, use the `price` type, which reads it as `1299`.
+So `1.299 €`, a European price without cents, returns `1.299`. When a store writes prices that way, use the `price` type, which reads it as `1299`. Keep `number` for a price with three decimals, such as a price per unit: `$1.250` returns `1.25`, and `price` reads it as `1250`.
 
 A text without a number, such as `Free`, returns `null`.

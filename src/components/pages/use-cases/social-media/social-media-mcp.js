@@ -55,7 +55,7 @@ export const CONTENT = {
   { "name": "microlink_markdown", "arguments": { "url": "${X_URL}" } },
   { "name": "microlink_metadata", "arguments": { "url": "${TIKTOK_URL}" } }
 ]`,
-        note: 'You ask in plain language and the agent picks these calls. microlink_markdown returns the transcript of a YouTube video with captions and the text of an X post. microlink_metadata returns the author, date, caption and image of an Instagram post or a TikTok video. microlink_video adds the MP4 of an X post and microlink_embed the player of a TikTok.'
+        note: 'You ask in plain language and the agent picks these calls. microlink_markdown returns the transcript of a YouTube video with captions and the text of an X post. microlink_metadata returns the author, date, caption and image of an Instagram post or a TikTok video. microlink_extract adds the MP4 of an X post with video: true, and the player of a TikTok with embed: true.'
       },
       {
         label: '3 · The same calls with the SDK',

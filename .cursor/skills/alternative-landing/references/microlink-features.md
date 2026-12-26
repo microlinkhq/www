@@ -45,6 +45,8 @@ These are the confirmed Microlink capabilities. Use these capabilities when buil
 
 - Metadata extraction (Open Graph, Twitter Cards, JSON-LD, etc.)
 - MQL (structured data extraction / Microlink Query Language)
+- Data types: number, `price` with its currency, `phone` for up to 5 countries, `email`, and values checked with `enum`, `range` or `pattern` (`docs/api/parameters/data.md`)
+- Background data: `network` returns the XHR and fetch responses of a page with every response header; it needs an API key (`docs/api/parameters/network.md`)
 - Lighthouse audits
 - Technology detection
 - Color palette extraction

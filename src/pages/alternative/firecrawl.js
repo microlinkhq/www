@@ -11,6 +11,7 @@ import {
 import { CallToAction } from 'components/patterns/CallToAction'
 import Meta from 'components/elements/Meta/Meta'
 import { Hero } from 'components/pages/firecrawl/hero'
+import { TestedRequests } from 'components/pages/firecrawl/tested'
 import {
   COMPARISON,
   CTA,
@@ -29,6 +30,7 @@ const FirecrawlPage = () => (
     <AlternativeWhySwitch {...WHY_SWITCH} />
     <ProductPriceComparison {...PRICE_COMPARISON} />
     <AlternativeComparison {...COMPARISON} />
+    <TestedRequests />
     <ProductStrengths id='firecrawl-strengths' {...HONESTY} />
     <ProductFaq caption={FAQ_CAPTION} questions={toFaqQuestions(FAQ_ITEMS)} />
     <CallToAction id='cta' {...CTA} />

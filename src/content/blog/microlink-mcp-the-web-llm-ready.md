@@ -10,7 +10,7 @@ Microlink is now available as an MCP server. One config block gives [Claude Desk
 
 **TL;DR**
 
-- Microlink is now available as an MCP server: **ten tools** behind one config block, for Claude Desktop, Cursor, Windsurf, and any other MCP-compatible client.
+- Microlink is now available as an MCP server: one config block for Claude Desktop, Cursor, Windsurf, and any other MCP-compatible client.
 - Requests route through Microlink’s headless browser infrastructure by default, with anti-bot evasion, automatic cookie banner dismissal, and proxy routing.
 - `microlink_markdown` returns clean Markdown with **80% fewer tokens** than raw HTML.
 - `microlink_screenshot` captures any URL at any viewport and returns a CDN-hosted image in seconds.
@@ -46,7 +46,7 @@ Microlink MCP requests route through Microlink’s [headless browser](/blog/what
 
 Ask your agent to fetch a page via [microlink_markdown](/markdown) and it gets clean Markdown: the body content first, with structured headings, then the site's footer links, so it can find the next page to read. Markup, scripts, and ads are stripped out, which leaves about 80% fewer tokens than raw HTML.
 
-`microlink_text` goes further and returns plain text only. It is the lightest option when you just need the words.
+`microlink_extract` with `text: true` goes further and returns plain text only. It is the lightest option when you just need the words.
 
 ## Screenshots at any viewport, returned as CDN URLs
 
@@ -54,17 +54,16 @@ Ask your agent to fetch a page via [microlink_markdown](/markdown) and it gets c
 
 A designer can ask for one URL at mobile, tablet, and desktop in a single prompt, and `microlink_screenshot` returns three CDN URLs with no browser open and no manual resizing.
 
-## Ten tools behind one config block
+## The tools behind one config block
 
 - [microlink_screenshot](/screenshot): full-page, element crops, device emulation, overlays, custom CSS/JS injection.
 - [microlink_pdf](/pdf): any URL as a PDF, with paper size, margins, orientation, and page ranges.
 - [microlink_markdown](/markdown): any webpage as clean Markdown, with 80% fewer tokens.
-- `microlink_text`: plain text only, the lightest way to read a page.
-- [microlink_meta](/metadata): normalized metadata, including title, description, author, date, image, and favicon.
-- `microlink_extract`: metadata, CSS selector scraping, screenshot, PDF, video, and [Lighthouse](https://developer.chrome.com/docs/lighthouse/overview/) in one request.
-- [microlink_insights](/insights): a Lighthouse audit plus [Wappalyzer](https://www.wappalyzer.com) tech-stack detection.
-- `microlink_video` and `microlink_audio`: direct playable files from YouTube, TikTok, X, Facebook, podcast pages, and hundreds more.
-- `microlink_palette`: the dominant color palette of any page, as hex codes plus [WCAG](https://www.w3.org/WAI/standards-guidelines/wcag/)-safe colors.
+- [microlink_metadata](/metadata): normalized metadata, including title, description, author, date, image, and logo.
+- [microlink_extract](/docs/api/getting-started/mcp#extract-several-fields-in-one-request): every field you need in one request, such as plain text, emails, links, metadata, a screenshot, a PDF, or your own CSS selector rules. It also returns the direct video and audio files of YouTube, TikTok, X, Facebook, podcast pages, and hundreds more, and the [Wappalyzer](https://www.wappalyzer.com) tech stack of a site.
+- [microlink_lighthouse](/insights): a [Lighthouse](https://developer.chrome.com/docs/lighthouse/overview/) audit of any page.
+
+The [MCP documentation](/docs/api/getting-started/mcp#tools) lists every tool, including the ones for sites such as YouTube, Amazon and GitHub.
 
 ## Prompts replace API calls
 
@@ -73,7 +72,7 @@ Each of these prompts maps to one or more of the tools above, from `microlink_sc
 - *"What can you do with the Microlink tool?"* The agent explains every capability in plain language, so you don’t need the docs.
 - *"Screenshot our landing page at mobile, tablet, and desktop, full page, JPEG"* returns three CDN URLs from `microlink_screenshot`.
 - *"Read this research paper and summarize the key findings"* puts clean Markdown, with 80% fewer tokens, straight into context.
-- *"Audit this site's performance and tell me what stack they're running"* returns Lighthouse scores plus tech-stack detection in one `microlink_insights` response.
+- *"Audit this site's performance and tell me what stack they're running"* returns Lighthouse scores plus tech-stack detection in one `microlink_extract` response, with `insights: true`.
 - *"Convert this documentation page to an A4 PDF"* returns a print-ready, CDN-hosted PDF from `microlink_pdf`.
 
 ## Get started
