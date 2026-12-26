@@ -11,6 +11,7 @@ import NumberType from 'content/fragments/number-type.md'
 import PhoneType from 'content/fragments/phone-type.md'
 import PriceType from 'content/fragments/price-type.md'
 import RangeType from 'content/fragments/range-type.md'
+import SalePrice from 'content/fragments/sale-price.md'
 
 Type: <Type children='<object>'/>
 
@@ -292,9 +293,7 @@ Define [fallback rules](/docs/sdk/methods/extract#fallback-rules) to ensure data
 
 ### Sale price or normal price
 
-When a value does not fit `price`, `enum` or `range`, the rule gives `null`, so in a list of rules the next one gets its turn.
-
-This store shows one price on most products, and the old price next to the new one on a sale. The first rule reads the whole price. On a sale that text is `$12.00 $10.00`, which is not one price, so the second rule reads the sale price:
+<SalePrice />
 
 <MultiCodeEditorInteractive
   mqlCode={{
