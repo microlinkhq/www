@@ -25,6 +25,7 @@ describe('needsApiKey', () => {
     { insights: { lighthouse: { modules: 'a' } } },
     { insights: { lighthouse: { extraHeaders: { a: 'b' } } } },
     { detach: { webhook: 'https://example.com' } },
+    { insights: { lighthouse: { emulatedUserAgent: 'bot' } } },
     { data: { title: { evaluate: 'document.title' } } },
     { data: { title: [{ selector: 'h1' }, { evaluate: 'document.title' }] } },
     { data: { posts: { attr: { title: { evaluate: '1' } } } } },
@@ -46,6 +47,9 @@ describe('needsApiKey', () => {
     { detach: true },
     { ttl: '24h' },
     { ttl: '1d' },
+    { ttl: 86400000 },
+    { data: { title: { attr: [{ evaluate: '1' }] } } },
+    { data: { title: { attr: null } } },
     { staleTtl: false },
     { data: { title: { selector: 'h1', attr: 'text' } } },
     { data: { price: { selector: 'p', type: ['range', { min: 1 }] } } },
@@ -66,6 +70,7 @@ describe('needsApiKey', () => {
 test('an example can ask for a key its request does not need', () => {
   expect(usesApiKey({ apiKey: 'YOUR_API_TOKEN', screenshot: true })).toBe(true)
   expect(usesApiKey({ screenshot: true })).toBe(false)
+  expect(usesApiKey({ network: 'https://example.com/*' })).toBe(true)
 })
 
 test.each([

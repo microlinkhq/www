@@ -243,17 +243,44 @@ describe('running an example', () => {
     expect(request).not.toHaveBeenCalled()
   })
 
+  const shows = text =>
+    page.all(node => node.textContent?.includes(text)).length > 0
+
   test.each([
-    ['a keyed example offers a free key', NETWORK_EXAMPLE, 'create a free one'],
+    [
+      'a keyed example offers a free key',
+      NETWORK_EXAMPLE,
+      'This example needs an API key.',
+      'create a free one'
+    ],
     [
       'an AI prompt asks for a paid plan, which a free key does not cover',
       { url: 'https://example.com', prompt: 'the price' },
+      'This example needs a paid plan.',
       'see the plans'
     ]
-  ])('signed out, %s', async (_, example, offer) => {
+  ])('signed out, %s', async (_, example, need, offer) => {
     await run(example)
-    expect(page.all(node => node.textContent === offer)).not.toHaveLength(0)
+    expect(shows(need)).toBe(true)
+    expect(shows(offer)).toBe(true)
     expect(request).not.toHaveBeenCalled()
+  })
+
+  test('signed out, any other failure shows the API answer', async () => {
+    request.mockRejectedValue(
+      Object.assign(new Error('nope'), { code: 'EINVALURL' })
+    )
+    await run({ url: 'https://example.com' })
+    expect(promptShown()).toBe(false)
+  })
+
+  test('the code tab still shows the snippet after the prompt', async () => {
+    await run(NETWORK_EXAMPLE)
+    const [codeTab] = page.all(
+      node => node.attributes.role === 'tab' && node.textContent === 'Code'
+    )
+    await page.click(codeTab)
+    expect(promptShown()).toBe(false)
   })
 
   test.each([
