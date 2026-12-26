@@ -29,13 +29,24 @@ const CALLING_CODES = [
   .flatMap(line => line.split(' '))
   .map(entry => entry.split(':'))
 
-const ALIASES = { GB: 'uk', US: 'usa' }
+const ALIASES = {
+  AE: 'uae',
+  CI: 'ivory coast',
+  CZ: 'czech republic',
+  GB: 'uk',
+  NL: 'holland',
+  SZ: 'swaziland',
+  TL: 'east timor',
+  TR: 'turkey',
+  US: 'usa'
+}
 
 const NO_MATCH = -1
 const DIACRITICS = /\p{Diacritic}/gu
 const PUNCTUATION = /[.’']/g
 const SEPARATORS = /[^\p{Letter}\p{Number}]+/gu
 const CALLING_CODE_QUERY = /^\+|^\d/
+const DIAL_OUT_PREFIX = /^00/
 
 const searchable = text =>
   text
@@ -60,9 +71,10 @@ const rankCallingCode = ({ callingCode }, digits) => {
 }
 
 const rankName = ({ code, name }, query) => {
-  if (code.toLowerCase() === query || ALIASES[code] === query) return 0
+  const alias = ALIASES[code]
+  if (code.toLowerCase() === query || alias === query) return 0
   const text = searchable(name)
-  if (text.startsWith(query)) return 1
+  if (text.startsWith(query) || alias?.startsWith(query)) return 1
   if (text.includes(` ${query}`)) return 2
   return text.includes(query) ? 3 : NO_MATCH
 }
@@ -70,7 +82,9 @@ const rankName = ({ code, name }, query) => {
 export const searchCountries = (countries, input) => {
   const typed = input.trim()
   const isCallingCode = CALLING_CODE_QUERY.test(typed)
-  const query = isCallingCode ? typed.replace(/\D/g, '') : searchable(typed)
+  const query = isCallingCode
+    ? typed.replace(/\D/g, '').replace(DIAL_OUT_PREFIX, '')
+    : searchable(typed)
   if (!typed || (isCallingCode && !query)) return countries
   if (!query) return []
   const rankOf = isCallingCode ? rankCallingCode : rankName

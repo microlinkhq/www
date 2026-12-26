@@ -160,7 +160,7 @@ export const CountryList = ({
   isOpen,
   fieldRef,
   triggerRef,
-  openedByTouchRef,
+  openedByTapRef,
   onOpenChange,
   onChange
 }) => {
@@ -184,7 +184,7 @@ export const CountryList = ({
   }
 
   const keepKeyboardClosed = event => {
-    if (openedByTouchRef.current) event.preventBaseUIHandler()
+    if (openedByTapRef.current) event.preventBaseUIHandler()
   }
 
   return (
@@ -212,14 +212,14 @@ export const CountryList = ({
             ref={popupRef}
             aria-label={label}
             initialFocus={() =>
-              openedByTouchRef.current ? popupRef.current : searchRef.current}
+              openedByTapRef.current ? popupRef.current : searchRef.current}
             finalFocus={triggerRef}
             onFocus={keepKeyboardClosed}
           >
             <Search
               ref={searchRef}
               aria-label='Search countries'
-              placeholder='e.g. United States'
+              placeholder='e.g. United States…'
               autoComplete='off'
               autoCorrect='off'
               spellCheck={false}

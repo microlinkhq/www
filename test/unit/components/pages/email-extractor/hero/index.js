@@ -35,6 +35,9 @@ vi.mock('components/elements/Input/InputIcon', () => ({
     }
   }
 }))
+vi.mock('components/elements/CountryPicker/use-country-list', () => ({
+  useCountryList: () => ({ CountryList: null, hasFailed: false, load () {} })
+}))
 vi.mock('components/hook/use-referrer-policy', () => ({
   useReferrerPolicy: vi.fn()
 }))

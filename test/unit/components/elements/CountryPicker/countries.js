@@ -50,7 +50,14 @@ describe('search', () => {
     ['34', ['ES']],
     ['+34', ['ES']],
     ['+ 34', ['ES']],
-    ['39', ['IT', 'VA']]
+    ['0034', ['ES']],
+    ['39', ['IT', 'VA']],
+    ['turke', ['TR']],
+    ['ivory coast', ['CI']],
+    ['Czech Republic', ['CZ']],
+    ['holland', ['NL']],
+    ['swaziland', ['SZ']],
+    ['east timor', ['TL']]
   ])('%s finds %j', (query, codes) => {
     expect(codesFor(query)).toEqual(codes)
   })
@@ -58,6 +65,8 @@ describe('search', () => {
   test.each([
     ['es', 'ES'],
     ['uk', 'GB'],
+    ['U.K.', 'GB'],
+    ['uae', 'AE'],
     ['usa', 'US'],
     ['united', 'AE'],
     ['7', 'KZ'],
@@ -71,9 +80,12 @@ describe('search', () => {
     expect(names.indexOf('Nigeria')).toBeLessThan(names.indexOf('Albania'))
   })
 
-  test.each([[''], ['  '], ['+']])('“%s” leaves the whole list', query => {
-    expect(search(query)).toEqual(countries)
-  })
+  test.each([[''], ['  '], ['+'], ['00']])(
+    '“%s” leaves the whole list',
+    query => {
+      expect(search(query)).toEqual(countries)
+    }
+  )
 
   test.each([['atlantis'], ['999'], ['+34x9'], ['!']])(
     '%s finds nothing',

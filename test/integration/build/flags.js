@@ -22,3 +22,9 @@ test('publishes a flag for every country of the picker', () => {
   )
   expect(flags.every(svg => svg.startsWith('<svg'))).toBe(true)
 })
+
+test('publishes nothing but flags', () => {
+  publishFlags(publicDir)
+  const published = fs.readdirSync(path.join(publicDir, 'images/flags'))
+  expect(published.filter(file => !file.endsWith('.svg'))).toEqual([])
+})

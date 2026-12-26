@@ -20,7 +20,7 @@ afterEach(() => {
   vi.unstubAllGlobals()
 })
 
-test('says that the list did not load and tries again on the next press', async () => {
+test('says that the list did not load and tries again on every press', async () => {
   vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)
   globalThis.__isOffline = true
   const container = document.body.appendChild(document.createElement('div'))
@@ -32,6 +32,14 @@ test('says that the list did not load and tries again on the next press', async 
   await act(async () => trigger.click())
   const alert = () => container.querySelector('[role="alert"]')?.textContent
   expect(alert()).toContain('didn’t load')
+  act(() => trigger.click())
+  expect(alert()).toBeUndefined()
+  expect(trigger.getAttribute('aria-busy')).toBe('true')
+  await vi.waitFor(async () => {
+    await act(async () => {})
+    expect(alert()).toContain('didn’t load')
+  })
+  expect(trigger.getAttribute('aria-busy')).toBe('false')
   globalThis.__isOffline = false
   await act(async () => trigger.click())
   expect(alert()).toBeUndefined()

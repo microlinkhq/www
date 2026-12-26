@@ -5,10 +5,10 @@ export const useCountryList = () => {
   const [hasFailed, setHasFailed] = useState(false)
 
   const load = useCallback(async () => {
+    setHasFailed(false)
     try {
       const { CountryList } = await import('./CountryList')
       setCountryList(() => CountryList)
-      setHasFailed(false)
     } catch {
       setHasFailed(true)
     }

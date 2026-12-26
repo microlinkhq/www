@@ -154,14 +154,18 @@ export const CountryPicker = ({
   const [isOpen, setIsOpen] = useState(false)
   const fieldRef = useRef(null)
   const triggerRef = useRef(null)
-  const openedByTouchRef = useRef(false)
+  const openedByTapRef = useRef(false)
   const popupId = useId()
   const { CountryList, hasFailed, load } = useCountryList()
   const isShown = isOpen && Boolean(CountryList)
 
   const toggle = () => {
-    if (!CountryList) load()
-    setIsOpen(open => !open || hasFailed)
+    if (CountryList) {
+      setIsOpen(open => !open)
+      return
+    }
+    load()
+    setIsOpen(true)
   }
 
   const remove = index => {
@@ -194,10 +198,10 @@ export const CountryPicker = ({
           onPointerEnter={load}
           onFocus={load}
           onPointerDown={event => {
-            openedByTouchRef.current = event.pointerType === 'touch'
+            openedByTapRef.current = event.pointerType !== 'mouse'
           }}
           onKeyDown={() => {
-            openedByTouchRef.current = false
+            openedByTapRef.current = false
           }}
           onClick={toggle}
         >
@@ -230,7 +234,7 @@ export const CountryPicker = ({
           isOpen={isOpen}
           fieldRef={fieldRef}
           triggerRef={triggerRef}
-          openedByTouchRef={openedByTouchRef}
+          openedByTapRef={openedByTapRef}
           onOpenChange={setIsOpen}
           onChange={onChange}
         />

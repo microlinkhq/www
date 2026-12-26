@@ -110,20 +110,34 @@ test('opens on the search field, with a flag, a name and a calling code per row'
   await mount()
   await open()
   expect(trigger().getAttribute('aria-expanded')).toBe('true')
-  expect(search().placeholder).toBe('e.g. United States')
+  expect(search().placeholder).toBe('e.g. United States…')
   expect(row('Spain').textContent).toBe('Spain+34')
   expect(row('Spain').querySelector('img').getAttribute('src')).toBe(
     '/images/flags/ES.svg'
   )
 })
 
-test('a tap opens the list without raising the keyboard', async () => {
+test.each([['touch'], ['pen']])(
+  'a %s tap opens the list without raising the keyboard',
+  async pointerType => {
+    await mount()
+    await click(trigger(), pointerType)
+    await settled(() => expect(document.activeElement).toBe(popup()))
+    await click(row('Spain'), pointerType)
+    expect(onChange.mock.calls).toEqual([[['ES']]])
+    expect(document.activeElement).not.toBe(search())
+  }
+)
+
+test('a key press after a tap opens on the search field', async () => {
   await mount()
   await click(trigger(), 'touch')
   await settled(() => expect(document.activeElement).toBe(popup()))
-  await click(row('Spain'), 'touch')
-  expect(onChange.mock.calls).toEqual([[['ES']]])
-  expect(document.activeElement).not.toBe(search())
+  await press(popup(), 'Escape')
+  await settled(() => expect(popup()).toBeNull())
+  await press(trigger(), 'Enter')
+  await act(async () => trigger().click())
+  await settled(() => expect(document.activeElement).toBe(search()))
 })
 
 test('searches, and says so when nothing matches', async () => {
