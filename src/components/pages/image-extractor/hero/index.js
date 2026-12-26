@@ -13,7 +13,9 @@ import { ToolLoadingState } from 'components/patterns/Tools/ToolLoadingState'
 import { ToolSurface } from 'components/patterns/Tools/ToolSurface'
 import { UrlForm } from 'components/patterns/Tools/UrlForm'
 import { useReferrerPolicy } from 'components/hook/use-referrer-policy'
+import { visuallyHiddenCss } from 'helpers/visually-hidden'
 import { ImagesResult } from '../result'
+import { countImages } from '../result/download-notice'
 import { EXAMPLES, TOOL_PATH } from '../shared'
 import { useImageExtractorState } from './use-image-extractor-state'
 
@@ -28,6 +30,11 @@ const HIGHLIGHTS = [
   { Icon: Layers, label: 'One image or all in a ZIP' },
   { Icon: ShieldCheck, label: 'No login, no extension' }
 ]
+
+const announcementOf = images =>
+  images.length === 0
+    ? 'No images found on this page.'
+    : `${countImages(images.length)} found.`
 
 export const Hero = () => {
   useReferrerPolicy('no-referrer')
@@ -82,6 +89,10 @@ export const Hero = () => {
         path={TOOL_PATH}
         onPick={handleExample}
       />
+
+      <Box role='status' aria-live='polite' css={visuallyHiddenCss}>
+        {images && announcementOf(images)}
+      </Box>
 
       {isLoading && (
         <ToolSurface css={theme({ mt: 4 })}>

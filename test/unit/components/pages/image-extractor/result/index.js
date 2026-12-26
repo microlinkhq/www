@@ -132,7 +132,7 @@ describe('ImagesResult', () => {
 
   test('has no download outcome to tell before the first download', async () => {
     await mount()
-    const notice = page.all(node => node.attributes?.role === 'status')[1]
+    const [notice] = page.all(node => node.attributes?.role === 'status')
     expect(notice.childNodes).toHaveLength(0)
   })
 

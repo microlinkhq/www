@@ -68,15 +68,12 @@ const PreviewLabel = styled('label')`
   }
 
   img {
-    max-width: 100%;
-    max-height: 100%;
+    ${theme({ maxWidth: '100%', maxHeight: '100%' })}
     object-fit: contain;
   }
 `
 
 const cardAction = `
-  background: none;
-  border: 0;
   cursor: pointer;
   text-decoration: none;
   touch-action: manipulation;
@@ -97,6 +94,8 @@ const ACTION_STYLE = {
   gap: 2,
   minHeight: touchTargets.minHeight,
   px: 0,
+  bg: 'transparent',
+  border: 0,
   color: 'link',
   fontFamily: 'sans',
   fontSize: 1

@@ -141,6 +141,15 @@ const TEMPORARY_CODES = [
   ACCOUNT_ERROR_CODE
 ]
 
+const isRefusedForGood = ({ code, statusCode }) =>
+  code === 'EFATALCLIENT' &&
+  statusCode >= 400 &&
+  statusCode < 500 &&
+  statusCode !== 408
+
+const isTemporary = error =>
+  TEMPORARY_CODES.includes(error?.code) && !isRefusedForGood(error)
+
 const isImageType = type =>
   type.startsWith('image/') || UNKNOWN_BINARY.test(type)
 
@@ -184,7 +193,10 @@ const contentTypeOf = headers =>
     : headers?.['content-type']) || ''
 
 export const readThroughApi = async ({ url }) => {
-  const { body, headers } = await microlink.request(url, { embed: 'image.url' })
+  const { body, headers } = await microlink.request(url, {
+    embed: 'url',
+    meta: false
+  })
   const blob = new Blob([body], { type: contentTypeOf(headers) })
   if (!isImageType(blob.type)) throw new Error('The API found no image.')
   return blob
@@ -206,7 +218,7 @@ export const readImages = async (images, read, { concurrency, signal }) => {
       } catch (error) {
         if (isQuotaRefusal(error)) {
           quotaError = normalizeApiError.fromMql(error)
-        } else if (TEMPORARY_CODES.includes(error?.code)) {
+        } else if (isTemporary(error)) {
           temporaryError = normalizeApiError.fromMql(error)
         } else if (error?.isUnavailable || image.inline) {
           unavailable.add(image)

@@ -303,7 +303,8 @@ describe('reading a file', () => {
     expect(blob.type).toBe('image/png')
     expect(await blob.text()).toBe('bytes')
     expect(microlink.request).toHaveBeenCalledWith(CAT.url, {
-      embed: 'image.url'
+      embed: 'url',
+      meta: false
     })
   })
 
@@ -413,6 +414,41 @@ describe('readImages', () => {
     expect(result.blocked).toEqual([])
     expect(result.error).toMatchObject({ code, message: 'busy' })
   })
+
+  test.each([400, 401, 403, 404, 410, 499])(
+    'does not offer to ask again for an image the API got a %s for',
+    async statusCode => {
+      const read = async () => {
+        throw Object.assign(new Error('no'), {
+          code: 'EFATALCLIENT',
+          statusCode
+        })
+      }
+      const result = await readImages([IMAGES[0]], read, { concurrency: 1 })
+      expect(result.blocked).toEqual([IMAGES[0]])
+      expect(result.unread).toEqual([])
+      expect(result.error).toBeNull()
+    }
+  )
+
+  test.each([
+    ['EFATALCLIENT', 408],
+    ['EFATALCLIENT', 500],
+    ['EFATALCLIENT', 502],
+    ['ETIMEOUT', 408],
+    ['EBRWSRTIMEOUT', 400],
+    ['EFATAL', 400]
+  ])(
+    'leaves an image refused with %s and status %s to ask again',
+    async (code, statusCode) => {
+      const read = async () => {
+        throw Object.assign(new Error('busy'), { code, statusCode })
+      }
+      const result = await readImages([IMAGES[0]], read, { concurrency: 1 })
+      expect(result.unread).toEqual([IMAGES[0]])
+      expect(result.error).toMatchObject({ code })
+    }
+  )
 
   test('tells the daily limit before a temporary refusal', async () => {
     const codes = { a: 'ERATE', b: 'ECONCURRENCY' }

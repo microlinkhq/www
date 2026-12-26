@@ -11,7 +11,6 @@ import { useClipboard } from 'components/hook/use-clipboard'
 import { hostnameOf } from 'helpers/extract-domain'
 import { trackEvent } from 'helpers/gtag'
 import { archiveName } from 'helpers/image-extractor'
-import { visuallyHiddenCss } from 'helpers/visually-hidden'
 import { DownloadNotice, countImages } from './download-notice'
 import { ImageCard } from './image-card'
 import { useImageDownloads } from './use-image-downloads'
@@ -27,7 +26,6 @@ const allUrls = images => new Set(images.map(({ url }) => url))
 
 const NoImages = ({ pageUrl }) => (
   <ToolSurface
-    role='status'
     css={theme({ mt: 4, px: [3, 4], py: [4, 5], textAlign: 'center' })}
   >
     <Text css={theme({ fontWeight: 'bold' })}>
@@ -92,9 +90,6 @@ const ImageGrid = ({ images, pageUrl }) => {
   return (
     <Box css={theme({ mt: 4, width: '100%', minWidth: 0 })}>
       <ClipboardComponent />
-      <Box role='status' css={visuallyHiddenCss}>
-        {countImages(images.length)} found.
-      </Box>
       <Flex
         css={theme({
           alignItems: 'center',
