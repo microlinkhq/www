@@ -756,6 +756,8 @@ const phones = await microlink.phones('https://example.com', {
       [{ emails: { selector: 'body', type: ['phone', { country: 'US' }] } }],
       [{ phones: { selector: 'body', type: ['enum', ['US']] } }],
       [{ phones: { selector: 'body', type: 'email' } }],
+      [{ phones: null }],
+      [{ emails: { attr: 'html', type: ['email', { country: 'US' }] } }],
       [
         {
           phones: { selector: 'body', type: 'phone' },
