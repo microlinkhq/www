@@ -4,11 +4,16 @@ description: 'Validate and cast extracted values into specific data types like s
 ---
 
 import { Type, TypeContainer } from 'components/markdown/Type'
+import EnumType from 'content/fragments/enum-type.md'
 import NumberType from 'content/fragments/number-type.md'
+import PhoneType from 'content/fragments/phone-type.md'
+import PriceType from 'content/fragments/price-type.md'
+import RangeType from 'content/fragments/range-type.md'
+import SalePrice from 'content/fragments/sale-price.md'
 
-Type: <TypeContainer><Type children='<string>'/> | <Type children='<string[]>'/></TypeContainer><br/>
+Type: <TypeContainer><Type children='<string>'/> | <Type children='<array>'/></TypeContainer><br/>
 Default: <Type children="'auto'"/><br/>
-Values: <TypeContainer><Type children="'audio'"/> | <Type children="'author'"/> | <Type children="'auto'"/> | <Type children="'boolean'"/> | <Type children="'date'"/> | <Type children="'description'"/> | <Type children="'email'"/> | <Type children="'image'"/> | <Type children="'ip'"/> | <Type children="'lang'"/> | <Type children="'logo'"/> | <Type children="'number'"/> | <Type children="'object'"/> | <Type children="'publisher'"/> | <Type children="'regexp'"/> | <Type children="'string'"/> | <Type children="'title'"/> | <Type children="'url'"/> | <Type children="'video'"/></TypeContainer>
+Values: <TypeContainer><Type children="'audio'"/> | <Type children="'author'"/> | <Type children="'auto'"/> | <Type children="'boolean'"/> | <Type children="'date'"/> | <Type children="'description'"/> | <Type children="'email'"/> | <Type children="'enum'"/> | <Type children="'image'"/> | <Type children="'ip'"/> | <Type children="'lang'"/> | <Type children="'logo'"/> | <Type children="'number'"/> | <Type children="'object'"/> | <Type children="'phone'"/> | <Type children="'price'"/> | <Type children="'publisher'"/> | <Type children="'range'"/> | <Type children="'regexp'"/> | <Type children="'string'"/> | <Type children="'title'"/> | <Type children="'url'"/> | <Type children="'video'"/></TypeContainer>
 
 It defines how the value extracted should be considered.
 
@@ -39,9 +44,94 @@ console.log(`'${name}' has ${upvotes} upvotes`)
 
 The data shape ensures that the extracted value will only be considered as valid when it's of the declared shape: a rule whose value doesn't match its `type` resolves to `null`, which is what lets [fallback rules](/docs/sdk/methods/extract#fallback-rules) move on to the next candidate.
 
+Types with options go in an array, with the options second: `['range', { min: 10 }]`. `enum` and `range` always need them.
+
 ## Numbers and prices
 
 <NumberType />
+
+## Prices with currency
+
+```js
+const { price } = await microlink.extract('https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html', {
+  price: {
+    selector: '.product_main .price_color',
+    attr: 'text',
+    type: 'price'
+  }
+})
+
+console.log(price)
+// => { amount: 51.77, currency: 'GBP', symbol: '£' }
+```
+
+<PriceType />
+
+## Phone numbers
+
+```js
+const { phones } = await microlink.extract('https://web.mit.edu/contact/', {
+  phones: {
+    selector: 'body',
+    type: ['phone', { country: 'US' }]
+  }
+})
+
+console.log(phones)
+// => ['+16172531000']
+```
+
+<PhoneType />
+
+## Values from a list
+
+```js
+const { genre } = await microlink.extract('https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html', {
+  genre: {
+    selector: '.breadcrumb li:nth-child(3)',
+    attr: 'text',
+    type: ['enum', ['Poetry', 'Fiction']]
+  }
+})
+
+console.log(genre)
+// => 'Poetry'
+```
+
+<EnumType />
+
+## Numbers in a range
+
+```js
+const { price } = await microlink.extract('https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html', {
+  price: {
+    selector: '.product_main .price_color',
+    attr: 'text',
+    type: ['range', { min: 10, max: 100 }]
+  }
+})
+
+console.log(price)
+// => 51.77
+```
+
+<RangeType />
+
+## Sale price or normal price
+
+<SalePrice />
+
+```js
+const { price } = await microlink.extract('https://askomdch.com/product/anchor-bracelet/', {
+  price: [
+    { selector: '.summary .price', attr: 'text', type: 'price' },
+    { selector: '.summary .price ins', attr: 'text', type: 'price' }
+  ]
+})
+
+console.log(price)
+// => { amount: 10, currency: null, symbol: '$' }
+```
 
 ## Media types
 

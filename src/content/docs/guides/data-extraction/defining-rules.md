@@ -108,7 +108,7 @@ Fallbacks are especially useful across publisher templates, ecommerce catalogs, 
 | Property | Use it for |
 |----------|------------|
 | `attr` | Choosing the source value such as `text`, `html`, `markdown`, `json`, `href`, `src`, or `content` |
-| `type` | Validating or normalizing the result as `url`, `number`, `date`, `image`, and more |
+| `type` | Validating or normalizing the result as `url`, `number`, `price`, `phone`, `date`, `image`, and more |
 
 For example, a link field usually needs both:
 
