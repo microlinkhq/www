@@ -97,6 +97,7 @@ export const PATH_PRODUCTS = {
     '/text',
     '/file-conversion',
     '/tools/url-to-markdown',
+    '/tools/image-extractor',
     '/use-cases/website-to-markdown',
     '/use-cases/scraping',
     '/features/scraping',

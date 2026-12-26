@@ -8,6 +8,7 @@ import {
   FileText as FileTextIcon,
   Map as MapIcon,
   Download as DownloadIcon,
+  Images as ImagesIcon,
   MessageSquareQuote as PostIcon,
   ScanSearch as InspectIcon,
   Palette as PaletteIcon
@@ -20,6 +21,7 @@ import EmbedToolPreview from 'components/patterns/Tools/EmbedToolPreview'
 import SitemapPreview from 'components/patterns/Tools/SitemapPreview'
 import DesignMdPreview from 'components/patterns/Tools/DesignMdPreview'
 import VideoDownloaderPreview from 'components/patterns/Tools/VideoDownloaderPreview'
+import ImageExtractorPreview from 'components/patterns/Tools/ImageExtractorPreview'
 import HtmlToImagePreview from 'components/patterns/Tools/HtmlToImagePreview'
 import TweetScreenshotPreview from 'components/patterns/Tools/TweetScreenshotPreview'
 import LinkedInPostInspectorPreview from 'components/patterns/Tools/LinkedInPostInspectorPreview'
@@ -134,7 +136,7 @@ export const TOOLS = [
   {
     category: 'Images',
     description:
-      'Render your own HTML and CSS as an image. Paste the markup, set the size, and download a PNG or JPG.',
+      'Save the images a page already has, or render your own HTML and CSS as a new one.',
     tools: [
       {
         title: 'HTML to Image',
@@ -143,6 +145,14 @@ export const TOOLS = [
         href: '/tools/html-to-image',
         icon: CodeIcon,
         preview: HtmlToImagePreview
+      },
+      {
+        title: 'Image Extractor',
+        description:
+          'Paste a link and see every image on the page with its size and format. Download one, or all of them in a ZIP. No login required.',
+        href: '/tools/image-extractor',
+        icon: ImagesIcon,
+        preview: ImageExtractorPreview
       }
     ]
   },

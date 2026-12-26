@@ -1,0 +1,294 @@
+import { createElement } from 'react'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
+
+import { ImagesResult } from '../../../../../../src/components/pages/image-extractor/result'
+import { trackEvent } from 'helpers/gtag'
+import { mountInFakeDom } from '../../../../../utils/fake-dom'
+
+vi.mock('helpers/gtag', () => ({ trackEvent: vi.fn() }))
+vi.mock('helpers/copy-text', () => ({
+  copyText: async text => Boolean(globalThis.__images.copied.push(text))
+}))
+vi.mock('helpers/save-blob', () => ({
+  saveBlob: (blob, filename) => globalThis.__images.saved.push(filename)
+}))
+vi.mock('helpers/zip-files', () => ({
+  zipBlobs: async files => {
+    globalThis.__images.zipped.push(files.map(({ filename }) => filename))
+    if (globalThis.__images.zipFails) throw new Error('too big')
+    return 'zip'
+  }
+}))
+vi.mock('helpers/image-extractor', async importOriginal => ({
+  ...(await importOriginal()),
+  readDirect: async ({ url }) => globalThis.__images.direct(url),
+  readThroughApi: async ({ url }) => globalThis.__images.api(url)
+}))
+
+const image = (name, extra) => ({
+  url: `https://cdn.example/${name}.png`,
+  inline: false,
+  filename: `${name}.png`,
+  format: 'png',
+  width: 20,
+  height: 10,
+  size: '2 kB',
+  ...extra
+})
+
+const IMAGES = [image('a'), image('b'), image('c')]
+
+const refuse =
+  (...names) =>
+    url => {
+      if (names.some(name => url.endsWith(`/${name}.png`))) { throw new Error('CORS') }
+      return 'blob'
+    }
+
+describe('ImagesResult', () => {
+  let page
+  let state
+
+  const mount = async (images = IMAGES) => {
+    page = await mountInFakeDom(
+      createElement(ImagesResult, {
+        images,
+        pageUrl: 'https://www.example.com/gallery?a=b'
+      }),
+      {
+        window: { location: { pathname: '/tools/image-extractor', search: '' } }
+      }
+    )
+  }
+  const text = () =>
+    page.all(node => node.nodeName === 'BODY')[0]?.textContent ??
+    page.all(node => node.nodeType === 1)[0].textContent
+  const button = label =>
+    page.all(
+      node =>
+        node.nodeName === 'BUTTON' &&
+        (node.attributes['aria-label'] ?? node.textContent).startsWith(label)
+    )[0]
+  const click = async label => {
+    await page.run(() => {
+      page.props(button(label)).onClick()
+    })
+    await page.run(async () => {
+      await new Promise(resolve => setTimeout(resolve, 5))
+    })
+  }
+  const toggle = label =>
+    page.run(() =>
+      page
+        .props(page.all(node => node.attributes['aria-label'] === label)[0])
+        .onChange()
+    )
+
+  const toggleAll = () =>
+    page.run(() =>
+      page.props(page.all(node => node.nodeName === 'INPUT')[0]).onChange()
+    )
+
+  beforeEach(() => {
+    state = globalThis.__images = {
+      copied: [],
+      saved: [],
+      zipped: [],
+      direct: () => 'blob',
+      api: vi.fn(() => 'blob')
+    }
+  })
+
+  afterEach(async () => {
+    await page.unmount()
+    vi.unstubAllGlobals()
+    vi.clearAllMocks()
+    delete globalThis.__images
+  })
+
+  test('lists every image with its dimensions, format and size', async () => {
+    await mount([
+      IMAGES[0],
+      image('b', { width: null, size: null, format: '' })
+    ])
+    expect(text()).toContain('2 images on example.com')
+    expect(text()).toContain('20 × 10')
+    expect(text()).toContain('PNG · 2 kB')
+    expect(text()).toContain('Unknown dimensions')
+    expect(text()).toContain('Unknown format')
+  })
+
+  test('offers a screenshot of the same page when there are no images', async () => {
+    await mount([])
+    expect(text()).toContain('No images found on this page')
+    expect(
+      page.all(node => node.nodeName === 'A')[0].attributes.href
+    ).toContain(
+      '/tools/website-screenshot?url=https%3A%2F%2Fwww.example.com%2Fgallery%3Fa%3Db'
+    )
+  })
+
+  test('downloads everything in one ZIP', async () => {
+    await mount()
+    await click('Download 3')
+    expect(state.zipped).toEqual([['a.png', 'b.png', 'c.png']])
+    expect(state.saved).toEqual(['example.com-images.zip'])
+    expect(text()).toContain('Saved 3 images.')
+    expect(trackEvent).toHaveBeenCalledWith('image extractor download', {
+      images: 3
+    })
+  })
+
+  test('downloads and copies only the selected images', async () => {
+    await mount()
+    await toggle('Select b.png')
+    await click('Download 2')
+    await click('Copy URLs')
+    expect(state.zipped).toEqual([['a.png', 'c.png']])
+    expect(state.copied).toEqual([
+      'https://cdn.example/a.png\nhttps://cdn.example/c.png'
+    ])
+  })
+
+  test('selects none and all with one checkbox', async () => {
+    await mount()
+    await toggleAll()
+    expect(text()).toContain('Select all (0 of 3)')
+    expect(page.props(button('Download 0')).disabled).toBe(true)
+    expect(page.props(button('Copy URLs')).disabled).toBe(true)
+    await toggleAll()
+    expect(text()).toContain('Select all (3 of 3)')
+  })
+
+  test('leaves embedded images out of the copied links', async () => {
+    await mount([
+      IMAGES[0],
+      image('b', { url: 'data:image/png', inline: true })
+    ])
+    await click('Copy URLs')
+    expect(state.copied).toEqual(['https://cdn.example/a.png'])
+  })
+
+  test('downloads one image under its own name, without a ZIP', async () => {
+    await mount()
+    await click('Download b.png')
+    expect(state.saved).toEqual(['b.png'])
+    expect(state.zipped).toEqual([])
+  })
+
+  test('saves what it can and spends no API request on the rest', async () => {
+    state.direct = refuse('b')
+    await mount()
+    await click('Download 3')
+    expect(state.zipped).toEqual([['a.png', 'c.png']])
+    expect(text()).toContain('Saved 2 images.')
+    expect(state.api).not.toHaveBeenCalled()
+    const [open] = page.all(
+      node => node.attributes['aria-label'] === 'Open image b.png in a new tab'
+    )
+    expect(open.attributes.href).toBe('https://cdn.example/b.png')
+    expect(button('Use 1 API request')).toBeTruthy()
+  })
+
+  test('gets the blocked images through the API when asked', async () => {
+    state.direct = refuse('b', 'c')
+    await mount()
+    await click('Download 3')
+    await click('Use 2 API requests')
+    expect(state.api).toHaveBeenCalledTimes(2)
+    expect(state.zipped).toEqual([['b.png', 'c.png']])
+    expect(text()).toContain('Saved 2 images.')
+    expect(button('Use ')).toBeUndefined()
+  })
+
+  test('says a dead image is missing, without offering to spend requests', async () => {
+    state.direct = url => {
+      if (url.endsWith('/b.png')) {
+        throw Object.assign(new Error('404'), { isUnavailable: true })
+      }
+      return 'blob'
+    }
+    await mount()
+    await click('Download 3')
+    expect(text()).toContain('1 image couldn’t be downloaded.')
+    expect(button('Use ')).toBeUndefined()
+  })
+
+  test('stops spending API requests and saves nothing after leaving', async () => {
+    let release
+    state.direct = refuse('a', 'b', 'c')
+    state.api = vi.fn(
+      () =>
+        new Promise(resolve => {
+          release = resolve
+        })
+    )
+    await mount()
+    await click('Download 3')
+    await click('Use 3 API requests')
+    const asked = state.api.mock.calls.length
+    await page.unmount()
+    release('blob')
+    await new Promise(resolve => setTimeout(resolve, 5))
+    expect(asked).toBeLessThan(3)
+    expect(state.api).toHaveBeenCalledTimes(asked)
+    expect(state.saved).toEqual([])
+    await mount()
+  })
+
+  test('moves focus to the link that replaces a blocked download', async () => {
+    state.direct = refuse('b')
+    await mount()
+    await click('Download b.png')
+    expect(page.document.activeElement.attributes['aria-label']).toBe(
+      'Open image b.png in a new tab'
+    )
+  })
+
+  test('leaves focus alone when the visitor has moved on', async () => {
+    state.direct = refuse('b')
+    await mount()
+    const [checkbox] = page.all(node => node.nodeName === 'INPUT')
+    checkbox.focus()
+    await click('Download 3')
+    await click('Use 1 API request')
+    expect(page.document.activeElement).toBe(checkbox)
+  })
+
+  test('moves focus to the outcome of the API downloads', async () => {
+    state.direct = refuse('b')
+    await mount()
+    await click('Download 3')
+    await click('Use 1 API request')
+    expect(page.document.activeElement.textContent).toContain('Saved 1 image.')
+  })
+
+  test('says what the API could not get', async () => {
+    state.direct = refuse('b')
+    state.api = refuse('b')
+    await mount()
+    await click('Download 3')
+    await click('Use 1 API request')
+    expect(text()).toContain('1 image couldn’t be downloaded.')
+  })
+
+  test('says when the daily limit stops it', async () => {
+    state.direct = refuse('b')
+    state.api = () => {
+      throw Object.assign(new Error('limit'), { code: 'ERATE' })
+    }
+    await mount()
+    await click('Download 3')
+    await click('Use 1 API request')
+    expect(text()).toMatch(/limit|requests/i)
+    expect(state.saved).toHaveLength(1)
+  })
+
+  test('says when the ZIP fails and can be tried again', async () => {
+    state.zipFails = true
+    await mount()
+    await click('Download 3')
+    expect(text()).toContain('We couldn’t create the ZIP.')
+    expect(page.props(button('Download 3')).disabled).toBe(false)
+  })
+})

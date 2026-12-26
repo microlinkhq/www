@@ -1,0 +1,247 @@
+import { beforeEach, describe, expect, test, vi } from 'vitest'
+
+import {
+  IMAGES_QUERY,
+  archiveName,
+  fetchImages,
+  readDirect,
+  readImages,
+  readThroughApi,
+  toImages
+} from '../../../src/helpers/image-extractor'
+import microlink from '../../../src/helpers/microlink'
+
+vi.mock('../../../src/helpers/microlink', () => ({
+  default: { request: vi.fn() }
+}))
+
+const CAT = {
+  url: 'https://cdn.example.com/a/cat%20photo.jpeg?w=20',
+  type: 'jpeg',
+  width: 20,
+  height: 10,
+  size_pretty: '2 kB'
+}
+
+const filenames = (...images) =>
+  toImages({ images }).map(({ filename }) => filename)
+
+beforeEach(() => microlink.request.mockReset())
+
+describe('toImages', () => {
+  test('describes an image by name, format, dimensions and size', () => {
+    expect(toImages({ images: [CAT] })).toEqual([
+      {
+        url: CAT.url,
+        inline: false,
+        filename: 'cat-photo.jpg',
+        format: 'jpg',
+        width: 20,
+        height: 10,
+        size: '2 kB'
+      }
+    ])
+  })
+
+  test.each([
+    ['no data', undefined],
+    ['null images', { images: null }],
+    ['no images', { images: [] }],
+    ['images without a url', { images: [null, {}, { url: null }] }]
+  ])('is empty for %s', (_, data) => {
+    expect(toImages(data)).toEqual([])
+  })
+
+  test('lists a repeated image once and drops tracking pixels', () => {
+    const pixel = { url: 'https://t.example/p.gif', width: 1, height: 1 }
+    const line = { url: 'https://t.example/line.png', width: 400, height: 1 }
+    expect(filenames(CAT, pixel, CAT, line)).toEqual([
+      'cat-photo.jpg',
+      'line.png'
+    ])
+  })
+
+  test('gives files with the same name different names', () => {
+    expect(
+      filenames(
+        { url: 'https://a.example/x/logo.png' },
+        { url: 'https://a.example/y/logo.png' }
+      )
+    ).toEqual(['logo.png', 'logo-2.png'])
+  })
+
+  test.each([
+    ['https://a.example/', 'image'],
+    ['https://a.example/%E0%A4%A.png', 'E0-A4-A.png'],
+    ['https://a.example/avatar?v=4', 'avatar'],
+    ['https://a.example/%2E%2E%2Fetc.png', 'etc.png'],
+    [`https://a.example/${'a'.repeat(200)}.gif`, `${'a'.repeat(80)}.gif`]
+  ])('names %s safely', (url, filename) => {
+    expect(filenames({ url })).toEqual([filename])
+  })
+
+  test('resolves relative links and drops the ones a browser can’t save', () => {
+    const images = ['/a.png', '//c.example/b.png', 'blob:x', 'about:blank'].map(
+      url => ({ url })
+    )
+    images.push({ url: ['java', 'script:alert(1)'].join('') })
+    expect(
+      toImages({ images }, 'https://a.example/gallery/').map(({ url }) => url)
+    ).toEqual(['https://a.example/a.png', 'https://c.example/b.png'])
+  })
+
+  test('marks an embedded image as having no link', () => {
+    const [image] = toImages({
+      images: [{ url: 'data:image/png;base64,AAAA', type: 'png' }]
+    })
+    expect(image).toMatchObject({ inline: true, filename: 'image.png' })
+  })
+})
+
+test('fetchImages asks for every image of the page in one request', async () => {
+  microlink.request.mockResolvedValue({ data: { images: [CAT] } })
+  expect(await fetchImages('https://example.com')).toHaveLength(1)
+  expect(microlink.request.mock.calls).toEqual([
+    ['https://example.com', IMAGES_QUERY]
+  ])
+})
+
+test('the ZIP is named after the site', () => {
+  expect(archiveName('https://www.example.com/a')).toBe(
+    'example.com-images.zip'
+  )
+})
+
+describe('reading a file', () => {
+  test('directly, without telling the site where it is used', async () => {
+    const fetcher = vi.fn(
+      async () =>
+        new Response('bytes', { headers: { 'content-type': 'image/png' } })
+    )
+    const blob = await readDirect(CAT, { fetcher })
+    expect(await blob.text()).toBe('bytes')
+    expect(fetcher.mock.calls[0][1].referrerPolicy).toBe('no-referrer')
+  })
+
+  test('directly, asks again without the cache when the preview blocks it', async () => {
+    const fetcher = vi.fn(async (_, { cache }) => {
+      if (cache !== 'reload') throw new TypeError('CORS')
+      return new Response('bytes', { headers: { 'content-type': 'image/png' } })
+    })
+    expect(await (await readDirect(CAT, { fetcher })).text()).toBe('bytes')
+  })
+
+  test.each(['application/octet-stream', 'binary/octet-stream'])(
+    'directly, accepts a file served as %s',
+    async type => {
+      const fetcher = async () =>
+        new Response('bytes', { headers: { 'content-type': type } })
+      expect((await readDirect(CAT, { fetcher })).size).toBe(5)
+    }
+  )
+
+  test('directly, fails when the site refuses', async () => {
+    const fetcher = async () => new Response('no', { status: 403 })
+    await expect(readDirect(CAT, { fetcher })).rejects.toThrow('403')
+  })
+
+  test.each([404, 500])(
+    'directly, reports a %s as not available rather than blocked',
+    async status => {
+      const fetcher = async () => new Response('no', { status })
+      await expect(readDirect(CAT, { fetcher })).rejects.toMatchObject({
+        isUnavailable: true
+      })
+    }
+  )
+
+  test('directly, refuses a web page served in place of the image', async () => {
+    const fetcher = async () =>
+      new Response('<h1>Sign in</h1>', {
+        headers: { 'content-type': 'text/html' }
+      })
+    await expect(readDirect(CAT, { fetcher })).rejects.toMatchObject({
+      isUnavailable: true
+    })
+  })
+
+  test.each([
+    ['a plain object', { 'content-type': 'image/png' }],
+    ['a Headers object', new Headers({ 'content-type': 'image/png' })]
+  ])('through the API with %s as headers', async (_, headers) => {
+    const body = new TextEncoder().encode('bytes').buffer
+    microlink.request.mockResolvedValue({ body, headers })
+    const blob = await readThroughApi(CAT)
+    expect(blob.type).toBe('image/png')
+    expect(await blob.text()).toBe('bytes')
+  })
+
+  test('through the API, refuses an answer that is not an image', async () => {
+    microlink.request.mockResolvedValue({
+      body: new ArrayBuffer(2),
+      headers: { 'content-type': 'application/json' }
+    })
+    await expect(readThroughApi(CAT)).rejects.toThrow()
+  })
+})
+
+describe('readImages', () => {
+  const IMAGES = ['a', 'b', 'c', 'd'].map(name => ({
+    url: name,
+    filename: `${name}.png`
+  }))
+
+  test('keeps page order and reports what is missing', async () => {
+    const read = async ({ url }) => {
+      if (url === 'b') throw new Error('blocked')
+      return `blob ${url}`
+    }
+    expect(await readImages(IMAGES, read, { concurrency: 3 })).toEqual({
+      files: [
+        { filename: 'a.png', blob: 'blob a' },
+        { filename: 'c.png', blob: 'blob c' },
+        { filename: 'd.png', blob: 'blob d' }
+      ],
+      blocked: [IMAGES[1]],
+      unavailable: [],
+      quotaError: null
+    })
+  })
+
+  test('never reads more than the limit at once', async () => {
+    let active = 0
+    let peak = 0
+    await readImages(
+      IMAGES,
+      async () => {
+        peak = Math.max(peak, ++active)
+        await new Promise(resolve => setTimeout(resolve, 1))
+        active--
+      },
+      { concurrency: 2 }
+    )
+    expect(peak).toBe(2)
+  })
+
+  test('stops asking once it is cancelled', async () => {
+    const controller = new AbortController()
+    const read = vi.fn(async () => controller.abort())
+    await readImages(IMAGES, read, {
+      concurrency: 1,
+      signal: controller.signal
+    })
+    expect(read).toHaveBeenCalledTimes(1)
+  })
+
+  test('stops asking once the daily limit is reached', async () => {
+    const quota = Object.assign(new Error('limit'), { statusCode: 429 })
+    const read = vi.fn(async ({ url }) => {
+      if (url === 'b') throw quota
+      return url
+    })
+    const result = await readImages(IMAGES, read, { concurrency: 1 })
+    expect(read).toHaveBeenCalledTimes(2)
+    expect(result.quotaError).toMatchObject({ code: 'ERATE' })
+    expect(result.blocked).toEqual(IMAGES.slice(1))
+  })
+})

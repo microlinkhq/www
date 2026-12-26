@@ -7,6 +7,7 @@ import {
 } from 'components/patterns/FeatureStory/FeatureLanding'
 import { RelatedUseCasesSection } from 'components/patterns/UseCaseStory/hub/related-use-cases'
 
+import { Playground } from 'components/pages/scraping/playground'
 import { ScrapingPrimerVisual } from 'components/pages/scraping/primer-visual'
 import {
   EXAMPLES,
@@ -31,6 +32,7 @@ const ScrapingFeaturePage = () => (
     faq={FAQ_ITEMS}
   >
     <OverviewSection {...OVERVIEW} media={<ScrapingPrimerVisual />} />
+    <Playground />
   </FeatureLanding>
 )
 
