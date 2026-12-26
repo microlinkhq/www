@@ -9,6 +9,7 @@ import {
   Map as MapIcon,
   Download as DownloadIcon,
   Images as ImagesIcon,
+  Mail as MailIcon,
   MessageSquareQuote as PostIcon,
   ScanSearch as InspectIcon,
   Palette as PaletteIcon
@@ -22,6 +23,7 @@ import SitemapPreview from 'components/patterns/Tools/SitemapPreview'
 import DesignMdPreview from 'components/patterns/Tools/DesignMdPreview'
 import VideoDownloaderPreview from 'components/patterns/Tools/VideoDownloaderPreview'
 import ImageExtractorPreview from 'components/patterns/Tools/ImageExtractorPreview'
+import EmailExtractorPreview from 'components/patterns/Tools/EmailExtractorPreview'
 import HtmlToImagePreview from 'components/patterns/Tools/HtmlToImagePreview'
 import TweetScreenshotPreview from 'components/patterns/Tools/TweetScreenshotPreview'
 import LinkedInPostInspectorPreview from 'components/patterns/Tools/LinkedInPostInspectorPreview'
@@ -153,6 +155,21 @@ export const TOOLS = [
         href: '/tools/image-extractor',
         icon: ImagesIcon,
         preview: ImageExtractorPreview
+      }
+    ]
+  },
+  {
+    category: 'Contacts',
+    description:
+      'Pull the ways to reach someone out of a page or a block of text, ready to paste into a sheet.',
+    tools: [
+      {
+        title: 'Email Extractor',
+        description:
+          'Paste a link or any text and get every email address and phone number in it. Copy the lists or download a CSV. No login required.',
+        href: '/tools/email-extractor',
+        icon: MailIcon,
+        preview: EmailExtractorPreview
       }
     ]
   },

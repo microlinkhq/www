@@ -25,6 +25,10 @@ const DESCRIPTIONS = [
     capture('src/pages/tools/image-extractor.js', META_DESCRIPTION)
   ],
   [
+    '/tools/email-extractor',
+    capture('src/pages/tools/email-extractor.js', META_DESCRIPTION)
+  ],
+  [
     '/tools/html-to-image',
     capture('src/pages/tools/html-to-image.js', META_DESCRIPTION)
   ],

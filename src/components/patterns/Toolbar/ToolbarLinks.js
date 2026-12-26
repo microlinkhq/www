@@ -16,6 +16,7 @@ import {
   Code,
   Image,
   Images,
+  Mail,
   Map,
   Search as SearchIcon,
   SlidersVertical,
@@ -413,6 +414,13 @@ export const NAVIGATION_SECTIONS = [
             actively: 'exact',
             description: 'Download the images of a page',
             icon: Images
+          }),
+          createNavigationItem({
+            label: 'Email Extractor',
+            href: '/tools/email-extractor',
+            actively: 'exact',
+            description: 'Emails and phones from a page',
+            icon: Mail
           }),
           createNavigationItem({
             label: 'Embed URL',
