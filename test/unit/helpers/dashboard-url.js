@@ -59,6 +59,7 @@ describe('dashboard-url', () => {
       expect(productFromPath('/file-conversion')).toBe('extract')
       expect(productFromPath('/function')).toBe('function')
       expect(productFromPath('/search')).toBe('search')
+      expect(productFromPath('/scraping')).toBe('extract')
     })
 
     it('maps competitor, docs and use-case paths where the vertical is obvious', () => {

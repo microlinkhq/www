@@ -84,11 +84,17 @@ const fetchManifest = async () => {
   return validateManifest(await response.json())
 }
 
+const currentAddress = href => {
+  const { pathname, search, hash } = new URL(href, SITE_ORIGIN)
+  const destination = MOVED_PAGES.get(pathname.replace(/\/+$/, ''))
+  return destination ? `${destination}${search}${hash}` : href
+}
+
 const followMovedPages = manifest => ({
   ...manifest,
   useCases: manifest.useCases.map(useCase => ({
     ...useCase,
-    href: MOVED_PAGES.get(useCase.href) ?? useCase.href
+    href: currentAddress(useCase.href)
   }))
 })
 

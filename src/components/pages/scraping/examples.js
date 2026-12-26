@@ -151,26 +151,25 @@ export const TYPE_EXAMPLES = [
 
 export const BROWSER_EXAMPLES = [
   {
-    id: 'click',
-    title: 'JavaScript pages, and a click first',
+    id: 'wait',
+    title: 'JavaScript pages that load late',
     description:
-      'This page builds its list with JavaScript. The request clicks Next, waits, and reads the second page.',
+      'This page builds its list with JavaScript, three seconds after it opens. Name an element to wait for, and the rules run once it is there.',
     request: {
-      url: 'https://quotes.toscrape.com/js/',
-      click: 'li.next a',
-      waitForTimeout: '2s',
+      url: 'https://quotes.toscrape.com/js-delayed/?delay=3000',
+      waitForSelector: '.quote',
       data: { quotes: QUOTES },
       meta: false
     },
     response: {
       quotes: [
         {
-          author: 'Marilyn Monroe',
-          text: '“This life is what you make it. No matter what, …'
+          author: 'Albert Einstein',
+          text: '“The world as we have created it is a process of our thinking. …'
         },
         {
           author: 'J.K. Rowling',
-          text: '“It takes a great deal of bravery to stand up to our enemies, …'
+          text: '“It is our choices, Harry, that show what we truly are, …'
         },
         '… 8 more'
       ]
