@@ -123,8 +123,26 @@ const CLAIMS = [
   },
   {
     file: 'src/content/docs/api/parameters/data.md',
+    wrong: [/; without one it reads the whole page/],
+    right: [
+      'a top-level rule without one reads the whole page',
+      'A nested rule without a `selector` or `selectorAll` reads the element its parent matched'
+    ]
+  },
+  {
+    file: 'src/content/docs/sdk/methods/extract/attr.md',
     wrong: [],
-    right: ['without one it reads the whole page']
+    right: [
+      'A nested rule without a `selector` or `selectorAll` reads the element its parent matched'
+    ]
+  },
+  {
+    file: 'src/content/docs/sdk/methods/extract/index.md',
+    wrong: [/^A rule needs at least a query/m],
+    right: [
+      'A top-level rule needs at least a query',
+      'A [nested rule](#nested-rules) without a query reads the element its parent matched'
+    ]
   },
   {
     file: 'src/content/docs/api/basics/compression.md',

@@ -43,7 +43,7 @@ Any [HTML attribute](https://developer.mozilla.org/en-US/docs/Web/HTML/Attribute
 
 ## Whole-page serialization
 
-When [selector](/docs/sdk/methods/extract/selector) is omitted, `attr` operates on the entire page. This is useful for serializing a full page into a new output format:
+When a top-level rule omits [selector](/docs/sdk/methods/extract/selector) and [selectorAll](/docs/sdk/methods/extract/selectorAll), `attr` operates on the entire page. This is useful for serializing a full page into a new output format:
 
 ```js
 const { content } = await microlink.extract('https://example.com', {
@@ -150,6 +150,25 @@ const { stories } = await microlink.extract('https://news.ycombinator.com', {
 
 console.log(stories[0]) // => { title: '…', url: 'https://…' }
 ```
+
+A nested rule without a `selector` or `selectorAll` reads the element its parent matched. Use it when the values are on that element, such as the address and the text of a link:
+
+```js
+const { links } = await microlink.extract('https://quotes.toscrape.com', {
+  links: {
+    selectorAll: '.tag-item a',
+    attr: {
+      href: { attr: 'href', type: 'url' },
+      text: { attr: 'text' }
+    }
+  }
+})
+
+console.log(links[0])
+// => { href: 'https://quotes.toscrape.com/tag/love/', text: 'love' }
+```
+
+Setting `selector: ':scope'` in a nested rule still works and gives the same result.
 
 Nested rules can nest again, so a parent rule can describe a whole section of a page as one JSON document.
 

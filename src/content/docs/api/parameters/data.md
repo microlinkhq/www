@@ -25,7 +25,7 @@ It enables specific data extraction over the target [url](/docs/api/parameters/u
   }} 
 />
 
-<Figcaption children="A rule targets elements with a CSS selector; without one it reads the whole page, serialized by attr." />
+<Figcaption children="A rule targets elements with a CSS selector; a top-level rule without one reads the whole page, serialized by attr." />
 
 ## Response structure
 
@@ -138,6 +138,35 @@ For complex DOM structures, use [nested rules](/docs/sdk/methods/extract/attr#ne
 />
 
 <Figcaption children="Nested rules let each matched item return a structured object instead of a single value." />
+
+A nested rule without a `selector` or `selectorAll` reads the element its parent matched:
+
+<MultiCodeEditorInteractive
+  mqlCode={{
+    url: 'https://quotes.toscrape.com',
+    data: {
+      links: {
+        selectorAll: '.tag-item a',
+        attr: {
+          href: { attr: 'href', type: 'url' },
+          text: { attr: 'text' }
+        }
+      }
+    },
+    meta: false
+  }}
+/>
+
+`data.links` has one object per link, and this is the first:
+
+```json
+{
+  "href": "https://quotes.toscrape.com/tag/love/",
+  "text": "love"
+}
+```
+
+Setting `selector` to `:scope` in a nested rule still works and gives the same result.
 
 ## Fallback values
 

@@ -1,5 +1,6 @@
 ### December 2026
 
+- **Fixed** [Microlink API](/docs/api/parameters/data#nested-data-extraction): A [nested rule](/docs/sdk/methods/extract/attr#nested-rules) without a `selector` or `selectorAll` reads the element its parent matched instead of returning `null`.
 - **Fixed** [Microlink API](/docs/api/parameters/data#numbers-and-prices): The `number` [type](/docs/sdk/methods/extract/type#numbers-and-prices) reads European prices, so `51,77 €` returns `51.77`.
 - **New** [Microlink MCP](/docs/api/getting-started/mcp): Added a tool for each site, such as Amazon, YouTube, X and GitHub, plus SEO checks and load metrics.
 - **New** [Microlink](/pricing): Visitors in India get a $4 Starter plan with 1,000 requests a month.
