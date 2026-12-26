@@ -1,7 +1,11 @@
 import React from 'react'
 import { describe, expect, test, vi } from 'vitest'
 
+import * as embed from '../../../src/pages/embed'
+import * as integrations from '../../../src/pages/integrations'
+import * as n8n from '../../../src/pages/integrations/n8n'
 import * as pricing from '../../../src/pages/pricing'
+import * as embedUrl from '../../../src/pages/tools/embed-url'
 import * as screenshot from '../../../src/pages/tools/website-screenshot'
 import * as animated from '../../../src/pages/tools/website-screenshot/animated'
 import * as bulk from '../../../src/pages/tools/website-screenshot/bulk'
@@ -28,16 +32,29 @@ vi.mock('components/elements/Meta/Meta', () => ({
   }
 }))
 
-const ENTITIES = { '&#x27;': "'", '&quot;': '"', '&amp;': '&' }
+const ENTITIES = {
+  '&#x27;': "'",
+  '&quot;': '"',
+  '&lt;': '<',
+  '&gt;': '>',
+  '&amp;': '&'
+}
 
-const squash = text =>
-  text
-    .replace(/<[^>]+>/g, '')
-    .replace(/&#x27;|&quot;|&amp;/g, entity => ENTITIES[entity])
-    .replace(/\s+/g, '')
+const squash = text => text.replace(/\s+/g, '')
+
+const textOfMarkup = markup =>
+  squash(
+    markup
+      .replace(/<[^>]+>/g, '')
+      .replace(/&#x27;|&quot;|&lt;|&gt;|&amp;/g, entity => ENTITIES[entity])
+  )
 
 const PAGES = [
+  ['/embed', embed],
+  ['/integrations', integrations],
+  ['/integrations/n8n', n8n],
   ['/pricing', pricing],
+  ['/tools/embed-url', embedUrl],
   ['/tools/website-screenshot', screenshot],
   ['/tools/website-screenshot/animated', animated],
   ['/tools/website-screenshot/bulk', bulk],
@@ -63,11 +80,12 @@ describe.each(PAGES)('%s FAQ', (url, { default: Page, Head }) => {
     renderMarkup(<Head />, { url })
     return [globalThis.__structured]
       .flat()
+      .flatMap(schema => schema['@graph'] ?? schema)
       .find(schema => schema['@type'] === 'FAQPage').mainEntity
   }
 
   test('the schema repeats each whole answer as the page words it', () => {
-    const page = squash(faqOfPage())
+    const page = textOfMarkup(faqOfPage())
     const schema = squash(
       questionsInSchema()
         .map(({ name, acceptedAnswer }) => name + acceptedAnswer.text)
@@ -80,7 +98,7 @@ describe.each(PAGES)('%s FAQ', (url, { default: Page, Head }) => {
 
   test('the schema lists every question but the contact one', () => {
     const shown = headingsOf(faqOfPage())
-      .map(({ text }) => squash(text))
+      .map(({ text }) => textOfMarkup(text))
       .filter(text => text.endsWith('?') && !CONTACT.test(text))
     expect(shown).toHaveLength(questionsInSchema().length)
   })

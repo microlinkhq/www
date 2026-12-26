@@ -25,7 +25,6 @@ import { WEBSITE } from 'helpers/schema-org'
 const REQUEST_SKILL_URL = `${SKILLS_REPO_URL}/issues/new`
 const SKILLS_PAGE_DESCRIPTION =
   'Browse reusable AI agent automation skills with installation commands, usage triggers, and implementation guides.'
-const INSTALL_COMMAND_EXAMPLE = `npx skills add ${SKILLS_REPO_URL} --skill <skill-slug>`
 
 const skillsStructuredData = [
   {
@@ -76,37 +75,6 @@ const skillsStructuredData = [
         position: 2,
         name: 'Skills',
         item: SKILLS_PAGE_URL
-      }
-    ]
-  },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    '@id': `${SKILLS_PAGE_URL}#faq`,
-    mainEntity: [
-      {
-        '@type': 'Question',
-        name: 'What are Microlink skills?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Microlink skills are reusable guides that tell AI agents when and how to run specific workflows.'
-        }
-      },
-      {
-        '@type': 'Question',
-        name: 'How do I install a skill?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: `Run ${INSTALL_COMMAND_EXAMPLE} in your terminal.`
-        }
-      },
-      {
-        '@type': 'Question',
-        name: 'How can I request a new skill?',
-        acceptedAnswer: {
-          '@type': 'Answer',
-          text: 'Open a new issue in the microlinkhq/skills repository and describe the workflow you need.'
-        }
       }
     ]
   }
