@@ -6,7 +6,11 @@ description: 'Define custom data extraction rules using CSS selectors. Extract s
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
 import { Figcaption } from 'components/markdown/Figcaption'
 import { Type } from 'components/markdown/Type'
+import EnumType from 'content/fragments/enum-type.md'
 import NumberType from 'content/fragments/number-type.md'
+import PhoneType from 'content/fragments/phone-type.md'
+import PriceType from 'content/fragments/price-type.md'
+import RangeType from 'content/fragments/range-type.md'
 
 Type: <Type children='<object>'/>
 
@@ -56,7 +60,7 @@ Each data rule accepts the following properties:
 | [selector](/docs/sdk/methods/extract/selector) | `string` | CSS selector to target the element |
 | [selectorAll](/docs/sdk/methods/extract/selectorAll) | `string` | CSS selector to target multiple elements |
 | [attr](/docs/sdk/methods/extract/attr) | `string` | HTML attribute to extract (e.g., `href`, `src`) |
-| [type](/docs/sdk/methods/extract/type) | `string` | Data type for validation (`string`, `number`, `date`, `image`, `url`, etc.) |
+| [type](/docs/sdk/methods/extract/type) | `string` or `array` | Data type for validation (`string`, `number`, `price`, `phone`, `date`, `image`, `url`, etc.). An array adds options, such as `['range', { min: 10 }]` |
 | [evaluate](/docs/sdk/methods/extract/evaluate) | `function` | JavaScript function to transform the extracted value |
 
 A rule with `evaluate` needs an [API key](/docs/api/basics/authentication), and the free one works. Without one, the request fails with [EEVALUATE](/docs/api/basics/error-codes#eevaluate) before anything runs.
@@ -82,6 +86,105 @@ Set `type` to `number` to get a price as a number:
 <Figcaption children="The page shows £51.77, and the rule returns 51.77." />
 
 <NumberType />
+
+## Prices with currency
+
+Set `type` to `price` to get the currency next to the amount:
+
+<MultiCodeEditorInteractive
+  mqlCode={{
+    url: 'https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html',
+    data: {
+      price: {
+        selector: '.product_main .price_color',
+        attr: 'text',
+        type: 'price'
+      }
+    },
+    meta: false
+  }}
+/>
+
+```json
+{
+  "price": {
+    "amount": 51.77,
+    "currency": "GBP",
+    "symbol": "£"
+  }
+}
+```
+
+<PriceType />
+
+## Phone numbers
+
+Set `type` to `phone` to get the phone numbers of a page:
+
+<MultiCodeEditorInteractive
+  mqlCode={{
+    url: 'https://web.mit.edu/contact/',
+    data: {
+      phones: {
+        selector: 'body',
+        type: ['phone', { country: 'US' }]
+      }
+    },
+    meta: false
+  }}
+/>
+
+```json
+{
+  "phones": ["+16172531000"]
+}
+```
+
+<PhoneType />
+
+## Values from a list
+
+Set `type` to `enum` with a list of texts to accept only those:
+
+<MultiCodeEditorInteractive
+  mqlCode={{
+    url: 'https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html',
+    data: {
+      genre: {
+        selector: '.breadcrumb li:nth-child(3)',
+        attr: 'text',
+        type: ['enum', ['Poetry', 'Fiction']]
+      }
+    },
+    meta: false
+  }}
+/>
+
+<Figcaption children="The page shows Poetry, which is on the list, so the rule returns it." />
+
+<EnumType />
+
+## Numbers in a range
+
+Set `type` to `range` with `min`, `max` or both to accept only the numbers between them:
+
+<MultiCodeEditorInteractive
+  mqlCode={{
+    url: 'https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html',
+    data: {
+      price: {
+        selector: '.product_main .price_color',
+        attr: 'text',
+        type: ['range', { min: 10, max: 100 }]
+      }
+    },
+    meta: false
+  }}
+/>
+
+<Figcaption children="The page shows £51.77, and the rule returns 51.77. With a max of 50, it returns null." />
+
+<RangeType />
 
 ## Extracting multiple fields
 
@@ -186,5 +289,34 @@ Define [fallback rules](/docs/sdk/methods/extract#fallback-rules) to ensure data
 />
 
 <Figcaption children="Try multiple selectors in order until one succeeds." />
+
+### Sale price or normal price
+
+When a value does not fit `price`, `enum` or `range`, the rule gives `null`, so in a list of rules the next one gets its turn.
+
+This store shows one price on most products, and the old price next to the new one on a sale. The first rule reads the whole price. On a sale that text is `$12.00 $10.00`, which is not one price, so the second rule reads the sale price:
+
+<MultiCodeEditorInteractive
+  mqlCode={{
+    url: 'https://askomdch.com/product/anchor-bracelet/',
+    data: {
+      price: [
+        { selector: '.summary .price', attr: 'text', type: 'price' },
+        { selector: '.summary .price ins', attr: 'text', type: 'price' }
+      ]
+    },
+    meta: false
+  }}
+/>
+
+```json
+{
+  "price": {
+    "amount": 10,
+    "currency": null,
+    "symbol": "$"
+  }
+}
+```
 
 See [extract](/docs/sdk/methods/extract) in the SDK docs to learn more about defining data extraction rules.

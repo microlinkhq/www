@@ -3,12 +3,12 @@ export const CONTENT = {
   head: {
     title: 'Extract all links and email addresses from a page',
     description:
-      'Get every link on a page as an absolute URL and every email address as a plain string, scoped to navigation, footer or any CSS selector.'
+      'Get every link on a page as an absolute URL, every email address as a plain string and every phone number in international format.'
   },
   hero: {
     title: 'Extract every link and email address from a web page',
     intro:
-      'Extract all links from a website page as absolute URLs, not a mix of relative paths, anchors and javascript: handlers. Lead enrichment, link audits, partner directories, crawl seeds and contact pages all start with the same two lists: links and emails. The [Scraping API](/features/scraping) returns them with one method each, already cleaned.',
+      'Extract all links from a website page as absolute URLs, not a mix of relative paths, anchors and javascript: handlers. Lead enrichment, link audits, partner directories, crawl seeds and contact pages all start with the same lists: links, emails and phone numbers. The [Scraping API](/features/scraping) returns them already cleaned.',
     cta: { label: 'Start with the Scraping API', href: '/features/scraping' }
   },
   problem: {
@@ -49,6 +49,11 @@ export const CONTENT = {
         label: '3 · Link text next to each URL',
         sdk: "const { anchors } = await microlink.extract('https://microlink.io', {\n  anchors: {\n    selectorAll: 'main a',\n    attr: {\n      text: { selector: ':scope', attr: 'text' },\n      href: { selector: ':scope', attr: 'href', type: 'url' }\n    }\n  }\n})",
         note: 'links returns URLs only. A nested [extract](/docs/sdk/methods/extract) rule turns each anchor into { text, href }; the :scope selector points both child rules at the anchor itself. That is what a link audit or a sitemap check usually needs.'
+      },
+      {
+        label: '4 · Phone numbers',
+        sdk: "const { phones } = await microlink.extract('https://web.mit.edu/contact/', {\n  phones: {\n    selector: 'body',\n    type: ['phone', { country: 'US' }]\n  }\n})",
+        note: "phones resolves to ['+16172531000']: tel: links and visible text, in international format and without duplicates. country says how to read the numbers written without a +, and takes one code or up to 5 in order of priority."
       }
     ],
     params: [
@@ -70,7 +75,7 @@ export const CONTENT = {
       {
         name: 'type',
         href: '/docs/sdk/methods/extract/type',
-        note: 'url resolves and validates links, email finds addresses. Keep them when changing the scope.'
+        note: 'url resolves and validates links, email finds addresses and phone finds phone numbers. Keep them when changing the scope.'
       },
       {
         name: 'prerender',
@@ -118,9 +123,9 @@ export const CONTENT = {
         'No. It finds addresses in mailto links and in plain text. Addresses written as name [at] domain, rendered as images or assembled by JavaScript are not detected; handle those with your own logic in a function.'
     },
     {
-      question: 'Can I get the anchor text along with each extracted URL?',
+      question: 'Can I extract phone numbers from a website too?',
       answer:
-        'Yes, with extract. A rule with selectorAll a and an object under attr containing text and href rules, each with selector :scope, returns one { text, href } object per link, with href validated as a URL.'
+        'Yes, with an extract rule of [type phone](/docs/sdk/methods/extract/type#phone-numbers). It reads tel: links and visible text and returns numbers such as +16172531000. Pass the country of the page to find local numbers; without it, only the numbers written with a + are found. A local number without separators, such as 6175425942, is skipped in text, because an order number looks the same.'
     },
     {
       question: 'Does extracting links crawl the whole website?',
@@ -157,6 +162,11 @@ export const CONTENT = {
         title: 'Add link text when you need it',
         description:
           'Use an extract rule with selectorAll on the anchors and nested text and href rules to get one object per link.'
+      },
+      {
+        title: 'Read the phone numbers',
+        description:
+          'Use an extract rule with selector body and type phone, and pass the country of the page to find local numbers.'
       }
     ]
   }

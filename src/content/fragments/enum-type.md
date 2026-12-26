@@ -1,0 +1,1 @@
+`enum` returns the text when it is on the list, and `null` when it is not. Spaces around the text are trimmed, and upper and lower case matter: with `['enum', ['S', 'M']]`, ` M ` returns `M`, and `m` returns `null`.
