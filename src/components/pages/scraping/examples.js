@@ -180,7 +180,7 @@ export const BROWSER_EXAMPLES = [
     id: 'network',
     title: 'Scroll, and keep the data the page loads',
     description:
-      'Often the page gets its data as JSON. Match the address and you get each response, with no selector to maintain. Here the scroll loads a second batch. It needs an API key, and the free one works: sign in before you press\u00a0play.',
+      'Often the page gets its data as JSON. Match the address and you get each response, with no selector to maintain. Here the scroll loads a second batch. Each response is shortened here: you also get its headers and the full body. It needs an API key, and the free one works: sign in before you press\u00a0play.',
     request: {
       url: 'https://quotes.toscrape.com/scroll',
       apiKey: API_KEY_PLACEHOLDER,

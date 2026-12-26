@@ -8,10 +8,6 @@ import MultiCodeEditorInteractive from 'components/patterns/MultiCodeEditor/Mult
 
 const EDITOR_HEIGHT = 200
 
-const FULL_WIDTH_EDITOR = {
-  '& > div, & > div > div:first-child': { width: '100%' }
-}
-
 export const RequestAndResponse = ({
   request,
   response,
@@ -30,7 +26,12 @@ export const RequestAndResponse = ({
       width: '100%'
     })}
   >
-    <Box css={[theme({ minWidth: 0 }), FULL_WIDTH_EDITOR]}>
+    <Box
+      css={theme({
+        minWidth: 0,
+        '& > div, & > div > div:first-child': { width: '100%' }
+      })}
+    >
       <MultiCodeEditorInteractive height={height} mqlCode={request} />
     </Box>
     <CodeEditor autoHeight language='json' title='response.json'>
