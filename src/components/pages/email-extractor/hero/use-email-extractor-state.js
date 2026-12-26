@@ -7,6 +7,7 @@ import {
 } from 'components/hook/use-url-request'
 import { countriesOf, fetchContacts } from 'helpers/email-extractor'
 import { trackEvent } from 'helpers/gtag'
+import { navigateInPlace } from 'helpers/in-place-navigation'
 import { PAGE_INPUT, TEXT_INPUT } from '../shared'
 import { useTextContacts } from './use-text-contacts'
 
@@ -84,6 +85,12 @@ export const useEmailExtractorState = () => {
       replace: true
     })
 
+  const syncCountries = nextCountries => {
+    const nextQuery = toInputQuery(input, page.currentUrl, nextCountries)
+    setQuery(nextQuery, { replace: true, navigate: false })
+    navigateInPlace(nextQuery)
+  }
+
   const submitUrl = value => {
     trackEvent(FETCH_EVENT)
     if (isCurrent(value, countries) && !page.error) {
@@ -142,7 +149,7 @@ export const useEmailExtractorState = () => {
     },
     handleCountries: nextCountries => {
       setCountries(nextCountries)
-      syncQuery(input, nextCountries)
+      syncCountries(nextCountries)
       readAgain(nextCountries)
     }
   }
