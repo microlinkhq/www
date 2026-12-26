@@ -42,7 +42,11 @@ const plain = text => textOf(text.replaceAll('\u00a0', ' ')).trim()
 const textOfPage = html =>
   plain(html.replaceAll('&#x27;', "'").replaceAll('&amp;', '&'))
 
-describe.each(FEATURES.map(({ slug }) => slug))('/features/%s', slug => {
+const FEATURE_SLUGS = FEATURES.filter(({ href }) => !href).map(
+  ({ slug }) => slug
+)
+
+describe.each(FEATURE_SLUGS)('/features/%s', slug => {
   test('shows every section its content defines', async () => {
     const content = await loadContent(slug)
     const html = await renderPage(slug)

@@ -4,6 +4,7 @@ const path = require('path')
 const { readFile } = require('fs/promises')
 const jsonFuture = require('json-future')
 
+const { redirects } = require('../../../vercel.json')
 const { SITE_ORIGIN, pageExists } = require('../page-exists')
 
 const MANIFEST_URL =
@@ -11,6 +12,12 @@ const MANIFEST_URL =
 const MANIFEST_VERSION = 1
 const DIST = path.resolve(__dirname, '../../../data/integrations.json')
 const CLIENT_FIELDS = ['id', 'label', 'path', 'copy']
+
+const MOVED_PAGES = new Map(
+  redirects
+    .filter(({ permanent }) => permanent)
+    .map(({ source, destination }) => [source, destination])
+)
 
 const isText = value => typeof value === 'string' && value.trim().length > 0
 
@@ -77,6 +84,14 @@ const fetchManifest = async () => {
   return validateManifest(await response.json())
 }
 
+const followMovedPages = manifest => ({
+  ...manifest,
+  useCases: manifest.useCases.map(useCase => ({
+    ...useCase,
+    href: MOVED_PAGES.get(useCase.href) ?? useCase.href
+  }))
+})
+
 const requirePages = manifest => {
   manifest.useCases.forEach(({ href }, index) => {
     if (!pageExists(href)) fail(`useCases[${index}].href ${href} has no page`)
@@ -95,7 +110,8 @@ const isCurrent = async dist => {
 
 module.exports = async ({ dist = DIST } = {}) => {
   if (await isCurrent(dist)) return
-  return jsonFuture.saveAsync(dist, requirePages(await fetchManifest()))
+  const manifest = followMovedPages(await fetchManifest())
+  return jsonFuture.saveAsync(dist, requirePages(manifest))
 }
 
 module.exports.dist = DIST

@@ -1,0 +1,226 @@
+const API_KEY_PLACEHOLDER = 'YOUR_API_TOKEN'
+
+const BOOK_PAGE =
+  'https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html'
+
+const QUOTES = {
+  selectorAll: '.quote',
+  attr: {
+    author: { selector: '.author', attr: 'text' },
+    text: { selector: '.text', attr: 'text' }
+  }
+}
+
+export const LIST_EXAMPLE = {
+  id: 'list',
+  request: {
+    url: 'https://books.toscrape.com',
+    data: {
+      books: {
+        selectorAll: '.product_pod',
+        attr: {
+          title: { selector: 'h3 a', attr: 'title' },
+          price: { selector: '.price_color', attr: 'text', type: 'price' },
+          url: { selector: 'h3 a', attr: 'href', type: 'url' }
+        }
+      }
+    },
+    meta: false
+  },
+  response: {
+    books: [
+      {
+        title: 'A Light in the Attic',
+        price: { amount: 51.77, currency: 'GBP', symbol: '£' },
+        url: BOOK_PAGE
+      },
+      '… 19 more'
+    ]
+  }
+}
+
+export const RULE_EXAMPLES = [
+  {
+    id: 'fields',
+    title: 'One rule per field',
+    description:
+      'Name the field, point at it with a CSS selector, and say what to read. An image comes back with its size and dimensions.',
+    request: {
+      url: BOOK_PAGE,
+      data: {
+        title: { selector: 'h1', attr: 'text' },
+        image: { selector: '#product_gallery img', attr: 'src', type: 'image' }
+      },
+      meta: false
+    },
+    response: {
+      title: 'A Light in the Attic',
+      image: {
+        url: 'https://books.toscrape.com/media/cache/fe/72/fe72f0532301ec28892ae79a629a293c.jpg',
+        type: 'jpg',
+        size: 31047,
+        height: 395,
+        width: 318,
+        size_pretty: '31 kB'
+      }
+    }
+  },
+  {
+    id: 'fallback',
+    title: 'Fallbacks, tried in order',
+    description:
+      'Not every product has the same markup. Give a field several rules, and the first one that finds a value wins.',
+    request: {
+      url: 'https://askomdch.com/product/anchor-bracelet/',
+      data: {
+        price: [
+          { selector: '.sale-badge', attr: 'text', type: 'price' },
+          { selector: '.summary .price ins', attr: 'text', type: 'price' }
+        ]
+      },
+      meta: false
+    },
+    response: { price: { amount: 10, currency: null, symbol: '$' } }
+  }
+]
+
+export const TYPE_EXAMPLES = [
+  {
+    id: 'types',
+    title: 'Prices, numbers and checked values',
+    description:
+      'A value that fails its check comes back as null, so bad data never looks like good data.',
+    request: {
+      url: BOOK_PAGE,
+      data: {
+        price: {
+          selector: '.product_main .price_color',
+          attr: 'text',
+          type: 'price'
+        },
+        reviews: {
+          selector: '.table tr:last-child td',
+          attr: 'text',
+          type: 'number'
+        },
+        genre: {
+          selector: '.breadcrumb li:nth-child(3)',
+          attr: 'text',
+          type: ['enum', ['Poetry', 'Fiction']]
+        },
+        stock: {
+          selector: '.product_main .instock',
+          attr: 'text',
+          type: ['range', { min: 0, max: 500 }]
+        },
+        upc: {
+          selector: '.table tr:first-child td',
+          attr: 'text',
+          type: ['pattern', '^[a-z0-9]{16}$']
+        }
+      },
+      meta: false
+    },
+    response: {
+      price: { amount: 51.77, currency: 'GBP', symbol: '£' },
+      reviews: 0,
+      genre: 'Poetry',
+      stock: 22,
+      upc: 'a897fe39b1053632'
+    }
+  },
+  {
+    id: 'contacts',
+    title: 'Emails and phone numbers',
+    description:
+      'One rule reads the whole page. The number is written there without a country code, so the rule says which country to try.',
+    request: {
+      url: 'https://web.mit.edu/contact/',
+      data: {
+        emails: { selector: 'body', type: 'email' },
+        phones: { selector: 'body', type: ['phone', { country: 'US' }] }
+      },
+      meta: false
+    },
+    response: {
+      emails: ['admissions@mit.edu', 'gradadmissions@mit.edu', '… 2 more'],
+      phones: ['+16172531000']
+    }
+  }
+]
+
+export const BROWSER_EXAMPLES = [
+  {
+    id: 'click',
+    title: 'JavaScript pages, and a click first',
+    description:
+      'This page builds its list with JavaScript. The request clicks Next, waits, and reads the second page.',
+    request: {
+      url: 'https://quotes.toscrape.com/js/',
+      click: 'li.next a',
+      waitForTimeout: '2s',
+      data: { quotes: QUOTES },
+      meta: false
+    },
+    response: {
+      quotes: [
+        {
+          author: 'Marilyn Monroe',
+          text: '“This life is what you make it. No matter what, …'
+        },
+        {
+          author: 'J.K. Rowling',
+          text: '“It takes a great deal of bravery to stand up to our enemies, …'
+        },
+        '… 8 more'
+      ]
+    }
+  },
+  {
+    id: 'network',
+    title: 'Scroll, and keep the data the page loads',
+    description:
+      'Often the page gets its data as JSON. Match the address and you get each response, with no selector to maintain. Here the scroll loads a second batch.',
+    request: {
+      url: 'https://quotes.toscrape.com/scroll',
+      apiKey: API_KEY_PLACEHOLDER,
+      network: 'https://quotes.toscrape.com/api/*',
+      scroll: '.footer',
+      meta: false
+    },
+    response: {
+      network: [
+        {
+          url: 'https://quotes.toscrape.com/api/quotes?page=1',
+          status: 200,
+          body: { has_next: true, page: 1 }
+        },
+        {
+          url: 'https://quotes.toscrape.com/api/quotes?page=2',
+          status: 200,
+          body: { has_next: true, page: 2 }
+        }
+      ]
+    }
+  },
+  {
+    id: 'bot-protection',
+    title: 'Pages behind bot protection',
+    description:
+      'A test page that shows a Cloudflare check to every visitor. With an API key, the request is tried again through a proxy, with nothing to set.',
+    request: {
+      url: 'https://www.scrapingcourse.com/cloudflare-challenge',
+      apiKey: API_KEY_PLACEHOLDER,
+      data: { title: { selector: 'h2', attr: 'text' } },
+      meta: false
+    },
+    response: { title: 'You bypassed the Cloudflare challenge! :D' }
+  }
+]
+
+export const LIVE_EXAMPLES = [
+  LIST_EXAMPLE,
+  ...RULE_EXAMPLES,
+  ...TYPE_EXAMPLES,
+  ...BROWSER_EXAMPLES
+]

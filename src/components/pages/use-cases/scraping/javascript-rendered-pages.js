@@ -12,8 +12,8 @@ export const CONTENT = {
   hero: {
     title: 'Scrape a JavaScript-rendered page once the app has loaded',
     intro:
-      'Scrape a JavaScript-rendered page by reading the DOM the browser builds, not the HTML the server sends. Single-page apps, dashboards, store fronts and job boards built with React, Vue or Angular ship an empty root element and fill it in later. The [Scraping API](/features/scraping) renders the page in a real browser, waits for your element and then runs your rules.',
-    cta: { label: 'Start with the Scraping API', href: '/features/scraping' }
+      'Scrape a JavaScript-rendered page by reading the DOM the browser builds, not the HTML the server sends. Single-page apps, dashboards, store fronts and job boards built with React, Vue or Angular ship an empty root element and fill it in later. The [Scraping API](/scraping) renders the page in a real browser, waits for your element and then runs your rules.',
+    cta: { label: 'Start with the Scraping API', href: '/scraping' }
   },
   problem: {
     eyebrow: 'The problem',
@@ -158,7 +158,7 @@ export const CONTENT = {
     headlinePrefix: 'Ready to scrape',
     headlineAccent: 'JavaScript apps',
     body: 'A real browser, the right wait and your rules in one request. Start on the free API key and scrape your first single-page app today.',
-    href: '/features/scraping',
+    href: '/scraping',
     label: 'Scrape a JavaScript page'
   },
   howTo: {

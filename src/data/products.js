@@ -84,7 +84,7 @@ export const PRODUCTS = {
   extract: {
     label: 'Data extraction',
     icon: BracesIcon,
-    href: '/docs/api/parameters/data',
+    href: '/scraping',
     description: 'Any page as structured JSON from CSS selectors'
   },
   sitemap: {

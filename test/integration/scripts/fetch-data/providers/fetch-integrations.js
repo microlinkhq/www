@@ -67,6 +67,15 @@ describe('integrations manifest cache', () => {
     expect(await readCache(dist)).toEqual(fixture)
   })
 
+  test('links a use case to the new address of a page that moved', async () => {
+    const manifest = clone()
+    manifest.useCases[5].href = '/features/scraping'
+    publish(manifest)
+    const dist = await cachedAt(undefined)
+    await fetchIntegrations({ dist })
+    expect((await readCache(dist)).useCases[5].href).toBe('/scraping')
+  })
+
   test('refuses a published use case whose page this site does not have, and keeps the cache', async () => {
     publish(withMissingPage())
     const stale = JSON.stringify(withoutUseCases())

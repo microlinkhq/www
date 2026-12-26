@@ -214,7 +214,7 @@ export const COMPARISON = {
     },
     {
       feature: 'Structured extraction',
-      href: '/features/scraping',
+      href: '/scraping',
       microlink: 'Typed JSON fields',
       jina: 'Selector for the content',
       note: 'Microlink takes declarative CSS and regex rules and returns typed fields. Reader uses X-Target-Selector to narrow the page before converting it.'
