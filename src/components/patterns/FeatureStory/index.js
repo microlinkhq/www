@@ -1,4 +1,4 @@
-export { ACCENT, FEATURES } from './features'
+export { ACCENT, FEATURES, featurePath } from './features'
 export { Eyebrow } from './primitives'
 export {
   ExamplesSection,

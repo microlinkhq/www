@@ -53,10 +53,6 @@ const LEADS = [
     "When a site blocks a page's HTML, Microlink can retry the request through proxy tiers up to residential IPs. Any API key works, the free one included. No proxy list to manage."
   ],
   [
-    'src/components/pages/scraping/shared.js',
-    'Turn any URL into structured JSON for your app or AI agent. Point CSS selectors at the fields you need. Microlink fetches the page, runs a browser when the content is client-rendered, and returns typed data.'
-  ],
-  [
     'src/components/pages/ttl/shared.js',
     'Serve repeat requests from cache, free and instant. Set ttl with a humanized duration such as 1d on any request, and staleTtl keeps responses fast while a fresh copy is fetched.'
   ]

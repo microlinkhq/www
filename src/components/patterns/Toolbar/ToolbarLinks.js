@@ -13,6 +13,7 @@ import {
   Layers,
   ChartNoAxesColumn,
   Box as BoxIcon,
+  Braces,
   Code,
   Image,
   Images,
@@ -225,6 +226,12 @@ export const NAVIGATION_SECTIONS = [
       {
         label: 'Extract',
         items: [
+          createNavigationItem({
+            label: 'Web Scraping',
+            href: '/scraping',
+            description: 'Any page as structured JSON',
+            icon: Braces
+          }),
           createNavigationItem({
             label: 'Markdown',
             href: '/markdown',

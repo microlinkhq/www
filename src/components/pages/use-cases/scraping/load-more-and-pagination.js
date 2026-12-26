@@ -15,8 +15,8 @@ export const CONTENT = {
   hero: {
     title: 'Scrape paginated results and the items behind a Load more button',
     intro:
-      'Scrape a Load more button or a paginated website when you need every item, not the first twenty. Catalogs, job boards, review pages, directories and search results all split their lists across pages or hide them behind a button. The [Scraping API](/features/scraping) covers both: one request per page for numbered pagination, and a short function for lists that grow on click.',
-    cta: { label: 'Start with the Scraping API', href: '/features/scraping' }
+      'Scrape a Load more button or a paginated website when you need every item, not the first twenty. Catalogs, job boards, review pages, directories and search results all split their lists across pages or hide them behind a button. The [Scraping API](/scraping) covers both: one request per page for numbered pagination, and a short function for lists that grow on click.',
+    cta: { label: 'Start with the Scraping API', href: '/scraping' }
   },
   problem: {
     eyebrow: 'The problem',
@@ -163,7 +163,7 @@ const quotes = results.flatMap(result => result.quotes)`,
     headlinePrefix: 'Ready to scrape',
     headlineAccent: 'every page of the list',
     body: 'Parallel requests for numbered pages, a function for Load more. Start on the free API key and get past page one today.',
-    href: '/features/scraping',
+    href: '/scraping',
     label: 'Scrape a paginated list'
   },
   howTo: {

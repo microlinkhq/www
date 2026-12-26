@@ -155,8 +155,8 @@ export const FAQ_ITEMS = [
           structured data, and run custom JavaScript in a browser sandbox.
         </div>
         <div>
-          All twenty-two product tools are available through natural language:
-          no code, no API calls, no configuration beyond the initial setup.
+          All twenty-two tools are available through natural language: no code,
+          no API calls, no configuration beyond the initial setup.
         </div>
       </>
     )

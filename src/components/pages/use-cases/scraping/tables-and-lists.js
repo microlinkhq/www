@@ -8,8 +8,8 @@ export const CONTENT = {
   hero: {
     title: 'Scrape an HTML table to JSON, one object per row',
     intro:
-      'Scrape an HTML table to JSON with rows as objects and columns as named keys, not a flat list of cell strings. Rankings, pricing tables, sports results, directories and search result pages all repeat the same block over and over. With the [Scraping API](/features/scraping) you describe one row once and get the whole table back as an array.',
-    cta: { label: 'Start with the Scraping API', href: '/features/scraping' }
+      'Scrape an HTML table to JSON with rows as objects and columns as named keys, not a flat list of cell strings. Rankings, pricing tables, sports results, directories and search result pages all repeat the same block over and over. With the [Scraping API](/scraping) you describe one row once and get the whole table back as an array.',
+    cta: { label: 'Start with the Scraping API', href: '/scraping' }
   },
   problem: {
     eyebrow: 'The problem',
@@ -153,7 +153,7 @@ export const CONTENT = {
     headlinePrefix: 'Ready to turn tables into',
     headlineAccent: 'JSON arrays',
     body: 'Describe one row, get every row. Start on the free API key and scrape your first table today.',
-    href: '/features/scraping',
+    href: '/scraping',
     label: 'Scrape a table'
   },
   howTo: {

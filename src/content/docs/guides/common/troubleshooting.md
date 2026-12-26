@@ -64,7 +64,7 @@ These errors point directly to setup issues and apply to all workflows:
 | `ERATE` | Rate limit reached | Wait for reset or upgrade |
 | `ECONCURRENCY` | Too many requests in flight | Wait a second and retry |
 | `EINVALURL` | URL format is invalid | Check protocol and hostname |
-| `EFORBIDDENURL` | URL resolves to a forbidden IP | Use a public URL |
+| `EFORBIDDENURL` | `url` or `proxy.url` resolves to a forbidden IP | Use a publicly reachable host |
 | `EMAXREDIRECTS` | More than 10 redirects | Provide the final destination URL |
 
 See the full <Link href='/docs/api/basics/error-codes' children='error codes reference' /> for every error.

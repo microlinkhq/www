@@ -9,8 +9,8 @@ export const CONTENT = {
   hero: {
     title: 'Fetch a JSON endpoint and cache the response for every repeat call',
     intro:
-      'Fetch JSON from a URL through an API and get the body parsed, the shape untouched and repeat calls answered from cache. Public datasets, third-party APIs with tight rate limits, config files and the JSON endpoints behind a single-page app all fit the pattern. The [Scraping API](/features/scraping) reads them with one rule and caches the result.',
-    cta: { label: 'Start with the Scraping API', href: '/features/scraping' }
+      'Fetch JSON from a URL through an API and get the body parsed, the shape untouched and repeat calls answered from cache. Public datasets, third-party APIs with tight rate limits, config files and the JSON endpoints behind a single-page app all fit the pattern. The [Scraping API](/scraping) reads them with one rule and caches the result.',
+    cta: { label: 'Start with the Scraping API', href: '/scraping' }
   },
   problem: {
     eyebrow: 'The problem',
@@ -151,7 +151,7 @@ export const CONTENT = {
     headlinePrefix: 'Ready to cache',
     headlineAccent: 'any JSON endpoint',
     body: 'Parsed JSON with its shape intact and a cache you set per request. Start on the free API key, ttl and staleTtl included.',
-    href: '/features/scraping',
+    href: '/scraping',
     label: 'Fetch a JSON endpoint'
   },
   howTo: {

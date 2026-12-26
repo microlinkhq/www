@@ -14,7 +14,7 @@ export const uniqueMatches = (content, ...patterns) => {
 export const mcpToolNames = source =>
   uniqueMatches(source, TOOL_DEFINITION, README_ACTION_ROW)
 
-const PACKAGE_URL = 'https://registry.npmjs.org/@microlink/mcp/latest'
+const PACKAGE_URL = 'https://registry.npmjs.org/@microlink/mcp'
 const REQUEST_TIMEOUT = 15_000
 
 export const PUBLISHED_TOOLS_TIMEOUT = REQUEST_TIMEOUT * 2 + 1_000
@@ -27,8 +27,8 @@ const request = async url => {
   return response
 }
 
-export const fetchPublishedTools = async () => {
-  const { dist } = await (await request(PACKAGE_URL)).json()
+export const fetchPublishedTools = async (version = 'latest') => {
+  const { dist } = await (await request(`${PACKAGE_URL}/${version}`)).json()
   const tarball = await (await request(dist.tarball)).arrayBuffer()
   return mcpToolNames(gunzipSync(Buffer.from(tarball)).toString())
 }

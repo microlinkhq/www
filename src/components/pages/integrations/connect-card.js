@@ -15,7 +15,7 @@ const ICON_SIZE = 16
 
 const FACTS = [
   'Sign in once, no API key to paste',
-  'Twenty-two product tools over one server URL',
+  'Twenty-two tools over one server URL',
   `Free account with ${FREE_PLAN_REQUESTS_PER_DAY} requests a day, no credit card`
 ]
 

@@ -15,7 +15,7 @@ export const INDUSTRIES = [
     h1: 'Web data for e-commerce teams',
     intro:
       'Track what a product costs, where, and whether it is in stock: the three questions behind price monitoring, assortment tracking and marketplace research. Microlink answers them with [extraction rules](/docs/guides/data-extraction) on product pages, the [Search API](/search) on Google Shopping and a [country-pinned proxy](/features/proxy) for localized prices, all behind one API key.',
-    productHref: '/features/scraping',
+    productHref: '/scraping',
     productLabel: 'Start with the Scraping API',
     pipeline: {
       title: 'From a product URL to a price history',
@@ -84,7 +84,7 @@ export const INDUSTRIES = [
       headlinePrefix: 'Ready to track',
       headlineAccent: 'prices from any store',
       body: 'Start on the free API key with extraction rules, proxies included, and pick a paid plan when you need volume.',
-      href: '/features/scraping',
+      href: '/scraping',
       label: 'Start with the Scraping API'
     }
   },

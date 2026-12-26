@@ -25,4 +25,6 @@ https://username:password@hostname:port
 
 A bare `proxy` string is treated as `proxy.url`. `url` and [location](/docs/api/parameters/proxy/location) are exclusive.
 
+The proxy must be publicly reachable. A host that is a private or localhost address, or resolves to one, is rejected with [EFORBIDDENURL](/docs/api/basics/error-codes#eforbiddenurl).
+
 An unparseable URL is rejected with [EINVALPROXY](/docs/api/basics/error-codes#einvalproxy).

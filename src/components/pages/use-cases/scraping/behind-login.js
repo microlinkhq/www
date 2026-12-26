@@ -9,8 +9,8 @@ export const CONTENT = {
     title:
       'Scrape data from pages behind a login without scripting the sign-in',
     intro:
-      'Scrape a website behind a login by sending the session the site already trusts. Account balances, order histories, analytics dashboards, supplier portals and internal tools all sit behind authentication. The [Scraping API](/features/scraping) forwards your cookie or token as a real request header, so the rules run on the page your user sees.',
-    cta: { label: 'Start with the Scraping API', href: '/features/scraping' }
+      'Scrape a website behind a login by sending the session the site already trusts. Account balances, order histories, analytics dashboards, supplier portals and internal tools all sit behind authentication. The [Scraping API](/scraping) forwards your cookie or token as a real request header, so the rules run on the page your user sees.',
+    cta: { label: 'Start with the Scraping API', href: '/scraping' }
   },
   problem: {
     eyebrow: 'The problem',
@@ -153,7 +153,7 @@ export const CONTENT = {
     headlinePrefix: 'Ready to scrape',
     headlineAccent: 'authenticated pages',
     body: 'Forward the session, keep the password out of the scraper. Get your free API key and extract data from the pages only your users can see.',
-    href: '/features/scraping',
+    href: '/scraping',
     label: 'Scrape behind a login'
   },
   howTo: {

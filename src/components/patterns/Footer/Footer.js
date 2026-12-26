@@ -22,7 +22,7 @@ import { useSignupForm } from 'components/hook/use-signup-form'
 import { ChevronDown } from 'lucide-react'
 import styled from 'styled-components'
 
-import { FEATURES } from 'components/patterns/FeatureStory'
+import { FEATURES, featurePath } from 'components/patterns/FeatureStory'
 
 const FOOTER_COLUMNS = [
   {
@@ -32,6 +32,7 @@ const FOOTER_COLUMNS = [
       { label: 'Screenshot', href: '/screenshot' },
       { label: 'Link Preview', href: '/link-preview' },
       { label: 'Markdown', href: '/markdown' },
+      { label: 'Web Scraping', href: '/scraping' },
       { label: 'Metadata', href: '/metadata' },
       { label: 'Embed', href: '/embed' },
       { label: 'Search', href: '/search' },
@@ -71,9 +72,9 @@ const FOOTER_COLUMNS = [
         // Feature landings, generated from the shared registry so a new
         // /features/<slug> page is linked site-wide automatically.
         title: 'Features',
-        links: FEATURES.map(({ footerLabel, slug }) => ({
-          label: footerLabel,
-          href: `/features/${slug}`
+        links: FEATURES.filter(({ href }) => !href).map(feature => ({
+          label: feature.footerLabel,
+          href: featurePath(feature)
         }))
       }
     ]

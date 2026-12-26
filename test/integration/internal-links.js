@@ -25,7 +25,7 @@ const MARKDOWN_LINK = new RegExp(
   'gm'
 )
 const JSX_LINK = new RegExp(
-  String.raw`\b(?:href(?:=|: )|docsHref: |DOCS_HREF = )'${SITE_ORIGIN}(\/(?!\/)[^']*)'|\[[^\]\n]*\]\(${SITE_ORIGIN}(\/(?!\/)[^)\s]*)\)`,
+  String.raw`\b(?:href(?:=|: )|docsHref: |productHref: |DOCS_HREF = )'${SITE_ORIGIN}(\/(?!\/)[^']*)'|\[[^\]\n]*\]\(${SITE_ORIGIN}(\/(?!\/)[^)\s]*)\)`,
   'g'
 )
 const PATH_SUFFIX = /[?#].*$/
