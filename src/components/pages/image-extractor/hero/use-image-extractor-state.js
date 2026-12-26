@@ -31,6 +31,7 @@ export const useImageExtractorState = () => {
     inputUrl,
     setInputUrl,
     inputError,
+    setInputError,
     currentUrl,
     result,
     error,
@@ -67,7 +68,11 @@ export const useImageExtractorState = () => {
 
   const submitUrl = value => {
     trackEvent(FETCH_EVENT)
-    if (isCurrent(value) && !error) return
+    if (isCurrent(value) && !error) {
+      setInputUrl(value)
+      setInputError('')
+      return
+    }
     run(value)
   }
 

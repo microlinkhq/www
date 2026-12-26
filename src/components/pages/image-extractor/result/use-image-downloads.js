@@ -57,7 +57,9 @@ export const useImageDownloads = archive => {
     }
     if (signal.aborted) return
 
-    const notSaved = [...blocked, ...unavailable].map(({ url }) => url)
+    const notSaved = [...blocked, ...unavailable]
+      .filter(({ inline }) => !inline)
+      .map(({ url }) => url)
     setOpenOnly(current => new Set([...current, ...notSaved]))
     setLastOpenOnly(images.length === 1 ? notSaved[0] : null)
     setState({ ...IDLE, ...outcome })

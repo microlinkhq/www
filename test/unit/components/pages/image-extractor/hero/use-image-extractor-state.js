@@ -56,6 +56,16 @@ test('an example already on screen does not spend another request', async () => 
   expect(globalThis.__fetchImages).toHaveBeenCalledTimes(1)
 })
 
+test('an example already on screen replaces a rejected input', async () => {
+  await run(() => view.handleExample(EXAMPLE))
+  await run(() => view.handleChange({ target: { value: 'nope' } }))
+  await run(() => view.handleSubmit({ preventDefault () {} }))
+  expect(view.inputError).toBeTruthy()
+  await run(() => view.handleExample(EXAMPLE))
+  expect(view.inputError).toBe('')
+  expect(view.inputUrl).toBe(EXAMPLE)
+})
+
 test('clicking an example twice while it loads sends one request', async () => {
   globalThis.__fetchImages.mockReturnValue(new Promise(() => {}))
   await run(() => {

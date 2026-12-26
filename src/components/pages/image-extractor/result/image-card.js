@@ -105,6 +105,12 @@ const ACTION_STYLE = {
 const DownloadAction = styled('button')`
   ${theme(ACTION_STYLE)}
   ${cardAction}
+
+  &[aria-disabled='true'] {
+    ${theme({ color: 'black60' })}
+    cursor: not-allowed;
+    text-decoration: none;
+  }
 `
 
 const OpenAction = styled('a')`

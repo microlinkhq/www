@@ -159,7 +159,7 @@ export const readImages = async (images, read, { concurrency, signal }) => {
       try {
         blobs.set(image, await read(image))
       } catch (error) {
-        if (error?.isUnavailable) unavailable.add(image)
+        if (error?.isUnavailable || image.inline) unavailable.add(image)
         if (isQuotaRefusal(error)) {
           quotaError = normalizeApiError.fromMql(error)
         }

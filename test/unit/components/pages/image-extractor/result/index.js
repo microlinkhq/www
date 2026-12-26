@@ -41,7 +41,9 @@ const IMAGES = [image('a'), image('b'), image('c')]
 const refuse =
   (...names) =>
     url => {
-      if (names.some(name => url.endsWith(`/${name}.png`))) { throw new Error('CORS') }
+      if (names.some(name => url.endsWith(`/${name}.png`))) {
+        throw new Error('CORS')
+      }
       return 'blob'
     }
 
@@ -211,6 +213,17 @@ describe('ImagesResult', () => {
     await mount()
     await click('Download 3')
     expect(text()).toContain('1 image couldn’t be downloaded.')
+    expect(button('Use ')).toBeUndefined()
+  })
+
+  test('a broken embedded image gets no dead link and no API offer', async () => {
+    state.direct = () => {
+      throw new TypeError('Failed to fetch')
+    }
+    await mount([image('b', { url: 'data:image/png;base64,@', inline: true })])
+    await click('Download b.png')
+    expect(text()).toContain('1 image couldn’t be downloaded.')
+    expect(button('Download b.png')).toBeTruthy()
     expect(button('Use ')).toBeUndefined()
   })
 
