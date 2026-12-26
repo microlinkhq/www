@@ -197,6 +197,7 @@ export const BROWSER_EXAMPLES = [
       url: 'https://quotes.toscrape.com/scroll',
       apiKey: API_KEY_PLACEHOLDER,
       network: 'https://quotes.toscrape.com/api/*',
+      waitForSelector: '.quote',
       scroll: '.footer',
       meta: false
     },

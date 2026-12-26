@@ -88,7 +88,7 @@ export const SCRAPING = [
     related: [
       'scraping/website-to-json',
       'scraping/load-more-and-pagination',
-      'scraping/run-puppeteer-without-chrome',
+      'scraping/page-api-data',
       'website-metadata/javascript-rendered-pages',
       'website-to-markdown/javascript-rendered-pages',
       'website-screenshot/dynamic-content'
@@ -157,10 +157,33 @@ export const SCRAPING = [
     related: [
       'scraping/website-to-json',
       'scraping/behind-login',
-      'scraping/npm-packages-remotely',
+      'scraping/page-api-data',
       'scraping/tables-and-lists',
       'website-to-markdown/bulk-conversion',
       'website-metadata/high-volume-link-previews'
+    ]
+  },
+  {
+    slug: 'scraping/page-api-data',
+    vertical,
+    category,
+    name: 'Data from a page’s own API',
+    cta: 'Read a page’s own API',
+    blurb:
+      'Match the calls a page makes in the background and get their answers as JSON, with no selectors to maintain.',
+    keywords: [
+      'how to find api of a website',
+      'scrape hidden api',
+      'intercept xhr requests',
+      'scrape infinite scroll'
+    ],
+    related: [
+      'scraping/json-endpoints',
+      'scraping/javascript-rendered-pages',
+      'scraping/load-more-and-pagination',
+      'scraping/website-to-json',
+      'scraping/behind-login',
+      'website-metadata/custom-fields'
     ]
   },
   {
@@ -181,7 +204,7 @@ export const SCRAPING = [
       'scraping/tables-and-lists',
       'scraping/run-puppeteer-without-chrome',
       'scraping/javascript-rendered-pages',
-      'scraping/website-to-json',
+      'scraping/page-api-data',
       'website-to-markdown/bulk-conversion',
       'website-to-pdf/batch-generation'
     ]
