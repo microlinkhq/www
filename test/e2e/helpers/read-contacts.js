@@ -37,6 +37,7 @@ describe.skipIf(!apiKey)('the API reads the same contacts as the page', () => {
     const response = await createClient().request(url, {
       apiKey,
       data: RULES,
+      force: true,
       meta: false,
       prerender: true
     })
