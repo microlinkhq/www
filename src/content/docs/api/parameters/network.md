@@ -147,15 +147,18 @@ Set [meta](/docs/api/parameters/meta) to <Type children='false'/> when you only 
 
 ## Pages behind a login
 
-To send a cookie, use the [headers](/docs/api/parameters/headers) parameter in the query:
+To send a cookie, use the `x-api-header-cookie` request header with a [cacheKey](/docs/api/parameters/cacheKey):
 
 ```bash
 curl -G https://pro.microlink.io \
   -H 'x-api-key: YOUR_API_TOKEN' \
+  -H 'x-api-header-cookie: session=YOUR_SESSION_COOKIE' \
   -d url=https://quotes.toscrape.com/scroll \
   -d 'network=https://quotes.toscrape.com/api/*' \
   -d meta=false \
-  --data-urlencode 'headers.cookie=session=YOUR_SESSION_COOKIE'
+  -d cacheKey=YOUR_RANDOM_VALUE
 ```
 
-A response fetched this way belongs to that session, so it is not cached. The cookie is part of the request URL: send the request from your server, and keep that URL out of logs and public pages.
+The header keeps the cookie out of the request URL. The `cacheKey` is required: the response is cached by URL, and the cookie is not part of it. Use a different value for each user, hard to guess, as the [private pages guide](/docs/guides/common/private-pages#give-each-user-a-separate-cache-entry) explains.
+
+Send the request from your server, never from the browser.
