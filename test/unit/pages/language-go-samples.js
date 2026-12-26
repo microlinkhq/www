@@ -40,6 +40,25 @@ const GUARDED_READ = new RegExp(
   'g'
 )
 
+const PROGRAMS = SAMPLES.filter(({ source }) => /^package main$/m.test(source))
+
+const SELECTOR_SCOPED_SAMPLES = SAMPLES_READING_THE_API.filter(({ source }) =>
+  /\.selector"/.test(source)
+)
+const GUARDED_EMPTY_FIELD = new RegExp(
+  String.raw`if payload\.Data\.\w+ == "" ${EXITING_BLOCK}`
+)
+
+const FILE_WRITE = /os\.WriteFile\(/g
+const CHECKED_FILE_WRITE = /(?:return |if err := )os\.WriteFile\(/g
+
+const SAMPLES_SAVING_A_DOWNLOAD = SAMPLES.filter(({ source }) =>
+  source.includes('io.Copy(')
+)
+const GUARDED_DOWNLOAD = new RegExp(
+  String.raw`if (\w+)\.StatusCode != http\.StatusOK ${EXITING_BLOCK}[\s\S]*?io\.Copy\(\w+, \1\.Body\)`
+)
+
 const opensAnUnclosedString = source =>
   source.replace(RAW_STRING, '').replace(CLOSED_STRING, '').includes('"')
 
@@ -48,6 +67,30 @@ describe('Go samples', () => {
     expect(Object.keys(CONFIGS)).toHaveLength(5)
     expect(new Set(SAMPLES.map(({ name }) => name.split(' ')[0])).size).toBe(5)
   })
+
+  test.each(PROGRAMS)('$name declares the main it runs', ({ source }) => {
+    expect(source).toMatch(/^func main\(\) \{$/m)
+  })
+
+  test.each(SELECTOR_SCOPED_SAMPLES)(
+    '$name stops when its selector matches nothing',
+    ({ source }) => {
+      expect(source).toMatch(GUARDED_EMPTY_FIELD)
+    }
+  )
+
+  test.each(SAMPLES)('$name checks every file it writes', ({ source }) => {
+    expect(source.match(CHECKED_FILE_WRITE)?.length).toBe(
+      source.match(FILE_WRITE)?.length
+    )
+  })
+
+  test.each(SAMPLES_SAVING_A_DOWNLOAD)(
+    '$name stops on a download that failed before it saves it',
+    ({ source }) => {
+      expect(source).toMatch(GUARDED_DOWNLOAD)
+    }
+  )
 
   test.each(SAMPLES)('$name closes every string on its line', ({ source }) => {
     expect(opensAnUnclosedString(source)).toBe(false)

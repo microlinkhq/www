@@ -210,6 +210,10 @@ func main() {
     }
     defer image.Body.Close()
 
+    if image.StatusCode != http.StatusOK {
+        panic(fmt.Errorf("download: unexpected status %d", image.StatusCode))
+    }
+
     file, err := os.Create("screenshot.png")
     if err != nil {
         panic(err)

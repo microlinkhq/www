@@ -87,6 +87,9 @@ func main() {
   if err := json.NewDecoder(res.Body).Decode(&payload); err != nil {
     panic(err)
   }
+  if payload.Data.HTML == "" {
+    panic("the selector matched nothing")
+  }
 
   // No nav, no footer, just the content you asked for
   fmt.Println(payload.Data.HTML)
@@ -319,6 +322,12 @@ func archive(target, path string) error {
   }
 
   return os.WriteFile(path, []byte(payload.Data.HTML), 0o644)
+}
+
+func main() {
+  if err := archive("https://microlink.io", "page.html"); err != nil {
+    panic(err)
+  }
 }`
         }
       },

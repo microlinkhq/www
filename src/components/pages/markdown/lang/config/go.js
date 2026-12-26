@@ -93,6 +93,9 @@ func main() {
   if err := json.NewDecoder(res.Body).Decode(&payload); err != nil {
     panic(err)
   }
+  if payload.Data.Markdown == "" {
+    panic("the selector matched nothing")
+  }
 
   fmt.Println(payload.Data.Markdown)
 }`
@@ -136,6 +139,9 @@ func main() {
   if err := json.NewDecoder(res.Body).Decode(&payload); err != nil {
     panic(err)
   }
+  if payload.Data.Markdown == "" {
+    panic("the selector matched nothing")
+  }
 
   fmt.Println(payload.Data.Markdown)
 }`
@@ -174,7 +180,9 @@ func main() {
     panic(err)
   }
 
-  os.WriteFile("page.md", markdown, 0o644)
+  if err := os.WriteFile("page.md", markdown, 0o644); err != nil {
+    panic(err)
+  }
 }`
     }
   },
@@ -338,8 +346,15 @@ func main() {
       continue
     }
 
+    if payload.Data.Markdown == "" {
+      log.Printf("no markdown for %s", target)
+      continue
+    }
+
     name := url.QueryEscape(target) + ".md"
-    os.WriteFile(name, []byte(payload.Data.Markdown), 0o644)
+    if err := os.WriteFile(name, []byte(payload.Data.Markdown), 0o644); err != nil {
+      log.Printf("write %s: %v", name, err)
+    }
   }
 }`
         }
