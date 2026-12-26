@@ -57,24 +57,19 @@ Once you've added the MCP to your favorite LLM client, try asking it to take a s
 ### Read pages and find data
 
 - **microlink_search**: Search Google and get structured results. It requires an API key.
-- **microlink_markdown**, **microlink_html**, **microlink_text**: Convert a page to Markdown, HTML, or plain text. `microlink_markdown` also takes `exclude`, `toc`, `images` and `links` to trim the output, as the [markdown method](/docs/sdk/methods/markdown) does.
+- **microlink_markdown**: Convert a page to Markdown. It also takes `exclude`, `toc`, `images` and `links` to trim the output, as the [markdown method](/docs/sdk/methods/markdown) does.
 - **microlink_metadata**: Get a page's normalized metadata, such as its title, description, image, and author.
-- **microlink_logo**: Get the brand logo for a URL.
 - **microlink_brand**: Get a site's design: its logo variants, colors, typography, layout, and components. See the [brand method](/docs/sdk/methods/brand).
-- **microlink_links**, **microlink_images**, **microlink_videos**, **microlink_audios**, **microlink_emails**: Get every matching item on a page.
-- **microlink_extract**: Extract custom data with rules. One call can also return other data, such as metadata or a screenshot.
+- **microlink_extract**: Get every field you need from a page in one request: emails, links, images, text, media, metadata, a screenshot and your own rules. See [Extract several fields in one request](#extract-several-fields-in-one-request).
 
-### Capture and embed pages
+### Capture pages
 
 - **microlink_screenshot**: Take a screenshot of a page.
 - **microlink_pdf**: Create a PDF of a page.
-- **microlink_video**, **microlink_audio**: Get a page's main playable video or audio.
-- **microlink_embed**: Get the embed HTML and scripts for a URL.
 
 ### Analyze pages and run code
 
 - **microlink_lighthouse**: Run a Lighthouse audit.
-- **microlink_technologies**: Detect the technologies that a site uses.
 - **microlink_load_metrics**: Measure how a page loads in a real browser: requests, bytes, TTFB, FCP and load time. It needs an API key, and the free one works.
 - **microlink_function**: Run a JavaScript function in a remote browser. It needs an API key, and the free one works.
 
@@ -103,6 +98,87 @@ Each of these tools takes a `url` and an `action`.
 - **microlink_get_checkout_session**: Check the status of a checkout.
 
 Call `microlink_docs` before you use a product tool with parameters that you don't know. Product tools are the ones in the first three groups.
+
+## Extract several fields in one request
+
+`microlink_extract` returns all the fields you ask for in one call, and the call counts as one request. Set each field to `true`:
+
+- **emails**: Every email address on the page.
+- **links**: Every link, as `{ url, text }`.
+- **images**, **videos**, **audios**: Every image, video or audio file URL.
+- **text**: The readable text of the page.
+- **html**: The HTML of the page.
+- **logo**: The logo of the site. `{ "square": true }` prefers the icon version.
+- **video**, **audio**: The main playable video or audio.
+- **embed**: The player or post to embed, as `{ html, scripts }`. It also takes `{ "maxWidth": 350 }` and `maxHeight`.
+- **insights**: `{ "technologies": true, "lighthouse": false }` returns the technologies that the site uses. `true` also runs a Lighthouse audit.
+- **product**: The name, SKU and offers of the product on the page.
+- **meta**, **screenshot**, **pdf**: The metadata, a screenshot or a PDF of the page.
+- **data**: Your own fields, with the [rules](/docs/api/parameters/data) of the API.
+
+`emails`, `links`, `images`, `videos` and `audios` return an empty list when the page has none. The other fields return `null`.
+
+*"Get the emails, links and images of microlink.io"*
+
+```json
+{
+  "tool": "microlink_extract",
+  "arguments": {
+    "url": "https://microlink.io",
+    "emails": true,
+    "links": true,
+    "images": true
+  }
+}
+```
+
+### Nested rules
+
+A rule in `data` can have more rules in its `attr`. Use them to turn a list on the page into a list of objects.
+
+*"Get the title and link of every story on Hacker News"*
+
+```json
+{
+  "tool": "microlink_extract",
+  "arguments": {
+    "url": "https://news.ycombinator.com",
+    "data": {
+      "stories": {
+        "selectorAll": ".athing",
+        "attr": {
+          "title": { "selector": ".titleline > a", "attr": "text" },
+          "href": { "selector": ".titleline > a", "attr": "href", "type": "url" }
+        }
+      }
+    }
+  }
+}
+```
+
+Each item of `stories` is an object with a `title` and an `href`. In this tool, every nested rule needs its own `selector` or `selectorAll`.
+
+## Update from version 2
+
+Version 3 of `@microlink/mcp` removes the 12 tools that returned one field each. Use these options of `microlink_extract` instead:
+
+- `microlink_emails`: `"emails": true`
+- `microlink_links`: `"links": true`
+- `microlink_images`: `"images": true`
+- `microlink_videos`: `"videos": true`
+- `microlink_audios`: `"audios": true`
+- `microlink_text`: `"text": true`
+- `microlink_html`: `"html": true`
+- `microlink_video`: `"video": true`
+- `microlink_audio`: `"audio": true`
+- `microlink_embed`: `"embed": true`
+- `microlink_technologies`: `"insights": { "technologies": true, "lighthouse": false }`
+- `microlink_logo`: `"logo": true`
+
+Two results are different:
+
+- `links` includes the text of each link. It also keeps links that redirect or do not answer.
+- The tools that returned a list, text or HTML took options such as `selector` and `type`. Write them as a rule in `data` instead. For example, this rule reads only the menu links: `"links": { "selectorAll": "nav a", "attr": "href", "type": "url" }`.
 
 ## Response format
 

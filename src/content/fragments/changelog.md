@@ -1,5 +1,6 @@
 ### December 2026
 
+- **Improved** [Microlink MCP v3](/docs/api/getting-started/mcp#extract-several-fields-in-one-request): `microlink_extract` returns the emails, links, images, text, HTML, media and technologies of a page in one request. It replaces [12 tools that returned one field each](/docs/api/getting-started/mcp#update-from-version-2).
 - **New** [Microlink API](/docs/api/parameters/data#text-that-matches-a-pattern): A [data](/docs/api/parameters/data) rule can check a text against [a regular expression](/docs/sdk/methods/extract/type#text-that-matches-a-pattern) with the type `pattern`. A `type` that does not exist now answers [EINVALQUERY](/docs/api/basics/error-codes#einvalquery) with the list of valid types.
 - **New** [Microlink API](/docs/api/parameters/network): Added the [network](/docs/api/parameters/network) parameter to get the data a page loads in the background, usually clean JSON. The [page API guide](/docs/guides/data-extraction/page-api) shows how to find it.
 - **Fixed** [Microlink API](/docs/api/parameters/viewport#in-functions): A [function](/docs/api/parameters/function) runs in the [viewport](/docs/api/parameters/viewport) of the request. By default, its page is 1280×800 at scale 2 instead of 800×600, and a screenshot taken inside it is 1280×800 pixels.

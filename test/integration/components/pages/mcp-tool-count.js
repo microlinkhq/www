@@ -19,35 +19,38 @@ const CARDINALS = {
   30: 'thirty'
 }
 
-const productToolCount = () => {
+const LOCAL_ONLY_TOOLS = [
+  'microlink_login',
+  'microlink_list_plans',
+  'microlink_create_checkout_session',
+  'microlink_get_checkout_session'
+]
+
+const hostedToolCount = () => {
   const page = read('src/content/docs/api/getting-started/mcp.md')
-  const groups = page.slice(
-    page.indexOf('## Tools'),
-    page.indexOf('### Read a site')
+  const tools = new Set(
+    [...page.matchAll(/\*\*(microlink_\w+)\*\*/g)].map(([, name]) => name)
   )
-  return new Set(
-    [...groups.matchAll(/\*\*(microlink_\w+)\*\*/g)].map(([, name]) => name)
-  ).size
+  expect([...tools]).toEqual(expect.arrayContaining(LOCAL_ONLY_TOOLS))
+  return tools.size - LOCAL_ONLY_TOOLS.length
 }
 
-test('every product-tool count matches the first three docs groups', () => {
-  const count = productToolCount()
+test('every tool count matches the tools of the hosted server', () => {
+  const count = hostedToolCount()
   const word = CARDINALS[count]
 
   expect(word, `spell ${count}`).toBeTruthy()
   const browserbase = read('src/components/pages/browserbase/shared.js')
-  expect(browserbase).toContain(`${count} web tools`)
-  expect(browserbase).toContain(`'${count} product tools'`)
+  expect(browserbase).toContain(`agent ${count} tools`)
+  expect(browserbase).toContain(`'${count} tools'`)
   expect(
-    browserbase.match(new RegExp(`exposes ${count} product\\s+tools`, 'g'))
+    browserbase.match(new RegExp(`exposes ${count} tools\\s`, 'g'))
   ).toHaveLength(2)
   expect(read('src/components/pages/integrations/faq.js')).toContain(
-    `All ${word} product tools`
+    `All ${word} tools`
   )
-  expect(read('src/pages/integrations/index.js')).toContain(
-    `${word} product tools.`
-  )
+  expect(read('src/pages/integrations/index.js')).toContain(`${word} tools.`)
   expect(
     read('src/components/pages/integrations/connect-card.js').toLowerCase()
-  ).toContain(`${word} product tools`)
+  ).toContain(`${word} tools`)
 })
