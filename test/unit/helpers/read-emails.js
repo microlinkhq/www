@@ -49,15 +49,28 @@ describe('readEmails', () => {
     expect(readEmails(text)).toEqual(['jane@example.com'])
   })
 
-  test.each([1, 4, 5, 20, 40])(
-    'reads many runs of %i undecodable bytes without freezing',
-    bytes => {
-      const text = `${'%aB'.repeat(bytes)} `.repeat(3000)
-      const startedAt = performance.now()
-      expect(readEmails(`${text}a@example.com`)).toEqual(['a@example.com'])
-      expect(performance.now() - startedAt).toBeLessThan(MAX_READ_MS)
-    }
-  )
+  test.each([
+    ['%aB', 1],
+    ['%aB', 4],
+    ['%aB', 5],
+    ['%aB', 40],
+    ['%82%4A', 20]
+  ])('reads many runs of %s by %i without freezing', (bytes, times) => {
+    const text = `${bytes.repeat(times)} `.repeat(3000)
+    const startedAt = performance.now()
+    expect(readEmails(`${text}a@example.com`)).toEqual(['a@example.com'])
+    expect(performance.now() - startedAt).toBeLessThan(MAX_READ_MS)
+  })
+
+  test('reads letters no address can have as blanks, encoded or not', () => {
+    const letters = 'éèê'
+    expect(readEmails(`${letters}jane@example.com`)).toEqual([
+      'jane@example.com'
+    ])
+    expect(
+      readEmails(`%FF${encodeURIComponent(letters)}jane@example.com`)
+    ).toEqual(['jane@example.com'])
+  })
 
   test('finds an address joined to a long word', () => {
     expect(readEmails(`jane@example.com+${'a-'.repeat(1000)}`)).toEqual([
