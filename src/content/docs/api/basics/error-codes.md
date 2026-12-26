@@ -212,7 +212,7 @@ The URL is being resolved into an IP address whose range is not allowed.
 
 **Solution**
 
-The service will only resolve URLs that point to unicast IP addresses.
+The service will only resolve URLs that point to unicast IP addresses. The same applies to the host of [proxy.url](/docs/api/parameters/proxy/url).
 
 ## EGOOGLELINK
 
