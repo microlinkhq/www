@@ -9,7 +9,7 @@
 | `US$20` | `20` | `USD` | `US$` |
 | `$20` | `20` | `null` | `$` |
 
-Shop prices rarely have three decimals, so `price` reads `1.299` as a thousand. For a price per unit such as `$1.250`, use `number`, which returns `1.25`.
+Shop prices rarely have three decimals, so `price` reads `1.299` as a thousand. For a price per unit such as `$1.250`, use `number`, which returns `1.25`. You do not need it when the text says the price is per liter, gallon or kWh: `price` reads `1.459 €/l` as `1.459`.
 
 Several countries use `$`, so a bare `$` has `currency: null`. The same goes for `¥` and `kr`.
 
