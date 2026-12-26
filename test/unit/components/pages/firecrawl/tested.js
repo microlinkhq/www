@@ -28,6 +28,12 @@ test('shows each request with its page and what came back', () => {
   expect(text).toContain('Albert Einstein')
 })
 
+test('asks to sign in only where the request needs an API key', () => {
+  TESTED_REQUESTS.forEach(({ id, description, request }) => {
+    expect(description.includes('sign in'), id).toBe('apiKey' in request)
+  })
+})
+
 test('is part of the Firecrawl page', () => {
   expect(renderMarkup(<FirecrawlPage />)).toContain('id="tested"')
 })

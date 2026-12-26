@@ -74,7 +74,7 @@ export const TESTED_REQUESTS = [
     id: 'network',
     title: 'The data a page loads in the background',
     description:
-      'The page arrives empty and asks its own API for the quotes. You get that answer as JSON, with every response header. It needs an API key, and the free one\u00a0works.',
+      'The page arrives empty and asks its own API for the quotes. You get that answer as JSON, with every response header. It needs an API key, and the free one works: sign in before you press\u00a0play.',
     request: {
       apiKey: API_KEY_PLACEHOLDER,
       url: 'https://quotes.toscrape.com/scroll',
