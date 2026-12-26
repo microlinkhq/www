@@ -48,3 +48,19 @@ If you just provide an incomplete set of viewport values, they will be merged wi
 <Figcaption>Using the default viewport with lower device scale factor.</Figcaption>
 
 See [device](/docs/api/parameters/device) for using viewport presets.
+
+## In functions
+
+The page a [function](/docs/api/parameters/function) receives has the size of the `viewport`:
+
+<MultiCodeEditorInteractive mqlCode={{
+  apiKey: 'YOUR_API_TOKEN',
+  url: 'https://example.com',
+  meta: false,
+  viewport: { width: 500, height: 700 },
+  function: '({ page }) => page.evaluate(() => window.innerWidth)'
+}} />
+
+<Figcaption>The function returns 500, the width of the viewport.</Figcaption>
+
+By default, that page is 1280×800 with a `deviceScaleFactor` of 2.
