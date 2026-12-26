@@ -172,6 +172,38 @@ describe('reading a file', () => {
     expect(await (await readDirect(CAT, { fetcher })).text()).toBe('bytes')
   })
 
+  test('directly, cancels the download when the visitor leaves', async () => {
+    const controller = new AbortController()
+    const fetcher = vi.fn(
+      (_, { signal }) =>
+        new Promise((resolve, reject) => {
+          if (signal.aborted) return reject(signal.reason)
+          signal.addEventListener('abort', () => reject(signal.reason))
+        })
+    )
+    const reading = readImages(
+      [CAT],
+      (image, options) => readDirect(image, { ...options, fetcher }),
+      { concurrency: 1, signal: controller.signal }
+    )
+    controller.abort()
+    expect((await reading).files).toEqual([])
+    expect(fetcher.mock.calls.at(-1)[1].signal.aborted).toBe(true)
+  })
+
+  test('directly, gives up on a site that never answers', async () => {
+    const timeout = new AbortController()
+    vi.spyOn(AbortSignal, 'timeout').mockReturnValueOnce(timeout.signal)
+    const fetcher = vi.fn(async () => {
+      timeout.abort()
+      throw new Error('timeout')
+    })
+    await expect(
+      readDirect(CAT, { fetcher, signal: new AbortController().signal })
+    ).rejects.toThrow('timeout')
+    expect(fetcher.mock.calls[0][1].signal.aborted).toBe(true)
+  })
+
   test.each(['application/octet-stream', 'binary/octet-stream'])(
     'directly, accepts a file served as %s',
     async type => {
@@ -272,6 +304,7 @@ describe('readImages', () => {
       ],
       blocked: [IMAGES[1]],
       unavailable: [],
+      unread: [],
       quotaError: null
     })
   })
@@ -310,6 +343,7 @@ describe('readImages', () => {
     const result = await readImages(IMAGES, read, { concurrency: 1 })
     expect(read).toHaveBeenCalledTimes(2)
     expect(result.quotaError).toMatchObject({ code: 'ERATE' })
-    expect(result.blocked).toEqual(IMAGES.slice(1))
+    expect(result.unread).toEqual(IMAGES.slice(1))
+    expect(result.blocked).toEqual([])
   })
 })

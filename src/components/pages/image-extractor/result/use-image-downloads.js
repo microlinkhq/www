@@ -101,7 +101,8 @@ export const useImageDownloads = archive => {
         busy: API,
         read: readThroughApi,
         concurrency: API_CONCURRENCY,
-        toOutcome: ({ blocked, quotaError }) => ({
+        toOutcome: ({ blocked, unread, quotaError }) => ({
+          blocked: unread,
           failed: blocked,
           error: quotaError
         })

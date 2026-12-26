@@ -440,6 +440,29 @@ describe('ImagesResult', () => {
     expect(state.saved).toHaveLength(1)
   })
 
+  test('keeps the images the daily limit left out ready to ask again', async () => {
+    let isLimited = true
+    state.direct = refuse('a', 'b', 'c')
+    state.api = vi.fn(url => {
+      if (url.endsWith('/a.png')) return 'blob'
+      if (isLimited) throw Object.assign(new Error('limit'), { code: 'ERATE' })
+      return 'blob'
+    })
+    await mount()
+    await click('Download 3')
+    await click('Use 3 API requests')
+    expect(state.saved).toEqual(['a.png'])
+    expect(text()).not.toContain('couldn’t be downloaded')
+    isLimited = false
+    state.api.mockClear()
+    await click('Use 2 API requests')
+    expect(state.api.mock.calls.flat()).toEqual([
+      'https://cdn.example/b.png',
+      'https://cdn.example/c.png'
+    ])
+    expect(state.zipped).toEqual([['b.png', 'c.png']])
+  })
+
   test('says when the ZIP fails and can be tried again', async () => {
     state.zipFails = true
     await mount()

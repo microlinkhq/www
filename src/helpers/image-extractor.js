@@ -115,13 +115,24 @@ const REFUSED_STATUSES = [401, 403, 429]
 const isImageType = type =>
   type.startsWith('image/') || UNKNOWN_BINARY.test(type)
 
+const abortedByAny = signals => {
+  const controller = new AbortController()
+  for (const signal of signals) {
+    signal.addEventListener('abort', () => controller.abort(signal.reason), {
+      once: true
+    })
+  }
+  return controller.signal
+}
+
 export const readDirect = async (
   { url },
-  { fetcher = globalThis.fetch } = {}
+  { fetcher = globalThis.fetch, signal } = {}
 ) => {
+  const timeout = AbortSignal.timeout(DIRECT_TIMEOUT_MS)
   const options = {
     referrerPolicy: 'no-referrer',
-    signal: AbortSignal.timeout(DIRECT_TIMEOUT_MS)
+    signal: signal ? abortedByAny([signal, timeout]) : timeout
   }
   const response = await fetcher(url, options).catch(() =>
     fetcher(url, { ...options, cache: 'reload' })
@@ -152,6 +163,7 @@ export const readThroughApi = async ({ url }) => {
 export const readImages = async (images, read, { concurrency, signal }) => {
   const blobs = new Map()
   const unavailable = new Set()
+  const failed = new Set()
   const pending = [...images]
   let quotaError = null
 
@@ -159,11 +171,14 @@ export const readImages = async (images, read, { concurrency, signal }) => {
     while (pending.length > 0 && !quotaError && !signal?.aborted) {
       const image = pending.shift()
       try {
-        blobs.set(image, await read(image))
+        blobs.set(image, await read(image, { signal }))
       } catch (error) {
-        if (error?.isUnavailable || image.inline) unavailable.add(image)
         if (isQuotaRefusal(error)) {
           quotaError = normalizeApiError.fromMql(error)
+        } else if (error?.isUnavailable || image.inline) {
+          unavailable.add(image)
+        } else {
+          failed.add(image)
         }
       }
     }
@@ -171,14 +186,16 @@ export const readImages = async (images, read, { concurrency, signal }) => {
 
   await Promise.all(Array.from({ length: concurrency }, work))
 
-  const missing = images.filter(image => !blobs.has(image))
-
   return {
     files: images
       .filter(image => blobs.has(image))
       .map(image => ({ filename: image.filename, blob: blobs.get(image) })),
-    blocked: missing.filter(image => !unavailable.has(image)),
-    unavailable: missing.filter(image => unavailable.has(image)),
+    blocked: images.filter(image => failed.has(image)),
+    unavailable: images.filter(image => unavailable.has(image)),
+    unread: images.filter(
+      image =>
+        !blobs.has(image) && !failed.has(image) && !unavailable.has(image)
+    ),
     quotaError
   }
 }
