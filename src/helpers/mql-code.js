@@ -180,7 +180,8 @@ const getFieldList = (meta, filter) => {
   }
 }
 
-const readsDataWithoutSdkMethod = options => Boolean(options.brand)
+const readsDataWithoutSdkMethod = options =>
+  Boolean(options.brand || (options.network && !options.function))
 
 const translateToSdkCalls = ({ sdkMethod, ...options }) => {
   const { apiKey, meta, filter, embed, ...rest } = options

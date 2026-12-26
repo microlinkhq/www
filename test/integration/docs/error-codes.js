@@ -144,6 +144,12 @@ const KEY_REQUIRED_CODES = [
     path: 'modules',
     troubleshootingRow: '| `EMODULES` | `modules` used without an API key |',
     title: 'Modules need an API key'
+  },
+  {
+    code: 'ENETWORK',
+    path: 'network',
+    troubleshootingRow: '| `ENETWORK` | `network` used without an API key |',
+    title: 'Network needs an API key'
   }
 ]
 

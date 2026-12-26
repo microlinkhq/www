@@ -51,7 +51,8 @@ describe('ToolError', () => {
   test.each([
     ['EEVALUATE', 'Evaluate needs an API key', 'Evaluate runs only with'],
     ['ESCRIPTS', 'Scripts need an API key', 'Scripts run only with'],
-    ['EMODULES', 'Modules need an API key', 'Modules run only with']
+    ['EMODULES', 'Modules need an API key', 'Modules run only with'],
+    ['ENETWORK', 'Network needs an API key', 'Network runs only with']
   ])('%s points to a free key, with no retry', (code, title, sentence) => {
     const markup = render({ error: { code, message: 'raw api message' } })
     expect(markup).toContain(title)

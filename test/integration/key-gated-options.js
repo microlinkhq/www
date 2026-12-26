@@ -11,7 +11,7 @@ import {
   read
 } from '../utils/mql-examples'
 
-const KEY_GATED_OPTIONS = ['scripts', 'modules', 'evaluate']
+const KEY_GATED_OPTIONS = ['scripts', 'modules', 'evaluate', 'network']
 
 const CREATES_CLIENT = /\bcreateClient\(/
 
@@ -20,6 +20,8 @@ const KEY_REQUIREMENT_STATEMENTS = {
     'Scripts need an [API key](/docs/api/basics/authentication), and the free one works. Without one, the request fails with [ESCRIPTS](/docs/api/basics/error-codes#escripts)',
   'src/content/docs/api/parameters/modules.md':
     'Modules need an [API key](/docs/api/basics/authentication), and the free one works. Without one, the request fails with [EMODULES](/docs/api/basics/error-codes#emodules)',
+  'src/content/docs/api/parameters/network.md':
+    'It needs an [API key](/docs/api/basics/authentication), and the free one works. Without one, the request fails with [ENETWORK](/docs/api/basics/error-codes#enetwork)',
   'src/content/docs/api/parameters/data.md':
     'A rule with `evaluate` needs an [API key](/docs/api/basics/authentication), and the free one works. Without one, the request fails with [EEVALUATE](/docs/api/basics/error-codes#eevaluate)',
   'src/content/docs/sdk/methods/extract/evaluate.md':

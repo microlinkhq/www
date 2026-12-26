@@ -1364,6 +1364,32 @@ const data = await microlink.screenshot('https://github.com')`)
     })
   })
 
+  describe('network', () => {
+    const network = 'https://github.com/api/*'
+
+    test('keeps metadata off in the SDK call when asked to', () => {
+      const { JavaScript } = mqlCode(testUrl, { network, meta: false })
+      expect(JavaScript).toContain(
+        `const data = await microlink.metadata('${testUrl}', {`
+      )
+      expect(JavaScript).toContain('meta: false')
+      expect(JavaScript).toContain(network)
+    })
+
+    test('binds the whole data next to a data rule', () => {
+      const { JavaScript } = mqlCode(testUrl, {
+        network,
+        data: { title: { selector: 'h1' } }
+      })
+      expect(JavaScript).toContain('const data = await microlink.metadata(')
+    })
+
+    test('leaves the function call alone', () => {
+      const { JavaScript } = mqlCode(testUrl, { network, function: '() => 1' })
+      expect(JavaScript).toContain('microlink.function(')
+    })
+  })
+
   describe('brand', () => {
     test.each(['screenshot', 'pdf', 'video', 'audio', 'insights', 'iframe'])(
       'keeps brand with %s in one metadata call',

@@ -1,5 +1,6 @@
 ### December 2026
 
+- **New** [Microlink API](/docs/api/parameters/network): Added the [network](/docs/api/parameters/network) parameter to get the data a page loads in the background, usually clean JSON. The [page API guide](/docs/guides/data-extraction/page-api) shows how to find it.
 - **Fixed** [Microlink API](/docs/api/parameters/viewport#in-functions): A [function](/docs/api/parameters/function) runs in the [viewport](/docs/api/parameters/viewport) of the request. By default, its page is 1280×800 at scale 2 instead of 800×600, and a screenshot taken inside it is 1280×800 pixels.
 - **Fixed** [Microlink API](/docs/api/parameters/data#nested-data-extraction): A [nested rule](/docs/sdk/methods/extract/attr#nested-rules) without a `selector` or `selectorAll` reads the element its parent matched instead of returning `null`.
 - **Fixed** [Microlink API](/docs/api/parameters/data#numbers-and-prices): The `number` [type](/docs/sdk/methods/extract/type#numbers-and-prices) reads European prices, so `51,77 €` returns `51.77`.

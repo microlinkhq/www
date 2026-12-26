@@ -62,6 +62,7 @@ Extract exactly the fields you need from any page with Microlink API, shape the 
 - <Link href='/docs/guides/data-extraction' children='Quickstart' />: your first custom data extractor in under a minute.
 - <Link href='/docs/guides/data-extraction/defining-rules' children='Defining rules' />: model single fields, collections, nested objects, fallbacks, and computed values.
 - <Link href='/docs/guides/data-extraction/page-preparation' children='Page preparation' />: choose fetch mode, wait for dynamic content, and mutate the DOM before extraction.
+- <Link href='/docs/guides/data-extraction/page-api' children='Page API' />: get the data a page loads in the background, straight from its own API.
 - <Link href='/docs/guides/data-extraction/delivery-and-response' children='Delivery and response shaping' />: choose between full JSON, filtered payloads, and direct field responses.
 - <Link href='/docs/guides/data-extraction/caching-and-performance' children='Caching and performance' />: cache control, stale-while-revalidate, and extraction speed tips.
 - <Link href='/docs/guides/data-extraction/private-pages' children='Private pages' />: extract data from authenticated or session-based pages safely.

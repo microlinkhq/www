@@ -29,6 +29,7 @@ const ERROR_META = {
   EEVALUATE: { title: 'Evaluate needs an API key', showRetry: false },
   ESCRIPTS: { title: 'Scripts need an API key', showRetry: false },
   EMODULES: { title: 'Modules need an API key', showRetry: false },
+  ENETWORK: { title: 'Network needs an API key', showRetry: false },
   EUNREACHABLE: { title: 'URL did not respond', showRetry: false },
   EMPTY_MARKDOWN: {
     title: 'This URL couldn\u2019t be analyzed',
