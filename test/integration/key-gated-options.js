@@ -61,6 +61,17 @@ describe('key requirement statements', () => {
   )
 })
 
+test('the SDK overview lists every gated option among what a free key opens', () => {
+  const freeKeyList = read('src/content/docs/sdk/getting-started/overview.md')
+    .split('\n')
+    .find(line => line.startsWith('Sign up for a free API key'))
+  expect(
+    KEY_GATED_OPTIONS.filter(
+      option => !new RegExp(`\\b${option}\\b`).test(freeKeyList)
+    )
+  ).toEqual([])
+})
+
 describe('the SDK shared options', () => {
   const options = read('src/content/docs/sdk/getting-started/options.md')
 
