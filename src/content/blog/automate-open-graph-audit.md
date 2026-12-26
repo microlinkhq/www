@@ -195,7 +195,7 @@ That matters for React, Vue, and Angular sites. If your tags are set by client-s
 
 ## Check the copy with an LLM
 
-The script already fetches each page, so it can also fetch the page text and ask an LLM whether the title and description match it. Add a `data` rule with `selector: 'body'` and `type: 'text'` to get the combined text of the page body as `data.content`:
+The script already fetches each page, so it can also fetch the page text and ask an LLM whether the title and description match it. Add a `data` rule with `selector: 'body'` and `attr: 'text'` to get the combined text of the page body as `data.content`:
 
 ```javascript
 const mql = require('@microlink/mql')
@@ -206,7 +206,7 @@ const { status, data, response } = await mql(url, {
   data: {
     content: {
       selector: 'body', // get the body of the page
-      type: 'text' // get combined text content
+      attr: 'text' // get combined text content
     }
   }
 })
