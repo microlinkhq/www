@@ -36,8 +36,18 @@ export const useImageDownloads = archive => {
   const [state, setState] = useState(IDLE)
   const [openOnly, setOpenOnly] = useState(() => new Set())
   const controllerRef = useRef(null)
+  const apiBlobsRef = useRef(new Map())
 
   useEffect(() => () => controllerRef.current?.abort(), [])
+
+  const readWithoutApi = async (image, options) =>
+    apiBlobsRef.current.get(image.url) ?? readDirect(image, options)
+
+  const readOnceThroughApi = async image => {
+    const blob = await readThroughApi(image)
+    apiBlobsRef.current.set(image.url, blob)
+    return blob
+  }
 
   const save = async ({ images, busy, read, concurrency, toOutcome }) => {
     const controller = new AbortController()
@@ -75,7 +85,7 @@ export const useImageDownloads = archive => {
     const result = await save({
       images,
       busy,
-      read: readDirect,
+      read: readWithoutApi,
       concurrency: DIRECT_CONCURRENCY,
       toOutcome: ({ blocked, unavailable }) => ({
         blocked,
@@ -99,7 +109,7 @@ export const useImageDownloads = archive => {
       return save({
         images: state.blocked,
         busy: API,
-        read: readThroughApi,
+        read: readOnceThroughApi,
         concurrency: API_CONCURRENCY,
         toOutcome: ({ blocked, unread, error }) => ({
           blocked: unread,

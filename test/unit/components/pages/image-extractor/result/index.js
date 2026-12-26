@@ -496,6 +496,23 @@ describe('ImagesResult', () => {
     expect(page.props(button('Download 3')).disabled).toBe(false)
   })
 
+  test('saves the images the API already returned without asking again', async () => {
+    state.direct = refuse('a', 'b', 'c')
+    await mount()
+    await click('Download 3')
+    state.zipFails = true
+    await click('Use 3 API requests')
+    expect(text()).toContain('We couldn’t create the ZIP.')
+    expect(state.saved).toEqual([])
+    state.zipFails = false
+    await toggle('Select c.png')
+    await click('Download 2')
+    expect(state.zipped.at(-1)).toEqual(['a.png', 'b.png'])
+    expect(state.saved).toEqual(['example.com-images.zip'])
+    expect(state.api).toHaveBeenCalledTimes(3)
+    expect(button('Use ')).toBeUndefined()
+  })
+
   test('explains the blocked images even when the ZIP fails', async () => {
     state.zipFails = true
     state.direct = refuse('c')

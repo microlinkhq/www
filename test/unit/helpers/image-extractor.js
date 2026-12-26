@@ -399,6 +399,7 @@ describe('readImages', () => {
     'ECONCURRENCY',
     'ETIMEOUT',
     'EBRWSRTIMEOUT',
+    'EFATAL',
     'EFATALCLIENT',
     'EACCOUNT'
   ])('leaves an image refused with %s to ask again', async code => {
