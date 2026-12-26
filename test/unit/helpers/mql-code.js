@@ -741,9 +741,10 @@ const phones = await microlink.phones('https://example.com', {
         'microlink phones https://a.com --country US'
       ],
       [['phone'], 'microlink phones https://a.com'],
+      [['phone', null], 'microlink phones https://a.com'],
       [
         ['phone', { country: 'US', region: 'MA' }],
-        'microlink https://a.com --data.phones.selector body --data.phones.type.0 phone --data.phones.type.1.country US --data.phones.type.1.region MA'
+        'microlink extract https://a.com --data \'{"phones":{"selector":"body","type":["phone",{"country":"US","region":"MA"}]}}\''
       ]
     ])('the CLI example of a phone rule with type %j', (type, command) => {
       const { CLI } = mqlCode('https://a.com', {
@@ -757,6 +758,20 @@ const phones = await microlink.phones('https://example.com', {
       [{ phones: { selector: 'body', type: ['enum', ['US']] } }],
       [{ phones: { selector: 'body', type: 'email' } }],
       [{ phones: null }],
+      [{ phones: { type: 'phone' } }],
+      [{ phones: { selectorAll: 'a', type: 'phone' } }],
+      [{ phones: { selector: 'body', type: 'phone', country: 'US' } }],
+      [{ phones: { selector: 'body', type: 'phone', evaluate: 'a' } }],
+      [
+        {
+          emails: {
+            selector: 'html',
+            attr: 'html',
+            type: 'email',
+            evaluate: 'a'
+          }
+        }
+      ],
       [{ emails: { attr: 'html', type: ['email', { country: 'US' }] } }],
       [
         {

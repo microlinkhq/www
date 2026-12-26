@@ -13,6 +13,7 @@ const URL_WITH_QUERY = "https://example.com/it's?a=1&b=$c#d!!"
 const LINKS = { selectorAll: 'a', attr: 'href', type: 'url' }
 const IMAGES = { selectorAll: 'img', attr: 'src', type: 'url' }
 const EMAILS = { selector: 'html', attr: 'html', type: 'email' }
+const PHONES = { selector: 'body', type: 'phone' }
 const TECHNOLOGIES = { technologies: true, lighthouse: false }
 const LIGHTHOUSE = { technologies: false, lighthouse: true }
 
@@ -30,6 +31,7 @@ const PRODUCTS = {
   links: { data: { links: LINKS } },
   images: { data: { images: IMAGES } },
   emails: { data: { emails: EMAILS } },
+  phones: { data: { phones: PHONES } },
   extract: { data: { title: { selector: 'h1' } } }
 }
 
@@ -37,7 +39,7 @@ const productFlags = product =>
   helpText(product)
     .split('\nBrowser\n')[0]
     .split('--api-key')[0]
-    .match(/(?<=--)\w+/g)
+    .match(/(?<=--)(?!no-)\w+/g)
     ?.filter(flag => flag !== 'meta' && flag !== 'data') ?? []
 
 const toShellArguments = command =>
@@ -146,8 +148,6 @@ describe('the microlink.io CLI sends what the CLI example shows', () => {
     [{ video: 'a' }],
     [{ insights: { technologies: false, lighthouse: false } }],
     [{ insights: { lighthouse: { preset: 'desktop' }, technologies: false } }],
-    [{ data: { links: { attr: 'href', type: 'url' } } }],
-    [{ data: { links: { ...LINKS, evaluate: 'a' } } }],
     [{ data: { text: { attr: 'text', selectorAll: ['h1', 'h2'] } } }],
     [{ function: '({ page }) => {\n  return `it\'s "$x" !!\\d`\n}' }],
     [{ click: ['-a', '--b', "'c", '日本 🎉', '$HOME', '`id`'] }],
@@ -188,6 +188,31 @@ describe('the microlink.io CLI sends what the CLI example shows', () => {
     )
   })
 
+  test.each([
+    [{ links: { attr: 'href', type: 'url' } }],
+    [{ links: { ...LINKS, evaluate: 'a' } }],
+    [{ phones: { ...PHONES, evaluate: 'a' } }],
+    [{ phones: { selectorAll: 'a', type: 'phone' } }]
+  ])('extracts %j, which its own command would change', async data => {
+    const argv = toShellArguments(mqlCode('https://a.com', { data }).CLI)
+    expect(argv[0]).toBe('extract')
+    expect(await sentBy(argv)).toEqual(
+      expectedParams('https://a.com', { data, meta: false })
+    )
+  })
+
+  test.each([['US'], [['US', 'ES']]])(
+    'sends the phone country %j',
+    async country => {
+      const data = { phones: { ...PHONES, type: ['phone', { country }] } }
+      const argv = toShellArguments(mqlCode('https://a.com', { data }).CLI)
+      expect(argv.slice(0, 2)).toEqual(['phones', 'https://a.com'])
+      expect(await sentBy(argv)).toEqual(
+        expectedParams('https://a.com', { data, meta: false })
+      )
+    }
+  )
+
   test('sends extract rules and options', async () => {
     const options = {
       data: { "it's": [{ selector: '007', attr: ['"a"', ''] }] },
@@ -222,6 +247,7 @@ describe('the microlink.io CLI sends what the CLI example shows', () => {
       'H',
       'api-key',
       'data',
+      'detach',
       'endpoint',
       'file',
       'header',
@@ -285,7 +311,9 @@ describe('the microlink.io CLI sends what the CLI example shows', () => {
     ['email', ' '],
     ['plan', 'pro'],
     ['plan', true],
-    ['plan', '1e3']
+    ['plan', '1e3'],
+    ['network', '007'],
+    ['network', '1.0']
   ])('sends --%s %j', async (name, value) => {
     const options = { [name]: value }
     const { CLI } = mqlCode('https://a.com', options)

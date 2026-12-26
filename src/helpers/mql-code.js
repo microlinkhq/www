@@ -110,6 +110,8 @@ const COLLECTION_METHODS = {
   images: { selectorAll: 'img', attr: 'src', type: 'url' }
 }
 
+const COLLECTION_OPTIONS = [...CONTENT_OPTIONS, 'attr']
+
 const isContentConversion = data => {
   const keys = Object.keys(data)
   if (keys.length !== 1 || !CONTENT_METHODS.includes(keys[0])) return false
@@ -126,26 +128,25 @@ const isContentConversion = data => {
 }
 
 const withCountryAsOption = rule => {
-  if (!Array.isArray(rule?.type) || rule.type[0] !== 'phone') return rule
+  if (!Array.isArray(rule.type) || rule.type[0] !== 'phone') return rule
   const [type, options] = rule.type
-  return { ...rule, type, ...options }
+  const { country, ...unsupported } = options ?? {}
+  return isEmptyOptionObject(unsupported) ? { ...rule, type, country } : rule
 }
+
+const sendsSameRule = (rule, defaults) =>
+  withCountryAsOption(rule).type === defaults.type &&
+  Object.keys(defaults).every(key => key in rule) &&
+  Object.keys(rule).every(key => COLLECTION_OPTIONS.includes(key))
 
 const collectionMethodOf = data => {
   const keys = Object.keys(data)
   if (keys.length !== 1) return null
   const method = keys[0]
   const defaults = COLLECTION_METHODS[method]
-  const rule = withCountryAsOption(data[method])
-  if (
-    !defaults ||
-    !rule ||
-    typeof rule !== 'object' ||
-    rule.type !== defaults.type
-  ) {
-    return null
-  }
-  return method
+  const rule = data[method]
+  if (!defaults || !isOptionObject(rule)) return null
+  return sendsSameRule(rule, defaults) ? method : null
 }
 
 const collectionExtras = (rule, defaults) =>
@@ -748,7 +749,7 @@ const toCliContent = method => ({
 const toCliCollection = (method, ownFlags = []) => ({
   prefix: `data.${method}`,
   defaults: flattenObject(COLLECTION_METHODS[method], `data.${method}`),
-  flags: new Set([...CONTENT_OPTIONS, 'attr', ...ownFlags])
+  flags: new Set([...COLLECTION_OPTIONS, ...ownFlags])
 })
 
 const CLI_PRODUCTS = {
@@ -777,7 +778,11 @@ const CLI_PRODUCTS = {
       'pageRanges',
       'width',
       'height',
-      'printBackground'
+      'printBackground',
+      'displayHeaderFooter',
+      'headerTemplate',
+      'footerTemplate',
+      'preferCSSPageSize'
     ])
   },
   embed: { prefix: 'iframe', flags: new Set(['maxWidth', 'maxHeight']) },
@@ -881,9 +886,10 @@ const toCliCommand = options => {
 }
 
 const CLI_RESERVED_FLAG =
-  /^(?:|-.*|no-.*|http\.header\..*|.*=.*|_|H|api-key|data|embed|endpoint|file|header|help|html|markdown|stream|trace|trace-full)$/s
+  /^(?:|-.*|no-.*|http\.header\..*|.*=.*|_|H|api-key|data|detach|embed|endpoint|file|header|help|html|markdown|stream|trace|trace-full)$/s
 
-const CLI_STRING_OPTION = /^(?:api-key|data|email|endpoint|file|header|plan)$/
+const CLI_STRING_OPTION =
+  /^(?:api-key|data|email|endpoint|file|header|network|plan)$/
 
 const isSentByCli = ([name, value]) => {
   if (CLI_RESERVED_FLAG.test(name)) return false

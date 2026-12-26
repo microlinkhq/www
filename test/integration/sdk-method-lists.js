@@ -1,4 +1,5 @@
 import { readFileSync, readdirSync } from 'node:fs'
+import createClient from 'microlink.io'
 import { describe, expect, test } from 'vitest'
 
 import { sdkCall } from '../../src/helpers/mql-code.js'
@@ -29,6 +30,13 @@ describe('every documented SDK method is listed', () => {
     )
     expect(names.sort()).toEqual(METHODS)
   })
+})
+
+test('the SDK this site runs in the editor and the terminal has every documented method', () => {
+  const client = createClient()
+  expect(
+    METHODS.filter(method => typeof client[method] !== 'function')
+  ).toEqual([])
 })
 
 const GENERATOR = 'src/helpers/mql-code.js'
