@@ -120,7 +120,7 @@ One request returns:
 - up to 20 responses with a body.
 - up to 2 MiB in each body, and 8 MiB in all of them together.
 
-Responses after the first 100 are not in the list. A response over a body limit is, with its `url`, `status` and `headers`. Its `body` is `null`, and `error` says which limit it passed:
+Only the first 100 responses are listed. A response over a body limit keeps its `url`, `status` and `headers`. Its `body` is `null`, and `error` says which limit it passed:
 
 ```json
 {
