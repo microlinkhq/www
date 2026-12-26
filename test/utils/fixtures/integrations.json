@@ -181,7 +181,7 @@
     },
     {
       "text": "Be my web scraper and collect the quotes on quotes.toscrape.com",
-      "href": "/features/scraping"
+      "href": "/scraping"
     },
     {
       "text": "Convert PDF to Markdown from arxiv.org/pdf/1706.03762",
@@ -345,7 +345,7 @@
     },
     {
       "text": "List all images from the website books.toscrape.com to download the covers",
-      "href": "/features/scraping"
+      "href": "/scraping"
     },
     {
       "text": "Which video formats does w3schools.com/html/html5_video.asp serve?",
@@ -381,7 +381,7 @@
     },
     {
       "text": "How many points does the top story on news.ycombinator.com have?",
-      "href": "/features/scraping"
+      "href": "/scraping"
     },
     {
       "text": "Read api.github.com/repos/nodejs/node and tell me its star count",

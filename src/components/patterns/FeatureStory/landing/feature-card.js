@@ -9,6 +9,7 @@ import Text from 'components/elements/Text'
 import { ArrowLinkLabel } from 'components/patterns/ArrowLink'
 import ProBadge from 'components/patterns/ProBadge/ProBadge'
 
+import { featurePath } from '../features'
 import { FeatureIconTile } from './feature-icon'
 
 const CARD_HOVER_SHADOW = `0 22px 46px -28px rgba(${shadowInk}, 0.35)`
@@ -59,7 +60,7 @@ const Card = styled(Link)(
 )
 
 export const FeatureCard = ({ feature, showTeachLine = false, cta }) => {
-  const href = `/features/${feature.slug}`
+  const href = featurePath(feature)
   const teachLine = showTeachLine ? feature.teachLine : null
 
   return (

@@ -93,5 +93,6 @@ module.exports = {
   SKILLS_CONTENT_DIR,
   isFetchedPage,
   missingCheckedInPages,
-  pageExists
+  pageExists,
+  routeOf
 }

@@ -107,7 +107,7 @@ export const VERTICALS = [
     slug: 'scraping',
     name: 'Web scraping',
     product: 'Scraping API',
-    productHref: '/features/scraping',
+    productHref: '/scraping',
     docsHref: '/docs/guides/data-extraction',
     docsLabel: 'Data extraction guide',
     icon: 'code',

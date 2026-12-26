@@ -48,6 +48,19 @@ describe('vercel redirects', () => {
     expect([301, 302]).toContain(redirect.statusCode)
   })
 
+  test('the scraping page has one address, and the old one leads to it for good', () => {
+    expect(redirectFrom('/scraping')).toBeUndefined()
+    expect(redirectFrom('/features/scraping')).toEqual({
+      source: '/features/scraping',
+      destination: '/scraping',
+      permanent: true
+    })
+    expect(redirectFrom('/features/scraping.md')).toMatchObject({
+      destination: '/scraping.md',
+      permanent: true
+    })
+  })
+
   test.each(['/rss', '/rss/'])('%s sends readers to the blog feed', source => {
     expect(redirectFrom(source)).toEqual({
       source,

@@ -251,7 +251,7 @@ export const COMPARISON = {
     },
     {
       feature: 'Structured extraction',
-      href: '/features/scraping',
+      href: '/scraping',
       microlink: 'Any site',
       scraperapi: 'Named domains',
       note: 'Microlink data rules target any site with selector, selectorAll, regex and ordered fallbacks. ScraperAPI parses a fixed list of retail and search domains, or a parser you train.'

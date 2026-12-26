@@ -100,7 +100,7 @@ export const PATH_PRODUCTS = {
     '/tools/image-extractor',
     '/use-cases/website-to-markdown',
     '/use-cases/scraping',
-    '/features/scraping',
+    '/scraping',
     '/docs/guides/content-conversion',
     '/docs/guides/data-extraction',
     '/alternative/firecrawl',

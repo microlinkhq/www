@@ -10,8 +10,8 @@ export const CONTENT = {
   hero: {
     title: 'Turn any website into JSON with CSS selector rules',
     intro:
-      'Extract structured data from web pages with Microlink, including sites that build their content with JavaScript. Send a URL and one CSS selector per field to the [Scraping API](/features/scraping), and get typed JSON back. Every request costs the same, browser and proxy included.',
-    cta: { label: 'Start with the Scraping API', href: '/features/scraping' }
+      'Extract structured data from web pages with Microlink, including sites that build their content with JavaScript. Send a URL and one CSS selector per field to the [Scraping API](/scraping), and get typed JSON back. Every request costs the same, browser and proxy included.',
+    cta: { label: 'Start with the Scraping API', href: '/scraping' }
   },
   problem: {
     eyebrow: 'The problem',
@@ -158,7 +158,7 @@ export const CONTENT = {
     headlinePrefix: 'Ready to turn',
     headlineAccent: 'any page into JSON',
     body: 'Declare the fields, get typed JSON back. Start on the free API key and write your first rule in a minute.',
-    href: '/features/scraping',
+    href: '/scraping',
     label: 'Scrape your first page'
   },
   howTo: {

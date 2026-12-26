@@ -116,6 +116,7 @@ export const FEATURES = [
   },
   {
     slug: 'scraping',
+    href: '/scraping',
     name: 'Web Scraping',
     footerLabel: 'Web scraping',
     tag: null,
@@ -140,5 +141,7 @@ export const FEATURE_TOC = [
 const FEATURES_BY_SLUG = new Map(
   FEATURES.map(feature => [feature.slug, feature])
 )
+
+export const featurePath = ({ href, slug }) => href ?? `/features/${slug}`
 
 export const getFeature = slug => FEATURES_BY_SLUG.get(slug)

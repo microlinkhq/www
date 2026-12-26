@@ -11,9 +11,9 @@ export const ImagesApi = () => (
     caption={
       <>
         This page is one call to the{' '}
-        <Link href='/features/scraping'>web scraping API</Link>. One rule reads
-        every image, and the answer has each URL with its dimensions, format and
-        size as JSON.
+        <Link href='/scraping'>web scraping API</Link>. One rule reads every
+        image, and the answer has each URL with its dimensions, format and size
+        as JSON.
       </>
     }
     mqlCode={{ url: EXAMPLES[0].url, ...IMAGES_QUERY }}
