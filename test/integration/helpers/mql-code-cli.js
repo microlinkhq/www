@@ -7,13 +7,18 @@ import { helpText, run } from 'microlink.io/cli'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
 import { mqlCode } from '../../../src/helpers/mql-code.js'
+import {
+  PHONES,
+  namesThatDiffer,
+  pairsOfOptions,
+  paramsOf
+} from '../../utils/mql-options.js'
 
 const URL_WITH_QUERY = "https://example.com/it's?a=1&b=$c#d!!"
 
 const LINKS = { selectorAll: 'a', attr: 'href', type: 'url' }
 const IMAGES = { selectorAll: 'img', attr: 'src', type: 'url' }
 const EMAILS = { selector: 'html', attr: 'html', type: 'email' }
-const PHONES = { selector: 'body', type: 'phone' }
 const TECHNOLOGIES = { technologies: true, lighthouse: false }
 const LIGHTHOUSE = { technologies: false, lighthouse: true }
 
@@ -51,6 +56,18 @@ const toShellArguments = command =>
     .split('\0')
     .slice(0, -1)
 
+const toShellArgumentsOfAll = commands =>
+  execFileSync('bash', {
+    input: `microlink() { printf '%s\\0' "$@"; printf '\\1\\0'; }\n${commands.join(
+      '\n'
+    )}\n`,
+    maxBuffer: Infinity
+  })
+    .toString()
+    .split('\u0001\0')
+    .slice(0, -1)
+    .map(argv => argv.split('\0').slice(0, -1))
+
 const sentBy = async argv => {
   const requests = []
   vi.stubGlobal('fetch', async request => {
@@ -67,8 +84,6 @@ const sentBy = async argv => {
   expect(requests).toHaveLength(1)
   return paramsOf(requests[0])
 }
-
-const paramsOf = url => Object.fromEntries(new URL(url).searchParams)
 
 const expectedParams = (url, { headers, ...options }) => ({
   ...paramsOf(createClient().apiUrl(url, options)),
@@ -163,6 +178,30 @@ describe('the microlink.io CLI sends what the CLI example shows', () => {
     expect(await sentBy(toShellArguments(CLI))).toEqual(
       expectedParams(URL_WITH_QUERY, options)
     )
+  })
+
+  test('every pair of options', async () => {
+    const examples = pairsOfOptions()
+      .filter(options => !options.headers)
+      .map(options => ({
+        options,
+        command: mqlCode('https://a.com', options).CLI
+      }))
+      .filter(({ command }) => command)
+    const argvs = toShellArgumentsOfAll(examples.map(({ command }) => command))
+    expect(argvs).toHaveLength(examples.length)
+    const wrong = []
+    for (const [index, argv] of argvs.entries()) {
+      const { options, command } = examples[index]
+      const names = namesThatDiffer({
+        url: 'https://a.com',
+        options,
+        requests: [await sentBy(argv)],
+        sendsMeta: argv[0] === 'https://a.com'
+      })
+      if (names.length > 0) wrong.push(`${command}: ${names}`)
+    }
+    expect(wrong).toEqual([])
   })
 
   test('keeps shared options next to a command', async () => {

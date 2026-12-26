@@ -315,6 +315,12 @@ const data = await microlink.metadata('https://github.com', {
 })`)
     })
 
+    test('an empty brand object enables the brand in every example', () => {
+      expect(mqlCode(testUrl, { brand: {} })).toEqual(
+        mqlCode(testUrl, { brand: true })
+      )
+    })
+
     test('meta: true is the default, so the metadata call leaves it out', () => {
       expect(mqlCode(testUrl, { meta: true }).JavaScript).toContain(
         "const data = await microlink.metadata('https://github.com')"

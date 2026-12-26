@@ -9,7 +9,7 @@ export const mqlCode = (url, options = {}) => {
     throw new Error('URL parameter is required and must be a string')
   }
 
-  const sdkOptions = withEmptyChunksEnabled(options)
+  const sdkOptions = withEmptyChunksEnabled(withEmptyBrandEnabled(options))
   const { binding, sdkMethod, ...publicOptions } = sdkOptions
 
   const cliCommand = generateCliCommand(url, publicOptions)
@@ -65,6 +65,9 @@ const withChunkEnabled = rule =>
 const isMarkdownRule = rule => isOptionObject(rule) && rule.attr === 'markdown'
 
 const isFunctionRequest = options => typeof options.function === 'string'
+
+const withEmptyBrandEnabled = options =>
+  isEmptyOptionObject(options.brand) ? { ...options, brand: true } : options
 
 const withEmptyChunksEnabled = options => {
   if (isFunctionRequest(options)) return options
