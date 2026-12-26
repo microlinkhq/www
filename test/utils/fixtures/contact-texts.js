@@ -82,5 +82,54 @@ export const CONTACT_TEXTS = [
     countries: [],
     emails: [],
     phones: []
+  },
+  {
+    name: 'links in every spelling',
+    text: 'https://example.com?p=617-253-1000 http://example.com?p=617-253-1001\nwww.example.com?p=617-253-1002 HTTPS://example.com?p=617-253-1003\nEXAMPLE.COM/617-253-1004',
+    countries: ['US'],
+    emails: [],
+    phones: []
+  },
+  {
+    name: 'an address made of a phone number',
+    text: '617-253-1000@example.com',
+    countries: ['US'],
+    emails: ['617-253-1000@example.com'],
+    phones: []
+  },
+  {
+    name: 'list numbers next to phone numbers',
+    text: '12; 617-253-1000\nRoom 4, 617-253-1001',
+    countries: ['US'],
+    emails: [],
+    phones: ['+16172531000', '+16172531001']
+  },
+  {
+    name: 'an international number without separators',
+    text: '+16172531000',
+    countries: [],
+    emails: [],
+    phones: ['+16172531000']
+  },
+  {
+    name: 'an order number with an extension',
+    text: '6172531000 ext. 42',
+    countries: ['US'],
+    emails: [],
+    phones: []
+  },
+  {
+    name: 'three numbers of two countries in the order of the text',
+    text: '912 34 56 78 / 913 34 56 78 / 020 7946 0958',
+    countries: ['ES', 'GB'],
+    emails: [],
+    phones: ['+34912345678', '+34913345678', '+442079460958']
+  },
+  {
+    name: 'the shortest number it accepts',
+    text: 'Call 2 21 58',
+    countries: ['SH'],
+    emails: [],
+    phones: ['+29022158']
   }
 ]

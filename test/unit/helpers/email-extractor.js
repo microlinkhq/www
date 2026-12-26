@@ -57,10 +57,16 @@ test('one request asks for emails and phones', async () => {
   expect(microlink.request.mock.calls).toEqual([
     ['https://example.com', contactsQuery(['ES', 'US'])]
   ])
-  expect(contactsQuery(['ES', 'US']).data.phones.type).toEqual([
-    'phone',
-    { country: ['ES', 'US'] }
-  ])
+  expect(contactsQuery(['ES', 'US'])).toEqual({
+    data: {
+      emails: { selector: 'body', type: 'email' },
+      phones: {
+        selector: 'body',
+        type: ['phone', { country: ['ES', 'US'] }]
+      }
+    },
+    meta: false
+  })
   expect(contactsQuery().data.phones.type).toBe('phone')
 })
 

@@ -52,17 +52,13 @@ test('a reader that fails replaces the result until the next read', async () => 
   expect(view.result.emails).toEqual(FOUND.emails)
 })
 
-test('an older read that fails does not hide a newer result', async () => {
-  globalThis.__readContacts.mockImplementation(text => {
-    if (text === 'older') throw new Error('offline')
-    return FOUND
-  })
+test('a text replaced before the reader loads is not read', async () => {
   await act(async () => {
     view.read('older', [])
     view.read('newer', [])
   })
-  expect(view.error).toBeNull()
-  expect(view.result.emails).toEqual(FOUND.emails)
+  expect(globalThis.__readContacts.mock.calls).toEqual([['newer', []]])
+  expect(view.isLoading).toBe(false)
 })
 
 test('typing clears the message about an empty text', async () => {

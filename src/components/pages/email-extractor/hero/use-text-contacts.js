@@ -20,21 +20,17 @@ export const useTextContacts = () => {
     }
     submittedTextRef.current = value
     const attempt = ++latestRef.current
-    const isLatest = () => attempt === latestRef.current
-    setInputError('')
     setError(null)
     setIsLoading(true)
     try {
       const { readContacts } = await import('helpers/read-contacts')
-      if (isLatest()) {
-        setResult({ ...readContacts(value, countries), countries })
-      }
+      if (attempt !== latestRef.current) return
+      setResult({ ...readContacts(value, countries), countries })
     } catch {
-      if (!isLatest()) return
       setResult(null)
       setError({ message: READER_FAILED })
     } finally {
-      if (isLatest()) setIsLoading(false)
+      setIsLoading(false)
     }
   }, [])
 

@@ -42,7 +42,7 @@ export const fetchContacts = async (url, countries) => {
 }
 
 export const countriesOf = value => {
-  const codes = String(value ?? '')
+  const codes = String(value)
     .toUpperCase()
     .split(',')
     .map(code => code.trim())

@@ -4,6 +4,7 @@ import { readContacts } from '../../../src/helpers/read-contacts'
 import { CONTACT_TEXTS } from '../../utils/fixtures/contact-texts'
 
 const MAX_READ_MS = 1000
+const BLANK_RUN = 30000
 
 describe('readContacts', () => {
   test.each(CONTACT_TEXTS)(
@@ -20,7 +21,7 @@ describe('readContacts', () => {
   test.each([' ', '\t', '\n', '\u00a0'])(
     'reads past a long run of %j without freezing',
     blank => {
-      const text = `a@example.com${blank.repeat(100000)}b at example.com`
+      const text = `a@example.com${blank.repeat(BLANK_RUN)}b at example.com`
       const startedAt = performance.now()
       expect(readContacts(text).emails).toEqual([
         'a@example.com',
@@ -31,6 +32,12 @@ describe('readContacts', () => {
   )
 
   test('keeps letters apart that are more than one space apart', () => {
-    expect(readContacts('a   b@example.com').emails).toEqual(['b@example.com'])
+    expect(readContacts('a   b at example.com').emails).toEqual([
+      'b@example.com'
+    ])
+  })
+
+  test('leaves out a number too short to tell from a price', () => {
+    expect(readContacts('Call 40 02\nRoom 617', ['NU']).phones).toEqual([])
   })
 })

@@ -150,6 +150,7 @@ test('choosing a country reads only the text that was submitted', async () => {
   await run(() => view.handleCountries(['GB']))
   expect(view.pasted.isLoading).toBe(false)
   expect(view.pasted.result).toBeNull()
+  expect(view.pasted.inputError).toBe('')
   await paste(SECRET_TEXT)
   await typeText('')
   await run(() => view.handleCountries(['US']))
@@ -269,9 +270,30 @@ test('going back to the text reads it with the countries of that moment', async 
 test('going back to an open page keeps its result and its link', async () => {
   await run(() => view.page.handleExample(PAGE))
   await run(() => view.handleInput('text'))
+  expect(globalThis.__setQuery).toHaveBeenLastCalledWith(
+    { input: 'text' },
+    { replace: true }
+  )
   await goTo(`?url=${encodeURIComponent(PAGE)}`)
+  expect(globalThis.__setQuery).toHaveBeenLastCalledWith(
+    { url: PAGE },
+    { replace: true, navigate: false }
+  )
   expect(view.input).toBe('page')
   expect(view.page.inputUrl).toBe(PAGE)
   expect(view.page.result.emails).toEqual(['a@example.com'])
   expect(globalThis.__request).toHaveBeenCalledTimes(1)
+})
+
+test('leaving the field with the open link clears its message', async () => {
+  await run(() => view.handleCountries(['US']))
+  await run(() => view.page.handleExample(PAGE))
+  await run(() => view.page.handleChange({ target: { value: '' } }))
+  await run(() => view.page.handleSubmit(submit))
+  const leave = () =>
+    run(() => view.page.handleBlur({ target: { value: PAGE } }))
+  await leave()
+  expect(view.page.inputError).not.toBe('')
+  await leave()
+  expect(view.page.inputError).toBe('')
 })

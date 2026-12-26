@@ -60,6 +60,29 @@ describe('contacts result', () => {
     expect(text()).toBe('2 emails and 1 phone number on example.com')
   })
 
+  test('says when the contacts come from a text', async () => {
+    await mount(RESULT)
+    expect(page.text()).toContain('See the API call')
+    await page.unmount()
+    await mount({ ...RESULT, pageUrl: undefined })
+    expect(text()).toBe('2 emails and 1 phone number in your text')
+    expect(page.text()).not.toContain('See the API call')
+  })
+
+  test('marks the contact that was copied', async () => {
+    await mount(RESULT)
+    const icon = () =>
+      page
+        .byLabel('Copy a@example.com')
+        .childNodes.map(node => node.attributes.class)
+        .join()
+    expect(icon()).toContain('lucide-copy')
+    await press('Copy a@example.com')
+    const [[{ onSettled }]] = globalThis.__toClipboard.mock.calls
+    await page.run(() => onSettled(true))
+    expect(icon()).toContain('lucide-check')
+  })
+
   test('copies one contact or a whole list', async () => {
     await mount(RESULT)
     await press('Copy b@example.com')
@@ -94,6 +117,8 @@ describe('contacts result', () => {
   test('says that local numbers need a country', async () => {
     await mount({ ...RESULT, phones: [] })
     expect(allText()).toMatch(/Choose a phone country/)
+    expect(page.byLabel('Copy all emails')).toBeDefined()
+    expect(page.byLabel('Copy all phone numbers')).toBeUndefined()
   })
 
   test('does not ask for a country that is already chosen', async () => {
@@ -112,7 +137,11 @@ describe('contacts result', () => {
 
   test('draws part of a long list and says so', async () => {
     const emails = Array.from({ length: 2500 }, (_, i) => `u${i}@example.com`)
+    await mount({ ...RESULT, emails: emails.slice(0, MAX_ROWS) })
+    expect(allText()).not.toContain('Showing the first')
+    await page.unmount()
     await mount({ ...RESULT, emails })
+    expect(text()).toContain('2,500 emails')
     expect(page.all(node => node.nodeName === 'LI').length).toBe(
       MAX_ROWS + RESULT.phones.length
     )
