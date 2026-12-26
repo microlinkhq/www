@@ -31,8 +31,7 @@ const ImageExtractorPreview = () => (
       {TILES.map(background => (
         <Box
           key={background}
-          css={theme({ height: '44px', borderRadius: 2, p: 1 })}
-          style={{ background }}
+          css={theme({ height: '44px', borderRadius: 2, p: 1, background })}
         >
           <Flex
             css={theme({

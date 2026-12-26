@@ -26,8 +26,10 @@ const Card = styled(Flex).attrs({ as: 'li' })`
   transition: border-color ${transition.short}, box-shadow ${transition.short};
 
   &:has(input:checked) {
-    ${theme({ borderColor: 'link' })}
-    box-shadow: inset 0 0 0 1px ${colors.link};
+    ${theme({
+      borderColor: 'link',
+      boxShadow: `inset 0 0 0 1px ${colors.link}`
+    })}
   }
 
   &:has(input:focus-visible) {
