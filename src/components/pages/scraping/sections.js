@@ -1,4 +1,5 @@
 import React from 'react'
+import styled from 'styled-components'
 import { theme } from 'theme'
 
 import Box from 'components/elements/Box'
@@ -31,9 +32,15 @@ export const Rules = () => (
   </Section>
 )
 
+const LinkedTable = styled(FeatureTable)`
+  th a {
+    ${theme({ color: 'link', _hover: { color: 'hoverLink' } })}
+  }
+`
+
 const TypesTable = () => (
   <TableScroll>
-    <FeatureTable>
+    <LinkedTable>
       <thead>
         <tr>
           <th scope='col'>Type</th>
@@ -50,7 +57,7 @@ const TypesTable = () => (
           </tr>
         ))}
       </tbody>
-    </FeatureTable>
+    </LinkedTable>
   </TableScroll>
 )
 
