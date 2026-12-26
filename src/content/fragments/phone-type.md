@@ -10,4 +10,4 @@ Without `country`, it finds only the numbers written with a `+`. To find local n
 | `(617) 542-5942` | not found | `+16175425942` |
 | `6175425942` | not found | not found |
 
-A local number without separators, such as `6175425942`, is skipped in text, because an order number looks the same. A `tel:` link to it is read.
+A local number without separators, such as `6175425942`, is skipped in text, because an order number looks the same. With `country`, a `tel:` link to it is read.
