@@ -180,7 +180,25 @@ const getFieldList = (meta, filter) => {
   }
 }
 
-const readsDataWithoutSdkMethod = options =>
+const DATA_PRODUCTS = [
+  'screenshot',
+  'pdf',
+  'video',
+  'audio',
+  'insights',
+  'iframe',
+  'data',
+  'function',
+  'brand',
+  'network'
+]
+
+const soleProductOf = options => {
+  const products = DATA_PRODUCTS.filter(name => options[name])
+  if (products.length === 1) return products[0]
+}
+
+const combinesIntoMetadata = options =>
   Boolean(options.brand || (options.network && !isFunctionRequest(options)))
 
 const translateToSdkCalls = ({ sdkMethod, ...options }) => {
@@ -191,7 +209,28 @@ const translateToSdkCalls = ({ sdkMethod, ...options }) => {
     rest.headers = toForwardedHeaders(rest.headers)
   }
 
-  if (sdkMethod === 'metadata' || readsDataWithoutSdkMethod(rest)) {
+  const soleProduct =
+    meta === false && sdkMethod !== 'metadata' ? soleProductOf(rest) : undefined
+
+  if (soleProduct === 'brand') {
+    const { brand, ...shared } = rest
+    return [
+      {
+        method: 'brand',
+        binding: 'brand',
+        opts: { ...(brand === true ? {} : brand), ...shared }
+      }
+    ]
+  }
+
+  if (soleProduct === 'network') {
+    const { network, ...shared } = rest
+    return [
+      { method: 'network', binding: 'responses', input: network, opts: shared }
+    ]
+  }
+
+  if (sdkMethod === 'metadata' || combinesIntoMetadata(rest)) {
     const opts = meta === false ? { meta, ...rest } : rest
     return [{ method: 'metadata', binding: 'data', opts }]
   }
@@ -336,7 +375,7 @@ const translateToSdkCalls = ({ sdkMethod, ...options }) => {
       {
         method: 'extract',
         binding: `{ ${names.join(', ')} }`,
-        rules: data,
+        input: data,
         opts: shared
       }
     ]
@@ -359,7 +398,7 @@ const toJsUrl = url =>
     .replace(/\n/g, '\\n')
     .replace(/\r/g, '\\r')}'`
 
-const renderSdkCall = (url, { method, binding, fn, rules, opts }) => {
+const renderSdkCall = (url, { method, binding, fn, input, opts }) => {
   const hasOpts = Object.keys(opts).length > 0
   const jsUrl = toJsUrl(url)
 
@@ -373,10 +412,10 @@ const renderSdkCall = (url, { method, binding, fn, rules, opts }) => {
     )}\n)`
   }
 
-  if (method === 'extract') {
-    const args = [jsUrl, formatJavaScriptObject(rules, 0)]
+  if (input !== undefined) {
+    const args = [jsUrl, formatJavaScriptObject(input, 0)]
     if (hasOpts) args.push(formatJavaScriptObject(opts, 0))
-    return `const ${binding} = await microlink.extract(${args.join(', ')})`
+    return `const ${binding} = await microlink.${method}(${args.join(', ')})`
   }
 
   const call = hasOpts

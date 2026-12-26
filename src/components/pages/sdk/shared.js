@@ -1,6 +1,8 @@
 import React from 'react'
 import {
   Activity,
+  ArrowLeftRight,
+  SwatchBook,
   TextAlignStart,
   Aperture,
   AtSign,
@@ -94,6 +96,18 @@ export const METHOD_GROUPS = [
         title: 'text',
         icon: TextAlignStart,
         description: 'Readable plain text with the markup stripped out.'
+      },
+      {
+        title: 'brand',
+        icon: SwatchBook,
+        description:
+          'The design of a page: logo, colors, fonts, layout and components.'
+      },
+      {
+        title: 'network',
+        icon: ArrowLeftRight,
+        description:
+          'The data a page loads in the background, usually clean JSON.'
       }
     ]
   },
