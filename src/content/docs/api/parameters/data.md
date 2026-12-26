@@ -79,7 +79,7 @@ Set `type` to `number` to get a price as a number:
   }}
 />
 
-<Figcaption children="The page shows £51.77, and data.price is 51.77." />
+<Figcaption children="The page shows £51.77, and the rule returns 51.77." />
 
 <NumberType />
 
