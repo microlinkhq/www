@@ -26,6 +26,8 @@ const KEY_REQUIREMENT_STATEMENTS = {
     'A rule with `evaluate` needs an [API key](/docs/api/basics/authentication), and the free one works. Without one, the request fails with [EEVALUATE](/docs/api/basics/error-codes#eevaluate)',
   'src/content/docs/sdk/methods/extract/evaluate.md':
     'A rule with `evaluate` needs a client created with an `apiKey`, and the free one works',
+  'src/content/docs/sdk/getting-started/cli.md':
+    'Every subcommand except `search`, `function` and `network` runs on the free tier without credentials.',
   'src/content/docs/sdk/getting-started/overview.md':
     'So do the [scripts](/docs/api/parameters/scripts), [modules](/docs/api/parameters/modules) and [network](/docs/api/parameters/network) options and the [evaluate](/docs/sdk/methods/extract/evaluate) rule property.'
 }
