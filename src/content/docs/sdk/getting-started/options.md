@@ -65,6 +65,7 @@ const { url } = await microlink.screenshot('https://example.com', {
 - [scripts](/docs/api/parameters/scripts) `<string> | <string[]>`: injects scripts into the page, as code or URLs. It needs an `apiKey`.
 - [styles](/docs/api/parameters/styles) `<string> | <string[]>`: injects styles into the page, as CSS rules or URLs.
 - [modules](/docs/api/parameters/modules) `<string> | <string[]>`: injects ES modules into the page. It needs an `apiKey`.
+- [network](/docs/api/parameters/network) `<string> | <string[]>`: returns the XHR and fetch responses whose URL matches a pattern. It needs an `apiKey`.
 
 Dismiss a consent dialog, hide the promo banner, and wait for the chart to render before capturing:
 

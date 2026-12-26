@@ -61,6 +61,7 @@ const TOOL_FRAGMENTS = {
   EEVALUATE: () => <FreeKeyPrompt subject='Evaluate runs' cta='eevaluate' />,
   ESCRIPTS: () => <FreeKeyPrompt subject='Scripts run' cta='escripts' />,
   EMODULES: () => <FreeKeyPrompt subject='Modules run' cta='emodules' />,
+  ENETWORK: () => <FreeKeyPrompt subject='Network runs' cta='enetwork' />,
   ERATE: () =>
     'You\u2019ve reached your request limit. Try again once it resets.',
   ETIMEOUT: () => 'The page took too long to respond. Try again in a moment.',

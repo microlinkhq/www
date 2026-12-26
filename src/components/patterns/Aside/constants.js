@@ -425,6 +425,10 @@ const ROUTES_API = [
         href: '/docs/api/parameters/modules'
       },
       {
+        name: 'network',
+        href: '/docs/api/parameters/network'
+      },
+      {
         name: 'palette',
         href: '/docs/api/parameters/palette'
       },
@@ -708,6 +712,10 @@ const ROUTES_GUIDES = [
           {
             name: 'Page preparation',
             href: '/docs/guides/data-extraction/page-preparation'
+          },
+          {
+            name: 'Page API',
+            href: '/docs/guides/data-extraction/page-api'
           },
           {
             name: 'Delivery and response shaping',

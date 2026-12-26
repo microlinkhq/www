@@ -604,6 +604,28 @@
             }
           },
           {
+            "name": "network",
+            "in": "query",
+            "required": false,
+            "description": "Get the data a page loads in the background, usually clean JSON, by matching the URLs of its XHR and fetch responses. Requires an API key (free plan included).",
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ]
+            },
+            "externalDocs": {
+              "url": "https://microlink.io/docs/api/parameters/network"
+            }
+          },
+          {
             "name": "palette",
             "in": "query",
             "required": false,
@@ -1596,6 +1618,7 @@
               "EEVALUATE",
               "ESCRIPTS",
               "EMODULES",
+              "ENETWORK",
               "EFATALCLIENT",
               "EFORBIDDENURL",
               "EGOOGLELINK",

@@ -11,7 +11,7 @@ import {
   read
 } from '../utils/mql-examples'
 
-const KEY_GATED_OPTIONS = ['scripts', 'modules', 'evaluate']
+const KEY_GATED_OPTIONS = ['scripts', 'modules', 'evaluate', 'network']
 
 const CREATES_CLIENT = /\bcreateClient\(/
 
@@ -20,12 +20,14 @@ const KEY_REQUIREMENT_STATEMENTS = {
     'Scripts need an [API key](/docs/api/basics/authentication), and the free one works. Without one, the request fails with [ESCRIPTS](/docs/api/basics/error-codes#escripts)',
   'src/content/docs/api/parameters/modules.md':
     'Modules need an [API key](/docs/api/basics/authentication), and the free one works. Without one, the request fails with [EMODULES](/docs/api/basics/error-codes#emodules)',
+  'src/content/docs/api/parameters/network.md':
+    'It needs an [API key](/docs/api/basics/authentication), and the free one works. Without one, the request fails with [ENETWORK](/docs/api/basics/error-codes#enetwork)',
   'src/content/docs/api/parameters/data.md':
     'A rule with `evaluate` needs an [API key](/docs/api/basics/authentication), and the free one works. Without one, the request fails with [EEVALUATE](/docs/api/basics/error-codes#eevaluate)',
   'src/content/docs/sdk/methods/extract/evaluate.md':
     'A rule with `evaluate` needs a client created with an `apiKey`, and the free one works',
   'src/content/docs/sdk/getting-started/overview.md':
-    'So do the [scripts](/docs/api/parameters/scripts) and [modules](/docs/api/parameters/modules) options and the [evaluate](/docs/sdk/methods/extract/evaluate) rule property.'
+    'So do the [scripts](/docs/api/parameters/scripts), [modules](/docs/api/parameters/modules) and [network](/docs/api/parameters/network) options and the [evaluate](/docs/sdk/methods/extract/evaluate) rule property.'
 }
 
 const keylessClientSnippets = option =>
@@ -55,6 +57,33 @@ describe('key requirement statements', () => {
     '%s says the option needs a key',
     (file, statement) => {
       expect(read(file)).toContain(statement)
+    }
+  )
+})
+
+test('the SDK overview lists every gated option among what a free key opens', () => {
+  const freeKeyList = read('src/content/docs/sdk/getting-started/overview.md')
+    .split('\n')
+    .find(line => line.startsWith('Sign up for a free API key'))
+  expect(
+    KEY_GATED_OPTIONS.filter(
+      option => !new RegExp(`\\b${option}\\b`).test(freeKeyList)
+    )
+  ).toEqual([])
+})
+
+describe('the SDK shared options', () => {
+  const options = read('src/content/docs/sdk/getting-started/options.md')
+
+  test.each(['scripts', 'modules', 'network'])(
+    'list %s and say it needs a key',
+    option => {
+      const entry = options
+        .split('\n')
+        .find(line =>
+          line.startsWith(`- [${option}](/docs/api/parameters/${option})`)
+        )
+      expect(entry).toContain('It needs an `apiKey`.')
     }
   )
 })

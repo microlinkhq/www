@@ -739,6 +739,10 @@
       "destination": "/docs/api/basics/error-codes#emodules"
     },
     {
+      "source": "/enetwork",
+      "destination": "/docs/api/basics/error-codes#enetwork"
+    },
+    {
       "source": "/efatal",
       "destination": "/docs/api/basics/error-codes#efatal"
     },
