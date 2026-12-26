@@ -730,6 +730,63 @@ const phones = await microlink.phones('https://example.com', {
     "ES"
   ]
 })`)
+      expect(result.CLI).toBe(
+        'microlink phones https://example.com --selector footer --country US --country ES'
+      )
+    })
+
+    test.each([
+      [
+        ['phone', { country: 'US' }],
+        'microlink phones https://a.com --country US'
+      ],
+      [['phone'], 'microlink phones https://a.com'],
+      [
+        ['phone', { country: 'US', region: 'MA' }],
+        'microlink https://a.com --data.phones.selector body --data.phones.type.0 phone --data.phones.type.1.country US --data.phones.type.1.region MA'
+      ]
+    ])('the CLI example of a phone rule with type %j', (type, command) => {
+      const { CLI } = mqlCode('https://a.com', {
+        data: { phones: { selector: 'body', type } }
+      })
+      expect(CLI).toBe(command)
+    })
+
+    test.each([
+      [{ emails: { selector: 'body', type: ['phone', { country: 'US' }] } }],
+      [{ phones: { selector: 'body', type: ['enum', ['US']] } }],
+      [{ phones: { selector: 'body', type: 'email' } }],
+      [
+        {
+          phones: { selector: 'body', type: 'phone' },
+          title: { selector: 'h1' }
+        }
+      ]
+    ])('%j stays an extract call', data => {
+      expect(mqlCode('https://a.com', { data }).JavaScript).toContain(
+        'await microlink.extract('
+      )
+    })
+
+    test('a phone rule keeps the attribute it reads', () => {
+      const { JavaScript, CLI } = mqlCode('https://a.com', {
+        data: { phones: { selector: 'a', attr: 'href', type: 'phone' } }
+      })
+      expect(JavaScript).toContain('selector: "a",\n  attr: "href"')
+      expect(CLI).toBe(
+        'microlink phones https://a.com --selector a --attr href'
+      )
+    })
+
+    test('shared options stay next to the country', () => {
+      const { JavaScript, CLI } = mqlCode('https://a.com', {
+        data: {
+          phones: { selector: 'body', type: ['phone', { country: 'US' }] }
+        },
+        ttl: '1d'
+      })
+      expect(JavaScript).toContain('country: "US",\n  ttl: "1d"')
+      expect(CLI).toBe('microlink phones https://a.com --ttl 1d --country US')
     })
 
     test('data rules become extract with shared options as third argument', () => {

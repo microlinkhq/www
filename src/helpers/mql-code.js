@@ -745,10 +745,10 @@ const toCliContent = method => ({
   ])
 })
 
-const toCliCollection = method => ({
+const toCliCollection = (method, ownFlags = []) => ({
   prefix: `data.${method}`,
   defaults: flattenObject(COLLECTION_METHODS[method], `data.${method}`),
-  flags: new Set([...CONTENT_OPTIONS, 'attr'])
+  flags: new Set([...CONTENT_OPTIONS, 'attr', ...ownFlags])
 })
 
 const CLI_PRODUCTS = {
@@ -797,7 +797,7 @@ const CLI_PRODUCTS = {
   html: toCliContent('html'),
   text: toCliContent('text'),
   emails: toCliCollection('emails'),
-  phones: toCliCollection('phones'),
+  phones: toCliCollection('phones', ['country']),
   links: toCliCollection('links'),
   images: toCliCollection('images')
 }
@@ -838,7 +838,16 @@ const joinExcludeList = rule =>
     ? { ...rule, exclude: rule.exclude.join(',') }
     : rule
 
+const toCliPhonesParams = options => {
+  const { country, ...rule } = withCountryAsOption(options.data.phones)
+  const params = flattenObject({ ...options, data: { phones: rule } })
+  return country == null
+    ? params
+    : { ...params, 'data.phones.country': country }
+}
+
 const toCliParams = (method, options) => {
+  if (method === 'phones') return toCliPhonesParams(options)
   if (!CONTENT_METHODS.includes(method)) return flattenObject(options)
   const { data, ...shared } = options
   return flattenObject({
@@ -896,7 +905,9 @@ const toCliFlag = ([name, value]) => {
 
 const generateCliCommand = (url, { apiKey, ...options }) => {
   const { method, data, flags } = toCliCommand(expandFormatShorthands(options))
-  const entries = Object.entries(flags)
+  const entries = Object.entries(flags).flatMap(([name, value]) =>
+    [value].flat().map(item => [name, item])
+  )
   if (!entries.every(isSentByCli)) return
 
   const args = [
