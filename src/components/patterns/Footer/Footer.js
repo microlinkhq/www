@@ -118,6 +118,7 @@ const FOOTER_COLUMNS = [
       { label: 'Website Screenshot', href: '/tools/website-screenshot' },
       { label: 'HTML to Image', href: '/tools/html-to-image' },
       { label: 'Image Extractor', href: '/tools/image-extractor' },
+      { label: 'Email Extractor', href: '/tools/email-extractor' },
       { label: 'Embed URL', href: '/tools/embed-url' },
       { label: 'URL to Markdown', href: '/tools/url-to-markdown' },
       { label: 'Video Downloader', href: '/tools/video-downloader' },
