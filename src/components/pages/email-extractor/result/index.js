@@ -40,7 +40,7 @@ const NoContacts = ({ countries, pageUrl }) => (
 const PersonalDataNote = () => (
   <Text
     as='p'
-    css={theme({ pt: 3, px: [3, 0], fontSize: 0, color: 'black60' })}
+    css={theme({ pt: 3, px: [3, 3, 3, 0], fontSize: 0, color: 'black60' })}
   >
     A published contact is still personal data. Privacy laws apply when you
     store it, and most countries have rules about emails nobody asked for.
@@ -79,7 +79,7 @@ export const ContactsResult = ({ result }) => {
           justifyContent: 'space-between',
           flexWrap: 'wrap',
           gap: 3,
-          px: [3, 0]
+          px: [3, 3, 3, 0]
         })}
       >
         <Text
@@ -110,7 +110,7 @@ export const ContactsResult = ({ result }) => {
           alignItems: 'start',
           gap: 3,
           pt: 3,
-          px: [3, 0]
+          px: [3, 3, 3, 0]
         })}
       >
         <ContactList
@@ -132,7 +132,7 @@ export const ContactsResult = ({ result }) => {
       </Box>
       <PersonalDataNote />
       {pageUrl && (
-        <Flex css={theme({ pt: 3, px: [3, 0], fontSize: 1 })}>
+        <Flex css={theme({ pt: 3, px: [3, 3, 3, 0], fontSize: 1 })}>
           <ArrowLink href='#api'>See the API call behind it</ArrowLink>
         </Flex>
       )}
