@@ -14,10 +14,14 @@ test.each([
 
 test.each([
   ['a text that starts differently', 'two', 'one…'],
-  ['a list with another length', ['a', 'b'], ['a', '… 2 more']],
+  ['a missing text', undefined, 'one…'],
+  ['a shorter list', ['a', 'b'], ['a', '… 2 more']],
+  ['a longer list', ['a', 'b', 'c', 'd'], ['a', '… 2 more']],
+  ['a missing list', undefined, ['a']],
   ['a list with another item', ['b'], ['a']],
   ['a missing field', {}, { a: 1 }],
   ['a missing header', {}, { date: 'Sat' }],
+  ['missing headers', undefined, { date: 'Sat' }],
   ['a missing object', null, { a: 1 }],
   ['a number written as text', '51.77', 51.77]
 ])('rejects %s', (_, actual, excerpt) => {

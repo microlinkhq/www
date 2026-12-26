@@ -383,7 +383,7 @@ const COMPARISON_DATA = [
     feature: 'Emails, links, images, text, and HTML in one\u00a0request',
     microlink: true,
     firecrawl: true,
-    note: 'Firecrawl returns the text as\u00a0Markdown.'
+    note: 'Firecrawl has no plain text format: the text comes as Markdown or through a CSS\u00a0rule.'
   },
   {
     feature: 'Built\u2011in rotating\u00a0proxy',
@@ -584,7 +584,7 @@ const HONESTY_ITEMS = [
 
 export const META = {
   title: 'Firecrawl Alternative: Flat Price for PDFs and JSON',
-  description: `Convert long PDFs and extract JSON at one flat price per request. Firecrawl adds 1 credit per PDF page and ${LLM_FORMAT_SURCHARGE} to extract JSON with AI. Compare the monthly cost.`
+  description: `Convert long PDFs and extract JSON at one flat price per request. Firecrawl adds 1 credit per PDF page and ${LLM_FORMAT_SURCHARGE} per page of AI JSON. Compare the monthly cost.`
 }
 
 export const STRUCTURED = alternativeStructured({

@@ -69,8 +69,8 @@ export const TestedRequests = () => (
         <>
           We ran each of these requests on{' '}
           <time dateTime={TESTED_AT}>{TESTED_ON}</time>, and this is what came
-          back, with long values cut at the “…”. Copy one or press play to run
-          it&nbsp;yourself.
+          back, with long values cut at the “…” and some fields left out. Copy
+          one or press play to run it&nbsp;yourself.
         </>
       }
     />

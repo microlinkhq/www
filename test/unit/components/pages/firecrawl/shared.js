@@ -134,10 +134,9 @@ describe('Firecrawl comparison rows', () => {
 })
 
 describe('Firecrawl features that shipped on both sides', () => {
-  const noteOf = feature =>
-    plainText(
-      COMPARISON.rows.find(row => normalize(row.feature) === feature).note
-    )
+  const rowOf = feature =>
+    COMPARISON.rows.find(row => normalize(row.feature) === feature)
+  const noteOf = feature => plainText(rowOf(feature).note)
 
   test('says Firecrawl also has CSS rules at the base price', () => {
     expect(noteOf('Structured data extraction')).toContain(
@@ -154,9 +153,14 @@ describe('Firecrawl features that shipped on both sides', () => {
     'Emails, links, images, text, and HTML in one request'
   ])('%s is on both sides, with a note on the difference', feature => {
     expect(noteOf(feature)).not.toBe('')
-    expect(
-      COMPARISON.rows.find(row => normalize(row.feature) === feature)
-    ).toMatchObject({ microlink: true, firecrawl: true })
+    expect(rowOf(feature)).toMatchObject({ microlink: true, firecrawl: true })
+  })
+
+  test('credits Firecrawl for the prices and checks it does have', () => {
+    expect(rowOf('Prices with currency and checked values')).toMatchObject({
+      microlink: true,
+      firecrawl: 'Partial'
+    })
   })
 
   test('says a prompt has no equivalent on Microlink', () => {

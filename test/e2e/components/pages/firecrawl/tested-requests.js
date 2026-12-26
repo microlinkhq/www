@@ -13,18 +13,17 @@ const run = async ({ apiKey, ...query }) => {
     url.searchParams.set(key, value)
   )
   const response = await fetch(url, { headers: { 'x-api-key': API_KEY } })
-  const { data } = await response.json()
-  return data
+  return response.json()
 }
 
 describe.skipIf(!API_KEY)('requests on the Firecrawl page', () => {
   test.concurrent.each(TESTED_REQUESTS)(
     '$id returns what the page shows',
     async ({ request, response }) => {
-      const data = await run(request)
+      const payload = await run(request)
       expect(
-        matchesExcerpt(data, response),
-        JSON.stringify(data).slice(0, 2000)
+        matchesExcerpt(payload.data, response),
+        JSON.stringify(payload).slice(0, 2000)
       ).toBe(true)
     },
     TEST_TIMEOUT
