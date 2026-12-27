@@ -5,6 +5,7 @@ description: 'Connect Microlink MCP to your AI client to search Google, read pag
 
 import { Terminal } from 'components/markdown/Terminal'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { MAX_PLAN_REQUEST_TIMEOUT_SECONDS } from 'helpers/plan-timeouts'
 
 Microlink MCP exposes [Microlink API](/docs/api/getting-started/overview/) as MCP tools for assistants like Claude, Codex, Cursor, and VS Code.
 
@@ -301,4 +302,4 @@ When a call fails, the server sets `isError` to `true` and returns the error in 
 - `from` and `to` are the first and last day, both included. Either one works alone, and neither goes with `period`. They work with the types `search`, `news`, `videos` and `images`.
 - `include` and `exclude` take a domain or a list, up to 10 domains between the two. They work with the types `search`, `videos` and `images`.
 
-A search with dates or sites can take up to 90 seconds, and some clients stop waiting at 60. If yours does, give it a longer time limit.
+A search with dates or sites can take up to {MAX_PLAN_REQUEST_TIMEOUT_SECONDS} seconds, within the [time limit of your plan](/docs/api/parameters/timeout#plan-limits). A search that reaches the limit may answer fewer results. Some clients stop waiting at 60 seconds. If yours does, give it a longer time limit.
