@@ -1,4 +1,4 @@
-import { useCallback, useRef, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 import { recallText, rememberText } from '../last-read'
 
 export const READER_FAILED =
@@ -8,7 +8,7 @@ export const useTextContacts = emptyMessage => {
   const [recalled] = useState(recallText)
   const [text, setText] = useState(recalled?.text ?? '')
   const [inputError, setInputError] = useState('')
-  const [result, setResult] = useState(recalled?.result ?? null)
+  const [lastRead, setLastRead] = useState(recalled)
   const [error, setError] = useState(null)
   const [isLoading, setIsLoading] = useState(false)
   const latestRef = useRef(0)
@@ -16,6 +16,10 @@ export const useTextContacts = emptyMessage => {
     text: recalled?.text ?? '',
     countries: recalled?.result.countries ?? []
   })
+
+  useEffect(() => {
+    rememberText(lastRead)
+  }, [lastRead])
 
   const read = useCallback(
     async (value, countries) => {
@@ -25,8 +29,7 @@ export const useTextContacts = emptyMessage => {
       setError(null)
       if (!text) {
         setInputError(emptyMessage)
-        setResult(null)
-        rememberText(null)
+        setLastRead(null)
         setIsLoading(false)
         return
       }
@@ -34,12 +37,13 @@ export const useTextContacts = emptyMessage => {
       try {
         const { readContacts } = await import('helpers/read-contacts')
         if (attempt !== latestRef.current) return
-        const nextResult = { ...readContacts(text, countries), countries }
-        setResult(nextResult)
-        rememberText({ text, result: nextResult })
+        setLastRead({
+          text,
+          result: { ...readContacts(text, countries), countries }
+        })
       } catch {
         if (attempt !== latestRef.current) return
-        setResult(null)
+        setLastRead(null)
         setError({ message: READER_FAILED })
       } finally {
         setIsLoading(false)
@@ -60,7 +64,7 @@ export const useTextContacts = emptyMessage => {
   return {
     text,
     inputError,
-    result,
+    result: lastRead?.result ?? null,
     error,
     isLoading,
     read,

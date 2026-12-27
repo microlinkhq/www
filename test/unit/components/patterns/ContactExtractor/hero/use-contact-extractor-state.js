@@ -383,3 +383,21 @@ test('leaving for another page does not read its address', async () => {
   expect(view.countries).toEqual([])
   expect(globalThis.__request).toHaveBeenCalledTimes(1)
 })
+
+test('a page that answers late does not replace the one shown', async () => {
+  const other = 'https://example.com/about'
+  let answerFirst
+  globalThis.__request.mockImplementationOnce(
+    () =>
+      new Promise(resolve => {
+        answerFirst = resolve
+      })
+  )
+  await run(() => view.page.handleExample(other))
+  await run(() => view.page.handleExample(PAGE))
+  await run(() => answerFirst({ data: { emails: ['late@example.com'] } }))
+  expect(view.page.result.emails).toEqual(['a@example.com'])
+  await openTool(EMAIL_TOOL, { url: PAGE })
+  expect(view.page.result.emails).toEqual(['a@example.com'])
+  expect(globalThis.__request).toHaveBeenCalledTimes(2)
+})

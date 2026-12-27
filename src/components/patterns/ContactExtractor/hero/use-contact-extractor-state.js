@@ -1,4 +1,4 @@
-import { useCallback, useMemo, useState } from 'react'
+import { useCallback, useEffect, useMemo, useState } from 'react'
 
 import {
   WEB_URL,
@@ -24,14 +24,6 @@ const toInputQuery = (input, url, countries) =>
     ? { input: TEXT_INPUT, ...toQuery('', countries) }
     : toQuery(url, countries)
 
-const readPage = async (kind, url, countries) => {
-  const recalled = recallPage(kind, url, countries)
-  if (recalled) return recalled
-  const result = await fetchContacts(url, countries)
-  rememberPage(result)
-  return result
-}
-
 const toContactsRequest = ({ kind, emptyLink, invalidLink }) => ({
   ...WEB_URL,
   keyOf: (value, countries) => `${WEB_URL.keyOf(value)} ${countries}`,
@@ -39,7 +31,8 @@ const toContactsRequest = ({ kind, emptyLink, invalidLink }) => ({
   invalidMessage: invalidLink,
   errorMessage: FETCH_FAILED,
   toQuery,
-  request: (url, countries) => readPage(kind, url, countries)
+  request: (url, countries) =>
+    recallPage(kind, url, countries) ?? fetchContacts(url, countries)
 })
 
 const inputOf = value => (value === TEXT_INPUT ? TEXT_INPUT : PAGE_INPUT)
@@ -52,6 +45,10 @@ export const useContactExtractorState = tool => {
   const pasted = useTextContacts(emptyText)
   const { readAgain } = pasted
   const { query, setQuery, setInputUrl, setInputError, load, isCurrent } = page
+
+  useEffect(() => {
+    if (page.result) rememberPage(page.result)
+  }, [page.result])
 
   const open = useCallback(
     (nextInput, url, nextCountries) => {

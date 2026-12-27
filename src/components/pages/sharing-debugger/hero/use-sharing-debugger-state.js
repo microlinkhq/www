@@ -1,5 +1,6 @@
-import React, { useState, useEffect } from 'react'
+import React, { useCallback, useState, useEffect } from 'react'
 import prependHttp from 'prepend-http'
+import { usePopState } from 'components/hook/use-pop-state'
 import { useQueryState } from 'components/hook/use-query-state'
 
 export const DEFAULT_URL = 'https://microlink.io'
@@ -49,9 +50,8 @@ export const useSharingDebuggerState = () => {
     }
   }, [query.url])
 
-  useEffect(() => {
-    const handlePopState = () => {
-      const params = new URLSearchParams(window.location.search)
+  usePopState(
+    useCallback(params => {
       const url = params.get('url')
 
       if (url) {
@@ -73,11 +73,8 @@ export const useSharingDebuggerState = () => {
           doFetchRef.current(DEFAULT_URL, { syncQuery: false })
         }
       }
-    }
-
-    window.addEventListener('popstate', handlePopState)
-    return () => window.removeEventListener('popstate', handlePopState)
-  }, [])
+    }, [])
+  )
 
   return {
     query,

@@ -98,6 +98,26 @@ test('an empty text is not carried to the next page', async () => {
   expect(recallText()).toBeNull()
 })
 
+test('a text that could not be read is not carried, nor the one before', async () => {
+  await read('a@example.com')
+  globalThis.__readContacts.mockImplementationOnce(() => {
+    throw new Error('offline')
+  })
+  await read('b@example.com')
+  expect(recallText()).toBeNull()
+})
+
+test('a text read after its page was left is not carried', async () => {
+  await act(async () => {
+    view.read('a@example.com', [])
+    root.unmount()
+  })
+  await vi.waitFor(() =>
+    expect(globalThis.__readContacts).toHaveBeenCalledTimes(1)
+  )
+  expect(recallText()).toBeNull()
+})
+
 test('an empty text drops the read before it and its result', async () => {
   await read('a@example.com')
   await act(async () => {
