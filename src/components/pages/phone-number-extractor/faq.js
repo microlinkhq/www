@@ -23,7 +23,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How many pages can I read for free?',
-    text: `${FREE_PLAN_REQUESTS_PER_DAY} a day, with no login, because each link is one Microlink API request. Pasted text has no limit. Your browser reads it, and it is never sent anywhere.`,
     answer: (
       <div>
         <b>{FREE_PLAN_REQUESTS_PER_DAY}&nbsp;a day</b>, with no login, because
@@ -39,7 +38,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can I get the emails as well?',
-    text: 'Yes, on the email extractor. The same read finds both, so when there are emails too, a link under your numbers opens them without using another request.',
     answer: (
       <div>
         Yes, on the <Link href='/tools/email-extractor'>email extractor</Link>.
@@ -50,7 +48,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can I extract phone numbers with an API?',
-    text: 'Yes. Send the link to the Microlink API with a data rule of type phone and the countries you expect. The answer is the list of numbers as JSON.',
     answer: (
       <div>
         Yes. Send the link to the Microlink API with a{' '}

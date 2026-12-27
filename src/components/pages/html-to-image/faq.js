@@ -13,7 +13,6 @@ const SIZE_LIST = `${SIZE_NAMES.slice(0, -1).join(', ')} and ${SIZE_NAMES.at(
 export const FAQ_ITEMS = [
   {
     question: 'How do I convert HTML to an image?',
-    text: 'Paste your HTML and CSS into the editor, or start from a template. Pick a size and PNG or JPG, and press Generate. When the image appears, press Download to save it, or copy its image URL.',
     answer: (
       <div>
         Paste your HTML and CSS into the editor, or start from a template. Pick
@@ -24,7 +23,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Is the HTML to image converter free?',
-    text: `Yes. Each image is one Microlink API request, ${FREE_PLAN_REQUESTS_PER_DAY} per day with or without a free account. No login and no watermark.`,
     answer: (
       <>
         <div>
@@ -41,7 +39,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can I convert an HTML file to JPG or PNG?',
-    text: 'Yes. Open the .html file in a text editor, copy the code and paste it into the editor above. Images, fonts and styles the file loads from your computer are not included, so link them by full URL.',
     answer: (
       <div>
         Yes. Open the .html file in a text editor, copy the code and paste it
@@ -52,7 +49,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can I turn a web page into an image from its URL?',
-    text: 'Yes, with a different tool. This one renders HTML you paste. For a page that is already online, paste its URL in the website screenshot tool, or in the full page screenshot tool to get the page from top to bottom.',
     answer: (
       <div>
         Yes, with a different tool. This one renders HTML you paste. For a page
@@ -68,7 +64,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Which formats and sizes can I export?',
-    text: `PNG and JPG, at the sizes social networks use: ${SIZE_LIST}. At 2x pixel density a 1200 by 630 card exports at 2400 by 1260 for sharp results on high density screens. Turn on Fit height to capture the whole page at the chosen width.`,
     answer: (
       <div>
         <b>PNG</b> and <b>JPG</b>, at the sizes social networks use: {SIZE_LIST}
@@ -80,7 +75,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What size should an Open Graph image be?',
-    text: '1200 by 630 pixels, a ratio of about 1.9:1. It is the size Facebook, LinkedIn, Slack and most chat apps use for link previews. Keep the title and logo away from the edges, since some apps crop the sides. Pick Open Graph in the size menu and generate at 2x for a 2400 by 1260 image that stays sharp on high density screens.',
     answer: (
       <div>
         <b>1200&nbsp;×&nbsp;630 pixels</b>, a ratio of about 1.9:1. It is the
@@ -93,7 +87,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can I make Open Graph images with it?',
-    text: 'Yes. Start from one of the Open Graph templates, change the text and colors, and copy the image URL. Set it as the og:image of your page, with the title of that page in the URL, and every page gets its own image.',
     answer: (
       <div>
         Yes. Start from one of the Open Graph templates, change the text and
@@ -105,7 +98,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How do I make one image per page from a template?',
-    text: 'Write {{name}} where a value changes, like {{title}} or {{author}}. Each one becomes a field under the editor and a parameter of the image URL. Change it in the URL and the API renders a new image, so one template covers every blog post, product or user. A value you leave out keeps the one you set in the tool.',
     answer: (
       <div>
         Write <b>{'{{name}}'}</b> where a value changes, like{' '}
@@ -119,7 +111,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Does JavaScript in my HTML run?',
-    text: 'Yes. The HTML is loaded in a real Chrome browser, so inline scripts run before the image is taken. fetch, XHR and WebSocket are blocked there, so a call that works in the live preview fails in the image: write the data in your HTML or pass it as a variable.',
     answer: (
       <div>
         Yes. The HTML is loaded in a real Chrome browser, so inline scripts run
@@ -131,7 +122,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How much HTML can I convert?',
-    text: 'The HTML is compressed and sent in the request, so a typical page or card fits. Large images or fonts written inline as base64 can make it too big: link them by URL instead.',
     answer: (
       <div>
         The HTML is compressed and sent in the request, so a typical page or
@@ -142,7 +132,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can I convert HTML to an image from my code?',
-    text: 'Yes. The image URL is a plain GET request to the Microlink API that answers with the image itself, so it works from any language, an img tag or a meta tag. To fill it from your code, set your values in the url parameter of that URL.',
     answer: (
       <div>
         Yes. The image URL is a plain GET request to the Microlink API that
@@ -155,7 +144,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Who sees the HTML I paste?',
-    text: 'Your HTML is sent to the Microlink API to be rendered, like any other API request. Do not paste passwords, API keys or personal data into it.',
     answer: (
       <div>
         Your HTML is sent to the Microlink API to be rendered, like any other

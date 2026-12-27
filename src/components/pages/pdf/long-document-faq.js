@@ -8,7 +8,6 @@ import {
 
 export const LONG_DOCUMENT_FAQ = {
   question: 'Does Microlink limit how long a document can be?',
-  text: `On Microlink a very long document can fail to render within the request timeout with an EPDFTOOLARGE error. The free plan stops at ${FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds and paid plans at ${PAID_REQUEST_TIMEOUT_SPAN} by plan, so a document that fails on the free plan can still pass on a bigger paid one. Adding detach does not lift this, because a detached request prints the document in one pass.`,
   answer: (
     <>
       <div>

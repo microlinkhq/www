@@ -350,7 +350,6 @@ export const FAQ_CAPTION =
 export const FAQ_ITEMS = [
   {
     question: 'Should I replace Playwright in my test suite?',
-    text: 'No. For end-to-end testing Playwright is the right tool: it runs Chromium, Firefox and WebKit, isolates every test, waits automatically and ships assertions, tracing and Codegen. Microlink replaces the other job Playwright often ends up doing, a production service that takes screenshots, prints PDFs or scrapes pages on demand.',
     answer: (
       <div>
         No. For end-to-end testing Playwright is the right tool: it runs
@@ -364,7 +363,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can I run my Playwright script on Microlink?',
-    text: 'Not as is. Most screenshot and PDF scripts become query parameters: fullPage, format, device, waitForSelector, headers and the rest map one to one. For custom steps, the function parameter runs your JavaScript with a Puppeteer page, not a Playwright one, so locators and expect calls need rewriting as Puppeteer calls.',
     answer: (
       <div>
         Not as is. Most screenshot and PDF scripts become query parameters:{' '}
@@ -380,7 +378,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Does Microlink support Firefox or WebKit?',
-    text: 'No. Microlink runs Chrome for every request, because one engine has to produce the screenshot, the PDF and the DOM consistently. If you need to see how a page renders in Safari or Firefox, run Playwright for that check.',
     answer: (
       <div>
         No. Microlink runs Chrome for every request, because one engine has to
@@ -396,7 +393,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How do PDFs compare with page.pdf?',
-    text: 'Both print through Chromium. Playwright implements page.pdf on Chromium only, so a Firefox or WebKit page cannot print. Microlink takes the same options as pdf parameters (format, margin, scale, pageRanges, landscape), keeps the Letter default and adds a 0.65 scale, a 0.35cm margin and printed backgrounds. The PDF comes back as a CDN URL instead of a buffer.',
     answer: (
       <div>
         Both print through Chromium. Playwright implements <code>page.pdf</code>{' '}
@@ -411,7 +407,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What does it cost compared with hosting Playwright?',
-    text: `${DEFAULT_PLAN.name} is ${STARTING_PRICE_USD} for ${ENTRY_VOLUME} requests a month, ${ENTRY_RATE_USD} per 1,000. The rate falls with each bigger plan, down to ${LOWEST_RATE_USD} on ${TOP_PLAN.name}, ${TOP_PRICE_USD} for ${TOP_VOLUME}, with the browser, proxy resolution and edge cache included. Playwright costs nothing to download; what you pay for is the machines, the memory each browser holds, the proxies, and the engineering time spent keeping browser builds and the Docker tag in step.`,
     answer: (
       <div>
         <Link href='/pricing'>{DEFAULT_PLAN.name}</Link>
@@ -421,7 +416,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What are the rate limits?',
-    text: `Paid plans have no per-minute rate limit and run ${PAID_CONCURRENCY}. The free API key runs ${FREE_PLAN_CONCURRENT_REQUESTS} requests at a time against ${FREE_PLAN_REQUESTS_PER_DAY} requests a day, and the same ${KEYLESS_REQUESTS_PER_DAY} screenshot, PDF or metadata requests a day work with no key at all. Functions need the key.`,
     answer: (
       <div>
         Paid plans have no per-minute rate limit and run{' '}
@@ -435,7 +429,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Does Microlink have an MCP server like Playwright MCP?',
-    text: 'Yes, with a different job. Playwright MCP lets an agent drive a browser step by step through accessibility snapshots. The Microlink MCP server gives an agent one tool call per URL that returns a screenshot, a PDF, markdown or metadata, with no browser session to manage.',
     answer: (
       <div>
         Yes, with a different job.{' '}

@@ -1,4 +1,5 @@
 import { OFFER_CURRENCY } from '../../../helpers/schema-org'
+import faqStructured from '../Faq/faq-structured'
 
 const CONTEXT = 'https://schema.org'
 
@@ -51,15 +52,5 @@ export const toolStructuredData = ({
       url: `${url}#how-it-works`
     }))
   },
-  {
-    '@context': CONTEXT,
-    '@type': 'FAQPage',
-    '@id': `${url}#faq`,
-    url,
-    mainEntity: faqItems.map(({ question, text }) => ({
-      '@type': 'Question',
-      name: question,
-      acceptedAnswer: { '@type': 'Answer', text }
-    }))
-  }
+  { ...faqStructured(faqItems), '@id': `${url}#faq`, url }
 ]

@@ -206,7 +206,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can I scrape JavaScript-rendered pages?',
-    text: 'Yes. Microlink runs a real browser when the page builds its content with JavaScript. It decides on its own, and you can force it with the prerender parameter.',
     answer: (
       <div>
         Yes. Microlink runs a real browser when the page builds its content with
@@ -217,7 +216,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What happens when a page blocks bots?',
-    text: 'With an API key, the free one included, Microlink retries the request through a proxy. If the page still refuses, you get an error that says so.',
     answer: (
       <div>
         With an API key, the free one included, Microlink retries the request
@@ -232,7 +230,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How much does each request cost?',
-    text: `One request, whatever the call does. A browser, a proxy, a screenshot or several outputs don’t multiply it, and cache hits are free. The free API key has ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests a day. Scraping APIs that charge in credits add to the price for each option.`,
     answer: (
       <div>
         One request, whatever the call does. A browser, a proxy, a screenshot or
@@ -247,7 +244,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can it scrape a whole website?',
-    text: 'Not in one call. Each request reads one URL. Get the list of pages from the sitemap, then send one request for each.',
     answer: (
       <div>
         Not in one call. Each request reads one URL. Get the list of pages from
@@ -258,7 +254,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Which languages can I use?',
-    text: 'Any that can send an HTTP request. There is an SDK for JavaScript, a command line tool, and a connector for AI agents. The examples on this page show the call in several languages.',
     answer: (
       <div>
         Any that can send an HTTP request. There is an{' '}

@@ -2,6 +2,7 @@ import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { ServerLocation } from '@gatsbyjs/reach-router'
 import { describe, expect, test, vi } from 'vitest'
+import { faqText } from '../../../utils/faq-text'
 
 vi.mock('helpers/template', () => ({ template: value => value }))
 
@@ -91,11 +92,7 @@ describe('alternative price comparisons', () => {
       ...(competitor.items || []),
       competitor.volume,
       page.CTA.caption,
-      ...page.FAQ_ITEMS.flatMap(({ question, text, answer }) => [
-        question,
-        text,
-        answer
-      ])
+      ...page.FAQ_ITEMS.flatMap(item => [item.question, faqText(item)])
     ].map(textOf)
 
     copy.forEach(text => expect(text).not.toContain('—'))
@@ -105,10 +102,9 @@ describe('alternative price comparisons', () => {
     '%s FAQ feeds both the page and the structured data',
     (_, page) => {
       expect(page.FAQ_ITEMS.length).toBeGreaterThan(0)
-      page.FAQ_ITEMS.forEach(({ question, text }) => {
-        expect(question.length).toBeGreaterThan(0)
-        expect(typeof text).toBe('string')
-        expect(text.length).toBeGreaterThan(0)
+      page.FAQ_ITEMS.forEach(item => {
+        expect(item.question.length).toBeGreaterThan(0)
+        expect(faqText(item).length).toBeGreaterThan(0)
       })
       const [, faq] = page.STRUCTURED
       expect(faq['@type']).toBe('FAQPage')

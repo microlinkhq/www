@@ -3,9 +3,9 @@ import toPlainText from './to-plain-text'
 const faqStructured = questions => ({
   '@context': 'https://schema.org',
   '@type': 'FAQPage',
-  mainEntity: questions.map(({ question, answer }) => ({
+  mainEntity: questions.map(({ question, text, answer = text }) => ({
     '@type': 'Question',
-    name: question,
+    name: toPlainText(question),
     acceptedAnswer: { '@type': 'Answer', text: toPlainText(answer) }
   }))
 })

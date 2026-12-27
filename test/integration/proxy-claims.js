@@ -33,7 +33,6 @@ const REJECTED_OPTION =
 const toProse = source =>
   source
     .replace(/<ProBadge\s*\/>/g, 'PRO')
-    .replace(/<ProxyHeadersTtlLinks[^>]*\/>/g, 'proxy, headers, and ttl')
     .replace(/<\/?[A-Za-z][^>]*>/g, '')
     .replace(/\{' '\}/g, ' ')
     .replace(/\*\*/g, '')

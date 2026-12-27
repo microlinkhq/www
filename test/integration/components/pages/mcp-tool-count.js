@@ -45,7 +45,7 @@ test('every tool count matches the tools of the hosted server', () => {
   expect(browserbase).toContain(`'${count} tools'`)
   expect(
     browserbase.match(new RegExp(`exposes ${count} tools\\s`, 'g'))
-  ).toHaveLength(2)
+  ).toHaveLength(1)
   expect(read('src/components/pages/integrations/faq.js')).toContain(
     `All ${word} tools`
   )

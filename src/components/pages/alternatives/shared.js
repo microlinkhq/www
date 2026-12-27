@@ -21,6 +21,7 @@ import {
   TOP_PRICE_USD,
   TOP_VOLUME
 } from 'helpers/pro-plans'
+import faqStructured from 'components/patterns/Faq/faq-structured'
 
 const PAGE_URL = `https://microlink.io${ALTERNATIVES_INDEX_HREF}`
 
@@ -49,7 +50,6 @@ export const FAQ_CAPTION =
 export const FAQ_ITEMS = [
   {
     question: 'Where do the competitor numbers come from?',
-    text: 'From each vendor’s own pricing page and documentation, linked from the page that uses them. Every page also names what the other tool does that Microlink does not, so the comparison holds up when you check it. For comparisons written by others, see where Microlink is featured.',
     answer: (
       <div>
         From each vendor’s own pricing page and documentation, linked from the
@@ -62,7 +62,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How does Microlink price a request?',
-    text: `One request per API call, whatever the call returns: a screenshot, a PDF, markdown, metadata or all of them together. Self-serve plans go from ${ENTRY_RATE_USD} per 1,000 requests on ${DEFAULT_PLAN.name} (${STARTING_PRICE_USD} for ${ENTRY_VOLUME}) to ${LOWEST_RATE_USD} on ${TOP_PLAN.name} (${TOP_PRICE_USD} for ${TOP_VOLUME}), and a response served from cache is not counted.`,
     answer: (
       <div>
         One request per API call, whatever the call returns: a screenshot, a
@@ -75,7 +74,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Which screenshot API is the best?',
-    text: 'It depends on what you need around the screenshot. Our comparison of the best screenshot APIs in 2026 puts six of them side by side on measured speed and price per 1,000, and says which one fits bulk jobs, uploads to your own bucket, SOC 2 or metadata.',
     answer: (
       <div>
         It depends on what you need around the screenshot.{' '}
@@ -90,7 +88,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Which HTML to PDF API is the best?',
-    text: 'It depends on where your documents come from. Our comparison of the best HTML to PDF APIs in 2026 puts five hosted APIs and one self-hosted server side by side on price per 1,000 and billing unit, and says which one fits raw HTML, office files, PDF/A or print typography.',
     answer: (
       <div>
         It depends on where your documents come from.{' '}
@@ -109,7 +106,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'I run Puppeteer or Playwright myself. Where do I start?',
-    text: 'With the page for the tool you run. The Puppeteer page lists what you stop running and how /function takes your existing page code. The Playwright page maps each call you make today to a Microlink parameter. Both say when keeping your own browser is the better choice.',
     answer: (
       <div>
         With the page for the tool you run:{' '}
@@ -142,16 +138,5 @@ export const STRUCTURED = [
       }))
     }
   },
-  {
-    '@context': 'https://schema.org',
-    '@type': 'FAQPage',
-    mainEntity: FAQ_ITEMS.map(({ question, text }) => ({
-      '@type': 'Question',
-      name: question,
-      acceptedAnswer: {
-        '@type': 'Answer',
-        text
-      }
-    }))
-  }
+  faqStructured(FAQ_ITEMS)
 ]

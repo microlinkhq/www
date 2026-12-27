@@ -251,9 +251,6 @@ export const FAQ_CAPTION =
 export const FAQ_ITEMS = [
   {
     question: 'How does ConvertAPI bill?',
-    text: `ConvertAPI’s pricing page bills per conversion. ${COMPETITOR_PLAN} is $${COMPETITOR_PRICE} a month for ${formatNumber(
-      COMPETITOR_VOLUME
-    )} conversions, and every plan charges $${COMPETITOR_OVERAGE} per extra conversion, ${OVERAGE_PER_THOUSAND} per 1,000. Microlink counts one request per PDF, from a web page or an office file.`,
     answer: (
       <>
         <div>
@@ -277,19 +274,6 @@ export const FAQ_ITEMS = [
     question: `What do ${formatNumber(
       COMPETITOR_VOLUME
     )} PDFs a month cost on ConvertAPI and Microlink?`,
-    text: `ConvertAPI ${COMPETITOR_PLAN} is $${COMPETITOR_PRICE} a month for ${formatNumber(
-      COMPETITOR_VOLUME
-    )} conversions, $${COMPETITOR_PER_THOUSAND} per 1,000, or $${COMPETITOR_ANNUAL_PRICE} a month billed annually, $${COMPETITOR_ANNUAL_PER_THOUSAND} per 1,000. Microlink ${
-      VOLUME_OFFER.name
-    } is $${VOLUME_OFFER.price} a month for ${
-      VOLUME_OFFER.volumeLabel
-    } requests, $${
-      VOLUME_OFFER.perThousand
-    } per 1,000 if you use them all. At exactly ${formatNumber(
-      COMPETITOR_VOLUME
-    )} PDFs ConvertAPI costs ${EXTRA_MONTHLY_COST} less, or ${ANNUAL_EXTRA_MONTHLY_COST} less billed annually. Its extra conversions cost $${COMPETITOR_OVERAGE} each, so on monthly billing Microlink costs less from ${formatNumber(
-      BREAK_EVEN_VOLUME + 1
-    )} PDFs.`,
     answer: (
       <>
         <div>
@@ -317,7 +301,6 @@ export const FAQ_ITEMS = [
   {
     question:
       'Can Microlink turn Word, Excel and PowerPoint files into PDFs like ConvertAPI?',
-    text: `Yes, from a URL. Pass the URL of a .docx, .xlsx or .pptx file with pdf=true and Microlink returns a PDF of the document, the same parameter that renders a web page. ${OFFICE_FIDELITY} ConvertAPI also converts Word, Excel and PowerPoint files.`,
     answer: (
       <>
         <div>
@@ -333,7 +316,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can Microlink merge, watermark or encrypt PDFs?',
-    text: `No. Microlink renders a URL to PDF, with no merge, watermark, encryption or PDF/A output. ConvertAPI covers those in its catalog of ${COMPETITOR_TOOLS} tools, along with OCR. If your pipeline post-processes every PDF, that is a real reason to stay.`,
     answer: (
       <>
         <div>
@@ -350,7 +332,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can I send raw HTML or upload a file to Microlink?',
-    text: 'No. Microlink renders a URL it can reach, so HTML your app generates or a file on your disk has to be served at a URL first. ConvertAPI takes the file directly.',
     answer: (
       <>
         <div>
@@ -364,7 +345,6 @@ export const FAQ_ITEMS = [
   LONG_DOCUMENT_FAQ,
   {
     question: 'How do I try Microlink without paying?',
-    text: `Microlink gives you ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card, ${FREE_PLAN_SCOPE}. ConvertAPI gives ${COMPETITOR_FREE_CONVERSIONS} free conversions on signup, also without a card.`,
     answer: (
       <>
         <div>

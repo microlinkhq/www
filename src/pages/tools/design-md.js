@@ -4,6 +4,7 @@ import Layout from 'components/patterns/Layout'
 import Meta from 'components/elements/Meta/Meta'
 import { Hero } from 'components/pages/design-md/hero'
 import Faq from 'components/patterns/Faq/Faq'
+import faqStructured from 'components/patterns/Faq/faq-structured'
 import { Link } from 'components/elements/Link'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { OFFER_CURRENCY } from 'helpers/schema-org'
@@ -13,12 +14,11 @@ const RESULTS_MAX_WIDTH = '1200px'
 
 const BRAND_DOCS = '/docs/api/parameters/brand'
 
-const BrandApi = () => <Link href={BRAND_DOCS}>Brand API</Link>
+const BRAND_API = <Link href={BRAND_DOCS}>Brand API</Link>
 
 const TOP_FAQ_ITEMS = [
   {
     question: 'What is a DESIGN.md file?',
-    text: 'A DESIGN.md is a plain-text description of a design system: YAML tokens for colors, typography, radius, spacing, motion and components, followed by prose sections. Coding agents such as Claude Code, Cursor and Codex read it to build UI that matches a brand.',
     answer: (
       <>
         <div>
@@ -38,7 +38,6 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'How do I create a DESIGN.md file?',
-    text: 'Enter a domain, pick the light or dark color scheme, and press Generate. The page previews the colors, fonts, type scale and components it found, then you copy or download the DESIGN.md. Try stripe.com, linear.app or vercel.com to see DESIGN.md examples.',
     answer: (
       <>
         <div>
@@ -54,11 +53,10 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'How does the generator extract a design system?',
-    text: 'It calls the Microlink Brand API, which opens the page in a real browser and reads the computed styles: the colors a control, a link or a brand variable uses, the fonts and type scale, spacing, radius, shadows, motion and component states. No language model writes the file: it is built from that answer in your browser, so the same site always gives the same DESIGN.md.',
     answer: (
       <>
         <div>
-          It calls the <BrandApi />, which opens the page in a real browser and
+          It calls the {BRAND_API}, which opens the page in a real browser and
           reads its <b>computed styles</b>: the{' '}
           <Link href={`${BRAND_DOCS}/colors`}>colors</Link> a control, a link or
           a brand variable uses, the{' '}
@@ -77,7 +75,6 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'How do I use the file with my coding agent?',
-    text: 'Download the file, save it as DESIGN.md in the root of your repository, and ask your agent to restyle a page using only its tokens.',
     answer: (
       <div>
         Download the file, save it as <b>DESIGN.md</b> in the root of your
@@ -88,18 +85,16 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'Is the DESIGN.md generator free?',
-    text: `Yes. It needs no login and no credit card, within the free plan of ${KEYLESS_REQUESTS_PER_DAY} requests per day. Call the Brand API from your code with an API key to read more sites.`,
     answer: (
       <div>
         Yes. It needs no login and no credit card, within the free plan of{' '}
-        {KEYLESS_REQUESTS_PER_DAY} requests per day. Call the <BrandApi /> from
+        {KEYLESS_REQUESTS_PER_DAY} requests per day. Call the {BRAND_API} from
         your code with an API key to read more sites.
       </div>
     )
   },
   {
     question: 'Why does a font show as blocked?',
-    text: 'The preview loads each font file the page uses. Some sites only serve their fonts to their own domain, so the browser refuses the file here and the preview falls back to the next font in the stack. The DESIGN.md still names the real family.',
     answer: (
       <div>
         The preview loads each font file the page uses. Some sites only serve
@@ -144,18 +139,9 @@ export const Head = () => (
         }
       },
       {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
+        ...faqStructured(TOP_FAQ_ITEMS),
         '@id': `${PAGE_URL}#faq`,
-        url: PAGE_URL,
-        mainEntity: TOP_FAQ_ITEMS.map(({ question, text }) => ({
-          '@type': 'Question',
-          name: question,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text
-          }
-        }))
+        url: PAGE_URL
       }
     ]}
   />

@@ -8,6 +8,7 @@ import {
 import { PAID_REQUEST_TIMEOUT_SPAN } from '../../../../../src/helpers/plan-timeouts'
 import { LONG_DOCUMENT_FAQ } from '../../../../../src/components/pages/pdf/long-document-faq'
 import toPlainText from '../../../../../src/components/patterns/Faq/to-plain-text'
+import { faqText } from '../../../../utils/faq-text'
 
 vi.mock('helpers/template', () => ({ template: value => value }))
 
@@ -87,7 +88,7 @@ describe('PDF alternative pages', () => {
     (_, page) => {
       const faq = officeAnswerOf(page)
       if (faq) {
-        expect(faq.text).toContain(OFFICE_FIDELITY)
+        expect(faqText(faq)).toContain(OFFICE_FIDELITY)
         expect(toPlainText(faq.answer)).toContain(OFFICE_FIDELITY)
       }
     }
@@ -101,15 +102,15 @@ describe('PDF alternative pages', () => {
     const honestyText = page.HONESTY.items
       .map(({ description }) => toPlainText(description))
       .join(' ')
-    const mentions = [faq?.text, whyText, honestyText].join(' ')
+    const mentions = [faq && faqText(faq), whyText, honestyText].join(' ')
     expect(mentions).toContain(OFFICE_FIDELITY)
   })
 
   test.each(PAGES)('%s scopes the free plan to its timeout', (_, page) => {
-    const free = page.FAQ_ITEMS.find(({ text }) =>
-      text.startsWith('Microlink gives you')
+    const free = page.FAQ_ITEMS.find(item =>
+      faqText(item).startsWith('Microlink gives you')
     )
-    expect(free.text).toContain(FREE_PLAN_SCOPE)
+    expect(faqText(free)).toContain(FREE_PLAN_SCOPE)
     expect(toPlainText(free.answer)).toContain(FREE_PLAN_SCOPE)
   })
 
@@ -147,7 +148,7 @@ describe('PDF alternative pages', () => {
   test.each(PAGES)(
     '%s states Microlink limits next to a per-minute FAQ',
     (_, page) => {
-      for (const { text } of page.FAQ_ITEMS) {
+      for (const text of page.FAQ_ITEMS.map(faqText)) {
         if (/per minute/.test(text)) {
           expect(text).toContain(
             'Microlink publishes no conversions-per-minute figure. Its paid plans run from 5 requests at a time'
@@ -169,7 +170,7 @@ describe('PDF alternative pages', () => {
         String(title),
         toPlainText(description)
       ]),
-      ...page.FAQ_ITEMS.map(({ text }) => text)
+      ...page.FAQ_ITEMS.map(faqText)
     ].join(' ')
     for (const figure of figures) expect(copy).toContain(figure)
   })
@@ -193,27 +194,14 @@ describe('PDF alternative pages', () => {
     }
   )
 
-  test.each(PAGES)(
-    '%s gives the same figures in both FAQ copies',
-    (_, page) => {
-      const figuresOf = copy =>
-        [...new Set(copy.match(/\$?\d[\d,]*(?:\.\d+)?/g))].sort()
-      for (const { text, answer } of page.FAQ_ITEMS) {
-        expect(figuresOf(toPlainText(answer))).toEqual(figuresOf(text))
-      }
-    }
-  )
-
   test.each(PAGES)('%s carries the long document FAQ', (_, page) => {
     expect(page.FAQ_ITEMS).toContain(LONG_DOCUMENT_FAQ)
   })
 
   test.each(PAGES)('%s turns header and footer templates on', (_, page) => {
-    for (const { text, answer } of page.FAQ_ITEMS) {
-      for (const copy of [text, toPlainText(answer)]) {
-        if (/headerTemplate|footerTemplate/.test(copy)) {
-          expect(copy).toContain('displayHeaderFooter')
-        }
+    for (const copy of page.FAQ_ITEMS.map(faqText)) {
+      if (/headerTemplate|footerTemplate/.test(copy)) {
+        expect(copy).toContain('displayHeaderFooter')
       }
     }
   })

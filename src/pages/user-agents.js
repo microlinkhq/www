@@ -16,7 +16,6 @@ import UserAgentList from 'components/pages/user-agents/UserAgentList'
 import UserAgentsFaq, {
   getFaqQuestions
 } from 'components/pages/user-agents/UserAgentsFaq'
-import toPlainText from 'components/patterns/Faq/to-plain-text'
 import { USER_AGENTS_COUNT } from 'components/pages/user-agents/counts'
 import {
   USER_AGENT_TYPES,
@@ -24,6 +23,7 @@ import {
 } from 'components/pages/user-agents/types'
 
 import userAgents from '../../static/user-agents.json'
+import faqStructured from 'components/patterns/Faq/faq-structured'
 
 export const Head = () => (
   <Meta
@@ -57,18 +57,7 @@ export const Head = () => (
           contentUrl: 'https://microlink.io/user-agents.json'
         }
       },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: getFaqQuestions().map(({ question, answer }) => ({
-          '@type': 'Question',
-          name: question,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text: toPlainText(answer)
-          }
-        }))
-      }
+      faqStructured(getFaqQuestions())
     ]}
   />
 )

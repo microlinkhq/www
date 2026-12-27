@@ -189,11 +189,10 @@ describe('alternative pages say Microlink runs background jobs', () => {
   test('copy about long documents says detach prints in one pass', async () => {
     const { HONESTY } = await pageOf('docraptor')
     const longDocuments = copyIn([
-      LONG_DOCUMENT_FAQ.text,
       LONG_DOCUMENT_FAQ.answer,
       HONESTY.items.map(({ description }) => description)
     ]).filter(text => /long document/i.test(text))
-    expect(longDocuments).toHaveLength(3)
+    expect(longDocuments).toHaveLength(2)
     for (const text of longDocuments) {
       expect(text).toMatch(DETACH_PRINTS_IN_ONE_PASS)
     }

@@ -383,7 +383,6 @@ export const FAQ_CAPTION =
 export const FAQ_ITEMS = [
   {
     question: 'Can I run my existing Puppeteer script on Microlink?',
-    text: 'Mostly as is. Remove puppeteer.launch() and page.goto(), take page from the function arguments and return the result. Everything after navigation, from page.click() to page.$$eval(), works unchanged because page is a full Puppeteer Page. The function can require() npm packages, and the result comes back under data.function.',
     answer: (
       <div>
         Mostly as is. Remove <code>puppeteer.launch()</code> and{' '}
@@ -403,7 +402,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Is there a Puppeteer screenshot API without writing code?',
-    text: 'Yes. Set screenshot: true on a request and Microlink returns a hosted image URL, with full page, element, device and viewport as parameters. pdf: true does the same for page.pdf(). No function is needed for either.',
     answer: (
       <div>
         Yes. Set <code>screenshot: true</code> on a request and Microlink
@@ -421,7 +419,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Which browser runs my code?',
-    text: 'Chrome. Microlink drives it through browserless, its open-source driver on top of Puppeteer, and keeps Chrome as the engine because the same rendering produces the screenshots, PDFs and DOM the API returns. Firefox is not available.',
     answer: (
       <div>
         Chrome. Microlink drives it through{' '}
@@ -438,7 +435,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What are the limits of a function call?',
-    text: `On paid plans a function gets ${PAID_FUNCTION_TIMEOUT_SPAN} seconds by plan, 128 MB of memory, unlimited code size and unrestricted outgoing requests. On the free plan it gets ${FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds, 64 MB, ${FREE_PLAN_FUNCTION_CODE_SIZE} bytes of code, ${FREE_PLAN_CONCURRENT_REQUESTS} concurrent requests and same-origin requests only. Hitting a limit returns a named error such as TimeoutError instead of failing the whole request.`,
     answer: (
       <div>
         On paid plans a function gets {PAID_FUNCTION_TIMEOUT_SPAN} seconds by
@@ -458,7 +454,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Why not run Puppeteer on AWS Lambda?',
-    text: 'You can, with work. Lambda caps a zip deployment at 250 MB unzipped including layers, and the Chrome for Testing build Puppeteer downloads is about 282 MB on Linux. One path is a container image, which Lambda accepts up to 10 GB, at the price of a larger cold start. The other is a trimmed build such as @sparticuz/chromium, with fonts added through a layer because the runtime ships none. Either way every cold start pays a browser launch.',
     answer: (
       <div>
         You can, with work. Lambda caps a zip deployment at 250&nbsp;MB unzipped
@@ -476,7 +471,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How does pricing compare to running my own servers?',
-    text: `The bigger the plan, the lower the rate: ${DEFAULT_PLAN.name} is ${STARTING_PRICE_USD} for ${ENTRY_VOLUME} calls a month, ${ENTRY_RATE_USD} per thousand, and ${TOP_PLAN.name} is ${TOP_PRICE_USD} for ${TOP_VOLUME}, ${LOWEST_RATE_USD} per thousand, with cache hits billed at zero. A server bills a fixed amount each month, and on top of it come the hours spent upgrading Chrome, fixing fonts and reaping processes. Low or spiky traffic usually favors the API; very high, steady traffic can favor your own box, once those hours are counted.`,
     answer: (
       <div>
         The bigger the <Link href='/pricing'>plan</Link>

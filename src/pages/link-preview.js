@@ -28,6 +28,7 @@ import { Clients } from 'components/patterns/Clients'
 import { CustomerStories } from 'components/patterns/CustomerStory/CustomerStories'
 import { CONTACT_QUESTION } from 'components/patterns/Faq/contact-question'
 import Faq from 'components/patterns/Faq/Faq'
+import faqStructured from 'components/patterns/Faq/faq-structured'
 import Features from 'components/patterns/Features/Features'
 import FetchProvider from 'components/patterns/FetchProvider'
 import Layout from 'components/patterns/Layout'
@@ -670,7 +671,6 @@ const CallToAction = () => (
 const TOP_FAQ_ITEMS = [
   {
     question: 'What is a link preview API?',
-    text: 'A link preview API takes any URL as input and returns the structured metadata behind it (title, description, image, logo, publisher, brand palette, and more) in a single JSON response. You can then render that data as a rich preview card, an unfurled chat message, a Twitter / X summary, or any layout that fits your product. Microlink merges Open Graph, Twitter Cards, JSON-LD, oEmbed, microdata, RDFa, and raw HTML tags into one predictable shape, so every URL returns the same fields.',
     answer: (
       <>
         <div>
@@ -692,7 +692,6 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'What is link unfurling, and how do I unfurl URLs?',
-    text: 'Link unfurling is the process of expanding a plain URL into a rich preview, the way Slack, Discord, WhatsApp, Telegram, and iMessage turn a pasted link into a card with title, description, image, and logo. To unfurl a URL programmatically, fetch its metadata with Microlink and render the response as a card. The same payload powers every preview style: Slack-style hero card, Telegram bubble, iOS notification, WhatsApp chat preview, or your own custom layout.',
     answer: (
       <>
         <div>
@@ -714,7 +713,6 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'Is there a free link preview API?',
-    text: `Yes. Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY} requests per day with proxy, headers and ttl, no credit card. Cached responses served from ${CDN_EDGES} Cloudflare edge locations do not count against your monthly limit. For production workloads, ${DEFAULT_PLAN.name} is ${STARTING_PRICE_EUR} a month for ${ENTRY_VOLUME} requests, with no per-minute rate limit and priority response, and bigger plans cover more volume.`,
     answer: (
       <>
         <div>
@@ -733,7 +731,6 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'How is this different from oEmbed or an embed API?',
-    text: "oEmbed is the open spec providers like YouTube, Spotify, and Twitter implement to expose ready-to-paste embed HTML, usually an interactive iframe. An embed API like Microlink's /embed product wraps oEmbed and falls back to scraping where the provider does not support it. The link preview API focuses on the underlying data: it returns the normalized metadata payload, and leaves the rendering entirely up to you. Choose link previews when you want to control the markup; choose embeds when you want the provider's native player.",
     answer: (
       <>
         <div>
@@ -754,7 +751,6 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'How do I build a custom URL preview from the API response?',
-    text: 'Fetch https://api.microlink.io?url=YOUR_URL&palette=true, then read data.title, data.description, data.image.url, data.logo.url, data.publisher, and data.image.palette. Map those fields into your own markup, in whatever HTML and CSS fits your design system. The metadata-api guide ships a worked example, and the custom-previews-with-ai guide includes six recipes (hero card, inline, tweet, telegram, notification, chat bubble) you can paste into Cursor or Claude Code. Prefer not to write the markup yourself? Design the card visually with the link preview component builder and copy a zero-dependency component for React, Vue, Svelte, Astro, and more.',
     answer: (
       <>
         <div>
@@ -793,7 +789,6 @@ const TOP_FAQ_ITEMS = [
   {
     question:
       'Can Microlink preview URLs behind Cloudflare, antibot walls, or CAPTCHAs?',
-    text: 'Yes. Microlink routes requests through a rotating residential proxy network and renders pages in a real headless browser, so it can fetch URLs protected by Cloudflare, DataDome, PerimeterX, hCaptcha, reCAPTCHA, and similar anti-bot systems. The response shape stays identical (title, description, image, logo, palette), so URLs that would normally return 403 or block a scraper still come back with a perfect preview. Proxy rotation is included with every API key, free one too.',
     answer: (
       <>
         <div>
@@ -817,7 +812,6 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'Does the link preview API support PDFs, images, and media?',
-    text: 'Yes. Pass any URL (webpage, PDF, image, video, audio, or social media post) and the link preview API returns the matching metadata. PDFs return title, author, description, publisher, and date. Images return dimensions, plus a dominant color palette with palette=true. Audio and video URLs return embeddable player metadata when available. The response shape stays the same; the relevant fields populate based on what the URL exposes.',
     answer: (
       <>
         <div>
@@ -844,7 +838,6 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'How does Microlink handle JavaScript-rendered pages and SPAs?',
-    text: 'Pages that need JavaScript run in a real headless browser via the open source browserless driver. React, Vue, Next.js, Svelte, and other SPAs that inject metadata at runtime are captured correctly. The API waits for the DOM to settle before extracting tags. This is the same architecture used by Slack, Discord, and other unfurl previews, but exposed as a single HTTPS endpoint you can call from your backend.',
     answer: (
       <>
         <div>
@@ -866,7 +859,6 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'How fresh are the link previews?',
-    text: `Every response is cached at the edge with a configurable TTL. By default Microlink keeps previews fresh by re-fetching the URL after the TTL window expires; you can override the TTL per request to balance freshness against latency. Cached responses are served from ${CDN_EDGES} Cloudflare locations in milliseconds and do not count against your daily quota.`,
     answer: (
       <>
         <div>
@@ -886,7 +878,6 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'Can I use AI to generate the preview component?',
-    text: 'Yes, and we recommend it. Microlink ships a guide with the exact base prompt to paste into Cursor, Claude Code, or any AI assistant. The prompt teaches the assistant the response shape and asks it to build a preview component using your own design system. Six ready-made recipes are bundled (hero card, inline, tweet, telegram, notification, chat bubble). No SDK to install, no wrapper to override. Just your markup, your tokens.',
     answer: (
       <>
         <div>
@@ -907,7 +898,6 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'How fast is the link preview API?',
-    text: `Cold responses settle in the low-second range; cached responses return in milliseconds. Live cluster health is on the status page. Cached responses are served globally from ${CDN_EDGES} Cloudflare edge locations, and every paid plan ships with a 99.9% uptime SLA.`,
     answer: (
       <>
         <div>
@@ -925,7 +915,6 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'What happens to my data?',
-    text: 'Microlink caches the fetched page HTML for up to an hour to serve repeat requests, and the response payload for the configured TTL window. Every account, free or paid, can rotate its API key at any time. Source URLs and response payloads are not used to train any model.',
     answer: (
       <>
         <div>
@@ -1056,17 +1045,9 @@ export const Head = () => (
           ]
         },
         {
-          '@type': 'FAQPage',
+          ...faqStructured(TOP_FAQ_ITEMS),
           '@id': 'https://microlink.io/link-preview#faq',
-          url: 'https://microlink.io/link-preview',
-          mainEntity: TOP_FAQ_ITEMS.map(({ question, text }) => ({
-            '@type': 'Question',
-            name: question,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text
-            }
-          }))
+          url: 'https://microlink.io/link-preview'
         }
       ]
     }}

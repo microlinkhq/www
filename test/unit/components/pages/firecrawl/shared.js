@@ -12,6 +12,7 @@ import {
   WHY_SWITCH
 } from '../../../../../src/components/pages/firecrawl/shared'
 import { renderMarkup } from '../../../../utils/render-markup'
+import { faqText } from '../../../../utils/faq-text'
 
 const normalize = text => text.replace(/\u00a0/g, ' ')
 const plainText = node =>
@@ -38,9 +39,7 @@ describe('Firecrawl pricing claims', () => {
     const allCopy = [
       ...items,
       ...WHY_SWITCH.items.map(item => plainText(item.description)),
-      ...FAQ_ITEMS.flatMap(item =>
-        item.answer ? [item.text, plainText(item.answer)] : [item.text]
-      )
+      ...FAQ_ITEMS.map(faqText)
     ].join('\n')
 
     expect(allCopy).not.toMatch(/\b401\b|\b403\b|\b404\b|\b429\b/)
@@ -68,7 +67,7 @@ describe('Firecrawl pricing claims', () => {
     const proxyFaq = faqAbout('enhanced proxy')
 
     expect(normalize(PRICE_COMPARISON.note)).toContain(plainPages)
-    expect(normalize(proxyFaq.text)).toContain(plainPages)
+    expect(faqText(proxyFaq)).toContain(plainPages)
     expect(plainText(proxyFaq.answer).replace(/\u00a0/g, ' ')).toContain(
       plainPages
     )
@@ -85,12 +84,12 @@ describe('Firecrawl long PDF job', () => {
   test('states the same cost in the reasons to switch and the FAQ', () => {
     const pdfFaq = faqAbout('convert PDFs')
     expect(normalize(plainText(WHY_SWITCH.items[1].description))).toContain(JOB)
-    expect(normalize(pdfFaq.text)).toContain(JOB)
+    expect(faqText(pdfFaq)).toContain(JOB)
   })
 
   test('says Firecrawl reads scanned PDFs and Microlink does not', () => {
     const pdfFaq = faqAbout('convert PDFs')
-    expect(normalize(pdfFaq.text)).toContain(
+    expect(faqText(pdfFaq)).toContain(
       'Firecrawl reads them with OCR, and Microlink needs a PDF with a text layer'
     )
   })
@@ -142,7 +141,7 @@ describe('Firecrawl features that shipped on both sides', () => {
     expect(noteOf('Structured data extraction')).toContain(
       'Both read a page with CSS‑selector rules at the base price'
     )
-    expect(normalize(faqAbout('flat per-request pricing').text)).toContain(
+    expect(faqText(faqAbout('flat per-request pricing'))).toContain(
       'Its CSS rules, emails, and phone numbers add nothing'
     )
   })
@@ -164,7 +163,7 @@ describe('Firecrawl features that shipped on both sides', () => {
   })
 
   test('says a prompt has no equivalent on Microlink', () => {
-    expect(normalize(faqAbout('scrape formats').text)).toContain(
+    expect(faqText(faqAbout('scrape formats'))).toContain(
       'The json format with a prompt has no equivalent'
     )
   })

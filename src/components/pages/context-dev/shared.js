@@ -211,7 +211,6 @@ export const FAQ_ITEMS = [
   {
     question:
       'Is there a Context.dev alternative that returns brand data in one request?',
-    text: `Yes. The standard response for any URL includes normalized metadata: title, description, publisher, logo, brand image, and color palette, at the price of one request. Add markdown or a screenshot to the same request and it still costs one request. On Context.dev, that bundle is a Scrape call plus a Retrieve Brand call, billed at ${SCRAPE_CREDITS} + ${BRAND_CREDITS} = ${BUNDLE_CREDITS} credits per\u00a0URL.`,
     answer: (
       <>
         <div>
@@ -259,7 +258,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can Microlink extract logos and brand assets like Context.dev?',
-    text: 'Yes. The metadata engine, Metascraper, has been extracting logos, brand images, and publisher data in the open for years, and the logo API adds detection with color palettes and sizing information. Need a hotlinkable asset? embed=logo.url turns the API URL into the logo itself. The response mimics the original resource’s headers and body, so it drops straight into an image\u00a0tag.',
     answer: (
       <>
         <div>
@@ -281,7 +279,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Does Microlink return LLM-ready markdown like Context.dev?',
-    text: 'Yes. Any URL (a web page, a PDF, or a docx, xlsx, or pptx document) converts to clean markdown with about 80% fewer tokens than raw HTML, via the API or the one-line shortcut endpoint markdown.microlink.io/{url}. Adblock ships enabled by default, so ads, trackers, and cookie banners are stripped before\u00a0conversion.',
     answer: (
       <>
         <div>
@@ -312,7 +309,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How do I migrate from Context.dev to Microlink?',
-    text: 'Migration is mostly request rewriting: swap the Bearer header for x-api-key, turn a POST /web/scrape body (or the older GET /web/scrape/markdown?url= route) into ?url= plus data.markdown.attr=markdown, and delete the separate Retrieve Brand call. Metadata comes standard and screenshot is a parameter on the same\u00a0request.',
     answer: (
       <>
         <div>

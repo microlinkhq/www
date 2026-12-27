@@ -332,7 +332,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'When does the function start a browser?',
-    text: 'Only when your code references page. Without it, Microlink skips the headless browser entirely, so plain compute runs faster and cheaper. Reference page to get the full Puppeteer API for clicks, waits, and evaluation. How we measured the speedup is in the post on optimizing Microlink Functions.',
     answer: (
       <div>
         Only when your code references <code>page</code>. Without it, Microlink
@@ -349,7 +348,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'When should I use Function instead of extract()?',
-    text: 'Start with extract(). Declarative CSS-selector rules are shorter and easier to maintain. Escalate to Function when you need to click, wait, compute, or orchestrate custom logic that rules cannot express.',
     answer: (
       <>
         <div>
@@ -366,7 +364,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can I require() npm packages?',
-    text: "Yes. Any require() call is detected, installed on the fly into the sandbox, and cached for later runs. Pin a version with require('cheerio@1.0.0'). Operations such as spawning child processes or writing outside the sandbox are not permitted. Nodebox, an embeddable Node.js sandbox, runs on this same runtime.",
     answer: (
       <div>
         Yes. Any <code>require()</code> call is detected, installed on the fly

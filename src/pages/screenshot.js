@@ -17,7 +17,6 @@ import {
   ProductInformation,
   getFaqQuestions
 } from 'components/pages/screenshot/product-information'
-import toPlainText from 'components/patterns/Faq/to-plain-text'
 import { UseCases } from 'components/pages/screenshot/use-cases'
 import Subhead from 'components/elements/Subhead'
 import { Timings } from 'components/pages/screenshot/timings'
@@ -26,6 +25,7 @@ import { CDN_EDGES } from 'helpers/cdn-edges'
 import { useRequestTimings } from 'components/hook/use-request-timings'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { OFFER_CURRENCY, ORGANIZATION, WEBSITE } from 'helpers/schema-org'
+import faqStructured from 'components/patterns/Faq/faq-structured'
 
 const FEATURES = [
   {
@@ -127,16 +127,8 @@ export const Head = () => (
           ]
         },
         {
-          '@type': 'FAQPage',
-          '@id': 'https://microlink.io/screenshot#faq',
-          mainEntity: getFaqQuestions().map(({ question, answer }) => ({
-            '@type': 'Question',
-            name: question,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text: toPlainText(answer)
-            }
-          }))
+          ...faqStructured(getFaqQuestions()),
+          '@id': 'https://microlink.io/screenshot#faq'
         }
       ]
     }}

@@ -434,7 +434,6 @@ export const FAQ_CAPTION =
 export const FAQ_ITEMS = [
   {
     question: 'Does Microlink replace Browserbase, or sit next to it?',
-    text: 'Not exactly. Browserbase gives you a cloud browser you drive with Playwright, Puppeteer, Selenium, or Stagehand. Microlink is an API that returns finished output (a screenshot, PDF, Markdown, HTML, or structured JSON) from a single call. If you reach for a browser only to produce one of those results, Microlink replaces the whole session. If you need to script the browser yourself, keep Browserbase.',
     answer: (
       <>
         <div>
@@ -456,7 +455,6 @@ export const FAQ_ITEMS = [
   {
     question:
       'Browserbase already has a Fetch API that returns Markdown. Why use Microlink?',
-    text: 'Because Fetch does not execute JavaScript. Browserbase documents that limit directly, along with a 5 MB content cap, a 60 second timeout, and no PDF conversion. On a server-rendered page Fetch is an excellent, cheap tool. On a client-rendered app it returns the shell, and the fix is to open a browser session and pay by the browser-hour. Microlink renders client-side apps in a real browser when the page needs it, so the same call works for both and the price does not change.',
     answer: (
       <>
         <div>
@@ -478,7 +476,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can I still run custom browser code on Microlink?',
-    text: 'Yes. Browser Functions execute your JavaScript against a live Puppeteer page, and the runtime installs any npm package you require() automatically, caching it for later runs. You get page-level control without opening and managing a session, but not a persistent, interactive browser you drive end to end.',
     answer: (
       <>
         <div>
@@ -496,7 +493,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What replaces browser-hours and concurrency tiers?',
-    text: `Browserbase meters browser-hours, the concurrency tier you sit on, proxy GB, Fetch calls, Search calls, and agent runs: six units to forecast. Microlink charges one request per API call regardless of what comes back, which runs from ${ENTRY_RATE_USD} per 1,000 requests on ${DEFAULT_PLAN.name} to ${LOWEST_RATE_USD} on ${TOP_PLAN.name}. Set a ttl and a repeat request is served from the edge without booting a browser.`,
     answer: (
       <>
         <div>
@@ -516,7 +512,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Both ship an MCP server. What is the difference?',
-    text: `The Browserbase MCP server exposes six tools that operate a session (start, end, navigate, act, observe, and extract), so the agent is still driving a browser, one step at a time. Microlink MCP exposes 22 tools that return a finished result: screenshot, PDF, Markdown, metadata, media, Lighthouse insights, and Google search. A free API key covers Search and every other tool except the SEO checks and reading X posts and profiles, with ${FREE_PLAN_REQUESTS_PER_DAY} requests a day.`,
     answer: (
       <>
         <div>
@@ -537,7 +532,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What happens on pages behind Cloudflare, DataDome, or Akamai?',
-    text: 'With any API key, the free one included, Microlink can detect a block on page HTML and retry through proxy tiers up to residential IPs. Without a key, a detected block returns EPROXYNEEDED. With one, a blocked screenshot or PDF is retried from that HTML. If the wall holds, the request returns EPROXYNEEDED. Browserbase also offers proxies, enabled per request and billed per GB.',
     answer: (
       <>
         <div>
@@ -557,7 +551,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can Microlink keep a login session across requests?',
-    text: 'No. Each Microlink request runs in its own ephemeral browser context that is destroyed when the response is sent, so nothing carries over between calls. You can send cookies or authorization headers on an individual request, but an interactive login you keep alive and reuse is exactly the job Browserbase sessions and contexts exist for.',
     answer: (
       <>
         <div>
@@ -577,7 +570,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Which one is safer to point at untrusted URLs?',
-    text: 'They solve different halves of it. Browserbase documents a dedicated VM per session, destroyed afterwards, plus SOC 2 Type II and HIPAA with a BAA on request. Microlink runs one ephemeral browser context per call on every plan and refuses private, loopback, and link-local addresses before navigation, which is the SSRF case you hit when the URL comes from a user. If you need the audited compliance paperwork, Browserbase publishes it and Microlink does not.',
     answer: (
       <>
         <div>
