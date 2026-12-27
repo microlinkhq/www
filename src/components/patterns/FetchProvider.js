@@ -7,15 +7,19 @@ import { hasDomainLikeHostname, normalizeUrl } from 'helpers/url-input'
 import { urlVariations } from 'helpers/url-variations'
 import { useQueryState } from 'components/hook/use-query-state'
 import microlink from 'helpers/microlink'
+import { reasonOf } from 'helpers/api-error'
 import prependHttp from 'prepend-http'
 
 const UNKNOWN_ERROR_TEXT = 'The URL has something weird.'
 
-export const errorCopy = ({ description, more } = {}) => ({
-  text: description || UNKNOWN_ERROR_TEXT,
-  more,
-  linkText: description ? 'Learn more.' : 'Report it.'
-})
+export const errorCopy = ({ data, description, more } = {}) => {
+  const reason = reasonOf(data) || description
+  return {
+    text: reason || UNKNOWN_ERROR_TEXT,
+    more,
+    linkText: reason ? 'Learn more.' : 'Report it.'
+  }
+}
 
 export const fetchErrorState = (silent, err) =>
   silent ? { status: 'initial' } : { status: 'error', error: err }

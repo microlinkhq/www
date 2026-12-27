@@ -53,7 +53,7 @@ export const isQuotaRefusal = error =>
   error?.code !== 'ECONCURRENCY' &&
   (isRateLimited(error?.code) || isRateLimited(error?.statusCode))
 
-const reasonOf = data => {
+export const reasonOf = data => {
   const reasons = Object.values(data ?? {}).filter(
     value => typeof value === 'string' && value
   )
