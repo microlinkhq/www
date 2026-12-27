@@ -57,14 +57,19 @@ const hasAny = (options, names) => names.some(name => isSet(options?.[name]))
 const isPlainObject = value =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
 
-const evaluates = rules =>
+const dropsDuplicates = ({ type }) =>
+  Array.isArray(type) && type[0] === 'image' && type[1]?.dedupe === true
+
+const hasKeyedRule = rules =>
   isPlainObject(rules) &&
   Object.values(rules)
     .flat()
     .some(
       rule =>
         isPlainObject(rule) &&
-        (rule.evaluate !== undefined || evaluates(rule.attr))
+        (rule.evaluate !== undefined ||
+          dropsDuplicates(rule) ||
+          hasKeyedRule(rule.attr))
     )
 
 export const needsApiKey = (options = {}) =>
@@ -76,7 +81,7 @@ export const needsApiKey = (options = {}) =>
   ) ||
   hasAny(options.insights?.lighthouse, KEYED_LIGHTHOUSE_SETTINGS) ||
   isSet(options.detach?.webhook) ||
-  evaluates(options.data)
+  hasKeyedRule(options.data)
 
 export const needsPaidPlan = options =>
   isSet(options.prompt) && !isSet(options.function)

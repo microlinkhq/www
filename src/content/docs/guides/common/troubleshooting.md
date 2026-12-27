@@ -56,6 +56,7 @@ These errors point directly to setup issues and apply to all workflows:
 | `EFILENAME` | `filename` used without an API key | Send an API key, the free one included |
 | `EFUNCTION` | `function` used without an API key | Send an API key, the free one included |
 | `EEVALUATE` | `evaluate` in a `data` rule used without an API key | Send an API key, the free one included |
+| `EDEDUPE` | `dedupe` in a `data` rule used without an API key | Send an API key, the free one included |
 | `ESCRIPTS` | `scripts` used without an API key | Send an API key, the free one included |
 | `EMODULES` | `modules` used without an API key | Send an API key, the free one included |
 | `ENETWORK` | `network` used without an API key | Send an API key, the free one included |

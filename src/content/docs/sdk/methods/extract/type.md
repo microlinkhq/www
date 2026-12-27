@@ -5,6 +5,7 @@ description: 'Validate and cast extracted values into specific data types like s
 
 import { Type, TypeContainer } from 'components/markdown/Type'
 import EnumType from 'content/fragments/enum-type.md'
+import ImageDedupe from 'content/fragments/image-dedupe.md'
 import NumberType from 'content/fragments/number-type.md'
 import PatternType from 'content/fragments/pattern-type.md'
 import PhoneType from 'content/fragments/phone-type.md'
@@ -169,3 +170,28 @@ const { cover } = await microlink.extract('https://www.youtube.com/watch?v=9P6rd
 
 console.log(cover.width, cover.height, cover.size_pretty)
 ```
+
+## Images without duplicates
+
+A page often has the same image in several sizes. Add `dedupe` to the `image` type to keep only the largest:
+
+```js
+import createClient from 'microlink.io'
+
+const microlink = createClient({ apiKey: process.env.MICROLINK_API_KEY })
+
+const { photos } = await microlink.extract('https://commons.wikimedia.org/wiki/File:Mona_Lisa.jpg', {
+  photos: {
+    selectorAll: '.mw-thumbnail-link',
+    attr: 'href',
+    type: ['image', { dedupe: true }]
+  }
+})
+
+console.log(photos)
+// => ['https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg']
+```
+
+The page links to the same painting in six sizes, and the rule returns the largest.
+
+<ImageDedupe />

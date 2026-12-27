@@ -134,6 +134,13 @@ const KEY_REQUIRED_CODES = [
     title: 'Evaluate needs an API key'
   },
   {
+    code: 'EDEDUPE',
+    path: 'data.<name>.type.1.dedupe',
+    troubleshootingRow:
+      '| `EDEDUPE` | `dedupe` in a `data` rule used without an API key |',
+    title: 'Dedupe needs an API key'
+  },
+  {
     code: 'ESCRIPTS',
     path: 'scripts',
     troubleshootingRow: '| `ESCRIPTS` | `scripts` used without an API key |',
