@@ -7,6 +7,13 @@ import { helpText, run } from 'microlink.io/cli'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
 import { mqlCode } from '../../../src/helpers/mql-code.js'
+import {
+  PAIRS_TIMEOUT,
+  PHONES,
+  namesThatDiffer,
+  pairsOfOptions,
+  paramsOf
+} from '../../utils/mql-options.js'
 
 const URL_WITH_QUERY = "https://example.com/it's?a=1&b=$c#d!!"
 
@@ -30,6 +37,7 @@ const PRODUCTS = {
   links: { data: { links: LINKS } },
   images: { data: { images: IMAGES } },
   emails: { data: { emails: EMAILS } },
+  phones: { data: { phones: PHONES } },
   extract: { data: { title: { selector: 'h1' } } }
 }
 
@@ -37,7 +45,7 @@ const productFlags = product =>
   helpText(product)
     .split('\nBrowser\n')[0]
     .split('--api-key')[0]
-    .match(/(?<=--)\w+/g)
+    .match(/(?<=--)(?!no-)\w+/g)
     ?.filter(flag => flag !== 'meta' && flag !== 'data') ?? []
 
 const toShellArguments = command =>
@@ -48,6 +56,18 @@ const toShellArguments = command =>
     .toString()
     .split('\0')
     .slice(0, -1)
+
+const toShellArgumentsOfAll = commands =>
+  execFileSync('bash', {
+    input: `microlink() { printf '%s\\0' "$@"; printf '\\1\\0'; }\n${commands.join(
+      '\n'
+    )}\n`,
+    maxBuffer: Infinity
+  })
+    .toString()
+    .split('\u0001\0')
+    .slice(0, -1)
+    .map(argv => argv.split('\0').slice(0, -1))
 
 const sentBy = async argv => {
   const requests = []
@@ -65,8 +85,6 @@ const sentBy = async argv => {
   expect(requests).toHaveLength(1)
   return paramsOf(requests[0])
 }
-
-const paramsOf = url => Object.fromEntries(new URL(url).searchParams)
 
 const expectedParams = (url, { headers, ...options }) => ({
   ...paramsOf(createClient().apiUrl(url, options)),
@@ -120,7 +138,12 @@ describe('the microlink.io CLI sends what the CLI example shows', () => {
     const clashing = { ...options, [flag]: 'a b' }
     expect(
       await sentBy(toShellArguments(mqlCode('https://a.com', clashing).CLI))
-    ).toEqual(expectedParams('https://a.com', clashing))
+    ).toEqual(
+      expectedParams('https://a.com', {
+        ...clashing,
+        ...(option === 'data' && { meta: false })
+      })
+    )
   })
 
   test.each([
@@ -146,8 +169,6 @@ describe('the microlink.io CLI sends what the CLI example shows', () => {
     [{ video: 'a' }],
     [{ insights: { technologies: false, lighthouse: false } }],
     [{ insights: { lighthouse: { preset: 'desktop' }, technologies: false } }],
-    [{ data: { links: { attr: 'href', type: 'url' } } }],
-    [{ data: { links: { ...LINKS, evaluate: 'a' } } }],
     [{ data: { text: { attr: 'text', selectorAll: ['h1', 'h2'] } } }],
     [{ function: '({ page }) => {\n  return `it\'s "$x" !!\\d`\n}' }],
     [{ click: ['-a', '--b', "'c", '日本 🎉', '$HOME', '`id`'] }],
@@ -159,6 +180,36 @@ describe('the microlink.io CLI sends what the CLI example shows', () => {
       expectedParams(URL_WITH_QUERY, options)
     )
   })
+
+  test(
+    'every pair of options',
+    async () => {
+      const examples = pairsOfOptions()
+        .filter(options => !options.headers)
+        .map(options => ({
+          options,
+          command: mqlCode('https://a.com', options).CLI
+        }))
+        .filter(({ command }) => command)
+      const argvs = toShellArgumentsOfAll(
+        examples.map(({ command }) => command)
+      )
+      expect(argvs).toHaveLength(examples.length)
+      const wrong = []
+      for (const [index, argv] of argvs.entries()) {
+        const { options, command } = examples[index]
+        const names = namesThatDiffer({
+          url: 'https://a.com',
+          options,
+          requests: [await sentBy(argv)],
+          comparesMeta: argv[0] === 'https://a.com' || 'meta' in options
+        })
+        if (names.length > 0) wrong.push(`${command}: ${names}`)
+      }
+      expect(wrong).toEqual([])
+    },
+    PAIRS_TIMEOUT
+  )
 
   test('keeps shared options next to a command', async () => {
     const options = {
@@ -187,6 +238,31 @@ describe('the microlink.io CLI sends what the CLI example shows', () => {
       expectedParams('https://a.com', options)
     )
   })
+
+  test.each([
+    [{ links: { attr: 'href', type: 'url' } }],
+    [{ links: { ...LINKS, evaluate: 'a' } }],
+    [{ phones: { ...PHONES, evaluate: 'a' } }],
+    [{ phones: { selectorAll: 'a', type: 'phone' } }]
+  ])('extracts %j, which its own command would change', async data => {
+    const argv = toShellArguments(mqlCode('https://a.com', { data }).CLI)
+    expect(argv[0]).toBe('extract')
+    expect(await sentBy(argv)).toEqual(
+      expectedParams('https://a.com', { data, meta: false })
+    )
+  })
+
+  test.each([['US'], [['US', 'ES']]])(
+    'sends the phone country %j',
+    async country => {
+      const data = { phones: { ...PHONES, type: ['phone', { country }] } }
+      const argv = toShellArguments(mqlCode('https://a.com', { data }).CLI)
+      expect(argv.slice(0, 2)).toEqual(['phones', 'https://a.com'])
+      expect(await sentBy(argv)).toEqual(
+        expectedParams('https://a.com', { data, meta: false })
+      )
+    }
+  )
 
   test('sends extract rules and options', async () => {
     const options = {
@@ -222,6 +298,7 @@ describe('the microlink.io CLI sends what the CLI example shows', () => {
       'H',
       'api-key',
       'data',
+      'detach',
       'endpoint',
       'file',
       'header',
@@ -285,7 +362,9 @@ describe('the microlink.io CLI sends what the CLI example shows', () => {
     ['email', ' '],
     ['plan', 'pro'],
     ['plan', true],
-    ['plan', '1e3']
+    ['plan', '1e3'],
+    ['network', '007'],
+    ['network', '1.0']
   ])('sends --%s %j', async (name, value) => {
     const options = { [name]: value }
     const { CLI } = mqlCode('https://a.com', options)

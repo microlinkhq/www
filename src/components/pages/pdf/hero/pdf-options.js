@@ -25,7 +25,7 @@ export const PDF_TOGGLES = [
 const DEFAULT_VALUES = defaultToggleValues(PDF_TOGGLES)
 
 const baseParams = url =>
-  SCALED_URLS.includes(url) ? { pdf: true, scale: PDF_SCALE } : { pdf: true }
+  SCALED_URLS.includes(url) ? { pdf: { scale: PDF_SCALE } } : { pdf: true }
 
 export const pdfParams = (url, values = DEFAULT_VALUES) =>
   toggleParams(baseParams(url), PDF_TOGGLES, values)
