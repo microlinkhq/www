@@ -251,6 +251,36 @@ describe('sitemap hero', () => {
     expect(globalThis.__query.value).toEqual({ url: 'example.org' })
   })
 
+  test('following a link inside the page keeps the list', async () => {
+    await mount()
+    await submit('example.com')
+    await settle(0, 'resolve', FOUND)
+    await page.type(field(), 'example.or')
+    await goBackTo('?url=example.com')
+    expect(page.text()).toContain(`Listed ${FOUND[0]}`)
+    expect(value()).toBe('example.or')
+    expect(requests).toHaveLength(1)
+  })
+
+  test('following a link inside the empty page keeps what is typed', async () => {
+    await mount()
+    await page.type(field(), 'example.or')
+    await goBackTo('')
+    expect(value()).toBe('example.or')
+  })
+
+  test('returning from an invalid url to the shown site clears the error without a request', async () => {
+    await mount()
+    await submit('example.com')
+    await settle(0, 'resolve', FOUND)
+    await goBackTo('?url=nope')
+    expect(page.text()).toContain(INVALID_INPUT)
+    await goBackTo('?url=example.com')
+    expect(page.text()).not.toContain(INVALID_INPUT)
+    expect(value()).toBe('example.com')
+    expect(requests).toHaveLength(1)
+  })
+
   test('going back to the empty page clears it and drops a pending request', async () => {
     await mount()
     await submit('example.com')

@@ -416,6 +416,7 @@ describe('request on the signed-in account', () => {
     })
     const err = await microlink.request(URL_TO_FETCH).catch(err => err)
     expect(err.code).toBe(ACCOUNT_ERROR_CODE)
+    expect(err.description).toMatch(/session could not be reached/)
     expect(
       fetchMock.mock.calls.some(([input]) =>
         String(input?.url ?? input).startsWith('https://api.microlink.io')

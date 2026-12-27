@@ -1,7 +1,7 @@
 import { useCallback, useLayoutEffect, useRef } from 'react'
 import microlink from 'helpers/microlink'
 import { needsApiKey, needsPaidPlan } from 'helpers/needs-api-key'
-import { isSignedIn } from 'helpers/session-request'
+import { ACCOUNT_ERROR_CODE, isSignedIn } from 'helpers/session-request'
 import { toRawResponse } from './raw-response'
 
 export const withoutSnippetKey = options =>
@@ -52,6 +52,9 @@ export const useExecuteRequest = ({
         } catch (error) {
           if (error.code === NEEDS_KEY_FOR_SITE && !isSignedIn()) {
             return SIGN_IN_REQUIRED
+          }
+          if (error.code === ACCOUNT_ERROR_CODE) {
+            return { ...SIGN_IN_REQUIRED, accountMessage: error.description }
           }
           const {
             headers,

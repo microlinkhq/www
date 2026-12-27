@@ -80,8 +80,10 @@ export const useUrlRequest = config => {
     [run]
   )
 
-  const isCurrent = (value, option) =>
-    config.keyOf(value, option) === lastKeyRef.current
+  const isCurrent = useCallback(
+    (value, option) => config.keyOf(value, option) === lastKeyRef.current,
+    [config]
+  )
 
   return {
     query,
@@ -119,8 +121,9 @@ export const useUrlRequest = config => {
   }
 }
 
-export const useQueryLoad = ({ onOpen, onPopState }) => {
+export const useQueryLoad = ({ query, setQuery, onOpen, onPopState }) => {
   const didOpenRef = useRef(false)
+  const answeredSearch = query && new URLSearchParams(query).toString()
 
   useEffect(() => {
     if (didOpenRef.current) return
@@ -128,5 +131,17 @@ export const useQueryLoad = ({ onOpen, onPopState }) => {
     onOpen()
   }, [onOpen])
 
-  usePopState(onPopState)
+  usePopState(
+    useCallback(
+      params => {
+        if (params.toString() === answeredSearch) return
+        setQuery?.(Object.fromEntries(params), {
+          replace: true,
+          navigate: false
+        })
+        onPopState(params)
+      },
+      [answeredSearch, onPopState, setQuery]
+    )
+  )
 }

@@ -54,15 +54,16 @@ export const useImageExtractorState = () => {
   )
 
   useQueryLoad({
+    query,
+    setQuery,
     onOpen: useCallback(() => open(query.url), [open, query.url]),
     onPopState: useCallback(
       params => {
         const url = params.get('url') || ''
         if (isCurrent(url)) return
-        setQuery(toQuery(url), { replace: true, navigate: false })
         open(url)
       },
-      [isCurrent, open, setQuery]
+      [isCurrent, open]
     )
   })
 

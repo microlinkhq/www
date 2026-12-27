@@ -53,14 +53,16 @@ export const useVideoDownloaderState = () => {
   )
 
   useQueryLoad({
+    query,
+    setQuery,
     onOpen: useCallback(() => open(query.url), [open, query.url]),
     onPopState: useCallback(
       params => {
-        const url = params.get('url')
-        setQuery(toQuery(url), { replace: true, navigate: false })
+        const url = params.get('url') || ''
+        if (isCurrent(url)) return
         open(url)
       },
-      [open, setQuery]
+      [isCurrent, open]
     )
   })
 

@@ -321,6 +321,29 @@ describe('running an example', () => {
     expect(promptShown()).toBe(prompts)
   })
 
+  test('an account that cannot be reached says why and links to the dashboard', async () => {
+    const message = 'Your Microlink account has no API keys yet.'
+    isSignedIn.mockReturnValue(true)
+    request.mockRejectedValue(
+      Object.assign(new Error('refused'), {
+        code: 'EACCOUNT',
+        description: message
+      })
+    )
+    await run({ url: 'https://example.com' })
+    const [link] = page.all(
+      node =>
+        node.tagName === 'A' && /Open your dashboard/.test(node.textContent)
+    )
+    expect(link.attributes.href).toContain(
+      'https://dashboard.microlink.io/login'
+    )
+    expect(page.all(node => node.textContent?.includes(message))).not.toEqual(
+      []
+    )
+    expect(promptShown()).toBe(false)
+  })
+
   test('signed in, one that needs a key runs', async () => {
     isSignedIn.mockReturnValue(true)
     await run(NETWORK_EXAMPLE)
