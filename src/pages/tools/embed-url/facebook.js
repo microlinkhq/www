@@ -99,9 +99,7 @@ const data = {
     {
       question: 'How do I embed a Facebook post on my website?',
       answer:
-        "Paste any Facebook post URL into the tool above and click Generate. You'll get a ready-to-paste embed HTML snippet. Copy it and add it to your HTML, blog, CMS, or MDX file.",
-      structuredAnswer:
-        "Paste any Facebook post URL into the tool and click Generate. You'll get a ready-to-paste embed HTML snippet. Copy it and add it to your HTML, blog, CMS, or MDX file."
+        "Paste any Facebook post URL into the tool above and click Generate. You'll get a ready-to-paste embed HTML snippet. Copy it and add it to your HTML, blog, CMS, or MDX file."
     },
     {
       question: 'Can I embed Facebook videos?',

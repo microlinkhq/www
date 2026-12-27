@@ -3,6 +3,11 @@ import { describe, expect, test, vi } from 'vitest'
 
 import * as benchmark from '../../../src/pages/benchmarks/screenshot-api'
 import * as providers from '../../../src/pages/embed/providers'
+import * as linkPreview from '../../../src/pages/link-preview'
+import * as markdownProduct from '../../../src/pages/markdown'
+import * as metadata from '../../../src/pages/metadata'
+import * as pdfProduct from '../../../src/pages/pdf'
+import * as screenshotProduct from '../../../src/pages/screenshot'
 import * as designMd from '../../../src/pages/tools/design-md'
 import * as sitemap from '../../../src/pages/tools/sitemap'
 import * as embed from '../../../src/pages/embed'
@@ -23,6 +28,21 @@ import { collapse, textOfMarkup } from '../../utils/faq-text'
 import { renderMarkup } from '../../utils/render-markup'
 
 vi.mock('styles/main.scss', () => ({}))
+vi.mock('gatsby', async importOriginal => {
+  const { default: healthcheck } = await import(
+    '../../../data/healthcheck.json'
+  )
+  return {
+    ...(await importOriginal()),
+    graphql: () => null,
+    useStaticQuery: () => ({
+      allGitTimestampsModified: { nodes: [] },
+      allSitePage: { nodes: [] },
+      allHealthcheckJson: { edges: [{ node: healthcheck[0] }] },
+      allOssJson: { edges: [] }
+    })
+  }
+})
 vi.mock('helpers/template', () => ({ template: code => code }))
 vi.mock('components/hook/use-oss-total-stars', () => ({
   useOssTotalStars: () => 0
@@ -41,20 +61,18 @@ vi.mock('components/elements/Meta/Meta', () => ({
   }
 }))
 
-const PAGES_WITH_BUILD_DATA = [
-  '/',
-  '/link-preview',
-  '/markdown',
-  '/metadata',
-  '/pdf',
-  '/screenshot'
-]
+const PAGES_THAT_CANNOT_RENDER = ['/']
 
 const PAGES_WITH_CODE_IN_ANSWERS = ['/tools/sharing-debugger', '/user-agents']
 
 const PAGES = [
   ['/benchmarks/screenshot-api', benchmark],
   ['/embed/providers', providers],
+  ['/link-preview', linkPreview],
+  ['/markdown', markdownProduct],
+  ['/metadata', metadata],
+  ['/pdf', pdfProduct],
+  ['/screenshot', screenshotProduct],
   ['/tools/design-md', designMd],
   ['/tools/sitemap', sitemap],
   ['/embed', embed],
@@ -128,7 +146,7 @@ test('every page that derives its FAQ schema is compared here or named as an exc
   const compared = PAGES.map(([url]) => url).filter(url => url !== '/pricing')
   const known = [
     ...compared,
-    ...PAGES_WITH_BUILD_DATA,
+    ...PAGES_THAT_CANNOT_RENDER,
     ...PAGES_WITH_CODE_IN_ANSWERS
   ]
   expect(deriving.sort()).toEqual(known.sort())

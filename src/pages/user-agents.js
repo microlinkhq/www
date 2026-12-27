@@ -57,9 +57,7 @@ export const Head = () => (
           contentUrl: 'https://microlink.io/user-agents.json'
         }
       },
-      {
-        ...faqStructured(getFaqQuestions())
-      }
+      faqStructured(getFaqQuestions())
     ]}
   />
 )

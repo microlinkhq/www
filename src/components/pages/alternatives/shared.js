@@ -138,7 +138,5 @@ export const STRUCTURED = [
       }))
     }
   },
-  {
-    ...faqStructured(FAQ_ITEMS)
-  }
+  faqStructured(FAQ_ITEMS)
 ]

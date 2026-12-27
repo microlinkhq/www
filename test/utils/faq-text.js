@@ -8,12 +8,17 @@ const ENTITIES = {
   '&amp;': '&'
 }
 
-const INLINE = /<svg[\s\S]*?<\/svg>|<\/?(a|b|code|em|i|span|strong)\b[^>]*>/g
+const INLINE =
+  /<!--[\s\S]*?-->|<svg[\s\S]*?<\/svg>|<\/?(a|b|code|em|i|span|strong)\b[^>]*>/g
 
 export const faqText = ({ text, answer = text }) => toPlainText(answer)
 
 export const collapse = text =>
-  text.replace(/\u2011/g, '-').replace(/\s+/g, ' ').trim()
+  text
+    .replace(/\u2011/g, '-')
+    .replace(/\u2060/g, '')
+    .replace(/\s+/g, ' ')
+    .trim()
 
 export const textOfMarkup = markup =>
   collapse(

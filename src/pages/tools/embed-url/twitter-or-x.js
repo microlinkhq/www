@@ -103,9 +103,7 @@ const data = {
     {
       question: 'How do I embed a tweet on my website?',
       answer:
-        "Paste any tweet URL into the tool above and click Generate. You'll get a ready-to-paste HTML snippet with the interactive tweet embed. Copy it and add it to your HTML, blog, CMS, or MDX file.",
-      structuredAnswer:
-        "Paste any tweet URL into the tool and click Generate. You'll get a ready-to-paste HTML snippet with the interactive tweet embed. Copy it and add it to your HTML, blog, CMS, or MDX file."
+        "Paste any tweet URL into the tool above and click Generate. You'll get a ready-to-paste HTML snippet with the interactive tweet embed. Copy it and add it to your HTML, blog, CMS, or MDX file."
     },
     {
       question: 'Does this work with X.com URLs?',

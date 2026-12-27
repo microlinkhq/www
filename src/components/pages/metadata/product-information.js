@@ -11,7 +11,7 @@ import {
   STARTING_PRICE_EUR
 } from 'helpers/pro-plans'
 
-export const TOP_FAQ_ITEMS = [
+export const FAQ_ITEMS = [
   {
     question: 'What is a website metadata API and how does it work?',
     answer: (
@@ -150,8 +150,85 @@ export const TOP_FAQ_ITEMS = [
         </div>
       </>
     )
+  },
+  {
+    question: 'How do I integrate the metadata API with Node.js or Python?',
+    answer: (
+      <>
+        <div>
+          In minutes. Visit our{' '}
+          <Link href='/docs/guides/metadata'>documentation</Link> for
+          interactive playground examples, the official{' '}
+          <Link href='/integrations/sdk'>SDK</Link> (Node.js, browsers, Deno),
+          and copy-paste code snippets for any language.
+        </div>
+        <div>
+          The <Link href='/embed'>embed workflow</Link> turns the metadata
+          response into a rendered link preview with{' '}
+          <Link href='/docs/api/parameters/iframe/#providers-supported'>
+            250+ verified providers
+          </Link>{' '}
+          supported out of the box.
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'What is metascraper and how does it power the API?',
+    answer: (
+      <>
+        <div>
+          <Link href='https://metascraper.js.org'>metascraper</Link> is the
+          open-source rule-based library that underpins Microlink. It evaluates
+          each desired field (title, image, date, etc.) against a series of
+          rules and only accepts values that satisfy a strict data shape.
+        </div>
+        <div>
+          This approach means when the API detects a field, you can be confident
+          it is what it claims to be: no false positives from truncated strings,
+          empty images, or malformed dates. The library is{' '}
+          <Link href='https://github.com/microlinkhq/metascraper'>
+            open source on GitHub
+          </Link>{' '}
+          and you can contribute rules for your own edge cases.
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'What is your uptime SLA and expected latency?',
+    answer: (
+      <>
+        <div>
+          We guarantee <Link href='/enterprise'>enterprise-grade</Link>{' '}
+          reliability with a 99.9% uptime SLA on paid plans. Every request runs
+          in an isolated browser context to guarantee security and avoid
+          shared-state leaks. Check real-time availability on the{' '}
+          <Link href='/status'>status page</Link>.
+        </div>
+        <div>
+          For latency: metadata responses are distributed via Cloudflare's{' '}
+          {CDN_EDGES} edge locations, meaning{' '}
+          <Link href='/docs/api/parameters/ttl'>cached responses</Link> are
+          delivered in milliseconds. Our optimized Chromium pool handles cold
+          starts efficiently for consistent P95 performance.
+        </div>
+      </>
+    )
   }
 ]
+
+const METADATA_CONTACT_QUESTION = {
+  question: 'Other questions?',
+  answer: (
+    <>
+      <div>
+        We’re always available at{' '}
+        <Link href='mailto:hello@microlink.io'>hello@microlink.io</Link>.
+      </div>
+    </>
+  )
+}
 
 export const ProductInformation = () => (
   <Faq
@@ -168,86 +245,6 @@ export const ProductInformation = () => (
       borderTop: `${borders[1]} ${colors.pinkest}`,
       borderBottom: `${borders[1]} ${colors.pinkest}`
     })}
-    questions={[
-      ...TOP_FAQ_ITEMS,
-      {
-        question: 'How do I integrate the metadata API with Node.js or Python?',
-        answer: (
-          <>
-            <div>
-              In minutes. Visit our{' '}
-              <Link href='/docs/guides/metadata'>documentation</Link> for
-              interactive playground examples, the official{' '}
-              <Link href='/integrations/sdk'>SDK</Link> (Node.js, browsers,
-              Deno), and copy-paste code snippets for any language.
-            </div>
-            <div>
-              The <Link href='/embed'>embed workflow</Link> turns the metadata
-              response into a rendered link preview with{' '}
-              <Link href='/docs/api/parameters/iframe/#providers-supported'>
-                250+ verified providers
-              </Link>{' '}
-              supported out of the box.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'What is metascraper and how does it power the API?',
-        answer: (
-          <>
-            <div>
-              <Link href='https://metascraper.js.org'>metascraper</Link> is the
-              open-source rule-based library that underpins Microlink. It
-              evaluates each desired field (title, image, date, etc.) against a
-              series of rules and only accepts values that satisfy a strict data
-              shape.
-            </div>
-            <div>
-              This approach means when the API detects a field, you can be
-              confident it is what it claims to be: no false positives from
-              truncated strings, empty images, or malformed dates. The library
-              is{' '}
-              <Link href='https://github.com/microlinkhq/metascraper'>
-                open source on GitHub
-              </Link>{' '}
-              and you can contribute rules for your own edge cases.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'What is your uptime SLA and expected latency?',
-        answer: (
-          <>
-            <div>
-              We guarantee <Link href='/enterprise'>enterprise-grade</Link>{' '}
-              reliability with a 99.9% uptime SLA on paid plans. Every request
-              runs in an isolated browser context to guarantee security and
-              avoid shared-state leaks. Check real-time availability on the{' '}
-              <Link href='/status'>status page</Link>.
-            </div>
-            <div>
-              For latency: metadata responses are distributed via Cloudflare's{' '}
-              {CDN_EDGES} edge locations, meaning{' '}
-              <Link href='/docs/api/parameters/ttl'>cached responses</Link> are
-              delivered in milliseconds. Our optimized Chromium pool handles
-              cold starts efficiently for consistent P95 performance.
-            </div>
-          </>
-        )
-      },
-      {
-        question: 'Other questions?',
-        answer: (
-          <>
-            <div>
-              We’re always available at{' '}
-              <Link href='mailto:hello@microlink.io'>hello@microlink.io</Link>.
-            </div>
-          </>
-        )
-      }
-    ]}
+    questions={[...FAQ_ITEMS, METADATA_CONTACT_QUESTION]}
   />
 )

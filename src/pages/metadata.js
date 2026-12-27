@@ -16,7 +16,7 @@ import { Playground } from 'components/pages/metadata/playground'
 import { ProductPricing } from 'components/patterns/ProductStory/pricing'
 import {
   ProductInformation,
-  TOP_FAQ_ITEMS
+  FAQ_ITEMS
 } from 'components/pages/metadata/product-information'
 import { UseCases } from 'components/pages/metadata/use-cases'
 import Subhead from 'components/elements/Subhead'
@@ -167,7 +167,7 @@ export const Head = () => (
           ]
         },
         {
-          ...faqStructured(TOP_FAQ_ITEMS),
+          ...faqStructured(FAQ_ITEMS),
           '@id': 'https://microlink.io/metadata#faq',
           url: 'https://microlink.io/metadata'
         }

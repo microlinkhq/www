@@ -373,7 +373,7 @@ exports[`alternative page structured data > context-dev 1`] = `
         "name": "How do I migrate from Context.dev to Microlink?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Migration is mostly request rewriting: swap the Bearer header for x-api-key, turn a POST /web/scrape body (or the older GET /web/scrape/markdown?url= route) into ?⁠url= plus data.markdown.attr=markdown, and delete the separate Retrieve Brand call. Metadata comes standard and screenshot is a parameter on the same request. Start from the markdown guide and the metadata guide."
+          "text": "Migration is mostly request rewriting: swap the Bearer header for x-api-key, turn a POST /web/scrape body (or the older GET /web/scrape/markdown?url= route) into ?url= plus data.markdown.attr=markdown, and delete the separate Retrieve Brand call. Metadata comes standard and screenshot is a parameter on the same request. Start from the markdown guide and the metadata guide."
         }
       },
       {

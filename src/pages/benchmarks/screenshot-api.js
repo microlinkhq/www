@@ -1744,9 +1744,7 @@ export const Head = () => (
           }
         ]
       },
-      {
-        ...faqStructured(FAQ_ITEMS)
-      }
+      faqStructured(FAQ_ITEMS)
     ]}
   />
 )

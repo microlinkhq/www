@@ -13,6 +13,7 @@ import Text from 'components/elements/Text'
 import Caption from 'components/patterns/Caption/Caption'
 import { withBrandLogosTree } from 'components/patterns/BrandName/tree'
 import Faq from 'components/patterns/Faq/Faq'
+import faqStructured from 'components/patterns/Faq/faq-structured'
 import Features from 'components/patterns/Features/Features'
 import Layout from 'components/patterns/Layout'
 import { HowItWorks } from 'components/patterns/Tools/marketing/how-it-works'
@@ -116,18 +117,6 @@ const FaqSection = ({ questions }) => (
     }))}
   />
 )
-
-export const faqStructured = questions => ({
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: questions.map(
-    ({ question, answer, structuredAnswer = answer }) => ({
-      '@type': 'Question',
-      name: question,
-      acceptedAnswer: { '@type': 'Answer', text: structuredAnswer }
-    })
-  )
-})
 
 const embedBreadcrumb = ({ name, slug }) => ({
   '@context': 'https://schema.org',

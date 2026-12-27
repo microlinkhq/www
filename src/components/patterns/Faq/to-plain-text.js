@@ -17,6 +17,7 @@ const walk = node => {
 const toPlainText = node =>
   walk(node)
     .replace(/\u2011/g, '-')
+    .replace(/\u2060/g, '')
     .replace(/\s+/g, ' ')
     .trim()
 
