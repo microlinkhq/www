@@ -1,6 +1,7 @@
 import React from 'react'
 
 import Meta from 'components/elements/Meta/Meta'
+import faqStructured from 'components/patterns/Faq/faq-structured'
 import Layout from 'components/patterns/Layout'
 import { Clients } from 'components/pages/integrations/clients'
 import { DEVELOPER_TOOLS } from 'components/pages/integrations/developer-tools'
@@ -89,15 +90,9 @@ export const Head = () => (
         isPartOf: WEBSITE
       },
       {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
+        ...faqStructured(FAQ_ITEMS),
         '@id': `${PAGE_URL}#faq`,
-        url: PAGE_URL,
-        mainEntity: FAQ_ITEMS.map(({ question, text }) => ({
-          '@type': 'Question',
-          name: question,
-          acceptedAnswer: { '@type': 'Answer', text }
-        }))
+        url: PAGE_URL
       }
     ]}
   />

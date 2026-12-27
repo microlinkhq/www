@@ -195,7 +195,7 @@ describe('integrations hub page', () => {
     const answer = structuredOf('FAQPage').mainEntity.find(
       ({ name }) => name === 'Which AI clients are supported?'
     ).acceptedAnswer.text
-    const named = answer.match(/server: (.+) and more\./)[1].split(', ')
+    const named = answer.match(/server: (.+), and more\./)[1].split(', ')
     expect(named).toEqual(AGENT_CLIENTS.map(client => client.label))
     const markup = pageMarkup()
     named.forEach(client =>

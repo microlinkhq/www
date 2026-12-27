@@ -37,6 +37,7 @@ import { Clients } from 'components/patterns/Clients'
 import { CustomerStories } from 'components/patterns/CustomerStory/CustomerStories'
 import { CONTACT_QUESTION } from 'components/patterns/Faq/contact-question'
 import Faq from 'components/patterns/Faq/Faq'
+import faqStructured from 'components/patterns/Faq/faq-structured'
 import Features from 'components/patterns/Features/Features'
 import FetchProvider from 'components/patterns/FetchProvider'
 import Layout from 'components/patterns/Layout'
@@ -863,7 +864,6 @@ const CallToAction = () => (
 const TOP_FAQ_ITEMS = [
   {
     question: 'What is an embed API and how is it different from oEmbed?',
-    text: "An embed API takes any URL as input and returns ready-to-paste embed HTML, typically an iframe with the provider's native player or widget. oEmbed is the open spec most providers (YouTube, Spotify, Twitter) implement to expose embed data; Microlink consumes oEmbed where available and falls back to Open Graph, JSON-LD, and headless rendering everywhere else, so every URL returns a usable embed, even when the source does not implement oEmbed.",
     answer: (
       <>
         <div>
@@ -884,7 +884,6 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'Is there a free embed API?',
-    text: `Yes. Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day with proxy, headers and ttl, no credit card. Cached responses served from ${CDN_EDGES} Cloudflare edge locations do not count against your monthly limit. For production workloads above the free allowance, ${DEFAULT_PLAN.name} is ${STARTING_PRICE_EUR} a month for ${ENTRY_VOLUME} requests, with no per-minute rate limit and priority support, and bigger plans cover more volume.`,
     answer: (
       <>
         <div>
@@ -903,7 +902,6 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'Which providers does Microlink support out of the box?',
-    text: 'Microlink supports 300+ verified providers via oEmbed including YouTube, Spotify, Twitter / X, Instagram, TikTok, GitHub, CodePen, CodeSandbox, Vimeo, SoundCloud, Figma, Reddit, Pinterest, Flickr, Behance, Medium, Sketchfab, Replit, Canva, TED, Twitch, Mixcloud, Giphy, and more. The full list is available in the iframe parameter docs and grows automatically. You do not need to update the SDK when a new provider is added.',
     answer: (
       <>
         <div>
@@ -925,7 +923,6 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'How do I embed a YouTube, Spotify, or Tweet on my site?',
-    text: 'Drop the Microlink component into your markup and pass the URL. In React: import Microlink from "@microlink/react"; <Microlink url="https://www.youtube.com/watch?v=..." media="iframe" />. In vanilla JS, include the script and call microlink("a") to convert every link on the page. The SDK detects the provider, fetches the embed payload, and renders an interactive iframe (or a static card if you prefer).',
     answer: (
       <>
         <div>
@@ -953,7 +950,6 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'How do I embed a TikTok or Instagram post on my site?',
-    text: 'Pass the TikTok or Instagram URL to the Microlink Embed API with iframe=true and the response includes the provider\'s native embed snippet: the same widget TikTok and Instagram ship via oEmbed. Drop the HTML into your page and the post renders inline, with native interactions preserved. The Microlink SDK does the same thing zero-code: <Microlink url="https://tiktok.com/..." media="iframe" />.',
     answer: (
       <>
         <div>
@@ -980,7 +976,6 @@ const TOP_FAQ_ITEMS = [
   {
     question:
       'Can Microlink preview URLs behind Cloudflare, antibot walls, or CAPTCHAs?',
-    text: 'Microlink starts with a direct request. With any API key, the free one included, it can retry detected antibot blocks on page HTML through proxy tiers, up to residential IPs. Some sites may still block it.',
     answer: (
       <>
         <div>
@@ -994,7 +989,6 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'Can I customize the look of the embed?',
-    text: 'Yes. The SDK exposes CSS variables (--microlink-background-color, --microlink-border-style, --microlink-max-width, etc.) and stable BEM class names (microlink_card, microlink_card__media_video) so you can theme cards without forking. With styled-components or any CSS-in-JS library you can wrap the component to apply additional styles per instance. For full control over the markup, build your own zero-dependency preview component with the link preview component builder. Design the card and copy the source for React, Vue, Svelte, Astro, and more.',
     answer: (
       <>
         <div>
@@ -1026,7 +1020,6 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'What if a URL has no image to preview?',
-    text: 'Microlink can capture a screenshot on demand by passing screenshot=true on the embed request. The response includes a screenshot field with the rendered capture, so you can use it as a fallback whenever the source page has no Open Graph image, low-quality artwork, or missing oEmbed media. Every URL ends up with a usable visual.',
     answer: (
       <>
         <div>
@@ -1045,7 +1038,6 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'Does the SDK work with React and vanilla JS?',
-    text: 'Yes. The SDK ships two packages with a unified surface: @microlink/react and @microlink/vanilla. They share the same props and the same CSS hooks, at about 14-15KB gzipped plus React, ReactDOM and styled-components. Pick the one that matches your stack. Switching between them later is a near drop-in replacement.',
     answer: (
       <>
         <div>Yes. The SDK ships two packages with a unified surface:</div>
@@ -1071,7 +1063,6 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'Is the SDK lazy-loaded?',
-    text: 'Yes. By default the SDK uses IntersectionObserver to defer the API call until the embed enters the viewport. A page with hundreds of embeds only fetches the ones the visitor actually scrolls to, keeping the first paint fast. Lazy loading can be disabled via the lazy prop if you need eager rendering.',
     answer: (
       <>
         <div>
@@ -1090,7 +1081,6 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'How do I switch between a card preview and a full iframe?',
-    text: 'Toggle the media prop. media="iframe" renders the interactive embed (a YouTube player, a Spotify track, a Tweet widget) when the provider supports it. Without media="iframe", the SDK renders a static card with the provider logo, title, description, and image, cheaper to render and friendlier on long-scrolling pages. You can also pass an array like media={["iframe", "video", "image"]} to define a fallback cascade.',
     answer: (
       <>
         <div>
@@ -1111,7 +1101,6 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'Is there a free tier?',
-    text: `Yes. Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests per day, no credit card. Call the SDK with the key and embed any URL. Proxy rotation is included; for higher volume and priority support, see our plans: ${DEFAULT_PLAN.name} is ${STARTING_PRICE_EUR} a month for ${ENTRY_VOLUME} requests.`,
     answer: (
       <>
         <div>
@@ -1232,17 +1221,9 @@ export const Head = () => (
           ]
         },
         {
-          '@type': 'FAQPage',
+          ...faqStructured(TOP_FAQ_ITEMS),
           '@id': 'https://microlink.io/embed#faq',
-          url: 'https://microlink.io/embed',
-          mainEntity: TOP_FAQ_ITEMS.map(({ question, text }) => ({
-            '@type': 'Question',
-            name: question,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text
-            }
-          }))
+          url: 'https://microlink.io/embed'
         }
       ]
     }}

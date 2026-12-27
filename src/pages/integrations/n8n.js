@@ -4,6 +4,7 @@ import Box from 'components/elements/Box'
 import Meta from 'components/elements/Meta/Meta'
 import { DashedGridOverlay } from 'components/patterns/DashedGridOverlay'
 import Faq from 'components/patterns/Faq/Faq'
+import faqStructured from 'components/patterns/Faq/faq-structured'
 import Layout from 'components/patterns/Layout'
 import OpenSource, { getRepoStars } from 'components/patterns/OpenSource'
 
@@ -17,7 +18,6 @@ import {
   NPM_URL,
   REPOSITORY_URL
 } from 'components/pages/n8n/shared'
-import { toFaqQuestions } from 'components/patterns/ProductStory/structured'
 
 import { theme, SECTION_VERTICAL_SPACING } from 'theme'
 import { OFFER_CURRENCY, ORGANIZATION } from 'helpers/schema-org'
@@ -25,8 +25,6 @@ import { OFFER_CURRENCY, ORGANIZATION } from 'helpers/schema-org'
 const REPOS = ['n8n-nodes-microlink', 'metascraper', 'browserless']
 
 const PAGE_URL = 'https://microlink.io/integrations/n8n'
-
-const QUESTIONS = toFaqQuestions(FAQ_ITEMS)
 
 export const Head = () => (
   <Meta
@@ -80,15 +78,9 @@ export const Head = () => (
         }))
       },
       {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
+        ...faqStructured(FAQ_ITEMS),
         '@id': `${PAGE_URL}#faq`,
-        url: PAGE_URL,
-        mainEntity: FAQ_ITEMS.map(({ question, text }) => ({
-          '@type': 'Question',
-          name: question,
-          acceptedAnswer: { '@type': 'Answer', text }
-        }))
+        url: PAGE_URL
       }
     ]}
   />
@@ -110,7 +102,7 @@ const N8nPage = () => (
         css={theme({ py: SECTION_VERTICAL_SPACING })}
         title='FAQ'
         caption='Installing, authenticating and saving files with the Microlink node.'
-        questions={QUESTIONS}
+        questions={FAQ_ITEMS}
       />
     </Box>
   </Layout>
