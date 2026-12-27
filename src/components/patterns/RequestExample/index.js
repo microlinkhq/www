@@ -6,25 +6,9 @@ import CodeEditor from 'components/elements/CodeEditor/CodeEditor'
 import Text from 'components/elements/Text'
 import MultiCodeEditorInteractive from 'components/patterns/MultiCodeEditor/MultiCodeEditorInteractive'
 
-const EDITOR_HEIGHT = 200
+import { SideBySide } from './side-by-side'
 
-export const SideBySide = ({ children }) => (
-  <Box
-    css={theme({
-      display: 'grid',
-      gridTemplateColumns: [
-        'minmax(0, 1fr)',
-        'minmax(0, 1fr)',
-        'repeat(2, minmax(0, 1fr))'
-      ],
-      alignItems: 'start',
-      gap: 3,
-      width: '100%'
-    })}
-  >
-    {children}
-  </Box>
-)
+const EDITOR_HEIGHT = 200
 
 export const RequestAndResponse = ({
   request,

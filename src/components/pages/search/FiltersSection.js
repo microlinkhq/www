@@ -7,7 +7,7 @@ import {
   SectionHeader,
   SectionNote
 } from 'components/patterns/ProductStory'
-import { SideBySide } from 'components/patterns/RequestExample'
+import { SideBySide } from 'components/patterns/RequestExample/side-by-side'
 
 import { FILTERED_SEARCH, FILTERED_SEARCH_CODE } from './filtered-search'
 
