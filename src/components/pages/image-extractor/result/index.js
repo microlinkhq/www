@@ -15,6 +15,7 @@ import { useClipboard } from 'components/hook/use-clipboard'
 import { hostnameOf } from 'helpers/extract-domain'
 import { trackEvent } from 'helpers/gtag'
 import { archiveName } from 'helpers/image-extractor'
+import { scrapingHref } from 'helpers/scraping-href'
 import { countImages } from '../shared'
 import { DownloadNotice } from './download-notice'
 import { ImageCard } from './image-card'
@@ -178,6 +179,11 @@ const ImageGrid = ({ images, pageUrl }) => {
           />
         ))}
       </Box>
+      <Flex css={theme({ pt: 3, px: SIDE_PADDING_BELOW_DESKTOP, fontSize: 1 })}>
+        <ArrowLink href={scrapingHref(pageUrl)}>
+          Need links or emails too?
+        </ArrowLink>
+      </Flex>
     </Box>
   )
 }

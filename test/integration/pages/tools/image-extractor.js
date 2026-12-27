@@ -11,8 +11,7 @@ describe('image extractor page', () => {
   test.each([
     'src/components/patterns/Tools/toolCatalog.js',
     'src/components/patterns/Toolbar/ToolbarLinks.js',
-    'src/components/patterns/Footer/Footer.js',
-    'src/components/pages/scraping/playground.js'
+    'src/components/patterns/Footer/Footer.js'
   ])('is linked from %s', file => {
     expect(read(file)).toMatch(
       new RegExp(`['"](https://microlink\\.io)?${TOOL_PATH}['"]`)

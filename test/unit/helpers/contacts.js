@@ -10,8 +10,7 @@ import {
   emailsQuery,
   fetchContacts,
   phonesQuery,
-  toContacts,
-  toCsv
+  toContacts
 } from '../../../src/helpers/contacts'
 import microlink from '../../../src/helpers/microlink'
 
@@ -76,12 +75,6 @@ test('the call for one kind asks for it as the shared request does', () => {
   expect(emailsQuery()).toEqual({ data: { emails }, meta: false })
   expect(phonesQuery(['US'])).toEqual({ data: { phones }, meta: false })
   expect(phonesQuery().data.phones.type).toBe('phone')
-})
-
-test('the CSV has one contact per line', () => {
-  expect(toCsv('email', ['a@example.com', 'b@example.com'])).toBe(
-    'email\r\na@example.com\r\nb@example.com\r\n'
-  )
 })
 
 test('the CSV is named after its page', () => {

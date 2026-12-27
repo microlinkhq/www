@@ -12,6 +12,8 @@ export const MAX_ROWS = 100
 
 const ICON_SIZE = 16
 const LIST_MAX_HEIGHT = '360px'
+const THUMBNAIL_SIZE = '44px'
+const THUMBNAIL_IMAGE_SIZE = 36
 
 const CopyIconButton = styled(Box).attrs({ as: 'button', type: 'button' })(
   theme({
@@ -38,7 +40,33 @@ const CopyIconButton = styled(Box).attrs({ as: 'button', type: 'button' })(
   }
 )
 
-const ContactRow = ({ value, onCopy }) => {
+const Thumbnail = ({ url }) => (
+  <Flex
+    css={theme({
+      alignItems: 'center',
+      justifyContent: 'center',
+      flexShrink: 0,
+      width: THUMBNAIL_SIZE,
+      height: THUMBNAIL_SIZE,
+      borderRadius: 2,
+      bg: 'black10',
+      overflow: 'hidden'
+    })}
+  >
+    <img
+      src={url}
+      alt=''
+      width={THUMBNAIL_IMAGE_SIZE}
+      height={THUMBNAIL_IMAGE_SIZE}
+      loading='lazy'
+      decoding='async'
+      referrerPolicy='no-referrer'
+      css={{ objectFit: 'contain' }}
+    />
+  </Flex>
+)
+
+const ValueRow = ({ item: { value, detail, thumbnail }, onCopy }) => {
   const [isCopied, markCopied] = useCopiedFlag()
   const Icon = isCopied ? Check : Copy
 
@@ -53,18 +81,25 @@ const ContactRow = ({ value, onCopy }) => {
         borderTopColor: 'black05'
       })}
     >
-      <Text
-        as='span'
-        css={theme({
-          minWidth: 0,
-          py: 2,
-          fontSize: 1,
-          fontVariantNumeric: 'tabular-nums',
-          overflowWrap: 'anywhere'
-        })}
-      >
-        {value}
-      </Text>
+      <Flex css={theme({ alignItems: 'center', gap: 3, minWidth: 0, py: 2 })}>
+        {thumbnail && <Thumbnail url={thumbnail} />}
+        <Text
+          as='span'
+          css={theme({
+            minWidth: 0,
+            fontSize: 1,
+            fontVariantNumeric: 'tabular-nums',
+            overflowWrap: 'anywhere'
+          })}
+        >
+          {value}
+          {detail && (
+            <Box as='span' css={theme({ display: 'block', color: 'black60' })}>
+              {detail}
+            </Box>
+          )}
+        </Text>
+      </Flex>
       <CopyIconButton
         aria-label={`Copy ${value}`}
         onClick={() => onCopy(value, markCopied)}
@@ -75,7 +110,7 @@ const ContactRow = ({ value, onCopy }) => {
   )
 }
 
-export const ContactList = ({ values, onCopy }) => (
+export const ValueList = ({ items, onCopy }) => (
   <ToolSheet css={theme({ minWidth: 0, bg: 'white' })}>
     <Box
       as='ul'
@@ -88,11 +123,11 @@ export const ContactList = ({ values, onCopy }) => (
         '& > li:first-of-type': { borderTop: 0 }
       })}
     >
-      {values.slice(0, MAX_ROWS).map(value => (
-        <ContactRow key={value} value={value} onCopy={onCopy} />
+      {items.slice(0, MAX_ROWS).map(item => (
+        <ValueRow key={item.value} item={item} onCopy={onCopy} />
       ))}
     </Box>
-    {values.length > MAX_ROWS && (
+    {items.length > MAX_ROWS && (
       <Text
         as='p'
         css={theme({
@@ -103,7 +138,7 @@ export const ContactList = ({ values, onCopy }) => (
           borderTopColor: 'black05'
         })}
       >
-        Showing the first {MAX_ROWS} of {values.length.toLocaleString('en-US')}.
+        Showing the first {MAX_ROWS} of {items.length.toLocaleString('en-US')}.
         Copy all and the CSV include every one.
       </Text>
     )}

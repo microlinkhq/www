@@ -62,9 +62,6 @@ export const countriesOf = value => {
     .slice(0, MAX_COUNTRIES)
 }
 
-export const toCsv = (column, values) =>
-  `${[column, ...values].join('\r\n')}\r\n`
-
 export const csvName = (contents, pageUrl) => {
   const name = `${contents.replaceAll(' ', '-')}.csv`
   return pageUrl ? `${hostnameOf(pageUrl)}-${name}` : name

@@ -3,8 +3,11 @@ const API_KEY_PLACEHOLDER = 'YOUR_API_TOKEN'
 const BOOK_PAGE =
   'https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html'
 
-export const LIST_EXAMPLE = {
+const LIST_EXAMPLE = {
   id: 'list',
+  title: 'A list of products',
+  description:
+    'A shop page becomes a list. One rule finds every product, and the rules inside it read each one.',
   request: {
     url: 'https://books.toscrape.com',
     data: {
@@ -32,6 +35,7 @@ export const LIST_EXAMPLE = {
 }
 
 export const RULE_EXAMPLES = [
+  LIST_EXAMPLE,
   {
     id: 'fields',
     title: 'One rule per field',
@@ -232,7 +236,6 @@ export const BROWSER_EXAMPLES = [
 ]
 
 export const LIVE_EXAMPLES = [
-  LIST_EXAMPLE,
   ...RULE_EXAMPLES,
   ...TYPE_EXAMPLES,
   ...BROWSER_EXAMPLES

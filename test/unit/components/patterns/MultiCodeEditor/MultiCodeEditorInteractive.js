@@ -359,3 +359,49 @@ describe('running an example', () => {
     expect(request).toHaveBeenCalledWith('https://example.com', {})
   })
 })
+
+describe('an example that names its SDK method', () => {
+  const DATA = { emails: { selector: 'body', type: 'email' } }
+  const EXAMPLE = {
+    url: 'https://example.com',
+    data: DATA,
+    sdkMethod: 'metadata'
+  }
+
+  let page
+
+  const pressButton = label =>
+    page.click(page.all(node => node.attributes['aria-label'] === label)[0])
+
+  beforeEach(async () => {
+    request.mockReset().mockResolvedValue({
+      response: {
+        headers: new Headers({ 'content-type': 'application/json' }),
+        body: {}
+      }
+    })
+    page = await mount(<MultiCodeEditorInteractive mqlCode={EXAMPLE} />)
+  })
+
+  afterEach(async () => {
+    await page.unmount()
+    vi.unstubAllGlobals()
+  })
+
+  test('calls that method in the snippet', () => {
+    expect(page.text()).toContain('await microlink.metadata(')
+    expect(page.text()).not.toContain('sdkMethod')
+  })
+
+  test('leaves it out of the request', async () => {
+    await pressButton('Execute code')
+    expect(request).toHaveBeenCalledWith(EXAMPLE.url, { data: DATA })
+  })
+
+  test('leaves it out of the link that opens in the browser', async () => {
+    window.open = vi.fn()
+    await pressButton('Open API request in browser')
+    const [[link]] = window.open.mock.calls
+    expect([...new URL(link).searchParams.keys()]).toEqual(['url', 'data'])
+  })
+})
