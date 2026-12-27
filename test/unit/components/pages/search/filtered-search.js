@@ -1,9 +1,11 @@
 import { expect, test } from 'vitest'
 
-import { FILTERED_SEARCH } from '../../../../../src/components/pages/search/filtered-search'
+import {
+  FILTERED_SEARCH,
+  FILTERED_SEARCH_CODE
+} from '../../../../../src/components/pages/search/filtered-search'
 
-const { searchParams } = new URL(FILTERED_SEARCH.request.url)
-const { results } = FILTERED_SEARCH.response
+const { query, filters, results } = FILTERED_SEARCH
 
 test('the example shows results', () => {
   expect(results.length).toBeGreaterThan(0)
@@ -11,7 +13,25 @@ test('the example shows results', () => {
 
 test.each(results)('$url is inside the dates and sites asked for', result => {
   const day = result.date.slice(0, 10)
-  expect(day >= searchParams.get('from')).toBe(true)
-  expect(day <= searchParams.get('to')).toBe(true)
-  expect(searchParams.getAll('include')).toContain(new URL(result.url).hostname)
+  expect(day >= filters.from).toBe(true)
+  expect(day <= filters.to).toBe(true)
+  expect(filters.include).toContain(new URL(result.url).hostname)
+})
+
+test('the code sends the search that returned the results', async () => {
+  const body = FILTERED_SEARCH_CODE.slice(
+    FILTERED_SEARCH_CODE.indexOf('const page')
+  )
+  const calls = []
+  const microlink = {
+    search: async (...args) => {
+      calls.push(args)
+      return { results }
+    }
+  }
+  const AsyncFunction = (async () => {}).constructor
+  await new AsyncFunction('microlink', 'console', body)(microlink, {
+    log: () => {}
+  })
+  expect(calls).toEqual([[query, filters]])
 })
