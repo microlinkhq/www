@@ -47,6 +47,23 @@ describe('faq answer plain text', () => {
     )
   })
 
+  test('sentences around a line break or a code sample keep a space', () => {
+    const CodeSample = () => h('pre', null, 'code')
+    const answer = h(
+      'div',
+      null,
+      'First sentence.',
+      h('br'),
+      h('br'),
+      'Second sentence.',
+      h(CodeSample, { mqlCode: {} }),
+      'Third sentence.'
+    )
+    expect(toPlainText(answer)).toBe(
+      'First sentence. Second sentence. Third sentence.'
+    )
+  })
+
   test('empty and boolean nodes produce empty text', () => {
     expect(toPlainText(null)).toBe('')
     expect(toPlainText(false)).toBe('')
