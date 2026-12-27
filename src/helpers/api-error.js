@@ -53,15 +53,25 @@ export const isQuotaRefusal = error =>
   error?.code !== 'ECONCURRENCY' &&
   (isRateLimited(error?.code) || isRateLimited(error?.statusCode))
 
+const reasonOf = data => {
+  const reasons = Object.values(data ?? {}).filter(
+    value => typeof value === 'string' && value
+  )
+  return [...new Set(reasons)].join(' ')
+}
+
 export const normalizeApiError = (json, res) => ({
   code: json?.code || (res?.status === 429 ? 'ERATE' : undefined),
   message:
-    json?.message || (res ? `Error ${res.status}` : 'Something went wrong.')
+    reasonOf(json?.data) ||
+    json?.message ||
+    (res ? `Error ${res.status}` : 'Something went wrong.')
 })
 
 normalizeApiError.fromMql = (err, fallbackMessage) => ({
   code: isQuotaRefusal(err) ? 'ERATE' : err.code || undefined,
   message:
+    reasonOf(err.data) ||
     err.description ||
     err.message ||
     fallbackMessage ||

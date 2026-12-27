@@ -144,3 +144,37 @@ describe('a 429 for too many requests in flight', () => {
     expect(isRateLimited(refused.code)).toBe(false)
   })
 })
+
+describe('the reason of a failed request', () => {
+  const GENERIC =
+    'The request has been not processed. See the errors above to know why.'
+  const REASON = 'The URL `https://nope.com/` did not respond.'
+  const messagesFor = data => [
+    normalizeApiError({ code: 'EUNREACHABLE', message: GENERIC, data }).message,
+    normalizeApiError.fromMql({
+      code: 'EUNREACHABLE',
+      message: `EUNREACHABLE, ${GENERIC}`,
+      description: GENERIC,
+      data
+    }).message
+  ]
+
+  it('comes from the field that failed', () => {
+    expect(messagesFor({ url: REASON })).toEqual([REASON, REASON])
+  })
+
+  it('names every field that failed, each reason once', () => {
+    const ttl = 'The `ttl` is not valid.'
+    expect(messagesFor({ url: REASON, link: REASON, ttl })).toEqual([
+      `${REASON} ${ttl}`,
+      `${REASON} ${ttl}`
+    ])
+  })
+
+  it.each([[undefined], [null], [{}], [{ url: '' }], [{ function: {} }]])(
+    'is the top-level message when data is %j',
+    data => {
+      expect(messagesFor(data)).toEqual([GENERIC, GENERIC])
+    }
+  )
+})
