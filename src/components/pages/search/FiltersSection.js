@@ -9,6 +9,8 @@ import {
 } from 'components/patterns/ProductStory'
 import { SideBySide } from 'components/patterns/RequestExample/side-by-side'
 
+import { MAX_PLAN_REQUEST_TIMEOUT_SECONDS } from 'helpers/plan-timeouts'
+
 import { FILTERED_SEARCH, FILTERED_SEARCH_CODE } from './filtered-search'
 
 const FiltersSection = () => (
@@ -27,7 +29,12 @@ const FiltersSection = () => (
     </SideBySide>
     <SectionNote>
       Dates work on web, news, video and image searches. Sites work on web,
-      video and image searches.{' '}
+      video and image searches. These searches can take a minute, and up to{' '}
+      {MAX_PLAN_REQUEST_TIMEOUT_SECONDS} seconds within the{' '}
+      <Link href='/docs/api/parameters/timeout#plan-limits'>
+        time limit of your plan
+      </Link>
+      . A search that reaches the limit may answer fewer results.{' '}
       <Link href='/docs/guides/search/filters'>
         Read how to filter a search
       </Link>
