@@ -42,6 +42,22 @@ afterEach(async () => {
   vi.unstubAllGlobals()
 })
 
+const holdReader = async text => {
+  let release
+  vi.resetModules()
+  vi.doMock('helpers/read-contacts', async () => {
+    await new Promise(resolve => {
+      release = resolve
+    })
+    return { readContacts: () => FOUND }
+  })
+  await act(async () => {
+    view.read(text, [])
+  })
+  await vi.waitFor(() => expect(release).toBeDefined())
+  return release
+}
+
 test('a reader that fails replaces the result until the next read', async () => {
   await read('a@example.com')
   expect(view.result.emails).toEqual(FOUND.emails)
@@ -136,23 +152,24 @@ test('an empty text stops the spinner at once', async () => {
   await act(async () => {
     view.read('older', [])
   })
-  let release
-  vi.resetModules()
-  vi.doMock('helpers/read-contacts', async () => {
-    await new Promise(resolve => {
-      release = resolve
-    })
-    return { readContacts: () => FOUND }
-  })
-  await act(async () => {
-    view.read('older', [])
-  })
-  await vi.waitFor(() => expect(release).toBeDefined())
+  const release = await holdReader('older')
   expect(view.isLoading).toBe(true)
   await read(' ')
   expect(view.isLoading).toBe(false)
   await act(async () => release())
   expect(view.result).toBeNull()
+  vi.doUnmock('helpers/read-contacts')
+})
+
+test('a replaced read leaves the spinner to the last one', async () => {
+  const releaseOlder = await holdReader('older')
+  const releaseLast = await holdReader('last')
+  await act(async () => releaseOlder())
+  await act(async () => new Promise(resolve => setTimeout(resolve, 20)))
+  expect(view.isLoading).toBe(true)
+  await act(async () => releaseLast())
+  await vi.waitFor(() => expect(view.isLoading).toBe(false))
+  expect(view.result.emails).toEqual(FOUND.emails)
   vi.doUnmock('helpers/read-contacts')
 })
 

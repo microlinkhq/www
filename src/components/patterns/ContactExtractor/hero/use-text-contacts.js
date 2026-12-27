@@ -46,7 +46,7 @@ export const useTextContacts = emptyMessage => {
         setLastRead(null)
         setError({ message: READER_FAILED })
       } finally {
-        setIsLoading(false)
+        if (attempt === latestRef.current) setIsLoading(false)
       }
     },
     [emptyMessage]

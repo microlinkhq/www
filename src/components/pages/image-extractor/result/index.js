@@ -6,16 +6,16 @@ import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
 import ArrowLink from 'components/patterns/ArrowLink'
 import { CheckboxField } from 'components/patterns/Tools/settings'
+import {
+  CARD_MARGIN_ON_TABLET,
+  SIDE_PADDING_BELOW_DESKTOP
+} from 'components/patterns/Tools/side-margin'
 import { ToolSurface } from 'components/patterns/Tools/ToolSurface'
 import { useClipboard } from 'components/hook/use-clipboard'
 import { hostnameOf } from 'helpers/extract-domain'
 import { trackEvent } from 'helpers/gtag'
 import { archiveName } from 'helpers/image-extractor'
 import { countImages } from '../shared'
-import {
-  CARD_MARGIN_ON_TABLET,
-  SIDE_PADDING_BELOW_DESKTOP
-} from 'components/patterns/Tools/side-margin'
 import { DownloadNotice } from './download-notice'
 import { ImageCard } from './image-card'
 import { useImageDownloads } from './use-image-downloads'
