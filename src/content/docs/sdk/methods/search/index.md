@@ -92,6 +92,10 @@ Omit `type` and you get [search](#search). Start with the lightest surface that 
 - `limit` `<number>`: the maximum number of results per page.
 - `location` `<string>`: a two-letter country code geo-targeting the results, e.g. `'us'` or `'es'`.
 - `period` `<string>`: restricts results by recency: `'hour'`, `'day'`, `'week'`, `'month'`, or `'year'`.
+- `from` `<string>`: the first day of the results, such as `'2026-11-01'`. Not with `period`.
+- `to` `<string>`: the last day of the results, such as `'2026-11-30'`. Not with `period`.
+- `include` `<string | string[]>`: the domains to search in, such as `'github.com'`.
+- `exclude` `<string | string[]>`: the domains to leave out.
 - `page` `<number>`: the results page to fetch (default: `1`).
 - `html` `<boolean>`: eagerly fetches the HTML of the results page and of every result (default: `false`).
 - `markdown` `<boolean>`: eagerly fetches the Markdown of the results page and of every result (default: `false`).
@@ -106,6 +110,8 @@ const { results } = await microlink.search('open source llm', {
 ```
 
 `search` issues its requests through its own transport, so the [shared options](/docs/sdk/getting-started/options) for browser and page control don't apply; `timeout` does.
+
+The dates work with `search`, `news`, `videos` and `images`. The domains work with `search`, `videos` and `images`, 10 at most between `include` and `exclude`. See [dates and sites](/docs/guides/search/filters) for examples and errors.
 
 ## Pagination
 

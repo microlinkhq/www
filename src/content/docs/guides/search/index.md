@@ -68,5 +68,6 @@ Start with the lightest surface that answers the question. Each surface has its 
 - **<Link href='/docs/guides/search/scholar' children='Scholar' />**: papers, citations, and PDF links.
 - **<Link href='/docs/guides/search/patents' children='Patents' />**: filings with dates, figures, and PDF links.
 - **<Link href='/docs/guides/search/autocomplete' children='Autocomplete' />**: search suggestions for query expansion.
+- **<Link href='/docs/guides/search/filters' children='Dates and sites' />**: results from the dates and the sites you choose.
 - **<Link href='/docs/guides/search/content-expansion' children='Content expansion' />**: fetch HTML or Markdown for the results worth reading more deeply.
 - **<Link href='/docs/guides/search/patterns' children='Integration patterns' />**: agent tool calling, RAG pipelines, news monitoring, and more.

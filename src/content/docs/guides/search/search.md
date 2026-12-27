@@ -18,6 +18,7 @@ const page = await microlink.search('technical seo checklist')
 | `title` | `string` | Page title from the SERP entry |
 | `url` | `string` | Destination URL, never a [Google goto URL](/blog/google-goto-urls-explained) |
 | `description` | `string` | Snippet or meta description |
+| `date` | `string?` | Publication date in ISO 8601, when Google gives one |
 
 ```js
 const page = await microlink.search('technical seo checklist')
@@ -74,5 +75,6 @@ page.relatedSearches.map(s => s.query)
 ## See also
 
 - <Link href='/docs/guides/search/news' children='News' />: if your workflow depends on freshness and publication timestamps.
+- <Link href='/docs/guides/search/filters' children='Dates and sites' />: limit the results to some dates or some sites.
 - <Link href='/docs/guides/search/autocomplete' children='Autocomplete' />: expand queries before running heavier searches.
 - <Link href='/docs/guides/search/content-expansion' children='Content expansion' />: fetch HTML or Markdown for the results worth reading more deeply.

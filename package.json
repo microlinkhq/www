@@ -171,7 +171,7 @@
     "mdast-util-gfm-table": "~2.0.1",
     "mdast-util-to-markdown": "~2.2.5",
     "mdast-util-to-string": "~4.0.0",
-    "microlink.io": "~1.15.0",
+    "microlink.io": "~1.17.0",
     "minisearch": "~7.3.0",
     "normalize.css": "~8.0.1",
     "p-map": "~7.1.1",
