@@ -225,7 +225,7 @@ The page says “In stock (22 available)”, and the function returns the number
 
 <OwnFunctionType />
 
-`extract` returns only the fields. To read why a function failed, send the same rules with `request`, which returns the [warnings](/docs/api/basics/format#warnings) next to `data`. Here the function reads the title of the book, which has no number:
+`extract` returns only `data`. To read why a function failed, send the same rules with `request`, which returns the [warnings](/docs/api/basics/format#warnings) next to `data`. Here the function reads the title of the book, which has no number:
 
 ```js
 const { data, warnings } = await microlink.request(
