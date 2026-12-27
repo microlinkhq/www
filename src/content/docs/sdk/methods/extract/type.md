@@ -7,6 +7,7 @@ import { Type, TypeContainer } from 'components/markdown/Type'
 import EnumType from 'content/fragments/enum-type.md'
 import ImageDedupe from 'content/fragments/image-dedupe.md'
 import NumberType from 'content/fragments/number-type.md'
+import OwnFunctionType from 'content/fragments/own-function-type.md'
 import PatternType from 'content/fragments/pattern-type.md'
 import PhoneType from 'content/fragments/phone-type.md'
 import PriceType from 'content/fragments/price-type.md'
@@ -14,7 +15,7 @@ import RangeType from 'content/fragments/range-type.md'
 import SalePrice from 'content/fragments/sale-price.md'
 import UnknownType from 'content/fragments/unknown-type.md'
 
-Type: <TypeContainer><Type children='<string>'/> | <Type children='<array>'/></TypeContainer><br/>
+Type: <TypeContainer><Type children='<string>'/> | <Type children='<array>'/> | <Type children='<function>'/></TypeContainer><br/>
 Default: <Type children="'auto'"/><br/>
 Values: <TypeContainer><Type children="'audio'"/> | <Type children="'author'"/> | <Type children="'auto'"/> | <Type children="'boolean'"/> | <Type children="'date'"/> | <Type children="'description'"/> | <Type children="'email'"/> | <Type children="'enum'"/> | <Type children="'image'"/> | <Type children="'ip'"/> | <Type children="'lang'"/> | <Type children="'logo'"/> | <Type children="'number'"/> | <Type children="'object'"/> | <Type children="'pattern'"/> | <Type children="'phone'"/> | <Type children="'price'"/> | <Type children="'publisher'"/> | <Type children="'range'"/> | <Type children="'regexp'"/> | <Type children="'string'"/> | <Type children="'title'"/> | <Type children="'url'"/> | <Type children="'video'"/></TypeContainer>
 
@@ -195,3 +196,33 @@ console.log(photos)
 The page links to the same painting in six sizes, and the rule returns the largest.
 
 <ImageDedupe />
+
+## Your own function
+
+When no type gives the value you want, set `type` to a function of your own:
+
+```js
+import createClient from 'microlink.io'
+
+const microlink = createClient({ apiKey: process.env.MICROLINK_API_KEY })
+
+const { stock } = await microlink.extract(
+  'https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html',
+  {
+    stock: {
+      selector: '.product_main .availability',
+      attr: 'text',
+      type: text => Number(text.match(/[0-9]+/)[0])
+    }
+  }
+)
+
+console.log(stock)
+// => 22
+```
+
+The page says “In stock (22 available)”, and the function returns the number. The SDK sends the code of the function to the API, so it cannot use variables from outside it.
+
+<OwnFunctionType />
+
+`extract` returns only the fields. To read why a function failed, send the same rule to the API and see [warnings](/docs/api/basics/format#warnings) in the response.

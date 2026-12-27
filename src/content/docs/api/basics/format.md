@@ -50,6 +50,13 @@ Type: <Type children='<object>'/>
 
 On <Type children="'success'"/>, the [data fields](/docs/api/getting-started/data-fields) of the page. On <Type children="'fail'"/>, when present, what went wrong, keyed by the parameter it is about.
 
+<H2>warnings</H2>
+
+*Optional*<br />
+Type: <Type children='<object>'/>
+
+On <Type children="'success'"/>, why a [function of your own](/docs/api/parameters/data#your-own-function) gave no value, keyed by the parameter it is about, such as `data.stock.type`.
+
 <H2>statusCode</H2>
 
 Type: <Type children='<number>'/>

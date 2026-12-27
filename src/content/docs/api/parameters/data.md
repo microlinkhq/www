@@ -9,6 +9,7 @@ import { Type } from 'components/markdown/Type'
 import EnumType from 'content/fragments/enum-type.md'
 import ImageDedupe from 'content/fragments/image-dedupe.md'
 import NumberType from 'content/fragments/number-type.md'
+import OwnFunctionType from 'content/fragments/own-function-type.md'
 import PatternType from 'content/fragments/pattern-type.md'
 import PhoneType from 'content/fragments/phone-type.md'
 import PriceType from 'content/fragments/price-type.md'
@@ -64,7 +65,7 @@ Each data rule accepts the following properties:
 | [selector](/docs/sdk/methods/extract/selector) | `string` | CSS selector to target the element |
 | [selectorAll](/docs/sdk/methods/extract/selectorAll) | `string` | CSS selector to target multiple elements |
 | [attr](/docs/sdk/methods/extract/attr) | `string` | HTML attribute to extract (e.g., `href`, `src`) |
-| [type](/docs/sdk/methods/extract/type) | `string` or `array` | Data type for validation (`string`, `number`, `price`, `phone`, `date`, `image`, `url`, etc.). An array adds options, such as `['range', { min: 10 }]` |
+| [type](/docs/sdk/methods/extract/type) | `string` or `array` | Data type for validation (`string`, `number`, `price`, `phone`, `date`, `image`, `url`, etc.). An array adds options, such as `['range', { min: 10 }]`. It can also be [a function of your own](#your-own-function) |
 | [evaluate](/docs/sdk/methods/extract/evaluate) | `function` | JavaScript function to transform the extracted value |
 
 A rule with `evaluate` needs an [API key](/docs/api/basics/authentication), and the free one works. Without one, the request fails with [EEVALUATE](/docs/api/basics/error-codes#eevaluate) before anything runs.
@@ -243,6 +244,79 @@ The page links to the same painting in six sizes, from 250 to 2835 pixels wide, 
 ```
 
 <ImageDedupe />
+
+## Your own function
+
+When no type gives the value you want, set `type` to a function of your own:
+
+<MultiCodeEditorInteractive
+  mqlCode={{
+    url: 'https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html',
+    data: {
+      stock: {
+        selector: '.product_main .availability',
+        attr: 'text',
+        type: 'text => Number(text.match(/[0-9]+/)[0])'
+      }
+    },
+    meta: false
+  }}
+/>
+
+The page says “In stock (22 available)”, and the function returns the number:
+
+```json
+{
+  "stock": 22
+}
+```
+
+In nested rules, set the function on the field it converts. This one turns the class `star-rating Three` into `3`:
+
+<MultiCodeEditorInteractive
+  mqlCode={{
+    url: 'https://books.toscrape.com',
+    data: {
+      books: {
+        selectorAll: '.product_pod',
+        attr: {
+          title: { selector: 'h3 a', attr: 'title' },
+          stars: {
+            selector: '.star-rating',
+            attr: 'class',
+            type: "name => ['One', 'Two', 'Three', 'Four', 'Five'].indexOf(name.split(' ')[1]) + 1"
+          }
+        }
+      }
+    },
+    meta: false
+  }}
+/>
+
+`data.books` has one object per book, and this is the first:
+
+```json
+{
+  "stars": 3,
+  "title": "A Light in the Attic"
+}
+```
+
+<OwnFunctionType />
+
+A function that fails does not fail the request. The response says why in `warnings`, next to `data`, with one message per field. This is the answer when the first function reads the title of the book, which has no number:
+
+```json
+{
+  "status": "success",
+  "data": {
+    "stock": null
+  },
+  "warnings": {
+    "data.stock.type": "TypeError: Cannot read properties of null (reading '0')"
+  }
+}
+```
 
 ## Extracting multiple fields
 

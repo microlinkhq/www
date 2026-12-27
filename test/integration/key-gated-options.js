@@ -47,12 +47,14 @@ const KEY_REQUIREMENT_STATEMENTS = {
     'A rule with `evaluate` needs an [API key](/docs/api/basics/authentication), and the free one works. Without one, the request fails with [EEVALUATE](/docs/api/basics/error-codes#eevaluate)',
   'src/content/fragments/image-dedupe.md':
     'It needs an [API key](/docs/api/basics/authentication), and the free one works. Without one, the request fails with [EDEDUPE](/docs/api/basics/error-codes#ededupe)',
+  'src/content/fragments/own-function-type.md':
+    'It needs an [API key](/docs/api/basics/authentication), and the free one works. Without one, the request fails with [ETYPE](/docs/api/basics/error-codes#etype)',
   'src/content/docs/sdk/methods/extract/evaluate.md':
     'A rule with `evaluate` needs a client created with an `apiKey`, and the free one works',
   'src/content/docs/sdk/getting-started/cli.md':
     'Every subcommand except `search`, `function` and `network` runs on the free tier without credentials.',
   'src/content/docs/sdk/getting-started/overview.md':
-    'So do the [scripts](/docs/api/parameters/scripts), [modules](/docs/api/parameters/modules) and [network](/docs/api/parameters/network) options and the [evaluate](/docs/sdk/methods/extract/evaluate) and [dedupe](/docs/sdk/methods/extract/type#images-without-duplicates) options of a rule.'
+    'So do the [scripts](/docs/api/parameters/scripts), [modules](/docs/api/parameters/modules) and [network](/docs/api/parameters/network) options and the [evaluate](/docs/sdk/methods/extract/evaluate) and [dedupe](/docs/sdk/methods/extract/type#images-without-duplicates) options of a rule, and [a function as its type](/docs/sdk/methods/extract/type#your-own-function).'
 }
 
 const keylessClientSnippets = option =>
