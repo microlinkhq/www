@@ -64,12 +64,16 @@ export const useTweetScreenshotState = () => {
     ),
     onPopState: useCallback(
       params => {
-        const url = params.get('url')
+        const url = params.get('url') || ''
         const nextTheme = themeOf(params.get('theme'))
         setQuery(toQuery(url, nextTheme), { replace: true, navigate: false })
+        if (isCurrent(url, nextTheme)) {
+          setTheme(nextTheme)
+          return
+        }
         open(url, nextTheme)
       },
-      [open, setQuery]
+      [isCurrent, open, setQuery]
     )
   })
 

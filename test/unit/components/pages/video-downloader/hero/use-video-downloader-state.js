@@ -241,6 +241,34 @@ describe('useVideoDownloaderState', () => {
     expect(globalThis.__query.set).toHaveBeenCalledTimes(1)
   })
 
+  test('following a link inside the page keeps the video and what is typed', async () => {
+    await mount()
+    await submit('x.com/a/status/1')
+    await settle(0, 'resolve', FOUND)
+    await run(() => view.handleChange({ target: { value: 'x.com/b' } }))
+    location.search = '?url=x.com%2Fa%2Fstatus%2F1'
+    await run(() => popstate())
+    expect(view.result).toBe(FOUND)
+    expect(view.inputUrl).toBe('x.com/b')
+    expect(requests).toHaveLength(1)
+  })
+
+  test('going back and forward between two urls loads each one', async () => {
+    await mount()
+    await submit('x.com/a/status/1')
+    await submit('x.com/a/status/2')
+    location.search = '?url=x.com%2Fa%2Fstatus%2F1'
+    await run(() => popstate())
+    location.search = '?url=x.com%2Fa%2Fstatus%2F2'
+    await run(() => popstate())
+    expect(requests.map(({ url }) => url.slice(-1))).toEqual([
+      '1',
+      '2',
+      '1',
+      '2'
+    ])
+  })
+
   test('going back to the empty page clears everything and drops a pending request', async () => {
     await mount()
     await submit('x.com/a/status/1')

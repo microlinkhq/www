@@ -212,6 +212,29 @@ describe('useLinkedInInspectorState', () => {
     expect(requests.map(({ url }) => url)).toEqual(['https://ogp.me'])
   })
 
+  test('following a link inside the page keeps the result', async () => {
+    await mount()
+    await submit('stripe.com')
+    await settle(0, 'resolve', PAGE)
+    location.search = '?url=stripe.com'
+    await run(() => popstate())
+    expect(view.result).toBe(PAGE)
+    expect(requests).toHaveLength(1)
+  })
+
+  test('going back to the previous url loads it again', async () => {
+    await mount()
+    await submit('stripe.com')
+    await submit('ogp.me')
+    location.search = '?url=stripe.com'
+    await run(() => popstate())
+    expect(requests.map(({ url }) => url)).toEqual([
+      'https://stripe.com',
+      'https://ogp.me',
+      'https://stripe.com'
+    ])
+  })
+
   test('going back to the empty page drops a pending request', async () => {
     await mount()
     await submit('stripe.com')

@@ -79,8 +79,10 @@ export const useUrlRequest = config => {
     [run]
   )
 
-  const isCurrent = (value, option) =>
-    config.keyOf(value, option) === lastKeyRef.current
+  const isCurrent = useCallback(
+    (value, option) => config.keyOf(value, option) === lastKeyRef.current,
+    [config]
+  )
 
   return {
     query,

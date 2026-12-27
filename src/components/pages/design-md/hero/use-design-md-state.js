@@ -9,6 +9,7 @@ import { colorSchemeOf, fetchBrand } from 'helpers/get-brand'
 
 const BRAND_REQUEST = {
   ...WEB_URL,
+  keyOf: (value, colorScheme) => `${WEB_URL.keyOf(value)} ${colorScheme}`,
   emptyMessage: 'Enter a domain to read.',
   invalidMessage: 'Enter a valid URL format.',
   errorMessage: "We couldn't read this site's design.",
@@ -47,18 +48,18 @@ export const useDesignMdState = () => {
     ),
     onPopState: useCallback(
       params => {
+        const url = (params.get('url') || '').trim()
+        const nextColorScheme = colorSchemeOf(params.get('colorScheme'))
+        if (isCurrent(url, nextColorScheme)) return
         setQuery(Object.fromEntries(params), { replace: true, navigate: false })
-        load(
-          params.get('url')?.trim(),
-          colorSchemeOf(params.get('colorScheme'))
-        )
+        load(url, nextColorScheme)
       },
-      [load, setQuery]
+      [isCurrent, load, setQuery]
     )
   })
 
   const submit = value => {
-    if (!result || !isCurrent(value)) {
+    if (!result || !isCurrent(value, colorScheme)) {
       run(value, { option: colorScheme })
       return
     }
@@ -86,7 +87,7 @@ export const useDesignMdState = () => {
       skipBlurRef.current = true
       submit(url)
     },
-    handleBlur,
+    handleBlur: event => handleBlur(event, colorScheme),
     handleKeyDown
   }
 }

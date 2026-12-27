@@ -35,6 +35,7 @@ export const useLinkedInInspectorState = () => {
     skipBlurRef,
     run,
     load,
+    isCurrent,
     handleChange,
     handleKeyDown,
     handleBlur
@@ -52,11 +53,12 @@ export const useLinkedInInspectorState = () => {
     onOpen: useCallback(() => open(query.url), [open, query.url]),
     onPopState: useCallback(
       params => {
-        const url = params.get('url')
+        const url = params.get('url') || ''
+        if (isCurrent(url)) return
         setQuery(toQuery(url), { replace: true, navigate: false })
         open(url)
       },
-      [open, setQuery]
+      [isCurrent, open, setQuery]
     )
   })
 

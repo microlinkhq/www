@@ -26,6 +26,7 @@ export const useSitemapState = () => {
     inputUrl,
     setInputUrl,
     inputError,
+    setInputError,
     currentUrl,
     result: urls,
     error,
@@ -55,10 +56,15 @@ export const useSitemapState = () => {
     onOpen: useCallback(() => open(query.url), [open, query.url]),
     onPopState: useCallback(
       params => {
+        const url = params.get('url') || ''
         setQuery(Object.fromEntries(params), { replace: true, navigate: false })
-        open(params.get('url'))
+        if (isCurrent(url)) {
+          setInputError('')
+          return
+        }
+        open(url)
       },
-      [open, setQuery]
+      [isCurrent, open, setInputError, setQuery]
     )
   })
 

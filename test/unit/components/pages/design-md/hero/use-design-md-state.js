@@ -210,6 +210,29 @@ test('going back to a URL with a domain loads it in its scheme', async () => {
   })
 })
 
+test('following a link inside the page keeps the result', async () => {
+  await renderHook()
+  mocks.fetchBrand.mockResolvedValue({ name: 'acme' })
+  await act(async () => view.submit('acme.com'))
+  const { result } = view
+  vi.stubGlobal('window', { ...window, location: { search: '?url=acme.com' } })
+  await act(async () => popstate())
+  expect(view.result).toBe(result)
+  expect(mocks.fetchBrand).toHaveBeenCalledTimes(1)
+})
+
+test('going back to the other scheme of the same domain loads it', async () => {
+  await renderHook()
+  mocks.fetchBrand.mockResolvedValue({ name: 'acme' })
+  await act(async () => view.submit('acme.com'))
+  await act(async () => view.changeColorScheme('dark'))
+  vi.stubGlobal('window', { ...window, location: { search: '?url=acme.com' } })
+  await act(async () => popstate())
+  expect(
+    mocks.fetchBrand.mock.calls.map(([, { colorScheme }]) => colorScheme)
+  ).toEqual(['light', 'dark', 'light'])
+})
+
 test('going back syncs the query, so the scheme control matches the result', async () => {
   await renderHook()
   mocks.fetchBrand.mockResolvedValue({})
