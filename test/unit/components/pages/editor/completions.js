@@ -119,9 +119,7 @@ test('the editor types are the ones each package publishes', () => {
 
 test('loads every module the client types import', () => {
   const imported = [MICROLINK_DTS, GOOGLE_DTS, MQL_DTS].flatMap(dts =>
-    [...dts.matchAll(/^import .*?(?:from |require\()'([^']+)'/gm)].map(
-      ([, name]) => name
-    )
+    ts.preProcessFile(dts, true, true).importedFiles.map(file => file.fileName)
   )
   const declared = [...libraries.values()].join('\n')
   expect(imported.length).toBeGreaterThan(0)
