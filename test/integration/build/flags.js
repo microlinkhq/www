@@ -4,7 +4,7 @@ import path from 'node:path'
 import { createRequire } from 'node:module'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 
-import { PHONE_COUNTRIES } from '../../../src/helpers/email-extractor'
+import { PHONE_COUNTRIES } from '../../../src/helpers/contacts'
 
 const require = createRequire(import.meta.url)
 const { publishFlags } = require('../../../src/build/flags')

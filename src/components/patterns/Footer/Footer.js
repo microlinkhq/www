@@ -120,6 +120,10 @@ const FOOTER_COLUMNS = [
       { label: 'HTML to Image', href: '/tools/html-to-image' },
       { label: 'Image Extractor', href: '/tools/image-extractor' },
       { label: 'Email Extractor', href: '/tools/email-extractor' },
+      {
+        label: 'Phone Number Extractor',
+        href: '/tools/phone-number-extractor'
+      },
       { label: 'Embed URL', href: '/tools/embed-url' },
       { label: 'URL to Markdown', href: '/tools/url-to-markdown' },
       { label: 'Video Downloader', href: '/tools/video-downloader' },

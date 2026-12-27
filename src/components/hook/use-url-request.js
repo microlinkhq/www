@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import prependHttp from 'prepend-http'
 
 import { useForcedError } from 'components/hook/use-forced-error'
+import { usePopState } from 'components/hook/use-pop-state'
 import { useQueryState } from 'components/hook/use-query-state'
 import { normalizeApiError } from 'helpers/api-error'
 import { hasDomainLikeHostname } from 'helpers/url-input'
@@ -79,8 +80,10 @@ export const useUrlRequest = config => {
     [run]
   )
 
-  const isCurrent = (value, option) =>
-    config.keyOf(value, option) === lastKeyRef.current
+  const isCurrent = useCallback(
+    (value, option) => config.keyOf(value, option) === lastKeyRef.current,
+    [config]
+  )
 
   return {
     query,
@@ -118,8 +121,9 @@ export const useUrlRequest = config => {
   }
 }
 
-export const useQueryLoad = ({ onOpen, onPopState }) => {
+export const useQueryLoad = ({ query, setQuery, onOpen, onPopState }) => {
   const didOpenRef = useRef(false)
+  const answeredSearch = query && new URLSearchParams(query).toString()
 
   useEffect(() => {
     if (didOpenRef.current) return
@@ -127,10 +131,17 @@ export const useQueryLoad = ({ onOpen, onPopState }) => {
     onOpen()
   }, [onOpen])
 
-  useEffect(() => {
-    const handlePopState = () =>
-      onPopState(new URLSearchParams(window.location.search))
-    window.addEventListener('popstate', handlePopState)
-    return () => window.removeEventListener('popstate', handlePopState)
-  }, [onPopState])
+  usePopState(
+    useCallback(
+      params => {
+        if (params.toString() === answeredSearch) return
+        setQuery?.(Object.fromEntries(params), {
+          replace: true,
+          navigate: false
+        })
+        onPopState(params)
+      },
+      [answeredSearch, onPopState, setQuery]
+    )
+  )
 }

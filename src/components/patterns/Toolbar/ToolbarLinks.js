@@ -19,6 +19,7 @@ import {
   Images,
   Mail,
   Map,
+  Phone,
   Search as SearchIcon,
   SlidersVertical,
   Tag as TagIcon,
@@ -426,8 +427,15 @@ export const NAVIGATION_SECTIONS = [
             label: 'Email Extractor',
             href: '/tools/email-extractor',
             actively: 'exact',
-            description: 'Emails and phones from a page',
+            description: 'Emails from a page or text',
             icon: Mail
+          }),
+          createNavigationItem({
+            label: 'Phone Number Extractor',
+            href: '/tools/phone-number-extractor',
+            actively: 'exact',
+            description: 'Phones from a page or text',
+            icon: Phone
           }),
           createNavigationItem({
             label: 'Embed URL',

@@ -278,6 +278,69 @@ describe('useTweetScreenshotState', () => {
     ])
   })
 
+  test('following a link inside the page keeps the capture', async () => {
+    await mount()
+    await submit(POST)
+    await settle(0, 'resolve', FOUND)
+    location.search = `?url=${encodeURIComponent(POST)}&theme=light`
+    await run(() => popstate())
+    expect(view.result).toBe(FOUND)
+    expect(requests).toHaveLength(1)
+  })
+
+  test('following a link inside the empty page keeps what is typed', async () => {
+    await mount()
+    await run(() => view.handleChange({ target: { value: OTHER } }))
+    await run(() => popstate())
+    expect(view.inputUrl).toBe(OTHER)
+  })
+
+  test('following a link after going back to the empty page keeps what is typed', async () => {
+    await mount()
+    await submit(POST)
+    await run(() => popstate())
+    await run(() => view.handleChange({ target: { value: OTHER } }))
+    await run(() => popstate())
+    expect(view.inputUrl).toBe(OTHER)
+  })
+
+  test('following a link after picking a theme with a new post typed captures nothing', async () => {
+    await mount()
+    await submit(POST)
+    await settle(0, 'resolve', FOUND)
+    await run(() => view.handleChange({ target: { value: OTHER } }))
+    await run(() => view.handleTheme('dark'))
+    location.search = `?${new URLSearchParams(globalThis.__query.value)}`
+    await run(() => popstate())
+    expect(view.inputUrl).toBe(OTHER)
+    expect(view.result).toBe(FOUND)
+    expect(requests).toHaveLength(1)
+  })
+
+  test('going back to the capture on screen restores its theme without a request', async () => {
+    await mount()
+    await submit(POST)
+    await settle(0, 'resolve', FOUND)
+    await run(() => view.handleChange({ target: { value: OTHER } }))
+    await run(() => view.handleTheme('dark'))
+    expect(view.theme).toBe('dark')
+    location.search = `?url=${encodeURIComponent(POST)}&theme=light`
+    await run(() => popstate())
+    expect(view.theme).toBe('light')
+    expect(view.result).toBe(FOUND)
+    expect(requests).toHaveLength(1)
+  })
+
+  test('going back to the other theme of the same post captures it', async () => {
+    await mount()
+    await submit(POST)
+    await settle(0, 'resolve', FOUND)
+    location.search = `?url=${encodeURIComponent(POST)}&theme=dark`
+    await run(() => popstate())
+    expect(view.theme).toBe('dark')
+    expect(requests.map(({ input }) => input.theme)).toEqual(['light', 'dark'])
+  })
+
   test('going back to the empty page drops a pending capture', async () => {
     await mount()
     await submit(POST)
@@ -385,13 +448,13 @@ describe('useTweetScreenshotState', () => {
     expect(requests).toHaveLength(0)
   })
 
-  test('going back to the empty page keeps only the theme in the query', async () => {
+  test('going back to the empty page leaves the query as empty as the address', async () => {
     await mount()
     await submit(POST)
     location.search = ''
     await run(() => popstate())
     expect(globalThis.__query.set).toHaveBeenLastCalledWith(
-      { theme: 'light' },
+      {},
       { replace: true, navigate: false }
     )
   })

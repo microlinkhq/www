@@ -1,5 +1,6 @@
 ### December 2026
 
+- **New** [Microlink SDK](/docs/sdk/methods/phones): Added the [phones](/docs/sdk/methods/phones) method to get every phone number of a page, also available in the CLI.
 - **New** [Microlink SDK](/docs/sdk/methods/network): Added the [network](/docs/sdk/methods/network) method, also available in the CLI.
 - **Improved** [Microlink MCP v3](/docs/api/getting-started/mcp#extract-several-fields-in-one-request): `microlink_extract` returns the emails, links, images, text, HTML, media and technologies of a page in one request. It replaces [12 tools that returned one field each](/docs/api/getting-started/mcp#update-from-version-2).
 - **New** [Microlink API](/docs/api/parameters/data#text-that-matches-a-pattern): A [data](/docs/api/parameters/data) rule can check a text against [a regular expression](/docs/sdk/methods/extract/type#text-that-matches-a-pattern) with the type `pattern`. A `type` that does not exist now answers [EINVALQUERY](/docs/api/basics/error-codes#einvalquery) with the list of valid types.

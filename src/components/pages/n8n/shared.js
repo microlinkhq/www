@@ -195,7 +195,6 @@ Options:
 export const FAQ_ITEMS = [
   {
     question: 'What is the Microlink node for n8n?',
-    text: 'n8n is a workflow tool where every step is a node. The Microlink node is one of those steps: give it a URL and it returns metadata, a screenshot, a PDF, Markdown, text, media sources, insights or a logo, so a workflow can read the web without a browser, a scraper or a server of your own. It is published as the MIT licensed community node n8n-nodes-microlink.',
     answer: (
       <>
         <div>
@@ -213,7 +212,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How do I install it?',
-    text: 'On a self-hosted n8n instance, open Settings, then Community Nodes, enter n8n-nodes-microlink and install it. n8n Cloud only installs community nodes that n8n has verified, and this node is not on that list, so it needs a self-hosted instance.',
     answer: (
       <>
         <div>
@@ -230,7 +228,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Do I need an API key?',
-    text: `No. Without credentials the node calls the free endpoint, https://api.microlink.io, limited to ${KEYLESS_REQUESTS_PER_DAY} requests per day. Sign up for a free API key (${FREE_PLAN_REQUESTS_PER_DAY} requests a day too, with proxy, headers and ttl, no credit card), add it as a Microlink API credential, and every request goes to https://pro.microlink.io with your key in the x-api-key header. n8n tests the credential when you save it.`,
     answer: (
       <>
         <div>
@@ -254,7 +251,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How do I save a screenshot or a PDF as a file?',
-    text: 'Set the Embed option to screenshot.url or pdf.url, then set Response Mode to Binary. Embed makes the API answer with the file itself instead of JSON, and Binary attaches it to the item under the binary property you name, data by default. Any node that accepts binary input, such as a storage or an email node, takes it from there.',
     answer: (
       <>
         <div>
@@ -273,7 +269,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can an n8n AI Agent use it as a tool?',
-    text: 'Yes. The node is marked usable as a tool, so it can be attached to an n8n AI Agent and called when the agent needs to read a page. For an agent outside n8n, the same capabilities ship as an MCP server.',
     answer: (
       <>
         <div>
@@ -287,7 +282,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What if the option I need is not in the list?',
-    text: 'The node exposes 58 options, and Additional Query Parameters covers everything else: any Microlink API parameter as a key and a value, dot notation included. Those entries are applied last, so they override whatever the options set.',
     answer: (
       <>
         <div>
@@ -302,7 +296,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Is it open source?',
-    text: 'Yes. The node lives at microlinkhq/n8n-nodes-microlink under the MIT license, and every release is published to npm from CI with a provenance statement.',
     answer: (
       <>
         <div>

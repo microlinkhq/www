@@ -13,7 +13,7 @@ export const mqlCode = (url, options = {}) => {
     throw new Error('URL parameter is required and must be a string')
   }
 
-  const sdkOptions = withEmptyChunksEnabled(options)
+  const sdkOptions = withEmptyChunksEnabled(withEmptyBrandEnabled(options))
   const { binding, sdkMethod, ...publicOptions } = sdkOptions
 
   const cliCommand = generateCliCommand(url, publicOptions)
@@ -70,6 +70,9 @@ const isMarkdownRule = rule => isOptionObject(rule) && rule.attr === 'markdown'
 
 const isFunctionRequest = options => typeof options.function === 'string'
 
+const withEmptyBrandEnabled = options =>
+  isEmptyOptionObject(options.brand) ? { ...options, brand: true } : options
+
 const withEmptyChunksEnabled = options => {
   if (isFunctionRequest(options)) return options
   const { markdown, data } = options
@@ -109,40 +112,100 @@ const expandFormatShorthands = options => {
 
 const COLLECTION_METHODS = {
   emails: { selector: 'html', attr: 'html', type: 'email' },
+  phones: { selector: 'body', type: 'phone' },
   links: { selectorAll: 'a', attr: 'href', type: 'url' },
   images: { selectorAll: 'img', attr: 'src', type: 'url' }
 }
 
-const isContentConversion = data => {
+const COLLECTION_OPTIONS = [...CONTENT_OPTIONS, 'attr']
+
+const METHOD_OPTIONS = {
+  ...CONTENT_METHOD_OPTIONS,
+  emails: COLLECTION_OPTIONS,
+  phones: [...COLLECTION_OPTIONS, 'country'],
+  links: COLLECTION_OPTIONS,
+  images: COLLECTION_OPTIONS,
+  screenshot: [
+    'fullPage',
+    'type',
+    'overlay',
+    'element',
+    'omitBackground',
+    'optimizeForSpeed',
+    'codeScheme',
+    'animated',
+    'palette',
+    'quality'
+  ],
+  pdf: [
+    'format',
+    'margin',
+    'scale',
+    'landscape',
+    'pageRanges',
+    'width',
+    'height',
+    'printBackground',
+    'displayHeaderFooter',
+    'headerTemplate',
+    'footerTemplate',
+    'preferCSSPageSize'
+  ],
+  brand: ['logo', 'colors', 'typography', 'layout', 'components'],
+  embed: ['maxWidth', 'maxHeight'],
+  video: [],
+  audio: [],
+  technologies: [],
+  lighthouse: ['onlyCategories', 'onlyAudits', 'skipAudits', 'output']
+}
+
+const isMethodOption = (method, name) =>
+  METHOD_OPTIONS[method].includes(name.split('.')[0])
+
+const takesAnyOf = (method, options) =>
+  Object.keys(options).some(name => isMethodOption(method, name))
+
+const takesAllOf = (method, options) =>
+  Object.keys(options).every(name => isMethodOption(method, name))
+
+const toOwnOptions = value => (value === true ? {} : value)
+
+const contentMethodOf = data => {
   const keys = Object.keys(data)
-  if (keys.length !== 1 || !CONTENT_METHODS.includes(keys[0])) return false
+  if (keys.length !== 1 || !CONTENT_METHODS.includes(keys[0])) return null
   const [method] = keys
   const rule = data[method]
-  return (
-    rule !== null &&
-    typeof rule === 'object' &&
+  const isConversion =
+    isOptionObject(rule) &&
     rule.attr === method &&
     Object.keys(rule).every(
       key => key === 'attr' || CONTENT_METHOD_OPTIONS[method].includes(key)
     )
-  )
+  return isConversion ? method : null
 }
+
+const withCountryAsOption = rule => {
+  if (!Array.isArray(rule.type)) return rule
+  const [type, options, ...others] = rule.type
+  if (type !== 'phone' || others.length > 0) return rule
+  const { country, ...unsupported } = options ?? {}
+  return isEmptyOptionObject(unsupported) ? { ...rule, type, country } : rule
+}
+
+const sendsSameRule = (rule, defaults) =>
+  withCountryAsOption(rule).type === defaults.type &&
+  Object.keys(defaults).every(key => key in rule) &&
+  Object.keys(rule).every(key => COLLECTION_OPTIONS.includes(key))
 
 const collectionMethodOf = data => {
   const keys = Object.keys(data)
   if (keys.length !== 1) return null
   const method = keys[0]
-  const defaults = COLLECTION_METHODS[method]
   const rule = data[method]
-  if (
-    !defaults ||
-    !rule ||
-    typeof rule !== 'object' ||
-    rule.type !== defaults.type
-  ) {
+  if (!Object.hasOwn(COLLECTION_METHODS, method) || !isOptionObject(rule)) {
     return null
   }
-  return method
+  return sendsSameRule(rule, COLLECTION_METHODS[method]) ? method : null
 }
 
 const collectionExtras = (rule, defaults) =>
@@ -170,18 +233,42 @@ const toForwardedHeaders = headers =>
     ])
   )
 
-const getFieldList = (meta, filter) => {
-  if (typeof filter === 'string') {
-    const fields = filter
+const getFilterFields = filter => {
+  if (typeof filter !== 'string') return []
+  return toFieldNames(
+    filter
       .split(',')
       .map(field => field.trim())
       .filter(field => field && field !== 'insights')
-    if (fields.length > 0) return toFieldNames(fields)
-  }
-  if (meta !== null && typeof meta === 'object') {
-    const fields = Object.keys(meta).filter(key => meta[key])
-    if (fields.length > 0) return toFieldNames(fields)
-  }
+  )
+}
+
+const getMetaFields = meta =>
+  isOptionObject(meta)
+    ? toFieldNames(Object.keys(meta).filter(key => meta[key]))
+    : []
+
+const NAMES_WITHOUT_VARIABLE = new Set(
+  (
+    'arguments await break case catch class const continue createClient debugger ' +
+    'default delete do else enum eval export extends false finally for function if ' +
+    'implements import in instanceof interface let microlink new null package ' +
+    'private protected public return static super switch this throw true try ' +
+    'typeof var void while with yield'
+  ).split(' ')
+)
+
+const canNameVariable = name =>
+  IDENTIFIER.test(name) && !NAMES_WITHOUT_VARIABLE.has(name)
+
+const toFieldsBinding = names =>
+  names.every(canNameVariable) ? `{ ${names.join(', ')} }` : 'data'
+
+const getExtractFields = ({ data, embed, filter, meta }) => {
+  const filterFields = getFilterFields(filter)
+  if (filterFields.length > 0) return filterFields
+  if (embed) return toFieldNames([embed])
+  return [...new Set([...Object.keys(data), ...getMetaFields(meta)])]
 }
 
 const DATA_PRODUCTS = [
@@ -197,6 +284,8 @@ const DATA_PRODUCTS = [
   'network'
 ]
 
+const DATA_PRODUCTS_WITH_METHOD = ['screenshot', 'pdf', 'video', 'audio']
+
 const soleProductOf = options => {
   const products = DATA_PRODUCTS.filter(name => options[name])
   if (products.length === 1) return products[0]
@@ -205,16 +294,63 @@ const soleProductOf = options => {
 const combinesIntoMetadata = options =>
   Boolean(options.brand || (options.network && !isFunctionRequest(options)))
 
+const INSIGHT_BINDINGS = { technologies: 'technologies', lighthouse: 'report' }
+
+const INSIGHT_METHODS = Object.keys(INSIGHT_BINDINGS)
+
+const PRODUCTS_THAT_TAKE_META = ['data', 'function']
+
+const insightsByMethod = insights => {
+  if (insights === true || isEmptyOptionObject(insights)) {
+    return INSIGHT_METHODS.map(method => [method, true])
+  }
+  const entries = Object.entries(insights ?? {})
+  return entries.every(([name]) => INSIGHT_METHODS.includes(name))
+    ? entries.filter(([, value]) => value)
+    : []
+}
+
+const methodsSendSameOptions = ({ insights, ...options }) =>
+  [
+    ['screenshot', options.screenshot],
+    ['pdf', options.pdf],
+    ['brand', options.brand],
+    ['embed', options.iframe],
+    ['video', options.video],
+    ['audio', options.audio],
+    ...insightsByMethod(insights)
+  ]
+    .filter(([, value]) => value)
+    .every(
+      ([method, value]) =>
+        takesAllOf(method, toOwnOptions(value)) && !takesAnyOf(method, options)
+    )
+
 const translateToSdkCalls = ({ sdkMethod, ...options }) => {
   const { apiKey, meta, filter, embed, ...rest } = options
-  const fieldList = getFieldList(meta, filter)
 
   if (rest.headers !== null && typeof rest.headers === 'object') {
     rest.headers = toForwardedHeaders(rest.headers)
   }
 
-  const soleProduct =
-    meta === false && sdkMethod !== 'metadata' ? soleProductOf(rest) : undefined
+  const selectsMeta = isOptionObject(meta) && !isEmptyOptionObject(meta)
+  const withMeta = opts => (meta ? { meta, ...opts } : opts)
+
+  const metadataCall = {
+    method: 'metadata',
+    binding: 'data',
+    opts: meta === false || isOptionObject(meta) ? { meta, ...rest } : rest
+  }
+
+  if (sdkMethod === 'metadata' || !methodsSendSameOptions(rest)) {
+    return [metadataCall]
+  }
+
+  if (selectsMeta && !PRODUCTS_THAT_TAKE_META.includes(soleProductOf(rest))) {
+    return [metadataCall]
+  }
+
+  const soleProduct = meta === false ? soleProductOf(rest) : undefined
 
   if (soleProduct === 'brand') {
     const { brand, ...shared } = rest
@@ -222,7 +358,7 @@ const translateToSdkCalls = ({ sdkMethod, ...options }) => {
       {
         method: 'brand',
         binding: 'brand',
-        opts: { ...(brand === true ? {} : brand), ...shared }
+        opts: { ...toOwnOptions(brand), ...shared }
       }
     ]
   }
@@ -234,22 +370,19 @@ const translateToSdkCalls = ({ sdkMethod, ...options }) => {
     ]
   }
 
-  if (sdkMethod === 'metadata' || combinesIntoMetadata(rest)) {
-    const opts = meta === false ? { meta, ...rest } : rest
-    return [{ method: 'metadata', binding: 'data', opts }]
-  }
+  if (combinesIntoMetadata(rest)) return [metadataCall]
 
   if (rest.screenshot && rest.pdf) {
     const { screenshot, pdf, ...shared } = rest
     const screenshotCall = {
       method: 'screenshot',
       binding: 'screenshot',
-      opts: { ...(screenshot === true ? {} : screenshot), ...shared }
+      opts: { ...toOwnOptions(screenshot), ...shared }
     }
     const pdfCall = {
       method: 'pdf',
       binding: 'pdf',
-      opts: { ...(pdf === true ? {} : pdf), ...shared }
+      opts: { ...toOwnOptions(pdf), ...shared }
     }
     const keys = Object.keys(rest)
     return keys.indexOf('pdf') < keys.indexOf('screenshot')
@@ -257,74 +390,26 @@ const translateToSdkCalls = ({ sdkMethod, ...options }) => {
       : [screenshotCall, pdfCall]
   }
 
-  if (rest.screenshot) {
-    const { screenshot, ...shared } = rest
+  const product = DATA_PRODUCTS_WITH_METHOD.find(name => rest[name])
+  if (product) {
+    const { [product]: value, ...shared } = rest
     return [
       {
-        method: 'screenshot',
+        method: product,
         binding: 'data',
-        opts: { ...(screenshot === true ? {} : screenshot), ...shared }
+        opts: { ...toOwnOptions(value), ...shared }
       }
     ]
   }
 
-  if (rest.pdf) {
-    const { pdf, ...shared } = rest
-    return [
-      {
-        method: 'pdf',
-        binding: 'data',
-        opts: { ...(pdf === true ? {} : pdf), ...shared }
-      }
-    ]
-  }
-
-  if (rest.video) {
-    const { video, ...shared } = rest
-    return [
-      {
-        method: 'video',
-        binding: 'data',
-        opts: { ...(video === true ? {} : video), ...shared }
-      }
-    ]
-  }
-
-  if (rest.audio) {
-    const { audio, ...shared } = rest
-    return [
-      {
-        method: 'audio',
-        binding: 'data',
-        opts: { ...(audio === true ? {} : audio), ...shared }
-      }
-    ]
-  }
-
-  if (rest.insights) {
+  const insightMethods = insightsByMethod(rest.insights)
+  if (insightMethods.length > 0) {
     const { insights, ...shared } = rest
-    const calls = []
-    if (insights === true || insights.technologies) {
-      calls.push({
-        method: 'technologies',
-        binding: 'technologies',
-        opts: shared
-      })
-    }
-    if (insights === true || insights.lighthouse) {
-      calls.push({ method: 'lighthouse', binding: 'report', opts: shared })
-    }
-    if (
-      calls.length === 0 &&
-      typeof insights === 'object' &&
-      Object.keys(insights).length === 0
-    ) {
-      calls.push(
-        { method: 'technologies', binding: 'technologies', opts: shared },
-        { method: 'lighthouse', binding: 'report', opts: shared }
-      )
-    }
-    return calls
+    return insightMethods.map(([method, value]) => ({
+      method,
+      binding: INSIGHT_BINDINGS[method],
+      opts: { ...toOwnOptions(value), ...shared }
+    }))
   }
 
   if (rest.iframe) {
@@ -333,14 +418,14 @@ const translateToSdkCalls = ({ sdkMethod, ...options }) => {
       {
         method: 'embed',
         binding: '{ html }',
-        opts: { ...(iframe === true ? {} : iframe), ...shared }
+        opts: { ...toOwnOptions(iframe), ...shared }
       }
     ]
     if (palette) {
       calls.push({
         method: 'metadata',
         binding: '{ image, logo }',
-        opts: { palette }
+        opts: { palette, ...shared }
       })
     }
     return calls
@@ -348,21 +433,21 @@ const translateToSdkCalls = ({ sdkMethod, ...options }) => {
 
   if (rest.data) {
     const { data, ...shared } = rest
-    if (isContentConversion(data)) {
-      const method = Object.keys(data)[0]
-      const { attr, ...contentOptions } = data[method]
+    const content = contentMethodOf(data)
+    if (content && !selectsMeta && !takesAnyOf(content, shared)) {
+      const { attr, ...contentOptions } = data[content]
       return [
         {
-          method,
-          binding: method,
+          method: content,
+          binding: content,
           opts: { ...contentOptions, ...shared }
         }
       ]
     }
     const collection = collectionMethodOf(data)
-    if (collection) {
+    if (collection && !selectsMeta && !takesAnyOf(collection, shared)) {
       const extras = collectionExtras(
-        data[collection],
+        withCountryAsOption(data[collection]),
         COLLECTION_METHODS[collection]
       )
       return [
@@ -373,14 +458,13 @@ const translateToSdkCalls = ({ sdkMethod, ...options }) => {
         }
       ]
     }
-    const names =
-      fieldList || (embed ? toFieldNames([embed]) : Object.keys(data))
+    const names = getExtractFields({ data, embed, filter, meta })
     return [
       {
         method: 'extract',
-        binding: `{ ${names.join(', ')} }`,
+        binding: toFieldsBinding(names),
         input: data,
-        opts: shared
+        opts: withMeta(shared)
       }
     ]
   }
@@ -388,11 +472,16 @@ const translateToSdkCalls = ({ sdkMethod, ...options }) => {
   if (typeof rest.function === 'string') {
     const { function: fn, binding, ...shared } = rest
     return [
-      { method: 'function', binding: binding || '{ value }', fn, opts: shared }
+      {
+        method: 'function',
+        binding: binding || '{ value }',
+        fn,
+        opts: withMeta(shared)
+      }
     ]
   }
 
-  return [{ method: 'metadata', binding: 'data', opts: rest }]
+  return [metadataCall]
 }
 
 const toJsUrl = url =>
@@ -468,7 +557,7 @@ const formatJavaScriptObject = (obj, indent = 0) => {
 
     const formattedEntries = entries.map(([key, value]) => {
       const needsQuotes = !/^[a-zA-Z_$][a-zA-Z0-9_$]*$/.test(key)
-      const formattedKey = needsQuotes ? `"${key}"` : key
+      const formattedKey = needsQuotes ? JSON.stringify(key) : key
       const formattedValue = formatJavaScriptObject(value, indent + 2)
       return `${' '.repeat(indent + 2)}${formattedKey}: ${formattedValue}`
     })
@@ -737,7 +826,7 @@ const toCliContent = method => ({
   prefix: `data.${method}`,
   defaults: { [`data.${method}.attr`]: method },
   flags: new Set([
-    ...CONTENT_METHOD_OPTIONS[method],
+    ...METHOD_OPTIONS[method],
     ...(CLI_CONTENT_NESTED_FLAGS[method] ?? [])
   ])
 })
@@ -745,39 +834,19 @@ const toCliContent = method => ({
 const toCliCollection = method => ({
   prefix: `data.${method}`,
   defaults: flattenObject(COLLECTION_METHODS[method], `data.${method}`),
-  flags: new Set([...CONTENT_OPTIONS, 'attr'])
+  flags: new Set(METHOD_OPTIONS[method])
 })
 
 const CLI_PRODUCTS = {
   screenshot: {
     prefix: 'screenshot',
-    flags: new Set([
-      'fullPage',
-      'type',
-      'overlay',
-      'element',
-      'omitBackground',
-      'optimizeForSpeed',
-      'codeScheme',
-      'animated',
-      'palette',
-      'quality'
-    ])
+    flags: new Set(METHOD_OPTIONS.screenshot)
   },
   pdf: {
     prefix: 'pdf',
-    flags: new Set([
-      'format',
-      'margin',
-      'scale',
-      'landscape',
-      'pageRanges',
-      'width',
-      'height',
-      'printBackground'
-    ])
+    flags: new Set(METHOD_OPTIONS.pdf)
   },
-  embed: { prefix: 'iframe', flags: new Set(['maxWidth', 'maxHeight']) },
+  embed: { prefix: 'iframe', flags: new Set(METHOD_OPTIONS.embed) },
   video: { prefix: 'video', flags: new Set() },
   audio: { prefix: 'audio', flags: new Set() },
   technologies: {
@@ -788,12 +857,13 @@ const CLI_PRODUCTS = {
   lighthouse: {
     prefix: 'insights.lighthouse',
     defaults: { 'insights.technologies': false },
-    flags: new Set(['onlyCategories', 'onlyAudits', 'skipAudits', 'output'])
+    flags: new Set(METHOD_OPTIONS.lighthouse)
   },
   markdown: toCliContent('markdown'),
   html: toCliContent('html'),
   text: toCliContent('text'),
   emails: toCliCollection('emails'),
+  phones: toCliCollection('phones'),
   links: toCliCollection('links'),
   images: toCliCollection('images')
 }
@@ -810,7 +880,7 @@ const toCliProductFlags = ({ prefix, defaults = {}, flags }, params) => {
       continue
     }
     if (isOwn(name) && flags.has(flag)) productFlags[flag] = value
-    else if (isOwn(name) || flags.has(name)) return
+    else if (isOwn(name)) return
     else productFlags[name] = value
   }
   return productFlags
@@ -834,7 +904,16 @@ const joinExcludeList = rule =>
     ? { ...rule, exclude: rule.exclude.join(',') }
     : rule
 
+const toCliPhonesParams = options => {
+  const { country, ...rule } = withCountryAsOption(options.data.phones)
+  const params = flattenObject({ ...options, data: { phones: rule } })
+  return country == null
+    ? params
+    : { ...params, 'data.phones.country': country }
+}
+
 const toCliParams = (method, options) => {
+  if (method === 'phones') return toCliPhonesParams(options)
   if (!CONTENT_METHODS.includes(method)) return flattenObject(options)
   const { data, ...shared } = options
   return flattenObject({
@@ -868,9 +947,10 @@ const toCliCommand = options => {
 }
 
 const CLI_RESERVED_FLAG =
-  /^(?:|-.*|no-.*|http\.header\..*|.*=.*|_|H|api-key|data|embed|endpoint|file|header|help|html|markdown|stream|trace|trace-full)$/s
+  /^(?:|-.*|no-.*|http\.header\..*|.*=.*|_|H|api-key|data|detach|embed|endpoint|file|header|help|html|markdown|stream|trace|trace-full)$/s
 
-const CLI_STRING_OPTION = /^(?:api-key|data|email|endpoint|file|header|plan)$/
+const CLI_STRING_OPTION =
+  /^(?:api-key|data|email|endpoint|file|header|network|plan)$/
 
 const isSentByCli = ([name, value]) => {
   if (CLI_RESERVED_FLAG.test(name)) return false
@@ -892,7 +972,9 @@ const toCliFlag = ([name, value]) => {
 
 const generateCliCommand = (url, { apiKey, ...options }) => {
   const { method, data, flags } = toCliCommand(expandFormatShorthands(options))
-  const entries = Object.entries(flags)
+  const entries = Object.entries(flags).flatMap(([name, value]) =>
+    [value].flat().map(item => [name, item])
+  )
   if (!entries.every(isSentByCli)) return
 
   const args = [

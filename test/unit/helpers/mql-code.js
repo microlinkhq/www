@@ -46,9 +46,11 @@ const data = await microlink.metadata('https://github.com')`)
 
 const microlink = createClient()
 
-const data = await microlink.screenshot('https://github.com', {
-  type: "jpeg",
-  quality: 100,
+const data = await microlink.metadata('https://github.com', {
+  screenshot: {
+    type: "jpeg",
+    quality: 100
+  },
   fullPage: true
 })`)
   })
@@ -280,7 +282,7 @@ const data = await microlink.screenshot('https://github.com', {
   })
 
   describe('SDK method translation in JavaScript', () => {
-    test('meta object still resolves to a plain metadata call', () => {
+    test('meta object is sent by the metadata call', () => {
       const result = mqlCode(testUrl, {
         meta: { title: true, description: true }
       })
@@ -289,7 +291,24 @@ const data = await microlink.screenshot('https://github.com', {
 
 const microlink = createClient()
 
-const data = await microlink.metadata('https://github.com')`)
+const data = await microlink.metadata('https://github.com', {
+  meta: {
+    title: true,
+    description: true
+  }
+})`)
+    })
+
+    test('an empty brand object enables the brand in every example', () => {
+      expect(mqlCode(testUrl, { brand: {} })).toEqual(
+        mqlCode(testUrl, { brand: true })
+      )
+    })
+
+    test('meta: true is the default, so the metadata call leaves it out', () => {
+      expect(mqlCode(testUrl, { meta: true }).JavaScript).toContain(
+        "const data = await microlink.metadata('https://github.com')"
+      )
     })
 
     test('filter still resolves to a plain metadata call', () => {
@@ -680,6 +699,125 @@ const emails = await microlink.emails('https://example.com', {
 })`)
     })
 
+    test('phones collection rule becomes the phones method', () => {
+      const result = mqlCode('https://microlink.io', {
+        data: { phones: { selector: 'body', type: 'phone' } }
+      })
+
+      expect(result.JavaScript).toBe(`import createClient from 'microlink.io'
+
+const microlink = createClient()
+
+const phones = await microlink.phones('https://microlink.io')`)
+      expect(result.CLI).toBe('microlink phones https://microlink.io')
+    })
+
+    test('the country of a phone rule becomes an option of the phones method', () => {
+      const result = mqlCode('https://example.com', {
+        data: {
+          phones: {
+            selector: 'footer',
+            type: ['phone', { country: ['US', 'ES'] }]
+          }
+        }
+      })
+
+      expect(result.JavaScript).toBe(`import createClient from 'microlink.io'
+
+const microlink = createClient()
+
+const phones = await microlink.phones('https://example.com', {
+  selector: "footer",
+  country: [
+    "US",
+    "ES"
+  ]
+})`)
+      expect(result.CLI).toBe(
+        'microlink phones https://example.com --selector footer --country US --country ES'
+      )
+    })
+
+    test.each([
+      [
+        ['phone', { country: 'US' }],
+        'microlink phones https://a.com --country US'
+      ],
+      [['phone'], 'microlink phones https://a.com'],
+      [['phone', null], 'microlink phones https://a.com'],
+      [
+        ['phone', { country: 'US', region: 'MA' }],
+        'microlink extract https://a.com --data \'{"phones":{"selector":"body","type":["phone",{"country":"US","region":"MA"}]}}\''
+      ]
+    ])('the CLI example of a phone rule with type %j', (type, command) => {
+      const { CLI } = mqlCode('https://a.com', {
+        data: { phones: { selector: 'body', type } }
+      })
+      expect(CLI).toBe(command)
+    })
+
+    test.each([
+      [{ emails: { selector: 'body', type: ['phone', { country: 'US' }] } }],
+      [{ phones: { selector: 'body', type: ['enum', ['US']] } }],
+      [{ phones: { selector: 'body', type: 'email' } }],
+      [{ phones: null }],
+      [{ phones: { type: 'phone' } }],
+      [{ phones: { selectorAll: 'a', type: 'phone' } }],
+      [{ phones: { selector: 'body', type: 'phone', country: 'US' } }],
+      [{ phones: { selector: 'body', type: 'phone', evaluate: 'a' } }],
+      [
+        {
+          emails: {
+            selector: 'html',
+            attr: 'html',
+            type: 'email',
+            evaluate: 'a'
+          }
+        }
+      ],
+      [
+        {
+          emails: {
+            selector: 'html',
+            attr: 'html',
+            type: ['email', { country: 'US' }]
+          }
+        }
+      ],
+      [{ phones: { selector: 'body' } }],
+      [
+        {
+          phones: { selector: 'body', type: 'phone' },
+          title: { selector: 'h1' }
+        }
+      ]
+    ])('%j stays an extract call', data => {
+      expect(mqlCode('https://a.com', { data }).JavaScript).toContain(
+        'await microlink.extract('
+      )
+    })
+
+    test('a phone rule keeps the attribute it reads', () => {
+      const { JavaScript, CLI } = mqlCode('https://a.com', {
+        data: { phones: { selector: 'a', attr: 'href', type: 'phone' } }
+      })
+      expect(JavaScript).toContain('selector: "a",\n  attr: "href"')
+      expect(CLI).toBe(
+        'microlink phones https://a.com --selector a --attr href'
+      )
+    })
+
+    test('shared options stay next to the country', () => {
+      const { JavaScript, CLI } = mqlCode('https://a.com', {
+        data: {
+          phones: { selector: 'body', type: ['phone', { country: 'US' }] }
+        },
+        ttl: '1d'
+      })
+      expect(JavaScript).toContain('country: "US",\n  ttl: "1d"')
+      expect(CLI).toBe('microlink phones https://a.com --ttl 1d --country US')
+    })
+
     test('data rules become extract with shared options as third argument', () => {
       const result = mqlCode(testUrl, {
         data: { title: { selector: 'main h1', attr: 'text' } },
@@ -764,16 +902,21 @@ const microlink = createClient()
 const data = await microlink.audio('https://soundcloud.com/tycho/tycho-awake')`)
     })
 
-    test('insights with both selections false emits no calls', () => {
+    test('insights with both selections false sends them in the metadata call', () => {
       const result = mqlCode(testUrl, {
         insights: { technologies: false, lighthouse: false }
       })
 
-      expect(result.JavaScript).not.toContain('await microlink.')
-      expect(result.JavaScript.trim())
-        .toBe(`import createClient from 'microlink.io'
+      expect(result.JavaScript).toBe(`import createClient from 'microlink.io'
 
-const microlink = createClient()`)
+const microlink = createClient()
+
+const data = await microlink.metadata('https://github.com', {
+  insights: {
+    technologies: false,
+    lighthouse: false
+  }
+})`)
     })
 
     test('insights as an empty object still emits both calls', () => {

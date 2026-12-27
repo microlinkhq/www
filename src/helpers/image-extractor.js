@@ -44,7 +44,7 @@ const IMAGE_EXTENSIONS = new Set([
   'webp'
 ])
 
-const isInline = url => url.startsWith(INLINE_PROTOCOL)
+export const isInline = url => url.startsWith(INLINE_PROTOCOL)
 
 const isTrackingPixel = ({ width, height }) =>
   width <= TRACKING_PIXEL_SIDE && height <= TRACKING_PIXEL_SIDE
@@ -93,7 +93,7 @@ const toFormat = ({ type }, segment) => {
   return EXTENSIONS[format] ?? format
 }
 
-const uniqueByUrl = images => [
+export const uniqueByUrl = images => [
   ...new Map(images.map(image => [image.url, image])).values()
 ]
 

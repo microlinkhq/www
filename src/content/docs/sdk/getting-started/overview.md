@@ -68,6 +68,7 @@ Every product is a method on the client. URL-based methods take the URL first an
 - [videos](/docs/sdk/methods/videos): every video source on a page, as an array of absolute URLs.
 - [audios](/docs/sdk/methods/audios): every audio source on a page, as an array of absolute URLs.
 - [emails](/docs/sdk/methods/emails): every email address on a page, as an array.
+- [phones](/docs/sdk/methods/phones): every phone number on a page in international format, as an array.
 - [technologies](/docs/sdk/methods/technologies): the tech stack powering a site.
 - [lighthouse](/docs/sdk/methods/lighthouse): a full Lighthouse report.
 

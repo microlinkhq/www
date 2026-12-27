@@ -35,7 +35,6 @@ const PAGES = [
   ],
   ['markdown', ['/tools/url-to-markdown']],
   ['metadata', ['/tools/sharing-debugger']],
-  ['scraping', ['/tools/image-extractor', '/tools/email-extractor']],
   ['pdf', ['/tools/website-to-pdf', '/tools/website-to-pdf/bulk'], 'Chrome']
 ]
 

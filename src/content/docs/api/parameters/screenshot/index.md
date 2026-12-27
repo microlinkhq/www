@@ -35,7 +35,7 @@ When it's enabled, a new `screenshot` data field will be part of the response pa
 
 You can configure different specific options, such as [element](/docs/api/parameters/screenshot/element), [clip](/docs/api/parameters/screenshot/clip), [quality](/docs/api/parameters/screenshot/quality), or [overlay](/docs/api/parameters/screenshot/overlay), or record a short video instead of a static image with [animated](/docs/api/parameters/screenshot/animated):
 
-<MultiCodeEditorInteractive mqlCode={{ url: 'https://www.netflix.com/title/80057281', screenshot: true, element: "#section-hero" }} />
+<MultiCodeEditorInteractive mqlCode={{ url: 'https://www.netflix.com/title/80057281', screenshot: { element: '#section-hero' } }} />
 
 Also, combine it with [embed](/docs/api/parameters/embed) for inserting it as HTML markup and refresh it asynchronously in the background (known as _stale_).
 

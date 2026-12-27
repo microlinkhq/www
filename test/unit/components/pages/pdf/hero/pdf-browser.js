@@ -60,7 +60,7 @@ describe('PdfBrowser', () => {
     expect(await openedRequest(page)).toBe(
       `https://api.microlink.io?url=${encodeURIComponent(
         SCALED_URL
-      )}&pdf&scale=1.2`
+      )}&pdf.scale=1.2`
     )
   })
 
@@ -70,6 +70,7 @@ describe('PdfBrowser', () => {
       requests[0].succeed({ pdf: { url: 'https://example.com/a.pdf' } })
     )
     await page.click(browserTab(page, 'Headers'))
+    expect(page.text()).toContain('microlink.pdf(')
     expect(page.text()).toContain('scale: 1.2')
     expect(page.byLabel('Copy headers')).toBeDefined()
   })

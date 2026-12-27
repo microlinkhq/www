@@ -15,7 +15,6 @@ import { Hero } from 'components/pages/scraping/hero'
 import { HowItWorks } from 'components/pages/scraping/how-it-works'
 import { Limits } from 'components/pages/scraping/limits'
 import { Outputs } from 'components/pages/scraping/outputs'
-import { Playground } from 'components/pages/scraping/playground'
 import { Rules } from 'components/pages/scraping/rules'
 import {
   ACCENT,
@@ -55,7 +54,6 @@ const ScrapingPage = () => (
     <Types />
     <BrowserPages />
     <Outputs />
-    <Playground />
     <ProductPricing title='One page, one request' caption={PRICING_CAPTION} />
     <Limits />
     <UseCases />

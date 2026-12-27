@@ -5,7 +5,7 @@ import {
   listCountries,
   searchCountries
 } from '../../../../../src/components/elements/CountryPicker/countries'
-import { PHONE_COUNTRIES } from '../../../../../src/helpers/email-extractor'
+import { PHONE_COUNTRIES } from '../../../../../src/helpers/contacts'
 
 let countries
 beforeAll(() => {

@@ -33,7 +33,12 @@ beforeEach(async () => {
     vi.fn(async () => [])
   )
   vi.stubGlobal('__query', {})
-  vi.stubGlobal('__setQuery', vi.fn())
+  vi.stubGlobal(
+    '__setQuery',
+    vi.fn((next, { replace = false } = {}) => {
+      globalThis.__query = replace ? next : { ...globalThis.__query, ...next }
+    })
+  )
   location = { search: '' }
   root = createHeadlessRoot({
     window: {
@@ -128,6 +133,28 @@ test('following a link inside the page keeps the images', async () => {
   location.search = `?url=${encodeURIComponent(EXAMPLE)}`
   await run(() => popstate())
   expect(view.images).toEqual([])
+  expect(globalThis.__fetchImages).toHaveBeenCalledTimes(1)
+})
+
+test('following a link inside the empty page keeps what is typed', async () => {
+  await run(() => view.handleChange({ target: { value: EXAMPLE } }))
+  await run(() => popstate())
+  expect(view.inputUrl).toBe(EXAMPLE)
+})
+
+test('an unrelated parameter survives going back, so a link keeps what is typed', async () => {
+  await run(() => view.handleExample(EXAMPLE))
+  location.search = '?utm_source=feed'
+  await run(() => popstate())
+  await run(() => view.handleChange({ target: { value: EXAMPLE } }))
+  await run(() => popstate())
+  expect(view.inputUrl).toBe(EXAMPLE)
+})
+
+test('the shown url under another address keeps the images', async () => {
+  await run(() => view.handleExample(EXAMPLE))
+  location.search = `?url=${encodeURIComponent(EXAMPLE)}&utm_source=feed`
+  await run(() => popstate())
   expect(globalThis.__fetchImages).toHaveBeenCalledTimes(1)
 })
 

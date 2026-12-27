@@ -1,4 +1,4 @@
-const BLOCK_TAGS = new Set(['div', 'p', 'ul', 'ol', 'li'])
+const BLOCK_TAGS = new Set(['div', 'p', 'ul', 'ol', 'li', 'th', 'td'])
 
 const isBlock = node =>
   BLOCK_TAGS.has(node.type) || BLOCK_TAGS.has(node.props?.as)
