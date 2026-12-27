@@ -145,7 +145,9 @@ Confirm the exit country before sending production requests:
 
 <Figcaption><code>geolocation.microlink.io</code> returns the origin IP and country seen by the server, useful to confirm the request is routing through the right region.</Figcaption>
 
-If you already pay for a country-specific proxy, you can still pass that URL as <Link href='/docs/api/parameters/proxy/url' children='proxy.url' /> instead.
+<Link href='/docs/api/parameters/proxy/location' children='proxy.location' /> works only with a target URL on port 80 or 443. On any other port the automatic proxy doesn't run, and a request that sets `proxy.location` fails with <Link href='/docs/api/basics/error-codes#einvalquery' children='EINVALQUERY' />.
+
+If you already pay for a country-specific proxy, you can still pass that URL as <Link href='/docs/api/parameters/proxy/url' children='proxy.url' /> instead, whatever the port of the target URL.
 
 ## Keep proxy credentials secure
 

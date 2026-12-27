@@ -414,7 +414,7 @@ The `pdf.scale` query parameter must be between 0.1 and 2.
 
 A query parameter was rejected. Drop it, or pass a value the API accepts.
 
-Unknown [proxy.location](/docs/api/parameters/proxy/location) country codes are also rejected.
+Unknown [proxy.location](/docs/api/parameters/proxy/location) country codes are also rejected, and so is `proxy.location` on a target [url](/docs/api/parameters/url) with a port other than 80 or 443.
 
 A [pdf.headerTemplate](/docs/api/parameters/pdf/headerTemplate) or [pdf.footerTemplate](/docs/api/parameters/pdf/footerTemplate) that Chromium cannot print, such as one with a `<link rel="stylesheet">` tag, is also rejected. Put its CSS in a `<style>` tag.
 

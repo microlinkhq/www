@@ -20,6 +20,8 @@ It routes the request through a [proxy](/docs/api/parameters/proxy) IP in the gi
 
 The value is case-insensitive. Unknown codes are rejected with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery). `location` and [url](/docs/api/parameters/proxy/url) are exclusive.
 
+It works only with a target [url](/docs/api/parameters/url) on port 80 or 443. A URL on any other port, such as `https://example.com:8443`, is rejected with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery).
+
 The following country codes are supported:
 
 - 🇦🇩 Andorra <Type children="'ad'" />
