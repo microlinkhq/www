@@ -67,7 +67,7 @@ export const useTweetScreenshotState = () => {
       params => {
         const url = params.get('url') || ''
         const nextTheme = themeOf(params.get('theme'))
-        setQuery(toQuery(url, nextTheme), { replace: true, navigate: false })
+        setQuery(Object.fromEntries(params), { replace: true, navigate: false })
         if (isCurrent(url, nextTheme)) {
           setTheme(nextTheme)
           return

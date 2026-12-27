@@ -55,7 +55,7 @@ export const useLinkedInInspectorState = () => {
     onPopState: useCallback(
       params => {
         const url = params.get('url') || ''
-        setQuery(toQuery(url), { replace: true, navigate: false })
+        setQuery(Object.fromEntries(params), { replace: true, navigate: false })
         if (isCurrent(url)) return
         open(url)
       },

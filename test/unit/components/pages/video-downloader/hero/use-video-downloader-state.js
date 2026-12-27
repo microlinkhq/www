@@ -260,6 +260,16 @@ describe('useVideoDownloaderState', () => {
     expect(view.inputUrl).toBe('x.com/b')
   })
 
+  test('an unrelated parameter survives going back, so a link keeps what is typed', async () => {
+    await mount()
+    await submit('x.com/a/status/1')
+    location.search = '?utm_source=feed'
+    await run(() => popstate())
+    await run(() => view.handleChange({ target: { value: 'x.com/b' } }))
+    await run(() => popstate())
+    expect(view.inputUrl).toBe('x.com/b')
+  })
+
   test('the shown url under another address keeps the video', async () => {
     await mount()
     await submit('x.com/a/status/1')

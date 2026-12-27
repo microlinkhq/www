@@ -122,7 +122,7 @@ export const useUrlRequest = config => {
 
 export const useQueryLoad = ({ query, onOpen, onPopState }) => {
   const didOpenRef = useRef(false)
-  const answeredSearch = new URLSearchParams(query).toString()
+  const answeredSearch = query && new URLSearchParams(query).toString()
 
   useEffect(() => {
     if (didOpenRef.current) return

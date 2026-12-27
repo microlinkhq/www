@@ -142,6 +142,15 @@ test('following a link inside the empty page keeps what is typed', async () => {
   expect(view.inputUrl).toBe(EXAMPLE)
 })
 
+test('an unrelated parameter survives going back, so a link keeps what is typed', async () => {
+  await run(() => view.handleExample(EXAMPLE))
+  location.search = '?utm_source=feed'
+  await run(() => popstate())
+  await run(() => view.handleChange({ target: { value: EXAMPLE } }))
+  await run(() => popstate())
+  expect(view.inputUrl).toBe(EXAMPLE)
+})
+
 test('going back to another page loads its images', async () => {
   await run(() => view.handleExample(EXAMPLE))
   location.search = '?url=other.example'

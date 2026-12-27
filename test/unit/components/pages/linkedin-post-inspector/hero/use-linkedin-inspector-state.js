@@ -229,6 +229,16 @@ describe('useLinkedInInspectorState', () => {
     expect(view.inputUrl).toBe('stripe.com')
   })
 
+  test('an unrelated parameter survives going back, so a link keeps what is typed', async () => {
+    await mount()
+    await submit('stripe.com')
+    location.search = '?utm_source=feed'
+    await run(() => popstate())
+    await run(() => view.handleChange({ target: { value: 'ogp.me' } }))
+    await run(() => popstate())
+    expect(view.inputUrl).toBe('ogp.me')
+  })
+
   test('the shown url under another address keeps the result', async () => {
     await mount()
     await submit('stripe.com')

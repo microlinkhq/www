@@ -295,6 +295,15 @@ describe('useTweetScreenshotState', () => {
     expect(view.inputUrl).toBe(OTHER)
   })
 
+  test('following a link after going back to the empty page keeps what is typed', async () => {
+    await mount()
+    await submit(POST)
+    await run(() => popstate())
+    await run(() => view.handleChange({ target: { value: OTHER } }))
+    await run(() => popstate())
+    expect(view.inputUrl).toBe(OTHER)
+  })
+
   test('following a link after picking a theme with a new post typed captures nothing', async () => {
     await mount()
     await submit(POST)
@@ -439,13 +448,13 @@ describe('useTweetScreenshotState', () => {
     expect(requests).toHaveLength(0)
   })
 
-  test('going back to the empty page keeps only the theme in the query', async () => {
+  test('going back to the empty page leaves the query as empty as the address', async () => {
     await mount()
     await submit(POST)
     location.search = ''
     await run(() => popstate())
     expect(globalThis.__query.set).toHaveBeenLastCalledWith(
-      { theme: 'light' },
+      {},
       { replace: true, navigate: false }
     )
   })
