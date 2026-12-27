@@ -2,6 +2,7 @@ import { act, createElement } from 'react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 
 import { trackEvent } from 'helpers/gtag'
+import { navigateInPlace } from 'helpers/in-place-navigation'
 import { useEmailExtractorState } from '../../../../../../src/components/pages/email-extractor/hero/use-email-extractor-state'
 import { createHeadlessRoot } from '../../../../../utils/headless-root'
 
@@ -18,6 +19,7 @@ vi.mock('components/hook/use-query-state', async () => {
     }
   }
 })
+vi.mock('helpers/in-place-navigation', () => ({ navigateInPlace: vi.fn() }))
 vi.mock('helpers/gtag', () => ({ trackEvent: vi.fn() }))
 vi.mock('helpers/microlink', () => ({
   default: { request: (...args) => globalThis.__request(...args) }
@@ -126,8 +128,11 @@ test('choosing a country reads the pasted text again', async () => {
   )
   expect(globalThis.__setQuery).toHaveBeenLastCalledWith(
     { input: 'text', country: 'US' },
-    { replace: true }
+    { replace: true, navigate: false }
   )
+  expect(navigateInPlace.mock.calls).toEqual([
+    [{ input: 'text', country: 'US' }]
+  ])
 })
 
 test('a country chosen while the text is being read is used', async () => {
