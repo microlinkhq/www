@@ -36,6 +36,9 @@ const GATED_REQUESTS = {
 
 const CREATES_CLIENT = /\bcreateClient\(/
 
+const FUNCTION_AS_TYPE =
+  /\btype:\s*\[?\s*['"`]?(?:\(|async\b|function\b\s*[\w$]*\s*\(|[\w$]+\s*=>)/
+
 const KEY_REQUIREMENT_STATEMENTS = {
   'src/content/docs/api/parameters/scripts.md':
     'Scripts need an [API key](/docs/api/basics/authentication), and the free one works. Without one, the request fails with [ESCRIPTS](/docs/api/basics/error-codes#escripts)',
@@ -47,42 +50,57 @@ const KEY_REQUIREMENT_STATEMENTS = {
     'A rule with `evaluate` needs an [API key](/docs/api/basics/authentication), and the free one works. Without one, the request fails with [EEVALUATE](/docs/api/basics/error-codes#eevaluate)',
   'src/content/fragments/image-dedupe.md':
     'It needs an [API key](/docs/api/basics/authentication), and the free one works. Without one, the request fails with [EDEDUPE](/docs/api/basics/error-codes#ededupe)',
+  'src/content/fragments/own-function-type.md':
+    'It needs an [API key](/docs/api/basics/authentication), and the free one works. Without one, the request fails with [ETYPE](/docs/api/basics/error-codes#etype)',
   'src/content/docs/sdk/methods/extract/evaluate.md':
     'A rule with `evaluate` needs a client created with an `apiKey`, and the free one works',
   'src/content/docs/sdk/getting-started/cli.md':
     'Every subcommand except `search`, `function` and `network` runs on the free tier without credentials.',
   'src/content/docs/sdk/getting-started/overview.md':
-    'So do the [scripts](/docs/api/parameters/scripts), [modules](/docs/api/parameters/modules) and [network](/docs/api/parameters/network) options and the [evaluate](/docs/sdk/methods/extract/evaluate) and [dedupe](/docs/sdk/methods/extract/type#images-without-duplicates) options of a rule.'
+    'So do the [scripts](/docs/api/parameters/scripts), [modules](/docs/api/parameters/modules) and [network](/docs/api/parameters/network) options and the [evaluate](/docs/sdk/methods/extract/evaluate) and [dedupe](/docs/sdk/methods/extract/type#images-without-duplicates) options of a rule, and [a function as its type](/docs/sdk/methods/extract/type#your-own-function).'
 }
 
-const keylessClientSnippets = option =>
+const keylessClientSnippets = pattern =>
   DOCS.flatMap(file =>
     codeFences(read(file))
       .filter(
         code =>
           CREATES_CLIENT.test(code) &&
-          optionKey(option).test(code) &&
+          pattern.test(code) &&
           !/\bapiKey\b/.test(code)
       )
       .map(code => `${file} → ${firstLine(code)}`)
   )
 
+const expectEverySnippetToReadTheKey = request => {
+  const { CLI, ...snippets } = mqlCode('https://example.com', request)
+  for (const [language, snippet] of Object.entries(snippets)) {
+    expect([language, snippet]).toEqual([
+      language,
+      expect.stringContaining('MICROLINK_API_KEY')
+    ])
+  }
+}
+
 describe.each(KEY_GATED_OPTIONS)('%s needs an API key', option => {
   test('every generated snippet reads it from the environment', () => {
-    const { CLI, ...snippets } = mqlCode(
-      'https://example.com',
-      GATED_REQUESTS[option]
-    )
-    for (const [language, snippet] of Object.entries(snippets)) {
-      expect([language, snippet]).toEqual([
-        language,
-        expect.stringContaining('MICROLINK_API_KEY')
-      ])
-    }
+    expectEverySnippetToReadTheKey(GATED_REQUESTS[option])
   })
 
   test('no client snippet sends it without an apiKey', () => {
-    expect(keylessClientSnippets(option)).toEqual([])
+    expect(keylessClientSnippets(optionKey(option))).toEqual([])
+  })
+})
+
+describe('a function as a rule type needs an API key', () => {
+  test('every generated snippet reads it from the environment', () => {
+    expectEverySnippetToReadTheKey({
+      data: { title: { selector: 'h1', type: 'text => text' } }
+    })
+  })
+
+  test('no client snippet sends it without an apiKey', () => {
+    expect(keylessClientSnippets(FUNCTION_AS_TYPE)).toEqual([])
   })
 })
 
@@ -123,6 +141,25 @@ describe('the SDK shared options', () => {
 })
 
 describe('the scanner', () => {
+  test.each([
+    'type: text => 1',
+    'type: (text) => 1',
+    'type: async text => 1',
+    'type: function (text) {}',
+    'type: function toStock (text) {}',
+    "type: 'text => 1'",
+    "type: ['text => 1']"
+  ])('spots %s as a function type', entry => {
+    expect(FUNCTION_AS_TYPE.test(entry)).toBe(true)
+  })
+
+  test.each(["type: 'number'", "type: 'function'", "type: ['range', {}]"])(
+    'leaves %s alone',
+    entry => {
+      expect(FUNCTION_AS_TYPE.test(entry)).toBe(false)
+    }
+  )
+
   test.each(KEY_GATED_OPTIONS)(
     'spots %s first or after another key',
     option => {

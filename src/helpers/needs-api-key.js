@@ -62,6 +62,17 @@ const dropsDuplicates = ({ type }) =>
   type[0] === 'image' &&
   String(type[1]?.dedupe) === 'true'
 
+const LOOKS_LIKE_A_FUNCTION =
+  /^\s*(\(|async\s*\(|(async\s+)?function\b[\p{ID_Continue}$*\s]*\(|(async\s+)?[\p{ID_Continue}$]+\s*=>)/u
+
+const runsOwnFunction = ({ type }) => {
+  const [name] = [type].flat()
+  return (
+    typeof name === 'function' ||
+    (typeof name === 'string' && LOOKS_LIKE_A_FUNCTION.test(name))
+  )
+}
+
 const hasKeyedRule = rules =>
   isPlainObject(rules) &&
   Object.values(rules)
@@ -71,6 +82,7 @@ const hasKeyedRule = rules =>
         isPlainObject(rule) &&
         (rule.evaluate !== undefined ||
           dropsDuplicates(rule) ||
+          runsOwnFunction(rule) ||
           hasKeyedRule(rule.attr))
     )
 

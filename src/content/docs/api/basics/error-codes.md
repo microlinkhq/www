@@ -171,7 +171,7 @@ You need an API key for using `data.<name>.type` query parameter. The free one w
 
 **Solution**
 
-Only a function as the `type` of a [data](/docs/api/parameters/data) rule needs a key. The named types, such as `number` or `date`, work without one.
+Only [a function as the type](/docs/api/parameters/data#your-own-function) of a [data](/docs/api/parameters/data) rule needs a key. The named types, such as `number` or `date`, work without one.
 
 Send the request with an [API key](/docs/api/basics/authentication) to [pro.microlink.io](/docs/api/basics/endpoint). The [free one](https://dashboard.microlink.io/signup) works, with no card.
 

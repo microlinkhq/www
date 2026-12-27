@@ -276,7 +276,13 @@ export const buildOpenApi = ({ parameters, errorCodes }) => ({
         required: ['status', 'data'],
         properties: {
           status: { type: 'string', const: 'success' },
-          data: { $ref: '#/components/schemas/Data' }
+          data: { $ref: '#/components/schemas/Data' },
+          warnings: {
+            type: 'object',
+            description:
+              'Why a function used as the `type` of a `data` rule gave no value, keyed by parameter, such as `data.stock.type`.',
+            additionalProperties: { type: 'string' }
+          }
         }
       },
       Pending: {
