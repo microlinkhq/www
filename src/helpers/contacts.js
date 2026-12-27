@@ -40,7 +40,7 @@ export const contactsQuery = (countries = []) => ({
   meta: false
 })
 
-const uniqueList = value => [...new Set([value ?? []].flat())]
+export const uniqueList = value => [...new Set([value ?? []].flat())]
 
 export const toContacts = data => ({
   emails: uniqueList(data?.emails),

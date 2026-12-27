@@ -1,5 +1,5 @@
-import { contactsQuery, toContacts } from './contacts'
-import { IMAGES_QUERY } from './image-extractor'
+import { contactsQuery, toContacts, uniqueList } from './contacts'
+import { IMAGES_QUERY, uniqueByUrl } from './image-extractor'
 import microlink from './microlink'
 
 export const DATA_KINDS = ['emails', 'phones', 'links', 'images']
@@ -44,13 +44,9 @@ export const scrapeQuery = (kinds, countries = []) => {
   }
 }
 
-const uniqueByUrl = images => [
-  ...new Map(images.map(image => [image.url, image])).values()
-]
-
 export const toScrapedPage = data => ({
   ...toContacts(data),
-  links: [...new Set(data?.links ?? [])],
+  links: uniqueList(data?.links),
   images: uniqueByUrl((data?.images ?? []).filter(image => image?.url)),
   metadata: METADATA_FIELDS.filter(field => data?.[field]).map(field => ({
     field,

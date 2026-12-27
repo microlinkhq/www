@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useEffect, useState } from 'react'
 import prependHttp from 'prepend-http'
 
 import {
@@ -33,7 +33,9 @@ const choicesFrom = ({ get, country }) => ({
   countries: countriesOf(country)
 })
 
-const isExample = url => !url || url === EXAMPLE_RESULT.pageUrl
+const EXAMPLE_URL = EXAMPLE_RESULT.pageUrl
+
+const isExample = url => !url || url === EXAMPLE_URL
 
 export const useScrapeTool = () => {
   const [choices, setChoices] = useState({
@@ -44,17 +46,22 @@ export const useScrapeTool = () => {
   const page = useUrlRequest(SCRAPE_REQUEST)
   const { query, setQuery, setInputUrl, setInputError, load, isCurrent } = page
 
+  useEffect(() => {
+    if (!query.url) setInputUrl(EXAMPLE_URL)
+  }, [query.url, setInputUrl])
+
   const open = useCallback(
     params => {
       const url = params.url || ''
       const nextChoices = choicesFrom(params)
       setChoices(nextChoices)
-      setInputUrl(url || EXAMPLE_RESULT.pageUrl)
       if (isCurrent(url, nextChoices)) return
       load('')
-      setWaitingUrl(isExample(url) ? '' : prependHttp(url))
+      const target = isExample(url) ? '' : WEB_URL.resolve(url)
+      setWaitingUrl(target ?? '')
+      if (target === null) setInputError(SCRAPE_REQUEST.invalidMessage)
     },
-    [isCurrent, load, setInputUrl]
+    [isCurrent, load, setInputError]
   )
 
   useQueryLoad({
@@ -66,7 +73,7 @@ export const useScrapeTool = () => {
 
   const choose = nextChoices => {
     setChoices(nextChoices)
-    const nextQuery = toQuery(page.currentUrl || waitingUrl, nextChoices)
+    const nextQuery = toQuery(query.url, nextChoices)
     setQuery(nextQuery, { replace: true, navigate: false })
     navigateInPlace(nextQuery)
   }
@@ -97,15 +104,21 @@ export const useScrapeTool = () => {
     request: {
       url:
         result?.pageUrl ??
-        prependHttp(page.currentUrl || waitingUrl || EXAMPLE_RESULT.pageUrl),
+        prependHttp(page.currentUrl || waitingUrl || EXAMPLE_URL),
       countries: result?.countries ?? choices.countries
     },
     handleChange: page.handleChange,
-    handleKeyDown: page.handleKeyDown,
+    handleKeyDown: event => {
+      page.handleKeyDown(event)
+      if (event.key === 'Escape') setInputUrl(query.url || EXAMPLE_URL)
+    },
     handleBlur: event => page.handleBlur(event, choices),
     handleSubmit: event => {
       event.preventDefault()
       page.skipBlurRef.current = true
+      if (!WEB_URL.resolve(page.inputUrl)) {
+        event.currentTarget.elements.url.focus()
+      }
       submit(page.inputUrl)
     },
     retry: () => submit(page.currentUrl),

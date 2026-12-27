@@ -38,7 +38,18 @@ const Probe = () => {
   return null
 }
 const run = fn => act(async () => fn())
-const submit = () => run(() => view.handleSubmit({ preventDefault () {} }))
+const focusField = vi.fn()
+const submit = () =>
+  run(() =>
+    view.handleSubmit({
+      preventDefault () {},
+      currentTarget: { elements: { url: { focus: focusField } } }
+    })
+  )
+const goTo = async search => {
+  location.search = search
+  await run(() => popstate())
+}
 const open = async url => {
   await run(() => view.handleChange({ target: { value: url } }))
   await submit()
@@ -149,6 +160,60 @@ test('a link that is refused keeps the example', async () => {
   await open('not a url')
   expect(view.inputError).toBeTruthy()
   expect(view.showsExample).toBe(true)
+  expect(focusField).toHaveBeenCalledTimes(1)
+  await open(PAGE)
+  expect(focusField).toHaveBeenCalledTimes(1)
+})
+
+test.each(['not a url', 'https://', 'https://a b', 'localhost'])(
+  'an address with a link that cannot be opened says so and shows the example: %s',
+  async url => {
+    await mount({ url })
+    expect(view.inputUrl).toBe(url)
+    expect(view.inputError).toBeTruthy()
+    expect(view.waitingUrl).toBe('')
+    expect(view.showsExample).toBe(true)
+    await run(() => view.handleKind('links'))
+    expect(view.inputUrl).toBe(url)
+    expect(view.inputError).toBeTruthy()
+  }
+)
+
+test('an address with a link without its protocol waits for the full link', async () => {
+  await mount({ url: 'example.com/contact' })
+  expect(view.waitingUrl).toBe('https://example.com/contact')
+  await run(() => view.handleKind('links'))
+  expect(view.inputUrl).toBe('example.com/contact')
+  expect(globalThis.__setQuery.mock.calls.at(-1)[0].url).toBe(
+    'example.com/contact'
+  )
+})
+
+test('an address with the example link shows it', async () => {
+  await mount({ url: EXAMPLE_RESULT.pageUrl })
+  expect(view.showsExample).toBe(true)
+  expect(view.inputError).toBe('')
+  expect(view.waitingUrl).toBe('')
+})
+
+test('Escape puts back the link of the example, the waiting page or the open page', async () => {
+  const typeAndEscape = async () => {
+    await run(() => view.handleChange({ target: { value: 'half typed' } }))
+    await run(() => view.handleKeyDown({ key: 'a', target: { blur () {} } }))
+    expect(view.inputUrl).toBe('half typed')
+    await run(() =>
+      view.handleKeyDown({ key: 'Escape', target: { blur () {} } })
+    )
+  }
+  await mount({})
+  await typeAndEscape()
+  expect(view.inputUrl).toBe(EXAMPLE_RESULT.pageUrl)
+  await goTo(`?url=${encodeURIComponent(PAGE)}`)
+  await typeAndEscape()
+  expect(view.inputUrl).toBe(PAGE)
+  await submit()
+  await typeAndEscape()
+  expect(view.inputUrl).toBe(PAGE)
 })
 
 test('going back restores the choices and keeps the open page', async () => {
@@ -156,13 +221,12 @@ test('going back restores the choices and keeps the open page', async () => {
   await open(PAGE)
   const { result } = view
   await run(() => view.handleKind('links'))
-  location.search = `?url=${encodeURIComponent(PAGE)}`
-  await run(() => popstate())
+  await goTo(`?url=${encodeURIComponent(PAGE)}`)
   expect(view.kinds).toEqual(KINDS)
   expect(view.result).toBe(result)
-  location.search = ''
-  await run(() => popstate())
+  await goTo('')
   expect(view.showsExample).toBe(true)
+  expect(view.inputUrl).toBe(EXAMPLE_RESULT.pageUrl)
   expect(globalThis.__request).toHaveBeenCalledTimes(1)
 })
 

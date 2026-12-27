@@ -66,7 +66,10 @@ const Thumbnail = ({ url }) => (
   </Flex>
 )
 
-const ValueRow = ({ item: { value, detail, thumbnail }, onCopy }) => {
+const ValueRow = ({
+  item: { value, label = value, detail, thumbnail },
+  onCopy
+}) => {
   const [isCopied, markCopied] = useCopiedFlag()
   const Icon = isCopied ? Check : Copy
 
@@ -92,7 +95,7 @@ const ValueRow = ({ item: { value, detail, thumbnail }, onCopy }) => {
             overflowWrap: 'anywhere'
           })}
         >
-          {value}
+          {label}
           {detail && (
             <Box as='span' css={theme({ display: 'block', color: 'black60' })}>
               {detail}
@@ -101,7 +104,7 @@ const ValueRow = ({ item: { value, detail, thumbnail }, onCopy }) => {
         </Text>
       </Flex>
       <CopyIconButton
-        aria-label={`Copy ${value}`}
+        aria-label={`Copy ${label}`}
         onClick={() => onCopy(value, markCopied)}
       >
         <Icon size={ICON_SIZE} aria-hidden />

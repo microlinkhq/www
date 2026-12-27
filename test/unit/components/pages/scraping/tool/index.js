@@ -190,6 +190,18 @@ describe('scraping tool', () => {
     )
   })
 
+  test('names an image inside the page instead of printing its data', async () => {
+    const url = 'data:image/gif;base64,R0lGODlhAQABAAAAACw='
+    await mount({
+      kinds: ['images'],
+      result: { ...RESULT, images: [{ url, type: 'gif' }] }
+    })
+    expect(page.text()).toContain('Image inside the page')
+    expect(page.text()).not.toContain(url)
+    await press('Copy all')
+    expect(globalThis.__toClipboard.mock.calls[0][0].copy).toBe(url)
+  })
+
   test('copies the metadata as JSON', async () => {
     await mount({ kinds: ['metadata'] })
     expect(page.text()).not.toContain('Download CSV')

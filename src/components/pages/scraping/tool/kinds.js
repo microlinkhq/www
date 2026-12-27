@@ -1,7 +1,10 @@
 import { toCsv } from 'helpers/csv'
+import { isInline } from 'helpers/image-extractor'
 
 const count = (total, one, many) =>
   `${total.toLocaleString('en-US')} ${total === 1 ? one : many}`
+
+const INLINE_IMAGE_LABEL = 'Image inside the page'
 
 const toItem = value => ({ value })
 
@@ -15,6 +18,7 @@ const imageDetail = image =>
 
 const toImageItem = image => ({
   value: image.url,
+  ...(isInline(image.url) && { label: INLINE_IMAGE_LABEL }),
   detail: imageDetail(image),
   thumbnail: image.url
 })
