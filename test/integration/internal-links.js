@@ -221,7 +221,7 @@ const jsxAnchor = ({ name, attributes, children }) => {
 const collectAnchors = () => (tree, file) => {
   visit(tree, node => {
     const anchor = node.attributes ? jsxAnchor(node) : node.properties?.id
-    if (anchor) file.data.anchors.add(anchor)
+    if (anchor) file.data.anchors.push(anchor)
   })
 }
 
@@ -233,7 +233,7 @@ const mdx = createProcessor({
 const anchorsIn = source =>
   mdx.processSync({
     value: source.replace(FRONTMATTER, ''),
-    data: { anchors: new Set() }
+    data: { anchors: [] }
   }).data.anchors
 
 const resolveImport = (specifier, importer) => {
@@ -263,8 +263,8 @@ const anchorsInSection = source => [
 const anchorsOfFile = file => {
   const source = readFileSync(file, 'utf8')
   return MARKDOWN_EXTENSION.test(file)
-    ? [...anchorsIn(source)]
-    : anchorsInSection(source)
+    ? anchorsIn(source)
+    : [...new Set(anchorsInSection(source))]
 }
 
 const contentFiles = new Map(
@@ -278,8 +278,8 @@ const contentAnchors = new Map()
 
 const anchorsOf = route => {
   if (!contentAnchors.has(route)) {
-    const files = filesOfPage(contentFiles.get(route))
-    contentAnchors.set(route, new Set(files.flatMap(anchorsOfFile)))
+    const files = new Set(filesOfPage(contentFiles.get(route)))
+    contentAnchors.set(route, [...files].flatMap(anchorsOfFile))
   }
   return contentAnchors.get(route)
 }
@@ -288,7 +288,8 @@ const landsOnHeading = link => {
   const [, anchor] = link.match(ANCHOR) ?? []
   const route = normalize(link).replace(/\.md$/, '')
   if (!anchor || !contentFiles.has(route)) return true
-  return anchorsOf(route).has(safeDecode(anchor))
+  const id = safeDecode(anchor)
+  return anchorsOf(route).filter(candidate => candidate === id).length === 1
 }
 
 const samePageLinksOf = pages =>
@@ -308,7 +309,7 @@ test('every internal link resolves to a page, static file or redirect', () => {
 })
 
 test(
-  'every anchor of an internal link is a heading of its page',
+  'every anchor of an internal link names one element of its page',
   { timeout: ANCHOR_PARSE_TIMEOUT },
   () => {
     const lost = [...internalLinks, ...samePageLinks].filter(
@@ -343,7 +344,7 @@ test('the anchors of a page are the ids its headings render', () => {
     '```'
   ].join('\n')
 
-  expect([...anchorsIn(source)]).toEqual([
+  expect(anchorsIn(source)).toEqual([
     'phone-numbers',
     'give-each-user-a-key',
     'linked-code--more',
@@ -409,7 +410,7 @@ test('same-page links and imports are read outside code', () => {
       '  ~~~'
     ],
     'real.md': ["import Nested from './nested.md'", '', '[e](#e)'],
-    'nested.md': ['## Nested']
+    'nested.md': ['## Nested', '<H3>twice</H3>', '', '## Twice']
   })
   const page = fixture('page.md')
 
@@ -429,6 +430,7 @@ test('same-page links and imports are read outside code', () => {
   expect(landsOnHeading('/fixture#nested')).toBe(true)
   expect(landsOnHeading('/fixture.md#caf%C3%A9')).toBe(true)
   expect(landsOnHeading('/fixture.md#gone')).toBe(false)
+  expect(landsOnHeading('/fixture#twice')).toBe(false)
   contentFiles.delete('/fixture')
   rmSync(dir, { recursive: true })
 })
