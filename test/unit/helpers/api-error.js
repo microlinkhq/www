@@ -171,6 +171,10 @@ describe('the reason of a failed request', () => {
     ])
   })
 
+  it('leaves no gap for a field with an empty reason', () => {
+    expect(messagesFor({ link: '', url: REASON })).toEqual([REASON, REASON])
+  })
+
   it.each([[undefined], [null], [{}], [{ url: '' }], [{ function: {} }]])(
     'is the top-level message when data is %j',
     data => {
