@@ -68,7 +68,7 @@ const page = await microlink.search('browser automation', {
 
 A search with dates or sites can take a minute, because Google holds back some of its links. It can take up to {MAX_PLAN_REQUEST_TIMEOUT_SECONDS} seconds, within the [time limit of your plan](/docs/api/parameters/timeout#plan-limits), which is {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free one. A search that reaches the limit may answer fewer results.
 
-To give it more time, send the request with [detach](/docs/api/parameters/detach). The search then runs in the background for up to {DETACHED_REQUEST_TIMEOUT_MINUTES} minutes, on any plan. The `search` method of the SDK does not take `detach`, so send it [without the SDK](#without-the-sdk):
+To give it more time, send the request with [detach](/docs/api/parameters/detach). The search then runs in the background for up to {DETACHED_REQUEST_TIMEOUT_MINUTES} minutes, on any plan. The `search` method of the SDK and the `microlink search` command do not take `detach`, so send it [without the SDK](#without-the-sdk):
 
 ```bash
 curl -G "https://pro.microlink.io" \

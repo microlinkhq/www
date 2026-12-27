@@ -1,12 +1,16 @@
 import { createRequire } from 'node:module'
 import { expect, test } from 'vitest'
 
-import { DOCS, codeFences, read } from '../../utils/mql-examples'
+import { DOCS, read } from '../../utils/mql-examples'
 
 const createClient = createRequire(import.meta.url)('microlink.io')
 
-const SEARCH_WITH_DETACH =
-  /\.search\([^)]*\bdetach\b|\bmicrolink search [^\n]*--detach\b/
+const SEARCH_CALL = /\.search\(|\bmicrolink(?:\.io)? search\b/
+
+const DETACH = /\bdetach\b/
+
+const codeBlocks = text =>
+  text.split(/^\s*```.*$/m).filter((_, index) => index % 2 === 1)
 
 const requestedUrl = async call => {
   let url
@@ -29,7 +33,9 @@ test('the SDK search does not send detach', async () => {
 
 test('no docs example passes detach to a search', () => {
   const examples = DOCS.filter(file =>
-    codeFences(read(file)).some(code => SEARCH_WITH_DETACH.test(code))
+    codeBlocks(read(file)).some(
+      code => SEARCH_CALL.test(code) && DETACH.test(code)
+    )
   )
   expect(examples).toEqual([])
 })
