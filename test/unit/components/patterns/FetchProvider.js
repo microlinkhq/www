@@ -51,6 +51,12 @@ describe('FetchProvider error copy', () => {
     })
   })
 
+  test('a reason with no description still links to learn more', () => {
+    expect(errorCopy({ data: { url: 'No answer.' } }).linkText).toBe(
+      'Learn more.'
+    )
+  })
+
   test('an error without a description asks to report the URL', () => {
     expect(errorCopy({ more: 'https://microlink.io/report' })).toEqual({
       text: 'The URL has something weird.',
