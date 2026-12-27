@@ -407,6 +407,8 @@ A [pdf.headerTemplate](/docs/api/parameters/pdf/headerTemplate) or [pdf.footerTe
 
 [brand](/docs/api/parameters/brand) is rejected when it reads its colors, typography, layout or components with [prerender](/docs/api/parameters/prerender) set to `false`, when it is not `true`, `false` or an object, and when a group is not `true` or `false` or does not exist. A brand that reads only the logo accepts `prerender=false`.
 
+A search is rejected when it cannot use one of its [date or site filters](/docs/guides/search/filters#errors).
+
 [detach](/docs/api/parameters/detach) is rejected when combined with [force](/docs/api/parameters/force), when the URL and request headers are too large to queue, or on an endpoint that does not support it.
 
 ## EINVALSTTL

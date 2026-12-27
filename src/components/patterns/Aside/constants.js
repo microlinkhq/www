@@ -952,6 +952,10 @@ const ROUTES_GUIDES = [
             href: '/docs/guides/search/autocomplete'
           },
           {
+            name: 'Dates and sites',
+            href: '/docs/guides/search/filters'
+          },
+          {
             name: 'Content expansion',
             href: '/docs/guides/search/content-expansion'
           },

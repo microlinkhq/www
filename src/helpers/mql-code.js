@@ -950,7 +950,7 @@ const CLI_RESERVED_FLAG =
   /^(?:|-.*|no-.*|http\.header\..*|.*=.*|_|H|api-key|data|detach|embed|endpoint|file|header|help|html|markdown|stream|trace|trace-full)$/s
 
 const CLI_STRING_OPTION =
-  /^(?:api-key|data|email|endpoint|file|header|network|plan)$/
+  /^(?:api-key|data|email|endpoint|exclude|file|from|header|include|network|plan|to)$/
 
 const isSentByCli = ([name, value]) => {
   if (CLI_RESERVED_FLAG.test(name)) return false

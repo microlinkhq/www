@@ -8,15 +8,16 @@ import { expect, test } from 'vitest'
 import {
   GOOGLE_DTS,
   MICROLINK_DTS,
+  MQL_DTS,
   PUPPETEER_DTS
 } from '../../../../../src/components/pages/editor/monaco-dts'
 import { setupMonaco } from '../../../../../src/components/pages/editor/monaco-setup'
 
 const require = createRequire(import.meta.url)
 const microlinkDir = dirname(require.resolve('microlink.io'))
-const googleDir = dirname(
-  createRequire(require.resolve('microlink.io')).resolve('@microlink/google')
-)
+const requireFromMicrolink = createRequire(require.resolve('microlink.io'))
+const googleDir = dirname(requireFromMicrolink.resolve('@microlink/google'))
+const mqlDir = dirname(requireFromMicrolink.resolve('@microlink/mql'))
 const requireFromEditor = createRequire(require.resolve('@monaco-editor/react'))
 const importEditorTypescript = name =>
   import(
@@ -112,7 +113,29 @@ test('the editor types are the ones each package publishes', () => {
   const published = (dir, file) => readFileSync(join(dir, file), 'utf8')
   expect(MICROLINK_DTS).toBe(published(microlinkDir, 'index.d.ts'))
   expect(GOOGLE_DTS).toBe(published(googleDir, 'index.d.ts'))
+  expect(MQL_DTS).toBe(published(mqlDir, 'index.d.ts'))
   expect(PUPPETEER_DTS).toBe(published(microlinkDir, 'puppeteer-core.d.ts'))
+})
+
+test('loads every module the client types import', () => {
+  const imported = [MICROLINK_DTS, GOOGLE_DTS, MQL_DTS].flatMap(dts =>
+    ts.preProcessFile(dts, true, true).importedFiles.map(file => file.fileName)
+  )
+  const declared = [...libraries.values()].join('\n')
+  expect(imported.length).toBeGreaterThan(0)
+  for (const name of imported) {
+    expect(declared).toContain(`declare module '${name}'`)
+  }
+})
+
+test('suggests the types a data rule accepts', () => {
+  expect(
+    suggestionsFor(
+      withClient(
+        "microlink.extract('https://example.com', { price: { selector: 'a', type: '|' } })"
+      )
+    )
+  ).toEqual(expect.arrayContaining(['string', 'number', 'url', 'price']))
 })
 
 test('suggests every method the client has', () => {

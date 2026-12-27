@@ -1,5 +1,6 @@
 ### December 2026
 
+- **New** [Microlink Search](/docs/guides/search/filters): A search can be limited to [some dates and some sites](/docs/guides/search/filters), with `from`, `to`, `include` and `exclude` in the API, the SDK and the CLI. Web results have a `date` when Google gives one.
 - **New** [Microlink API](/docs/api/parameters/data#images-without-duplicates): A [data](/docs/api/parameters/data) rule can keep [the largest copy of each image](/docs/sdk/methods/extract/type#images-without-duplicates) with `dedupe`, when a page has it in several sizes. It needs an API key, the free one included.
 - **New** [Microlink SDK](/docs/sdk/methods/phones): Added the [phones](/docs/sdk/methods/phones) method to get every phone number of a page, also available in the CLI.
 - **New** [Microlink SDK](/docs/sdk/methods/network): Added the [network](/docs/sdk/methods/network) method, also available in the CLI.
