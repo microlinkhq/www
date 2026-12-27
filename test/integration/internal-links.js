@@ -440,6 +440,12 @@ test('same-page links and imports are read outside code', () => {
       '',
       '`` a ` b `` [g](#g) and `c`',
       '',
+      '`x `` [hidden](#hidden) `',
+      '',
+      'a stray ` backtick',
+      '',
+      '[h](#h) and another ` one',
+      '',
       '```html',
       "<a href='#fenced'>x</a>",
       "import Sample from './sample.md'",
@@ -476,6 +482,7 @@ test('same-page links and imports are read outside code', () => {
     '/page#d',
     '/page#f',
     '/page#g',
+    '/page#h',
     '/page#e'
   ])
   expect(samePageLinksOf([['/fragments/page', page]])).toEqual([])
