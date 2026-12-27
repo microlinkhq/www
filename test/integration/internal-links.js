@@ -62,7 +62,13 @@ const PREFIX_ID_PROP = /<Diagram\b[^<>]*?\sid=["'][^"']+["']/g
 const PAGE_COMPONENT = 'components/pages/'
 const REQUEST_CARD_ID = /<RequestCard\s+id=["']([^"']+)["']/g
 const FRAGMENTS_ROUTE = '/fragments/'
-const HASH_PROP = /\b(?:href|docsHref)=\{?["'](#[^"']+)["']/g
+const HASH_PROP = /\b(?:href|docsHref)=\{?\s*["'](#[^"']+)["']/g
+const PAGE_PROP = new RegExp(
+  String.raw`\b(?:href|docsHref)=\{?\s*["']${SITE_ORIGIN}(\/(?!\/)[^"']*)["']`,
+  'g'
+)
+const HASH_URL = /^(#.+)$/
+const PAGE_URL = new RegExp(String.raw`^${SITE_ORIGIN}(\/(?!\/).*)$`)
 const LINK_PROP = /^(?:href|docsHref)$/
 const LINK_NODE = /^(?:link|definition)$/
 const ANCHOR_PARSE_TIMEOUT = 60_000
@@ -301,16 +307,22 @@ const linksOfNode = node => [
     .map(({ value }) => value?.value?.match(STRING_LITERAL)?.[1] ?? value)
 ]
 
-const isHash = link => typeof link === 'string' && /^#./.test(link)
+const matching = (links, pattern) =>
+  links
+    .filter(link => typeof link === 'string')
+    .map(link => link.match(pattern)?.[1])
+    .filter(Boolean)
 
 const collectReferences = () => (tree, file) => {
-  const { links, esm, rendered } = file.data
+  const { links, pageLinks, esm, rendered } = file.data
   visit(tree, node => {
     if (node.type === 'mdxjsEsm') esm.push(node.value)
     if (node.name) rendered.add(node.name.split('.')[0])
-    links.push(...linksOfNode(node).filter(isHash))
+    links.push(...matching(linksOfNode(node), HASH_URL))
+    pageLinks.push(...matching(linksOfNode(node), PAGE_URL))
     for (const expression of expressionsOf(node)) {
       links.push(...capturesIn(expression, HASH_PROP))
+      pageLinks.push(...capturesIn(expression, PAGE_PROP))
       capturesIn(expression, JSX_NAME).forEach(name => rendered.add(name))
     }
   })
@@ -325,13 +337,20 @@ const mdx = createProcessor({
 })
 
 const readMarkdown = source => {
-  const { anchors, links, esm, rendered } = mdx.processSync({
+  const { anchors, links, pageLinks, esm, rendered } = mdx.processSync({
     value: source.replace(FRONTMATTER, ''),
-    data: { anchors: [], links: [], esm: [], rendered: new Set() }
+    data: {
+      anchors: [],
+      links: [],
+      pageLinks: [],
+      esm: [],
+      rendered: new Set()
+    }
   }).data
   return {
     anchors,
     links,
+    pageLinks,
     importsOf: () => renderedImports(esm.join('\n'), rendered)
   }
 }
@@ -442,6 +461,16 @@ const samePageLinksOf = pages =>
 
 const samePageLinks = samePageLinksOf([...contentFiles])
 
+const linksToPages = [
+  ...internalLinks.filter(({ file }) => SCRIPT_EXTENSION.test(file)),
+  ...[...contentFiles.values()].flatMap(file =>
+    parse(file).pageLinks.map(link => ({
+      file: path.relative(ROOT, file),
+      link
+    }))
+  )
+]
+
 test('every internal link resolves to a page, static file or redirect', () => {
   const broken = internalLinks.filter(({ link }) => !resolves(link))
   expect(broken).toEqual([])
@@ -451,7 +480,7 @@ test(
   'every anchor of an internal link names one element of its page',
   { timeout: ANCHOR_PARSE_TIMEOUT },
   () => {
-    const lost = [...internalLinks, ...samePageLinks].filter(
+    const lost = [...linksToPages, ...samePageLinks].filter(
       ({ link }) => !landsOnHeading(link)
     )
     expect(lost).toEqual([])
@@ -658,9 +687,32 @@ test('links in props and expressions are same-page links', () => {
     ].join('\n')
   )
   expect(links).toEqual(['#docs', '#quoted', '#expression'])
-  expect(readSection("<Card docsHref='#section' />").links).toEqual([
-    '#section'
-  ])
+  expect(
+    readSection("<Card docsHref='#section' /><a href={ '#spaced' } />").links
+  ).toEqual(['#section', '#spaced'])
+})
+
+test('links to other pages are read outside code', () => {
+  const { pageLinks } = readMarkdown(
+    [
+      '[a](/a#b "Title") and <a href="https://microlink.io/c#d">c</a>',
+      '',
+      '[e]: /e#f',
+      '',
+      "<Card docsHref='/g#h' />",
+      '',
+      "<Card href={'/i#j'} />",
+      '',
+      "{open && <Card docsHref={ '/k#l' } />}",
+      '',
+      '`[inline](/inline#code)` [out](https://example.com/x#y) [p](//cdn.test/z)',
+      '',
+      '```md',
+      '[sample](/sample#code)',
+      '```'
+    ].join('\n')
+  )
+  expect(pageLinks).toEqual(['/a#b', '/c#d', '/e#f', '/g#h', '/i#j', '/k#l'])
 })
 
 test('a section brings the files it renders through relative imports', () => {
