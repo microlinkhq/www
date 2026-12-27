@@ -1,7 +1,6 @@
 import React from 'react'
 import { expect, test } from 'vitest'
 
-import { getFaqQuestions } from '../../../../../src/components/pages/home/faqs'
 import toPlainText from '../../../../../src/components/patterns/Faq/to-plain-text'
 import { textOfMarkup } from '../../../../utils/faq-text'
 import { renderMarkup } from '../../../../utils/render-markup'
@@ -9,9 +8,25 @@ import { renderMarkup } from '../../../../utils/render-markup'
 const modules = import.meta.glob([
   '../../../../../src/components/pages/*/{faq,faq-items,shared,product-shared,product-information}.js',
   '../../../../../src/components/pages/pdf/long-document-faq.js',
-  '../../../../../src/components/pages/user-agents/UserAgentsFaq.js',
   '../../../../../src/components/patterns/ProductStory/*faq*.js'
 ])
+
+const getters = import.meta.glob(
+  [
+    '../../../../../src/components/pages/home/faqs.js',
+    '../../../../../src/components/pages/{markdown,pdf,screenshot}/product-information.js',
+    '../../../../../src/components/pages/user-agents/UserAgentsFaq.js'
+  ],
+  { import: 'getFaqQuestions' }
+)
+
+const sources = import.meta.glob('../../../../../src/**/*', {
+  query: '?raw',
+  import: 'default',
+  eager: true
+})
+
+const EXPORTS_A_GETTER = /\bexport\b[^'"=()]*\bgetFaqQuestions\b/
 
 const ANSWERS_WITH_A_CODE_EDITOR = ['How do I use the list in my code?']
 
@@ -21,8 +36,18 @@ const answersOf = module => Object.values(module).flat().filter(isFaqItem)
 
 const loadItems = async () => {
   const loaded = await Promise.all(Object.values(modules).map(load => load()))
-  return [...getFaqQuestions(), ...loaded.flatMap(answersOf)]
+  const built = await Promise.all(
+    Object.values(getters).map(async load => (await load())())
+  )
+  return [...built.flat(), ...loaded.flatMap(answersOf)]
 }
+
+test('every FAQ built by a function is read by these checks', () => {
+  const exporting = Object.keys(sources).filter(path =>
+    EXPORTS_A_GETTER.test(sources[path])
+  )
+  expect(exporting.sort()).toEqual(Object.keys(getters).sort())
+})
 
 test('no FAQ item types its answer a second time as text', async () => {
   const typedTwice = (await loadItems()).filter(({ text }) => text)
