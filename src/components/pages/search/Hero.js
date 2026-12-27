@@ -89,8 +89,8 @@ const HeroSection = () => (
             textAlign: 'center'
           })}
         >
-          Search results in ~1s via a unified API. One client, normalized JSON
-          for tools, prompts, and RAG pipelines.
+          Google web, news, maps and shopping results from one API. One client,
+          normalized JSON for tools, prompts, and RAG pipelines.
         </Text>
         <Flex id='cta' css={theme({ justifyContent: 'center', pt: 4 })}>
           <SignupButton cta='search:hero'>Get your free API key</SignupButton>

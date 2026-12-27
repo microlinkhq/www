@@ -86,7 +86,7 @@ const GooglePage = () => (
 export const Head = () => (
   <Meta
     title='Microlink Search API: Structured Results for AI Agents'
-    description='Search results in ~1s. Normalized JSON for RAG pipelines, LLM tools, and developer workflows. Not affiliated with Google.'
+    description='Google web, news, maps and shopping results as normalized JSON for RAG pipelines, LLM tools, and developer workflows. Not affiliated with Google.'
     image={HERO_IMAGE}
     structured={STRUCTURED_DATA}
   />
