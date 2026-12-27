@@ -7,6 +7,7 @@ import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorI
 import { Figcaption } from 'components/markdown/Figcaption'
 import { Type } from 'components/markdown/Type'
 import EnumType from 'content/fragments/enum-type.md'
+import ImageDedupe from 'content/fragments/image-dedupe.md'
 import NumberType from 'content/fragments/number-type.md'
 import PatternType from 'content/fragments/pattern-type.md'
 import PhoneType from 'content/fragments/phone-type.md'
@@ -212,6 +213,36 @@ Set `type` to `pattern` with a regular expression to accept only the text it mat
 <Figcaption children="The product code has 16 letters and digits, so the rule returns a897fe39b1053632." />
 
 <PatternType />
+
+## Images without duplicates
+
+A page often has the same image in several sizes. Set `type` to `image` with `dedupe` to keep only the largest:
+
+<MultiCodeEditorInteractive
+  mqlCode={{
+    url: 'https://commons.wikimedia.org/wiki/File:Mona_Lisa.jpg',
+    data: {
+      photos: {
+        selectorAll: '.mw-thumbnail-link',
+        attr: 'href',
+        type: ['image', { dedupe: true }]
+      }
+    },
+    meta: false
+  }}
+/>
+
+The page links to the same painting in six sizes, from 250 to 2835 pixels wide, and the rule returns the largest:
+
+```json
+{
+  "photos": [
+    "https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg"
+  ]
+}
+```
+
+<ImageDedupe />
 
 ## Extracting multiple fields
 

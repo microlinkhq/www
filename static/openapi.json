@@ -1616,6 +1616,7 @@
               "EFILENAME",
               "EFUNCTION",
               "EEVALUATE",
+              "EDEDUPE",
               "ESCRIPTS",
               "EMODULES",
               "ENETWORK",

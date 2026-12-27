@@ -10,12 +10,27 @@ import {
   read
 } from '../utils/mql-examples'
 
-const KEY_GATED_OPTIONS = ['scripts', 'modules', 'evaluate', 'network']
+const KEY_GATED_OPTIONS = [
+  'scripts',
+  'modules',
+  'evaluate',
+  'dedupe',
+  'network'
+]
 
 const GATED_REQUESTS = {
   scripts: { scripts: 'https://example.com/a.js' },
   modules: { modules: 'https://example.com/a.mjs' },
   evaluate: { data: { title: { evaluate: 'document.title' } } },
+  dedupe: {
+    data: {
+      photos: {
+        selectorAll: 'img',
+        attr: 'src',
+        type: ['image', { dedupe: true }]
+      }
+    }
+  },
   network: { network: 'https://example.com/*' }
 }
 
@@ -30,12 +45,14 @@ const KEY_REQUIREMENT_STATEMENTS = {
     'It needs an [API key](/docs/api/basics/authentication), and the free one works. Without one, the request fails with [ENETWORK](/docs/api/basics/error-codes#enetwork)',
   'src/content/docs/api/parameters/data.md':
     'A rule with `evaluate` needs an [API key](/docs/api/basics/authentication), and the free one works. Without one, the request fails with [EEVALUATE](/docs/api/basics/error-codes#eevaluate)',
+  'src/content/fragments/image-dedupe.md':
+    'It needs an [API key](/docs/api/basics/authentication), and the free one works. Without one, the request fails with [EDEDUPE](/docs/api/basics/error-codes#ededupe)',
   'src/content/docs/sdk/methods/extract/evaluate.md':
     'A rule with `evaluate` needs a client created with an `apiKey`, and the free one works',
   'src/content/docs/sdk/getting-started/cli.md':
     'Every subcommand except `search`, `function` and `network` runs on the free tier without credentials.',
   'src/content/docs/sdk/getting-started/overview.md':
-    'So do the [scripts](/docs/api/parameters/scripts), [modules](/docs/api/parameters/modules) and [network](/docs/api/parameters/network) options and the [evaluate](/docs/sdk/methods/extract/evaluate) rule property.'
+    'So do the [scripts](/docs/api/parameters/scripts), [modules](/docs/api/parameters/modules) and [network](/docs/api/parameters/network) options and the [evaluate](/docs/sdk/methods/extract/evaluate) and [dedupe](/docs/sdk/methods/extract/type#images-without-duplicates) options of a rule.'
 }
 
 const keylessClientSnippets = option =>

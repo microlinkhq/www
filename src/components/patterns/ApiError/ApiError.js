@@ -59,6 +59,7 @@ const FreeKeyPrompt = ({ subject, cta }) => (
 const TOOL_FRAGMENTS = {
   EFUNCTION: () => <FreeKeyPrompt subject='Functions run' cta='efunction' />,
   EEVALUATE: () => <FreeKeyPrompt subject='Evaluate runs' cta='eevaluate' />,
+  EDEDUPE: () => <FreeKeyPrompt subject='Dedupe runs' cta='ededupe' />,
   ESCRIPTS: () => <FreeKeyPrompt subject='Scripts run' cta='escripts' />,
   EMODULES: () => <FreeKeyPrompt subject='Modules run' cta='emodules' />,
   ENETWORK: () => <FreeKeyPrompt subject='Network runs' cta='enetwork' />,
