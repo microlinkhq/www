@@ -11,7 +11,7 @@ import { SharingDebuggerExtensionBanner } from 'components/patterns/ChromeExtens
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
 import { OFFER_CURRENCY } from 'helpers/schema-org'
 
-const TOP_FAQ_ITEMS = [
+const FAQ_ITEMS = [
   {
     question: 'How do I debug a broken link preview for any URL?',
     answer: (
@@ -109,11 +109,7 @@ const TOP_FAQ_ITEMS = [
         </div>
       </>
     )
-  }
-]
-
-const FAQ_QUESTIONS = [
-  ...TOP_FAQ_ITEMS,
+  },
   {
     question: 'How do I check a link preview for LinkedIn only?',
     answer: (
@@ -299,19 +295,20 @@ const FAQ_QUESTIONS = [
         </Faq.List>
       </>
     )
-  },
-  {
-    question: 'Other questions?',
-    answer: (
-      <>
-        <div>
-          We’re always available at{' '}
-          <Link href='mailto:hello@microlink.io'>hello@microlink.io</Link>.
-        </div>
-      </>
-    )
   }
 ]
+
+const CONTACT_ITEM = {
+  question: 'Other questions?',
+  answer: (
+    <>
+      <div>
+        We’re always available at{' '}
+        <Link href='mailto:hello@microlink.io'>hello@microlink.io</Link>.
+      </div>
+    </>
+  )
+}
 
 export const Head = () => (
   <Meta
@@ -359,7 +356,7 @@ export const Head = () => (
         ]
       },
       {
-        ...faqStructured(TOP_FAQ_ITEMS),
+        ...faqStructured(FAQ_ITEMS),
         '@id': 'https://microlink.io/tools/sharing-debugger#faq',
         url: 'https://microlink.io/tools/sharing-debugger'
       }
@@ -375,7 +372,10 @@ const SharingDebugger = () => {
       </Box>
       <SharingDebuggerExtensionBanner />
       <Box css={theme({ maxWidth: ['100%', layout.small], mx: 'auto' })}>
-        <Faq css={theme({ pt: 4, px: 0 })} questions={FAQ_QUESTIONS} />
+        <Faq
+          css={theme({ pt: 4, px: 0 })}
+          questions={[...FAQ_ITEMS, CONTACT_ITEM]}
+        />
       </Box>
     </Layout>
   )

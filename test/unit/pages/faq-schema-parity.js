@@ -1,5 +1,5 @@
 import React from 'react'
-import { describe, expect, test, vi } from 'vitest'
+import { expect, test, vi } from 'vitest'
 
 import * as benchmark from '../../../src/pages/benchmarks/screenshot-api'
 import * as providers from '../../../src/pages/embed/providers'
@@ -9,6 +9,8 @@ import * as metadata from '../../../src/pages/metadata'
 import * as pdfProduct from '../../../src/pages/pdf'
 import * as screenshotProduct from '../../../src/pages/screenshot'
 import * as designMd from '../../../src/pages/tools/design-md'
+import * as sharingDebugger from '../../../src/pages/tools/sharing-debugger'
+import * as userAgents from '../../../src/pages/user-agents'
 import * as sitemap from '../../../src/pages/tools/sitemap'
 import * as embed from '../../../src/pages/embed'
 import * as integrations from '../../../src/pages/integrations'
@@ -63,7 +65,10 @@ vi.mock('components/elements/Meta/Meta', () => ({
 
 const PAGES_THAT_CANNOT_RENDER = ['/']
 
-const PAGES_WITH_CODE_IN_ANSWERS = ['/tools/sharing-debugger', '/user-agents']
+const PAGES_WITH_CODE_IN_ANSWERS = [
+  ['/tools/sharing-debugger', sharingDebugger],
+  ['/user-agents', userAgents]
+]
 
 const PAGES = [
   ['/benchmarks/screenshot-api', benchmark],
@@ -93,41 +98,53 @@ const PAGES = [
 const CONTACT = /(Any questions? or issues?|Other questions)\?/
 const NOTHING_OR_CONTACT = new RegExp(`^( ?${CONTACT.source}.*)?$`)
 
-describe.each(PAGES)('%s FAQ', (url, { default: Page, Head }) => {
-  const faqOfPage = () => {
-    const [section] = renderMarkup(<Page />, { url }).match(
-      /<section id="faq"[\s\S]*?<\/section>/
-    )
-    return section
-  }
+const faqOfPage = (url, Page) => {
+  const [section] = renderMarkup(<Page />, { url }).match(
+    /<section id="faq"[\s\S]*?<\/section>/
+  )
+  return section
+}
 
-  const questionsInSchema = () => {
-    renderMarkup(<Head />, { url })
-    return [globalThis.__structured]
-      .flat()
-      .flatMap(schema => schema['@graph'] ?? schema)
-      .find(schema => schema['@type'] === 'FAQPage').mainEntity
-  }
+const fromFaqToEndOfPage = (url, Page) => {
+  const markup = renderMarkup(<Page />, { url })
+  return markup.slice(markup.indexOf('<section id="faq"'))
+}
 
-  test('the schema repeats each whole answer as the page words it', () => {
-    const page = textOfMarkup(faqOfPage())
+const questionsInSchema = (url, Head) => {
+  renderMarkup(<Head />, { url })
+  return [globalThis.__structured]
+    .flat()
+    .flatMap(schema => schema['@graph'] ?? schema)
+    .find(schema => schema['@type'] === 'FAQPage').mainEntity
+}
+
+test.each(PAGES)(
+  '%s schema repeats each whole answer as the page words it',
+  (url, { default: Page, Head }) => {
+    const page = textOfMarkup(faqOfPage(url, Page))
     const schema = collapse(
-      questionsInSchema()
+      questionsInSchema(url, Head)
         .map(({ name, acceptedAnswer }) => `${name} ${acceptedAnswer.text}`)
         .join(' ')
     )
     const start = page.indexOf(schema)
     expect(start).toBeGreaterThan(-1)
     expect(page.slice(start + schema.length)).toMatch(NOTHING_OR_CONTACT)
-  })
+  }
+)
 
-  test('the schema lists every question but the contact one', () => {
-    const shown = headingsOf(faqOfPage())
+test.each([...PAGES, ...PAGES_WITH_CODE_IN_ANSWERS])(
+  '%s schema lists every question but the contact one',
+  (url, { default: Page, Head }) => {
+    const shown = headingsOf(fromFaqToEndOfPage(url, Page))
       .map(({ text }) => textOfMarkup(text))
       .filter(text => text.endsWith('?') && !CONTACT.test(text))
-    expect(shown).toHaveLength(questionsInSchema().length)
-  })
-})
+    const published = questionsInSchema(url, Head)
+      .map(({ name }) => collapse(name))
+      .filter(name => !CONTACT.test(name))
+    expect(published).toEqual(shown)
+  }
+)
 
 test('every page that derives its FAQ schema is compared here or named as an exception', () => {
   const deriving = Object.entries(
@@ -147,7 +164,7 @@ test('every page that derives its FAQ schema is compared here or named as an exc
   const known = [
     ...compared,
     ...PAGES_THAT_CANNOT_RENDER,
-    ...PAGES_WITH_CODE_IN_ANSWERS
+    ...PAGES_WITH_CODE_IN_ANSWERS.map(([url]) => url)
   ]
   expect(deriving.sort()).toEqual(known.sort())
 })
