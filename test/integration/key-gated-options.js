@@ -146,6 +146,7 @@ describe('the scanner', () => {
     'type: (text) => 1',
     'type: async text => 1',
     'type: function (text) {}',
+    'type: function toStock (text) {}',
     "type: 'text => 1'",
     "type: ['text => 1']"
   ])('spots %s as a function type', entry => {

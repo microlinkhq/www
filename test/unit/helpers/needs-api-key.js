@@ -69,6 +69,7 @@ describe('needsApiKey', () => {
     { data: { price: { selector: 'p', type: ['range', { min: 1 }] } } },
     { data: { photos: { type: 'image' } } },
     { data: { total: { type: 'function' } } },
+    { data: { total: { type: 'Number(text)' } } },
     { data: { photos: null } },
     { data: { photos: { type: ['image', { dedupe: false }] } } },
     { data: { photos: { type: ['url', { dedupe: true }] } } },
