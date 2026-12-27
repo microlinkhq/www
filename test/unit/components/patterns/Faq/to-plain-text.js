@@ -2,8 +2,12 @@ import { describe, expect, test } from 'vitest'
 import React from 'react'
 
 import toPlainText from '../../../../../src/components/patterns/Faq/to-plain-text'
+import { textOfMarkup } from '../../../../utils/faq-text'
+import { renderMarkup } from '../../../../utils/render-markup'
 
 const h = React.createElement
+
+const between = element => h('div', null, 'Be', element, 'fore')
 
 describe('faq answer plain text', () => {
   test('inline nodes join without extra separators', () => {
@@ -63,6 +67,29 @@ describe('faq answer plain text', () => {
       'First sentence. Second sentence. Third sentence.'
     )
   })
+
+  test.each(['a', 'b', 'code', 'em', 'i', 'span', 'strong', 'wbr'])(
+    'an empty %s splits no word, as on the page',
+    tag => {
+      const answer = between(h(tag))
+      expect(toPlainText(answer)).toBe('Before')
+      expect(textOfMarkup(renderMarkup(answer))).toBe('Before')
+    }
+  )
+
+  test('an empty element rendered as an inline tag splits no word', () => {
+    const Box = ({ as: Tag }) => h(Tag)
+    expect(toPlainText(between(h(Box, { as: 'span' })))).toBe('Before')
+  })
+
+  test.each(['br', 'hr', 'img'])(
+    'a %s separates words, as on the page',
+    tag => {
+      const answer = between(h(tag))
+      expect(toPlainText(answer)).toBe('Be fore')
+      expect(textOfMarkup(renderMarkup(answer))).toBe('Be fore')
+    }
+  )
 
   test('empty and boolean nodes produce empty text', () => {
     expect(toPlainText(null)).toBe('')

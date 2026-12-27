@@ -9,7 +9,7 @@ const ENTITIES = {
 }
 
 const INLINE =
-  /<!--[\s\S]*?-->|<svg[\s\S]*?<\/svg>|<\/?(a|b|code|em|i|span|strong)\b[^>]*>/g
+  /<!--[\s\S]*?-->|<svg[\s\S]*?<\/svg>|<\/?(a|b|code|em|i|span|strong|wbr)\b[^>]*>/g
 
 export const faqText = ({ text, answer = text }) => toPlainText(answer)
 
