@@ -1,4 +1,3 @@
-import { createProcessor } from '@mdx-js/mdx'
 import {
   existsSync,
   mkdtempSync,
@@ -16,6 +15,7 @@ import { expect, test } from 'vitest'
 import { dists } from '../../scripts/fetch-data/clean'
 import { SKILL_CATEGORY } from '../../src/components/pages/skills/taxonomy'
 import mdxOptions from '../../src/plugins/mdx-options'
+import { FRONTMATTER, loadGatsbyMdxCompiler } from '../utils/gatsby-mdx'
 
 const ROOT = path.resolve(__dirname, '../..')
 const CONTENT_DIR = path.join(ROOT, 'src/content')
@@ -43,22 +43,22 @@ const JSX_LINK = new RegExp(
 )
 const PATH_SUFFIX = /[?#].*$/
 const ANCHOR = /#(.+)$/
-const FRONTMATTER = /^---\n[\s\S]*?\n---\n/
 const HEADING_TAG = /^H[1-6]$/
 const DOM_TAG = /^[a-z]/
 const LITERAL_ID = /(?<![\w-])id=["']([^"']+)["']/g
 const IMPORT = /^import\s+([^'"]*?)\s+from\s+['"]([^'"]+)['"]/gm
+const REEXPORT = /^export\s+(\*|\{[^}]*\})\s+from\s+['"]([^'"]+)['"]/gm
+const EVERY_EXPORT = '*'
 const STRING_LITERAL = /^\s*["'](.*)["']\s*$/
 const JSX_COMMENT = /\{\s*\/\*[\s\S]*?\*\/\s*\}/g
+const BLOCK_COMMENT = /\/\*[\s\S]*?\*\//g
+const JSX_NAME = /<([A-Z]\w*)/g
 const PAGE_COMPONENT = 'components/pages/'
 const REQUEST_CARD_ID = /<RequestCard\s+id=["']([^"']+)["']/g
 const FRAGMENTS_ROUTE = '/fragments/'
-const HASH_LINK = new RegExp(
-  String.raw`\]\((#[^)\s]+)${LINK_TITLE}\)|href=["'](#[^"']+)["']|^\[[^\]]+\]:\s*(#\S+)`,
-  'gm'
-)
-const CODE =
-  /^[ \t]*(`{3,}|~{3,})[\s\S]*?^[ \t]*\1|(?<!`)(`+)(?!`)(?:(?!\n[ \t]*\n)[\s\S])*?(?<!`)\2(?!`)/gm
+const HASH_PROP = /\b(?:href|docsHref)=\{?["'](#[^"']+)["']/g
+const LINK_PROP = /^(?:href|docsHref)$/
+const LINK_NODE = /^(?:link|definition)$/
 const ANCHOR_PARSE_TIMEOUT = 60_000
 const TRAILING_SLASH = /(.)\/+$/
 const DYNAMIC_SEGMENT = /[[:*(]/
@@ -181,11 +181,9 @@ const capturesIn = (source, pattern) =>
 
 const withoutComments = source => source.replace(JSX_COMMENT, '')
 
-const withoutCode = source => withoutComments(source.replace(CODE, ''))
-
-const collectLinks = (files, pattern, prepare = source => source) =>
+const collectLinks = (files, pattern) =>
   files.flatMap(file =>
-    capturesIn(prepare(readFileSync(file, 'utf8')), pattern).map(link => ({
+    capturesIn(readFileSync(file, 'utf8'), pattern).map(link => ({
       file: path.relative(ROOT, file),
       link
     }))
@@ -231,62 +229,154 @@ const collectAnchors = () => (tree, file) => {
   })
 }
 
+const bindingsIn = clause => {
+  const [, named = ''] = clause.match(/\{([^}]*)\}/) ?? []
+  const [standalone] = clause.replace(/\{[^}]*\}/, '').match(/[\w*]+/) ?? []
+  const bindings = named
+    .split(',')
+    .map(binding => binding.trim().split(/\s+as\s+/))
+    .filter(([name]) => name)
+    .map(([name, local = name]) => ({ name, local }))
+  if (!standalone) return bindings
+  if (standalone !== EVERY_EXPORT) {
+    return [{ name: 'default', local: standalone }, ...bindings]
+  }
+  const [, local] = clause.match(/\*\s+as\s+(\w+)/) ?? []
+  return [{ name: EVERY_EXPORT, local }, ...bindings]
+}
+
+const renderedImports = (source, rendered) =>
+  [...source.matchAll(IMPORT)]
+    .map(([, clause, specifier]) => ({
+      specifier,
+      names: bindingsIn(clause)
+        .filter(({ local }) => rendered.has(local))
+        .map(({ name }) => name)
+    }))
+    .filter(({ names }) => names.length > 0)
+
+const reexports = (source, wanted) =>
+  [...source.matchAll(REEXPORT)]
+    .map(([, clause, specifier]) => ({
+      specifier,
+      names:
+        clause === EVERY_EXPORT
+          ? wanted
+          : bindingsIn(clause)
+            .filter(
+              ({ local }) =>
+                wanted.includes(local) || wanted.includes(EVERY_EXPORT)
+            )
+            .map(({ name }) => name)
+    }))
+    .filter(({ names }) => names.length > 0)
+
+const expressionsOf = node =>
+  [node, ...(node.attributes ?? []).map(({ value }) => value)]
+    .filter(candidate => candidate?.type?.endsWith('Expression'))
+    .map(({ value }) => value.replace(BLOCK_COMMENT, ''))
+
+const linksOfNode = node => [
+  ...(LINK_NODE.test(node.type) ? [node.url] : []),
+  ...(node.attributes ?? [])
+    .filter(({ name }) => LINK_PROP.test(name))
+    .map(({ value }) => value?.value?.match(STRING_LITERAL)?.[1] ?? value)
+]
+
+const isHash = link => typeof link === 'string' && /^#./.test(link)
+
+const collectReferences = () => (tree, file) => {
+  const { links, esm, rendered } = file.data
+  visit(tree, node => {
+    if (node.type === 'mdxjsEsm') return esm.push(node.value)
+    if (node.name) rendered.add(node.name.split('.')[0])
+    links.push(...linksOfNode(node).filter(isHash))
+    for (const expression of expressionsOf(node)) {
+      links.push(...capturesIn(expression, HASH_PROP))
+      capturesIn(expression, JSX_NAME).forEach(name => rendered.add(name))
+    }
+  })
+}
+
+const { createProcessor } = await loadGatsbyMdxCompiler()
+
 const mdx = createProcessor({
   ...mdxOptions,
+  remarkPlugins: [...mdxOptions.remarkPlugins, collectReferences],
   rehypePlugins: [...mdxOptions.rehypePlugins, collectAnchors]
 })
 
-const anchorsIn = source =>
-  mdx.processSync({
+const readMarkdown = source => {
+  const { anchors, links, esm, rendered } = mdx.processSync({
     value: source.replace(FRONTMATTER, ''),
-    data: { anchors: [] }
-  }).data.anchors
+    data: { anchors: [], links: [], esm: [], rendered: new Set() }
+  }).data
+  return {
+    anchors,
+    links,
+    importsOf: () => renderedImports(esm.join('\n'), rendered)
+  }
+}
+
+const readSection = source => {
+  const markup = withoutComments(source)
+  const rendered = new Set(capturesIn(markup, JSX_NAME))
+  return {
+    anchors: [
+      ...new Set([
+        ...capturesIn(markup, LITERAL_ID),
+        ...capturesIn(markup, REQUEST_CARD_ID).map(id => `${id}-title`)
+      ])
+    ],
+    links: capturesIn(markup, HASH_PROP),
+    importsOf: wanted => [
+      ...renderedImports(source, rendered),
+      ...reexports(source, wanted)
+    ]
+  }
+}
+
+const parsedFiles = new Map()
+
+const parse = file => {
+  if (!parsedFiles.has(file)) {
+    const read = MARKDOWN_EXTENSION.test(file) ? readMarkdown : readSection
+    parsedFiles.set(file, read(readFileSync(file, 'utf8')))
+  }
+  return parsedFiles.get(file)
+}
 
 const resolveImport = (specifier, importer) => {
-  if (MARKDOWN_EXTENSION.test(specifier)) {
-    return specifier.startsWith('.')
-      ? path.resolve(path.dirname(importer), specifier)
-      : path.join(SRC_DIR, specifier)
+  const isRelative = specifier.startsWith('.')
+  const isFollowed =
+    isRelative ||
+    MARKDOWN_EXTENSION.test(specifier) ||
+    specifier.startsWith(PAGE_COMPONENT)
+  if (!isFollowed) return
+  const target = isRelative
+    ? path.resolve(path.dirname(importer), specifier)
+    : path.join(SRC_DIR, specifier)
+  if (MARKDOWN_EXTENSION.test(target) || SCRIPT_EXTENSION.test(target)) {
+    return target
   }
-  if (specifier.startsWith(PAGE_COMPONENT)) {
-    return [`${specifier}.js`, `${specifier}/index.js`]
-      .map(candidate => path.join(SRC_DIR, candidate))
-      .find(existsSync)
-  }
+  return [`${target}.js`, path.join(target, 'index.js')].find(existsSync)
 }
 
-const isRendered = (clause, source) =>
-  clause.match(/\w+/g).some(name => new RegExp(`<${name}\\b`).test(source))
-
-const renderedImportsIn = source =>
-  [...source.matchAll(IMPORT)]
-    .filter(([, clause]) => isRendered(clause, source))
-    .map(([, , specifier]) => specifier)
-
-const filesOfPage = file => [
-  ...new Set(
-    renderedImportsIn(withoutCode(readFileSync(file, 'utf8')))
-      .map(specifier => resolveImport(specifier, file))
-      .filter(Boolean)
-      .reduce((files, imported) => files.concat(filesOfPage(imported)), [file])
-  )
-]
-
-const anchorsInSection = source => {
-  const markup = withoutComments(source)
-  return [
-    ...new Set([
-      ...capturesIn(markup, LITERAL_ID),
-      ...capturesIn(markup, REQUEST_CARD_ID).map(id => `${id}-title`)
-    ])
-  ]
-}
-
-const anchorsOfFile = file => {
-  const source = readFileSync(file, 'utf8')
-  return MARKDOWN_EXTENSION.test(file)
-    ? anchorsIn(source)
-    : anchorsInSection(source)
+const filesOfPage = page => {
+  const visited = new Set()
+  const files = new Set()
+  const walk = (file, wanted) => {
+    const visit = [file, ...wanted].join('\n')
+    if (visited.has(visit)) return
+    visited.add(visit)
+    files.add(file)
+    for (const { specifier, names } of parse(file).importsOf(wanted)) {
+      const imported = resolveImport(specifier, file)
+      if (imported) walk(imported, names)
+    }
+  }
+  walk(page, ['default'])
+  return [...files]
 }
 
 const contentFiles = new Map(
@@ -301,7 +391,10 @@ const contentAnchors = new Map()
 const anchorsOf = route => {
   if (!contentAnchors.has(route)) {
     const files = filesOfPage(contentFiles.get(route))
-    contentAnchors.set(route, files.flatMap(anchorsOfFile))
+    contentAnchors.set(
+      route,
+      files.flatMap(file => parse(file).anchors)
+    )
   }
   return contentAnchors.get(route)
 }
@@ -318,8 +411,11 @@ const samePageLinksOf = pages =>
   pages
     .filter(([route]) => !route.startsWith(FRAGMENTS_ROUTE))
     .flatMap(([route, page]) =>
-      collectLinks(filesOfPage(page), HASH_LINK, withoutCode).map(
-        ({ file, link }) => ({ file, link: `${route}${link}` })
+      filesOfPage(page).flatMap(file =>
+        parse(file).links.map(link => ({
+          file: path.relative(ROOT, file),
+          link: `${route}${link}`
+        }))
       )
     )
 
@@ -368,7 +464,7 @@ test('the anchors of a page are the ids its headings render', () => {
     '```'
   ].join('\n')
 
-  expect(anchorsIn(source)).toEqual([
+  expect(readMarkdown(source).anchors).toEqual([
     'phone-numbers',
     'give-each-user-a-key',
     'linked-code--more',
@@ -417,7 +513,7 @@ const writeFixture = files => {
 test('a section component renders only its own ids', () => {
   const source =
     "<a data-id='data' id='own' /><b id='own' />{/* <i id='comment' /> */}"
-  expect(anchorsInSection(source)).toEqual(['own'])
+  expect(readSection(source).anchors).toEqual(['own'])
 })
 
 test('same-page links and imports are read outside code', () => {
@@ -433,6 +529,7 @@ test('same-page links and imports are read outside code', () => {
       '',
       '## Café',
       '[a](#a "Title") <a href="#b">b</a> [`code`](#c)',
+      '',
       '[d]: #d',
       '`[inline](#inline)`',
       '',
@@ -495,6 +592,81 @@ test('same-page links and imports are read outside code', () => {
   expect(landsOnHeading('/fixture#unused')).toBe(false)
   expect(landsOnHeading('/fixture#a%2Fb')).toBe(true)
   contentFiles.delete('/fixture')
+  rmSync(dir, { recursive: true })
+})
+
+test('a fence closes only on a bare marker and an escaped backtick opens nothing', () => {
+  const { links } = readMarkdown(
+    [
+      '````md',
+      '```js',
+      '[sample](#sample)',
+      '````js',
+      '[inner](#inner)',
+      '````',
+      '',
+      '[after](#after)',
+      '',
+      '\\` text [escaped](#escaped) \\`',
+      '',
+      '\\\\`[code](#code)`',
+      '',
+      '`[span](#span)\\` [closed](#closed)'
+    ].join('\n')
+  )
+  expect(links).toEqual(['#after', '#escaped', '#closed'])
+})
+
+test('links in props and expressions are same-page links', () => {
+  const { links } = readMarkdown(
+    [
+      "<Card docsHref='#docs' />",
+      '',
+      "<Card docsHref={'#quoted'} />",
+      '',
+      "{open && <a href='#expression'>x</a>}",
+      '',
+      "{/* <a href='#comment'>x</a> */}"
+    ].join('\n')
+  )
+  expect(links).toEqual(['#docs', '#quoted', '#expression'])
+  expect(readSection("<Card docsHref='#section' />").links).toEqual([
+    '#section'
+  ])
+})
+
+test('a section brings the files it renders through relative imports', () => {
+  const { dir, fixture } = writeFixture({
+    'page.md': ["import { Hero } from './sections'", '', '<Hero />'],
+    'sections.js': [
+      "export { Banner as Hero } from './banner'",
+      "export { Unused } from './unused'"
+    ],
+    'banner.js': [
+      "import { Title, unusedHelper } from './title'",
+      "import { Skipped } from './unused'",
+      'export const Banner = () => <Title />'
+    ],
+    'title.js': [
+      "import { Banner } from './banner'",
+      "export const Title = () => <h2 id='title'><a href='#gone' /></h2>",
+      'export const Loop = () => <Banner />'
+    ],
+    'unused.js': ["export const Unused = () => <i id='unused' />"]
+  })
+  const page = fixture('page.md')
+
+  expect(filesOfPage(page)).toEqual(
+    ['page.md', 'sections.js', 'banner.js', 'title.js'].map(fixture)
+  )
+  expect(samePageLinksOf([['/page', page]]).map(({ link }) => link)).toEqual([
+    '/page#gone'
+  ])
+  contentFiles.set('/sections', page)
+  expect(landsOnHeading('/sections#title')).toBe(true)
+  expect(landsOnHeading('/sections#gone')).toBe(false)
+  expect(landsOnHeading('/sections#unused')).toBe(false)
+  contentFiles.delete('/sections')
   rmSync(dir, { recursive: true })
 })
 

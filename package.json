@@ -205,7 +205,6 @@
   "devDependencies": {
     "@commitlint/cli": "latest",
     "@commitlint/config-conventional": "latest",
-    "@mdx-js/mdx": "~2.3.0",
     "@storybook/addon-a11y": "latest",
     "@storybook/react-vite": "latest",
     "contrast": "latest",
