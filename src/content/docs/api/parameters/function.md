@@ -130,7 +130,7 @@ It returns the same normalized metadata as [meta](/docs/api/parameters/meta) for
   function: 'async ({ page }) => (await page.metadata()).title'
 }} />
 
-<H3>response</H3>
+<H3 id='response-argument'>response</H3>
 
 The [puppeteer#response](https://pptr.dev/api/puppeteer.httpresponse) as result of the implicit [page.goto](https://pptr.dev/api/puppeteer.page.goto). Only available when the function loads the page in a browser:
 
