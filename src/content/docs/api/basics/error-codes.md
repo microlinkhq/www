@@ -14,6 +14,7 @@ import {
 } from 'helpers/plan-timeouts'
 import { Type } from 'components/markdown/Type'
 
+import Badge from 'components/elements/Badge/Badge'
 import ProBadge from 'components/patterns/ProBadge/ProBadge'
 
 A request fails when its [status](/docs/api/basics/format#status) is <Type children="'fail'"/>.
@@ -159,6 +160,18 @@ Send the request with an [API key](/docs/api/basics/authentication) to [pro.micr
 You need an API key for using `data.<name>.evaluate` query parameter. The free one works: https://dashboard.microlink.io/signup
 
 **Solution**
+
+Send the request with an [API key](/docs/api/basics/authentication) to [pro.microlink.io](/docs/api/basics/endpoint). The [free one](https://dashboard.microlink.io/signup) works, with no card.
+
+## ETYPE
+
+**Message**
+
+You need an API key for using `data.<name>.type` query parameter. The free one works: https://dashboard.microlink.io/signup
+
+**Solution**
+
+Only a function as the `type` of a [data](/docs/api/parameters/data) rule needs a key. The named types, such as `number` or `date`, work without one.
 
 Send the request with an [API key](/docs/api/basics/authentication) to [pro.microlink.io](/docs/api/basics/endpoint). The [free one](https://dashboard.microlink.io/signup) works, with no card.
 
@@ -493,6 +506,16 @@ The request has `x-api-key` header present and it has been performed against [ap
 **Solution**
 
 In order to [authenticate](/docs/api/basics/authentication/) your requests, you need to perform them against [pro.microlink.io](https://pro.microlink.io). Check [endpoint](/docs/api/basics/endpoint) to know more.
+
+## EPROMPT
+
+**Message**
+
+You need a <Badge>PRO</Badge> plan for using `prompt` query parameter.
+
+**Solution**
+
+`prompt` writes and runs code against the page, so the free endpoint and a free API key both refuse it. Send the request with the [API key](/docs/api/basics/authentication) of a [paid plan](/pricing) to [pro.microlink.io](/docs/api/basics/endpoint). `prompt` next to [function](/docs/api/parameters/function) is a value for that function and is not affected.
 
 ## EPROXY
 

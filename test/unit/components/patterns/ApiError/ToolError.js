@@ -50,6 +50,7 @@ describe('ToolError', () => {
 
   test.each([
     ['EEVALUATE', 'Evaluate needs an API key', 'Evaluate runs only with'],
+    ['ETYPE', 'Type functions need an API key', 'Type functions run only with'],
     ['EDEDUPE', 'Dedupe needs an API key', 'Dedupe runs only with'],
     ['ESCRIPTS', 'Scripts need an API key', 'Scripts run only with'],
     ['EMODULES', 'Modules need an API key', 'Modules run only with'],

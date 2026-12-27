@@ -134,6 +134,13 @@ const KEY_REQUIRED_CODES = [
     title: 'Evaluate needs an API key'
   },
   {
+    code: 'ETYPE',
+    path: 'data.<name>.type',
+    troubleshootingRow:
+      '| `ETYPE` | A function as the `type` of a `data` rule used without an API key |',
+    title: 'Type functions need an API key'
+  },
+  {
     code: 'EDEDUPE',
     path: 'data.<name>.type.1.dedupe',
     troubleshootingRow:
@@ -183,5 +190,24 @@ KEY_REQUIRED_CODES.forEach(({ code, path, troubleshootingRow, title }) => {
     )
     expect(openApiCodes).toContain(code)
     expect(getErrorMeta(code)).toEqual({ title, showRetry: false })
+  })
+})
+
+test('EPROMPT asks for a paid plan, since a free key does not unlock prompt', () => {
+  const section = sectionOf(
+    'src/content/docs/api/basics/error-codes.md',
+    'EPROMPT'
+  )
+  expect(section).toContain('a free API key both refuse it')
+  expect(section).toContain('[paid plan](/pricing)')
+  expect(section).not.toContain('<ProBadge')
+  expect(section).not.toContain('The free one works')
+  expect(read('src/content/docs/guides/common/troubleshooting.md')).toContain(
+    '| `EPROMPT` | `prompt` used without a paid plan |'
+  )
+  expect(openApiCodes).toContain('EPROMPT')
+  expect(getErrorMeta('EPROMPT')).toEqual({
+    title: 'Prompt needs a paid plan',
+    showRetry: false
   })
 })
