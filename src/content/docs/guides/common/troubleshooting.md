@@ -56,10 +56,12 @@ These errors point directly to setup issues and apply to all workflows:
 | `EFILENAME` | `filename` used without an API key | Send an API key, the free one included |
 | `EFUNCTION` | `function` used without an API key | Send an API key, the free one included |
 | `EEVALUATE` | `evaluate` in a `data` rule used without an API key | Send an API key, the free one included |
+| `ETYPE` | A function as the `type` of a `data` rule used without an API key | Send an API key, the free one included |
 | `EDEDUPE` | `dedupe` in a `data` rule used without an API key | Send an API key, the free one included |
 | `ESCRIPTS` | `scripts` used without an API key | Send an API key, the free one included |
 | `EMODULES` | `modules` used without an API key | Send an API key, the free one included |
 | `ENETWORK` | `network` used without an API key | Send an API key, the free one included |
+| `EPROMPT` | `prompt` used without a paid plan | Send the API key of a [paid plan](/pricing) |
 | `ETTL` | `ttl` used without an API key | Send an API key, the free one included |
 | `ESTTL` | `staleTtl` used without an API key | Send an API key, the free one included |
 | `ERATE` | Rate limit reached | Wait for reset or upgrade |

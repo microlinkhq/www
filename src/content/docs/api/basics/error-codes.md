@@ -14,6 +14,7 @@ import {
 } from 'helpers/plan-timeouts'
 import { Type } from 'components/markdown/Type'
 
+import Badge from 'components/elements/Badge/Badge'
 import ProBadge from 'components/patterns/ProBadge/ProBadge'
 
 A request fails when its [status](/docs/api/basics/format#status) is <Type children="'fail'"/>.
@@ -510,7 +511,7 @@ In order to [authenticate](/docs/api/basics/authentication/) your requests, you 
 
 **Message**
 
-You need a pro plan for using `prompt` query parameter.
+You need a <Badge>PRO</Badge> plan for using `prompt` query parameter.
 
 **Solution**
 

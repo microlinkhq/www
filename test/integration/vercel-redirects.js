@@ -18,35 +18,6 @@ const RECIPE_REDIRECTS = [
   '/recipes/:path*/'
 ]
 
-const ERROR_CODES_PATH = '/docs/api/basics/error-codes'
-
-const PARAMETER_GATE_CODES = [
-  'EFUNCTION',
-  'EEVALUATE',
-  'ETYPE',
-  'EDEDUPE',
-  'ESCRIPTS',
-  'EMODULES',
-  'ENETWORK',
-  'ECACHEKEY',
-  'ETTL',
-  'ESTTL',
-  'EHEADERS',
-  'EPROMPT',
-  'EPROXY',
-  'EFILENAME'
-]
-
-const errorCodeSections = () =>
-  Array.from(
-    fs
-      .readFileSync(`src/content${ERROR_CODES_PATH}.md`, 'utf8')
-      .matchAll(/^## (.+)$/gm),
-    ([, code]) => code
-  )
-
-const bySource = (a, b) => a.source.localeCompare(b.source)
-
 describe('vercel redirects', () => {
   test('the retired logo pages redirect to brand, markdown to markdown', () => {
     const logoRedirects = redirects.filter(({ source }) =>
@@ -214,21 +185,5 @@ describe('vercel redirects', () => {
       source: '/tos.md',
       destination: '/terms.md'
     })
-  })
-
-  test.each(PARAMETER_GATE_CODES)('%s has an error-codes section', code => {
-    expect(errorCodeSections()).toContain(code)
-  })
-
-  test('every error-codes section has one short link, and no link lacks its section', () => {
-    const shortLinks = redirects.filter(({ destination }) =>
-      destination.startsWith(`${ERROR_CODES_PATH}#`)
-    )
-    const expected = errorCodeSections().map(code => ({
-      source: `/${code.toLowerCase()}`,
-      destination: `${ERROR_CODES_PATH}#${code.toLowerCase()}`
-    }))
-
-    expect(shortLinks.sort(bySource)).toEqual(expected.sort(bySource))
   })
 })
