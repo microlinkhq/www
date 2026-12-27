@@ -58,7 +58,9 @@ const isPlainObject = value =>
   typeof value === 'object' && value !== null && !Array.isArray(value)
 
 const dropsDuplicates = ({ type }) =>
-  Array.isArray(type) && type[0] === 'image' && type[1]?.dedupe === true
+  Array.isArray(type) &&
+  type[0] === 'image' &&
+  String(type[1]?.dedupe) === 'true'
 
 const hasKeyedRule = rules =>
   isPlainObject(rules) &&
