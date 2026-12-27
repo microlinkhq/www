@@ -4,6 +4,7 @@ import {
   mkdtempSync,
   readdirSync,
   readFileSync,
+  rmSync,
   writeFileSync
 } from 'fs'
 import { slug } from 'github-slugger'
@@ -388,7 +389,7 @@ const writeFixture = files => {
   for (const [name, lines] of Object.entries(files)) {
     writeFileSync(path.join(dir, name), lines.join('\n'))
   }
-  return name => path.join(dir, name)
+  return { dir, fixture: name => path.join(dir, name) }
 }
 
 test('a section component renders only its own ids', () => {
@@ -396,7 +397,7 @@ test('a section component renders only its own ids', () => {
 })
 
 test('same-page links and imports are read outside code', () => {
-  const fixture = writeFixture({
+  const { dir, fixture } = writeFixture({
     'page.md': [
       "import Real from './real.md'",
       '',
@@ -434,6 +435,7 @@ test('same-page links and imports are read outside code', () => {
   expect(landsOnHeading('/fixture.md#caf%C3%A9')).toBe(true)
   expect(landsOnHeading('/fixture.md#gone')).toBe(false)
   contentFiles.delete('/fixture')
+  rmSync(dir, { recursive: true })
 })
 
 test('no internal link points at a redirect instead of its destination', () => {
