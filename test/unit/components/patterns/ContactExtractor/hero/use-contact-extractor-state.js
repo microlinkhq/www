@@ -303,6 +303,12 @@ test('going back to an open page keeps its result and its link', async () => {
   expect(globalThis.__request).toHaveBeenCalledTimes(1)
 })
 
+test('following a link inside the empty page keeps what is typed', async () => {
+  await run(() => view.page.handleChange({ target: { value: 'example.co' } }))
+  await goTo('')
+  expect(view.page.inputUrl).toBe('example.co')
+})
+
 test('leaving the field with the open link clears its message', async () => {
   await run(() => view.handleCountries(['US']))
   await run(() => view.page.handleExample(PAGE))

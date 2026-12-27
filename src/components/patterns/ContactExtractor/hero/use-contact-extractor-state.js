@@ -68,6 +68,8 @@ export const useContactExtractorState = tool => {
   )
 
   useQueryLoad({
+    query,
+    setQuery,
     onOpen: useCallback(
       () =>
         open(
@@ -79,16 +81,13 @@ export const useContactExtractorState = tool => {
     ),
     onPopState: useCallback(
       params => {
-        const url = params.get('url') || ''
-        const nextInput = inputOf(params.get('input'))
-        const nextCountries = countriesFrom(params.get('country'))
-        setQuery(toInputQuery(nextInput, url, nextCountries), {
-          replace: true,
-          navigate: false
-        })
-        open(nextInput, url, nextCountries)
+        open(
+          inputOf(params.get('input')),
+          params.get('url') || '',
+          countriesFrom(params.get('country'))
+        )
       },
-      [open, countriesFrom, setQuery]
+      [open, countriesFrom]
     )
   })
 
