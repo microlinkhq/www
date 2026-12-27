@@ -56,6 +56,17 @@ vi.mock('components/patterns/FunctionExampleCard', () => ({
   FunctionExampleCard: () => null
 }))
 
+vi.mock(
+  'components/markdown/MultiCodeEditorInteractive',
+  async importOriginal => {
+    const { createElement } = await import('react')
+    return {
+      ...(await importOriginal()),
+      MultiCodeEditorInteractive: () => createElement('div')
+    }
+  }
+)
+
 vi.mock('components/elements/Meta/Meta', () => ({
   default: ({ structured }) => {
     globalThis.__structured = structured
@@ -65,10 +76,7 @@ vi.mock('components/elements/Meta/Meta', () => ({
 
 const PAGES_THAT_CANNOT_RENDER = ['/']
 
-const PAGES_WITH_CODE_IN_ANSWERS = [
-  ['/tools/sharing-debugger', sharingDebugger],
-  ['/user-agents', userAgents]
-]
+const PAGES_WITH_CODE_IN_ANSWERS = [['/user-agents', userAgents]]
 
 const PAGES = [
   ['/benchmarks/screenshot-api', benchmark],
@@ -79,6 +87,7 @@ const PAGES = [
   ['/pdf', pdfProduct],
   ['/screenshot', screenshotProduct],
   ['/tools/design-md', designMd],
+  ['/tools/sharing-debugger', sharingDebugger],
   ['/tools/sitemap', sitemap],
   ['/embed', embed],
   ['/integrations', integrations],
