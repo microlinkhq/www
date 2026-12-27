@@ -756,6 +756,27 @@ test('a section that passes an import on brings its file', () => {
   rmSync(dir, { recursive: true })
 })
 
+test('a namespace or a starred name is found through a section', () => {
+  const { dir, fixture } = writeFixture({
+    'page.md': [
+      "import * as Space from './space'",
+      "import { Starred } from './star'",
+      '',
+      '<Space.Item />',
+      '<Starred />'
+    ],
+    'space.js': ["export { Thing as Item } from './thing'"],
+    'star.js': ["export * from './starred'"],
+    'thing.js': ["export const Thing = () => <i id='thing' />"],
+    'starred.js': ["export const Starred = () => <i id='starred' />"]
+  })
+
+  expect(filesOfPage(fixture('page.md'))).toEqual(
+    ['page.md', 'space.js', 'thing.js', 'star.js', 'starred.js'].map(fixture)
+  )
+  rmSync(dir, { recursive: true })
+})
+
 test('a star export does not pass a default export on', () => {
   const { dir, fixture } = writeFixture({
     'page.md': ["import Hero from './barrel'", '', '<Hero />'],
