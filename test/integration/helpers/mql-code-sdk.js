@@ -231,7 +231,8 @@ describe('the JavaScript example sends the same request as the API example', () 
         comparesMeta:
           methodOf(options) === 'metadata' ||
           ('meta' in options &&
-            ['extract', 'function'].includes(methodOf(options)))
+            ['extract', 'function'].includes(methodOf(options))) ||
+          Object.keys(options.meta ?? {}).length > 0
       })
       if (names.length > 0) wrong.push(`${JSON.stringify(options)}: ${names}`)
     }
@@ -261,6 +262,78 @@ describe('the JavaScript example sends the same request as the API example', () 
   test('a list of network patterns', async () => {
     await expectSameRequest({ network: ['https://a.com/*', 'https://b.com/*'] })
   })
+
+  test.each([
+    [{ screenshot: true }, 'metadata'],
+    [{ pdf: true }, 'metadata'],
+    [{ screenshot: true, pdf: true }, 'metadata'],
+    [{ video: true }, 'metadata'],
+    [{ audio: true }, 'metadata'],
+    [{ iframe: true }, 'metadata'],
+    [{ iframe: true, palette: true }, 'metadata'],
+    [{ insights: true }, 'metadata'],
+    [{ screenshot: true, data: { phones: PHONES } }, 'metadata'],
+    [{ data: { phones: PHONES } }, 'extract'],
+    [{ data: { markdown: { attr: 'markdown' } } }, 'extract'],
+    [{ function: '() => 1' }, 'function']
+  ])('%j with a selection of meta uses %s', async (product, method) => {
+    for (const meta of [{ title: true }, { image: false }]) {
+      const options = { ...product, meta }
+      expect(methodOf(options)).toBe(method)
+      expect(await wrongRequestsOf([options])).toEqual([])
+    }
+  })
+
+  test.each([
+    [{ screenshot: true }, 'screenshot'],
+    [{ data: { phones: PHONES } }, 'phones'],
+    [{ data: { markdown: { attr: 'markdown' } } }, 'markdown']
+  ])('%j without a selection of meta uses %s', (product, method) => {
+    for (const meta of [undefined, true, false, {}]) {
+      expect(methodOf({ ...product, meta })).toBe(method)
+    }
+  })
+
+  const valueOfSnippet = async (options, data, name) => {
+    vi.stubGlobal('fetch', async () =>
+      Response.json({ status: 'success', data })
+    )
+    const AsyncFunction = (async () => {}).constructor
+    return new AsyncFunction(
+      'microlink',
+      `${sdkCall(URL_TO_REQUEST, options)}\nreturn ${name}`
+    )(createClient())
+  }
+
+  test('phones with meta and a filter returns the field of the filter', async () => {
+    const options = {
+      data: { phones: PHONES },
+      meta: { title: true },
+      filter: 'title'
+    }
+    expect(
+      await valueOfSnippet(options, { phones: [], title: 'Example' }, 'title')
+    ).toBe('Example')
+  })
+
+  test.each(['sale-price', '1st', 'default', 'await', 'microlink'])(
+    'a field named %s keeps every field in one variable',
+    async name => {
+      const fields = { [name]: 'a', title: 'b' }
+      for (const options of [
+        { data: { [name]: { selector: 'b' } }, meta: { title: true } },
+        { data: { [name]: { selector: 'b' } } },
+        {
+          data: { price: { selector: 'b' } },
+          filter: `${name}, title`
+        }
+      ]) {
+        expect(await valueOfSnippet(options, fields, 'data')).toMatchObject(
+          fields
+        )
+      }
+    }
+  )
 
   test.each([
     [{}, '{ price, title }'],

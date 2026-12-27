@@ -248,6 +248,22 @@ const getMetaFields = meta =>
     ? toFieldNames(Object.keys(meta).filter(key => meta[key]))
     : []
 
+const NAMES_WITHOUT_VARIABLE = new Set(
+  (
+    'arguments await break case catch class const continue createClient debugger ' +
+    'default delete do else enum eval export extends false finally for function if ' +
+    'implements import in instanceof interface let microlink new null package ' +
+    'private protected public return static super switch this throw true try ' +
+    'typeof var void while with yield'
+  ).split(' ')
+)
+
+const canNameVariable = name =>
+  IDENTIFIER.test(name) && !NAMES_WITHOUT_VARIABLE.has(name)
+
+const toFieldsBinding = names =>
+  names.every(canNameVariable) ? `{ ${names.join(', ')} }` : 'data'
+
 const getExtractFields = ({ data, embed, filter, meta }) => {
   const filterFields = getFilterFields(filter)
   if (filterFields.length > 0) return filterFields
@@ -282,6 +298,8 @@ const INSIGHT_BINDINGS = { technologies: 'technologies', lighthouse: 'report' }
 
 const INSIGHT_METHODS = Object.keys(INSIGHT_BINDINGS)
 
+const PRODUCTS_THAT_TAKE_META = ['data', 'function']
+
 const insightsByMethod = insights => {
   if (insights === true || isEmptyOptionObject(insights)) {
     return INSIGHT_METHODS.map(method => [method, true])
@@ -315,6 +333,7 @@ const translateToSdkCalls = ({ sdkMethod, ...options }) => {
     rest.headers = toForwardedHeaders(rest.headers)
   }
 
+  const selectsMeta = isOptionObject(meta) && !isEmptyOptionObject(meta)
   const withMeta = opts => (meta ? { meta, ...opts } : opts)
 
   const metadataCall = {
@@ -324,6 +343,10 @@ const translateToSdkCalls = ({ sdkMethod, ...options }) => {
   }
 
   if (sdkMethod === 'metadata' || !methodsSendSameOptions(rest)) {
+    return [metadataCall]
+  }
+
+  if (selectsMeta && !PRODUCTS_THAT_TAKE_META.includes(soleProductOf(rest))) {
     return [metadataCall]
   }
 
@@ -411,7 +434,7 @@ const translateToSdkCalls = ({ sdkMethod, ...options }) => {
   if (rest.data) {
     const { data, ...shared } = rest
     const content = contentMethodOf(data)
-    if (content && !takesAnyOf(content, shared)) {
+    if (content && !selectsMeta && !takesAnyOf(content, shared)) {
       const { attr, ...contentOptions } = data[content]
       return [
         {
@@ -422,7 +445,7 @@ const translateToSdkCalls = ({ sdkMethod, ...options }) => {
       ]
     }
     const collection = collectionMethodOf(data)
-    if (collection && !takesAnyOf(collection, shared)) {
+    if (collection && !selectsMeta && !takesAnyOf(collection, shared)) {
       const extras = collectionExtras(
         withCountryAsOption(data[collection]),
         COLLECTION_METHODS[collection]
@@ -439,7 +462,7 @@ const translateToSdkCalls = ({ sdkMethod, ...options }) => {
     return [
       {
         method: 'extract',
-        binding: `{ ${names.join(', ')} }`,
+        binding: toFieldsBinding(names),
         input: data,
         opts: withMeta(shared)
       }
