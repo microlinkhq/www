@@ -292,6 +292,7 @@ describe('scraping tool', () => {
 
   test('copies the metadata as JSON', async () => {
     await mount({ kinds: ['metadata'] })
+    expect(page.text()).toContain('titleContact us')
     expect(page.text()).not.toContain('Download CSV')
     await press('Copy JSON')
     expect(JSON.parse(globalThis.__toClipboard.mock.calls[0][0].copy)).toEqual({
