@@ -5,7 +5,7 @@ import { DOCS, read } from '../../utils/mql-examples'
 
 const createClient = createRequire(import.meta.url)('microlink.io')
 
-const SEARCH_CALL = /\.search\(|\bmicrolink(?:\.io)? search\b/
+const SEARCH_CALL = /\.search\s*\(|\bmicrolink(?:\.io)?(?:@\S+)? search\b/
 
 const DETACH = /\bdetach\b/
 
