@@ -56,9 +56,9 @@ The extracted data will be part of the `data` payload in the response:
 }
 ```
 
-Each rule name becomes a key under `data`, so it can't be a name every JavaScript object inherits, such as `constructor`, `toString` or `valueOf`. This applies to nested rules too. Rename the rule, for example `ctor` instead of `constructor`.
+Each rule name becomes a key under `data`, so it can't be `prototype` or a name every JavaScript object inherits, such as `constructor`, `toString` or `valueOf`. This applies to nested rules too. Rename the rule, for example `ctor` instead of `constructor`.
 
-A rule with such a name never returns a value. In dot notation, such as `data.constructor.selector=p`, the API ignores it. In a JSON `data` object, the request fails with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery):
+In dot notation, such as `data.constructor.selector=p`, the API ignores a rule with one of these names. The [SDK](/docs/sdk/getting-started/overview) sends your rules in dot notation, so a `data` object written in code behaves the same. In a JSON `data` query parameter, an inherited name fails the request. For `constructor`, the response is [EINVALQUERY](/docs/api/basics/error-codes#einvalquery):
 
 ```json
 {

@@ -11,7 +11,7 @@ Good extraction starts with good rule design. The goal is not to scrape everythi
 
 ## Start with a single field
 
-You name each rule, and that name is the response key. It [can't be a name every object inherits](/docs/api/parameters/data#response-structure), such as `constructor`.
+You name each rule, and that name is the response key. It [can't be `prototype` or a name every object inherits](/docs/api/parameters/data#response-structure), such as `constructor`.
 
 The simplest rule targets one element and extracts one value:
 

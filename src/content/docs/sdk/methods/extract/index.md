@@ -43,7 +43,7 @@ A rule is defined by a handful of primitives. Each one answers a single question
 
 A top-level rule needs at least a query (`selector`, `selectorAll`, or `evaluate`) or an `attr` alone to serialize the whole page. A [nested rule](#nested-rules) without a query reads the element its parent matched. Omitted primitives fall back to `attr: 'html'` and `type: 'auto'`.
 
-The key of a rule [can't be a name every object inherits](/docs/api/parameters/data#response-structure), such as `constructor`.
+The key of a rule [can't be `prototype` or a name every object inherits](/docs/api/parameters/data#response-structure), such as `constructor`.
 
 Rules compose in two ways: an object under `attr` builds [nested](#nested-rules) structures, and an array of rules defines [fallbacks](#fallback-rules) evaluated in order until one yields a value.
 
