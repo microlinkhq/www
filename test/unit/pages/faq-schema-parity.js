@@ -56,16 +56,9 @@ vi.mock('components/patterns/FunctionExampleCard', () => ({
   FunctionExampleCard: () => null
 }))
 
-vi.mock(
-  'components/markdown/MultiCodeEditorInteractive',
-  async importOriginal => {
-    const { createElement } = await import('react')
-    return {
-      ...(await importOriginal()),
-      MultiCodeEditorInteractive: () => createElement('div')
-    }
-  }
-)
+vi.mock('components/markdown/MultiCodeEditorInteractive', () => ({
+  MultiCodeEditorInteractive: () => <div />
+}))
 
 vi.mock('components/elements/Meta/Meta', () => ({
   default: ({ structured }) => {
