@@ -477,9 +477,11 @@ const lostAnchors = rawLinks =>
     ({ link }) => !landsOnHeading(link)
   )
 
+const deadRoutes = rawLinks =>
+  [...rawLinks, ...linksToPages([])].filter(({ link }) => !resolves(link))
+
 test('every internal link resolves to a page, static file or redirect', () => {
-  const broken = internalLinks.filter(({ link }) => !resolves(link))
-  expect(broken).toEqual([])
+  expect(deadRoutes(internalLinks)).toEqual([])
 })
 
 test(
@@ -748,6 +750,28 @@ test(
     rmSync(dir, { recursive: true })
   }
 )
+
+test('a dead route in a prop of the content is found next to the raw links', () => {
+  const { dir, fixture } = writeFixture({
+    'page.md': [
+      "<Card docsHref='/docs/unknown' />",
+      '',
+      "<Card href={'/docs/gone'} />",
+      '',
+      "<Card docsHref='/pricing' />"
+    ]
+  })
+  contentFiles.set('/dead-routes', fixture('page.md'))
+
+  expect(
+    deadRoutes([
+      { file: 'page.js', link: '/docs/raw' },
+      { file: 'page.js', link: '/pricing' }
+    ]).map(({ link }) => link)
+  ).toEqual(['/docs/raw', '/docs/unknown', '/docs/gone'])
+  contentFiles.delete('/dead-routes')
+  rmSync(dir, { recursive: true })
+})
 
 test('a section brings the files it renders through relative imports', () => {
   const { dir, fixture } = writeFixture({
