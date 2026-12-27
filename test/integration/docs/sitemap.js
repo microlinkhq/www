@@ -35,13 +35,30 @@ describe('the sitemap parameter page', () => {
     expect(Array.from(sections, ([, name]) => name)).toEqual(OPTIONS)
   })
 
-  test('shows every example in the six languages', () => {
+  test.each(LANGUAGES)('%s sends every option of each example', language => {
     expect(parameterExamples()).not.toHaveLength(0)
-    for (const { url, ...options } of parameterExamples()) {
-      expect(Object.keys(mqlCode(url, options))).toEqual(
-        expect.arrayContaining(LANGUAGES)
-      )
+    for (const { url, sitemap } of parameterExamples()) {
+      const snippet = decodeURIComponent(mqlCode(url, { sitemap })[language])
+      for (const [name, value] of Object.entries(sitemap)) {
+        for (const text of [name, ...[value].flat().map(String)]) {
+          expect(snippet).toContain(text)
+        }
+      }
     }
+  })
+
+  test('the requests written by hand send only options that exist', () => {
+    const byHand = codeFences(parameterPage).filter(code =>
+      code.includes('https://api.microlink.io')
+    )
+    const sent = byHand.flatMap(code =>
+      Array.from(code.matchAll(/sitemap\.(\w+)[="]/g), ([, name]) => name)
+    )
+    expect(byHand).toHaveLength(2)
+    expect(new Set(sent)).toEqual(
+      new Set(['include', 'exclude', 'limit', 'cursor'])
+    )
+    expect(OPTIONS).toEqual(expect.arrayContaining(sent))
   })
 
   test('the answer it shows is one the parameter can give', () => {
