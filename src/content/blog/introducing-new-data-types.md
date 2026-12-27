@@ -37,7 +37,7 @@ Set one as the type of a rule, and the API returns the value ready to use, or nu
 
 - **A value that does not fit returns null**, so you can check it before you use it.
 - A null also moves on to the next rule when a field has several.
-- Prices are read in US and European formats: 1.299 € is 1299 euros.
+- The price type reads US and European formats: 1.299 € is 1299 euros.
 - Phone numbers come back as a list without duplicates.
 - The new types work on every plan.
 
@@ -85,7 +85,7 @@ Point the phone type at a part of the page, or at all of it. It reads the visibl
   }}
 />
 
-The country option finds the numbers written without a plus sign. It takes one country code, or up to 5 in order of priority. Without it, you get only the numbers that already have one.
+The country option also finds local numbers, such as (617) 253-1000. It takes one country code, or up to 5 in order of priority. Without it, you get only the numbers that already have one.
 
 ## Check a value before you use it
 
