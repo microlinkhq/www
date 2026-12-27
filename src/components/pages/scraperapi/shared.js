@@ -381,7 +381,6 @@ export const FAQ_CAPTION =
 export const FAQ_ITEMS = [
   {
     question: 'Is Microlink a drop-in replacement for ScraperAPI?',
-    text: 'No, the request shape is different. ScraperAPI takes an api_key and a url plus flags such as render, premium and ultra_premium; Microlink takes a url plus the products you want back, such as a data block, a screenshot or a pdf. Most migrations are a single call site: the target URL stays the same, render becomes the default behaviour, premium becomes proxy, country_code becomes proxy.location, and output_format becomes a data rule.',
     answer: (
       <div>
         No, the request shape is different. ScraperAPI takes an{' '}
@@ -402,9 +401,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How do credits compare to requests?',
-    text: `A ScraperAPI credit is not a page. A flat fetch is 1 credit, an Amazon, Walmart or eBay page is 5, a Google or Bing page is 25, a LinkedIn page is 30, rendering is 10, an anti-bot bypass is 10, and an ultra premium proxy with rendering is 75. Microlink charges one request per API call whatever the call does, so the number on the plan is the number of pages. Compare by pages, not by the headline credit figure: for the pages the $49 plan buys at 1 to 30 credits each, the Microlink plan that covers them costs more. At 75 credits that plan buys ${ULTRA_PREMIUM_PAGES_LABEL} pages, and ${planOffer(
-      ULTRA_PREMIUM_PLAN
-    )} covers them.`,
     answer: (
       <div>
         A credit is not a page. On{' '}
@@ -427,7 +423,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can I pick the country a request comes from?',
-    text: `Yes. proxy.location takes any of ${PROXY_LOCATION_COUNTRIES} ISO country codes and works with any API key, the free one included, and proxy.url routes through a proxy server you supply instead. ScraperAPI limits Hobby and Startup to the US and EU regions, with individual country codes from the Business plan at $299 up.`,
     answer: (
       <div>
         Yes.{' '}
@@ -443,7 +438,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Do cached responses still cost a request?',
-    text: `No. A response served from cache inside its ttl window does not count against your usage: no browser boots, and the stored response returns from the edge in milliseconds. Set ttl anywhere from ${CACHE_TTL_RANGE} to decide how often a URL is fetched again. ScraperAPI caching applies only to requests carrying ultra_premium and serves values no older than 10 minutes.`,
     answer: (
       <div>
         No. A response served from cache inside its{' '}
@@ -463,7 +457,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What happens to a request that fails?',
-    text: 'Microlink retries internal browser errors with exponential backoff, twice by default, inside the same call. With detach, the request runs in the background and is tried up to 3 times. A page that keeps failing comes back as an error for your code to handle. ScraperAPI bills successful responses, 200 and 404 included, plus any request the client cancels before 70 seconds, and its Async API keeps retrying a job in the background for up to 24 hours.',
     answer: (
       <div>
         Microlink retries internal browser errors with exponential backoff,{' '}

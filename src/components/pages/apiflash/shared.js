@@ -134,7 +134,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How fast is Microlink against ApiFlash in the benchmark?',
-    text: `${SPEED_ANSWER} The best screenshot APIs post ranks all six on speed and price per 1,000.`,
     answer: (
       <div>
         {SPEED_ANSWER} The{' '}
@@ -155,7 +154,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can I migrate from ApiFlash urltoimage to Microlink quickly?',
-    text: 'Usually, yes. ApiFlash uses a urltoimage endpoint with parameters like url, full_page, format, wait_for, headers, and cookies. Microlink supports the same capture concepts, even though some parameter names differ. In practice, most migrations are endpoint-and-parameter mapping\u00a0work.',
     answer: (
       <>
         <div>

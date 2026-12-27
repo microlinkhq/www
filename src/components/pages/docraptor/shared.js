@@ -260,7 +260,6 @@ export const FAQ_CAPTION =
 export const FAQ_ITEMS = [
   {
     question: 'Does DocRaptor run JavaScript?',
-    text: 'Only when you turn it on. DocRaptor renders with Prince, a print engine where JavaScript is opt-in. Microlink loads the page in Chromium with JavaScript on by default, and can click, inject CSS or JS and wait for a selector before it prints.',
     answer: (
       <>
         <div>
@@ -279,15 +278,6 @@ export const FAQ_ITEMS = [
     question: `What do ${formatNumber(
       COMPETITOR_VOLUME
     )} PDFs a month cost on each?`,
-    text: `DocRaptor ${COMPETITOR_PLAN} is ${COMPETITOR_PRICE_LABEL} a month for ${formatNumber(
-      COMPETITOR_VOLUME
-    )} documents, $${COMPETITOR_PER_THOUSAND} per 1,000. Microlink ${
-      VOLUME_OFFER.name
-    } is $${VOLUME_OFFER.price} a month for ${
-      VOLUME_OFFER.volumeLabel
-    } requests, $${
-      VOLUME_OFFER.perThousand
-    } per 1,000 if you use them all. Both count one unit per document, so the gap holds whatever the PDFs weigh.`,
     answer: (
       <>
         <div>
@@ -307,27 +297,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What about lower volumes?',
-    text: `DocRaptor ${ENTRY_PLAN} is ${formatPrice(
-      ENTRY_PRICE
-    )} a month for ${formatNumber(
-      ENTRY_VOLUME
-    )} documents ($${ENTRY_PER_THOUSAND} per 1,000, ${formatPrice(
-      ENTRY_OVERAGE
-    )} each after that), and ${MID_PLAN} is ${formatPrice(
-      MID_PRICE
-    )} for ${formatNumber(
-      MID_VOLUME
-    )} ($${MID_PER_THOUSAND} per 1,000, ${formatPrice(
-      MID_OVERAGE
-    )} each after that). Microlink ${ENTRY_PDF_OFFER.name} is $${
-      ENTRY_PDF_OFFER.price
-    } a month for ${ENTRY_PDF_OFFER.volumeLabel} requests and ${
-      MID_OFFER.name
-    } is $${MID_OFFER.price} for ${
-      MID_OFFER.volumeLabel
-    }, ${MID_SAVING} less than ${MID_PLAN}. Up to ${ENTRY_VOLUME} documents a month, DocRaptor ${ENTRY_PLAN} costs ${ENTRY_EXTRA_COST} less than ${
-      ENTRY_PDF_OFFER.name
-    }. Microlink’s free plan gives ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card.`,
     answer: (
       <>
         <div>
@@ -354,7 +323,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Is Microlink a fit for print documents like books or contracts?',
-    text: 'Often not. DocRaptor supports CSS paged media through Prince: running headers and footers, page numbers and tables of contents. Microlink exposes paper size, margins, scale, orientation, page ranges, print or screen CSS and header and footer templates with page numbers. Microlink fits when the source is a live web page.',
     answer: (
       <>
         <div>
@@ -371,7 +339,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can I send raw HTML to Microlink like I do with DocRaptor?',
-    text: 'No. Microlink renders a URL it can reach, so HTML your app generates has to be served at a URL first. If every document starts as an HTML string, DocRaptor fits that flow better.',
     answer: (
       <>
         <div>
@@ -388,7 +355,6 @@ export const FAQ_ITEMS = [
   LONG_DOCUMENT_FAQ,
   {
     question: 'How do I try Microlink without paying?',
-    text: `Microlink gives you ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card, ${FREE_PLAN_SCOPE}. DocRaptor gives ${COMPETITOR_FREE_DOCUMENTS} documents a month, plus unlimited watermarked test documents with its public test key.`,
     answer: (
       <>
         <div>
@@ -404,7 +370,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How much work is it to move from DocRaptor?',
-    text: 'For URL sources, send the same URL to Microlink with pdf=true and set paper size and margins with pdf.format and pdf.margin. Layout that lives in CSS paged media rules, such as running headers or a table of contents, will not carry over, so check those documents first.',
     answer: (
       <>
         <div>

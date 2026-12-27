@@ -4,6 +4,7 @@ import Layout from 'components/patterns/Layout'
 import Meta from 'components/elements/Meta/Meta'
 import { Hero } from 'components/pages/sitemap/hero'
 import Faq from 'components/patterns/Faq/Faq'
+import faqStructured from 'components/patterns/Faq/faq-structured'
 import { Link } from 'components/elements/Link'
 import { editorTemplateHref } from 'helpers/editor-template-href'
 import { FunctionExampleCard } from 'components/patterns/FunctionExampleCard'
@@ -11,13 +12,12 @@ import { sitemapCardCode } from 'helpers/get-sitemap-urls'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { OFFER_CURRENCY } from 'helpers/schema-org'
 
-const RobotsTxt = () => <Link href='/robots.txt'>robots.txt</Link>
-const SitemapXml = () => <Link href='/sitemap.xml'>sitemap.xml</Link>
+const ROBOTS_TXT = <Link href='/robots.txt'>robots.txt</Link>
+const SITEMAP_XML = <Link href='/sitemap.xml'>sitemap.xml</Link>
 
 const TOP_FAQ_ITEMS = [
   {
     question: 'Why list sitemap URLs?',
-    text: 'A sitemap is the site’s own map of pages it wants found, including orphan pages no internal link points to. Listing those URLs is faster than crawling, and it is the same starting point search engines use when they spend crawl budget.',
     answer: (
       <>
         <div>
@@ -35,7 +35,6 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'What can I use this sitemap tool for?',
-    text: 'Audit SEO coverage, export a content inventory, compare published URLs against a crawl, snapshot a site before a migration, research a competitor, seed a crawl, or feed an AI agent or data pipeline.',
     answer: (
       <div>
         Paste a site URL to get every page the site declared in its sitemap,
@@ -81,36 +80,34 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'How do I list every URL from a website?',
-    text: 'Paste a site URL and submit. The helper reads the origin, fetches /robots.txt, collects every sitemap, and walks nested indexes. Copy the list or download it as a text file. URLs the site never declared will not appear.',
     answer: (
       <>
         <div>
           Paste a site URL and submit. The helper reads the origin from that
-          URL, fetches <RobotsTxt />, collects every <b>sitemap</b>, and walks
+          URL, fetches {ROBOTS_TXT}, collects every <b>sitemap</b>, and walks
           nested indexes. Copy the list, or download it as a text file, when you
           need it in a spreadsheet or script.
         </div>
         <div>
           URLs the site never declared will not appear. We don’t guess{' '}
-          <SitemapXml /> if robots.txt has no <b>sitemap</b>, and we don’t
-          filter PDFs or images out of the list. If they’re in the sitemap, they
-          show up.
+          {SITEMAP_XML} if robots.txt has no <b>sitemap</b>, and we don’t filter
+          PDFs or images out of the list. If they’re in the sitemap, they show
+          up.
         </div>
       </>
     )
   },
   {
     question: 'How does it find the sitemap?',
-    text: 'It reads the origin from the URL you pasted, fetches /robots.txt, and collects every sitemap. Nested indexes are expanded. We do not try /sitemap.xml or other common paths. If robots.txt has no sitemap, the list is empty.',
     answer: (
       <>
         <div>
           The helper reads the origin from the URL you pasted, fetches{' '}
-          <RobotsTxt />, and collects every <b>sitemap</b>. Nested indexes are
+          {ROBOTS_TXT}, and collects every <b>sitemap</b>. Nested indexes are
           expanded from there.
         </div>
         <div>
-          We don’t try <SitemapXml />, sitemap_index.xml, or other common paths.
+          We don’t try {SITEMAP_XML}, sitemap_index.xml, or other common paths.
           If there is no sitemap, the list is empty.
         </div>
       </>
@@ -118,7 +115,6 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'How does it work?',
-    text: 'The URL list is the return value of a Microlink Function. The helper reads the origin from the site URL, fetches /robots.txt, require()s robots-parser to collect sitemap URLs, then require()s xml-urls to walk nested indexes and return every page URL.',
     answer: (
       <>
         <div>
@@ -142,7 +138,7 @@ const TOP_FAQ_ITEMS = [
           code={sitemapCardCode('https://microlink.io')}
         />
         <div>
-          The code is discovering the <RobotsTxt /> file of the target URL,
+          The code is discovering the {ROBOTS_TXT} file of the target URL,
           detecting the sitemap and collecting all the URLs.
         </div>
       </>
@@ -150,7 +146,6 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'What’s the difference between this and crawling a site?',
-    text: 'This tool reads the URLs the site already declared in its sitemap. A crawler walks links from a homepage and can find pages the sitemap never listed. It will also miss orphan pages that no link points to.',
     answer: (
       <>
         <div>
@@ -159,7 +154,7 @@ const TOP_FAQ_ITEMS = [
           never listed. It will miss <b>orphan pages</b> that no link points to.
         </div>
         <div>
-          Use this when the site publishes a <b>sitemap</b> in <RobotsTxt />.
+          Use this when the site publishes a <b>sitemap</b> in {ROBOTS_TXT}.
           Pages not in the sitemap will not appear. If you need the rendered
           page, that’s{' '}
           <Link href='/screenshot' logoIcon>
@@ -180,7 +175,6 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'Does it follow nested sitemap indexes?',
-    text: 'Yes. Large sites usually publish a sitemap index (a sitemap of sitemaps) that points at many child files. xml-urls walks those indexes and returns the page URLs. If robots.txt has no sitemap, the list is empty.',
     answer: (
       <>
         <div>
@@ -189,21 +183,20 @@ const TOP_FAQ_ITEMS = [
           <b>xml-urls</b> walks those indexes and returns the page URLs.
         </div>
         <div>
-          Discovery still starts at <RobotsTxt />. If there is no <b>sitemap</b>
-          , the list is empty. We don’t guess <SitemapXml />.
+          Discovery still starts at {ROBOTS_TXT}. If there is no <b>sitemap</b>,
+          the list is empty. We don’t guess {SITEMAP_XML}.
         </div>
       </>
     )
   },
   {
     question: 'What does the list include?',
-    text: 'The loc URLs from the XML sitemaps robots.txt pointed at. lastmod, changefreq, and priority are not in the list. HTML sitemaps are not read. PDFs or images show up if they are listed as loc.',
     answer: (
       <>
         <div>
-          The <b>loc</b> URLs from the XML sitemaps <RobotsTxt /> pointed at,
-          the same locations search engines read. <b>lastmod</b>,{' '}
-          <b>changefreq</b>, and <b>priority</b> are not in the list.
+          The <b>loc</b> URLs from the XML sitemaps {ROBOTS_TXT} pointed at, the
+          same locations search engines read. <b>lastmod</b>, <b>changefreq</b>,
+          and <b>priority</b> are not in the list.
         </div>
         <div>
           HTML sitemaps (the human-readable page in a footer) are not read. PDFs
@@ -215,11 +208,10 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'Why not parse the sitemap myself?',
-    text: 'You would still fetch robots.txt, follow nested indexes, and host a parser. This page is that script, already running as a Microlink Function: require() the packages, send the function, get the URL list back.',
     answer: (
       <>
         <div>
-          You’d still fetch <RobotsTxt />, follow nested indexes, and host a
+          You’d still fetch {ROBOTS_TXT}, follow nested indexes, and host a
           parser. This page is that script, already running as a{' '}
           <Link href='/function' logoIcon>
             Microlink Function
@@ -237,7 +229,6 @@ const TOP_FAQ_ITEMS = [
   },
   {
     question: 'Is this sitemap tool free?',
-    text: `Yes, with a free Microlink account and no credit card. Microlink Functions need an API key, so this page runs the helper on your account's free plan: ${FREE_PLAN_REQUESTS_PER_DAY} requests per day. Building a crawler or an AI agent? Call the same Microlink Function from your code with a developer API key.`,
     answer: (
       <>
         <div>
@@ -306,18 +297,9 @@ export const Head = () => (
         }
       },
       {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
+        ...faqStructured(TOP_FAQ_ITEMS),
         '@id': 'https://microlink.io/tools/sitemap#faq',
-        url: 'https://microlink.io/tools/sitemap',
-        mainEntity: TOP_FAQ_ITEMS.map(({ question, text }) => ({
-          '@type': 'Question',
-          name: question,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text
-          }
-        }))
+        url: 'https://microlink.io/tools/sitemap'
       }
     ]}
   />

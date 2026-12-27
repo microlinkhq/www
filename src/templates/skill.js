@@ -41,7 +41,6 @@ export const Head = ({ pageContext }) => {
   const websiteUrl = frontmatter.website
   const githubUrl = frontmatter.githubUrl
   const baseDescription = getBaseDescription(frontmatter.description)
-  const triggerPhrases = getTriggerPhrases(frontmatter.description)
   const description = getSkillPageDescription({
     summary: frontmatter.metaDescription,
     baseDescription,
@@ -116,33 +115,6 @@ export const Head = ({ pageContext }) => {
           codeRepository: githubUrl || skillSourceUrl,
           programmingLanguage: 'Markdown',
           sameAs: sourceUrls
-        },
-        {
-          '@context': 'https://schema.org',
-          '@type': 'FAQPage',
-          '@id': `${pageUrl}#faq`,
-          mainEntity: [
-            {
-              '@type': 'Question',
-              name: `When should I use the ${title} skill?`,
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: triggerPhrases.length
-                  ? `Use this skill when you need ${triggerPhrases
-                    .slice(0, 3)
-                    .join(', ')}.`
-                  : `Use this skill for ${baseDescription || title}.`
-              }
-            },
-            {
-              '@type': 'Question',
-              name: `How do I install the ${title} skill?`,
-              acceptedAnswer: {
-                '@type': 'Answer',
-                text: `Run ${installCommand} in your terminal.`
-              }
-            }
-          ]
         }
       ]}
     />

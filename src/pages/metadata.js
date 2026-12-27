@@ -16,7 +16,7 @@ import { Playground } from 'components/pages/metadata/playground'
 import { ProductPricing } from 'components/patterns/ProductStory/pricing'
 import {
   ProductInformation,
-  TOP_FAQ_ITEMS
+  FAQ_ITEMS
 } from 'components/pages/metadata/product-information'
 import { UseCases } from 'components/pages/metadata/use-cases'
 import Subhead from 'components/elements/Subhead'
@@ -32,6 +32,7 @@ import {
 } from 'helpers/pro-plans'
 import { SAVED_METADATA } from 'helpers/saved-metadata'
 import { OFFER_CURRENCY, ORGANIZATION, WEBSITE } from 'helpers/schema-org'
+import faqStructured from 'components/patterns/Faq/faq-structured'
 
 const FEATURES = [
   {
@@ -166,17 +167,9 @@ export const Head = () => (
           ]
         },
         {
-          '@type': 'FAQPage',
+          ...faqStructured(FAQ_ITEMS),
           '@id': 'https://microlink.io/metadata#faq',
-          url: 'https://microlink.io/metadata',
-          mainEntity: TOP_FAQ_ITEMS.map(({ question, text }) => ({
-            '@type': 'Question',
-            name: question,
-            acceptedAnswer: {
-              '@type': 'Answer',
-              text
-            }
-          }))
+          url: 'https://microlink.io/metadata'
         }
       ]
     }}

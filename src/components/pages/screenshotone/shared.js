@@ -131,7 +131,6 @@ const SPEED_ANSWER = `Both services produce high-quality screenshots using Chrom
 export const FAQ_ITEMS = [
   {
     question: 'Is there a free ScreenshotOne alternative?',
-    text: `Yes. Microlink’s free tier includes ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card, with proxy, headers and ttl, served from the same ${CDN_EDGES} edge network as paid plans. ScreenshotOne’s free tier is ${COMPETITOR_FREE_VOLUME} screenshots per\u00a0month.`,
     answer: (
       <>
         <div>
@@ -150,7 +149,6 @@ export const FAQ_ITEMS = [
   {
     question:
       'How does Microlink compare to ScreenshotOne for screenshot speed and quality?',
-    text: `${SPEED_ANSWER} Our screenshot API comparison puts both next to four other providers.`,
     answer: (
       <div>
         {SPEED_ANSWER} Our{' '}
@@ -161,7 +159,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can I migrate from ScreenshotOne to Microlink easily?',
-    text: 'Yes. Microlink’s screenshot API accepts similar parameters (URL, viewport, format, full-page, selectors). Most migrations involve updating the API endpoint and key. The screenshot docs include examples for every parameter. Ask your favorite LLM client to migrate your code, or contact hello@microlink.io if you need help\u00a0migrating.',
     answer: (
       <>
         <div>
@@ -207,7 +204,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How does Microlink handle sites with cookie banners or ads?',
-    text: 'Both Microlink and ScreenshotOne support ad blocking and cookie banner removal. In Microlink you enable them with the adblock parameter and custom CSS/JS injection to dismiss consent dialogs before the screenshot is\u00a0taken.',
     answer: (
       <div>
         Both Microlink and ScreenshotOne support ad blocking and cookie banner

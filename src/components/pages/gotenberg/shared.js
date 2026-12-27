@@ -230,7 +230,6 @@ export const FAQ_CAPTION =
 export const FAQ_ITEMS = [
   {
     question: 'Is Gotenberg free?',
-    text: 'The software is. Gotenberg is MIT licensed and ships as a Docker image with no hosted offering, so the cost is the servers that run it and the time spent operating them. Microlink is a hosted API: one request per PDF, with a free plan to start.',
     answer: (
       <>
         <div>
@@ -247,7 +246,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How many PDFs can one Gotenberg container convert at once?',
-    text: `${CHROMIUM_CONCURRENT_CONVERSIONS} Chromium conversions at a time, while LibreOffice converts one file at a time. Chromium restarts every ${CHROMIUM_RESTART_AFTER} conversions by default, and the API times out after ${COMPETITOR_TIMEOUT_SECONDS} seconds by default. More traffic means more containers to run and pay for. Microlink publishes no conversions-per-minute figure. Its paid plans run ${PAID_CONCURRENCY}. ${PDF_TIME_BUDGET}`,
     answer: (
       <>
         <div>
@@ -267,7 +265,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Is it safe to render user URLs with Gotenberg?',
-    text: `Only once you lock it down. Gotenberg reaches private IPs by default, because ${DENY_PRIVATE_IPS_FLAG} is false unless you set it, so an instance that renders URLs your users send can be pointed at your internal network. Microlink never renders a private network address.`,
     answer: (
       <>
         <div>
@@ -283,7 +280,6 @@ export const FAQ_ITEMS = [
   {
     question:
       'Can Microlink convert office files like Gotenberg’s LibreOffice module?',
-    text: `Yes, from a URL. Pass the URL of a .docx, .xlsx or .pptx file with pdf=true and Microlink returns a PDF. ${OFFICE_FIDELITY} Gotenberg runs LibreOffice next to your own systems, which suits documents that are not public.`,
     answer: (
       <>
         <div>
@@ -300,7 +296,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can I send raw HTML or Markdown to Microlink?',
-    text: 'No. Microlink renders a URL it can reach, so HTML your app generates has to be served at a URL first. If your PDFs start as HTML strings or Markdown files, Gotenberg fits that flow better.',
     answer: (
       <>
         <div>
@@ -316,7 +311,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Does Microlink merge, split, encrypt or sign PDFs?',
-    text: 'No. Microlink has no merge, watermark, encryption or PDF/A options. Gotenberg covers all of them, plus split, PDF/UA and signing. If your pipeline post-processes every PDF, that is a real reason to stay.',
     answer: (
       <>
         <div>
@@ -333,7 +327,6 @@ export const FAQ_ITEMS = [
   LONG_DOCUMENT_FAQ,
   {
     question: 'How do I try Microlink without paying?',
-    text: `Microlink gives you ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card, ${FREE_PLAN_SCOPE}. Point it at the URL you convert with Gotenberg today and compare the PDF.`,
     answer: (
       <>
         <div>

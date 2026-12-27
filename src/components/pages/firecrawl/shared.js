@@ -162,7 +162,6 @@ export const FAQ_CAPTION =
 export const FAQ_ITEMS = [
   {
     question: 'Is there a Firecrawl alternative with flat per-request pricing?',
-    text: `Yes, Microlink charges one flat price per request, whatever the request does. Firecrawl bills in credits that multiply: a basic scrape is 1 credit, JSON, question, and highlights formats add ${LLM_FORMAT_SURCHARGE} per page, PDFs add 1 per PDF page, search costs 2 per 10 results, and browser interaction costs 2 to 7 per minute. Its CSS rules, emails, and phone numbers add nothing. On Microlink, routing through the built-in proxy, extracting metadata, or returning markdown never changes what a request costs. Cache hits are free on\u00a0top.`,
     answer: (
       <>
         <div>
@@ -184,7 +183,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Does Firecrawl’s enhanced proxy cost extra?',
-    text: `No. Firecrawl’s docs bill an enhanced proxy request at the same 1 credit as a basic one, and an auto escalation from basic to enhanced is not charged twice. Credits still multiply with the output you ask for. ${CREDIT_MATH} Every Microlink API key, free included, has the built-in proxy routing and antibot detection at the flat request price, and no output format changes what a request\u00a0costs.`,
     answer: (
       <>
         <div>
@@ -204,7 +202,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Does Microlink return LLM-ready markdown like Firecrawl?',
-    text: 'Yes. One GET request returns any URL as clean markdown. Because adblock ships enabled by default, ads, trackers, and cookie banners are stripped before conversion, so the markdown arrives free of consent noise. The token math matters for LLM workloads: markup, scripts and styles are dropped, so the same page costs about 80% fewer tokens than raw\u00a0HTML.',
     answer: (
       <>
         <div>
@@ -231,7 +228,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Which Firecrawl scrape formats can I move to Microlink?',
-    text: 'Emails, phone numbers, links, images, HTML, and Markdown each become one data rule, and all of them fit in one request. CSS rules from the parse format become data rules too, and those can also return a price with its currency or check a value against a list, a range, or a pattern. The network format becomes the network parameter, which returns every response header and needs an API key. The json format with a prompt has no equivalent: you write the selectors\u00a0yourself.',
     answer: (
       <>
         <div>
@@ -253,7 +249,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What about crawling, search, and monitoring?',
-    text: 'Crawling and monitoring are Firecrawl’s territory: Microlink converts one URL per call and does not watch pages for changes. You bring the URL list and own the\u00a0diffing. Search is covered: Microlink Search returns normalized JSON for AI agents across 10 surfaces, where every result exposes a lazy .markdown() helper to expand top matches into LLM-ready\u00a0content.',
     answer: (
       <>
         <div>
@@ -276,7 +271,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How do I migrate from Firecrawl’s scrape endpoint to Microlink?',
-    text: 'Swap the authenticated POST for a plain GET. Firecrawl’s formats: [markdown] becomes data.markdown.attr=markdown (add embed=markdown to receive raw markdown instead of JSON), and the metadata Firecrawl returns alongside the content is included in Microlink’s standard response by default. Screenshots, headers, and browser automation map to query parameters\u00a0too.',
     answer: (
       <>
         <div>

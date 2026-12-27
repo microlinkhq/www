@@ -24,7 +24,6 @@ export { ComparisonTable, ProductComparison } from './comparison'
 export { ProductStrengths, ProductTrademarks } from './strengths'
 export {
   alternativeStructured,
-  faqPageStructured,
   productStructured,
   toFaqQuestions
 } from './structured'

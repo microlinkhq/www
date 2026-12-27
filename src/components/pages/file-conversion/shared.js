@@ -94,7 +94,6 @@ export const FAQ_CAPTION =
 export const FAQ_ITEMS = [
   {
     question: 'Which file formats can I convert?',
-    text: 'Documents, presentations, spreadsheets and rich text formats are all supported, alongside regular web pages. The formats page lists every format the converter currently accepts and what it converts to.',
     answer: (
       <>
         <div>
@@ -110,7 +109,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What output formats can I ask for?',
-    text: 'HTML, Markdown or plain text. Choose HTML when you need the full markup, Markdown when structure matters for a model or a docs pipeline, and plain text when you want the smallest possible payload.',
     answer: (
       <>
         <div>

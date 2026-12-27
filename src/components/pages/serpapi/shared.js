@@ -435,7 +435,6 @@ export const FAQ_CAPTION =
 export const FAQ_ITEMS = [
   {
     question: 'Is Microlink a drop-in replacement for SerpApi?',
-    text: 'No. SerpApi is an HTTP endpoint that takes an engine parameter and a query, and returns a payload shaped per engine. Microlink Search is a method of the JavaScript SDK that takes a query plus a type, and always resolves to page.results. A migration is usually one module: the engine name becomes type, the per-engine unwrapping goes away, and the field names change once. The lookup table above maps every Google engine and parameter.',
     answer: (
       <div>
         No. SerpApi is an HTTP endpoint that takes an engine parameter and a
@@ -453,23 +452,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Is Microlink Search cheaper than SerpApi?',
-    text: `At most volumes, yes, comparing the smallest plan on each side that covers the month. For ${formatNumber(
-      STARTER_SEARCHES
-    )} searches, SerpApi Starter is $25 and Microlink ${planOffer(
-      STARTER_SEARCHES
-    )}. For ${formatNumber(
-      PRODUCTION_SEARCHES
-    )}, Production is $150 and Microlink ${planOffer(
-      PRODUCTION_SEARCHES
-    )}. For ${formatNumber(
-      SEARCHER_SEARCHES
-    )}, Searcher is $725 and Microlink ${planOffer(
-      SEARCHER_SEARCHES
-    )}. Between 25,001 and ${formatNumber(
-      BIG_DATA_SEARCHES
-    )} SerpApi is cheaper: Big Data is $275 and Microlink ${planOffer(
-      BIG_DATA_SEARCHES
-    )}. Microlink self-serve stops at ${TOP_VOLUME} requests a month. SerpApi keeps going, at $3.75 per 1,000 for a million searches. The units are not identical: a Microlink request also pays for screenshots, PDFs and page expansions, while SerpApi does not charge for errored searches or one-hour cache hits.`,
     answer: (
       <div>
         At most volumes, yes, comparing the smallest{' '}
@@ -497,7 +479,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Which Google surfaces are supported?',
-    text: 'Ten: web search, news, images, videos, places, maps, shopping, scholar, patents and autocomplete. Omit type and you get web search. Each surface keeps its own result shape, so shopping returns parsed prices and scholar returns citation counts, but the call and the pagination are identical.',
     answer: (
       <div>
         Ten: web search, news, images, videos, places, maps, shopping, scholar,
@@ -512,7 +493,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How does a search count against the quota?',
-    text: 'One search is one request, whether it returns ten results or none. Expanding a result with .markdown() or .html() fetches that linked page and counts as one more request, which is why expansion is explicit rather than automatic. The quota is monthly and shared with every other Microlink product.',
     answer: (
       <div>
         One search is one request, whether it returns ten results or none.
@@ -526,7 +506,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Are there hourly rate limits to plan around?',
-    text: `No. Microlink has no hourly limit: paid plans run ${PAID_CONCURRENCY}, and the quota resets monthly. This applies to legitimate use: traffic that is fraudulent, illegal or aimed at third parties is restricted. Every response carries x-rate-limit-limit, x-rate-limit-remaining and x-rate-limit-reset, and requests return HTTP 429 once the quota is spent. SerpApi instead sets an hourly throughput limit on each plan, 20% of the monthly volume below a million searches.`,
     answer: (
       <div>
         No. Microlink has no hourly limit: paid plans run {PAID_CONCURRENCY},
@@ -543,7 +522,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Is there a free tier for Search?',
-    text: `Yes. Sign up for a free API key and you get ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests a day with proxy, headers, ttl and Search included, no credit card. The same allowance covers screenshot, PDF, metadata, markdown and insights, and paid plans add volume.`,
     answer: (
       <div>
         Yes. Sign up for a free API key and you get {FREE_PLAN_REQUESTS_PER_DAY}
@@ -558,7 +536,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can I query Amazon, Bing or YouTube?',
-    text: 'Not through Search. Microlink Search covers Google surfaces only. Anything else is a URL problem rather than a search problem, so the browser products handle it: point a request at the page and extract fields with CSS selectors, or read it as Markdown. If you need a parsed Amazon or Bing search API, SerpApi publishes one and Microlink does not.',
     answer: (
       <div>
         Not through Search. Microlink Search covers Google surfaces only.
@@ -572,7 +549,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can I read the pages behind the results, not just the snippets?',
-    text: 'Yes, and that is the difference that matters for grounding an answer. Any result with a URL exposes markdown() and html(), which fetch that page through Microlink and resolve to its content, so an agent reads only the three results worth reading. Pass markdown: true or html: true to fetch everything up front instead.',
     answer: (
       <div>
         Yes, and that is the difference that matters for grounding an answer.
@@ -607,8 +583,7 @@ export const STRUCTURED = alternativeStructured({
     ],
     price: String(DEFAULT_PLAN.monthlyPrice[OFFER_CURRENCY])
   },
-  faqItems: FAQ_ITEMS,
-  keepFaqSpacing: true
+  faqItems: FAQ_ITEMS
 })
 
 export const TRADEMARKS =

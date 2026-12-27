@@ -149,7 +149,6 @@ export const FAQ_ITEMS = [
   {
     question:
       'Can Microlink replace Embedly’s Embed, Extract, and Display APIs?',
-    text: 'Embed and Extract: yes. Microlink’s metadata endpoint returns the same normalized fields Extract does and the same iframe HTML payload Embed returns for supported providers. Display: partial. Embedly Display is an on-the-fly image transform API. Microlink does not provide equivalent image-transform capabilities. Pair Microlink with a dedicated image CDN if you need image\u00a0optimization.',
     answer: (
       <>
         <div>
@@ -172,7 +171,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Does Microlink replace a separate proxy service?',
-    text: 'Yes, on every API key, free included. Microlink ships a built-in proxy layer, on by default, that resolves and rotates proxies automatically when a target site blocks the request, and detects the antibot or CAPTCHA provider in the way. Detection logic is open source as is-antibot. Supported antibot providers: Cloudflare, DataDome, Akamai, PerimeterX, Kasada, Imperva, AWS WAF, Vercel Attack Mode, Shape Security. Embedly does not advertise any equivalent\u00a0capability.',
     answer: (
       <>
         <div>
@@ -197,7 +195,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How do I migrate from Embedly to Microlink?',
-    text: `The data shapes are close enough that most card components only need a thin adapter. Embedly returns title, description, thumbnail, oEmbed-style media, and provider info; Microlink returns the same fields plus color palette, logo URL, and dominant color metadata. At the network layer, swap i.embed.ly/1/oembed?url=…&key=… for pro.microlink.io?url=… with your free Microlink API key (${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit\u00a0card).`,
     answer: (
       <>
         <div>
@@ -223,7 +220,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Is Microlink open source?',
-    text: 'The core is. Metascraper (metadata extraction), MQL (the query language), and Browserless (the headless browser layer) are all published on GitHub under the MIT license. The hosted API at microlink.io bundles those components with managed proxies, antibot tooling, edge caching, and a 99.9% SLA on paid plans. Embedly’s pipeline is fully proprietary\u00a0today.',
     answer: (
       <>
         <div>

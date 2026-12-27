@@ -163,7 +163,7 @@ test.each([
 
 test('the custom preview recipe asks for the palette it reads', () => {
   const source = fs.readFileSync(LINK_PREVIEW_PAGE, 'utf8')
-  expect(source.match(/YOUR_URL&palette=true/g)).toHaveLength(2)
+  expect(source.match(/YOUR_URL&palette=true/g)).toHaveLength(1)
 })
 
 describe('the unbacked claim check', () => {

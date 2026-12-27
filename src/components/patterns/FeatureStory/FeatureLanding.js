@@ -3,7 +3,7 @@ import React from 'react'
 import Meta from 'components/elements/Meta/Meta'
 import Layout from 'components/patterns/Layout'
 
-import { faqPageStructured } from './landing/helpers'
+import faqStructured from 'components/patterns/Faq/faq-structured'
 import { FeatureHero } from './landing/hero'
 import { ParamsSection } from './landing/params-section'
 import {
@@ -42,6 +42,6 @@ export const FeatureHead = ({ meta, faq }) => (
     title={meta.title}
     description={meta.description}
     schemaType='WebPage'
-    structured={[faqPageStructured(faq)]}
+    structured={[faqStructured(faq)]}
   />
 )

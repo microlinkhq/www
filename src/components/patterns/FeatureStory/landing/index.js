@@ -8,9 +8,4 @@ export {
   FeatureFaqSection,
   RelatedFeaturesSection
 } from './related-sections'
-export {
-  faqFromItems,
-  faqPageStructured,
-  ProxyHeadersTtlLinks,
-  sdkExample
-} from './helpers'
+export { faqFromItems, sdkExample } from './helpers'

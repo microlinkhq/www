@@ -157,9 +157,6 @@ const BEST_ALTERNATIVE_ANSWER =
 export const FAQ_ITEMS = [
   {
     question: 'Is there a free ScreenshotAPI.net alternative?',
-    text: `Yes. Microlink’s free tier gives you ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card, with proxy, headers and ttl, served from the same ${CDN_EDGES} edge network as paid plans. ScreenshotAPI also has a free plan: ${FREE_CREDITS} credits per month at ${FREE_RATE_LIMIT} requests/minute. Microlink’s free plan adds up to ${formatNumber(
-      MICROLINK_FREE_MONTHLY
-    )} requests in a ${DAYS_PER_MONTH}-day\u00a0month.`,
     answer: (
       <>
         <div>
@@ -179,7 +176,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What is the best alternative to ScreenshotAPI?',
-    text: `${BEST_ALTERNATIVE_ANSWER} For a side-by-side of six options, see the best screenshot APIs in 2026.`,
     answer: (
       <div>
         {BEST_ALTERNATIVE_ANSWER} For a side-by-side of six options, see{' '}
@@ -197,7 +193,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How do I migrate from ScreenshotAPI to Microlink?',
-    text: 'ScreenshotAPI sends GET requests with query params: token, url, width, height, output, full_page. Microlink accepts the same concepts under its own parameter names. Change the host and the key, and most integrations keep working. The screenshot docs cover every parameter with examples. Paste your existing code into any LLM and ask it to migrate to Microlink. Or email hello@microlink.io and we’ll help\u00a0directly.',
     answer: (
       <>
         <div>
@@ -269,7 +264,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How does Microlink handle cookie banners and ads?',
-    text: 'Both Microlink and ScreenshotAPI block ads and remove cookie banners. ScreenshotAPI gives you 15+ resource-type toggles: block JS, stylesheets, fonts, XHR, fetch, WebSockets, and more, individually. Microlink uses the adblock parameter and custom CSS/JS injection to dismiss consent dialogs before\u00a0capture.',
     answer: (
       <div>
         Both Microlink and ScreenshotAPI block ads and remove cookie banners.

@@ -108,7 +108,6 @@ export const FAQ_ITEMS = [
   {
     question:
       'Is there a Cloudflare screenshot alternative that removes cookie banners automatically?',
-    text: 'Yes, that is Microlink’s default behavior. The adblock parameter ships enabled, so ads, trackers, and cookie consent banners are stripped before the capture is taken, with automatic consent handling for supported providers. Cloudflare’s screenshot endpoint gives you the raw tools instead: rejectRequestPattern filters and addScriptTag injection. The blocklists and consent-dismissal scripts are yours to write and keep up to\u00a0date.',
     answer: (
       <>
         <div>
@@ -130,7 +129,6 @@ export const FAQ_ITEMS = [
   {
     question:
       'Can I embed a Cloudflare Browser Run screenshot directly in an image tag?',
-    text: 'Not directly. Cloudflare’s endpoint is an authenticated POST: the request carries your API token, so it can never run from a browser tag. Every capture has to route through your backend, and storing, caching, and serving the binary is your job. Microlink screenshots are plain GET URLs that return a CDN-hosted image, so you can drop them into an image tag, a CSS background, or an Open Graph meta tag with no backend at\u00a0all.',
     answer: (
       <>
         <div>
@@ -152,7 +150,6 @@ export const FAQ_ITEMS = [
   {
     question:
       'Why doesn’t Cloudflare’s screenshot endpoint include a proxy for blocked pages?',
-    text: `Cloudflare is the world’s largest bot-protection vendor. The walls that block screenshot requests are often Cloudflare’s own product. Its Browser Run docs are explicit that the configurable user agent does not bypass bot protection. With any API key, free included, a Microlink screenshot blocked by a bot wall is retried from the page HTML fetched through proxy tiers. If the wall holds, the request returns EPROXYNEEDED. To route the whole capture, set proxy.location for a proxy in one of ${PROXY_LOCATION_COUNTRIES} countries, or proxy.url for your own server. Both work on every API key, free\u00a0included.`,
     answer: (
       <>
         <div>
@@ -182,7 +179,6 @@ export const FAQ_ITEMS = [
   {
     question:
       'How do I migrate from the Cloudflare screenshot endpoint to Microlink?',
-    text: 'The capture concepts map one-to-one: url stays url, fullPage becomes screenshot.fullPage, selector becomes screenshot.element, and viewport, waitForSelector, cookies, and setExtraHTTPHeaders all have direct equivalents. The main change is simpler plumbing: Microlink is a GET request with query parameters instead of an authenticated POST with a JSON body, and the response is a hosted image URL instead of a binary you need to\u00a0store.',
     answer: (
       <>
         <div>
@@ -213,7 +209,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Why is there no live benchmark against Cloudflare on this page?',
-    text: 'Microlink’s open screenshot benchmark measures dedicated screenshot SaaS providers over identical cold-start runs. Cloudflare’s endpoint is account-scoped infrastructure with its own rate limits, so it has not been through that suite yet. We only publish numbers we have measured. The comparison on this page sticks to documented capabilities, pricing, and limits from each product’s own\u00a0docs.',
     answer: (
       <>
         <div>

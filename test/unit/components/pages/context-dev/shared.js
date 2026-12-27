@@ -16,6 +16,7 @@ import {
   formatPlanCost
 } from '../../../../../src/components/pages/context-dev/shared'
 import { renderMarkup } from '../../../../utils/render-markup'
+import { faqText } from '../../../../utils/faq-text'
 
 const normalize = text => text.replace(/\u00a0/g, ' ')
 const plainText = node =>
@@ -112,9 +113,7 @@ describe('Context.dev pricing and plan claims', () => {
     )
 
     const allCopy = [
-      ...FAQ_ITEMS.flatMap(item =>
-        item.answer ? [item.text, plainText(item.answer)] : [item.text]
-      ),
+      ...FAQ_ITEMS.map(faqText),
       ...WHY_SWITCH.items.map(item => plainText(item.description)),
       ...HONESTY.items.map(item => item.description)
     ].join('\n')

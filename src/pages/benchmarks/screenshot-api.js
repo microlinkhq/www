@@ -24,6 +24,7 @@ import Caption from 'components/patterns/Caption/Caption'
 import BluePrintBackground from 'components/patterns/BluePrintBackground/BluePrintBackground'
 import RaceContainer from 'components/patterns/RaceContainer/RaceContainer'
 import FaqComponent from 'components/patterns/Faq/Faq'
+import faqStructured from 'components/patterns/Faq/faq-structured'
 import Layout from 'components/patterns/Layout'
 import MultiCodeEditorInteractive from 'components/patterns/MultiCodeEditor/MultiCodeEditorInteractive'
 import { extractDomain } from 'helpers/extract-domain'
@@ -1420,8 +1421,7 @@ const FAQ_ITEMS = [
           .
         </div>
       </>
-    ),
-    text: `Based on our own open-source benchmark of ${FIELD.urls} real-world URLs with zero caching, Microlink had the lowest average cold-start latency: ${FIELD.microlinkAverage}. The next closest provider averaged ${FIELD.runnerUp.average}, so Microlink took ${FIELD.runnerUp.percentFaster}\u2013${FIELD.slowest.percentFaster}% less time on average than every other API tested. For price and features, see the best screenshot APIs in 2026.`
+    )
   },
   {
     question: 'What is cold-start latency?',
@@ -1442,8 +1442,7 @@ const FAQ_ITEMS = [
           like webhook callbacks and job&nbsp;queues.
         </div>
       </>
-    ),
-    text: 'Cold-start latency is the time from sending an HTTP request to the response headers, with no warm caches in front of it. It includes the provider’s render and capture, but not the image download. This metric matters because it determines whether your system can handle screenshots synchronously or needs complex async workarounds like webhook callbacks and job queues.'
+    )
   },
   {
     question: 'Is there a free screenshot API?',
@@ -1467,8 +1466,7 @@ const FAQ_ITEMS = [
           antibot&nbsp;protection.
         </div>
       </>
-    ),
-    text: `Yes. Sign up for a free API key: ${FREE_PLAN_REQUESTS_PER_DAY} screenshot requests per day, no credit card. It includes adblock, cookie banner removal, metadata extraction, automatic proxy resolution, and full browser control. For production workloads, the ${DEFAULT_PLAN.name} plan is ${STARTING_PRICE_EUR}/month for ${ENTRY_VOLUME} requests with automatic proxy resolution and antibot protection.`
+    )
   },
   {
     question: 'What is a screenshot API?',
@@ -1490,8 +1488,7 @@ const FAQ_ITEMS = [
           <Link href='/docs/guides/screenshot'>See how it works</Link>.
         </div>
       </>
-    ),
-    text: 'A screenshot API is a managed service that captures visual snapshots of web pages by running a headless browser (typically Chrome) in the cloud. Instead of maintaining your own Puppeteer or Playwright infrastructure, you send an HTTP request with a URL and receive a rendered image. Screenshot APIs handle browser lifecycle, rendering, scaling, and anti-bot mitigation so developers can focus on their product.'
+    )
   },
   {
     question: 'Can I try the screenshot API without signing up?',
@@ -1510,8 +1507,7 @@ const FAQ_ITEMS = [
           our <Link href='/tools'>developer tools page</Link>.
         </div>
       </>
-    ),
-    text: 'Yes. The screenshot playground lets you capture any URL directly from the browser. No API key, no account, no setup. Configure viewport, format, full-page mode, and device emulation, then preview the result instantly. If you need specific workflows like mobile device emulation, scrolling animations, or bulk URL processing, you can test them all for free on our developer tools page.'
+    )
   },
   {
     question: 'Can I use a screenshot API for AI agents?',
@@ -1532,8 +1528,7 @@ const FAQ_ITEMS = [
           alongside visual&nbsp;capture.
         </div>
       </>
-    ),
-    text: `Yes, and speed is critical for this use case. AI agents rely on screenshots for visual grounding during multi-step reasoning loops. When a single capture takes 10\u201315 seconds, the entire agent workflow stalls. Microlink is built to be the eyes of AI agents: sub-5-second cold starts, a proxy in one of ${PROXY_LOCATION_COUNTRIES} countries when you set proxy.location, and structured DOM extraction alongside visual capture.`
+    )
   },
   {
     question: 'Is Microlink open source?',
@@ -1555,8 +1550,7 @@ const FAQ_ITEMS = [
           edge&nbsp;deployment.
         </div>
       </>
-    ),
-    text: 'Yes. Microlink is powered by browserless, an open-source headless Chrome/Chromium driver built on top of Puppeteer. The entire stack is available on GitHub under the microlinkhq organization. You can self-host it for full control, or use the managed API to skip infrastructure work and get automatic scaling, managed proxies, and global edge deployment.'
+    )
   },
   {
     question: 'How was this benchmark conducted?',
@@ -1578,8 +1572,7 @@ const FAQ_ITEMS = [
           .
         </div>
       </>
-    ),
-    text: 'We tested 6 screenshot API providers against 7 real-world URLs using true cold starts (no caching). All six APIs ran in parallel, each working through the URLs in the same order. The benchmark ran 10 times over about two and a half hours. Captures that did not return a readable image (three ScreenshotAPI captures) were excluded, then the slowest remaining capture for each API and URL was dropped and the rest averaged. The full testing architecture is open source on GitHub.'
+    )
   }
 ]
 
@@ -1751,18 +1744,7 @@ export const Head = () => (
           }
         ]
       },
-      {
-        '@context': 'https://schema.org',
-        '@type': 'FAQPage',
-        mainEntity: FAQ_ITEMS.map(({ question, text }) => ({
-          '@type': 'Question',
-          name: question,
-          acceptedAnswer: {
-            '@type': 'Answer',
-            text
-          }
-        }))
-      }
+      faqStructured(FAQ_ITEMS)
     ]}
   />
 )

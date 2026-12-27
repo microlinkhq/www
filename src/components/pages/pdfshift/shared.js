@@ -263,7 +263,6 @@ export const FAQ_CAPTION =
 export const FAQ_ITEMS = [
   {
     question: 'How does PDFShift count credits?',
-    text: `PDFShift’s pricing page says one credit is consumed per document, counted per ${COMPETITOR_MB_PER_CREDIT} MB of generated data, so a ${SAMPLE_REPORT_MB} MB PDF costs ${SAMPLE_REPORT_CREDITS} credits. Microlink counts one request per PDF whatever it weighs.`,
     answer: (
       <>
         <div>
@@ -288,21 +287,6 @@ export const FAQ_ITEMS = [
     question: `What do ${formatNumber(
       COMPETITOR_VOLUME
     )} PDFs a month cost on each?`,
-    text: `PDFShift ${COMPETITOR_PLAN} is $${COMPETITOR_PRICE} a month for ${formatNumber(
-      COMPETITOR_VOLUME
-    )} credits, $${COMPETITOR_PER_THOUSAND} per 1,000. Microlink ${
-      LIGHT_OFFER.name
-    } is $${LIGHT_OFFER.price} a month for ${
-      LIGHT_OFFER.volumeLabel
-    } requests, $${
-      LIGHT_OFFER.perThousand
-    } per 1,000 if you use them all. So for ${formatNumber(
-      COMPETITOR_VOLUME
-    )} PDFs of ${COMPETITOR_MB_PER_CREDIT} MB or less, PDFShift costs ${LIGHT_EXTRA_COST} less. Heavier PDFs turn that around: at ${SAMPLE_REPORT_MB} MB each, ${COMPETITOR_PLAN} covers ${formatNumber(
-      SAMPLE_REPORTS
-    )} PDFs, and Microlink ${HEAVY_OFFER.name} covers ${
-      HEAVY_OFFER.volumeLabel
-    } for $${HEAVY_OFFER.price}.`,
     answer: (
       <>
         <div>
@@ -326,7 +310,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can Microlink convert Word, Excel and PowerPoint files?',
-    text: `Yes. Pass the URL of a .docx, .xlsx or .pptx file with pdf=true and Microlink returns a PDF of the document. ${OFFICE_FIDELITY} PDFShift’s API reference lists no office file input.`,
     answer: (
       <>
         <div>
@@ -346,7 +329,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can I send raw HTML to Microlink like I do with PDFShift?',
-    text: 'No. Microlink renders a URL it can reach, so HTML your app generates has to be served at a URL first. If you only ever convert HTML strings, PDFShift fits that flow better.',
     answer: (
       <>
         <div>
@@ -361,7 +343,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Does Microlink support headers, footers and page numbers?',
-    text: 'Yes. Set pdf.displayHeaderFooter to true and pass HTML in pdf.headerTemplate and pdf.footerTemplate. Elements with the pageNumber and totalPages classes print the page number and the total page count, like PDFShift’s page variables.',
     answer: (
       <>
         <div>
@@ -383,7 +364,6 @@ export const FAQ_ITEMS = [
   LONG_DOCUMENT_FAQ,
   {
     question: 'How do I try Microlink without paying?',
-    text: `Microlink gives you ${FREE_PLAN_REQUESTS_PER_DAY} requests/day, renews daily, no credit card, ${FREE_PLAN_SCOPE}. PDFShift gives ${COMPETITOR_FREE_CREDITS} credits a month with files up to ${COMPETITOR_FREE_MAX_MB} MB.`,
     answer: (
       <>
         <div>
@@ -399,7 +379,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How much work is it to move from PDFShift?',
-    text: 'PDFShift takes a POST with a source and options such as format, margin, landscape, pages and use_print. Microlink takes the URL plus pdf.format, pdf.margin, pdf.landscape, pdf.pageRanges and mediaType. For URL sources, the move is mostly renaming parameters.',
     answer: (
       <>
         <div>

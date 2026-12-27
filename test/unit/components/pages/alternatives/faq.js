@@ -9,7 +9,6 @@ describe('alternatives faq', () => {
       item => item.question === 'Where do the competitor numbers come from?'
     )
 
-    expect(sources.text).toContain('where Microlink is featured')
     const answer = renderMarkup(sources.answer)
     expect(answer).toContain('href="/featured"')
     expect(answer).toContain('where Microlink is featured')

@@ -9,6 +9,7 @@ import {
   ORGANIZATION,
   WEBSITE
 } from '../../../helpers/schema-org'
+import faqStructured from '../Faq/faq-structured'
 
 const SITE_URL = 'https://microlink.io'
 
@@ -25,24 +26,6 @@ export const toFaqQuestions = items =>
     question,
     answer: answer || text
   }))
-
-const toPlainText = value =>
-  value.replace(/\u00a0/g, ' ').replace(/\u2011/g, '-')
-
-const verbatim = value => value
-
-const faqEntities = (items, format = toPlainText) =>
-  items.map(({ question, text }) => ({
-    '@type': 'Question',
-    name: format(question),
-    acceptedAnswer: { '@type': 'Answer', text: format(text) }
-  }))
-
-export const faqPageStructured = (items, format) => ({
-  '@context': 'https://schema.org',
-  '@type': 'FAQPage',
-  mainEntity: faqEntities(items, format)
-})
 
 const microlinkApplication = ({
   name = 'Microlink',
@@ -71,8 +54,7 @@ export const alternativeStructured = ({
   description,
   about,
   webApi,
-  faqItems,
-  keepFaqSpacing = false
+  faqItems
 }) => [
   {
     '@context': 'https://schema.org',
@@ -87,7 +69,7 @@ export const alternativeStructured = ({
         : { category: 'WebApplication' }
     )
   },
-  faqPageStructured(faqItems, keepFaqSpacing ? verbatim : toPlainText)
+  faqStructured(faqItems)
 ]
 
 export const productStructured = ({
@@ -154,10 +136,9 @@ export const productStructured = ({
 
   if (faqItems.length > 0) {
     graph.push({
-      '@type': 'FAQPage',
+      ...faqStructured(faqItems),
       '@id': `${url}#faq`,
-      url,
-      mainEntity: faqEntities(faqItems)
+      url
     })
   }
 

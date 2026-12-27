@@ -1,3 +1,4 @@
+import React from 'react'
 import { expect, test } from 'vitest'
 
 import { toolStructuredData } from '../../../../../src/components/patterns/Tools/structured-data'
@@ -18,7 +19,7 @@ test('describes a tool, its steps and its questions', () => {
         { name: 'Read', text: 'Read the result.' }
       ]
     },
-    faqItems: [{ question: 'Is it free?', text: 'Yes.', answer: 'markup' }]
+    faqItems: [{ question: 'Is it free?', answer: <div>Yes.</div> }]
   })
 
   expect(application).toMatchObject({

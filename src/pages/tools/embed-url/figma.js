@@ -93,9 +93,7 @@ const data = {
     {
       question: 'How do I embed a Figma design on my website?',
       answer:
-        "Paste any Figma URL into the tool above and click Generate. You'll get a ready-to-paste iframe HTML snippet. Copy it and add it to your HTML, blog, CMS, or MDX file.",
-      structuredAnswer:
-        "Paste any Figma URL into the tool and click Generate. You'll get a ready-to-paste iframe HTML snippet. Copy it and add it to your HTML, blog, CMS, or MDX file."
+        "Paste any Figma URL into the tool above and click Generate. You'll get a ready-to-paste iframe HTML snippet. Copy it and add it to your HTML, blog, CMS, or MDX file."
     },
     {
       question: 'Does the prototype work in the embed?',

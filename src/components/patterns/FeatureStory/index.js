@@ -12,7 +12,5 @@ export {
   ParamsSection,
   RelatedFeaturesSection,
   faqFromItems,
-  faqPageStructured,
-  ProxyHeadersTtlLinks,
   sdkExample
 } from './landing'
