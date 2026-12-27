@@ -58,6 +58,7 @@ const STRING_LITERAL = /^\s*["'](.*)["']\s*$/
 const JSX_COMMENT = /\{\s*\/\*[\s\S]*?\*\/\s*\}/g
 const BLOCK_COMMENT = /\/\*[\s\S]*?\*\//g
 const JSX_NAME = /<([A-Z]\w*)/g
+const PREFIX_ID_PROP = /(<Diagram\b[^<>]*?)\sid=["'][^"']+["']/g
 const PAGE_COMPONENT = 'components/pages/'
 const REQUEST_CARD_ID = /<RequestCard\s+id=["']([^"']+)["']/g
 const FRAGMENTS_ROUTE = '/fragments/'
@@ -341,7 +342,7 @@ const readSection = source => {
   return {
     anchors: [
       ...new Set([
-        ...capturesIn(markup, LITERAL_ID),
+        ...capturesIn(markup.replace(PREFIX_ID_PROP, '$1'), LITERAL_ID),
         ...capturesIn(markup, REQUEST_CARD_ID).map(id => `${id}-title`)
       ])
     ],
@@ -534,6 +535,13 @@ test('a section component renders only its own ids', () => {
   const source =
     "<a data-id='data' id='own' /><b id='own' />{/* <i id='comment' /> */}"
   expect(readSection(source).anchors).toEqual(['own'])
+  const diagrams = [
+    "<Diagram id='first' title='x' />",
+    "<Diagram\\n  viewBox='0 0 1 1'\\n  id='later'\\n>",
+    "<g id='shape' />",
+    '</Diagram>'
+  ].join('\\n')
+  expect(readSection(diagrams).anchors).toEqual(['shape'])
 })
 
 test('same-page links and imports are read outside code', () => {
