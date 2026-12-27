@@ -477,8 +477,13 @@ const lostAnchors = rawLinks =>
     ({ link }) => !landsOnHeading(link)
   )
 
+const withContentLinks = rawLinks => [...rawLinks, ...linksToPages([])]
+
 const deadRoutes = rawLinks =>
-  [...rawLinks, ...linksToPages([])].filter(({ link }) => !resolves(link))
+  withContentLinks(rawLinks).filter(({ link }) => !resolves(link))
+
+const redirectedLinks = rawLinks =>
+  withContentLinks(rawLinks).filter(({ link }) => isRedirect(link))
 
 test('every internal link resolves to a page, static file or redirect', () => {
   expect(deadRoutes(internalLinks)).toEqual([])
@@ -773,6 +778,22 @@ test('a dead route in a prop of the content is found next to the raw links', () 
   rmSync(dir, { recursive: true })
 })
 
+test('a redirect in a prop of the content is found next to the raw links', () => {
+  const [redirect] = staticRedirects
+  const { dir, fixture } = writeFixture({
+    'page.md': [`<Card docsHref='${redirect}' />`]
+  })
+  contentFiles.set('/redirects', fixture('page.md'))
+
+  expect(
+    redirectedLinks([{ file: 'page.js', link: '/pricing' }]).map(
+      ({ link }) => link
+    )
+  ).toEqual([redirect])
+  contentFiles.delete('/redirects')
+  rmSync(dir, { recursive: true })
+})
+
 test('a section brings the files it renders through relative imports', () => {
   const { dir, fixture } = writeFixture({
     'page.md': ["import { Hero } from './sections'", '', '<Hero />'],
@@ -913,8 +934,7 @@ test('a star export does not pass a default export on', () => {
 })
 
 test('no internal link points at a redirect instead of its destination', () => {
-  const redirected = internalLinks.filter(({ link }) => isRedirect(link))
-  expect(redirected).toEqual([])
+  expect(redirectedLinks(internalLinks)).toEqual([])
 })
 
 const absoluteLinksIn = source =>
