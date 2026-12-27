@@ -19,7 +19,15 @@ const GIT_GREP_NO_MATCHES = 1
 const filesImportingMql = () => {
   const { status, stdout } = spawnSync(
     'git',
-    ['grep', '--untracked', '-lE', MQL_MODULE_SPECIFIER, '--', ...CODE_PATHS],
+    [
+      'grep',
+      '--no-color',
+      '--untracked',
+      '-lE',
+      MQL_MODULE_SPECIFIER,
+      '--',
+      ...CODE_PATHS
+    ],
     { encoding: 'utf8' }
   )
   expect(status === 0 || status === GIT_GREP_NO_MATCHES).toBe(true)
@@ -34,6 +42,11 @@ const SESSION_AWARE_CLIENTS = [
 const BUILD_SDK_CLIENTS = [
   'scripts/fetch-data/providers/fetch-formats.js',
   'scripts/fetch-data/providers/fetch-hero-demo.js'
+]
+
+const EDITOR_TYPE_LOADERS = [
+  'scripts/editor-monaco-dts.js',
+  'src/components/pages/editor/monaco-types.js'
 ]
 
 const SDK_SPECIFIER = 'microlink.io'
@@ -120,8 +133,16 @@ describe('microlink.io is the only API client', () => {
     expect(devDependencies).not.toHaveProperty('@microlink/mql')
   })
 
-  test('site code never imports @microlink/mql', () => {
-    expect(filesImportingMql()).toEqual([])
+  test('site code never names @microlink/mql outside the editor type loaders', () => {
+    expect(filesImportingMql()).toEqual(EDITOR_TYPE_LOADERS)
+  })
+
+  test.each(EDITOR_TYPE_LOADERS)('%s reads only the mql types', file => {
+    expect(
+      importedSpecifiers(file, readFileSync(file, 'utf8')).filter(specifier =>
+        specifier?.startsWith('@microlink/mql')
+      )
+    ).toEqual([])
   })
 
   test('direct SDK imports are the session-aware modules and the named build entrypoints', () => {
