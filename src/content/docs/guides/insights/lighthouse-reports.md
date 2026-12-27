@@ -49,6 +49,8 @@ JSON is the default output because it works well for automation and the [Lightho
 
 <Figcaption>Use HTML when you want a human-readable report artifact instead of raw JSON.</Figcaption>
 
+To get the HTML file itself rather than the JSON response, add [`embed: 'insights.lighthouse'`](/docs/api/parameters/embed). The API serves it as a download named `lighthouse.html`: opening the URL in a browser saves the file, and the report renders when you open that file.
+
 Supported output formats:
 
 - `json` (default)
