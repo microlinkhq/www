@@ -65,7 +65,7 @@ export const useTweetScreenshotState = () => {
     ),
     onPopState: useCallback(
       params => {
-        const url = params.get('url') || ''
+        const url = params.get('url')
         const nextTheme = themeOf(params.get('theme'))
         setQuery(Object.fromEntries(params), { replace: true, navigate: false })
         if (isCurrent(url, nextTheme)) {

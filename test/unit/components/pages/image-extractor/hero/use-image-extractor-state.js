@@ -151,6 +151,13 @@ test('an unrelated parameter survives going back, so a link keeps what is typed'
   expect(view.inputUrl).toBe(EXAMPLE)
 })
 
+test('the shown url under another address keeps the images', async () => {
+  await run(() => view.handleExample(EXAMPLE))
+  location.search = `?url=${encodeURIComponent(EXAMPLE)}&utm_source=feed`
+  await run(() => popstate())
+  expect(globalThis.__fetchImages).toHaveBeenCalledTimes(1)
+})
+
 test('going back to another page loads its images', async () => {
   await run(() => view.handleExample(EXAMPLE))
   location.search = '?url=other.example'
