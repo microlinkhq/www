@@ -56,6 +56,22 @@ The extracted data will be part of the `data` payload in the response:
 }
 ```
 
+Each rule name becomes a key under `data`, so it can't be a name every JavaScript object inherits, such as `constructor`, `toString` or `valueOf`. This applies to nested rules too. Rename the rule, for example `ctor` instead of `constructor`.
+
+A rule with such a name never returns a value. In dot notation, such as `data.constructor.selector=p`, the API ignores it. In a JSON `data` object, the request fails with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery):
+
+```json
+{
+  "status": "fail",
+  "code": "EINVALQUERY",
+  "more": "https://microlink.io/einvalquery",
+  "message": "The request has been not processed. See the errors above to know why.",
+  "data": {
+    "data.constructor": "The `data.constructor` query parameter is a name every object inherits, so no rule can answer under it. Rename the rule."
+  }
+}
+```
+
 ## Rule properties
 
 Each data rule accepts the following properties:
