@@ -4,6 +4,11 @@ description: 'Limit a search to the pages published between two dates, or to the
 ---
 
 import { Link } from 'components/elements/Link'
+import {
+  DETACHED_REQUEST_TIMEOUT_MINUTES,
+  FREE_PLAN_REQUEST_TIMEOUT_SECONDS,
+  MAX_PLAN_REQUEST_TIMEOUT_SECONDS
+} from 'helpers/plan-timeouts'
 
 Limit a search to the pages published between two dates, to the sites you choose, or both.
 
@@ -47,6 +52,7 @@ microlink search "web scraping" --from 2026-11-01 --to 2026-11-30 --include gith
 - `from` and `to` include both days, and each one works alone. Neither goes with `period`.
 - `include` and `exclude` take a domain or a list. A search takes up to 10 domains, counting both together.
 - A domain covers its subdomains: `github.com` also covers `gist.github.com`.
+- `page.html()` and `page.markdown()` get the results page of Google without the filters. The methods of each result are not affected.
 
 Set the search type with `type`. This search gets the news of November 2026:
 
@@ -57,6 +63,22 @@ const page = await microlink.search('browser automation', {
   to: '2026-11-30'
 })
 ```
+
+## Time limits
+
+A search with dates or sites can take a minute, because Google holds back some of its links. It can take up to {MAX_PLAN_REQUEST_TIMEOUT_SECONDS} seconds, within the [time limit of your plan](/docs/api/parameters/timeout#plan-limits), which is {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free one. A search that reaches the limit may answer fewer results.
+
+To give it more time, send it with [detach](/docs/api/parameters/detach). It then runs in the background for up to {DETACHED_REQUEST_TIMEOUT_MINUTES} minutes, on any plan. The SDK waits for the answer and returns the page as usual:
+
+```js
+const page = await microlink.search('kubernetes operator pattern', {
+  include: ['github.com', 'news.ycombinator.com', 'reddit.com'],
+  detach: true
+})
+```
+
+- Without `detach`, set the timeout of your HTTP client above {MAX_PLAN_REQUEST_TIMEOUT_SECONDS} seconds.
+- The same search within 24 hours comes from the [cache](/docs/api/basics/cache), so it answers at once.
 
 ## Dates in the results
 
