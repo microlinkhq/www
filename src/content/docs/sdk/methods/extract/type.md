@@ -225,4 +225,28 @@ The page says “In stock (22 available)”, and the function returns the number
 
 <OwnFunctionType />
 
-`extract` returns only the fields. To read why a function failed, send the same rule to the API and see [warnings](/docs/api/basics/format#warnings) in the response.
+`extract` returns only `data`. To read why a function failed, send the same rules with `request`, which returns the [warnings](/docs/api/basics/format#warnings) next to `data`. Here the function reads the title of the book, which has no number:
+
+```js
+const { data, warnings } = await microlink.request(
+  'https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html',
+  {
+    data: {
+      stock: {
+        selector: '.product_main h1',
+        attr: 'text',
+        type: text => Number(text.match(/[0-9]+/)[0])
+      }
+    },
+    meta: false
+  }
+)
+
+console.log(data.stock)
+// => null
+
+console.log(warnings)
+// => { 'data.stock.type': "TypeError: Cannot read properties of null (reading '0')" }
+```
+
+When no function fails, `warnings` is `undefined`.
