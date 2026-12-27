@@ -33,6 +33,8 @@ const choicesFrom = ({ get, country }) => ({
   countries: countriesOf(country)
 })
 
+const urlFrom = ({ url = '' }) => url.trim()
+
 const EXAMPLE_URL = EXAMPLE_RESULT.pageUrl
 
 const isExample = url => !url || url === EXAMPLE_URL
@@ -46,13 +48,15 @@ export const useScrapeTool = () => {
   const page = useUrlRequest(SCRAPE_REQUEST)
   const { query, setQuery, setInputUrl, setInputError, load, isCurrent } = page
 
+  const addressUrl = urlFrom(query)
+
   useEffect(() => {
-    if (!query.url) setInputUrl(EXAMPLE_URL)
-  }, [query.url, setInputUrl])
+    if (!addressUrl) setInputUrl(EXAMPLE_URL)
+  }, [addressUrl, setInputUrl])
 
   const open = useCallback(
     params => {
-      const url = params.url || ''
+      const url = urlFrom(params)
       const nextChoices = choicesFrom(params)
       setChoices(nextChoices)
       if (isCurrent(url, nextChoices)) return
@@ -73,7 +77,7 @@ export const useScrapeTool = () => {
 
   const choose = nextChoices => {
     setChoices(nextChoices)
-    const nextQuery = toQuery(query.url, nextChoices)
+    const nextQuery = toQuery(addressUrl, nextChoices)
     setQuery(nextQuery, { replace: true, navigate: false })
     navigateInPlace(nextQuery)
   }
@@ -106,7 +110,7 @@ export const useScrapeTool = () => {
     handleChange: page.handleChange,
     handleKeyDown: event => {
       page.handleKeyDown(event)
-      if (event.key === 'Escape') setInputUrl(query.url || EXAMPLE_URL)
+      if (event.key === 'Escape') setInputUrl(addressUrl || EXAMPLE_URL)
     },
     handleSubmit: event => {
       event.preventDefault()

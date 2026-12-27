@@ -149,6 +149,14 @@ describe('scraping tool', () => {
     globalThis.__tool = { ...globalThis.__tool, kinds: ['emails'] }
     await page.rerender(createElement(ScrapeTool))
     expect(panel()).toEqual([expect.stringContaining('a@example.com')])
+    await page.unmount()
+
+    await mount({ kinds: ['links'] })
+    globalThis.__tool = { ...globalThis.__tool, kinds: ['emails', 'links'] }
+    await page.rerender(createElement(ScrapeTool))
+    expect(panel()).toEqual([
+      expect.stringContaining('https://example.com/about')
+    ])
   })
 
   test('checks the chosen kinds and toggles the one pressed', async () => {

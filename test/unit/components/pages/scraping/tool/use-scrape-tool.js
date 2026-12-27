@@ -245,6 +245,19 @@ test('an address with a link without its protocol waits for the full link', asyn
   )
 })
 
+test.each([
+  [` ${PAGE} `, PAGE],
+  ['  ', '']
+])(
+  'ignores the spaces around the link of an address: "%s"',
+  async (url, waitingUrl) => {
+    await mount({ url })
+    expect(view.waitingUrl).toBe(waitingUrl)
+    expect(view.inputError).toBe('')
+    expect(view.inputUrl.trim()).toBe(waitingUrl || EXAMPLE_RESULT.pageUrl)
+  }
+)
+
 test('an address with the example link shows it', async () => {
   await mount({ url: EXAMPLE_RESULT.pageUrl })
   expect(view.showsExample).toBe(true)
