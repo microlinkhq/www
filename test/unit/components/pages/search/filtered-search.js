@@ -7,8 +7,8 @@ import {
 
 const { query, filters, results } = FILTERED_SEARCH
 
-test('the example shows results', () => {
-  expect(results.length).toBeGreaterThan(0)
+test('the example shows the two results its title names', () => {
+  expect(results).toHaveLength(2)
 })
 
 test.each(results)('$url is inside the dates and sites asked for', result => {

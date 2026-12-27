@@ -8,11 +8,7 @@ import MultiCodeEditorInteractive from 'components/patterns/MultiCodeEditor/Mult
 
 const EDITOR_HEIGHT = 200
 
-export const RequestAndResponse = ({
-  request,
-  response,
-  height = EDITOR_HEIGHT
-}) => (
+export const SideBySide = ({ children }) => (
   <Box
     css={theme({
       display: 'grid',
@@ -26,6 +22,16 @@ export const RequestAndResponse = ({
       width: '100%'
     })}
   >
+    {children}
+  </Box>
+)
+
+export const RequestAndResponse = ({
+  request,
+  response,
+  height = EDITOR_HEIGHT
+}) => (
+  <SideBySide>
     <Box
       css={theme({
         minWidth: 0,
@@ -37,7 +43,7 @@ export const RequestAndResponse = ({
     <CodeEditor autoHeight language='json' title='response.json'>
       {JSON.stringify(response, null, 2)}
     </CodeEditor>
-  </Box>
+  </SideBySide>
 )
 
 const RequestExample = ({ title, description, request, response }) => (
