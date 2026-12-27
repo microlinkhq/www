@@ -58,7 +58,7 @@ const STRING_LITERAL = /^\s*["'](.*)["']\s*$/
 const JSX_COMMENT = /\{\s*\/\*[\s\S]*?\*\/\s*\}/g
 const BLOCK_COMMENT = /\/\*[\s\S]*?\*\//g
 const JSX_NAME = /<([A-Z]\w*)/g
-const PREFIX_ID_PROP = /(<Diagram\b[^<>]*?)\sid=["'][^"']+["']/g
+const PREFIX_ID_PROP = /<Diagram\b[^<>]*?\sid=["'][^"']+["']/g
 const PAGE_COMPONENT = 'components/pages/'
 const REQUEST_CARD_ID = /<RequestCard\s+id=["']([^"']+)["']/g
 const FRAGMENTS_ROUTE = '/fragments/'
@@ -342,7 +342,7 @@ const readSection = source => {
   return {
     anchors: [
       ...new Set([
-        ...capturesIn(markup.replace(PREFIX_ID_PROP, '$1'), LITERAL_ID),
+        ...capturesIn(markup.replace(PREFIX_ID_PROP, ''), LITERAL_ID),
         ...capturesIn(markup, REQUEST_CARD_ID).map(id => `${id}-title`)
       ])
     ],
