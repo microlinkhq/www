@@ -99,6 +99,7 @@ export const PATH_PRODUCTS = {
     '/tools/url-to-markdown',
     '/tools/image-extractor',
     '/tools/email-extractor',
+    '/tools/phone-number-extractor',
     '/use-cases/website-to-markdown',
     '/use-cases/scraping',
     '/scraping',

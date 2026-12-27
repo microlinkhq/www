@@ -1,21 +1,18 @@
-import { useCallback, useState } from 'react'
+import { useCallback, useMemo, useState } from 'react'
 
 import {
   WEB_URL,
   useQueryLoad,
   useUrlRequest
 } from 'components/hook/use-url-request'
-import { countriesOf, fetchContacts } from 'helpers/email-extractor'
+import { countriesOf, fetchContacts } from 'helpers/contacts'
 import { trackEvent } from 'helpers/gtag'
 import { navigateInPlace } from 'helpers/in-place-navigation'
-import { PAGE_INPUT, TEXT_INPUT } from '../shared'
+import { PAGE_INPUT, TEXT_INPUT } from '../kinds'
+import { recallPage, rememberPage } from '../last-read'
 import { useTextContacts } from './use-text-contacts'
 
 const FETCH_FAILED = 'We couldn’t open this page.'
-const EMPTY_INPUT = 'Paste the link of a page with contacts.'
-const INVALID_INPUT = 'Enter a valid URL, like example.com/contact.'
-const FETCH_EVENT = 'email extractor fetch'
-const TEXT_EVENT = 'email extractor read text'
 
 const toQuery = (url, countries) => ({
   ...(url && { url }),
@@ -27,23 +24,32 @@ const toInputQuery = (input, url, countries) =>
     ? { input: TEXT_INPUT, ...toQuery('', countries) }
     : toQuery(url, countries)
 
-const CONTACTS_REQUEST = {
+const readPage = async (kind, url, countries) => {
+  const recalled = recallPage(kind, url, countries)
+  if (recalled) return recalled
+  const result = await fetchContacts(url, countries)
+  rememberPage(result)
+  return result
+}
+
+const toContactsRequest = ({ kind, emptyLink, invalidLink }) => ({
   ...WEB_URL,
   keyOf: (value, countries) => `${WEB_URL.keyOf(value)} ${countries}`,
-  emptyMessage: EMPTY_INPUT,
-  invalidMessage: INVALID_INPUT,
+  emptyMessage: emptyLink,
+  invalidMessage: invalidLink,
   errorMessage: FETCH_FAILED,
   toQuery,
-  request: fetchContacts
-}
+  request: (url, countries) => readPage(kind, url, countries)
+})
 
 const inputOf = value => (value === TEXT_INPUT ? TEXT_INPUT : PAGE_INPUT)
 
-export const useEmailExtractorState = () => {
+export const useContactExtractorState = tool => {
+  const { kind, eventName, emptyText } = tool
   const [input, setInput] = useState(PAGE_INPUT)
   const [countries, setCountries] = useState([])
-  const page = useUrlRequest(CONTACTS_REQUEST)
-  const pasted = useTextContacts()
+  const page = useUrlRequest(useMemo(() => toContactsRequest(tool), [tool]))
+  const pasted = useTextContacts(emptyText)
   const { readAgain } = pasted
   const { query, setQuery, setInputUrl, setInputError, load, isCurrent } = page
 
@@ -51,32 +57,41 @@ export const useEmailExtractorState = () => {
     (nextInput, url, nextCountries) => {
       setInput(nextInput)
       setCountries(nextCountries)
-      readAgain(nextCountries)
+      if (kind.hasCountries) readAgain(nextCountries)
       if (nextInput === TEXT_INPUT || isCurrent(url, nextCountries)) return
       setInputUrl(url)
       load(url, nextCountries)
     },
-    [isCurrent, load, readAgain, setInputUrl]
+    [isCurrent, kind, load, readAgain, setInputUrl]
+  )
+
+  const countriesFrom = useCallback(
+    value => (kind.hasCountries ? countriesOf(value) : []),
+    [kind]
   )
 
   useQueryLoad({
     onOpen: useCallback(
       () =>
-        open(inputOf(query.input), query.url || '', countriesOf(query.country)),
-      [open, query.input, query.url, query.country]
+        open(
+          inputOf(query.input),
+          query.url || '',
+          countriesFrom(query.country)
+        ),
+      [open, countriesFrom, query.input, query.url, query.country]
     ),
     onPopState: useCallback(
       params => {
         const url = params.get('url') || ''
         const nextInput = inputOf(params.get('input'))
-        const nextCountries = countriesOf(params.get('country'))
+        const nextCountries = countriesFrom(params.get('country'))
         setQuery(toInputQuery(nextInput, url, nextCountries), {
           replace: true,
           navigate: false
         })
         open(nextInput, url, nextCountries)
       },
-      [open, setQuery]
+      [open, countriesFrom, setQuery]
     )
   })
 
@@ -92,7 +107,7 @@ export const useEmailExtractorState = () => {
   }
 
   const submitUrl = value => {
-    trackEvent(FETCH_EVENT)
+    trackEvent(`${eventName} fetch`)
     if (isCurrent(value, countries) && !page.error) {
       setInputUrl(value)
       setInputError('')
@@ -102,7 +117,7 @@ export const useEmailExtractorState = () => {
   }
 
   const submitText = () => {
-    trackEvent(TEXT_EVENT)
+    trackEvent(`${eventName} read text`)
     pasted.read(pasted.text, countries)
   }
 

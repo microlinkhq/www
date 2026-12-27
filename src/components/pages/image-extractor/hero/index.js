@@ -16,7 +16,7 @@ import { useReferrerPolicy } from 'components/hook/use-referrer-policy'
 import { visuallyHiddenCss } from 'helpers/visually-hidden'
 import { ImagesResult } from '../result'
 import { EXAMPLES, TOOL_PATH, countImages } from '../shared'
-import { CARD_MARGIN_ON_TABLET } from '../side-margin'
+import { CARD_MARGIN_ON_TABLET } from 'components/patterns/Tools/side-margin'
 import { useImageExtractorState } from './use-image-extractor-state'
 
 const LOADING_WIDTH = 860

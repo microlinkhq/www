@@ -1,28 +1,26 @@
 import React from 'react'
 import { Link } from 'components/elements/Link'
-import { ToolApi } from 'components/patterns/Tools/ToolApi'
-import { contactsQuery } from 'helpers/email-extractor'
-import { EXAMPLES } from './shared'
+import { ContactsApi } from 'components/patterns/ContactExtractor/api'
+import { emailsQuery } from 'helpers/contacts'
+import { EMAIL_TOOL } from './shared'
 
-const EXAMPLE_REQUEST = { pageUrl: EXAMPLES[0].url, countries: ['US'] }
+const EXAMPLE = { pageUrl: EMAIL_TOOL.examples[0].url, countries: [] }
 
-export const ContactsApi = ({ request }) => {
-  const { pageUrl, countries } = request ?? EXAMPLE_REQUEST
-
-  return (
-    <ToolApi
-      key={`${pageUrl} ${countries}`}
-      title='Email extractor API'
-      height={300}
-      caption={
-        <>
-          A link takes one call to the{' '}
-          <Link href='/scraping'>web scraping API</Link>. Two rules read the
-          page, and the answer has both lists as JSON.
-        </>
-      }
-      mqlCode={{ url: pageUrl, ...contactsQuery(countries) }}
-      docsHref='/docs/api/parameters/data#phone-numbers'
-    />
-  )
-}
+export const EmailsApi = ({ request }) => (
+  <ContactsApi
+    title='Email extractor API'
+    height={220}
+    caption={
+      <>
+        Get the same list from your code. One call to the{' '}
+        <Link href='/scraping'>web scraping API</Link>, with one rule of type
+        email, returns every address of a page as JSON.
+      </>
+    }
+    docsHref='/docs/sdk/methods/emails'
+    docsLabel='Read about the emails method'
+    request={request}
+    example={EXAMPLE}
+    toQuery={emailsQuery}
+  />
+)

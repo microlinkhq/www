@@ -4,7 +4,11 @@ import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 import {
   READER_FAILED,
   useTextContacts
-} from '../../../../../../src/components/pages/email-extractor/hero/use-text-contacts'
+} from '../../../../../../src/components/patterns/ContactExtractor/hero/use-text-contacts'
+import {
+  recallText,
+  rememberText
+} from '../../../../../../src/components/patterns/ContactExtractor/last-read'
 import { createHeadlessRoot } from '../../../../../utils/headless-root'
 
 vi.mock('helpers/read-contacts', () => ({
@@ -17,7 +21,7 @@ let root
 let view
 
 const Probe = () => {
-  view = useTextContacts()
+  view = useTextContacts('Paste some text.')
   return null
 }
 
@@ -34,6 +38,7 @@ beforeEach(async () => {
 
 afterEach(async () => {
   await act(async () => root.unmount())
+  rememberText(null)
   vi.unstubAllGlobals()
 })
 
@@ -67,6 +72,30 @@ test('typing clears the message about an empty text', async () => {
   await act(async () => view.handleChange({ target: { value: 'a' } }))
   expect(view.inputError).toBe('')
   expect(view.text).toBe('a')
+})
+
+test('the last text and its contacts are there on the next page', async () => {
+  await act(async () =>
+    view.handleChange({ target: { value: 'a@example.com' } })
+  )
+  await read('a@example.com')
+  await act(async () => root.unmount())
+  root = createHeadlessRoot({ window: {} })
+  await act(async () => root.render(createElement(Probe)))
+  expect(view.text).toBe('a@example.com')
+  expect(view.result.emails).toEqual(FOUND.emails)
+  await act(async () => view.readAgain([]))
+  expect(globalThis.__readContacts).toHaveBeenCalledTimes(1)
+  await act(async () => view.readAgain(['US']))
+  expect(globalThis.__readContacts).toHaveBeenLastCalledWith('a@example.com', [
+    'US'
+  ])
+})
+
+test('an empty text is not carried to the next page', async () => {
+  await read('a@example.com')
+  await read(' ')
+  expect(recallText()).toBeNull()
 })
 
 test('an empty text drops the read before it and its result', async () => {

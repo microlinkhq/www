@@ -128,8 +128,11 @@ export const useQueryLoad = ({ onOpen, onPopState }) => {
   }, [onOpen])
 
   useEffect(() => {
-    const handlePopState = () =>
+    const { pathname } = window.location
+    const handlePopState = () => {
+      if (window.location.pathname !== pathname) return
       onPopState(new URLSearchParams(window.location.search))
+    }
     window.addEventListener('popstate', handlePopState)
     return () => window.removeEventListener('popstate', handlePopState)
   }, [onPopState])

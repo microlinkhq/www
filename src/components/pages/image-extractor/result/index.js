@@ -15,7 +15,7 @@ import { countImages } from '../shared'
 import {
   CARD_MARGIN_ON_TABLET,
   SIDE_PADDING_BELOW_DESKTOP
-} from '../side-margin'
+} from 'components/patterns/Tools/side-margin'
 import { DownloadNotice } from './download-notice'
 import { ImageCard } from './image-card'
 import { useImageDownloads } from './use-image-downloads'
