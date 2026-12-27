@@ -1,9 +1,15 @@
 import { act, createElement } from 'react'
-import { afterEach, beforeEach, expect, test, vi } from 'vitest'
+import { afterEach, beforeAll, beforeEach, expect, test, vi } from 'vitest'
 
 import { trackEvent } from 'helpers/gtag'
 import { navigateInPlace } from 'helpers/in-place-navigation'
-import { useEmailExtractorState } from '../../../../../../src/components/pages/email-extractor/hero/use-email-extractor-state'
+import { EMAIL_TOOL } from 'components/pages/email-extractor/shared'
+import { PHONE_TOOL } from 'components/pages/phone-number-extractor/shared'
+import { useContactExtractorState } from '../../../../../../src/components/patterns/ContactExtractor/hero/use-contact-extractor-state'
+import {
+  rememberPage,
+  rememberText
+} from '../../../../../../src/components/patterns/ContactExtractor/last-read'
 import { createHeadlessRoot } from '../../../../../utils/headless-root'
 
 vi.mock('components/hook/use-query-state', async () => {
@@ -33,8 +39,8 @@ let view
 let popstate
 let location
 
-const Probe = () => {
-  view = useEmailExtractorState()
+const Probe = ({ tool }) => {
+  view = useContactExtractorState(tool)
   return null
 }
 
@@ -47,9 +53,9 @@ const submit = {
   }
 }
 
-const mount = async query => {
+const mount = async (query, tool = PHONE_TOOL) => {
   globalThis.__query = query
-  location = { search: '' }
+  location = { pathname: tool.kind.path, search: '' }
   root = createHeadlessRoot({
     window: {
       location,
@@ -59,7 +65,7 @@ const mount = async query => {
       removeEventListener () {}
     }
   })
-  await run(() => root.render(createElement(Probe)))
+  await run(() => root.render(createElement(Probe, { tool })))
 }
 
 const typeText = text =>
@@ -77,6 +83,8 @@ const paste = async text => {
   await vi.waitFor(() => expect(view.pasted.isLoading).toBe(false))
 }
 
+beforeAll(() => import('helpers/read-contacts'))
+
 beforeEach(async () => {
   vi.stubGlobal(
     '__request',
@@ -89,6 +97,8 @@ beforeEach(async () => {
 
 afterEach(async () => {
   await run(() => root.unmount())
+  rememberPage(null)
+  rememberText(null)
   vi.unstubAllGlobals()
   vi.clearAllMocks()
 })
@@ -117,7 +127,7 @@ test('pasted text stays in the browser', async () => {
     globalThis.__setQuery.mock.calls
   ])
   expect(reported).not.toMatch(/jane|617/i)
-  expect(trackEvent).toHaveBeenCalledWith('email extractor read text')
+  expect(trackEvent).toHaveBeenCalledWith('phone extractor read text')
 })
 
 test('choosing a country reads the pasted text again', async () => {
@@ -167,15 +177,18 @@ test('choosing a country reads only the text that was submitted', async () => {
 
 test('an empty text is refused', async () => {
   await paste('  \n')
-  expect(view.pasted.inputError).toBeTruthy()
+  expect(view.pasted.inputError).toBe(PHONE_TOOL.emptyText)
   expect(view.pasted.result).toBeNull()
   expect(focus.text).toHaveBeenCalledTimes(1)
 })
 
-test.each(['', 'not a url'])('a link like "%s" is refused', async url => {
+test.each([
+  ['', PHONE_TOOL.emptyLink],
+  ['not a url', PHONE_TOOL.invalidLink]
+])('a link like "%s" is refused', async (url, message) => {
   await run(() => view.page.handleChange({ target: { value: url } }))
   await run(() => view.page.handleSubmit(submit))
-  expect(view.page.inputError).toBeTruthy()
+  expect(view.page.inputError).toBe(message)
   expect(focus.url).toHaveBeenCalledTimes(1)
   expect(globalThis.__request).not.toHaveBeenCalled()
 })
@@ -290,6 +303,12 @@ test('going back to an open page keeps its result and its link', async () => {
   expect(globalThis.__request).toHaveBeenCalledTimes(1)
 })
 
+test('following a link inside the empty page keeps what is typed', async () => {
+  await run(() => view.page.handleChange({ target: { value: 'example.co' } }))
+  await goTo('')
+  expect(view.page.inputUrl).toBe('example.co')
+})
+
 test('leaving the field with the open link clears its message', async () => {
   await run(() => view.handleCountries(['US']))
   await run(() => view.page.handleExample(PAGE))
@@ -301,4 +320,93 @@ test('leaving the field with the open link clears its message', async () => {
   expect(view.page.inputError).not.toBe('')
   await leave()
   expect(view.page.inputError).toBe('')
+})
+
+const openTool = async (tool, query) => {
+  await run(() => root.unmount())
+  await mount(query, tool)
+}
+
+test('the email page ignores the country of an old address', async () => {
+  await openTool(EMAIL_TOOL, { url: PAGE, country: 'US' })
+  expect(view.countries).toEqual([])
+  expect(globalThis.__request.mock.calls[0][1].data.phones.type).toBe('phone')
+  expect(view.page.result.emails).toEqual(['a@example.com'])
+  await goTo(`?url=${encodeURIComponent(PAGE)}&country=GB`)
+  expect(view.countries).toEqual([])
+  expect(globalThis.__request).toHaveBeenCalledTimes(1)
+})
+
+test('a page read by one tool opens on the other with no request', async () => {
+  await openTool(PHONE_TOOL, { url: PAGE, country: 'ES' })
+  const { result } = view.page
+  await openTool(EMAIL_TOOL, { url: PAGE })
+  expect(view.page.result).toBe(result)
+  await openTool(PHONE_TOOL, { url: PAGE, country: 'ES' })
+  expect(view.page.result).toBe(result)
+  expect(globalThis.__request).toHaveBeenCalledTimes(1)
+})
+
+test('other countries or another page are read again', async () => {
+  await openTool(EMAIL_TOOL, { url: PAGE })
+  await openTool(PHONE_TOOL, { url: PAGE, country: 'ES' })
+  expect(globalThis.__request).toHaveBeenCalledTimes(2)
+  await openTool(EMAIL_TOOL, { url: 'https://example.com/about' })
+  expect(globalThis.__request).toHaveBeenCalledTimes(3)
+})
+
+test('a page that failed is read again on the other tool', async () => {
+  globalThis.__request.mockRejectedValueOnce(new Error('down'))
+  await openTool(EMAIL_TOOL, { url: PAGE })
+  expect(view.page.error).toBeTruthy()
+  await openTool(PHONE_TOOL, { url: PAGE })
+  expect(view.page.result.emails).toEqual(['a@example.com'])
+})
+
+test('a text read by one tool opens on the other', async () => {
+  await run(() => view.handleCountries(['US']))
+  await paste(SECRET_TEXT)
+  const { result } = view.pasted
+  await openTool(EMAIL_TOOL, { input: 'text' })
+  expect(view.pasted.text).toBe(SECRET_TEXT)
+  expect(view.pasted.result).toBe(result)
+  await openTool(PHONE_TOOL, { input: 'text', country: 'US' })
+  expect(view.pasted.result).toBe(result)
+  expect(globalThis.__request).not.toHaveBeenCalled()
+})
+
+test('each tool reports its own events', async () => {
+  await run(() => view.page.handleExample(PAGE))
+  await openTool(EMAIL_TOOL, {})
+  await run(() => view.page.handleExample(PAGE))
+  expect(trackEvent.mock.calls).toEqual([
+    ['phone extractor fetch'],
+    ['email extractor fetch']
+  ])
+})
+
+test('leaving for another page does not read its address', async () => {
+  await openTool(PHONE_TOOL, { url: PAGE })
+  location.pathname = EMAIL_TOOL.kind.path
+  await goTo(`?url=${encodeURIComponent(PAGE)}&country=US`)
+  expect(view.countries).toEqual([])
+  expect(globalThis.__request).toHaveBeenCalledTimes(1)
+})
+
+test('a page that answers late does not replace the one shown', async () => {
+  const other = 'https://example.com/about'
+  let answerFirst
+  globalThis.__request.mockImplementationOnce(
+    () =>
+      new Promise(resolve => {
+        answerFirst = resolve
+      })
+  )
+  await run(() => view.page.handleExample(other))
+  await run(() => view.page.handleExample(PAGE))
+  await run(() => answerFirst({ data: { emails: ['late@example.com'] } }))
+  expect(view.page.result.emails).toEqual(['a@example.com'])
+  await openTool(EMAIL_TOOL, { url: PAGE })
+  expect(view.page.result.emails).toEqual(['a@example.com'])
+  expect(globalThis.__request).toHaveBeenCalledTimes(2)
 })

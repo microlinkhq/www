@@ -10,6 +10,7 @@ import {
   Download as DownloadIcon,
   Images as ImagesIcon,
   Mail as MailIcon,
+  Phone as PhoneIcon,
   MessageSquareQuote as PostIcon,
   ScanSearch as InspectIcon,
   Palette as PaletteIcon
@@ -24,6 +25,7 @@ import DesignMdPreview from 'components/patterns/Tools/DesignMdPreview'
 import VideoDownloaderPreview from 'components/patterns/Tools/VideoDownloaderPreview'
 import ImageExtractorPreview from 'components/patterns/Tools/ImageExtractorPreview'
 import EmailExtractorPreview from 'components/patterns/Tools/EmailExtractorPreview'
+import PhoneNumberExtractorPreview from 'components/patterns/Tools/PhoneNumberExtractorPreview'
 import HtmlToImagePreview from 'components/patterns/Tools/HtmlToImagePreview'
 import TweetScreenshotPreview from 'components/patterns/Tools/TweetScreenshotPreview'
 import LinkedInPostInspectorPreview from 'components/patterns/Tools/LinkedInPostInspectorPreview'
@@ -166,10 +168,18 @@ export const TOOLS = [
       {
         title: 'Email Extractor',
         description:
-          'Paste a link or any text and get every email address and phone number in it. Copy the lists or download a CSV. No login required.',
+          'Paste a link or any text and get every email address in it. Copy the list or download a CSV. No login required.',
         href: '/tools/email-extractor',
         icon: MailIcon,
         preview: EmailExtractorPreview
+      },
+      {
+        title: 'Phone Number Extractor',
+        description:
+          'Find the phone numbers in a page or a block of text and get them all in international format. Choose a country to read local numbers too. No login required.',
+        href: '/tools/phone-number-extractor',
+        icon: PhoneIcon,
+        preview: PhoneNumberExtractorPreview
       }
     ]
   },

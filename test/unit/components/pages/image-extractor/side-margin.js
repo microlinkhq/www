@@ -4,7 +4,7 @@ import { describe, expect, test, vi } from 'vitest'
 import { Hero } from '../../../../../src/components/pages/image-extractor/hero'
 import { ImagesResult } from '../../../../../src/components/pages/image-extractor/result'
 import { DownloadNotice } from '../../../../../src/components/pages/image-extractor/result/download-notice'
-import { renderMarkup } from '../../../../utils/render-markup'
+import { stylesPerScreen } from '../../../../utils/styles-per-screen'
 
 const styledDiv = vi.hoisted(() => async () => {
   const { styleOf } = await import('../../../../utils/style-of')
@@ -41,26 +41,6 @@ vi.mock(
   })
 )
 
-const PHONE = null
-const SCREENS = [
-  PHONE,
-  '@media screen and (min-width: 600px)',
-  '@media screen and (min-width: 768px)',
-  '@media screen and (min-width: 1200px)'
-]
-
-const perScreen = (element, property) =>
-  Array.from(
-    renderMarkup(element).matchAll(/data-style="([^"]*)"/g),
-    ([, style]) => JSON.parse(style.replaceAll('&quot;', '"'))
-  )
-    .map(style =>
-      SCREENS.map(screen =>
-        screen ? style[screen]?.[property] : style[property]
-      )
-    )
-    .filter(([, ...widerScreens]) => widerScreens.some(Boolean))
-
 const IMAGE = {
   url: 'https://cdn.example/a.png',
   inline: false,
@@ -80,7 +60,7 @@ const imagesResult = images => (
 
 describe('image extractor side margin', () => {
   test('the title row and the grid keep it until the desktop layout', () => {
-    expect(perScreen(imagesResult([IMAGE]), 'paddingLeft')).toEqual([
+    expect(stylesPerScreen(imagesResult([IMAGE]), 'paddingLeft')).toEqual([
       PADDED_UNTIL_DESKTOP,
       PADDED_UNTIL_DESKTOP
     ])
@@ -95,7 +75,7 @@ describe('image extractor side margin', () => {
     }
 
     expect(
-      perScreen(<DownloadNotice downloads={downloads} />, 'paddingLeft')
+      stylesPerScreen(<DownloadNotice downloads={downloads} />, 'paddingLeft')
     ).toEqual([PADDED_UNTIL_DESKTOP, PADDED_UNTIL_DESKTOP])
   })
 
@@ -104,7 +84,7 @@ describe('image extractor side margin', () => {
     ['loading', <Hero key='hero' />]
   ])('the %s card keeps off the screen edges on tablets', (_, element) => {
     for (const side of ['marginLeft', 'marginRight']) {
-      expect(perScreen(element, side)).toEqual([CARD_INSET_ON_TABLET])
+      expect(stylesPerScreen(element, side)).toEqual([CARD_INSET_ON_TABLET])
     }
   })
 })

@@ -2,14 +2,16 @@ import { createElement } from 'react'
 import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 
 import { useReferrerPolicy } from 'components/hook/use-referrer-policy'
-import { Hero } from '../../../../../../src/components/pages/email-extractor/hero'
+import { EMAIL_TOOL } from 'components/pages/email-extractor/shared'
+import { PHONE_TOOL } from 'components/pages/phone-number-extractor/shared'
+import { Hero } from '../../../../../../src/components/patterns/ContactExtractor/hero'
 import { mountInFakeDom } from '../../../../../utils/fake-dom'
 
 vi.mock(
-  '../../../../../../src/components/pages/email-extractor/hero/use-email-extractor-state',
-  () => ({ useEmailExtractorState: () => globalThis.__hero.state })
+  '../../../../../../src/components/patterns/ContactExtractor/hero/use-contact-extractor-state',
+  () => ({ useContactExtractorState: () => globalThis.__hero.state })
 )
-vi.mock('components/pages/email-extractor/result', () => ({
+vi.mock('components/patterns/ContactExtractor/result', () => ({
   ContactsResult: props => {
     globalThis.__hero.results.push(props.result)
     return null
@@ -55,7 +57,7 @@ const idle = {
   retry () {}
 }
 
-describe('email extractor hero', () => {
+describe('contact extractor hero', () => {
   let page
   let hero
 
@@ -72,13 +74,16 @@ describe('email extractor hero', () => {
       page: { ...idle, inputUrl: '', ...pageState },
       pasted: { ...idle, text: '', ...pasted }
     }
-    page = await mountInFakeDom(createElement(Hero, props), {
-      window: {
-        location: { search: '' },
-        getComputedStyle: () => ({ 'font-size': '16px' }),
-        matchMedia: () => ({ matches: false })
+    page = await mountInFakeDom(
+      createElement(Hero, { tool: EMAIL_TOOL, ...props }),
+      {
+        window: {
+          location: { search: '' },
+          getComputedStyle: () => ({ 'font-size': '16px' }),
+          matchMedia: () => ({ matches: false })
+        }
       }
-    })
+    )
   }
   const byId = id => page.all(node => node.attributes?.id === id)[0]
   const isHidden = value =>
@@ -132,7 +137,7 @@ describe('email extractor hero', () => {
     await mount({ page: { result: FOUND } }, { onPageResult })
     expect(hero.results.at(-1)).toBe(FOUND)
     expect(onPageResult.mock.calls).toEqual([[FOUND]])
-    expect(announced()).toBe('1 email and 0 phone numbers found.')
+    expect(announced()).toBe('1 email found.')
   })
 
   test('hands over no result while there is none', async () => {
@@ -149,7 +154,25 @@ describe('email extractor hero', () => {
       pasted: { result: EMPTY }
     })
     expect(hero.results.at(-1)).toBe(EMPTY)
-    expect(announced()).toBe('No emails or phone numbers found.')
+    expect(announced()).toBe('No emails found.')
+  })
+
+  test('mentions the other kind when it was found too', async () => {
+    const both = { ...FOUND, phones: ['+16172531000', '+442079460958'] }
+    await mount({ page: { result: both } })
+    expect(announced()).toBe('1 email found. 2 phone numbers also found.')
+    await page.unmount()
+    await mount({ page: { result: FOUND } }, { tool: PHONE_TOOL })
+    expect(announced()).toBe('No phone numbers found. 1 email also found.')
+  })
+
+  test('asks for a country only where phones are read', async () => {
+    const pickers = () => page.all(node => node.attributes['aria-haspopup'])
+    await mount()
+    expect(pickers()).toEqual([])
+    await page.unmount()
+    await mount({}, { tool: PHONE_TOOL })
+    expect(pickers()).toHaveLength(1)
   })
 
   test('shows that a page is loading, and not a text', async () => {
@@ -157,7 +180,7 @@ describe('email extractor hero', () => {
     expect(hero.loading).toEqual([])
     await page.unmount()
     await mount({ page: { isLoading: true } })
-    expect(hero.loading.at(-1).label).toBe('Finding contacts')
+    expect(hero.loading.at(-1).label).toBe('Finding emails')
   })
 
   test('explains what failed and offers to retry it', async () => {
@@ -206,7 +229,7 @@ describe('email extractor hero', () => {
   })
 
   test('hands the chosen countries to the picker and takes the new ones', async () => {
-    await mount({ countries: ['US', 'GB', 'ES'] })
+    await mount({ countries: ['US', 'GB', 'ES'] }, { tool: PHONE_TOOL })
     expect(page.byLabel('Phone country, chosen').textContent).toBe(
       'United StatesUnited KingdomSpain'
     )
@@ -218,11 +241,11 @@ describe('email extractor hero', () => {
   })
 
   test('ties the hint to the picker', async () => {
-    await mount()
+    await mount({}, { tool: PHONE_TOOL })
     const [trigger] = page.all(node => node.attributes['aria-haspopup'])
     expect(trigger.textContent).toBe('Phone country…')
     expect(byId(page.props(trigger)['aria-describedby']).textContent).toContain(
-      'the first country wins'
+      'Without a country, only numbers written with + are found.'
     )
   })
 })

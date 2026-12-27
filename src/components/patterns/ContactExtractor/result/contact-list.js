@@ -3,7 +3,6 @@ import { Check, Copy } from 'lucide-react'
 import styled from 'styled-components'
 import { theme, touchTargets } from 'theme'
 import Box from 'components/elements/Box'
-import { Button } from 'components/elements/Button/Button'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
 import { ToolSheet } from 'components/patterns/Tools/ToolSurface'
@@ -76,58 +75,23 @@ const ContactRow = ({ value, onCopy }) => {
   )
 }
 
-export const ContactList = ({
-  title,
-  copyAllLabel,
-  values,
-  emptyText,
-  onCopy,
-  onCopyAll
-}) => (
-  <ToolSheet as='section' css={theme({ minWidth: 0, bg: 'white' })}>
-    <Flex
+export const ContactList = ({ values, onCopy }) => (
+  <ToolSheet css={theme({ minWidth: 0, bg: 'white' })}>
+    <Box
+      as='ul'
       css={theme({
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        gap: 3,
-        p: 3,
-        minHeight: '72px'
+        listStyle: 'none',
+        m: 0,
+        p: 0,
+        maxHeight: LIST_MAX_HEIGHT,
+        overflowY: 'auto',
+        '& > li:first-of-type': { borderTop: 0 }
       })}
     >
-      <Text
-        as='h3'
-        css={theme({ fontWeight: 'bold', fontVariantNumeric: 'tabular-nums' })}
-      >
-        {title}
-      </Text>
-      {values.length > 0 && (
-        <Button type='button' aria-label={copyAllLabel} onClick={onCopyAll}>
-          Copy all
-        </Button>
-      )}
-    </Flex>
-    {values.length === 0
-      ? (
-        <Text as='p' css={theme({ px: 3, pb: 3, fontSize: 1, color: 'black60' })}>
-          {emptyText}
-        </Text>
-        )
-      : (
-        <Box
-          as='ul'
-          css={theme({
-            listStyle: 'none',
-            m: 0,
-            p: 0,
-            maxHeight: LIST_MAX_HEIGHT,
-            overflowY: 'auto'
-          })}
-        >
-          {values.slice(0, MAX_ROWS).map(value => (
-            <ContactRow key={value} value={value} onCopy={onCopy} />
-          ))}
-        </Box>
-        )}
+      {values.slice(0, MAX_ROWS).map(value => (
+        <ContactRow key={value} value={value} onCopy={onCopy} />
+      ))}
+    </Box>
     {values.length > MAX_ROWS && (
       <Text
         as='p'

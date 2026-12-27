@@ -18,14 +18,25 @@ export const PHONE_COUNTRIES = [
   'ZA ZM ZW'
 ].flatMap(line => line.split(' '))
 
+const EMAILS_RULE = { selector: 'body', type: 'email' }
+
+const phonesRule = countries => ({
+  selector: 'body',
+  type: countries.length > 0 ? ['phone', { country: countries }] : 'phone'
+})
+
+export const emailsQuery = () => ({
+  data: { emails: EMAILS_RULE },
+  meta: false
+})
+
+export const phonesQuery = (countries = []) => ({
+  data: { phones: phonesRule(countries) },
+  meta: false
+})
+
 export const contactsQuery = (countries = []) => ({
-  data: {
-    emails: { selector: 'body', type: 'email' },
-    phones: {
-      selector: 'body',
-      type: countries.length > 0 ? ['phone', { country: countries }] : 'phone'
-    }
-  },
+  data: { emails: EMAILS_RULE, phones: phonesRule(countries) },
   meta: false
 })
 
@@ -51,14 +62,10 @@ export const countriesOf = value => {
     .slice(0, MAX_COUNTRIES)
 }
 
-const CSV_HEADER = 'type,value'
+export const toCsv = (column, values) =>
+  `${[column, ...values].join('\r\n')}\r\n`
 
-export const toCsv = ({ emails, phones }) =>
-  [
-    CSV_HEADER,
-    ...emails.map(email => `email,${email}`),
-    ...phones.map(phone => `phone,${phone}`)
-  ].join('\r\n') + '\r\n'
-
-export const csvName = pageUrl =>
-  pageUrl ? `${hostnameOf(pageUrl)}-contacts.csv` : 'contacts.csv'
+export const csvName = (contents, pageUrl) => {
+  const name = `${contents.replaceAll(' ', '-')}.csv`
+  return pageUrl ? `${hostnameOf(pageUrl)}-${name}` : name
+}

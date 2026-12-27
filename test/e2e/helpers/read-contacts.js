@@ -1,7 +1,7 @@
 import createClient from 'microlink.io'
 import { beforeAll, describe, expect, test } from 'vitest'
 
-import { contactsQuery, toContacts } from '../../../src/helpers/email-extractor'
+import { contactsQuery, toContacts } from '../../../src/helpers/contacts'
 import { compressHtml, RENDER_URL } from '../../../src/helpers/html-to-image'
 import { PAYLOAD_PARAM } from '../../../src/helpers/html-render-page'
 import { CONTACT_TEXTS } from '../../utils/fixtures/contact-texts'

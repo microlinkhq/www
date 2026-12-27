@@ -4,9 +4,9 @@ import Box from 'components/elements/Box'
 import { Button } from 'components/elements/Button/Button'
 import Text from 'components/elements/Text'
 import { ToolError } from 'components/patterns/ApiError/ToolError'
+import { SIDE_PADDING_BELOW_DESKTOP } from 'components/patterns/Tools/side-margin'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { countImages } from '../shared'
-import { SIDE_PADDING_BELOW_DESKTOP } from '../side-margin'
 import { useRecoverFocus } from './use-recover-focus'
 
 const countRequests = count =>

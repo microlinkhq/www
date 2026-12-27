@@ -1,5 +1,5 @@
 import React, { useEffect } from 'react'
-import { FileText, Mail, Phone, ShieldCheck, Globe } from 'lucide-react'
+import { FileText, Globe } from 'lucide-react'
 import prependHttp from 'prepend-http'
 import { theme } from 'theme'
 import Box from 'components/elements/Box'
@@ -11,23 +11,17 @@ import Caption from 'components/patterns/Caption/Caption'
 import { ToolError } from 'components/patterns/ApiError/ToolError'
 import { ToolExamples } from 'components/patterns/Tools/ToolExamples'
 import { ToolHighlights } from 'components/patterns/Tools/ToolHighlights'
+import { CARD_MARGIN_ON_TABLET } from 'components/patterns/Tools/side-margin'
 import { ToolLoadingState } from 'components/patterns/Tools/ToolLoadingState'
 import { ToolSurface } from 'components/patterns/Tools/ToolSurface'
 import { UrlForm } from 'components/patterns/Tools/UrlForm'
 import { useReferrerPolicy } from 'components/hook/use-referrer-policy'
 import { visuallyHiddenCss } from 'helpers/visually-hidden'
 import { ContactsResult } from '../result'
-import {
-  EXAMPLES,
-  PAGE_INPUT,
-  TEXT_INPUT,
-  TOOL_PATH,
-  isEmpty,
-  summaryOf
-} from '../shared'
+import { PAGE_INPUT, TEXT_INPUT, countOf, otherKind } from '../kinds'
 import { CountryField } from './country-field'
 import { TextForm } from './text-form'
-import { useEmailExtractorState } from './use-email-extractor-state'
+import { useContactExtractorState } from './use-contact-extractor-state'
 
 const LOADING_WIDTH = 860
 const LOADING_HEIGHT = 240
@@ -35,29 +29,30 @@ const LOADING_HEIGHT = 240
 const OPEN_FAILED =
   'We couldn’t open this page. Check the link, and that anyone can see the page without signing in.'
 
-const HIGHLIGHTS = [
-  { Icon: Mail, label: 'Emails' },
-  { Icon: Phone, label: 'Phone numbers' },
-  { Icon: ShieldCheck, label: 'No login, no extension' }
-]
-
 const INPUTS = [
   { value: PAGE_INPUT, label: 'From a page', icon: <Globe size={14} /> },
   { value: TEXT_INPUT, label: 'From text', icon: <FileText size={14} /> }
 ]
 
-const tabId = value => `email-extractor-tab-${value}`
-const panelId = value => `email-extractor-panel-${value}`
+const foundOf = (kind, result) =>
+  result[kind.key].length === 0
+    ? `No ${kind.many} found.`
+    : `${countOf(kind, result)} found.`
 
-const announcementOf = result =>
-  isEmpty(result)
-    ? 'No emails or phone numbers found.'
-    : `${summaryOf(result)} found.`
+const announcementOf = (kind, result) => {
+  const other = otherKind(kind)
+  return result[other.key].length === 0
+    ? foundOf(kind, result)
+    : `${foundOf(kind, result)} ${countOf(other, result)} also found.`
+}
 
-export const Hero = ({ onPageResult }) => {
+export const Hero = ({ tool, onPageResult }) => {
+  const { id, kind } = tool
+  const tabId = value => `${id}-tab-${value}`
+  const panelId = value => `${id}-panel-${value}`
   useReferrerPolicy('no-referrer')
   const { input, countries, page, pasted, handleInput, handleCountries } =
-    useEmailExtractorState()
+    useContactExtractorState(tool)
 
   const isText = input === TEXT_INPUT
   const { result, error, isLoading, retry } = isText ? pasted : page
@@ -69,13 +64,12 @@ export const Hero = ({ onPageResult }) => {
 
   return (
     <Box as='section' id='hero' css={theme({ width: '100%', minWidth: 0 })}>
-      <Heading>Email Extractor</Heading>
+      <Heading>{tool.title}</Heading>
       <Caption forwardedAs='p' css={theme({ pt: [3, 3, 4, 4], px: [4, 0] })}>
-        Paste a link or any text. Get every email address and phone number in
-        it.
+        {tool.lead}
       </Caption>
 
-      <ToolHighlights items={HIGHLIGHTS} />
+      <ToolHighlights items={tool.highlights} />
 
       <Flex css={theme({ pt: [4, 4, 5, 5], justifyContent: 'center' })}>
         <SegmentedTabs
@@ -95,9 +89,9 @@ export const Hero = ({ onPageResult }) => {
         hidden={isText}
       >
         <UrlForm
-          id='email-extractor-url'
+          id={`${id}-url`}
           label='Page link'
-          example='example.com/contact'
+          example={tool.linkExample}
           icon={
             <InputIcon.Microlink
               url={trimmedUrl ? prependHttp(trimmedUrl) : undefined}
@@ -113,8 +107,8 @@ export const Hero = ({ onPageResult }) => {
           onChange={page.handleChange}
         />
         <ToolExamples
-          examples={EXAMPLES}
-          path={TOOL_PATH}
+          examples={tool.examples}
+          path={kind.path}
           onPick={page.handleExample}
         />
       </Box>
@@ -126,6 +120,8 @@ export const Hero = ({ onPageResult }) => {
         hidden={!isText}
       >
         <TextForm
+          id={`${id}-text`}
+          placeholder={tool.textPlaceholder}
           text={pasted.text}
           error={pasted.inputError}
           isLoading={pasted.isLoading}
@@ -134,16 +130,18 @@ export const Hero = ({ onPageResult }) => {
         />
       </Box>
 
-      <CountryField countries={countries} onChange={handleCountries} />
+      {kind.hasCountries && (
+        <CountryField countries={countries} onChange={handleCountries} />
+      )}
 
       <Box role='status' aria-live='polite' css={visuallyHiddenCss}>
-        {result && announcementOf(result)}
+        {result && announcementOf(kind, result)}
       </Box>
 
       {isLoading && !isText && (
-        <ToolSurface css={theme({ mt: 4 })}>
+        <ToolSurface css={theme({ mt: 4, mx: CARD_MARGIN_ON_TABLET })}>
           <ToolLoadingState
-            label='Finding contacts'
+            label={tool.loadingLabel}
             maxWidth={LOADING_WIDTH}
             maxHeight={LOADING_HEIGHT}
           />
@@ -156,11 +154,11 @@ export const Hero = ({ onPageResult }) => {
           error={error}
           fallback={isText ? error.message : OPEN_FAILED}
           onRetry={retry}
-          source='email-extractor'
+          source={id}
         />
       )}
 
-      {result && <ContactsResult result={result} />}
+      {result && <ContactsResult tool={tool} result={result} />}
     </Box>
   )
 }

@@ -4,7 +4,7 @@ import Box from 'components/elements/Box'
 import { CountryPicker } from 'components/elements/CountryPicker/CountryPicker'
 import { URL_FIELD_WIDTH } from 'components/elements/Input/Input'
 import Text from 'components/elements/Text'
-import { MAX_COUNTRIES } from 'helpers/email-extractor'
+import { MAX_COUNTRIES } from 'helpers/contacts'
 
 export const CountryField = ({ countries, onChange }) => {
   const hintId = useId()
@@ -31,7 +31,8 @@ export const CountryField = ({ countries, onChange }) => {
           textWrap: 'balance'
         })}
       >
-        Choose a country to also find local numbers, like{' '}
+        Without a country, only numbers written with + are found. Choose one to
+        also find local numbers, like{' '}
         <Box as='span' css={theme({ whiteSpace: 'nowrap' })}>
           (617) 253-1000
         </Box>

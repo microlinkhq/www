@@ -7,10 +7,12 @@ import {
   contactsQuery,
   countriesOf,
   csvName,
+  emailsQuery,
   fetchContacts,
+  phonesQuery,
   toContacts,
   toCsv
-} from '../../../src/helpers/email-extractor'
+} from '../../../src/helpers/contacts'
 import microlink from '../../../src/helpers/microlink'
 
 vi.mock('../../../src/helpers/microlink', () => ({
@@ -69,15 +71,22 @@ test('a missing answer is an empty result', () => {
   ])
 })
 
+test('the call for one kind asks for it as the shared request does', () => {
+  const { emails, phones } = contactsQuery(['US']).data
+  expect(emailsQuery()).toEqual({ data: { emails }, meta: false })
+  expect(phonesQuery(['US'])).toEqual({ data: { phones }, meta: false })
+  expect(phonesQuery().data.phones.type).toBe('phone')
+})
+
 test('the CSV has one contact per line', () => {
-  expect(toCsv({ emails: ['a@example.com'], phones: ['+16172531000'] })).toBe(
-    'type,value\r\nemail,a@example.com\r\nphone,+16172531000\r\n'
+  expect(toCsv('email', ['a@example.com', 'b@example.com'])).toBe(
+    'email\r\na@example.com\r\nb@example.com\r\n'
   )
 })
 
 test('the CSV is named after its page', () => {
-  expect(csvName('https://www.example.com/contact')).toBe(
-    'example.com-contacts.csv'
+  expect(csvName('phone numbers', 'https://www.example.com/contact')).toBe(
+    'example.com-phone-numbers.csv'
   )
-  expect(csvName()).toBe('contacts.csv')
+  expect(csvName('emails')).toBe('emails.csv')
 })
