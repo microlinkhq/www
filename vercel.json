@@ -731,6 +731,10 @@
       "destination": "/docs/api/basics/error-codes#eevaluate"
     },
     {
+      "source": "/etype",
+      "destination": "/docs/api/basics/error-codes#etype"
+    },
+    {
       "source": "/ededupe",
       "destination": "/docs/api/basics/error-codes#ededupe"
     },

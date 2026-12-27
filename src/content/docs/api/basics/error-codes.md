@@ -162,6 +162,18 @@ You need an API key for using `data.<name>.evaluate` query parameter. The free o
 
 Send the request with an [API key](/docs/api/basics/authentication) to [pro.microlink.io](/docs/api/basics/endpoint). The [free one](https://dashboard.microlink.io/signup) works, with no card.
 
+## ETYPE
+
+**Message**
+
+You need an API key for using `data.<name>.type` query parameter. The free one works: https://dashboard.microlink.io/signup
+
+**Solution**
+
+Only a function as the `type` of a [data](/docs/api/parameters/data) rule needs a key. The named types, such as `number` or `date`, work without one.
+
+Send the request with an [API key](/docs/api/basics/authentication) to [pro.microlink.io](/docs/api/basics/endpoint). The [free one](https://dashboard.microlink.io/signup) works, with no card.
+
 ## EDEDUPE
 
 **Message**
@@ -498,11 +510,11 @@ In order to [authenticate](/docs/api/basics/authentication/) your requests, you 
 
 **Message**
 
-You need a <ProBadge/> plan for using `prompt` query parameter.
+You need a pro plan for using `prompt` query parameter.
 
 **Solution**
 
-`prompt` writes and runs code against the page, so the free endpoint and a free API key both refuse it. Send the request with an [API key](/docs/api/basics/authentication) of a <ProBadge/> plan. `prompt` next to [function](/docs/api/parameters/function) is a value for that function and is not affected.
+`prompt` writes and runs code against the page, so the free endpoint and a free API key both refuse it. Send the request with the [API key](/docs/api/basics/authentication) of a [paid plan](/pricing) to [pro.microlink.io](/docs/api/basics/endpoint). `prompt` next to [function](/docs/api/parameters/function) is a value for that function and is not affected.
 
 ## EPROXY
 
