@@ -100,6 +100,12 @@ const TerminalTitle = ({ children }) => (
   </TerminalTitleWrapper>
 )
 
+const firstLineBesideAction = css`
+  .code-line:first-child {
+    ${theme({ boxSizing: 'border-box', pr: 4 })}
+  }
+`
+
 export const TerminalText = styled('div')`
   padding: ${props =>
     props.$autoHeight ? `${space[3]} 8px` : '0 8px 8px 8px'};
@@ -123,6 +129,9 @@ export const TerminalText = styled('div')`
   div > span {
     padding: 0 8px;
   }
+
+  ${props =>
+    props.$compactAction && !props.$centeredAction && firstLineBesideAction}
 
   > div {
     width: 100%;
