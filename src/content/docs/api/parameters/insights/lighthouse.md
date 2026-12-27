@@ -77,6 +77,10 @@ Any other setting is ignored.
 
 The Lighthouse settings that send request headers, `extraHeaders` and `emulatedUserAgent`, need an API key, the free one included, the same as [headers](/docs/api/parameters/headers). Without one they are rejected with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery).
 
+A credential in `extraHeaders` is sent only to requests for the origin of [url](/docs/api/parameters/url): the same scheme, host, and port. Third-party images, scripts, and API calls, other subdomains, and redirects to another origin do not get it, and neither does a popup, a service worker, or a WebSocket. If `url` itself redirects to another origin, such as from `example.com` to `www.example.com`, pass the final URL.
+
+Every header counts as a credential, `authorization`, `cookie`, and your own headers included, except `accept`, `accept-encoding`, `accept-language`, `cache-control`, `dnt`, `range`, `referer`, `user-agent`, `sec-gpc`, `sec-ch-*`, and `sec-fetch-*`. Those go with every request of the page. The report's `configSettings.extraHeaders` lists only them.
+
 Pass `headers` and `proxy` at the top level, not inside `insights.lighthouse`: nested, they are ignored.
 
 You can use `'preset'` to load a set of specific Lighthouse settings at once:
