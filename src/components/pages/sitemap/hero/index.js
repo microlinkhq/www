@@ -5,8 +5,9 @@ import prependHttp from 'prepend-http'
 import Box from 'components/elements/Box'
 import Heading from 'components/elements/Heading'
 import InputIcon from 'components/elements/Input/InputIcon'
+import { visuallyHiddenCss } from 'helpers/visually-hidden'
 import Caption from 'components/patterns/Caption/Caption'
-import { Results } from 'components/pages/sitemap/results'
+import { Results, announcementOf } from 'components/pages/sitemap/results'
 import { UrlForm } from 'components/patterns/Tools/UrlForm'
 import { ToolError } from 'components/patterns/ApiError/ToolError'
 import { ToolHighlights } from 'components/patterns/Tools/ToolHighlights'
@@ -106,8 +107,13 @@ export const Hero = () => {
         />
       )}
 
+      <Box role='status' aria-live='polite' css={visuallyHiddenCss}>
+        {sitemap && announcementOf(sitemap, result.filters)}
+      </Box>
+
       {sitemap && (
         <Results
+          site={new URL(result.site).host}
           sitemap={sitemap}
           filters={result.filters}
           isLoadingMore={isLoadingMore}

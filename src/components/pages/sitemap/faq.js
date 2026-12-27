@@ -30,8 +30,8 @@ export const TOP_FAQ_ITEMS = [
           /sitemap-index.xml.
         </div>
         <div>
-          You can also paste the address of a sitemap file, and it reads only
-          that one.
+          It lists the whole site even when you paste one of its pages. Paste
+          the address of a sitemap file to read only that one.
         </div>
       </>
     )

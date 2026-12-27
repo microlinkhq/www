@@ -406,6 +406,15 @@ describe('sitemap hero', () => {
     })
   })
 
+  test('another page of the same site is the same list', async () => {
+    await mount()
+    await submit('example.com/a')
+    await settle(0, 'resolve', FOUND)
+    await submit('example.com/b')
+    expect(requests).toHaveLength(1)
+    expect(page.text()).toContain('On example.com, with the last change date.')
+  })
+
   describe('an answer', () => {
     test('shows how many pages there are and when each one changed', async () => {
       await mount()
@@ -493,6 +502,46 @@ describe('sitemap hero', () => {
       await settle(1, 'resolve', LAST)
       expect(page.text()).toContain(OTHER_URL)
       expect(page.text()).not.toContain(NEXT_URL)
+    })
+
+    test('a late answer does not touch the pages another site is loading', async () => {
+      const second = answerOf([OTHER_URL], { total: 2, cursor: 'other' })
+      await listFirst()
+      await loadMore()
+      await submit('example.org')
+      await settle(2, 'resolve', second)
+      await loadMore()
+      await settle(3, 'resolve', answerOf(['https://example.org/c']))
+      await settle(1, 'resolve', LAST)
+      expect(page.text()).toContain(OTHER_URL)
+      expect(page.text()).toContain('https://example.org/c')
+      expect(page.text()).not.toContain(NEXT_URL)
+    })
+
+    test('a second click while loading sends nothing', async () => {
+      await listFirst()
+      const button = buttonNamed('Load more')
+      await clickWithoutWaiting(button)
+      await clickWithoutWaiting(button)
+      expect(requests).toHaveLength(2)
+    })
+
+    test('says that copy and download cover only the loaded pages', async () => {
+      await listFirst()
+      expect(buttonNamed('Copy loaded')).toBeDefined()
+      expect(buttonNamed('Download loaded')).toBeDefined()
+      await loadMore()
+      await settle(1, 'resolve', LAST)
+      expect(buttonNamed('Copy all')).toBeDefined()
+    })
+
+    test('moves focus to the count when the button goes away', async () => {
+      await listFirst()
+      await loadMore()
+      await settle(1, 'resolve', LAST)
+      const [count] = page.all(node => node.attributes.tabindex === '-1')
+      expect(count.textContent).toBe('2 pages')
+      expect(count.focusRuns).toBe(1)
     })
 
     test('downloads every page loaded so far', async () => {

@@ -28,10 +28,15 @@ const toQuery = (url, { include, subdomains }) => ({
   ...(subdomains && { subdomains: 'true' })
 })
 
+const siteKeyOf = value => {
+  const url = WEB_URL.resolve(value.trim())
+  return url ? toSiteUrl(url) : value
+}
+
 const SITEMAP_REQUEST = {
   ...WEB_URL,
   keyOf: (value, filters) =>
-    `${WEB_URL.keyOf(value)} ${JSON.stringify(toSentFilters(filters))}`,
+    `${siteKeyOf(value)} ${JSON.stringify(toSentFilters(filters))}`,
   emptyMessage: 'Enter a URL to inspect.',
   invalidMessage: 'Enter a valid URL format.',
   errorMessage: "We couldn't list the pages of this site.",

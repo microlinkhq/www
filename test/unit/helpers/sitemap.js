@@ -47,7 +47,9 @@ test.each([
   ['  ', ''],
   [' /blog/* ', '/blog/*'],
   ['blog/*', '/blog/*'],
-  ['*', '/*']
+  ['*', '/*'],
+  ['https://shop.com/blog/*', '/blog/*'],
+  ['https://shop.com', '']
 ])('the path %j is sent as %j', (typed, sent) => {
   expect(toPathPattern(typed)).toBe(sent)
 })

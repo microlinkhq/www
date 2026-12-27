@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect, useRef } from 'react'
 import { theme, layout } from 'theme'
 import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
@@ -29,9 +29,12 @@ const emptyMessageFor = ({ include }) =>
     ? `No page matches ${include}. Use * for any text, such as /blog/*.`
     : 'No pages found on this site.'
 
+export const announcementOf = (sitemap, filters) =>
+  sitemap.pages.length > 0 ? countOf(sitemap) : emptyMessageFor(filters)
+
 const ActionButton = props => <Button type='button' {...props} />
 
-const Actions = ({ pages }) => {
+const Actions = ({ pages, isPartial }) => {
   const [ClipboardComponent, toClipboard] = useClipboard()
 
   return (
@@ -39,12 +42,17 @@ const Actions = ({ pages }) => {
       <ClipboardComponent />
       <ActionButton
         onClick={() => {
-          toClipboard({ copy: toText(pages), text: 'URLs copied' })
+          toClipboard({
+            copy: toText(pages),
+            text: `${formatNumber(pages.length)} URLs copied`
+          })
         }}
       >
-        Copy all
+        {isPartial ? 'Copy loaded' : 'Copy all'}
       </ActionButton>
-      <ActionButton onClick={() => downloadTxt(pages)}>Download</ActionButton>
+      <ActionButton onClick={() => downloadTxt(pages)}>
+        {isPartial ? 'Download loaded' : 'Download'}
+      </ActionButton>
     </Flex>
   )
 }
@@ -68,54 +76,81 @@ const LoadMore = ({ isLoading, error, onLoadMore }) => (
   </>
 )
 
-const Pages = ({ sitemap, isLoadingMore, moreError, onLoadMore }) => (
-  <>
-    <Flex
-      css={theme({
-        alignItems: ['flex-start', 'center'],
-        justifyContent: 'space-between',
-        gap: 2,
-        mb: 3,
-        flexWrap: 'wrap',
-        px: [2, 0]
-      })}
-    >
-      <Box css={theme({ minWidth: 0 })}>
-        <Text
-          aria-live='polite'
-          css={theme({
-            fontWeight: 'bold',
-            fontVariantNumeric: 'tabular-nums'
-          })}
-        >
-          {countOf(sitemap)}
-        </Text>
-        <Text css={theme({ fontSize: 1, color: 'black60', mt: 1 })}>
-          With the date each page last changed.
-        </Text>
+const useFocusAfterLastPage = cursor => {
+  const ref = useRef(null)
+  const hadCursorRef = useRef(false)
+
+  useEffect(() => {
+    if (hadCursorRef.current && !cursor) ref.current.focus()
+    hadCursorRef.current = Boolean(cursor)
+  }, [cursor])
+
+  return ref
+}
+
+const Pages = ({ site, sitemap, isLoadingMore, moreError, onLoadMore }) => {
+  const countRef = useFocusAfterLastPage(sitemap.cursor)
+  const hasDates = sitemap.pages.some(({ lastmod }) => lastmod)
+
+  return (
+    <>
+      <Flex
+        css={theme({
+          alignItems: ['flex-start', 'center'],
+          justifyContent: 'space-between',
+          gap: 2,
+          mb: 3,
+          flexWrap: 'wrap',
+          px: [2, 0]
+        })}
+      >
+        <Box css={theme({ minWidth: 0 })}>
+          <Text
+            ref={countRef}
+            tabIndex={-1}
+            css={theme({
+              fontWeight: 'bold',
+              fontVariantNumeric: 'tabular-nums'
+            })}
+          >
+            {countOf(sitemap)}
+          </Text>
+          <Text
+            css={theme({
+              fontSize: 1,
+              color: 'black60',
+              mt: 1,
+              overflowWrap: 'anywhere'
+            })}
+          >
+            {hasDates
+              ? `On ${site}, with the last change date.`
+              : `On ${site}.`}
+          </Text>
+        </Box>
+        <Actions pages={sitemap.pages} isPartial={Boolean(sitemap.cursor)} />
+      </Flex>
+      <Box
+        css={theme({
+          border: 1,
+          borderColor: 'black10',
+          borderRadius: 3,
+          overflow: 'hidden',
+          bg: 'white'
+        })}
+      >
+        <UrlList pages={sitemap.pages} />
       </Box>
-      <Actions pages={sitemap.pages} />
-    </Flex>
-    <Box
-      css={theme({
-        border: 1,
-        borderColor: 'black10',
-        borderRadius: 3,
-        overflow: 'hidden',
-        bg: 'white'
-      })}
-    >
-      <UrlList pages={sitemap.pages} />
-    </Box>
-    {sitemap.cursor && (
-      <LoadMore
-        isLoading={isLoadingMore}
-        error={moreError}
-        onLoadMore={onLoadMore}
-      />
-    )}
-  </>
-)
+      {sitemap.cursor && (
+        <LoadMore
+          isLoading={isLoadingMore}
+          error={moreError}
+          onLoadMore={onLoadMore}
+        />
+      )}
+    </>
+  )
+}
 
 export const Results = ({ filters, ...props }) => {
   const { pages, errors } = props.sitemap
@@ -137,7 +172,6 @@ export const Results = ({ filters, ...props }) => {
         : (
           <Text
             as='p'
-            aria-live='polite'
             css={theme({ fontSize: 1, color: 'black80', textAlign: 'center' })}
           >
             {emptyMessageFor(filters)}

@@ -7,8 +7,10 @@ export const toSiteUrl = url => {
   return SITEMAP_FILE.test(pathname) ? url : origin
 }
 
+const WEB_ORIGIN = /^https?:\/\/[^/]+/i
+
 export const toPathPattern = value => {
-  const pattern = value.trim()
+  const pattern = value.trim().replace(WEB_ORIGIN, '')
   return !pattern || pattern.startsWith('/') ? pattern : `/${pattern}`
 }
 
