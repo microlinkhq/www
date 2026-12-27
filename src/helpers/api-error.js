@@ -23,7 +23,10 @@ const ERROR_META = {
   },
   EPDFTOOLARGE: { title: 'Document too large', showRetry: false },
   EPAGERANGE: { title: 'Page range not found', showRetry: false },
-  EIMAGESIZE: { title: 'Screenshot too large for WebP', showRetry: false },
+  EIMAGESIZE: {
+    title: 'Screenshot too large for its format',
+    showRetry: false
+  },
   EPROXYNEEDED: { title: 'Antibot detected', showRetry: false },
   EFUNCTION: { title: 'Functions need an API key', showRetry: false },
   EEVALUATE: { title: 'Evaluate needs an API key', showRetry: false },
