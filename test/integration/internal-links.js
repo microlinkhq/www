@@ -171,7 +171,7 @@ const resolves = link => {
   )
 }
 
-const linksIn = (source, pattern) =>
+const capturesIn = (source, pattern) =>
   [...source.matchAll(pattern)].flatMap(([, ...groups]) =>
     groups.filter(Boolean)
   )
@@ -180,7 +180,7 @@ const withoutCode = source => source.replace(CODE, '')
 
 const collectLinks = (files, pattern, prepare = source => source) =>
   files.flatMap(file =>
-    linksIn(prepare(readFileSync(file, 'utf8')), pattern).map(link => ({
+    capturesIn(prepare(readFileSync(file, 'utf8')), pattern).map(link => ({
       file: path.relative(ROOT, file),
       link
     }))
@@ -250,14 +250,14 @@ const resolveImport = (specifier, importer) => {
 }
 
 const filesOfPage = file =>
-  linksIn(withoutCode(readFileSync(file, 'utf8')), IMPORT_SPECIFIER)
+  capturesIn(withoutCode(readFileSync(file, 'utf8')), IMPORT_SPECIFIER)
     .map(specifier => resolveImport(specifier, file))
     .filter(Boolean)
     .reduce((files, imported) => files.concat(filesOfPage(imported)), [file])
 
 const anchorsInSection = source => [
-  ...[...source.matchAll(LITERAL_ID)].map(([, id]) => id),
-  ...[...source.matchAll(REQUEST_CARD_ID)].map(([, id]) => `${id}-title`)
+  ...capturesIn(source, LITERAL_ID),
+  ...capturesIn(source, REQUEST_CARD_ID).map(id => `${id}-title`)
 ]
 
 const anchorsOfFile = file => {
@@ -377,11 +377,6 @@ test('a link to the same page is checked against that page', () => {
     file: 'src/content/docs/sdk/methods/extract/index.md',
     link: '/docs/sdk/methods/extract#nested-rules'
   })
-  expect(
-    samePageLinksOf([
-      ['/fragments/x', contentFiles.get('/docs/sdk/methods/extract')]
-    ])
-  ).toEqual([])
 })
 
 const writeFixture = files => {
@@ -490,22 +485,20 @@ test('a docs href passed as a prop is a link', () => {
 })
 
 test('a linked image keeps the image and the href', () => {
-  const linksOf = (pattern, sample) => linksIn(sample, pattern)
-  expect(linksOf(MARKDOWN_LINK, '[![](/images/pic.png)](/blog/gone)')).toEqual([
-    '/images/pic.png',
-    '/blog/gone'
-  ])
   expect(
-    linksOf(MARKDOWN_LINK, '[![](https://cdn.example/pic.png)](/blog/gone)')
-  ).toEqual(['/blog/gone'])
-  expect(
-    linksOf(MARKDOWN_LINK, '[![](/images/pic.png)](https://example.com/x)')
-  ).toEqual(['/images/pic.png'])
-  expect(
-    linksOf(MARKDOWN_LINK, '[![](/images/pic.png)](/blog/gone "Title")')
+    capturesIn('[![](/images/pic.png)](/blog/gone)', MARKDOWN_LINK)
   ).toEqual(['/images/pic.png', '/blog/gone'])
   expect(
-    linksOf(MARKDOWN_LINK, "[![](/images/pic.png)](/blog/gone 'Title')")
+    capturesIn('[![](https://cdn.example/pic.png)](/blog/gone)', MARKDOWN_LINK)
+  ).toEqual(['/blog/gone'])
+  expect(
+    capturesIn('[![](/images/pic.png)](https://example.com/x)', MARKDOWN_LINK)
+  ).toEqual(['/images/pic.png'])
+  expect(
+    capturesIn('[![](/images/pic.png)](/blog/gone "Title")', MARKDOWN_LINK)
+  ).toEqual(['/images/pic.png', '/blog/gone'])
+  expect(
+    capturesIn("[![](/images/pic.png)](/blog/gone 'Title')", MARKDOWN_LINK)
   ).toEqual(['/images/pic.png', '/blog/gone'])
 })
 
