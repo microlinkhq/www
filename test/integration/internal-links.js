@@ -47,8 +47,13 @@ const HEADING_TAG = /^H[1-6]$/
 const DOM_TAG = /^[a-z]/
 const LITERAL_ID = /(?<![\w-])id=["']([^"']+)["']/g
 const IMPORT = /^import\s+([^'"]*?)\s+from\s+['"]([^'"]+)['"]/gm
-const REEXPORT = /^export\s+(\*|\{[^}]*\})\s+from\s+['"]([^'"]+)['"]/gm
+const REEXPORT =
+  /^export\s+(\*(?:\s+as\s+\w+)?|\{[^}]*\})\s+from\s+['"]([^'"]+)['"]/gm
+const LOCAL_EXPORT =
+  /^export\s+(?:default\s+(\w+)\s*;?\s*$|(\{[^}]*\})(?!\s*from\b))/gm
 const EVERY_EXPORT = '*'
+const DEFAULT_EXPORT = 'default'
+const EXPRESSION_NODE = /(?:Expression|mdxjsEsm)$/
 const STRING_LITERAL = /^\s*["'](.*)["']\s*$/
 const JSX_COMMENT = /\{\s*\/\*[\s\S]*?\*\/\s*\}/g
 const BLOCK_COMMENT = /\/\*[\s\S]*?\*\//g
@@ -239,7 +244,7 @@ const bindingsIn = clause => {
     .map(([name, local = name]) => ({ name, local }))
   if (!standalone) return bindings
   if (standalone !== EVERY_EXPORT) {
-    return [{ name: 'default', local: standalone }, ...bindings]
+    return [{ name: DEFAULT_EXPORT, local: standalone }, ...bindings]
   }
   const [, local] = clause.match(/\*\s+as\s+(\w+)/) ?? []
   return [{ name: EVERY_EXPORT, local }, ...bindings]
@@ -255,25 +260,37 @@ const renderedImports = (source, rendered) =>
     }))
     .filter(({ names }) => names.length > 0)
 
+const exportedAs = (bindings, wanted) =>
+  bindings
+    .filter(
+      ({ local }) => wanted.includes(local) || wanted.includes(EVERY_EXPORT)
+    )
+    .map(({ name }) => name)
+
+const passedOn = (source, wanted) =>
+  [...source.matchAll(LOCAL_EXPORT)].flatMap(([, standalone, clause]) =>
+    exportedAs(
+      standalone
+        ? [{ name: standalone, local: DEFAULT_EXPORT }]
+        : bindingsIn(clause),
+      wanted
+    )
+  )
+
 const reexports = (source, wanted) =>
   [...source.matchAll(REEXPORT)]
     .map(([, clause, specifier]) => ({
       specifier,
       names:
         clause === EVERY_EXPORT
-          ? wanted
-          : bindingsIn(clause)
-            .filter(
-              ({ local }) =>
-                wanted.includes(local) || wanted.includes(EVERY_EXPORT)
-            )
-            .map(({ name }) => name)
+          ? wanted.filter(name => name !== DEFAULT_EXPORT)
+          : exportedAs(bindingsIn(clause), wanted)
     }))
     .filter(({ names }) => names.length > 0)
 
 const expressionsOf = node =>
   [node, ...(node.attributes ?? []).map(({ value }) => value)]
-    .filter(candidate => candidate?.type?.endsWith('Expression'))
+    .filter(candidate => EXPRESSION_NODE.test(candidate?.type))
     .map(({ value }) => value.replace(BLOCK_COMMENT, ''))
 
 const linksOfNode = node => [
@@ -288,7 +305,7 @@ const isHash = link => typeof link === 'string' && /^#./.test(link)
 const collectReferences = () => (tree, file) => {
   const { links, esm, rendered } = file.data
   visit(tree, node => {
-    if (node.type === 'mdxjsEsm') return esm.push(node.value)
+    if (node.type === 'mdxjsEsm') esm.push(node.value)
     if (node.name) rendered.add(node.name.split('.')[0])
     links.push(...linksOfNode(node).filter(isHash))
     for (const expression of expressionsOf(node)) {
@@ -330,7 +347,10 @@ const readSection = source => {
     ],
     links: capturesIn(markup, HASH_PROP),
     importsOf: wanted => [
-      ...renderedImports(source, rendered),
+      ...renderedImports(
+        source,
+        new Set([...rendered, ...passedOn(source, wanted)])
+      ),
       ...reexports(source, wanted)
     ]
   }
@@ -375,7 +395,7 @@ const filesOfPage = page => {
       if (imported) walk(imported, names)
     }
   }
-  walk(page, ['default'])
+  walk(page, [DEFAULT_EXPORT])
   return [...files]
 }
 
@@ -667,6 +687,89 @@ test('a section brings the files it renders through relative imports', () => {
   expect(landsOnHeading('/sections#gone')).toBe(false)
   expect(landsOnHeading('/sections#unused')).toBe(false)
   contentFiles.delete('/sections')
+  rmSync(dir, { recursive: true })
+})
+
+test('a component rendered by an export of the page brings its file', () => {
+  const { dir, fixture } = writeFixture({
+    'page.md': [
+      "import Real from './real.md'",
+      '',
+      'export const Demo = () => <Real />',
+      "export const Jump = () => <a href='#real'>Real</a>",
+      '',
+      '<Demo />'
+    ],
+    'real.md': ['## Real']
+  })
+  const page = fixture('page.md')
+
+  expect(filesOfPage(page)).toEqual(['page.md', 'real.md'].map(fixture))
+  expect(samePageLinksOf([['/page', page]]).map(({ link }) => link)).toEqual([
+    '/page#real'
+  ])
+  rmSync(dir, { recursive: true })
+})
+
+test('a section that passes an import on brings its file', () => {
+  const { dir, fixture } = writeFixture({
+    'page.md': [
+      "import { Named, Default, Space, Theirs } from './barrel'",
+      '',
+      '<Named />',
+      '<Default />',
+      '<Space.Item />',
+      '<Theirs />'
+    ],
+    'barrel.js': [
+      "import Card from './named'",
+      "import Skipped from './skipped'",
+      "import Theirs from './skipped'",
+      "export { Theirs } from './theirs'",
+      "export * as Space from './space'",
+      "export { default as Default } from './default'",
+      'export { Card as Named, Skipped }'
+    ],
+    'default.js': [
+      "import Target from './target'",
+      'export { Unused } from "./skipped"',
+      'export default Target'
+    ],
+    'named.js': ["export default () => <i id='named' />"],
+    'target.js': ["export default () => <i id='target' />"],
+    'space.js': ["export const Item = () => <i id='space' />"],
+    'theirs.js': ["export const Theirs = () => <i id='theirs' />"],
+    'skipped.js': ["export default () => <i id='skipped' />"]
+  })
+
+  expect(filesOfPage(fixture('page.md'))).toEqual(
+    [
+      'page.md',
+      'barrel.js',
+      'named.js',
+      'theirs.js',
+      'space.js',
+      'default.js',
+      'target.js'
+    ].map(fixture)
+  )
+  rmSync(dir, { recursive: true })
+})
+
+test('a star export does not pass a default export on', () => {
+  const { dir, fixture } = writeFixture({
+    'page.md': ["import Hero from './barrel'", '', '<Hero />'],
+    'barrel.js': [
+      "export { default } from './hero'",
+      "export * from './helpers'"
+    ],
+    'hero.js': ['export default () => <i />'],
+    'helpers.js': ["export const Helper = () => <i id='helper' />"]
+  })
+
+  expect(filesOfPage(fixture('page.md'))).toEqual(
+    ['page.md', 'barrel.js', 'hero.js'].map(fixture)
+  )
   rmSync(dir, { recursive: true })
 })
 
