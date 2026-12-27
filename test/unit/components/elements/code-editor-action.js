@@ -62,8 +62,9 @@ describe('code editor copy action', () => {
         npm install a
       </CodeEditor>
     )
-    expect(renderMarkup(block)).toContain(HEADER_SPACER)
-    expect(renderMarkup(block)).toContain('<nav>language tabs</nav>')
+    const markup = renderMarkup(block)
+    expect(markup).toContain(HEADER_SPACER)
+    expect(markup).toContain('<nav>language tabs</nav>')
     expect(stylesOf(block)).not.toMatch(FIRST_LINE_RESERVED_FOR_ICON)
     expect(stylesOf(block)).not.toMatch(RESERVED_FOR_ICON)
   })
