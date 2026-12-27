@@ -262,6 +262,13 @@ describe('sitemap hero', () => {
     expect(requests).toHaveLength(1)
   })
 
+  test('following a link inside the empty page keeps what is typed', async () => {
+    await mount()
+    await page.type(field(), 'example.or')
+    await goBackTo('')
+    expect(value()).toBe('example.or')
+  })
+
   test('returning from an invalid url to the shown site clears the error without a request', async () => {
     await mount()
     await submit('example.com')

@@ -221,6 +221,25 @@ test('following a link inside the page keeps the result', async () => {
   expect(mocks.fetchBrand).toHaveBeenCalledTimes(1)
 })
 
+test('following a link inside the empty page keeps the input error', async () => {
+  await renderHook()
+  await act(async () => view.submit('nodot'))
+  await act(async () => popstate())
+  expect(view.inputError).toBe('Enter a valid URL format.')
+})
+
+test('the shown domain under another address keeps the result', async () => {
+  await renderHook()
+  mocks.fetchBrand.mockResolvedValue({ name: 'acme' })
+  await act(async () => view.submit('acme.com'))
+  vi.stubGlobal('window', {
+    ...window,
+    location: { search: '?url=acme.com&colorScheme=light' }
+  })
+  await act(async () => popstate())
+  expect(mocks.fetchBrand).toHaveBeenCalledTimes(1)
+})
+
 test('going back to the other scheme of the same domain loads it', async () => {
   await renderHook()
   mocks.fetchBrand.mockResolvedValue({ name: 'acme' })

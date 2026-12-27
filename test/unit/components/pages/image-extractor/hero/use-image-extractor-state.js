@@ -33,7 +33,12 @@ beforeEach(async () => {
     vi.fn(async () => [])
   )
   vi.stubGlobal('__query', {})
-  vi.stubGlobal('__setQuery', vi.fn())
+  vi.stubGlobal(
+    '__setQuery',
+    vi.fn(next => {
+      globalThis.__query = next
+    })
+  )
   location = { search: '' }
   root = createHeadlessRoot({
     window: {
@@ -129,6 +134,12 @@ test('following a link inside the page keeps the images', async () => {
   await run(() => popstate())
   expect(view.images).toEqual([])
   expect(globalThis.__fetchImages).toHaveBeenCalledTimes(1)
+})
+
+test('following a link inside the empty page keeps what is typed', async () => {
+  await run(() => view.handleChange({ target: { value: EXAMPLE } }))
+  await run(() => popstate())
+  expect(view.inputUrl).toBe(EXAMPLE)
 })
 
 test('going back to another page loads its images', async () => {

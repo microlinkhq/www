@@ -253,6 +253,23 @@ describe('useVideoDownloaderState', () => {
     expect(requests).toHaveLength(1)
   })
 
+  test('following a link inside the empty page keeps what is typed', async () => {
+    await mount()
+    await run(() => view.handleChange({ target: { value: 'x.com/b' } }))
+    await run(() => popstate())
+    expect(view.inputUrl).toBe('x.com/b')
+  })
+
+  test('the shown url under another address keeps the video', async () => {
+    await mount()
+    await submit('x.com/a/status/1')
+    await settle(0, 'resolve', FOUND)
+    location.search = '?url=x.com%2Fa%2Fstatus%2F1&utm_source=feed'
+    await run(() => popstate())
+    expect(view.result).toBe(FOUND)
+    expect(requests).toHaveLength(1)
+  })
+
   test('going back and forward between two urls loads each one', async () => {
     await mount()
     await submit('x.com/a/status/1')

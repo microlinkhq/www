@@ -50,12 +50,13 @@ export const useLinkedInInspectorState = () => {
   )
 
   useQueryLoad({
+    query,
     onOpen: useCallback(() => open(query.url), [open, query.url]),
     onPopState: useCallback(
       params => {
         const url = params.get('url') || ''
-        if (isCurrent(url)) return
         setQuery(toQuery(url), { replace: true, navigate: false })
+        if (isCurrent(url)) return
         open(url)
       },
       [isCurrent, open, setQuery]

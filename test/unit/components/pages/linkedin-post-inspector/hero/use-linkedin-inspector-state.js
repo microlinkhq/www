@@ -222,6 +222,23 @@ describe('useLinkedInInspectorState', () => {
     expect(requests).toHaveLength(1)
   })
 
+  test('following a link inside the empty page keeps what is typed', async () => {
+    await mount()
+    await run(() => view.handleChange({ target: { value: 'stripe.com' } }))
+    await run(() => popstate())
+    expect(view.inputUrl).toBe('stripe.com')
+  })
+
+  test('the shown url under another address keeps the result', async () => {
+    await mount()
+    await submit('stripe.com')
+    await settle(0, 'resolve', PAGE)
+    location.search = '?url=https%3A%2F%2Fstripe.com'
+    await run(() => popstate())
+    expect(view.result).toBe(PAGE)
+    expect(requests).toHaveLength(1)
+  })
+
   test('going back to the previous url loads it again', async () => {
     await mount()
     await submit('stripe.com')

@@ -53,6 +53,7 @@ export const useSitemapState = () => {
   )
 
   useQueryLoad({
+    query,
     onOpen: useCallback(() => open(query.url), [open, query.url]),
     onPopState: useCallback(
       params => {

@@ -58,6 +58,7 @@ export const useTweetScreenshotState = () => {
   )
 
   useQueryLoad({
+    query,
     onOpen: useCallback(
       () => open(query.url, themeOf(query.theme)),
       [open, query.url, query.theme]
