@@ -58,11 +58,11 @@ The [page API guide](/docs/guides/data-extraction/page-api) goes through each st
 
 ## Up to 100 responses in one request
 
-- Only calls the page makes by itself are read. If a call starts after a click or a scroll, add [click](/docs/api/parameters/click) or [scroll](/docs/api/parameters/scroll) to the request.
+- The calls the page makes while it opens are read. If a call starts after a click or a scroll, add [click](/docs/api/parameters/click) or [scroll](/docs/api/parameters/scroll) to the request.
 - One request returns up to 100 responses, and up to 20 of them with a body.
 - Each body can have up to 2&nbsp;MiB, and all of them together up to 8&nbsp;MiB. A body over a limit comes back as null, with the reason.
 
-The headers are the ones the site sent. They can include tokens and cookies, in set-cookie, so do not publish them.
+The headers are the ones the site sent. They can include tokens, and cookies in set-cookie, so do not publish them.
 
 ## Get started
 
