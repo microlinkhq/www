@@ -391,6 +391,10 @@ const writeFixture = files => {
   return name => path.join(dir, name)
 }
 
+test('a section component renders only its own ids', () => {
+  expect(anchorsInSection("<a data-id='data' id='own' />")).toEqual(['own'])
+})
+
 test('same-page links and imports are read outside code', () => {
   const fixture = writeFixture({
     'page.md': [
