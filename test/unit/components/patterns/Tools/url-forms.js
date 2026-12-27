@@ -2,6 +2,7 @@ import { createElement } from 'react'
 import { afterEach, describe, expect, onTestFinished, test, vi } from 'vitest'
 
 import { Hero as DesignMd } from '../../../../../src/components/pages/design-md/hero'
+import { Hero as EmailExtractor } from '../../../../../src/components/pages/email-extractor/hero'
 import { Hero as ImageExtractor } from '../../../../../src/components/pages/image-extractor/hero'
 import { Hero as LinkedIn } from '../../../../../src/components/pages/linkedin-post-inspector/hero'
 import { Hero as SharingDebugger } from '../../../../../src/components/pages/sharing-debugger/hero'
@@ -38,6 +39,7 @@ vi.mock('components/pages/sharing-debugger/metatags', () => ({
 const FORMS = [
   [VideoDownloader, 'video-url', 'Video link', 'Find video'],
   [ImageExtractor, 'image-extractor-url', 'Page link', 'Get images'],
+  [EmailExtractor, 'email-extractor-url', 'Page link', 'Extract'],
   [Tweet, 'post-url', 'Post link', 'Capture'],
   [LinkedIn, 'inspect-url', 'URL', 'Inspect'],
   [Sitemap, 'sitemap-url', 'Site URL', 'List URLs'],
@@ -54,7 +56,8 @@ describe.each(FORMS)('URL form %#', (Hero, id, label, action) => {
     page = await mountInFakeDom(createElement(Hero), {
       window: {
         location: { search: '' },
-        getComputedStyle: () => ({ 'font-size': '16px' })
+        getComputedStyle: () => ({ 'font-size': '16px' }),
+        matchMedia: () => ({ matches: false })
       }
     })
   }

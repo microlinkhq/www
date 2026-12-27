@@ -16,6 +16,7 @@ import { useReferrerPolicy } from 'components/hook/use-referrer-policy'
 import { visuallyHiddenCss } from 'helpers/visually-hidden'
 import { ImagesResult } from '../result'
 import { EXAMPLES, TOOL_PATH, countImages } from '../shared'
+import { CARD_MARGIN_ON_TABLET } from '../side-margin'
 import { useImageExtractorState } from './use-image-extractor-state'
 
 const LOADING_WIDTH = 860
@@ -94,7 +95,7 @@ export const Hero = () => {
       </Box>
 
       {isLoading && (
-        <ToolSurface css={theme({ mt: 4 })}>
+        <ToolSurface css={theme({ mt: 4, mx: CARD_MARGIN_ON_TABLET })}>
           <ToolLoadingState
             label='Finding images'
             maxWidth={LOADING_WIDTH}

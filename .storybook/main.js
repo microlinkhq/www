@@ -46,6 +46,9 @@ function styledComponentsPlugin () {
 export default {
   stories: ['../src/**/*.stories.jsx'],
   addons: ['@storybook/addon-a11y', 'storybook-addon-pseudo-states'],
+  staticDirs: [
+    { from: '../node_modules/country-flag-icons/3x2', to: '/images/flags' }
+  ],
   framework: '@storybook/react-vite',
   core: {
     disableTelemetry: true

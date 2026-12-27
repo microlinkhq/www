@@ -67,6 +67,33 @@ describe('integrations manifest cache', () => {
     expect(await readCache(dist)).toEqual(fixture)
   })
 
+  test.each([
+    ['/features/scraping', '/scraping'],
+    ['/features/scraping/', '/scraping'],
+    ['/features/%73craping', '/scraping'],
+    ['/features/scraping?ref=mcp#faq', '/scraping?ref=mcp#faq']
+  ])(
+    'links a use case at %s to the new address of the page',
+    async (href, moved) => {
+      const manifest = clone()
+      manifest.useCases[5].href = href
+      publish(manifest)
+      const dist = await cachedAt(undefined)
+      await fetchIntegrations({ dist })
+      expect((await readCache(dist)).useCases[5].href).toBe(moved)
+    }
+  )
+
+  test('follows only a redirect marked as permanent', async () => {
+    const manifest = clone()
+    manifest.useCases[5].href = '/scroll'
+    publish(manifest)
+    const dist = await cachedAt(undefined)
+    await expect(fetchIntegrations({ dist })).rejects.toThrow(
+      'useCases[5].href /scroll has no page'
+    )
+  })
+
   test('refuses a published use case whose page this site does not have, and keeps the cache', async () => {
     publish(withMissingPage())
     const stale = JSON.stringify(withoutUseCases())

@@ -128,7 +128,7 @@ export const COMPARISON = {
     },
     {
       feature: 'Structured extraction',
-      href: '/features/scraping',
+      href: '/scraping',
       microlink: true,
       scrapingbee: true,
       note: 'Declarative CSS and regex rules on Microlink; CSS rules plus AI-described rules on ScrapingBee.'

@@ -41,7 +41,7 @@ For cookies, authorization tokens, or any other secret, pass the value as an HTT
 curl -G https://pro.microlink.io \
   -d url=https://example.com/dashboard \
   -d cacheKey=YOUR_RANDOM_VALUE \
-  -H 'x-api-key: YOUR_API_TOKEN' \
+  -H "x-api-key: $MICROLINK_API_KEY" \
   -H 'x-api-header-cookie: session=abc123' \
   -H 'x-api-header-authorization: Bearer YOUR_BEARER_TOKEN'
 ```

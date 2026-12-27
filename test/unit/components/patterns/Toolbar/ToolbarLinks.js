@@ -24,6 +24,13 @@ describe('toolbar grouped sections', () => {
     ])
   })
 
+  test('Extract opens with web scraping, the way into every field', () => {
+    expect(groupOf('Products', 'Extract').items[0]).toMatchObject({
+      label: 'Web Scraping',
+      href: '/scraping'
+    })
+  })
+
   test('tools are grouped by what you do with a URL, integrations last', () => {
     const { groups } = sectionOf('Tools')
     expect(labelsOf(groups)).toEqual([

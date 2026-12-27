@@ -37,7 +37,7 @@ curl -G https://pro.microlink.io \
   -d embed=screenshot.url \
   -d meta=false \
   -d cacheKey=YOUR_RANDOM_VALUE \
-  -H 'x-api-key: YOUR_API_TOKEN' \
+  -H "x-api-key: $MICROLINK_API_KEY" \
   -H 'x-api-header-cookie: session=abc123'
 ```
 
@@ -75,7 +75,7 @@ For the architecture in detail, see <Link href='/docs/guides/common/private-page
 
 If the target page returns a CAPTCHA, an antibot challenge, or `EPROXYNEEDED`, you need a proxy.
 
-Every API key, the free one included, comes with **automatic proxy resolution** when Microlink fetches a page's HTML. Screenshots and PDFs only use a proxy when you set one, so choose a country for the capture:
+Every API key, the free one included, comes with **automatic proxy resolution** when Microlink fetches a page's HTML. A screenshot or PDF blocked by a bot wall is retried from that HTML. To route the whole capture through a proxy, choose a country:
 
 <MultiCodeEditorInteractive height={220} mqlCode={{
   url: 'https://difficult-target.example',

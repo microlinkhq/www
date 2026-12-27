@@ -8,6 +8,10 @@ const read = file => fs.readFileSync(path.join(process.cwd(), file), 'utf8')
 
 const SLUGS = FEATURES.map(({ slug }) => slug)
 
+const LANDING_SLUGS = FEATURES.filter(({ href }) => !href).map(
+  ({ slug }) => slug
+)
+
 const relatedSlugsOf = source => {
   const block = source.match(/relatedSlugs: \[([^\]]*)\]/)
   return block
@@ -26,7 +30,7 @@ describe('feature landing data', () => {
     expect(SLUGS.length).toBeGreaterThan(0)
   })
 
-  test.each(SLUGS)('%s relatedSlugs all resolve to a feature', slug => {
+  test.each(LANDING_SLUGS)('%s relatedSlugs all resolve to a feature', slug => {
     const related = relatedSlugsOf(
       read(`src/components/pages/${slug}/shared.js`)
     )
@@ -35,7 +39,7 @@ describe('feature landing data', () => {
     expect(related).not.toContain(slug)
   })
 
-  test.each(SLUGS)(
+  test.each(LANDING_SLUGS)(
     '%s ships examples panels when EXAMPLES is defined',
     slug => {
       const source = read(`src/components/pages/${slug}/shared.js`)

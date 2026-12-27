@@ -564,9 +564,9 @@ export const FAQ_ITEMS = [
         Not through Search. Microlink Search covers Google surfaces only.
         Anything else is a URL problem rather than a search problem, so the
         browser products handle it: point a request at the page and extract
-        fields with <Link href='/features/scraping'>CSS selectors</Link>, or
-        read it as <Link href='/markdown'>Markdown</Link>. If you need a parsed
-        Amazon or Bing search API, SerpApi publishes one and Microlink does not.
+        fields with <Link href='/scraping'>CSS selectors</Link>, or read it as{' '}
+        <Link href='/markdown'>Markdown</Link>. If you need a parsed Amazon or
+        Bing search API, SerpApi publishes one and Microlink does not.
       </div>
     )
   },

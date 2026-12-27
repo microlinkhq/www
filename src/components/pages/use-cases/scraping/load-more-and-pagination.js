@@ -15,8 +15,8 @@ export const CONTENT = {
   hero: {
     title: 'Scrape paginated results and the items behind a Load more button',
     intro:
-      'Scrape a Load more button or a paginated website when you need every item, not the first twenty. Catalogs, job boards, review pages, directories and search results all split their lists across pages or hide them behind a button. The [Scraping API](/features/scraping) covers both: one request per page for numbered pagination, and a short function for lists that grow on click.',
-    cta: { label: 'Start with the Scraping API', href: '/features/scraping' }
+      'Scrape a Load more button or a paginated website when you need every item, not the first twenty. Catalogs, job boards, review pages, directories and search results all split their lists across pages or hide them behind a button. The [Scraping API](/scraping) covers both: one request per page for numbered pagination, and a short function for lists that grow on click.',
+    cta: { label: 'Start with the Scraping API', href: '/scraping' }
   },
   problem: {
     eyebrow: 'The problem',
@@ -128,7 +128,7 @@ const quotes = results.flatMap(result => result.quotes)`,
         kicker: 'Bounded',
         title: 'Every run has a clear ceiling.',
         body: `The free plan gives a function ${FREE_PLAN_FUNCTION_TIMEOUT_SECONDS} seconds and 64 MB, a paid plan ${PAID_FUNCTION_TIMEOUT_SPAN} seconds by plan and 128 MB. Hitting a limit returns isFulfilled false with a named error instead of hanging.`,
-        note: 'When not to: infinite feeds with thousands of items do not fit in one call. Look for the JSON endpoint the page calls as you scroll and read it page by page as [cached JSON](/use-cases/scraping/json-endpoints) instead.'
+        note: 'When not to: infinite feeds with thousands of items do not fit in one call. [Find the API the page calls](/use-cases/scraping/page-api-data) as you scroll and read it page by page as [cached JSON](/use-cases/scraping/json-endpoints) instead.'
       }
     ]
   },
@@ -163,7 +163,7 @@ const quotes = results.flatMap(result => result.quotes)`,
     headlinePrefix: 'Ready to scrape',
     headlineAccent: 'every page of the list',
     body: 'Parallel requests for numbered pages, a function for Load more. Start on the free API key and get past page one today.',
-    href: '/features/scraping',
+    href: '/scraping',
     label: 'Scrape a paginated list'
   },
   howTo: {

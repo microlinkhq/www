@@ -2,6 +2,7 @@ import { describe, expect, test, vi } from 'vitest'
 import React from 'react'
 
 import { renderMarkup } from '../../../../utils/render-markup'
+import { FEATURES } from '../../../../../src/components/patterns/FeatureStory/features'
 import Footer from '../../../../../src/components/patterns/Footer/Footer'
 
 vi.mock('helpers/template', () => ({
@@ -13,6 +14,16 @@ describe('footer', () => {
     const html = renderMarkup(<Footer />)
 
     expect(html).toMatch(/href="\/featured"[^>]*>Featured on</)
+  })
+
+  test('links every feature once, scraping with the products', () => {
+    const html = renderMarkup(<Footer />)
+
+    FEATURES.filter(({ slug }) => slug !== 'scraping').forEach(({ slug }) => {
+      expect(html.split(`href="/features/${slug}"`), slug).toHaveLength(2)
+    })
+    expect(html.split('href="/scraping"')).toHaveLength(2)
+    expect(html).toMatch(/href="\/scraping"[^>]*>Web Scraping</)
   })
 
   test('links Nodebox next to the other hosted tools', () => {

@@ -37,6 +37,7 @@ export const showResponseFade = responseData =>
   !contentTypeOf(responseData?.headers).includes('image/')
 
 export const currentViewText = ({ activeView, code, responseData }) => {
+  if (responseData?.signInRequired) return code
   switch (activeView) {
     case 'code':
       return code

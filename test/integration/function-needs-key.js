@@ -1,11 +1,11 @@
 import { describe, expect, test } from 'vitest'
 
+import { mqlCode } from '../../src/helpers/mql-code'
 import {
   DOCS,
   SOURCES,
   codeFences,
   firstLine,
-  keylessExamples,
   mqlObjects,
   optionKey,
   read
@@ -115,8 +115,16 @@ const keylessFunctionClaims = () =>
   })
 
 describe('a function needs an API key', () => {
-  test('every function example object carries an apiKey', () => {
-    expect(keylessExamples('function')).toEqual([])
+  test('every generated snippet reads it from the environment', () => {
+    const { CLI, ...snippets } = mqlCode('https://example.com', {
+      function: '() => 1'
+    })
+    for (const [language, snippet] of Object.entries(snippets)) {
+      expect([language, snippet]).toEqual([
+        language,
+        expect.stringContaining('MICROLINK_API_KEY')
+      ])
+    }
   })
 
   test('no snippet runs a function without an apiKey', () => {

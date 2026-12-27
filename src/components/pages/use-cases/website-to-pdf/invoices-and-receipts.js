@@ -56,7 +56,7 @@ export const CONTENT = {
       },
       {
         label: '3 · The same request with curl',
-        code: "curl -G https://pro.microlink.io \\\n  -d url=https://app.example.com/invoices/42 \\\n  -d pdf=true \\\n  -d meta=false \\\n  -d filename=invoice-42.pdf \\\n  -d cacheKey=YOUR_RANDOM_VALUE \\\n  -H 'x-api-key: $MICROLINK_API_KEY' \\\n  -H 'x-api-header-cookie: session=abc123'",
+        code: 'curl -G https://pro.microlink.io \\\n  -d url=https://app.example.com/invoices/42 \\\n  -d pdf=true \\\n  -d meta=false \\\n  -d filename=invoice-42.pdf \\\n  -d cacheKey=YOUR_RANDOM_VALUE \\\n  -H "x-api-key: $MICROLINK_API_KEY" \\\n  -H \'x-api-header-cookie: session=abc123\'',
         language: 'bash',
         note: 'Credentials stay in HTTP headers. cacheKey travels in the query string, so keep the full request URL on your backend. meta=false skips metadata extraction, the biggest speedup for PDF-only requests. Authenticated requests go to pro.microlink.io with your [API key](/docs/api/basics/authentication).'
       }

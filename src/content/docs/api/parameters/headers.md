@@ -32,7 +32,7 @@ curl -G https://pro.microlink.io \
   -d url=https://httpbin.org/basic-auth/admin/admin \
   -d screenshot=true \
   -d cacheKey=YOUR_RANDOM_VALUE \
-  -H 'x-api-key: YOUR_API_TOKEN' \
+  -H "x-api-key: $MICROLINK_API_KEY" \
   -H 'x-api-header-authorization: Basic YWRtaW46YWRtaW4='
 ```
 

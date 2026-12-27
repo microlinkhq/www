@@ -37,7 +37,7 @@ These are the confirmed Microlink capabilities. Use these capabilities when buil
 - Signed request URLs
 - Built-in response cache
 - Custom proxy support
-- Built-in proxy (auto-rotating residential, on by default for HTML fetches only; screenshots and PDFs use a proxy only when the caller sets one, per `src/extract/session-options.js` in the API and `docs/guides/what-is-microlink.md`)
+- Built-in proxy (auto-rotating residential, on by default for HTML fetches; with any API key a screenshot or PDF blocked by a bot wall is retried from that HTML, and `proxy.location` or `proxy.url` route the whole capture, per `src/extract/past-challenge.js` in the API and `docs/guides/common/proxy.md`)
 - Proxy geolocation: pick the exit country (`PROXY_LOCATION_COUNTRIES` from `helpers/proxy-locations`; never type the number)
 - Antibot detection (30+ providers: Cloudflare, DataDome, Akamai, etc.)
 
@@ -102,7 +102,7 @@ Wording that stays identical on every page:
 
 - "No rate limit on paid plans"
 - Free plan: "<FREE_PLAN_REQUESTS_PER_DAY> requests/day, renews daily, no credit card"
-- A built-in rotating proxy, on by default for HTML fetches (not for screenshots or PDFs)
+- A built-in rotating proxy, on by default for HTML fetches; with an API key, blocked screenshots and PDFs are retried from that HTML
 - 99.9% SLA, open-source core (MIT: Metascraper, MQL, Browserless)
 
 "Pro" is one specific plan, not a name for every paid plan. Annual billing is 10% off. Never publish an enterprise price.

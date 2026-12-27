@@ -5,6 +5,18 @@ import MultiCodeEditorInteractive from '../../../../../src/components/patterns/M
 import { mountInFakeDom } from '../../../../utils/fake-dom'
 import { renderMarkup } from '../../../../utils/render-markup'
 
+const { isSignedIn, request } = vi.hoisted(() => ({
+  isSignedIn: vi.fn(() => false),
+  request: vi.fn()
+}))
+
+vi.mock('helpers/session-request', async importOriginal => ({
+  ...(await importOriginal()),
+  isSignedIn
+}))
+
+vi.mock('helpers/microlink', () => ({ default: { request } }))
+
 const RESPONSE = {
   body: new TextEncoder().encode('{}'),
   headers: { 'content-type': 'application/json' }
@@ -62,9 +74,18 @@ test.each([
     'a keyed example does not, since a browser cannot send x-api-key',
     {
       apiKey: 'YOUR_API_TOKEN',
-      url: 'https://example.com',
-      function: '() => 1'
+      url: 'https://example.com'
     },
+    false
+  ],
+  [
+    'an example that needs a key does not, even when it passes none',
+    { url: 'https://example.com', network: 'https://example.com/*' },
+    false
+  ],
+  [
+    'a store that needs a proxy does not, since the API refuses it keyless',
+    { url: 'https://www.amazon.de/dp/B0' },
     false
   ]
 ])('%s', (_, mqlCode, opens) => {
@@ -92,7 +113,11 @@ test.each([
 
 const mount = element =>
   mountInFakeDom(element, {
-    window: { matchMedia: () => ({ matches: true }) }
+    window: {
+      matchMedia: () => ({ matches: true }),
+      location: { search: '' },
+      getComputedStyle: () => ({ 'font-size': '16px' })
+    }
   })
 
 const editor = url => (
@@ -173,5 +198,164 @@ describe('the view a reader picked', () => {
       page.props(select).onChange({ target: { value: 'cURL' } })
     )
     expect(toolbars()).toHaveLength(2)
+  })
+})
+
+describe('running an example', () => {
+  const NETWORK_EXAMPLE = {
+    url: 'https://example.com',
+    network: 'https://example.com/*'
+  }
+
+  let page
+
+  const run = async mqlCode => {
+    page = await mount(<MultiCodeEditorInteractive mqlCode={mqlCode} />)
+    const [button] = page.all(
+      node => node.attributes['aria-label'] === 'Execute code'
+    )
+    await page.click(button)
+  }
+
+  const promptShown = () =>
+    page.all(node =>
+      node.textContent?.includes('This example needs an API key.')
+    ).length > 0
+
+  beforeEach(() => {
+    isSignedIn.mockReturnValue(false)
+    request.mockReset().mockResolvedValue({
+      response: {
+        headers: new Headers({ 'content-type': 'application/json' }),
+        body: {}
+      }
+    })
+  })
+
+  afterEach(async () => {
+    await page.unmount()
+    vi.unstubAllGlobals()
+  })
+
+  test('signed out, one that needs a key asks to sign in and sends nothing', async () => {
+    await run(NETWORK_EXAMPLE)
+    expect(promptShown()).toBe(true)
+    expect(request).not.toHaveBeenCalled()
+  })
+
+  const shows = text =>
+    page.all(node => node.textContent?.includes(text)).length > 0
+
+  test.each([
+    [
+      'a keyed example offers a free key',
+      NETWORK_EXAMPLE,
+      'This example needs an API key.',
+      'create a free one'
+    ],
+    [
+      'an AI prompt asks for a paid plan, which a free key does not cover',
+      { url: 'https://example.com', prompt: 'the price' },
+      'This example needs a paid plan.',
+      'see the plans'
+    ]
+  ])('signed out, %s', async (_, example, need, offer) => {
+    await run(example)
+    expect(shows(need)).toBe(true)
+    expect(shows(offer)).toBe(true)
+    expect(request).not.toHaveBeenCalled()
+  })
+
+  test('the paid prompt links to the pricing page', async () => {
+    await run({ url: 'https://example.com', prompt: 'the price' })
+    expect(
+      page.all(node => node.attributes.href === '/pricing')
+    ).not.toHaveLength(0)
+  })
+
+  test('signed out, any other failure shows the API answer', async () => {
+    request.mockRejectedValue(
+      Object.assign(new Error('nope'), { code: 'EINVALURL' })
+    )
+    await run({ url: 'https://example.com' })
+    expect(promptShown()).toBe(false)
+  })
+
+  test('the code tab still shows the snippet after the prompt', async () => {
+    await run(NETWORK_EXAMPLE)
+    const [codeTab] = page.all(
+      node => node.attributes.role === 'tab' && node.textContent === 'Code'
+    )
+    await page.click(codeTab)
+    expect(promptShown()).toBe(false)
+  })
+
+  test.each([
+    'https://www.amazon.de/dp/B0',
+    'https://microlink.google/search?q=a'
+  ])('signed out, %s asks to sign in and sends nothing', async url => {
+    await run({ url })
+    expect(promptShown()).toBe(true)
+    expect(request).not.toHaveBeenCalled()
+  })
+
+  test('the prompt stays on the headers tab', async () => {
+    await run(NETWORK_EXAMPLE)
+    const [headersTab] = page.all(
+      node => node.attributes.role === 'tab' && node.textContent === 'Headers'
+    )
+    await page.click(headersTab)
+    expect(promptShown()).toBe(true)
+  })
+
+  test.each([
+    ['signed out, a site that needs a key asks to sign in', false, true],
+    ['signed in, the same failure shows the API answer', true, false]
+  ])('%s', async (_, signedIn, prompts) => {
+    isSignedIn.mockReturnValue(signedIn)
+    request.mockRejectedValue(
+      Object.assign(new Error('blocked'), { code: 'EPROXYNEEDED' })
+    )
+    await run({ url: 'https://example.com' })
+    expect(request).toHaveBeenCalled()
+    expect(promptShown()).toBe(prompts)
+  })
+
+  test('an account that cannot be reached says why and links to the dashboard', async () => {
+    const message = 'Your Microlink account has no API keys yet.'
+    isSignedIn.mockReturnValue(true)
+    request.mockRejectedValue(
+      Object.assign(new Error('refused'), {
+        code: 'EACCOUNT',
+        description: message
+      })
+    )
+    await run({ url: 'https://example.com' })
+    const [link] = page.all(
+      node =>
+        node.tagName === 'A' && /Open your dashboard/.test(node.textContent)
+    )
+    expect(link.attributes.href).toContain(
+      'https://dashboard.microlink.io/login'
+    )
+    expect(page.all(node => node.textContent?.includes(message))).not.toEqual(
+      []
+    )
+    expect(promptShown()).toBe(false)
+  })
+
+  test('signed in, one that needs a key runs', async () => {
+    isSignedIn.mockReturnValue(true)
+    await run(NETWORK_EXAMPLE)
+    expect(promptShown()).toBe(false)
+    expect(request).toHaveBeenCalledWith('https://example.com', {
+      network: 'https://example.com/*'
+    })
+  })
+
+  test('signed out, one that only shows a key still runs', async () => {
+    await run({ url: 'https://example.com', apiKey: 'YOUR_API_TOKEN' })
+    expect(promptShown()).toBe(false)
+    expect(request).toHaveBeenCalledWith('https://example.com', {})
   })
 })

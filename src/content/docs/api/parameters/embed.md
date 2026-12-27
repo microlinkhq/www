@@ -104,9 +104,9 @@ A common use case is generating dynamic Open Graph images:
 
 ## Security considerations
 
-Asset embeds (images, PDFs, and other remote URLs proxied under the API origin) are served with a strict `Content-Security-Policy` (`script-src 'none'`, `sandbox`) and `X-Content-Type-Options: nosniff`, so hostile SVG/HTML cannot execute in the browser under the API host.
+Every `embed` and `stream` response is served with a `Content-Security-Policy` that has `sandbox` and `script-src 'none'`, plus `X-Content-Type-Options: nosniff`, so hostile SVG or HTML cannot run a script under the API host.
 
-Documented HTML embeds such as `iframe.html` and Lighthouse reports keep a looser policy because scripts are part of the feature.
+The `iframe.html` embed and the Lighthouse HTML report can also load stylesheets, fonts and `data:` images, but they run no script and load no frame, so a video player does not show. To show a provider's embed, read the `iframe` field from the JSON response and [show it in its own frame](/docs/guides/embed/iframe#show-the-embed-in-its-own-frame). A Lighthouse HTML report renders after you save it to a file and open it.
 
 Logo metadata candidates that look like executable markup are skipped so a later rule can win (`logo` fallthrough), rather than accepting a hostile favicon or SVG URL into the JSON payload.
 

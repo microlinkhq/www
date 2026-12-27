@@ -6,6 +6,7 @@ import Text from 'components/elements/Text'
 import { ToolError } from 'components/patterns/ApiError/ToolError'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { countImages } from '../shared'
+import { SIDE_PADDING_BELOW_DESKTOP } from '../side-margin'
 import { useRecoverFocus } from './use-recover-focus'
 
 const countRequests = count =>
@@ -34,7 +35,12 @@ const phaseOf = ({ isSavingSelection, isSavingThroughApi }) => {
   return isSavingThroughApi ? 'api' : null
 }
 
-const NOTICE_STYLE = { pt: 3, px: [3, 0], fontSize: 1, color: 'black80' }
+const NOTICE_STYLE = {
+  pt: 3,
+  px: SIDE_PADDING_BELOW_DESKTOP,
+  fontSize: 1,
+  color: 'black80'
+}
 
 export const DownloadNotice = ({ downloads }) => {
   const { blocked, error, isSavingThroughApi, downloadBlocked } = downloads
@@ -49,7 +55,7 @@ export const DownloadNotice = ({ downloads }) => {
         {text && <Text css={theme(NOTICE_STYLE)}>{text}</Text>}
       </Box>
       {blocked.length > 0 && (
-        <Box css={theme({ pt: 3, px: [3, 0] })}>
+        <Box css={theme({ pt: 3, px: SIDE_PADDING_BELOW_DESKTOP })}>
           <Button type='button' onClick={downloadBlocked}>
             Use {countRequests(blocked.length)}
           </Button>

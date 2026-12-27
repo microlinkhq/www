@@ -4,13 +4,20 @@ const path = require('path')
 const { readFile } = require('fs/promises')
 const jsonFuture = require('json-future')
 
-const { SITE_ORIGIN, pageExists } = require('../page-exists')
+const { redirects } = require('../../../vercel.json')
+const { SITE_ORIGIN, pageExists, routeOf } = require('../page-exists')
 
 const MANIFEST_URL =
   'https://raw.githubusercontent.com/microlinkhq/microlink/master/packages/integrations/integrations.json'
 const MANIFEST_VERSION = 1
 const DIST = path.resolve(__dirname, '../../../data/integrations.json')
 const CLIENT_FIELDS = ['id', 'label', 'path', 'copy']
+
+const MOVED_PAGES = new Map(
+  redirects
+    .filter(({ permanent }) => permanent)
+    .map(({ source, destination }) => [source, destination])
+)
 
 const isText = value => typeof value === 'string' && value.trim().length > 0
 
@@ -71,10 +78,24 @@ const validateManifest = manifest => {
   return manifest
 }
 
+const currentAddress = href => {
+  const { search, hash } = new URL(href, SITE_ORIGIN)
+  const destination = MOVED_PAGES.get(routeOf(href))
+  return destination ? `${destination}${search}${hash}` : href
+}
+
+const followMovedPages = manifest => ({
+  ...manifest,
+  useCases: manifest.useCases.map(useCase => ({
+    ...useCase,
+    href: currentAddress(useCase.href)
+  }))
+})
+
 const fetchManifest = async () => {
   const response = await fetch(MANIFEST_URL)
   if (!response.ok) fail(`HTTP ${response.status}`)
-  return validateManifest(await response.json())
+  return followMovedPages(validateManifest(await response.json()))
 }
 
 const requirePages = manifest => {

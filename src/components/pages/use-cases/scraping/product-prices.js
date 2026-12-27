@@ -10,8 +10,8 @@ export const CONTENT = {
   hero: {
     title: 'Scrape product prices and stock status as typed JSON',
     intro:
-      'Scrape product prices through an API as an amount you can compare and a currency code, not strings with a symbol glued to them. Price monitoring, competitor tracking, marketplace feeds and affiliate catalogs all need the current price and whether the item is in stock, from stores that never agreed on a markup. The [Scraping API](/features/scraping) reads both with a few typed rules per store.',
-    cta: { label: 'Start with the Scraping API', href: '/features/scraping' }
+      'Scrape product prices through an API as an amount you can compare and a currency code, not strings with a symbol glued to them. Price monitoring, competitor tracking, marketplace feeds and affiliate catalogs all need the current price and whether the item is in stock, from stores that never agreed on a markup. The [Scraping API](/scraping) reads both with a few typed rules per store.',
+    cta: { label: 'Start with the Scraping API', href: '/scraping' }
   },
   problem: {
     eyebrow: 'The problem',
@@ -152,7 +152,7 @@ export const CONTENT = {
     headlinePrefix: 'Ready to track',
     headlineAccent: 'prices as numbers',
     body: 'Typed prices and stock from any product URL. Start on the free API key and write the rules for your first store today.',
-    href: '/features/scraping',
+    href: '/scraping',
     label: 'Scrape a product price'
   },
   howTo: {

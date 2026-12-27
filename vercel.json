@@ -929,10 +929,6 @@
       "permanent": true
     },
     {
-      "source": "/scraping",
-      "destination": "/docs/sdk/methods/extract"
-    },
-    {
       "source": "/scroll",
       "destination": "/docs/api/parameters/scroll"
     },
@@ -1036,6 +1032,16 @@
     {
       "source": "/use-cases/website-screenshot/built-in-proxy",
       "destination": "/use-cases/website-screenshot/proxy-geolocation"
+    },
+    {
+      "source": "/features/scraping",
+      "destination": "/scraping",
+      "permanent": true
+    },
+    {
+      "source": "/features/scraping.md",
+      "destination": "/scraping.md",
+      "permanent": true
     },
     {
       "source": "/feature/:path*",
