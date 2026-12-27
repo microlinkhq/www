@@ -106,6 +106,8 @@ A common use case is generating dynamic Open Graph images:
 
 Every `embed` and `stream` response is served with a `Content-Security-Policy` that has `sandbox` and `script-src 'none'`, plus `X-Content-Type-Options: nosniff`, so hostile SVG or HTML cannot run a script under the API host.
 
+The exception is a video or audio embed (`embed=video.url`, `embed=audio.url`, `embed=screenshot.animated.url`, or a [data rule](/docs/api/parameters/data) of `type: 'video'` or `'audio'`). It also gets `media-src 'self'` and `sandbox allow-same-origin`, because a browser that opens a media URL in a tab fetches the same URL again from inside the page, and a plain `sandbox` blocks that request so the file never plays. `script-src 'none'` stays and `allow-scripts` is never granted, so no script runs. Every other embed keeps the full `sandbox`.
+
 The `iframe.html` embed and the Lighthouse HTML report can also load stylesheets, fonts and `data:` images, but they run no script and load no frame, so a video player does not show. To show a provider's embed, read the `iframe` field from the JSON response and [show it in its own frame](/docs/guides/embed/iframe#show-the-embed-in-its-own-frame). A Lighthouse HTML report renders after you save it to a file and open it.
 
 Logo metadata candidates that look like executable markup are skipped so a later rule can win (`logo` fallthrough), rather than accepting a hostile favicon or SVG URL into the JSON payload.
