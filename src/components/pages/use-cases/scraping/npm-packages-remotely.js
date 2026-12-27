@@ -93,7 +93,7 @@ const { isFulfilled, value } = await microlink.function(
         kicker: 'Dependencies on demand',
         title: 'require() is the whole install step.',
         body: 'Packages are parsed from your code, installed into an isolated sandbox, bundled and cached. Pin a version with the package@version form, or leave it off to get the latest release.',
-        note: 'The [Browser Functions feature](/features/function) summarizes the runtime, and the [sitemap tool](/tools/sitemap) is built on this same function method.'
+        note: 'The [Browser Functions feature](/features/function) summarizes the runtime, and the [sitemap template](/editor?template=sitemap) loads two packages with this same function method.'
       },
       {
         kicker: 'Browser optional',

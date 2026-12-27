@@ -4,7 +4,6 @@ import { describe, expect, test } from 'vitest'
 import {
   SitemapOutput,
   displayPath,
-  formatLastmod,
   hasSitemapEntries,
   sitemapRows,
   sitemapSummary
@@ -32,12 +31,6 @@ describe('sitemap output', () => {
     expect(hasSitemapEntries({ urls: null, sitemaps: null })).toBe(false)
     expect(hasSitemapEntries(undefined)).toBe(false)
     expect(hasSitemapEntries({ urls: [{ loc: null }] })).toBe(false)
-  })
-
-  test('dates read in UTC so every visitor sees the same day', () => {
-    expect(formatLastmod('2026-12-10T23:59:00.000Z')).toBe('Dec 10, 2026')
-    expect(formatLastmod('not a date')).toBeNull()
-    expect(formatLastmod(null)).toBeNull()
   })
 
   test('rows show the path, and keep the full URL for the link', () => {

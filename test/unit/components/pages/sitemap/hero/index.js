@@ -7,19 +7,31 @@ import { mountInFakeDom } from '../../../../../utils/fake-dom'
 vi.mock('components/hook/use-query-state', () => ({
   useQueryState: () => [globalThis.__query.value, globalThis.__query.set]
 }))
-vi.mock('helpers/get-sitemap-urls', () => ({
-  fetchSitemapUrls: url => globalThis.__fetchSitemapUrls(url)
+vi.mock('helpers/sitemap', async importOriginal => ({
+  ...(await importOriginal()),
+  fetchSitemap: (url, options) => globalThis.__fetchSitemap(url, options)
 }))
 vi.mock('helpers/gtag', () => ({ trackEvent: vi.fn() }))
-vi.mock('components/pages/sitemap/results', () => ({
-  Results: ({ urls }) => `Listed ${urls.join(' ')}`
+vi.mock('helpers/save-blob', () => ({
+  saveBlob: (blob, name) => globalThis.__saved.push({ blob, name })
 }))
 
-const FOUND = ['https://example.com/a']
-const OTHER = ['https://example.org/b']
+const answerOf = (urls, answer) => ({
+  total: urls.length,
+  pages: urls.map(url => ({ url, lastmod: '2026-12-01' })),
+  cursor: null,
+  errors: [],
+  ...answer
+})
+
+const FOUND_URL = 'https://example.com/a'
+const FOUND = answerOf([FOUND_URL])
+const OTHER_URL = 'https://example.org/b'
+const OTHER = answerOf([OTHER_URL])
+const NO_FILTERS = { include: '', subdomains: false }
 const EMPTY_INPUT = 'Enter a URL to inspect.'
 const INVALID_INPUT = 'Enter a valid URL format.'
-const FETCH_FAILED = "We couldn't read this site's sitemap."
+const FETCH_FAILED = "We couldn't list the pages of this site."
 
 describe('sitemap hero', () => {
   let page
@@ -66,6 +78,18 @@ describe('sitemap hero', () => {
     location.search = search
     return page.run(() => popstate())
   }
+  const buttonNamed = text =>
+    page.all(
+      node => node.nodeName === 'BUTTON' && node.textContent.includes(text)
+    )[0]
+  const pathField = () =>
+    page.all(node => node.attributes.id === 'sitemap-include')[0]
+  const tickSubdomains = checked =>
+    page.run(() =>
+      page
+        .props(page.all(node => node.attributes.name === 'subdomains')[0])
+        .onChange({ target: { checked } })
+    )
   const settle = (index, how, result) =>
     page.run(() => requests[index][how](result))
   const requested = () => requests.map(({ url }) => url)
@@ -80,11 +104,12 @@ describe('sitemap hero', () => {
         globalThis.__query.value = replace ? next : { ...value, ...next }
       })
     }
+    globalThis.__saved = []
     vi.stubGlobal(
-      '__fetchSitemapUrls',
-      url =>
+      '__fetchSitemap',
+      (url, options) =>
         new Promise((resolve, reject) =>
-          requests.push({ url, resolve, reject })
+          requests.push({ url, options, resolve, reject })
         )
     )
   })
@@ -94,6 +119,7 @@ describe('sitemap hero', () => {
     vi.unstubAllGlobals()
     vi.clearAllMocks()
     delete globalThis.__query
+    delete globalThis.__saved
   })
 
   test('?state= shows its error on top of the results', async () => {
@@ -103,7 +129,7 @@ describe('sitemap hero', () => {
     await submit('example.com')
     await settle(0, 'resolve', FOUND)
     expect(page.text()).toContain('Request timed out')
-    expect(page.text()).toContain(`Listed ${FOUND[0]}`)
+    expect(page.text()).toContain(FOUND_URL)
   })
 
   test('starts empty without a url in the query', async () => {
@@ -129,14 +155,12 @@ describe('sitemap hero', () => {
     await mount()
     await submit('  example.com ')
     expect(requested()).toEqual(['https://example.com'])
-    expect(globalThis.__query.set.mock.calls).toEqual([
-      [{ url: 'example.com' }]
-    ])
+    expect(globalThis.__query.value).toEqual({ url: 'example.com' })
     expect(value()).toBe('example.com')
     expect(isLoading()).toBe(true)
 
     await settle(0, 'resolve', FOUND)
-    expect(page.text()).toContain('Listed https://example.com/a')
+    expect(page.text()).toContain(FOUND_URL)
     expect(isLoading()).toBe(false)
   })
 
@@ -204,10 +228,10 @@ describe('sitemap hero', () => {
     await submit('example.com')
     await submit('example.org')
     await settle(0, 'resolve', FOUND)
-    expect(page.text()).not.toContain('Listed')
+    expect(page.text()).not.toContain(FOUND_URL)
     expect(isLoading()).toBe(true)
     await settle(1, 'resolve', OTHER)
-    expect(page.text()).toContain('Listed https://example.org/b')
+    expect(page.text()).toContain(OTHER_URL)
   })
 
   test('loads the url from the query without rewriting it', async () => {
@@ -257,7 +281,7 @@ describe('sitemap hero', () => {
     await settle(0, 'resolve', FOUND)
     await page.type(field(), 'example.or')
     await goBackTo('?url=example.com')
-    expect(page.text()).toContain(`Listed ${FOUND[0]}`)
+    expect(page.text()).toContain(FOUND_URL)
     expect(value()).toBe('example.or')
     expect(requests).toHaveLength(1)
   })
@@ -289,7 +313,7 @@ describe('sitemap hero', () => {
     expect(value()).toBe('')
     expect(isLoading()).toBe(false)
     await settle(0, 'resolve', FOUND)
-    expect(page.text()).not.toContain('Listed')
+    expect(page.text()).not.toContain(FOUND_URL)
   })
 
   test('going back to an invalid url keeps the list that was shown', async () => {
@@ -298,7 +322,7 @@ describe('sitemap hero', () => {
     await settle(0, 'resolve', FOUND)
     await goBackTo('?url=nope')
     expect(page.text()).toContain(INVALID_INPUT)
-    expect(page.text()).toContain('Listed')
+    expect(page.text()).toContain(FOUND_URL)
     expect(value()).toBe('nope')
   })
 
@@ -323,5 +347,162 @@ describe('sitemap hero', () => {
     expect(value()).toBe('example.com')
     expect(target.blur).toHaveBeenCalledOnce()
     expect(page.text()).not.toContain(INVALID_INPUT)
+  })
+
+  describe('filters', () => {
+    test('are sent with the site and kept in the query', async () => {
+      await mount()
+      await page.type(pathField(), 'blog/*')
+      await tickSubdomains(true)
+      await submit('example.com/about')
+      expect(requests[0]).toMatchObject({
+        url: 'https://example.com',
+        options: { include: '/blog/*', subdomains: true }
+      })
+      expect(globalThis.__query.value).toEqual({
+        url: 'example.com/about',
+        include: 'blog/*',
+        subdomains: 'true'
+      })
+    })
+
+    test('changing one asks again for the same site, and clearing it leaves the query', async () => {
+      await mount()
+      await page.type(pathField(), '/blog/*')
+      await submit('example.com')
+      await settle(0, 'resolve', FOUND)
+      await submitForm()
+      expect(requests).toHaveLength(1)
+
+      await page.type(pathField(), '')
+      await submitForm()
+      expect(requests[1].options).toEqual(NO_FILTERS)
+      expect(globalThis.__query.value).toEqual({ url: 'example.com' })
+    })
+
+    test('come from the query, and going back restores them', async () => {
+      globalThis.__query.value = {
+        url: 'example.com',
+        include: '/docs/*',
+        subdomains: 'true'
+      }
+      await mount()
+      expect(page.props(pathField()).value).toBe('/docs/*')
+      expect(requests[0].options).toEqual({
+        include: '/docs/*',
+        subdomains: true
+      })
+      await goBackTo('?url=example.com')
+      expect(page.props(pathField()).value).toBe('')
+      expect(requests[1].options).toEqual(NO_FILTERS)
+    })
+
+    test('say when no page matches', async () => {
+      await mount()
+      await page.type(pathField(), '/nope')
+      await submit('example.com')
+      await settle(0, 'resolve', answerOf([]))
+      expect(page.text()).toContain('No page matches /nope.')
+    })
+  })
+
+  describe('an answer', () => {
+    test('shows how many pages there are and when each one changed', async () => {
+      await mount()
+      await submit('example.com')
+      await settle(0, 'resolve', answerOf([FOUND_URL, 'https://example.com/b']))
+      expect(page.text()).toContain('2 pages')
+      expect(page.text()).toContain('Dec 1, 2026')
+      expect(buttonNamed('Load more')).toBeUndefined()
+      expect(page.text()).not.toContain('while reading the sitemaps')
+    })
+
+    test('shows the sitemaps that could not be read, with the reason', async () => {
+      const error = {
+        url: 'https://example.com/old.xml',
+        message: 'The sitemap answered 404'
+      }
+      await mount()
+      await submit('example.com')
+      await settle(0, 'resolve', answerOf([FOUND_URL], { errors: [error] }))
+      expect(page.text()).toContain('1 problem while reading the sitemaps')
+      expect(page.text()).toContain(error.url)
+      expect(page.text()).toContain(error.message)
+    })
+  })
+
+  describe('an answer with a cursor', () => {
+    const NEXT_URL = 'https://example.com/b'
+    const FIRST = answerOf([FOUND_URL], { total: 2, cursor: 'next' })
+    const LAST = answerOf([NEXT_URL], { total: 2 })
+
+    const listFirst = async () => {
+      await mount()
+      await page.type(pathField(), '/*')
+      await submit('example.com')
+      await settle(0, 'resolve', FIRST)
+    }
+    const clickWithoutWaiting = button =>
+      page.run(() => {
+        page.props(button).onClick()
+      })
+    const loadMore = () => clickWithoutWaiting(buttonNamed('Load more'))
+
+    test('loads the next pages below the first ones', async () => {
+      await listFirst()
+      expect(page.text()).toContain('1 of 2 pages')
+      await loadMore()
+      expect(requests[1]).toMatchObject({
+        url: 'https://example.com',
+        options: { include: '/*', subdomains: false, cursor: 'next' }
+      })
+      expect(page.text()).toContain(FOUND_URL)
+
+      await settle(1, 'resolve', LAST)
+      expect(page.text()).toContain('2 pages')
+      expect(page.text()).toContain(FOUND_URL)
+      expect(page.text()).toContain(NEXT_URL)
+      expect(buttonNamed('Load more')).toBeUndefined()
+    })
+
+    test('keeps the filters it was asked with when the fields change', async () => {
+      await listFirst()
+      await page.type(pathField(), '/other/*')
+      await loadMore()
+      expect(requests[1].options.include).toBe('/*')
+    })
+
+    test('keeps the pages when loading more fails, and tries again', async () => {
+      await listFirst()
+      await loadMore()
+      await settle(1, 'reject', { code: 'ETIMEOUT' })
+      expect(page.text()).toContain('Request timed out')
+      expect(page.text()).toContain(FOUND_URL)
+
+      await clickWithoutWaiting(buttonNamed('Try again'))
+      await settle(2, 'resolve', LAST)
+      expect(page.text()).not.toContain('Request timed out')
+      expect(page.text()).toContain('2 pages')
+    })
+
+    test('pages that arrive after another site was asked for are dropped', async () => {
+      await listFirst()
+      await loadMore()
+      await submit('example.org')
+      await settle(2, 'resolve', OTHER)
+      await settle(1, 'resolve', LAST)
+      expect(page.text()).toContain(OTHER_URL)
+      expect(page.text()).not.toContain(NEXT_URL)
+    })
+
+    test('downloads every page loaded so far', async () => {
+      await listFirst()
+      await loadMore()
+      await settle(1, 'resolve', LAST)
+      await page.click(buttonNamed('Download'))
+      const [{ blob, name }] = globalThis.__saved
+      expect(name).toBe('sitemap-urls.txt')
+      expect(await blob.text()).toBe(`${FOUND_URL}\n${NEXT_URL}`)
+    })
   })
 })

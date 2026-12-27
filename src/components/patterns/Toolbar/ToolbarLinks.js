@@ -445,7 +445,7 @@ export const NAVIGATION_SECTIONS = [
             label: 'Sitemap URLs',
             href: '/tools/sitemap',
             actively: 'exact',
-            description: 'List all URLs in a sitemap',
+            description: 'List all pages of a website',
             icon: Map
           }),
           createNavigationItem({

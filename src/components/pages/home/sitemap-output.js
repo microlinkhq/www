@@ -3,25 +3,16 @@ import Flex from 'components/elements/Flex'
 import { theme } from 'theme'
 import React from 'react'
 
+import { formatLastmod } from 'helpers/format-date'
+
 import { openHref } from './result-list'
 
 const MAX_ROWS = 50
 
 const countFormat = new Intl.NumberFormat('en-US')
 
-const dateFormat = new Intl.DateTimeFormat('en-US', {
-  dateStyle: 'medium',
-  timeZone: 'UTC'
-})
-
 export const pluralize = (count, noun) =>
   `${countFormat.format(count)} ${noun}${count === 1 ? '' : 's'}`
-
-export const formatLastmod = lastmod => {
-  if (!lastmod) return null
-  const date = new Date(lastmod)
-  return Number.isNaN(date.getTime()) ? null : dateFormat.format(date)
-}
 
 export const displayPath = loc => {
   try {
