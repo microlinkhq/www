@@ -218,7 +218,7 @@ export const FAQ_ITEMS = [
   }
 ]
 
-const METADATA_CONTACT_QUESTION = {
+const CONTACT_QUESTION = {
   question: 'Other questions?',
   answer: (
     <>
@@ -245,6 +245,6 @@ export const ProductInformation = () => (
       borderTop: `${borders[1]} ${colors.pinkest}`,
       borderBottom: `${borders[1]} ${colors.pinkest}`
     })}
-    questions={[...FAQ_ITEMS, METADATA_CONTACT_QUESTION]}
+    questions={[...FAQ_ITEMS, CONTACT_QUESTION]}
   />
 )

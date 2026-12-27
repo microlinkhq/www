@@ -298,7 +298,7 @@ const FAQ_ITEMS = [
   }
 ]
 
-const CONTACT_ITEM = {
+const CONTACT_QUESTION = {
   question: 'Other questions?',
   answer: (
     <>
@@ -374,7 +374,7 @@ const SharingDebugger = () => {
       <Box css={theme({ maxWidth: ['100%', layout.small], mx: 'auto' })}>
         <Faq
           css={theme({ pt: 4, px: 0 })}
-          questions={[...FAQ_ITEMS, CONTACT_ITEM]}
+          questions={[...FAQ_ITEMS, CONTACT_QUESTION]}
         />
       </Box>
     </Layout>
