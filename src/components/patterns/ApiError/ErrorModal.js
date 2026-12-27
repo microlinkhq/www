@@ -27,11 +27,17 @@ const ErrorModalOverlay = styled('div')`
   })};
   background: ${colors.black60};
   backdrop-filter: blur(${space[1]});
-  z-index: 2;
+  z-index: 5;
 `
 
 const ErrorModalWindow = styled('div')`
-  ${theme({ bg: 'black95', borderRadius: 4 })};
+  ${theme({
+    bg: 'black95',
+    borderRadius: 4,
+    display: 'flex',
+    flexDirection: 'column',
+    maxHeight: '100%'
+  })};
   border: ${borders[1]} ${colors.red7};
   width: 340px;
   box-shadow: 0 24px 64px ${colors.black80}, 0 4px 16px ${colors.black40};
@@ -49,7 +55,8 @@ const ErrorModalHeader = styled('div')`
 `
 
 const ErrorModalBody = styled('div')`
-  ${theme({ p: 3 })};
+  ${theme({ p: 3, minHeight: 0, overflowY: 'auto' })};
+  overscroll-behavior: contain;
 `
 
 const ErrorCloseButton = styled('button')`

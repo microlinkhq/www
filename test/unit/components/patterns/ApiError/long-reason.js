@@ -2,6 +2,7 @@ import React from 'react'
 import { describe, expect, test } from 'vitest'
 
 import { ApiErrorBody } from '../../../../../src/components/patterns/ApiError/ApiError.js?css-prop'
+import { ErrorModal } from '../../../../../src/components/patterns/ApiError/ErrorModal'
 import { FailedRequest } from '../../../../../src/components/patterns/Tools/bulk/FailedRequests.js?css-prop'
 import { renderStyles, styleOf } from '../../../../utils/render-styles'
 
@@ -28,5 +29,18 @@ describe('a reason with a long URL wraps inside its box', () => {
         />
       )
     ).toBe('anywhere')
+  })
+})
+
+describe('a reason taller than the error modal frame', () => {
+  const { css } = renderStyles(
+    <ErrorModal error={{ code: 'EUNREACHABLE', message: REASON }} />
+  )
+
+  test('scrolls under the header inside a window no taller than the frame', () => {
+    expect(css).toContain('max-height:100%')
+    expect(css).toContain('flex-direction:column')
+    expect(css).toContain('min-height:0')
+    expect(css).toContain('overflow-y:auto')
   })
 })
