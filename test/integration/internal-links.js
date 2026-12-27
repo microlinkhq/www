@@ -462,8 +462,8 @@ const samePageLinksOf = pages =>
 
 const samePageLinks = samePageLinksOf([...contentFiles])
 
-const linksToPages = () => [
-  ...internalLinks.filter(({ file }) => SCRIPT_EXTENSION.test(file)),
+const linksToPages = rawLinks => [
+  ...rawLinks.filter(({ file }) => SCRIPT_EXTENSION.test(file)),
   ...[...contentFiles.values()].flatMap(file =>
     parse(file).pageLinks.map(link => ({
       file: path.relative(ROOT, file),
@@ -472,8 +472,8 @@ const linksToPages = () => [
   )
 ]
 
-const lostAnchors = () =>
-  [...linksToPages(), ...samePageLinks].filter(
+const lostAnchors = rawLinks =>
+  [...linksToPages(rawLinks), ...samePageLinks].filter(
     ({ link }) => !landsOnHeading(link)
   )
 
@@ -486,7 +486,7 @@ test(
   'every anchor of an internal link names one element of its page',
   { timeout: ANCHOR_PARSE_TIMEOUT },
   () => {
-    expect(lostAnchors()).toEqual([])
+    expect(lostAnchors(internalLinks)).toEqual([])
   }
 )
 
@@ -702,6 +702,8 @@ test('links to other pages are read outside code', () => {
       '',
       '[e]: /e#f',
       '',
+      '<Card href={url} />',
+      '',
       "<Card docsHref='/g#h' />",
       '',
       "<Card href={'/i#j'} />",
@@ -732,7 +734,13 @@ test(
     })
     contentFiles.set('/lost-anchors', fixture('page.md'))
 
-    expect(lostAnchors().map(({ link }) => link)).toEqual([
+    const rawLinks = [
+      { file: 'component.js', link: '/lost-anchors#script' },
+      { file: 'page.md', link: '/lost-anchors#raw' }
+    ]
+
+    expect(lostAnchors(rawLinks).map(({ link }) => link)).toEqual([
+      '/lost-anchors#script',
       '/lost-anchors#lost',
       '/lost-anchors#prop'
     ])
