@@ -296,9 +296,11 @@ The screenshot would be larger than its image format can hold.
 
 **Solution**
 
-A WebP image holds at most 16,383 pixels a side. The [screenshot](/docs/api/parameters/screenshot) asked for with [type](/docs/api/parameters/screenshot/type) `webp` would be taller or wider than that, which happens with a [fullPage](/docs/api/parameters/screenshot/fullPage) capture of a long page, or with a wide [viewport](/docs/api/parameters/viewport), [clip](/docs/api/parameters/screenshot/clip) or [element](/docs/api/parameters/screenshot/element).
+A WebP image holds at most 16,383 pixels a side, and a JPEG at most 65,535. The JPEG limit is 65,500 when Microlink processes the capture before returning it, which includes a request with [overlay](/docs/api/parameters/screenshot/overlay), or without [fullPage](/docs/api/parameters/screenshot/fullPage) under the default [waitUntil](/docs/api/parameters/waitUntil) `auto`.
 
-Use `png` or `jpeg`, or capture a smaller area: a lower [deviceScaleFactor](/docs/api/parameters/viewport), a narrower `viewport`, a smaller `clip` or `element`, or no `fullPage`.
+The [screenshot](/docs/api/parameters/screenshot) asked for with [type](/docs/api/parameters/screenshot/type) `webp` or `jpeg` would be taller or wider than that, which happens with a [fullPage](/docs/api/parameters/screenshot/fullPage) capture of a long page, or with a wide [viewport](/docs/api/parameters/viewport), [clip](/docs/api/parameters/screenshot/clip) or [element](/docs/api/parameters/screenshot/element).
+
+For a WebP, use `png` or `jpeg`. For a JPEG, use `png`, which has no such limit. Or capture a smaller area: a lower [deviceScaleFactor](/docs/api/parameters/viewport), a narrower `viewport`, a smaller `clip` or `element`, or no `fullPage`.
 
 ## EINVALURL
 
