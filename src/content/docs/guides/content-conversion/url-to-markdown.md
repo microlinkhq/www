@@ -133,7 +133,7 @@ https://api.microlink.io?url=https://docs.stripe.com/api&markdown.selector=main&
   }}
 />
 
-<Figcaption><code>exclude</code>, <code>toc</code>, <code>images</code>, <code>links</code>, and <code>chunk</code> only apply when <code>attr</code> is <code>markdown</code>. On any other rule, on an evaluate rule, or inside a nested rule they answer <code>EINVALDATA</code>.</Figcaption>
+<Figcaption><code>exclude</code>, <code>toc</code>, <code>images</code>, <code>links</code>, and <code>chunk</code> only apply when <code>attr</code> is <code>markdown</code>. A <Link href='/docs/sdk/methods/extract/attr#nested-rules' children='nested rule' /> takes them too. On any other rule, on an <code>evaluate</code> rule, or inside a top-level <code>evaluate</code> rule, they answer <code>EINVALDATA</code>.</Figcaption>
 
 Sending `markdown` next to a `data.markdown` rule answers `EINVALQUERY`, so pick one form per request.
 
