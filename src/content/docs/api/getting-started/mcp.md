@@ -115,7 +115,7 @@ Call `microlink_docs` before you use a product tool with parameters that you don
 - **insights**: `{ "technologies": true, "lighthouse": false }` returns the technologies that the site uses. `true` also runs a Lighthouse audit.
 - **product**: The name, SKU and offers of the product on the page.
 - **meta**, **screenshot**, **pdf**: The metadata, a screenshot or a PDF of the page.
-- **data**: Your own fields, with the [rules](/docs/api/parameters/data) of the API. The type `["image", { "dedupe": true }]` keeps [the largest copy of each image](/docs/api/parameters/data#images-without-duplicates).
+- **data**: Your own fields, with the [rules](/docs/api/parameters/data) of the API. On a rule with `selectorAll`, the type `["image", { "dedupe": true }]` keeps [the largest copy of each image](/docs/api/parameters/data#images-without-duplicates). It needs an API key, and the free one works.
 
 `emails`, `links`, `images`, `videos` and `audios` return an empty list when the page has none. The other fields return `null`.
 
