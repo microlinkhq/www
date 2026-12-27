@@ -279,7 +279,7 @@ export const INDUSTRIES = [
         {
           kicker: 'Search',
           title: 'Find current sources for the question.',
-          body: 'A Google query returns titles, URLs and snippets in about a second, with period filters down to the last hour for questions about recent events.',
+          body: 'A Google query returns titles, URLs and snippets as JSON, with period filters down to the last hour for questions about recent events.',
           note: 'See [ground LLM answers with live search](/use-cases/search-api/rag-grounding) for the full loop.'
         },
         {

@@ -122,7 +122,7 @@ export const CONTENT = {
     {
       question: 'How fast is real-time search for chatbots?',
       answer:
-        'Search results arrive in about a second. Reading a source fetches a full page, which is slower than the search itself, so expand sources in parallel and only the ones the answer needs.'
+        'A new search can take more than a second, and each source you read is one more request that fetches a full page. Expand sources in parallel, and only the ones the answer needs.'
     },
     {
       question: 'Should an LLM grounding API return HTML or Markdown?',
