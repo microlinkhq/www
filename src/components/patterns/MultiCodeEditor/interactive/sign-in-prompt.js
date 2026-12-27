@@ -16,7 +16,21 @@ const FreeKeyLink = () => (
   </SignupLink>
 )
 
-export const SignInPrompt = ({ paidPlan, ...props }) => (
+const NeedsKey = ({ paidPlan }) => (
+  <>
+    This example needs {paidPlan ? 'a paid plan' : 'an API key'}.{' '}
+    <DashboardLink cta={CTA}>Sign in</DashboardLink> to run it on your account,
+    or {paidPlan ? <PlansLink /> : <FreeKeyLink />}.
+  </>
+)
+
+const AccountUnavailable = ({ message }) => (
+  <>
+    {message} <DashboardLink cta={CTA}>Open your dashboard</DashboardLink>
+  </>
+)
+
+export const SignInPrompt = ({ accountMessage, paidPlan, ...props }) => (
   <Flex
     css={theme({
       height: '100%',
@@ -35,9 +49,13 @@ export const SignInPrompt = ({ paidPlan, ...props }) => (
         whiteSpace: 'normal'
       })}
     >
-      This example needs {paidPlan ? 'a paid plan' : 'an API key'}.{' '}
-      <DashboardLink cta={CTA}>Sign in</DashboardLink> to run it on your
-      account, or {paidPlan ? <PlansLink /> : <FreeKeyLink />}.
+      {accountMessage
+        ? (
+          <AccountUnavailable message={accountMessage} />
+          )
+        : (
+          <NeedsKey paidPlan={paidPlan} />
+          )}
     </Text>
   </Flex>
 )
