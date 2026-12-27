@@ -70,6 +70,10 @@ test('a code with no retry path does not offer one', () => {
     title: 'Page range not found',
     showRetry: false
   })
+  expect(getErrorMeta('EIMAGESIZE')).toEqual({
+    title: 'Screenshot too large for its format',
+    showRetry: false
+  })
   expect(getErrorMeta('EPDFTOOLARGE').showRetry).toBe(false)
   expect(getErrorMeta('EUNREACHABLE').showRetry).toBe(false)
   expect(getErrorMeta('ETIMEOUT').showRetry).toBe(true)
@@ -210,4 +214,15 @@ test('EPROMPT asks for a paid plan, since a free key does not unlock prompt', ()
     title: 'Prompt needs a paid plan',
     showRetry: false
   })
+})
+
+test('EIMAGESIZE documents the side limit of every format that has one', () => {
+  const imageSize = sectionOf(
+    'src/content/docs/api/basics/error-codes.md',
+    'EIMAGESIZE'
+  )
+  expect(imageSize).toContain('A WebP image holds at most 16,383 pixels a side')
+  expect(imageSize).toContain('a JPEG at most 65,535')
+  expect(imageSize).toContain('The JPEG limit is 65,500')
+  expect(imageSize).toContain('For a JPEG, use `png`')
 })

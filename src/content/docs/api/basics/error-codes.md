@@ -300,7 +300,7 @@ A WebP image holds at most 16,383 pixels a side, and a JPEG at most 65,535. The 
 
 The [screenshot](/docs/api/parameters/screenshot) asked for with [type](/docs/api/parameters/screenshot/type) `webp` or `jpeg` would be taller or wider than that, which happens with a [fullPage](/docs/api/parameters/screenshot/fullPage) capture of a long page, or with a wide [viewport](/docs/api/parameters/viewport), [clip](/docs/api/parameters/screenshot/clip) or [element](/docs/api/parameters/screenshot/element).
 
-For a WebP, use `png` or `jpeg`. For a JPEG, use `png`, which has no such limit. Or capture a smaller area: a lower [deviceScaleFactor](/docs/api/parameters/viewport), a narrower `viewport`, a smaller `clip` or `element`, or no `fullPage`.
+For a WebP, use `png`, or `jpeg` when no side is over the JPEG limit. For a JPEG, use `png`, which has no such limit. With `overlay`, use `png` and no overlay: the overlay is drawn on a canvas larger than the capture. Or capture a smaller area: a lower [deviceScaleFactor](/docs/api/parameters/viewport), a narrower `viewport`, a smaller `clip` or `element`, or no `fullPage`.
 
 ## EINVALURL
 
