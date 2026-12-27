@@ -1,20 +1,24 @@
 const BLOCK_TAGS = new Set(['div', 'p', 'ul', 'ol', 'li', 'th', 'td'])
 
-const EMPTY_INLINE_TAGS = new Set([
-  'a',
-  'b',
-  'code',
-  'em',
-  'i',
-  'span',
-  'strong',
-  'wbr'
+const isBlock = node =>
+  BLOCK_TAGS.has(node.type) || BLOCK_TAGS.has(node.props?.as)
+
+const SEPARATING_EMPTY_TAGS = new Set([
+  'br',
+  'hr',
+  'iframe',
+  'img',
+  'input',
+  'video'
 ])
 
-const hasTag = (tags, node) => tags.has(node.type) || tags.has(node.props.as)
-
-const breaksText = node =>
-  node.props.children === undefined && !hasTag(EMPTY_INLINE_TAGS, node)
+const breaksText = node => {
+  const tag = node.props.as ?? node.type
+  return (
+    node.props.children === undefined &&
+    (typeof tag !== 'string' || SEPARATING_EMPTY_TAGS.has(tag))
+  )
+}
 
 const walk = node => {
   if (node == null || typeof node === 'boolean') return ''
@@ -23,7 +27,7 @@ const walk = node => {
   if (node.props !== undefined) {
     if (breaksText(node)) return ' '
     const inner = walk(node.props.children)
-    return hasTag(BLOCK_TAGS, node) ? ` ${inner} ` : inner
+    return isBlock(node) ? ` ${inner} ` : inner
   }
   return ''
 }

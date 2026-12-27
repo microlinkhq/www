@@ -77,13 +77,21 @@ describe('faq answer plain text', () => {
     }
   )
 
-  test('an empty element rendered as an inline tag splits no word', () => {
-    const Box = ({ as: Tag }) => h(Tag)
+  test.each(['abbr', 'kbd', 'mark', 's', 'small', 'sub', 'sup', 'u'])(
+    'an empty %s splits no word',
+    tag => {
+      expect(toPlainText(between(h(tag)))).toBe('Before')
+    }
+  )
+
+  test('the as prop decides what an empty element is', () => {
+    const Box = ({ as: Tag = 'div' }) => h(Tag)
     expect(toPlainText(between(h(Box, { as: 'span' })))).toBe('Before')
+    expect(toPlainText(between(h(Box, { as: 'br' })))).toBe('Be fore')
   })
 
-  test.each(['br', 'hr', 'img'])(
-    'a %s separates words, as on the page',
+  test.each(['br', 'hr', 'iframe', 'img', 'input', 'video'])(
+    'an empty %s separates words, as on the page',
     tag => {
       const answer = between(h(tag))
       expect(toPlainText(answer)).toBe('Be fore')
