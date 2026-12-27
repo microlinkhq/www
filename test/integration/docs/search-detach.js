@@ -15,10 +15,11 @@ const searchWith = async (detach, response) => {
   return { page, requested }
 }
 
+const cachedResults = () =>
+  Response.json({ status: 'success', data: { results: [] } })
+
 test('the SDK search sends detach and returns the page', async () => {
-  const { page, requested } = await searchWith(true, () =>
-    Response.json({ status: 'success', data: { results: [] } })
-  )
+  const { page, requested } = await searchWith(true, cachedResults)
   expect(requested.searchParams.get('detach')).toBe('true')
   expect(page.results).toEqual([])
 })
@@ -30,4 +31,10 @@ test('the SDK search returns undefined with a webhook', async () => {
   )
   expect(requested.searchParams.get('detach.webhook')).toBe(webhook)
   expect(page).toBeUndefined()
+})
+
+test('the SDK search returns cached results with a webhook', async () => {
+  const webhook = 'https://example.com/microlink'
+  const { page } = await searchWith({ webhook }, cachedResults)
+  expect(page.results).toEqual([])
 })

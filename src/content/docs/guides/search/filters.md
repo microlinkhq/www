@@ -86,11 +86,13 @@ microlink search "kubernetes operator pattern" --include github.com --include ne
 To get the results at a URL of yours instead of waiting, set a [webhook](/docs/api/parameters/detach/webhook). `search` then returns `undefined` as soon as the API accepts the search:
 
 ```js
-await microlink.search('kubernetes operator pattern', {
+const page = await microlink.search('kubernetes operator pattern', {
   include: ['github.com', 'news.ycombinator.com', 'reddit.com'],
   detach: { webhook: 'https://example.com/microlink' }
 })
 ```
+
+When the results are in the [cache](/docs/api/basics/cache), `search` returns them at once and nothing goes to the webhook, so check `page` first.
 
 [Without the SDK](#without-the-sdk), add `detach=true` to the request. The API answers `202` while the search runs. Send [the same request again](/docs/guides/common/background-requests) until it answers with the results.
 
