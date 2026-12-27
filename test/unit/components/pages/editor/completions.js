@@ -15,13 +15,10 @@ import { setupMonaco } from '../../../../../src/components/pages/editor/monaco-s
 
 const require = createRequire(import.meta.url)
 const microlinkDir = dirname(require.resolve('microlink.io'))
-const googleDir = dirname(
-  createRequire(require.resolve('microlink.io')).resolve('@microlink/google')
-)
+const requireFromMicrolink = createRequire(require.resolve('microlink.io'))
+const googleDir = dirname(requireFromMicrolink.resolve('@microlink/google'))
+const mqlDir = dirname(requireFromMicrolink.resolve('@microlink/mql'))
 const requireFromEditor = createRequire(require.resolve('@monaco-editor/react'))
-const mqlDir = dirname(
-  createRequire(require.resolve('microlink.io')).resolve('@microlink/mql')
-)
 const importEditorTypescript = name =>
   import(
     /* @vite-ignore */ pathToFileURL(
