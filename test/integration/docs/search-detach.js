@@ -1,34 +1,93 @@
 import { createRequire } from 'node:module'
-import { expect, test } from 'vitest'
+import { afterEach, expect, test, vi } from 'vitest'
 
-import { DOCS, read } from '../../utils/mql-examples'
+const require = createRequire(import.meta.url)
+const createClient = require('microlink.io')
+const { run } = require('microlink.io/cli')
 
-const createClient = createRequire(import.meta.url)('microlink.io')
+const WEBHOOK = 'https://example.com/microlink'
 
-const SEARCH_CALL = /\.search\s*\(|\bmicrolink(?:\.io)?(?:@\S+)? search\b/
+afterEach(() => vi.unstubAllGlobals())
 
-const DETACH = /\bdetach\b/
+const cachedResults = () =>
+  Response.json({ status: 'success', data: { results: [] } })
 
-const codeBlocks = text =>
-  text.split(/^\s*```.*$/m).filter((_, index) => index % 2 === 1)
+const queued = () =>
+  Response.json(
+    { status: 'pending' },
+    { status: 202, headers: { 'retry-after': '0' } }
+  )
 
-test('the SDK search does not send detach', async () => {
-  let requested
-  await createClient().search('kubernetes', {
-    detach: true,
-    fetch: async request => {
-      requested = new URL(request.url)
-      return Response.json({ status: 'success', data: { results: [] } })
-    }
+const recordRequests = (...responses) => {
+  const requests = []
+  const fetch = async request => {
+    requests.push(new URL(request.url))
+    return (responses.shift() ?? cachedResults)()
+  }
+  return { requests, fetch }
+}
+
+const searchWith = async (options, ...responses) => {
+  const { requests, fetch } = recordRequests(...responses)
+  const page = await createClient({ apiKey: 'test' }).search('kubernetes', {
+    ...options,
+    fetch
   })
-  expect(requested.searchParams.has('detach')).toBe(false)
+  return { page, requests }
+}
+
+const detachOf = requests =>
+  requests.map(request => request.searchParams.get('detach'))
+
+test('the SDK search sends no detach by default', async () => {
+  const { requests } = await searchWith({})
+  expect(detachOf(requests)).toEqual([null])
 })
 
-test('no docs example passes detach to a search', () => {
-  const examples = DOCS.filter(file =>
-    codeBlocks(read(file)).some(
-      code => SEARCH_CALL.test(code) && DETACH.test(code)
-    )
+test('the SDK search waits for a detached search', async () => {
+  const { page, requests } = await searchWith({ detach: true }, queued)
+  expect(detachOf(requests)).toEqual(['true', 'true'])
+  expect(page.results).toEqual([])
+})
+
+test('the next page of a detached search is detached', async () => {
+  const { page, requests } = await searchWith({ detach: true })
+  await page.next()
+  expect(detachOf(requests)).toEqual(['true', 'true'])
+})
+
+test('the SDK search takes detach from the client', async () => {
+  const { requests, fetch } = recordRequests()
+  await createClient({ apiKey: 'test', detach: true }).search('kubernetes', {
+    fetch
+  })
+  expect(detachOf(requests)).toEqual(['true'])
+})
+
+test('the SDK search returns undefined with a webhook', async () => {
+  const { page, requests } = await searchWith(
+    { detach: { webhook: WEBHOOK } },
+    queued
   )
-  expect(examples).toEqual([])
+  expect(requests).toHaveLength(1)
+  expect(requests[0].searchParams.get('detach.webhook')).toBe(WEBHOOK)
+  expect(page).toBeUndefined()
+})
+
+test('the SDK search returns cached results with a webhook', async () => {
+  const { page } = await searchWith({ detach: { webhook: WEBHOOK } })
+  expect(page.results).toEqual([])
+})
+
+test('the command line search takes --detach', async () => {
+  const { requests, fetch } = recordRequests()
+  vi.stubGlobal('fetch', fetch)
+  await run(['search', 'kubernetes', '--detach'], {
+    stdout: { write: () => {} },
+    stderr: { write: () => {} },
+    env: {},
+    exit: code => code,
+    readApiKey: () => 'test'
+  })
+  expect(detachOf(requests)).toEqual(['true'])
 })

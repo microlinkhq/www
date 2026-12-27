@@ -97,6 +97,7 @@ Omit `type` and you get [search](#search). Start with the lightest surface that 
 - `include` `<string | string[]>`: the domains to search in, such as `'github.com'`.
 - `exclude` `<string | string[]>`: the domains to leave out.
 - `page` `<number>`: the results page to fetch (default: `1`).
+- `detach` `<boolean> | <object>`: runs the search in the background and waits for the results, for a search that needs more than the time limit of your plan. With `{ webhook: 'https://…' }`, the results go to that URL and `search` returns `undefined`, or the results at once when they are cached. See [time limits](/docs/guides/search/filters#time-limits).
 - `html` `<boolean>`: eagerly fetches the HTML of the results page and of every result (default: `false`).
 - `markdown` `<boolean>`: eagerly fetches the Markdown of the results page and of every result (default: `false`).
 
@@ -109,7 +110,7 @@ const { results } = await microlink.search('open source llm', {
 })
 ```
 
-`search` issues its requests through its own transport, so the [shared options](/docs/sdk/getting-started/options) for browser and page control don't apply; `timeout` does.
+`search` issues its requests through its own transport, so the [shared options](/docs/sdk/getting-started/options) for browser and page control don't apply; `timeout` and `detach` do.
 
 The dates work with `search`, `news`, `videos` and `images`. The domains work with `search`, `videos` and `images`, 10 at most between `include` and `exclude`. See [dates and sites](/docs/guides/search/filters) for examples and errors.
 
