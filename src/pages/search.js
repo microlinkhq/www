@@ -17,7 +17,9 @@ import {
 } from 'helpers/search-landing'
 
 import HeroSection from 'components/pages/search/Hero'
+import ComparisonSection from 'components/pages/search/ComparisonSection'
 import RetrievalSection from 'components/pages/search/RetrievalSection'
+import FiltersSection from 'components/pages/search/FiltersSection'
 import PricingSection from 'components/pages/search/PricingSection'
 import IntegrationSection from 'components/pages/search/IntegrationSection'
 import UseCasesSection from 'components/pages/search/UseCasesSection'
@@ -26,7 +28,9 @@ import FinalCtaSection from 'components/pages/search/FinalCtaSection'
 const GooglePage = () => (
   <Layout>
     <HeroSection />
+    <ComparisonSection />
     <RetrievalSection />
+    <FiltersSection />
     <PricingSection />
     <IntegrationSection />
     <UseCasesSection />

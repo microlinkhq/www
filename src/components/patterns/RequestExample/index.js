@@ -6,6 +6,8 @@ import CodeEditor from 'components/elements/CodeEditor/CodeEditor'
 import Text from 'components/elements/Text'
 import MultiCodeEditorInteractive from 'components/patterns/MultiCodeEditor/MultiCodeEditorInteractive'
 
+import { SideBySide } from './side-by-side'
+
 const EDITOR_HEIGHT = 200
 
 export const RequestAndResponse = ({
@@ -13,19 +15,7 @@ export const RequestAndResponse = ({
   response,
   height = EDITOR_HEIGHT
 }) => (
-  <Box
-    css={theme({
-      display: 'grid',
-      gridTemplateColumns: [
-        'minmax(0, 1fr)',
-        'minmax(0, 1fr)',
-        'repeat(2, minmax(0, 1fr))'
-      ],
-      alignItems: 'start',
-      gap: 3,
-      width: '100%'
-    })}
-  >
+  <SideBySide>
     <Box
       css={theme({
         minWidth: 0,
@@ -37,7 +27,7 @@ export const RequestAndResponse = ({
     <CodeEditor autoHeight language='json' title='response.json'>
       {JSON.stringify(response, null, 2)}
     </CodeEditor>
-  </Box>
+  </SideBySide>
 )
 
 const RequestExample = ({ title, description, request, response }) => (
