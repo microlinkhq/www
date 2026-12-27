@@ -26,7 +26,7 @@ const sources = import.meta.glob('../../../../../src/**/*', {
   eager: true
 })
 
-const EXPORTS_A_GETTER = /\bexport\b[^'"=()]*\bgetFaqQuestions\b/
+const EXPORTS_A_GETTER = /\bexport\b[^=(]*\bgetFaqQuestions\b/
 
 const ANSWERS_WITH_A_CODE_EDITOR = ['How do I use the list in my code?']
 
@@ -41,6 +41,16 @@ const loadItems = async () => {
   )
   return [...built.flat(), ...loaded.flatMap(answersOf)]
 }
+
+test.each([
+  ['export const getFaqQuestions = () => []', true],
+  ['export function getFaqQuestions () {}', true],
+  ['export {\n  FAQ_ITEMS,\n  getFaqQuestions\n}', true],
+  ['export const Head = () => getFaqQuestions()', false],
+  ['export default function Page () { getFaqQuestions() }', false]
+])('%j exports a FAQ getter: %s', (source, exportsIt) => {
+  expect(EXPORTS_A_GETTER.test(source)).toBe(exportsIt)
+})
 
 test('every FAQ built by a function is read by these checks', () => {
   const exporting = Object.keys(sources).filter(path =>
