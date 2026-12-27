@@ -7,7 +7,7 @@ import { hasDomainLikeHostname, normalizeUrl } from 'helpers/url-input'
 import { urlVariations } from 'helpers/url-variations'
 import { useQueryState } from 'components/hook/use-query-state'
 import microlink from 'helpers/microlink'
-import { reasonOf } from 'helpers/api-error'
+import { reasonOf } from 'helpers/api-reason'
 import prependHttp from 'prepend-http'
 
 const UNKNOWN_ERROR_TEXT = 'The URL has something weird.'

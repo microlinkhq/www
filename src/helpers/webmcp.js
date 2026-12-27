@@ -1,4 +1,4 @@
-import { reasonOf } from './api-error.js'
+import { reasonOf } from './api-reason.js'
 import { KEYLESS_REQUESTS_PER_DAY } from './free-tier.js'
 
 export const MICROLINK_API_ENDPOINT = 'https://api.microlink.io'

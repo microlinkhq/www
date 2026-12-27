@@ -1,3 +1,4 @@
+import { reasonOf } from './api-reason'
 import { ACCOUNT_ERROR_CODE } from './session-request'
 
 export const HTML_TOO_LARGE_CODE = 'EHTMLTOOLARGE'
@@ -52,13 +53,6 @@ export const isRateLimited = code => code === 429 || code === 'ERATE'
 export const isQuotaRefusal = error =>
   error?.code !== 'ECONCURRENCY' &&
   (isRateLimited(error?.code) || isRateLimited(error?.statusCode))
-
-export const reasonOf = data => {
-  const reasons = Object.values(data ?? {}).filter(
-    value => typeof value === 'string' && value
-  )
-  return [...new Set(reasons)].join(' ')
-}
 
 export const normalizeApiError = (json, res) => ({
   code: json?.code || (res?.status === 429 ? 'ERATE' : undefined),
