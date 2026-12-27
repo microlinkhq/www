@@ -60,7 +60,7 @@ console.log(page.results)`)
         'Any result with a URL exposes .markdown() for LLM-ready Markdown on demand.',
         'Call .html() only when your workflow actually needs raw page markup.',
         'Just call .next() to fetch the next page.',
-        'Lazy-load the web: scan results at ~1s latency, then enrich only the top 3 matches.'
+        'Lazy-load the web: scan titles and descriptions first, then enrich only the top 3 matches.'
       ]
     }
   }
