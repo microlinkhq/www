@@ -57,6 +57,7 @@ describe('needsApiKey', () => {
     { data: { title: { selector: 'h1', attr: 'text' } } },
     { data: { price: { selector: 'p', type: ['range', { min: 1 }] } } },
     { data: { photos: { type: 'image' } } },
+    { data: { photos: null } },
     { data: { photos: { type: ['image', { dedupe: false }] } } },
     { data: { photos: { type: ['url', { dedupe: true }] } } },
     { data: { evaluate: { selector: 'h1' } } },
