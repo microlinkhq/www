@@ -118,7 +118,8 @@
           "src/pages/markdown.js",
           "src/pages/pdf.js",
           "src/pages/screenshot.js",
-          "src/components/pages/html-to-image/tool/use-html-to-image.js"
+          "src/components/pages/html-to-image/tool/use-html-to-image.js",
+          "src/components/patterns/ContactExtractor/hero/use-text-contacts.js"
         ],
         "rules": [
           "react-doctor/no-loading-flag-reset-outside-finally"
@@ -403,7 +404,8 @@
           "src/components/patterns/ContactExtractor/hero/index.js"
         ],
         "rules": [
-          "react-doctor/no-pass-data-to-parent"
+          "react-doctor/no-pass-data-to-parent",
+          "react-doctor/no-pass-live-state-to-parent"
         ]
       },
       {
