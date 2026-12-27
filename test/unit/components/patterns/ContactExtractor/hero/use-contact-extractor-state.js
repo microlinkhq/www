@@ -1,5 +1,5 @@
 import { act, createElement } from 'react'
-import { afterEach, beforeEach, expect, test, vi } from 'vitest'
+import { afterEach, beforeAll, beforeEach, expect, test, vi } from 'vitest'
 
 import { trackEvent } from 'helpers/gtag'
 import { navigateInPlace } from 'helpers/in-place-navigation'
@@ -82,6 +82,8 @@ const paste = async text => {
   await run(() => view.pasted.handleSubmit(submit))
   await vi.waitFor(() => expect(view.pasted.isLoading).toBe(false))
 }
+
+beforeAll(() => import('helpers/read-contacts'))
 
 beforeEach(async () => {
   vi.stubGlobal(
