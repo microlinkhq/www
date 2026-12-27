@@ -249,22 +249,27 @@ const resolveImport = (specifier, importer) => {
   }
 }
 
-const filesOfPage = file =>
-  capturesIn(withoutCode(readFileSync(file, 'utf8')), IMPORT_SPECIFIER)
-    .map(specifier => resolveImport(specifier, file))
-    .filter(Boolean)
-    .reduce((files, imported) => files.concat(filesOfPage(imported)), [file])
+const filesOfPage = file => [
+  ...new Set(
+    capturesIn(withoutCode(readFileSync(file, 'utf8')), IMPORT_SPECIFIER)
+      .map(specifier => resolveImport(specifier, file))
+      .filter(Boolean)
+      .reduce((files, imported) => files.concat(filesOfPage(imported)), [file])
+  )
+]
 
 const anchorsInSection = source => [
-  ...capturesIn(source, LITERAL_ID),
-  ...capturesIn(source, REQUEST_CARD_ID).map(id => `${id}-title`)
+  ...new Set([
+    ...capturesIn(source, LITERAL_ID),
+    ...capturesIn(source, REQUEST_CARD_ID).map(id => `${id}-title`)
+  ])
 ]
 
 const anchorsOfFile = file => {
   const source = readFileSync(file, 'utf8')
   return MARKDOWN_EXTENSION.test(file)
     ? anchorsIn(source)
-    : [...new Set(anchorsInSection(source))]
+    : anchorsInSection(source)
 }
 
 const contentFiles = new Map(
@@ -278,8 +283,8 @@ const contentAnchors = new Map()
 
 const anchorsOf = route => {
   if (!contentAnchors.has(route)) {
-    const files = new Set(filesOfPage(contentFiles.get(route)))
-    contentAnchors.set(route, [...files].flatMap(anchorsOfFile))
+    const files = filesOfPage(contentFiles.get(route))
+    contentAnchors.set(route, files.flatMap(anchorsOfFile))
   }
   return contentAnchors.get(route)
 }
@@ -389,13 +394,16 @@ const writeFixture = files => {
 }
 
 test('a section component renders only its own ids', () => {
-  expect(anchorsInSection("<a data-id='data' id='own' />")).toEqual(['own'])
+  expect(
+    anchorsInSection("<a data-id='data' id='own' /><b id='own' />")
+  ).toEqual(['own'])
 })
 
 test('same-page links and imports are read outside code', () => {
   const { dir, fixture } = writeFixture({
     'page.md': [
       "import Real from './real.md'",
+      "import Again from './real.md'",
       '',
       '## Café',
       '[a](#a "Title") <a href="#b">b</a> [`code`](#c)',
