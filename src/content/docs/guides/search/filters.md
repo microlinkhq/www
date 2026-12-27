@@ -7,7 +7,7 @@ import { Link } from 'components/elements/Link'
 
 Limit a search to the pages published between two dates, to the sites you choose, or both.
 
-## What a few sites published last month
+## What a few sites published in one month
 
 This search gets what GitHub and Hacker News published about web scraping in November 2026:
 
@@ -60,7 +60,7 @@ const page = await microlink.search('browser automation', {
 
 ## Dates in the results
 
-A web result has a `date` when Google gives one, with or without filters. News and videos often come from Google with a relative date, such as "1 month ago". Their `date` is then an estimate, and it can be some days off.
+A web result has a `date` when Google gives one, with or without filters. Google often gives a relative date, such as "1 month ago", most of all for news and videos. The `date` is then an estimate: days off for a recent page, months off for an old one. An estimated date can fall outside the dates you asked for.
 
 ## Without the SDK
 
@@ -76,7 +76,7 @@ Encode the whole address, as `--data-urlencode` does. Otherwise the API reads `t
 
 ## Errors
 
-A filter that the search cannot use fails with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery). The reason is in `data`, under the name of the filter:
+A filter that the search cannot use fails with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery). The reason is in `data`, under the name of the parameter:
 
 ```js
 try {
