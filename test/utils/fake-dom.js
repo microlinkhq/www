@@ -71,6 +71,10 @@ class FakeNode {
     this.paused = true
   }
 
+  decode () {
+    return new Promise(() => {})
+  }
+
   get firstChild () {
     return this.childNodes[0] ?? null
   }
