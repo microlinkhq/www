@@ -71,9 +71,11 @@ describe('renderBody', () => {
     ['the page', createElement(Redirected)],
     ['a part with a fallback', inBoundary(Redirected)]
   ])(
-    'leaves the body empty, so Gatsby handles it, when %s redirects',
+    'fails on a redirect, which Gatsby can wait on forever, when %s redirects',
     async (_, element) => {
-      await expect(renderBody(element)).resolves.toBe('')
+      await expect(renderBody(element)).rejects.toMatchObject({
+        uri: '/elsewhere'
+      })
     }
   )
 })
