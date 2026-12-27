@@ -9,25 +9,30 @@ Limit a search to the pages published between two dates, to the sites you choose
 
 ## What a few sites published last month
 
-This request gets what GitHub and Hacker News published about web scraping in November 2026:
+This search gets what GitHub and Hacker News published about web scraping in November 2026:
 
-```bash
-curl -G "https://pro.microlink.io" \
-  -H "x-api-key: $MICROLINK_API_KEY" \
-  --data-urlencode "url=https://microlink.google/web%20scraping?from=2026-11-01&to=2026-11-30&include=github.com&include=news.ycombinator.com"
+```js
+const page = await microlink.search('web scraping', {
+  from: '2026-11-01',
+  to: '2026-11-30',
+  include: ['github.com', 'news.ycombinator.com']
+})
+
+page.results[0]
+// {
+//   title: 'The Web Scraping Insider',
+//   url: 'https://github.com/The-Web-Scraping-Insider',
+//   description: "The Web Scraping Insider is a roundup of what's happening in professional web scraping, built on production data rather than marketing decks: Proxy economics ...",
+//   date: '2026-11-04T12:00:00.000Z'
+// }
 ```
 
-The filters are part of the search address, which goes in [url](/docs/api/parameters/url). Encode the whole address, as `--data-urlencode` does. Otherwise the API reads `to` and `include` as its own parameters.
+`page.next()` keeps the filters, so the next page has the same dates and sites.
 
-`data.results` has one object per page, and this is the first:
+The filters need version 1.17.0 of [microlink.io](https://www.npmjs.com/package/microlink.io) or later. The command line takes them as flags:
 
-```json
-{
-  "title": "The Web Scraping Insider",
-  "url": "https://github.com/The-Web-Scraping-Insider",
-  "description": "The Web Scraping Insider is a roundup of what's happening in professional web scraping, built on production data rather than marketing decks: Proxy economics ...",
-  "date": "2026-11-04T12:00:00.000Z"
-}
+```bash
+microlink search "web scraping" --from 2026-11-01 --to 2026-11-30 --include github.com --include news.ycombinator.com
 ```
 
 ## Filters
@@ -40,33 +45,56 @@ The filters are part of the search address, which goes in [url](/docs/api/parame
 | `exclude` | A domain to leave out, such as `gist.github.com` | `search`, `videos`, `images` |
 
 - `from` and `to` include both days, and each one works alone. Neither goes with `period`.
-- To send several domains, repeat the parameter. A request takes up to 10, counting `include` and `exclude` together.
-- A domain covers its subdomains: `include=github.com` also returns pages of `gist.github.com`.
+- `include` and `exclude` take a domain or a list. A search takes up to 10 domains, counting both together.
+- A domain covers its subdomains: `github.com` also covers `gist.github.com`.
 
-Set the search type with `type`. This request gets the news of November 2026:
+Set the search type with `type`. This search gets the news of November 2026:
 
-```bash
-curl -G "https://pro.microlink.io" \
-  -H "x-api-key: $MICROLINK_API_KEY" \
-  --data-urlencode "url=https://microlink.google/browser%20automation?type=news&from=2026-11-01&to=2026-11-30"
+```js
+const page = await microlink.search('browser automation', {
+  type: 'news',
+  from: '2026-11-01',
+  to: '2026-11-30'
+})
 ```
 
 ## Dates in the results
 
 A web result has a `date` when Google gives one, with or without filters. News and videos often come from Google with a relative date, such as "1 month ago". Their `date` is then an estimate, and it can be some days off.
 
+## Without the SDK
+
+The filters are part of the search address, which goes in [url](/docs/api/parameters/url). Repeat `include` or `exclude` to send several domains:
+
+```bash
+curl -G "https://pro.microlink.io" \
+  -H "x-api-key: $MICROLINK_API_KEY" \
+  --data-urlencode "url=https://microlink.google/web%20scraping?from=2026-11-01&to=2026-11-30&include=github.com&include=news.ycombinator.com"
+```
+
+Encode the whole address, as `--data-urlencode` does. Otherwise the API reads `to` and `include` as its own parameters. The results are in `data.results`.
+
 ## Errors
 
-A filter that the search cannot use fails with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery), and the message names the filter:
+A filter that the search cannot use fails with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery). The reason is in `data`, under the name of the filter:
 
-| Request | Message |
-|---------|---------|
-| `from=2026-13-01` | The `from` query parameter must be a date like `2026-11-01`. |
-| `from=2026-11-30&to=2026-11-01` | The `from` query parameter must be the same day as `to` or an earlier one. |
-| `from=2026-11-01&period=week` | The `period` query parameter cannot be combined with `from` or `to`. |
-| `type=maps&from=2026-11-01` | The `from` query parameter only works with these search types: `search`, `news`, `videos`, `images`. |
-| `type=news&include=github.com` | The `include` query parameter only works with these search types: `search`, `videos`, `images`. |
-| `exclude=https://github.com` | The `exclude` query parameter must be a domain like `github.com`, without protocol or path. Repeat the parameter to send several. |
+```js
+try {
+  await microlink.search('web scraping', { from: '2026-13-01' })
+} catch (error) {
+  console.log(error.code, error.data)
+  // EINVALQUERY { from: 'The `from` query parameter must be a date like `2026-11-01`.' }
+}
+```
+
+| Filters | Reason |
+|---------|--------|
+| `from` is not a date | The `from` query parameter must be a date like `2026-11-01`. |
+| `from` is after `to` | The `from` query parameter must be the same day as `to` or an earlier one. |
+| `from` with `period` | The `period` query parameter cannot be combined with `from` or `to`. |
+| `from` with the type `maps` | The `from` query parameter only works with these search types: `search`, `news`, `videos`, `images`. |
+| `include` with the type `news` | The `include` query parameter only works with these search types: `search`, `videos`, `images`. |
+| `exclude` with a full URL | The `exclude` query parameter must be a domain like `github.com`, without protocol or path. Repeat the parameter to send several. |
 | 11 domains | The `include` query parameter can hold at most 10 domains, counting `include` and `exclude` together. |
 
 ## See also
