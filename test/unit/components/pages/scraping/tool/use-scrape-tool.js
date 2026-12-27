@@ -2,6 +2,7 @@ import { act, createElement } from 'react'
 import { afterEach, beforeEach, expect, test, vi } from 'vitest'
 
 import { trackEvent } from 'helpers/gtag'
+import { navigateInPlace } from 'helpers/in-place-navigation'
 import { KINDS } from 'helpers/scrape-page'
 import { EXAMPLE_RESULT } from '../../../../../../src/components/pages/scraping/tool/example'
 import { useScrapeTool } from '../../../../../../src/components/pages/scraping/tool/use-scrape-tool'
@@ -39,10 +40,12 @@ const Probe = () => {
 }
 const run = fn => act(async () => fn())
 const focusField = vi.fn()
+const preventDefault = vi.fn()
+const blur = vi.fn()
 const submit = () =>
   run(() =>
     view.handleSubmit({
-      preventDefault () {},
+      preventDefault,
       currentTarget: { elements: { url: { focus: focusField } } }
     })
   )
@@ -87,6 +90,7 @@ test('starts with an example and no request', async () => {
   await mount({})
   expect(view.showsExample).toBe(true)
   expect(view.result).toBe(EXAMPLE_RESULT)
+  expect(view.inputError).toBe('')
   expect(view.inputUrl).toBe(EXAMPLE_RESULT.pageUrl)
   for (const kind of KINDS.filter(kind => kind !== 'metadata')) {
     expect(view.result[kind].length).toBeGreaterThan(0)
@@ -107,6 +111,58 @@ test('changing the choices after a result makes no request', async () => {
   expect(view.result).toBe(result)
   await submit()
   expect(globalThis.__request).toHaveBeenCalledTimes(1)
+})
+
+test('the address keeps the open page, the choices and the countries', async () => {
+  await mount({})
+  await run(() => view.handleKind('metadata'))
+  const withoutPage = { get: 'emails,phones,links,images' }
+  expect(globalThis.__setQuery.mock.calls.at(-1)).toStrictEqual([
+    withoutPage,
+    { replace: true, navigate: false }
+  ])
+  expect(navigateInPlace.mock.calls.at(-1)).toStrictEqual([withoutPage])
+  await open(PAGE)
+  await run(() => view.handleCountries(['US', 'ES']))
+  expect(navigateInPlace.mock.calls.at(-1)).toStrictEqual([
+    { ...withoutPage, url: PAGE, country: 'US,ES' }
+  ])
+})
+
+test('a page being read shows its own call, and no example', async () => {
+  await mount({})
+  let answer
+  globalThis.__request.mockReturnValueOnce(
+    new Promise(resolve => {
+      answer = resolve
+    })
+  )
+  await open('example.com/contact')
+  expect(preventDefault).toHaveBeenCalledTimes(1)
+  expect(view.isLoading).toBe(true)
+  expect(view.showsExample).toBe(false)
+  expect(view.result).toBeNull()
+  expect(view.request).toEqual({ url: PAGE, countries: [] })
+  await submit()
+  expect(globalThis.__request).toHaveBeenCalledTimes(1)
+  await run(() => answer({ data: {} }))
+  expect(view.isLoading).toBe(false)
+  expect(view.result.pageUrl).toBe(PAGE)
+})
+
+test('an answer that comes after going back is dropped', async () => {
+  await mount({})
+  let answer
+  globalThis.__request.mockReturnValueOnce(
+    new Promise(resolve => {
+      answer = resolve
+    })
+  )
+  await open(PAGE)
+  await goTo('?get=links')
+  await run(() => answer({ data: {} }))
+  expect(view.showsExample).toBe(true)
+  expect(view.isLoading).toBe(false)
 })
 
 test('a page is read with every kind, whatever is chosen', async () => {
@@ -199,11 +255,12 @@ test('an address with the example link shows it', async () => {
 test('Escape puts back the link of the example, the waiting page or the open page', async () => {
   const typeAndEscape = async () => {
     await run(() => view.handleChange({ target: { value: 'half typed' } }))
-    await run(() => view.handleKeyDown({ key: 'a', target: { blur () {} } }))
+    await run(() => view.handleKeyDown({ key: 'a', target: { blur } }))
     expect(view.inputUrl).toBe('half typed')
-    await run(() =>
-      view.handleKeyDown({ key: 'Escape', target: { blur () {} } })
-    )
+    expect(blur).not.toHaveBeenCalled()
+    await run(() => view.handleKeyDown({ key: 'Escape', target: { blur } }))
+    expect(blur).toHaveBeenCalledTimes(1)
+    blur.mockClear()
   }
   await mount({})
   await typeAndEscape()

@@ -121,7 +121,6 @@ export const ScrapeTool = () => {
         error={tool.inputError}
         onSubmit={tool.handleSubmit}
         value={inputUrl}
-        onBlur={tool.handleBlur}
         onKeyDown={tool.handleKeyDown}
         onChange={tool.handleChange}
       />

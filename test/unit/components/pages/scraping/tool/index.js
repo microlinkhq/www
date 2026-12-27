@@ -22,7 +22,12 @@ vi.mock(
   })
 )
 vi.mock('components/elements/Input/InputIcon', () => ({
-  default: { Microlink: () => null }
+  default: {
+    Microlink: ({ url }) => {
+      globalThis.__icons.push(url)
+      return null
+    }
+  }
 }))
 vi.mock('components/patterns/ApiError/ToolError', () => ({
   ToolError: () => 'It failed'
@@ -60,6 +65,7 @@ let page
 const mount = async state => {
   const noop = () => {}
   vi.stubGlobal('__calls', [])
+  vi.stubGlobal('__icons', [])
   vi.stubGlobal('__tool', {
     kinds: KINDS,
     countries: [],
@@ -72,7 +78,6 @@ const mount = async state => {
     handleSubmit: noop,
     handleChange: noop,
     handleKeyDown: noop,
-    handleBlur: noop,
     handleCountries: noop,
     ...state
   })
@@ -124,6 +129,64 @@ describe('scraping tool', () => {
     expect(nodes('status')[0].textContent).toBe(
       'Found on example.com: 1 email, 0 phone numbers, 2 links.'
     )
+    expect(page.text()).not.toContain('Example:')
+  })
+
+  test('opens a tab, and falls back to the first when its kind is removed', async () => {
+    const panel = () =>
+      nodes('tabpanel')
+        .filter(({ attributes }) => attributes.hidden === undefined)
+        .map(({ textContent }) => textContent)
+    await mount({ kinds: ['emails', 'links'] })
+    expect(nodes('tabpanel')).toHaveLength(2)
+    expect(panel()).toEqual([expect.stringContaining('a@example.com')])
+    expect(page.text()).not.toContain('https://example.com/about')
+    await press('Links 2')
+    expect(panel()).toEqual([
+      expect.stringContaining('https://example.com/about')
+    ])
+    expect(page.text()).not.toContain('a@example.com')
+    globalThis.__tool = { ...globalThis.__tool, kinds: ['emails'] }
+    await page.rerender(createElement(ScrapeTool))
+    expect(panel()).toEqual([expect.stringContaining('a@example.com')])
+  })
+
+  test('checks the chosen kinds and toggles the one pressed', async () => {
+    const boxes = () =>
+      page.all(node => node.attributes?.type === 'checkbox').map(page.props)
+    await mount({ kinds: ['links'] })
+    expect(
+      boxes()
+        .filter(({ checked }) => checked)
+        .map(({ value }) => value)
+    ).toEqual(['links'])
+    boxes()
+      .find(({ value }) => value === 'images')
+      .onChange()
+    expect(globalThis.__tool.handleKind).toHaveBeenCalledWith('images')
+  })
+
+  test.each([
+    [' example.com ', 'https://example.com'],
+    ['  ', undefined]
+  ])('the field with "%s" shows the icon of %s', async (inputUrl, url) => {
+    await mount({ inputUrl })
+    expect(globalThis.__icons.at(-1)).toBe(url)
+  })
+
+  test('says a page is being read', async () => {
+    await mount({ result: null, isLoading: true })
+    expect(page.text()).toContain('Reading the page')
+    expect(nodes('tab')).toEqual([])
+  })
+
+  test.each([
+    [[], 'Choose a phone country and extract again'],
+    [['ES'], 'valid in the countries you chose']
+  ])('says why there is no phone with countries %s', async (countries, why) => {
+    await mount({ kinds: ['phones'], result: { ...RESULT, countries } })
+    expect(page.text()).toContain(why)
+    expect(page.text()).not.toContain('Download CSV')
   })
 
   test('shows the call for the chosen kinds of the page on screen', async () => {
@@ -178,16 +241,41 @@ describe('scraping tool', () => {
       'link\r\n"https://example.com/?a=1,2"\r\nhttps://example.com/about\r\n'
     )
     expect(JSON.stringify(trackEvent.mock.calls)).not.toContain('example.com')
+    expect(page.text()).not.toContain('Save the files')
+    expect(page.all(node => node.nodeName === 'IMG')).toEqual([])
+    expect(
+      page.all(node => node.nodeName === 'SPAN' && node.textContent === '')
+    ).toEqual([])
   })
 
   test('describes each image', async () => {
     await mount({ kinds: ['images'] })
-    expect(page.text()).toContain('PNG · 40 × 30 · 900 B')
+    expect(page.text()).toContain(
+      `${RESULT.images[0].url}PNG · 40 × 30 · 900 B`
+    )
+    expect(
+      page.all(node => node.nodeName === 'IMG').map(page.props)
+    ).toMatchObject([{ src: RESULT.images[0].url, alt: '' }])
+    expect(
+      page
+        .all(node => node.nodeName === 'A')
+        .map(page.props)
+        .map(({ href }) => href)
+    ).toContain(
+      `/tools/image-extractor?url=${encodeURIComponent(RESULT.pageUrl)}`
+    )
     await press('Download CSV')
     const [[blob]] = globalThis.__saveBlob.mock.calls
     expect(await blob.text()).toBe(
       'url,type,width,height,size\r\nhttps://example.com/a.png,png,40,30,900\r\n'
     )
+  })
+
+  test('leaves out what is not known about an image', async () => {
+    const url = 'https://example.com/a'
+    await mount({ kinds: ['images'], result: { ...RESULT, images: [{ url }] } })
+    expect(page.text()).toMatch(/example\.com\/a(?! ·|undefined| ×)/)
+    expect(page.text()).not.toMatch(/undefined|×|·/)
   })
 
   test('names an image inside the page instead of printing its data', async () => {
@@ -214,7 +302,11 @@ describe('scraping tool', () => {
   test('says what to do with nothing chosen, a waiting link or an error', async () => {
     await mount({ kinds: [] })
     expect(page.text()).toContain('Choose what to get.')
+    expect(nodes('status')[0].textContent).toBe('')
     expect(globalThis.__calls).toEqual([])
+    await page.unmount()
+    await mount({ kinds: [], result: null, waitingUrl: PAGE })
+    expect(page.text()).not.toContain('Press Extract')
     await page.unmount()
     await mount({ result: null, waitingUrl: PAGE })
     expect(page.text()).toContain('Press Extract to read example.com.')

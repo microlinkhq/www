@@ -29,7 +29,7 @@ const SCRAPE_REQUEST = {
 }
 
 const choicesFrom = ({ get, country }) => ({
-  kinds: get === undefined || get === null ? EXAMPLE_KINDS : kindsOf(get),
+  kinds: get === undefined ? EXAMPLE_KINDS : kindsOf(get),
   countries: countriesOf(country)
 })
 
@@ -80,11 +80,7 @@ export const useScrapeTool = () => {
 
   const submit = value => {
     trackEvent('scraping tool fetch')
-    if (isCurrent(value, choices) && !page.error) {
-      setInputUrl(value)
-      setInputError('')
-      return
-    }
+    if (isCurrent(value, choices) && !page.error) return
     page.run(value, { option: choices })
   }
 
@@ -112,10 +108,8 @@ export const useScrapeTool = () => {
       page.handleKeyDown(event)
       if (event.key === 'Escape') setInputUrl(query.url || EXAMPLE_URL)
     },
-    handleBlur: event => page.handleBlur(event, choices),
     handleSubmit: event => {
       event.preventDefault()
-      page.skipBlurRef.current = true
       if (!WEB_URL.resolve(page.inputUrl)) {
         event.currentTarget.elements.url.focus()
       }

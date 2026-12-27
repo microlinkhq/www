@@ -55,6 +55,23 @@ test('reads the kinds of an address in their own order', () => {
   expect(kindsOf('')).toEqual([])
 })
 
+test('reads every metadata field, in one order', () => {
+  const file = name => ({ url: `https://a.com/${name}.png`, type: 'png' })
+  const texts = ['title', 'description', 'author', 'publisher', 'date', 'lang']
+  const data = {
+    logo: file('logo'),
+    image: file('image'),
+    url: 'https://a.com',
+    ...Object.fromEntries(texts.map(field => [field, `the ${field}`]))
+  }
+  expect(toScrapedPage(data).metadata).toEqual([
+    ...texts.map(field => ({ field, value: `the ${field}` })),
+    { field: 'url', value: 'https://a.com' },
+    { field: 'image', value: 'https://a.com/image.png' },
+    { field: 'logo', value: 'https://a.com/logo.png' }
+  ])
+})
+
 test('repeated and missing values are left out', () => {
   const image = { url: 'https://a.com/a.png', type: 'png' }
   expect(
