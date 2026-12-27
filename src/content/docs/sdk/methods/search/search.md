@@ -15,7 +15,7 @@ Web results with knowledge graph, related questions, and related searches. This 
 const page = await microlink.search('technical seo checklist')
 ```
 
-Each result carries `title`, `url`, and `description`:
+Each result carries `title`, `url`, and `description`, plus `date` when Google gives one:
 
 ```js
 page.results[0]
