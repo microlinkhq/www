@@ -5,6 +5,7 @@ description: 'Connect Microlink MCP to your AI client to search Google, read pag
 
 import { Terminal } from 'components/markdown/Terminal'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { MAX_PLAN_REQUEST_TIMEOUT_SECONDS } from 'helpers/plan-timeouts'
 
 Microlink MCP exposes [Microlink API](/docs/api/getting-started/overview/) as MCP tools for assistants like Claude, Codex, Cursor, and VS Code.
 
@@ -56,7 +57,7 @@ Once you've added the MCP to your favorite LLM client, try asking it to take a s
 
 ### Read pages and find data
 
-- **microlink_search**: Search Google and get structured results. It requires an API key.
+- **microlink_search**: Search Google and get structured results. It takes `from`, `to`, `include` and `exclude` to limit the search to some dates or sites. It requires an API key. See [Search by dates and sites](#search-by-dates-and-sites).
 - **microlink_markdown**: Convert a page to Markdown. It also takes `exclude`, `toc`, `images` and `links` to trim the output, as the [markdown method](/docs/sdk/methods/markdown) does.
 - **microlink_metadata**: Get a page's normalized metadata, such as its title, description, image, and author.
 - **microlink_brand**: Get a site's design: its logo variants, colors, typography, layout, and components. See the [brand method](/docs/sdk/methods/brand).
@@ -114,7 +115,7 @@ Call `microlink_docs` before you use a product tool with parameters that you don
 - **insights**: `{ "technologies": true, "lighthouse": false }` returns the technologies that the site uses. `true` also runs a Lighthouse audit.
 - **product**: The name, SKU and offers of the product on the page.
 - **meta**, **screenshot**, **pdf**: The metadata, a screenshot or a PDF of the page.
-- **data**: Your own fields, with the [rules](/docs/api/parameters/data) of the API.
+- **data**: Your own fields, with the [rules](/docs/api/parameters/data) of the API. On a rule with `selectorAll` and an `attr` that holds the image URL, such as `src`, the type `["image", { "dedupe": true }]` keeps [the largest copy of each image](/docs/api/parameters/data#images-without-duplicates). It compares up to 50 images per request, and the rest come back as they are. It needs an API key, and the free one works.
 
 `emails`, `links`, `images`, `videos` and `audios` return an empty list when the page has none. The other fields return `null`.
 
@@ -281,3 +282,24 @@ When a call fails, the server sets `isError` to `true` and returns the error in 
   }
 }
 ```
+
+### Search by dates and sites
+
+*"What did GitHub and Hacker News publish about web scraping in November 2026?"*
+
+```json
+{
+  "tool": "microlink_search",
+  "arguments": {
+    "query": "web scraping",
+    "from": "2026-11-01",
+    "to": "2026-11-30",
+    "include": ["github.com", "news.ycombinator.com"]
+  }
+}
+```
+
+- `from` and `to` are the first and last day, both included. Either one works alone, and neither goes with `period`. They work with the types `search`, `news`, `videos` and `images`.
+- `include` and `exclude` take a domain or a list, up to 10 domains between the two. They work with the types `search`, `videos` and `images`.
+
+A search with dates or sites can take up to {MAX_PLAN_REQUEST_TIMEOUT_SECONDS} seconds, within the [time limit of your plan](/docs/api/parameters/timeout#plan-limits). A search that reaches the limit may answer fewer results. Some clients stop waiting at 60 seconds. If yours does, give it a longer time limit.
