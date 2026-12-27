@@ -43,6 +43,7 @@ export const useDesignMdState = () => {
 
   useQueryLoad({
     query,
+    setQuery,
     onOpen: useCallback(
       () => load(query.url?.trim(), colorScheme),
       [load, query.url, colorScheme]
@@ -51,11 +52,10 @@ export const useDesignMdState = () => {
       params => {
         const url = (params.get('url') || '').trim()
         const nextColorScheme = colorSchemeOf(params.get('colorScheme'))
-        setQuery(Object.fromEntries(params), { replace: true, navigate: false })
         if (isCurrent(url, nextColorScheme)) return
         load(url, nextColorScheme)
       },
-      [isCurrent, load, setQuery]
+      [isCurrent, load]
     )
   })
 

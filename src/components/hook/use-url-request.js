@@ -120,7 +120,7 @@ export const useUrlRequest = config => {
   }
 }
 
-export const useQueryLoad = ({ query, onOpen, onPopState }) => {
+export const useQueryLoad = ({ query, setQuery, onOpen, onPopState }) => {
   const didOpenRef = useRef(false)
   const answeredSearch = query && new URLSearchParams(query).toString()
 
@@ -133,9 +133,11 @@ export const useQueryLoad = ({ query, onOpen, onPopState }) => {
   useEffect(() => {
     const handlePopState = () => {
       const params = new URLSearchParams(window.location.search)
-      if (params.toString() !== answeredSearch) onPopState(params)
+      if (params.toString() === answeredSearch) return
+      setQuery?.(Object.fromEntries(params), { replace: true, navigate: false })
+      onPopState(params)
     }
     window.addEventListener('popstate', handlePopState)
     return () => window.removeEventListener('popstate', handlePopState)
-  }, [answeredSearch, onPopState])
+  }, [answeredSearch, onPopState, setQuery])
 }

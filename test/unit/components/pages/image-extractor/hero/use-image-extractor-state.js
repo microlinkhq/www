@@ -35,8 +35,8 @@ beforeEach(async () => {
   vi.stubGlobal('__query', {})
   vi.stubGlobal(
     '__setQuery',
-    vi.fn(next => {
-      globalThis.__query = next
+    vi.fn((next, { replace = false } = {}) => {
+      globalThis.__query = replace ? next : { ...globalThis.__query, ...next }
     })
   )
   location = { search: '' }

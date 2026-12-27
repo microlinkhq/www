@@ -59,6 +59,7 @@ export const useTweetScreenshotState = () => {
 
   useQueryLoad({
     query,
+    setQuery,
     onOpen: useCallback(
       () => open(query.url, themeOf(query.theme)),
       [open, query.url, query.theme]
@@ -67,14 +68,13 @@ export const useTweetScreenshotState = () => {
       params => {
         const url = params.get('url')
         const nextTheme = themeOf(params.get('theme'))
-        setQuery(Object.fromEntries(params), { replace: true, navigate: false })
         if (isCurrent(url, nextTheme)) {
           setTheme(nextTheme)
           return
         }
         open(url, nextTheme)
       },
-      [isCurrent, open, setQuery]
+      [isCurrent, open]
     )
   })
 
