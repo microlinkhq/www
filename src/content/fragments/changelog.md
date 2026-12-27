@@ -1,5 +1,6 @@
 ### December 2026
 
+- **New** [Microlink API](/docs/api/parameters/sitemap): Added the [sitemap](/docs/api/parameters/sitemap) parameter to list every page of a site, also as a [method of the SDK](/docs/sdk/methods/sitemap).
 - **New** [Microlink SDK](/docs/guides/search/filters#time-limits): A [search](/docs/sdk/methods/search) can run in the background with [detach](/docs/api/parameters/detach), also in the CLI.
 - **New** [Microlink API](/docs/api/parameters/data#your-own-function): The `type` of a [data](/docs/api/parameters/data) rule can be [a function of your own](/docs/sdk/methods/extract/type#your-own-function) that returns the final value. It needs an API key, the free one included.
 - **New** [Microlink Search](/docs/guides/search/filters): A search can be limited to [some dates and some sites](/docs/guides/search/filters), with `from`, `to`, `include` and `exclude` in the API, the SDK and the CLI. Web results have a `date` when Google gives one.

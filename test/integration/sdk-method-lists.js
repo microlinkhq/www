@@ -64,7 +64,7 @@ describe('the SDK snippet keeps every product asked for', () => {
 
   test.each(
     PRODUCTS_WITH_THEIR_OWN_BRANCH.flatMap(product =>
-      ['brand', 'network'].map(method => [method, product])
+      ['brand', 'network', 'sitemap'].map(method => [method, product])
     )
   )(
     '%s does not take over a request that also asks for %s',

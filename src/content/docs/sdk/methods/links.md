@@ -102,4 +102,6 @@ const external = links.filter(link => new URL(link).hostname !== hostname)
 
 </SdkExample>
 
+It reads one page. To list every page of a site, use [sitemap](/docs/sdk/methods/sitemap).
+
 For each link's text alongside its URL, write a nested rule with [extract](/docs/sdk/methods/extract).

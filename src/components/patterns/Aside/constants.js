@@ -195,6 +195,10 @@ const ROUTES_SDK = [
         ]
       },
       {
+        name: '.sitemap',
+        href: '/docs/sdk/methods/sitemap/'
+      },
+      {
         name: '.technologies',
         href: '/docs/sdk/methods/technologies/'
       },
@@ -569,6 +573,10 @@ const ROUTES_API = [
       {
         name: 'scroll',
         href: '/docs/api/parameters/scroll'
+      },
+      {
+        name: 'sitemap',
+        href: '/docs/api/parameters/sitemap'
       },
       {
         name: 'styles',
