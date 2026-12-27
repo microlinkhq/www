@@ -46,7 +46,7 @@ test.each([
   ['export const getFaqQuestions = () => []', true],
   ['export function getFaqQuestions () {}', true],
   ['export {\n  FAQ_ITEMS,\n  getFaqQuestions\n}', true],
-  ['export const Head = () => getFaqQuestions()', false],
+  ['export const questions = getFaqQuestions', false],
   ['export default function Page () { getFaqQuestions() }', false]
 ])('%j exports a FAQ getter: %s', (source, exportsIt) => {
   expect(EXPORTS_A_GETTER.test(source)).toBe(exportsIt)
