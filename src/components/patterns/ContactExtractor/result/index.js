@@ -11,14 +11,11 @@ import { ToolSurface } from 'components/patterns/Tools/ToolSurface'
 import { ValueList } from 'components/patterns/Tools/ValueList'
 import { useClipboard } from 'components/hook/use-clipboard'
 import { csvName } from 'helpers/contacts'
-import { toCsv } from 'helpers/csv'
+import { saveCsv, toCsv } from 'helpers/csv'
 import { hostnameOf } from 'helpers/extract-domain'
 import { scrapingHref } from 'helpers/scraping-href'
 import { trackEvent } from 'helpers/gtag'
-import { saveBlob } from 'helpers/save-blob'
 import { countOf, otherKind, resultHref } from '../kinds'
-
-const CSV_TYPE = 'text/csv;charset=utf-8'
 
 const OtherContacts = ({ tool, result }) => {
   const other = otherKind(tool.kind)
@@ -76,15 +73,10 @@ const Found = ({ tool, result }) => {
 
   const downloadCsv = () => {
     trackEvent(`${eventName} download csv`)
-    saveBlob(
-      new Blob(
-        [
-          toCsv(
-            [kind.csvColumn],
-            values.map(value => [value])
-          )
-        ],
-        { type: CSV_TYPE }
+    saveCsv(
+      toCsv(
+        [kind.csvColumn],
+        values.map(value => [value])
       ),
       csvName(kind.many, pageUrl)
     )

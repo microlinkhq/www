@@ -2,7 +2,7 @@ import { contactsQuery, toContacts, uniqueList } from './contacts'
 import { IMAGES_QUERY, uniqueByUrl } from './image-extractor'
 import microlink from './microlink'
 
-export const DATA_KINDS = ['emails', 'phones', 'links', 'images']
+const DATA_KINDS = ['emails', 'phones', 'links', 'images']
 export const METADATA = 'metadata'
 export const KINDS = [...DATA_KINDS, METADATA]
 

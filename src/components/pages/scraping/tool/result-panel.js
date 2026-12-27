@@ -6,13 +6,11 @@ import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
 import ArrowLink from 'components/patterns/ArrowLink'
 import { ToolSheet } from 'components/patterns/Tools/ToolSurface'
-import { ValueList } from 'components/patterns/Tools/ValueList'
+import { LIST_MAX_HEIGHT, ValueList } from 'components/patterns/Tools/ValueList'
 import { useClipboard } from 'components/hook/use-clipboard'
-import { hostnameOf } from 'helpers/extract-domain'
+import { csvName } from 'helpers/contacts'
+import { saveCsv } from 'helpers/csv'
 import { trackEvent } from 'helpers/gtag'
-import { saveBlob } from 'helpers/save-blob'
-
-const CSV_TYPE = 'text/csv;charset=utf-8'
 
 const Nothing = ({ children }) => (
   <ToolSheet css={theme({ p: 4, bg: 'white', textAlign: 'center' })}>
@@ -24,7 +22,10 @@ const Nothing = ({ children }) => (
 
 const MetadataList = ({ items }) => (
   <ToolSheet css={theme({ bg: 'white' })}>
-    <Box as='dl' css={theme({ m: 0, maxHeight: '360px', overflowY: 'auto' })}>
+    <Box
+      as='dl'
+      css={theme({ m: 0, maxHeight: LIST_MAX_HEIGHT, overflowY: 'auto' })}
+    >
       {items.map(({ field, value }) => (
         <Flex
           key={field}
@@ -56,24 +57,12 @@ const MetadataList = ({ items }) => (
   </ToolSheet>
 )
 
-const copyOf = (kind, result) =>
-  kind.toCsvOf
-    ? kind
-      .itemsOf(result)
-      .map(({ value }) => value)
-      .join('\n')
-    : JSON.stringify(
-      Object.fromEntries(
-        kind.itemsOf(result).map(({ field, value }) => [field, value])
-      ),
-      null,
-      2
-    )
-
 export const ResultPanel = ({ kind, result }) => {
   const [ClipboardComponent, toClipboard] = useClipboard()
 
-  if (kind.sizeOf(result) === 0) { return <Nothing>{kind.nothing(result)}</Nothing> }
+  if (kind.sizeOf(result) === 0) {
+    return <Nothing>{kind.nothing(result)}</Nothing>
+  }
 
   const items = kind.itemsOf(result)
 
@@ -85,17 +74,14 @@ export const ResultPanel = ({ kind, result }) => {
   const copyAll = () => {
     trackEvent('scraping tool copy all', { kind: kind.key })
     toClipboard({
-      copy: copyOf(kind, result),
+      copy: kind.copyOf(result),
       text: `Copied ${kind.summaryOf(result)}`
     })
   }
 
   const downloadCsv = () => {
     trackEvent('scraping tool download csv', { kind: kind.key })
-    saveBlob(
-      new Blob([kind.toCsvOf(result)], { type: CSV_TYPE }),
-      `${hostnameOf(result.pageUrl)}-${kind.key}.csv`
-    )
+    saveCsv(kind.toCsvOf(result), csvName(kind.key, result.pageUrl))
   }
 
   return (
@@ -112,7 +98,7 @@ export const ResultPanel = ({ kind, result }) => {
         css={theme({ pt: 3, gap: 2, flexWrap: 'wrap', alignItems: 'center' })}
       >
         <Button type='button' onClick={copyAll}>
-          {kind.toCsvOf ? 'Copy all' : 'Copy JSON'}
+          {kind.copyLabel}
         </Button>
         {kind.toCsvOf && (
           <Button type='button' onClick={downloadCsv}>

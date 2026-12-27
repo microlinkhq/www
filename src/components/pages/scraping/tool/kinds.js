@@ -80,6 +80,8 @@ const toListKind = ([key, { one, many, toItem: itemOf = toItem, ...kind }]) => [
     sizeOf: result => result[key].length,
     summaryOf: result => count(result[key].length, one, many),
     itemsOf: result => result[key].map(itemOf),
+    copyLabel: 'Copy all',
+    copyOf: result => result[key].map(value => itemOf(value).value).join('\n'),
     toCsvOf: result => kind.toCsv(result[key])
   }
 ]
@@ -92,8 +94,16 @@ export const KIND_DETAILS = {
     sizeOf: result => result.metadata.length,
     summaryOf: result =>
       count(result.metadata.length, 'metadata field', 'metadata fields'),
-    itemsOf: result =>
-      result.metadata.map(({ field, value }) => ({ field, value })),
+    itemsOf: result => result.metadata,
+    copyLabel: 'Copy JSON',
+    copyOf: result =>
+      JSON.stringify(
+        Object.fromEntries(
+          result.metadata.map(({ field, value }) => [field, value])
+        ),
+        null,
+        2
+      ),
     nothing: () => 'The page has no title, description or other metadata.'
   }
 }

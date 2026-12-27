@@ -11,7 +11,7 @@ import { useCopiedFlag } from 'components/hook/use-copied-flag'
 export const MAX_ROWS = 100
 
 const ICON_SIZE = 16
-const LIST_MAX_HEIGHT = '360px'
+export const LIST_MAX_HEIGHT = '360px'
 const THUMBNAIL_SIZE = '44px'
 const THUMBNAIL_IMAGE_SIZE = 36
 

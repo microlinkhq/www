@@ -10,7 +10,7 @@ import { countriesOf } from 'helpers/contacts'
 import { trackEvent } from 'helpers/gtag'
 import { navigateInPlace } from 'helpers/in-place-navigation'
 import { KINDS, kindsOf, scrapePage } from 'helpers/scrape-page'
-import { EXAMPLE_KINDS, EXAMPLE_RESULT } from './example'
+import { EXAMPLE_RESULT } from './example'
 
 const toQuery = (url, { kinds, countries }) => ({
   ...(url && { url }),
@@ -29,7 +29,7 @@ const SCRAPE_REQUEST = {
 }
 
 const choicesFrom = ({ get, country }) => ({
-  kinds: get === undefined ? EXAMPLE_KINDS : kindsOf(get),
+  kinds: get === undefined ? KINDS : kindsOf(get),
   countries: countriesOf(country)
 })
 
@@ -39,7 +39,7 @@ const isExample = url => !url || url === EXAMPLE_URL
 
 export const useScrapeTool = () => {
   const [choices, setChoices] = useState({
-    kinds: EXAMPLE_KINDS,
+    kinds: KINDS,
     countries: []
   })
   const [waitingUrl, setWaitingUrl] = useState('')

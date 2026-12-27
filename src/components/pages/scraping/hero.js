@@ -40,16 +40,7 @@ export const Hero = () => (
     >
       {HERO.description}
     </Caption>
-    <Flex
-      css={theme({
-        flexDirection: 'column',
-        width: '100%',
-        maxWidth: layout.large,
-        mx: 'auto'
-      })}
-    >
-      <ScrapeTool />
-    </Flex>
+    <ScrapeTool />
     <Flex
       css={theme({
         pt: 4,
