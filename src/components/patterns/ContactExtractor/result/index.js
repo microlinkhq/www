@@ -8,15 +8,14 @@ import Text from 'components/elements/Text'
 import ArrowLink from 'components/patterns/ArrowLink'
 import { CARD_MARGIN_ON_TABLET } from 'components/patterns/Tools/side-margin'
 import { ToolSurface } from 'components/patterns/Tools/ToolSurface'
+import { ValueList } from 'components/patterns/Tools/ValueList'
 import { useClipboard } from 'components/hook/use-clipboard'
-import { csvName, toCsv } from 'helpers/contacts'
+import { csvName } from 'helpers/contacts'
+import { saveCsv, toCsv } from 'helpers/csv'
 import { hostnameOf } from 'helpers/extract-domain'
+import { scrapingHref } from 'helpers/scraping-href'
 import { trackEvent } from 'helpers/gtag'
-import { saveBlob } from 'helpers/save-blob'
 import { countOf, otherKind, resultHref } from '../kinds'
-import { ContactList } from './contact-list'
-
-const CSV_TYPE = 'text/csv;charset=utf-8'
 
 const OtherContacts = ({ tool, result }) => {
   const other = otherKind(tool.kind)
@@ -74,8 +73,11 @@ const Found = ({ tool, result }) => {
 
   const downloadCsv = () => {
     trackEvent(`${eventName} download csv`)
-    saveBlob(
-      new Blob([toCsv(kind.csvColumn, values)], { type: CSV_TYPE }),
+    saveCsv(
+      toCsv(
+        [kind.csvColumn],
+        values.map(value => [value])
+      ),
       csvName(kind.many, pageUrl)
     )
   }
@@ -122,7 +124,7 @@ const Found = ({ tool, result }) => {
           </Button>
         </Flex>
       </Flex>
-      <ContactList values={values} onCopy={copyOne} />
+      <ValueList items={values.map(value => ({ value }))} onCopy={copyOne} />
       <Flex
         css={theme({
           pt: 3,
@@ -137,6 +139,13 @@ const Found = ({ tool, result }) => {
           <ArrowLink href='#api'>See the API call behind it</ArrowLink>
         )}
       </Flex>
+      {pageUrl && (
+        <Flex css={theme({ pt: 2, fontSize: 1 })}>
+          <ArrowLink href={scrapingHref(pageUrl)}>
+            Need links or images too?
+          </ArrowLink>
+        </Flex>
+      )}
       <Text as='p' css={theme({ pt: 3, fontSize: 0, color: 'black60' })}>
         {privacyNote}
       </Text>

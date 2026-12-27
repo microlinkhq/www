@@ -40,7 +40,7 @@ export const contactsQuery = (countries = []) => ({
   meta: false
 })
 
-const uniqueList = value => [...new Set([value ?? []].flat())]
+export const uniqueList = value => [...new Set([value ?? []].flat())]
 
 export const toContacts = data => ({
   emails: uniqueList(data?.emails),
@@ -61,9 +61,6 @@ export const countriesOf = value => {
     .filter(code => PHONE_COUNTRIES.includes(code))
     .slice(0, MAX_COUNTRIES)
 }
-
-export const toCsv = (column, values) =>
-  `${[column, ...values].join('\r\n')}\r\n`
 
 export const csvName = (contents, pageUrl) => {
   const name = `${contents.replaceAll(' ', '-')}.csv`

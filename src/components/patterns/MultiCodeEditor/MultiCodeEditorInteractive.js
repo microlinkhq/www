@@ -34,12 +34,18 @@ function MultiCodeEditorInteractive ({
   contentRole,
   contentLabelledBy
 }) {
-  const { url, binding, ...mqlOpts } = mqlCodeProps || {}
+  const { url, binding, sdkMethod, ...mqlOpts } = mqlCodeProps || {}
 
   const codeSnippets = useMemo(
     () =>
-      url ? mqlCode(url, { ...mqlOpts, ...(binding && { binding }) }) : {},
-    [url, binding, mqlOpts]
+      url
+        ? mqlCode(url, {
+          ...mqlOpts,
+          ...(binding && { binding }),
+          ...(sdkMethod && { sdkMethod })
+        })
+        : {},
+    [url, binding, sdkMethod, mqlOpts]
   )
 
   const availableLanguages = useMemo(

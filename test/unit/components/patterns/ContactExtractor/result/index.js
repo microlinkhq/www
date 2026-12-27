@@ -5,7 +5,7 @@ import { EMAIL_TOOL } from 'components/pages/email-extractor/shared'
 import { PHONE_TOOL } from 'components/pages/phone-number-extractor/shared'
 import { trackEvent } from 'helpers/gtag'
 import { ContactsResult } from '../../../../../../src/components/patterns/ContactExtractor/result'
-import { MAX_ROWS } from '../../../../../../src/components/patterns/ContactExtractor/result/contact-list'
+import { MAX_ROWS } from '../../../../../../src/components/patterns/Tools/ValueList'
 import { mountInFakeDom } from '../../../../../utils/fake-dom'
 
 vi.mock('helpers/gtag', () => ({ trackEvent: vi.fn() }))
@@ -93,6 +93,16 @@ describe('contacts result', () => {
     expect(hrefOf('1 phone number also found')).toBe(
       '/tools/phone-number-extractor?input=text'
     )
+  })
+
+  test('offers the other kinds of the page, with its link', async () => {
+    await mount(RESULT)
+    expect(hrefOf('Need links or images too?')).toBe(
+      `/scraping?url=${encodeURIComponent(PAGE)}`
+    )
+    await page.unmount()
+    await mount({ ...RESULT, pageUrl: undefined })
+    expect(page.text()).not.toContain('Need links')
   })
 
   test('says nothing about the other kind when there is none', async () => {

@@ -59,8 +59,9 @@ const imagesResult = images => (
 )
 
 describe('image extractor side margin', () => {
-  test('the title row and the grid keep it until the desktop layout', () => {
+  test('the title row, the grid and the last link keep it until the desktop layout', () => {
     expect(stylesPerScreen(imagesResult([IMAGE]), 'paddingLeft')).toEqual([
+      PADDED_UNTIL_DESKTOP,
       PADDED_UNTIL_DESKTOP,
       PADDED_UNTIL_DESKTOP
     ])

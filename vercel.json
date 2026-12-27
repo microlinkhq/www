@@ -1034,6 +1034,16 @@
       "destination": "/use-cases/website-screenshot/proxy-geolocation"
     },
     {
+      "source": "/scrape",
+      "destination": "/scraping",
+      "permanent": true
+    },
+    {
+      "source": "/scrape.md",
+      "destination": "/scraping.md",
+      "permanent": true
+    },
+    {
       "source": "/features/scraping",
       "destination": "/scraping",
       "permanent": true
