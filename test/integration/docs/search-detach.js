@@ -1,34 +1,33 @@
 import { createRequire } from 'node:module'
 import { expect, test } from 'vitest'
 
-import { DOCS, read } from '../../utils/mql-examples'
-
 const createClient = createRequire(import.meta.url)('microlink.io')
 
-const SEARCH_CALL = /\.search\s*\(|\bmicrolink(?:\.io)?(?:@\S+)? search\b/
-
-const DETACH = /\bdetach\b/
-
-const codeBlocks = text =>
-  text.split(/^\s*```.*$/m).filter((_, index) => index % 2 === 1)
-
-test('the SDK search does not send detach', async () => {
+const searchWith = async (detach, response) => {
   let requested
-  await createClient().search('kubernetes', {
-    detach: true,
+  const page = await createClient({ apiKey: 'test' }).search('kubernetes', {
+    detach,
     fetch: async request => {
       requested = new URL(request.url)
-      return Response.json({ status: 'success', data: { results: [] } })
+      return response()
     }
   })
-  expect(requested.searchParams.has('detach')).toBe(false)
+  return { page, requested }
+}
+
+test('the SDK search sends detach and returns the page', async () => {
+  const { page, requested } = await searchWith(true, () =>
+    Response.json({ status: 'success', data: { results: [] } })
+  )
+  expect(requested.searchParams.get('detach')).toBe('true')
+  expect(page.results).toEqual([])
 })
 
-test('no docs example passes detach to a search', () => {
-  const examples = DOCS.filter(file =>
-    codeBlocks(read(file)).some(
-      code => SEARCH_CALL.test(code) && DETACH.test(code)
-    )
+test('the SDK search returns undefined with a webhook', async () => {
+  const webhook = 'https://example.com/microlink'
+  const { page, requested } = await searchWith({ webhook }, () =>
+    Response.json({ status: 'pending' }, { status: 202 })
   )
-  expect(examples).toEqual([])
+  expect(requested.searchParams.get('detach.webhook')).toBe(webhook)
+  expect(page).toBeUndefined()
 })
