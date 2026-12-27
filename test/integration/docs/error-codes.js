@@ -224,10 +224,30 @@ test('EIMAGESIZE documents the side limit of every format that has one', () => {
   expect(imageSize).toContain('A WebP image holds at most 16,383 pixels a side')
   expect(imageSize).toContain('a JPEG at most 65,535')
   expect(imageSize).toContain('The JPEG limit is 65,500')
-  expect(imageSize).toContain('Without `overlay`, use `png`')
+  expect(imageSize).toContain(
+    'Without `overlay`, use `png`, which has no side limit'
+  )
   expect(imageSize).toContain(
     '`jpeg` also works when both sides are at most 65,500 pixels'
   )
-  expect(imageSize).toContain('use `png` and drop the overlay')
-  expect(imageSize).toContain('a `png` canvas over 32,767 pixels a side fails')
+  expect(imageSize).toContain(
+    'With `overlay` or `screenshot.overlay`, use `png` and drop the overlay'
+  )
+  expect(imageSize).toContain(
+    'a `png` or `jpeg` canvas over 32,767 pixels a side fails'
+  )
+
+  const fullPage = read(
+    'src/content/docs/api/parameters/screenshot/fullPage.md'
+  )
+  expect(fullPage).toContain('Use PNG for a page too tall for WebP or JPEG')
+  expect(fullPage).toContain(
+    'JPEG also works when both sides are at most 65,500 pixels'
+  )
+  expect(fullPage).toContain(
+    'With [overlay](/docs/api/parameters/screenshot/overlay), use PNG and drop the overlay'
+  )
+  expect(read('src/content/docs/api/parameters/screenshot/type.md')).toContain(
+    'Without [overlay](/docs/api/parameters/screenshot/overlay), PNG has no side limit'
+  )
 })
