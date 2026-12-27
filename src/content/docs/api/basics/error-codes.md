@@ -494,6 +494,16 @@ The request has `x-api-key` header present and it has been performed against [ap
 
 In order to [authenticate](/docs/api/basics/authentication/) your requests, you need to perform them against [pro.microlink.io](https://pro.microlink.io). Check [endpoint](/docs/api/basics/endpoint) to know more.
 
+## EPROMPT
+
+**Message**
+
+You need a <ProBadge/> plan for using `prompt` query parameter.
+
+**Solution**
+
+`prompt` writes and runs code against the page, so the free endpoint and a free API key both refuse it. Send the request with an [API key](/docs/api/basics/authentication) of a <ProBadge/> plan. `prompt` next to [function](/docs/api/parameters/function) is a value for that function and is not affected.
+
 ## EPROXY
 
 **Message**

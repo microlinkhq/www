@@ -186,4 +186,21 @@ describe('vercel redirects', () => {
       destination: '/terms.md'
     })
   })
+
+  test.each(['EFUNCTION', 'EPROMPT', 'EEVALUATE', 'ESCRIPTS', 'EMODULES'])(
+    '/%s page is a redirect to its error-codes section',
+    code => {
+      const errorCodes = fs.readFileSync(
+        'src/content/docs/api/basics/error-codes.md',
+        'utf8'
+      )
+      const anchor = code.toLowerCase()
+
+      expect(errorCodes).toContain(`\n## ${code}\n`)
+      expect(redirectFrom(`/${anchor}`)).toEqual({
+        source: `/${anchor}`,
+        destination: `/docs/api/basics/error-codes#${anchor}`
+      })
+    }
+  )
 })
