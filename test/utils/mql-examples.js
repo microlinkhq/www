@@ -8,8 +8,6 @@ const MQL_OBJECT_OPENERS = [
   { opener: 'request: {', depth: 1 }
 ]
 
-export const CARRIES_KEY = /\bapiKey:|\bpro: true\b/
-
 const trackedFiles = (...paths) =>
   execFileSync('git', ['ls-files', '-z', '--', ...paths], { encoding: 'utf8' })
     .split('\0')
@@ -97,11 +95,3 @@ export const optionKey = name => new RegExp(`(?:^|[{,])\\s*${name}:`)
 
 export const codeFences = text =>
   [...text.matchAll(/```[a-z]*\n([\s\S]*?)```/g)].map(([, code]) => code)
-
-export const keylessExamples = option =>
-  SOURCES.flatMap(file =>
-    mqlObjects(read(file))
-      .filter(block => optionKey(option).test(block))
-      .filter(block => !CARRIES_KEY.test(block))
-      .map(block => `${file} → ${firstLine(block)}`)
-  )

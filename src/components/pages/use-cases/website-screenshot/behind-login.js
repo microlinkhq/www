@@ -48,7 +48,7 @@ export const CONTENT = {
       },
       {
         label: '3 · The same request with curl',
-        code: "curl -G https://pro.microlink.io \\\n  -d url=https://app.example.com/dashboard \\\n  -d screenshot=true \\\n  -d meta=false \\\n  -d cacheKey=YOUR_RANDOM_VALUE \\\n  -H 'x-api-key: $MICROLINK_API_KEY' \\\n  -H 'x-api-header-cookie: session=abc123'",
+        code: 'curl -G https://pro.microlink.io \\\n  -d url=https://app.example.com/dashboard \\\n  -d screenshot=true \\\n  -d meta=false \\\n  -d cacheKey=YOUR_RANDOM_VALUE \\\n  -H "x-api-key: $MICROLINK_API_KEY" \\\n  -H \'x-api-header-cookie: session=abc123\'',
         language: 'bash',
         note: 'Credentials travel as HTTP headers on the Microlink request, never in the query string. x-api-key authenticates you against pro.microlink.io, and the x-api-header-cookie value is what the target receives.'
       }
