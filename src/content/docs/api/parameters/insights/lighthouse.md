@@ -40,6 +40,8 @@ Alternatively, you can serialize to `'html'` or `'csv'`:
   }
   }} />
 
+If you return the HTML report directly with <Link href="/docs/api/parameters/embed">embed</Link> set to `'insights.lighthouse'`, the response is a download named `lighthouse.html` (`Content-Disposition: attachment`), so opening that URL in a browser saves the file instead of showing the report in the tab. Open the saved file to see the report.
+
 These [Lighthouse configuration](https://github.com/GoogleChrome/lighthouse/blob/master/docs/configuration.md) settings are supported:
 
 - `onlyCategories`: Run only these categories, such as `accessibility` or `seo`.
