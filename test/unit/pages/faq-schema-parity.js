@@ -40,8 +40,7 @@ const ENTITIES = {
   '&amp;': '&'
 }
 
-const INLINE =
-  /<!--.*?-->|<svg[\s\S]*?<\/svg>|<\/?(a|b|code|em|i|kbd|small|span|strong|sub|sup)\b[^>]*>/g
+const INLINE = /<svg[\s\S]*?<\/svg>|<\/?(a|b|code|span)\b[^>]*>/g
 
 const collapse = text => text.replace(/\s+/g, ' ').trim()
 
