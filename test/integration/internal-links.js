@@ -47,7 +47,9 @@ const FRONTMATTER = /^---\n[\s\S]*?\n---\n/
 const HEADING_TAG = /^H[1-6]$/
 const DOM_TAG = /^[a-z]/
 const LITERAL_ID = /(?<![\w-])id=["']([^"']+)["']/g
-const IMPORT_SPECIFIER = /^import\s[^'"]*?from\s+['"]([^'"]+)['"]/gm
+const IMPORT = /^import\s+([^'"]*?)\s+from\s+['"]([^'"]+)['"]/gm
+const STRING_LITERAL = /^\s*["'](.*)["']\s*$/
+const JSX_COMMENT = /\{\s*\/\*[\s\S]*?\*\/\s*\}/g
 const PAGE_COMPONENT = 'components/pages/'
 const REQUEST_CARD_ID = /<RequestCard\s+id=["']([^"']+)["']/g
 const FRAGMENTS_ROUTE = '/fragments/'
@@ -55,7 +57,8 @@ const HASH_LINK = new RegExp(
   String.raw`\]\((#[^)\s]+)${LINK_TITLE}\)|href=["'](#[^"']+)["']|^\[[^\]]+\]:\s*(#\S+)`,
   'gm'
 )
-const CODE = /^[ \t]*(`{3,}|~{3,})[\s\S]*?^[ \t]*\1|`[^`\n]*`/gm
+const CODE =
+  /^[ \t]*(`{3,}|~{3,})[\s\S]*?^[ \t]*\1|(?<!`)(`+)(?!`)(?:(?!\n[ \t]*\n)[\s\S])*?(?<!`)\2(?!`)/gm
 const ANCHOR_PARSE_TIMEOUT = 60_000
 const TRAILING_SLASH = /(.)\/+$/
 const DYNAMIC_SEGMENT = /[[:*(]/
@@ -83,9 +86,9 @@ const toRoute = (dir, file, extension) =>
     .replace(/(^|\/)index$/, '')
     .replace(/^/, '/')
 
-const safeDecode = value => {
+const safeDecode = (value, decode = decodeURI) => {
   try {
-    return decodeURI(value)
+    return decode(value)
   } catch {
     return value
   }
@@ -176,7 +179,9 @@ const capturesIn = (source, pattern) =>
     groups.filter(Boolean)
   )
 
-const withoutCode = source => source.replace(CODE, '')
+const withoutComments = source => source.replace(JSX_COMMENT, '')
+
+const withoutCode = source => withoutComments(source.replace(CODE, ''))
 
 const collectLinks = (files, pattern, prepare = source => source) =>
   files.flatMap(file =>
@@ -207,14 +212,15 @@ const jsxAnchor = ({ name, attributes, children }) => {
   const props = Object.fromEntries(
     attributes.map(attribute => [attribute.name, attribute.value])
   )
-  if (DOM_TAG.test(name)) return props.id
+  const id = props.id?.value?.match(STRING_LITERAL)?.[1] ?? props.id
+  if (DOM_TAG.test(name)) return id
   if (!HEADING_TAG.test(name)) return
   const text = children
     .filter(child => child.type === 'text')
     .map(child => child.value)
     .join('')
     .trim()
-  if (props.id || props.slug?.value === 'false') return props.id
+  if (id || props.slug?.value === 'false') return id
   return slug(text)
 }
 
@@ -249,21 +255,32 @@ const resolveImport = (specifier, importer) => {
   }
 }
 
+const isRendered = (clause, source) =>
+  clause.match(/\w+/g).some(name => new RegExp(`<${name}\\b`).test(source))
+
+const renderedImportsIn = source =>
+  [...source.matchAll(IMPORT)]
+    .filter(([, clause]) => isRendered(clause, source))
+    .map(([, , specifier]) => specifier)
+
 const filesOfPage = file => [
   ...new Set(
-    capturesIn(withoutCode(readFileSync(file, 'utf8')), IMPORT_SPECIFIER)
+    renderedImportsIn(withoutCode(readFileSync(file, 'utf8')))
       .map(specifier => resolveImport(specifier, file))
       .filter(Boolean)
       .reduce((files, imported) => files.concat(filesOfPage(imported)), [file])
   )
 ]
 
-const anchorsInSection = source => [
-  ...new Set([
-    ...capturesIn(source, LITERAL_ID),
-    ...capturesIn(source, REQUEST_CARD_ID).map(id => `${id}-title`)
-  ])
-]
+const anchorsInSection = source => {
+  const markup = withoutComments(source)
+  return [
+    ...new Set([
+      ...capturesIn(markup, LITERAL_ID),
+      ...capturesIn(markup, REQUEST_CARD_ID).map(id => `${id}-title`)
+    ])
+  ]
+}
 
 const anchorsOfFile = file => {
   const source = readFileSync(file, 'utf8')
@@ -293,7 +310,7 @@ const landsOnHeading = link => {
   const [, anchor] = link.match(ANCHOR) ?? []
   const route = normalize(link).replace(/\.md$/, '')
   if (!anchor || !contentFiles.has(route)) return true
-  const id = safeDecode(anchor)
+  const id = safeDecode(anchor, decodeURIComponent)
   return anchorsOf(route).filter(candidate => candidate === id).length === 1
 }
 
@@ -338,6 +355,8 @@ test('the anchors of a page are the ids its headings render', () => {
     "<H2 id='custom'>Renamed</H2>",
     '<H2 slug={false}>Unlinked</H2>',
     "<div id='tool' />",
+    "<H2 id={'quoted'}>Quoted</H2>",
+    '<div id={"expression"} />',
     "<div data-id='data' />",
     "<Tool id='prop' />",
     "{/* <div id='comment' /> */}",
@@ -358,6 +377,8 @@ test('the anchors of a page are the ids its headings render', () => {
     'providers',
     'custom',
     'tool',
+    'quoted',
+    'expression',
     'inside-a-tag'
   ])
 })
@@ -394,9 +415,9 @@ const writeFixture = files => {
 }
 
 test('a section component renders only its own ids', () => {
-  expect(
-    anchorsInSection("<a data-id='data' id='own' /><b id='own' />")
-  ).toEqual(['own'])
+  const source =
+    "<a data-id='data' id='own' /><b id='own' />{/* <i id='comment' /> */}"
+  expect(anchorsInSection(source)).toEqual(['own'])
 })
 
 test('same-page links and imports are read outside code', () => {
@@ -404,11 +425,21 @@ test('same-page links and imports are read outside code', () => {
     'page.md': [
       "import Real from './real.md'",
       "import Again from './real.md'",
+      "import Unused from './unused.md'",
+      '',
+      '<Real />',
+      '<Again />',
+      '{/* <Unused /> [gone](#commented) */}',
       '',
       '## Café',
       '[a](#a "Title") <a href="#b">b</a> [`code`](#c)',
       '[d]: #d',
       '`[inline](#inline)`',
+      '',
+      '``[double](#double)`` [f](#f)',
+      '',
+      '`` a ` b `` [g](#g) and `c`',
+      '',
       '```html',
       "<a href='#fenced'>x</a>",
       "import Sample from './sample.md'",
@@ -417,8 +448,21 @@ test('same-page links and imports are read outside code', () => {
       '[tilde](#tilde)',
       '  ~~~'
     ],
-    'real.md': ["import Nested from './nested.md'", '', '[e](#e)'],
-    'nested.md': ['## Nested', '<H3>twice</H3>', '', '## Twice']
+    'real.md': [
+      "import Nested from './nested.md'",
+      '',
+      '<Nested />',
+      '',
+      '[e](#e)'
+    ],
+    'nested.md': [
+      '## Nested',
+      '<H3>twice</H3>',
+      '',
+      '## Twice',
+      "<div id='a/b' />"
+    ],
+    'unused.md': ['## Unused']
   })
   const page = fixture('page.md')
 
@@ -430,6 +474,8 @@ test('same-page links and imports are read outside code', () => {
     '/page#b',
     '/page#c',
     '/page#d',
+    '/page#f',
+    '/page#g',
     '/page#e'
   ])
   expect(samePageLinksOf([['/fragments/page', page]])).toEqual([])
@@ -439,6 +485,8 @@ test('same-page links and imports are read outside code', () => {
   expect(landsOnHeading('/fixture.md#caf%C3%A9')).toBe(true)
   expect(landsOnHeading('/fixture.md#gone')).toBe(false)
   expect(landsOnHeading('/fixture#twice')).toBe(false)
+  expect(landsOnHeading('/fixture#unused')).toBe(false)
+  expect(landsOnHeading('/fixture#a%2Fb')).toBe(true)
   contentFiles.delete('/fixture')
   rmSync(dir, { recursive: true })
 })
