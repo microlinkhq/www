@@ -84,6 +84,13 @@ describe('faq answer plain text', () => {
     }
   )
 
+  test.each([
+    ['memo', React.memo(() => h('pre'))],
+    ['forwardRef', React.forwardRef((props, ref) => h('pre', { ref }))]
+  ])('an empty %s component separates words', (_, CodeSample) => {
+    expect(toPlainText(between(h(CodeSample)))).toBe('Be fore')
+  })
+
   test('an empty fragment splits no word, as on the page', () => {
     const answer = between(h(React.Fragment))
     expect(toPlainText(answer)).toBe('Before')
