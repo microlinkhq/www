@@ -119,7 +119,7 @@ Enum, range and pattern stop it. You say what a good value looks like, and anyth
 
 Change the list to Fiction and Travel, and the genre is null.
 
-A null also moves on to the next rule when a field has [fallback rules](/docs/sdk/methods/extract#fallback-rules), so you can try a second selector in the same request.
+A null also moves on to the next rule when a field has [several](/docs/sdk/methods/extract#fallback-rules), so you can try a second selector in the same request.
 
 ## Get started
 
