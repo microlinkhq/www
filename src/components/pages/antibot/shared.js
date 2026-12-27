@@ -102,8 +102,7 @@ export const FAQ_ITEMS = faqFromItems([
         <Link href='/docs/api/parameters/proxy/location'>proxy.location</Link>{' '}
         when you need a specific country.
       </div>
-    ),
-    text: 'With any API key, the free one included, Microlink can retry a block on page HTML through proxy tiers up to residential IPs automatically. A screenshot or PDF blocked by a bot wall is retried from that HTML. If the wall holds, the request returns EPROXYNEEDED. Set proxy.location when you need a specific country.'
+    )
   },
   {
     question: 'Can I choose which country the proxy exits from?',
@@ -116,8 +115,7 @@ export const FAQ_ITEMS = faqFromItems([
         <Link href='/docs/api/parameters/proxy/location'>location</Link>{' '}
         reference for every supported code.
       </div>
-    ),
-    text: 'Yes. Pass proxy.location with a two-letter country code such as fr or jp when the target is geofenced or serves regional content. See the location reference for every supported code.'
+    )
   },
   {
     question: 'Is the detection logic open source?',
@@ -131,7 +129,6 @@ export const FAQ_ITEMS = faqFromItems([
         </Link>{' '}
         explains why naming the provider changes the retry strategy.
       </div>
-    ),
-    text: 'Yes. The classifier is published as is-antibot so you can audit how providers and signals are matched. The is-antibot launch post explains why naming the provider changes the retry strategy.'
+    )
   }
 ])

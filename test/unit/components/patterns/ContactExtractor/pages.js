@@ -5,8 +5,10 @@ import { STEPS as EMAIL_STEPS } from 'components/pages/email-extractor/how-it-wo
 import { FAQ_ITEMS as PHONE_FAQ } from 'components/pages/phone-number-extractor/faq'
 import { STEPS as PHONE_STEPS } from 'components/pages/phone-number-extractor/how-it-works'
 
+import { faqText } from '../../../../utils/faq-text'
+
 const textsOf = (faq, steps) => [
-  ...faq.flatMap(({ question, text }) => [question, text]),
+  ...faq.flatMap(item => [item.question, faqText(item)]),
   ...steps.flatMap(({ name, text }) => [name, text])
 ]
 

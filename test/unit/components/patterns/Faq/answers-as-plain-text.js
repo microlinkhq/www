@@ -15,9 +15,18 @@ const isFaqItem = item => Boolean(item?.question && item?.answer)
 
 const answersOf = module => Object.values(module).flat().filter(isFaqItem)
 
-test('the plain text of every FAQ answer keeps all the words on the page', async () => {
+const loadItems = async () => {
   const loaded = await Promise.all(Object.values(modules).map(load => load()))
-  const items = loaded.flatMap(answersOf)
+  return loaded.flatMap(answersOf)
+}
+
+test('no FAQ item types its answer a second time as text', async () => {
+  const typedTwice = (await loadItems()).filter(({ text }) => text)
+  expect(typedTwice.map(({ question }) => question)).toEqual([])
+}, 60000)
+
+test('the plain text of every FAQ answer keeps all the words on the page', async () => {
+  const items = await loadItems()
   expect(items.length).toBeGreaterThan(200)
   for (const { question, answer } of items) {
     expect(toPlainText(answer), question).toBe(

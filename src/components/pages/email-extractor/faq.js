@@ -6,7 +6,6 @@ import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 export const FAQ_ITEMS = [
   {
     question: 'Is the email extractor free?',
-    text: `Yes, with no login. Pasted text has no limit, because your browser does the work. Each link you open is one Microlink API request, and you get ${FREE_PLAN_REQUESTS_PER_DAY} per day.`,
     answer: (
       <div>
         Yes, with no login. Pasted text has no limit, because your browser does
@@ -27,7 +26,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Does it read the whole website?',
-    text: 'No. It reads the one page you paste. Addresses are usually on the contact, about or legal page, so start there. The sitemap tool lists the pages of a site.',
     answer: (
       <div>
         No. It reads the one page you paste. Addresses are usually on the
@@ -43,7 +41,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Does it find phone numbers too?',
-    text: 'They have their own page. When a page or a text also has phone numbers, a link under your emails opens them there, without using another request.',
     answer: (
       <div>
         They have their own page, the{' '}
@@ -55,7 +52,6 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can I extract emails from my own code?',
-    text: 'Yes. It is a single Microlink API request with a data rule of type email. The SDK has an emails method that returns the list.',
     answer: (
       <div>
         Yes. It is a single Microlink API request with a{' '}

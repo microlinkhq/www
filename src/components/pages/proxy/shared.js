@@ -184,8 +184,7 @@ export const FAQ_ITEMS = faqFromItems([
         with a two-letter country code such as fr or jp. The request routes
         through that country. location and a custom proxy URL are exclusive.
       </div>
-    ),
-    text: 'Yes. Pass proxy.location with a two-letter country code such as fr or jp. The request routes through that country. location and a custom proxy URL are exclusive.'
+    )
   },
   {
     question: 'Can I bring my own proxy?',
