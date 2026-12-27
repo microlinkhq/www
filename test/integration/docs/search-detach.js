@@ -12,23 +12,16 @@ const DETACH = /\bdetach\b/
 const codeBlocks = text =>
   text.split(/^\s*```.*$/m).filter((_, index) => index % 2 === 1)
 
-const requestedUrl = async call => {
-  let url
-  await call(async request => {
-    url = new URL(request.url)
-    return new Response(
-      JSON.stringify({ status: 'success', data: { results: [] } }),
-      { headers: { 'content-type': 'application/json' } }
-    )
-  })
-  return url
-}
-
 test('the SDK search does not send detach', async () => {
-  const url = await requestedUrl(fetch =>
-    createClient().search('kubernetes', { detach: true, fetch })
-  )
-  expect(url.searchParams.has('detach')).toBe(false)
+  let requested
+  await createClient().search('kubernetes', {
+    detach: true,
+    fetch: async request => {
+      requested = new URL(request.url)
+      return Response.json({ status: 'success', data: { results: [] } })
+    }
+  })
+  expect(requested.searchParams.has('detach')).toBe(false)
 })
 
 test('no docs example passes detach to a search', () => {
