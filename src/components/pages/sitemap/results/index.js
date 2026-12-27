@@ -91,7 +91,7 @@ const Pages = ({ sitemap, isLoadingMore, moreError, onLoadMore }) => (
           {countOf(sitemap)}
         </Text>
         <Text css={theme({ fontSize: 1, color: 'black60', mt: 1 })}>
-          Sorted by URL, with the date each page last changed.
+          With the date each page last changed.
         </Text>
       </Box>
       <Actions pages={sitemap.pages} />

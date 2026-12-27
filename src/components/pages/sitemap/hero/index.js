@@ -16,7 +16,7 @@ import { useMorePages } from './use-more-pages'
 import { useSitemapState } from './use-sitemap-state'
 
 const HIGHLIGHTS = [
-  { Icon: FileText, label: 'Works without a sitemap file' },
+  { Icon: FileText, label: 'No sitemap file needed' },
   { Icon: Funnel, label: 'Filters by path' },
   { Icon: Shield, label: 'Free, no account' }
 ]
