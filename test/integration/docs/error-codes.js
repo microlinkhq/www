@@ -224,5 +224,10 @@ test('EIMAGESIZE documents the side limit of every format that has one', () => {
   expect(imageSize).toContain('A WebP image holds at most 16,383 pixels a side')
   expect(imageSize).toContain('a JPEG at most 65,535')
   expect(imageSize).toContain('The JPEG limit is 65,500')
-  expect(imageSize).toContain('For a JPEG, use `png`')
+  expect(imageSize).toContain('Without `overlay`, use `png`')
+  expect(imageSize).toContain(
+    '`jpeg` also works when both sides are at most 65,500 pixels'
+  )
+  expect(imageSize).toContain('use `png` and drop the overlay')
+  expect(imageSize).toContain('a `png` canvas over 32,767 pixels a side fails')
 })
