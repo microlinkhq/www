@@ -318,8 +318,9 @@ const collectReferences = () => (tree, file) => {
   visit(tree, node => {
     if (node.type === 'mdxjsEsm') esm.push(node.value)
     if (node.name) rendered.add(node.name.split('.')[0])
-    links.push(...matching(linksOfNode(node), HASH_URL))
-    pageLinks.push(...matching(linksOfNode(node), PAGE_URL))
+    const nodeLinks = linksOfNode(node)
+    links.push(...matching(nodeLinks, HASH_URL))
+    pageLinks.push(...matching(nodeLinks, PAGE_URL))
     for (const expression of expressionsOf(node)) {
       links.push(...capturesIn(expression, HASH_PROP))
       pageLinks.push(...capturesIn(expression, PAGE_PROP))
@@ -461,7 +462,7 @@ const samePageLinksOf = pages =>
 
 const samePageLinks = samePageLinksOf([...contentFiles])
 
-const linksToPages = [
+const linksToPages = () => [
   ...internalLinks.filter(({ file }) => SCRIPT_EXTENSION.test(file)),
   ...[...contentFiles.values()].flatMap(file =>
     parse(file).pageLinks.map(link => ({
@@ -470,6 +471,11 @@ const linksToPages = [
     }))
   )
 ]
+
+const lostAnchors = () =>
+  [...linksToPages(), ...samePageLinks].filter(
+    ({ link }) => !landsOnHeading(link)
+  )
 
 test('every internal link resolves to a page, static file or redirect', () => {
   const broken = internalLinks.filter(({ link }) => !resolves(link))
@@ -480,10 +486,7 @@ test(
   'every anchor of an internal link names one element of its page',
   { timeout: ANCHOR_PARSE_TIMEOUT },
   () => {
-    const lost = [...linksToPages, ...samePageLinks].filter(
-      ({ link }) => !landsOnHeading(link)
-    )
-    expect(lost).toEqual([])
+    expect(lostAnchors()).toEqual([])
   }
 )
 
@@ -714,6 +717,29 @@ test('links to other pages are read outside code', () => {
   )
   expect(pageLinks).toEqual(['/a#b', '/c#d', '/e#f', '/g#h', '/i#j', '/k#l'])
 })
+
+test(
+  'a lost anchor is read from the parsed content, not from code samples',
+  { timeout: ANCHOR_PARSE_TIMEOUT },
+  () => {
+    const { dir, fixture } = writeFixture({
+      'page.md': [
+        '## Real',
+        '[ok](/lost-anchors#real) [lost](/lost-anchors#lost)',
+        "<Card href={'/lost-anchors#prop'} />",
+        '`[sample](/lost-anchors#sample)`'
+      ]
+    })
+    contentFiles.set('/lost-anchors', fixture('page.md'))
+
+    expect(lostAnchors().map(({ link }) => link)).toEqual([
+      '/lost-anchors#lost',
+      '/lost-anchors#prop'
+    ])
+    contentFiles.delete('/lost-anchors')
+    rmSync(dir, { recursive: true })
+  }
+)
 
 test('a section brings the files it renders through relative imports', () => {
   const { dir, fixture } = writeFixture({
