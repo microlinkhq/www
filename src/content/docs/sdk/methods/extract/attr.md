@@ -172,6 +172,8 @@ Setting `selector: ':scope'` in a nested rule still works and gives the same res
 
 Nested rules can nest again, so a parent rule can describe a whole section of a page as one JSON document.
 
+A nested rule with `attr: 'markdown'` takes the same <Link href='/docs/guides/content-conversion/url-to-markdown' children='Markdown options' /> as a top-level one: `exclude`, `toc`, `images`, `links` and `chunk`.
+
 ## Fallback values
 
 Multiple `attr` values use the same [fallback](/docs/sdk/methods/extract#fallback-rules) form: the first attribute that resolves a value is used.
