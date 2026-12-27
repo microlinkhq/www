@@ -64,15 +64,16 @@ const literalSpecifier = node => {
   }
 }
 
+const isRequireLoader = callee =>
+  callee?.type === 'CallExpression'
+    ? callee.callee?.name === 'createRequire'
+    : callee?.type === 'Identifier' && callee.name.startsWith('require')
+
 const requireSpecifiers = program => {
   const specifiers = []
   const visit = node => {
     if (!node || typeof node !== 'object') return
-    if (
-      node.type === 'CallExpression' &&
-      node.callee?.type === 'Identifier' &&
-      node.callee.name === 'require'
-    ) {
+    if (node.type === 'CallExpression' && isRequireLoader(node.callee)) {
       const specifier = literalSpecifier(node.arguments[0])
       if (specifier) specifiers.push(specifier)
     }
@@ -135,6 +136,19 @@ describe('microlink.io is the only API client', () => {
 
   test('site code never names @microlink/mql outside the editor type loaders', () => {
     expect(filesImportingMql()).toEqual(EDITOR_TYPE_LOADERS)
+  })
+
+  test.each([
+    "require('@microlink/mql')",
+    "requireFromMicrolink('@microlink/mql')",
+    "createRequire(import.meta.url)('@microlink/mql')"
+  ])('counts %s as loading the client', source => {
+    expect(importedSpecifiers('loader.js', source)).toContain('@microlink/mql')
+  })
+
+  test('does not count resolving the mql path as loading it', () => {
+    const source = "requireFromMicrolink.resolve('@microlink/mql')"
+    expect(importedSpecifiers('loader.js', source)).toEqual([])
   })
 
   test.each(EDITOR_TYPE_LOADERS)('%s reads only the mql types', file => {

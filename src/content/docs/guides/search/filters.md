@@ -68,14 +68,16 @@ const page = await microlink.search('browser automation', {
 
 A search with dates or sites can take a minute, because Google holds back some of its links. It can take up to {MAX_PLAN_REQUEST_TIMEOUT_SECONDS} seconds, within the [time limit of your plan](/docs/api/parameters/timeout#plan-limits), which is {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free one. A search that reaches the limit may answer fewer results.
 
-To give it more time, send it with [detach](/docs/api/parameters/detach). It then runs in the background for up to {DETACHED_REQUEST_TIMEOUT_MINUTES} minutes, on any plan. The SDK waits for the answer and returns the page as usual:
+To give it more time, send the request with [detach](/docs/api/parameters/detach). The search then runs in the background for up to {DETACHED_REQUEST_TIMEOUT_MINUTES} minutes, on any plan. The `search` method of the SDK does not take `detach`, so send it [without the SDK](#without-the-sdk):
 
-```js
-const page = await microlink.search('kubernetes operator pattern', {
-  include: ['github.com', 'news.ycombinator.com', 'reddit.com'],
-  detach: true
-})
+```bash
+curl -G "https://pro.microlink.io" \
+  -H "x-api-key: $MICROLINK_API_KEY" \
+  --data-urlencode "url=https://microlink.google/kubernetes%20operator%20pattern?include=github.com&include=news.ycombinator.com&include=reddit.com" \
+  -d "detach=true"
 ```
+
+The API answers `202` while the search runs. Send [the same request again](/docs/guides/common/background-requests) until it answers with the results.
 
 - Without `detach`, set the timeout of your HTTP client above {MAX_PLAN_REQUEST_TIMEOUT_SECONDS} seconds.
 - The same search within 24 hours comes from the [cache](/docs/api/basics/cache), so it answers at once.
