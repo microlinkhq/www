@@ -12,11 +12,13 @@ const SEPARATING_EMPTY_TAGS = new Set([
   'video'
 ])
 
+const isComponent = tag => typeof tag === 'function' || typeof tag === 'object'
+
 const breaksText = node => {
   const tag = node.props.as ?? node.type
   return (
     node.props.children === undefined &&
-    (typeof tag !== 'string' || SEPARATING_EMPTY_TAGS.has(tag))
+    (isComponent(tag) || SEPARATING_EMPTY_TAGS.has(tag))
   )
 }
 

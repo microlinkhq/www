@@ -84,6 +84,12 @@ describe('faq answer plain text', () => {
     }
   )
 
+  test('an empty fragment splits no word, as on the page', () => {
+    const answer = between(h(React.Fragment))
+    expect(toPlainText(answer)).toBe('Before')
+    expect(textOfMarkup(renderMarkup(answer))).toBe('Before')
+  })
+
   test('the as prop decides what an empty element is', () => {
     const Box = ({ as: Tag = 'div' }) => h(Tag)
     expect(toPlainText(between(h(Box, { as: 'span' })))).toBe('Before')
