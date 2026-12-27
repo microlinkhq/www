@@ -18,6 +18,7 @@ const {
 const { createMarkdownPages } = require('./src/build/mdx-pages')
 const { createPageMarkdownFiles } = require('./src/build/page-markdown-files')
 const { generateOgImages } = require('./src/build/og-cards')
+const { publishFlags } = require('./src/build/flags')
 
 exports.createSchemaCustomization = ({ actions }) => {
   const { createTypes } = actions
@@ -42,6 +43,10 @@ exports.createSchemaCustomization = ({ actions }) => {
       latestEntry: ChangelogLatestEntry
     }
   `)
+}
+
+exports.onPreBootstrap = () => {
+  publishFlags(path.join(process.cwd(), 'public'))
 }
 
 const DEV_SHELL_PAGE_COMPONENTS =

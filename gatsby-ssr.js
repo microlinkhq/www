@@ -2,6 +2,7 @@
 
 const React = require('react')
 const { CONSENT_STORAGE_KEY } = require('./src/helpers/gtag')
+const { renderBody } = require('./src/helpers/render-body')
 const { withPageDates } = require('./src/components/elements/Meta/page-dates')
 
 const isDevelopment = (process.env.NODE_ENV || 'development') === 'development'
@@ -14,6 +15,9 @@ const GA_TRACKING_ID = 'G-4MN95ELTLZ'
 const GOOGLE_ADS_ID = 'AW-995309533'
 
 exports.wrapRootElement = withPageDates
+
+exports.replaceRenderer = async ({ bodyComponent, replaceBodyHTMLString }) =>
+  replaceBodyHTMLString(await renderBody(bodyComponent))
 
 exports.onRenderBody = ({ setHeadComponents, setPostBodyComponents }) => {
   if (!isDevelopment) {

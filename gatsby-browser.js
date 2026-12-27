@@ -2,9 +2,12 @@ const { navigate } = require('gatsby')
 const { recordAttribution } = require('./src/helpers/attribution')
 const { registerWebMcpTools } = require('./src/helpers/webmcp')
 const { clearStoredApiKey } = require('./src/helpers/clear-stored-api-key')
+const { shouldUpdateScroll } = require('./src/helpers/in-place-navigation')
 const { withPageDates } = require('./src/components/elements/Meta/page-dates')
 
 exports.wrapRootElement = withPageDates
+
+exports.shouldUpdateScroll = shouldUpdateScroll
 
 exports.onClientEntry = () => {
   window.process = { cwd: () => '/' }

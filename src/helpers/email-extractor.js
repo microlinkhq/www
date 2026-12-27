@@ -51,13 +51,6 @@ export const countriesOf = value => {
     .slice(0, MAX_COUNTRIES)
 }
 
-export const countryOptions = () => {
-  const names = new Intl.DisplayNames(['en'], { type: 'region' })
-  return PHONE_COUNTRIES.map(code => ({ code, name: names.of(code) })).sort(
-    (a, b) => a.name.localeCompare(b.name, 'en')
-  )
-}
-
 const CSV_HEADER = 'type,value'
 
 export const toCsv = ({ emails, phones }) =>

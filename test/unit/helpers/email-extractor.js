@@ -6,7 +6,6 @@ import {
   PHONE_COUNTRIES,
   contactsQuery,
   countriesOf,
-  countryOptions,
   csvName,
   fetchContacts,
   toContacts,
@@ -22,13 +21,6 @@ afterEach(() => vi.clearAllMocks())
 
 test('offers every country the phone library knows', () => {
   expect(PHONE_COUNTRIES).toEqual(getCountries())
-})
-
-test('names and sorts the countries', () => {
-  const options = countryOptions()
-  const names = options.map(({ name }) => name)
-  expect(options).toContainEqual({ code: 'ES', name: 'Spain' })
-  expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b, 'en')))
 })
 
 describe('countriesOf', () => {

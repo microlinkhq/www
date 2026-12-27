@@ -35,6 +35,9 @@ vi.mock('components/elements/Input/InputIcon', () => ({
     }
   }
 }))
+vi.mock('components/elements/CountryPicker/use-country-list', () => ({
+  useCountryList: () => ({ CountryList: null, hasFailed: false, load () {} })
+}))
 vi.mock('components/hook/use-referrer-policy', () => ({
   useReferrerPolicy: vi.fn()
 }))
@@ -82,10 +85,6 @@ describe('email extractor hero', () => {
     'hidden' in byId(`email-extractor-panel-${value}`).attributes
   const announced = () =>
     page.all(node => node.attributes?.role === 'status')[0].textContent
-  const selects = () => page.all(node => node.nodeName === 'SELECT')
-  const choose = (index, value) =>
-    page.run(() => page.props(selects()[index]).onChange({ target: { value } }))
-
   beforeEach(() => {
     hero = globalThis.__hero = {
       results: [],
@@ -206,42 +205,24 @@ describe('email extractor hero', () => {
     expect(preventDefault).toHaveBeenCalledTimes(times)
   })
 
-  test('offers one more country until there are five', async () => {
-    await mount()
-    expect(selects()).toHaveLength(1)
-    expect(page.byLabel('Phone country')).toBe(selects()[0])
-    expect(selects()[0].options[0].textContent).toBe('Phone country…')
-    await page.unmount()
-    await mount({ countries: ['US'] })
-    expect(selects()).toHaveLength(2)
-    expect(page.byLabel('Phone country 2').options[0].textContent).toBe(
-      'Add a country…'
+  test('hands the chosen countries to the picker and takes the new ones', async () => {
+    await mount({ countries: ['US', 'GB', 'ES'] })
+    expect(page.byLabel('Phone country, chosen').textContent).toBe(
+      'United StatesUnited KingdomSpain'
     )
-    await page.unmount()
-    await mount({ countries: ['US', 'GB', 'ES', 'FR', 'DE'] })
-    expect(selects()).toHaveLength(5)
+    expect(
+      page.all(node => node.attributes['aria-haspopup'])[0].textContent
+    ).toContain('Add a country…')
+    await page.click(page.byLabel('Remove United Kingdom'))
+    expect(hero.state.handleCountries.mock.calls).toEqual([[['US', 'ES']]])
   })
 
-  test('adds, changes and removes a country in its place', async () => {
-    await mount({ countries: ['US', 'GB'] })
-    await choose(2, 'ES')
-    await choose(0, 'FR')
-    await choose(0, '')
-    expect(hero.state.handleCountries.mock.calls).toEqual([
-      [['US', 'GB', 'ES']],
-      [['FR', 'GB']],
-      [['GB']]
-    ])
-  })
-
-  test('a country can be chosen once', async () => {
-    await mount({ countries: ['US', 'GB'] })
-    const option = value =>
-      page.props(
-        selects()[0].options.find(node => page.props(node).value === value)
-      )
-    expect(option('GB').disabled).toBe(true)
-    expect(option('US').disabled).toBe(false)
-    expect(option('ES').disabled).toBe(false)
+  test('ties the hint to the picker', async () => {
+    await mount()
+    const [trigger] = page.all(node => node.attributes['aria-haspopup'])
+    expect(trigger.textContent).toBe('Phone country…')
+    expect(byId(page.props(trigger)['aria-describedby']).textContent).toContain(
+      'the first country wins'
+    )
   })
 })

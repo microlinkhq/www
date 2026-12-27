@@ -29,6 +29,16 @@ describe('showResponseFade', () => {
 })
 
 describe('currentViewText', () => {
+  test.each(['body', 'headers'])(
+    'copies the snippet while the %s tab asks to sign in',
+    activeView => {
+      const responseData = { signInRequired: true, headers: {} }
+      expect(currentViewText({ activeView, code: 'fn()', responseData })).toBe(
+        'fn()'
+      )
+    }
+  )
+
   test('returns the code, an empty body, and sorted headers', () => {
     expect(
       currentViewText({ activeView: 'code', code: 'fn()', responseData: null })
