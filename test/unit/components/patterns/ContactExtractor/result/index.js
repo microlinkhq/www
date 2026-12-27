@@ -154,11 +154,14 @@ describe('contacts result', () => {
     const nothing = { ...RESULT, phones: [] }
     await mount(nothing, PHONE_TOOL)
     expect(title()).toBe('No phone numbers found')
-    expect(page.text()).toMatch(/Choose a phone country/)
+    expect(page.text()).toMatch(/The page opened.*Choose a phone country/)
     expect(page.text()).toContain('2 emails also found')
     await page.unmount()
     await mount({ ...nothing, countries: ['US'] }, PHONE_TOOL)
     expect(page.text()).not.toMatch(/Choose a phone country/)
+    await page.unmount()
+    await mount({ ...nothing, pageUrl: undefined }, PHONE_TOOL)
+    expect(page.text()).toMatch(/Your text has no number/)
   })
 
   test('explains a page and a text with no emails', async () => {

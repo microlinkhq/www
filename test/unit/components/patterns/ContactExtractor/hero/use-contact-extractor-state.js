@@ -177,15 +177,18 @@ test('choosing a country reads only the text that was submitted', async () => {
 
 test('an empty text is refused', async () => {
   await paste('  \n')
-  expect(view.pasted.inputError).toBeTruthy()
+  expect(view.pasted.inputError).toBe(PHONE_TOOL.emptyText)
   expect(view.pasted.result).toBeNull()
   expect(focus.text).toHaveBeenCalledTimes(1)
 })
 
-test.each(['', 'not a url'])('a link like "%s" is refused', async url => {
+test.each([
+  ['', PHONE_TOOL.emptyLink],
+  ['not a url', PHONE_TOOL.invalidLink]
+])('a link like "%s" is refused', async (url, message) => {
   await run(() => view.page.handleChange({ target: { value: url } }))
   await run(() => view.page.handleSubmit(submit))
-  expect(view.page.inputError).toBeTruthy()
+  expect(view.page.inputError).toBe(message)
   expect(focus.url).toHaveBeenCalledTimes(1)
   expect(globalThis.__request).not.toHaveBeenCalled()
 })
