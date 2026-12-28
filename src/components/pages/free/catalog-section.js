@@ -78,7 +78,7 @@ export const CatalogSection = () => {
         >
           Open an API to see the call and what it returns.
         </Caption>
-        <Flex css={theme({ pt: [4, 4, 4, 4], justifyContent: 'center' })}>
+        <Flex css={theme({ pt: 4, justifyContent: 'center' })}>
           <SegmentedControl
             scrollable
             name='API group'

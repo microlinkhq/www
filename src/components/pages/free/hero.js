@@ -69,7 +69,7 @@ export const Hero = () => (
           'minmax(0, 6fr) minmax(0, 5fr)'
         ],
         alignItems: 'center',
-        gap: [5, 5, 5, 5],
+        gap: 5,
         maxWidth: HOME_CONTENT_WIDTH,
         mx: 'auto'
       })}
