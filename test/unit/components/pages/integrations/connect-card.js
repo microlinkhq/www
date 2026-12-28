@@ -19,24 +19,20 @@ const styledOf = element => {
   return { html, css }
 }
 
-const rulesFor = (css, classNames) =>
+const restingRulesFor = (css, classNames) =>
   classNames
     .map(name =>
-      [
-        ...css.matchAll(
-          new RegExp(`\\.${name}(?![\\w-])([^{]*)\\{([^}]*)\\}`, 'g')
-        )
-      ]
-        .map(match => match[2])
+      [...css.matchAll(new RegExp(`\\.${name}(?![\\w-])\\{([^}]*)\\}`, 'g'))]
+        .map(match => match[1])
         .join(' ')
     )
     .join(' ')
 
-const buttonRules = (html, css, value) => {
+const restingButtonRules = (html, css, value) => {
   const at = html.indexOf(`>${value}</code>`)
   const start = html.lastIndexOf('<button', at)
   const tag = html.slice(start, html.indexOf('>', start))
-  return rulesFor(css, tag.match(/class="([^"]+)"/)[1].split(' '))
+  return restingRulesFor(css, tag.match(/class="([^"]+)"/)[1].split(' '))
 }
 
 describe('integrations hero', () => {
@@ -51,14 +47,14 @@ describe('integrations hero', () => {
 
   test('the setup prompt is the highlighted field and the server URL is the plain one', () => {
     const { html, css } = styledOf(<ConnectCard />)
-    const prompt = buttonRules(html, css, SETUP_PROMPT)
-    const server = buttonRules(html, css, MCP_SERVER_URL)
-    expect(prompt).toContain(colors.white)
-    expect(prompt).toContain(colors.link)
+    const prompt = restingButtonRules(html, css, SETUP_PROMPT)
+    const server = restingButtonRules(html, css, MCP_SERVER_URL)
+    expect(prompt).toContain(`background-color:${colors.white}`)
+    expect(prompt).toContain(`border-color:${colors.link}`)
     expect(prompt).not.toContain(colors.black20)
     expect(prompt).not.toContain(colors.pinky)
-    expect(server).toContain(colors.white)
-    expect(server).toContain(colors.black20)
+    expect(server).toContain(`background-color:${colors.white}`)
+    expect(server).toContain(`border-color:${colors.black20}`)
     expect(server).not.toContain(colors.pinky)
   })
 })
