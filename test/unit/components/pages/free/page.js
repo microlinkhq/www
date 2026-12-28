@@ -60,6 +60,17 @@ describe('free API list', () => {
     expect(html).toContain('<div id="api-markdown" hidden=""></div>')
   })
 
+  test.each([
+    [false, 'lucide-plus', 'lucide-minus'],
+    [true, 'lucide-minus', 'lucide-plus']
+  ])('a row with isOpen=%s draws %s', (isOpen, shown, hidden) => {
+    const html = renderMarkup(
+      <ApiRow api={markdown} isOpen={isOpen} onToggle={() => {}} />
+    )
+    expect(html).toContain(shown)
+    expect(html).not.toContain(hidden)
+  })
+
   test('the crossed out price is what one request costs on the entry plan', () => {
     const { monthlyPrice, reqsPerMonthTotal } = DEFAULT_PLAN
     expect(Number(PAID_REQUEST_PRICE.slice(1)) * reqsPerMonthTotal).toBeCloseTo(
