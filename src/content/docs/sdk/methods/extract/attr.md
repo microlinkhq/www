@@ -172,7 +172,28 @@ Setting `selector: ':scope'` in a nested rule still works and gives the same res
 
 Nested rules can nest again, so a parent rule can describe a whole section of a page as one JSON document.
 
-A nested rule with `attr: 'markdown'` takes the same <Link href='/docs/guides/content-conversion/url-to-markdown' children='Markdown options' /> as a top-level one: `exclude`, `toc`, `images`, `links` and `chunk`.
+A nested field also takes an array of [fallback rules](/docs/sdk/methods/extract#fallback-rules), as a top-level field does. The first rule that yields a value wins:
+
+```js
+const { article } = await microlink.extract('https://example.com', {
+  article: {
+    selector: 'body',
+    attr: {
+      summary: [
+        { selector: 'p.summary', attr: 'text' },
+        { selector: 'p', attr: 'text' }
+      ]
+    }
+  }
+})
+
+console.log(article)
+// => { summary: 'This domain is for use in documentation examples without needing permission…' }
+```
+
+A list in a nested `selector` or `selectorAll` falls back the same way, as one rule per selector. A request whose nested selector lists expand into more than 500 rules fails with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery), and a list inside a list counts once for each copy of its parent.
+
+A nested rule with `attr: 'markdown'` takes the same <Link href='/docs/guides/content-conversion/url-to-markdown' children='Markdown options' /> as a top-level one: `exclude`, `toc`, `images`, `links` and `chunk`. In a list of fallback rules, one that fails to render hands over to the next rule.
 
 ## Fallback values
 
