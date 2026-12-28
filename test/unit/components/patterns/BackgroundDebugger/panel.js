@@ -7,8 +7,10 @@ import { mountInFakeDom } from '../../../../utils/fake-dom'
 vi.mock('leva', () => ({
   Leva: ({ titleBar }) => titleBar.title,
   button: callback => callback,
-  useControls: (schema, folder) =>
-    folder ? [{}] : { id: 'silk', panelColor: '#fff' }
+  useControls: schemaOrFolder =>
+    typeof schemaOrFolder === 'string'
+      ? [{}]
+      : { id: 'silk', panelColor: '#fff' }
 }))
 
 vi.mock(
