@@ -37,10 +37,9 @@ describe('a reason taller than the error modal frame', () => {
     <ErrorModal error={{ code: 'EUNREACHABLE', message: REASON }} />
   )
 
-  test('scrolls under the header inside a window no taller than the frame', () => {
+  test('scrolls in the focused window, no taller than the frame', () => {
     expect(css).toContain('max-height:100%')
-    expect(css).toContain('flex-direction:column')
-    expect(css).toContain('min-height:0')
     expect(css).toContain('overflow-y:auto')
+    expect(css).toContain('position:sticky')
   })
 })

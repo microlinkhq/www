@@ -34,29 +34,30 @@ const ErrorModalWindow = styled('div')`
   ${theme({
     bg: 'black95',
     borderRadius: 4,
-    display: 'flex',
-    flexDirection: 'column',
-    maxHeight: '100%'
+    maxHeight: '100%',
+    overflowY: 'auto'
   })};
   border: ${borders[1]} ${colors.red7};
   width: 340px;
   box-shadow: 0 24px 64px ${colors.black80}, 0 4px 16px ${colors.black40};
-  overflow: hidden;
+  overscroll-behavior: contain;
 `
 
 const ErrorModalHeader = styled('div')`
   ${theme({
     display: 'flex',
     alignItems: 'center',
-    justifyContent: 'space-between'
+    justifyContent: 'space-between',
+    position: 'sticky',
+    top: 0,
+    bg: 'black95'
   })};
   padding: ${space[3]} ${space[3]} ${space[2]};
   border-bottom: ${borders[1]} ${colors.white05};
 `
 
 const ErrorModalBody = styled('div')`
-  ${theme({ p: 3, minHeight: 0, overflowY: 'auto' })};
-  overscroll-behavior: contain;
+  ${theme({ p: 3 })};
 `
 
 const ErrorCloseButton = styled('button')`
