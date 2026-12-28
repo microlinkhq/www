@@ -15,7 +15,7 @@ const STACK_OVERLAP = '-10px'
 export const CODING_AGENTS = [
   { label: 'Claude Code', domain: 'claude.ai' },
   { label: 'Codex', domain: 'chatgpt.com' },
-  { label: 'Cursor', domain: 'cursor.com' },
+  { label: 'Cursor', domain: 'cursor.com', logo: '/images/agents/cursor.svg' },
   clientById('hermes'),
   clientById('openclaw')
 ]
