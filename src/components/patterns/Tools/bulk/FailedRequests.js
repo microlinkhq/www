@@ -42,7 +42,8 @@ export const FailedRequest = ({ r, isLast, iconColor, iconMarginTop }) => (
           fontSize: '11px',
           color: 'black40',
           fontFamily: 'sans',
-          pt: '2px'
+          pt: '2px',
+          overflowWrap: 'anywhere'
         })}
       >
         {r.error?.message}

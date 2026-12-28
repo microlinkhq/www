@@ -1,3 +1,4 @@
+import { reasonOf } from './api-reason'
 import { ACCOUNT_ERROR_CODE } from './session-request'
 
 export const HTML_TOO_LARGE_CODE = 'EHTMLTOOLARGE'
@@ -56,12 +57,15 @@ export const isQuotaRefusal = error =>
 export const normalizeApiError = (json, res) => ({
   code: json?.code || (res?.status === 429 ? 'ERATE' : undefined),
   message:
-    json?.message || (res ? `Error ${res.status}` : 'Something went wrong.')
+    reasonOf(json?.data) ||
+    json?.message ||
+    (res ? `Error ${res.status}` : 'Something went wrong.')
 })
 
 normalizeApiError.fromMql = (err, fallbackMessage) => ({
   code: isQuotaRefusal(err) ? 'ERATE' : err.code || undefined,
   message:
+    reasonOf(err.data) ||
     err.description ||
     err.message ||
     fallbackMessage ||

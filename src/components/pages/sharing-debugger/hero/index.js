@@ -27,6 +27,7 @@ import {
   useSharingDebuggerState
 } from './use-sharing-debugger-state'
 import { useForcedError } from 'components/hook/use-forced-error'
+import { normalizeApiError } from 'helpers/api-error'
 
 const HAS_FORCE = !isDevelopment
 
@@ -159,9 +160,10 @@ export const Hero = () => {
                 onRetry={() =>
                   submitUrl(inputUrl || currentAnalyzedUrl || query.url || '')}
                 fallback={
-                  shownError.description ||
-                  shownError.message ||
-                  "We couldn't fetch metadata for this URL."
+                  normalizeApiError.fromMql(
+                    shownError,
+                    "We couldn't fetch metadata for this URL."
+                  ).message
                 }
                 source='sharing-debugger'
               >

@@ -1,5 +1,5 @@
 import heroDemoRequests from 'components/pages/home/hero-demo-requests'
-import { isQuotaRefusal } from 'helpers/api-error'
+import { isQuotaRefusal, normalizeApiError } from 'helpers/api-error'
 import { useCallback } from 'react'
 import microlink from 'helpers/microlink'
 
@@ -138,7 +138,10 @@ export const useRunRequest = ({ reqId, setReq }) =>
           status: 'error',
           D: snapshot,
           apiUrl,
-          error: (err && err.message) || 'The request could not be completed.',
+          error: normalizeApiError.fromMql(
+            err,
+            'The request could not be completed.'
+          ).message,
           elapsedMs: Math.round(window.performance.now() - t0)
         })
       }

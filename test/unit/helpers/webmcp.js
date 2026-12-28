@@ -138,6 +138,23 @@ describe('get_url_metadata', () => {
     ).rejects.toThrow('ERATE: Your daily rate limit has been reached')
   })
 
+  test('says why the request failed, not the generic sentence', async () => {
+    const { tools } = setup(
+      jsonResponse(
+        {
+          status: 'fail',
+          code: 'EUNREACHABLE',
+          message: 'See the errors above to know why.',
+          data: { url: 'The URL did not respond.' }
+        },
+        424
+      )
+    )
+    await expect(
+      tools.get_url_metadata.execute({ url: 'https://example.com' })
+    ).rejects.toThrow('EUNREACHABLE: The URL did not respond.')
+  })
+
   test('falls back to the HTTP status when the error has no code', async () => {
     const { tools } = setup(jsonResponse({ status: 'error' }, 500))
     await expect(

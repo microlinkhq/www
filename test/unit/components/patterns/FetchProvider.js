@@ -37,6 +37,26 @@ describe('FetchProvider error copy', () => {
     })
   })
 
+  test('shows the reason of the field that failed over the description', () => {
+    expect(
+      errorCopy({
+        description: 'See the errors above to know why.',
+        data: { url: 'The URL did not respond.' },
+        more: 'https://microlink.io/eunreachable'
+      })
+    ).toEqual({
+      text: 'The URL did not respond.',
+      more: 'https://microlink.io/eunreachable',
+      linkText: 'Learn more.'
+    })
+  })
+
+  test('a reason with no description still links to learn more', () => {
+    expect(errorCopy({ data: { url: 'No answer.' } }).linkText).toBe(
+      'Learn more.'
+    )
+  })
+
   test('an error without a description asks to report the URL', () => {
     expect(errorCopy({ more: 'https://microlink.io/report' })).toEqual({
       text: 'The URL has something weird.',

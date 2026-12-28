@@ -27,22 +27,31 @@ const ErrorModalOverlay = styled('div')`
   })};
   background: ${colors.black60};
   backdrop-filter: blur(${space[1]});
-  z-index: 2;
+  z-index: 5;
 `
 
 const ErrorModalWindow = styled('div')`
-  ${theme({ bg: 'black95', borderRadius: 4 })};
+  ${theme({
+    bg: 'black95',
+    borderRadius: 4,
+    maxHeight: '100%',
+    overflowY: 'auto'
+  })};
   border: ${borders[1]} ${colors.red7};
   width: 340px;
+  scroll-padding-top: ${space[5]};
   box-shadow: 0 24px 64px ${colors.black80}, 0 4px 16px ${colors.black40};
-  overflow: hidden;
+  overscroll-behavior: contain;
 `
 
 const ErrorModalHeader = styled('div')`
   ${theme({
     display: 'flex',
     alignItems: 'center',
-    justifyContent: 'space-between'
+    justifyContent: 'space-between',
+    position: 'sticky',
+    top: 0,
+    bg: 'black'
   })};
   padding: ${space[3]} ${space[3]} ${space[2]};
   border-bottom: ${borders[1]} ${colors.white05};

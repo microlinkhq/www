@@ -269,6 +269,27 @@ describe('running a typed URL', () => {
     })
   })
 
+  test('a failure on one field shows why, not the generic sentence', async () => {
+    run(TYPED)
+    live[0].reject(
+      Object.assign(new Error('EUNREACHABLE, See the errors above.'), {
+        statusCode: 424,
+        code: 'EUNREACHABLE',
+        description: 'See the errors above.',
+        data: { url: 'The URL did not respond.' }
+      })
+    )
+    await page.wait(0)
+    expect(published[1].error).toBe('The URL did not respond.')
+  })
+
+  test('a failure that says nothing still says it failed', async () => {
+    run(TYPED)
+    live[0].reject(new Error(''))
+    await page.wait(0)
+    expect(published[1].error).toBe('The request could not be completed.')
+  })
+
   test('drops an answer or a failure that arrives after the visitor took over', async () => {
     run(TYPED)
     takeOver()

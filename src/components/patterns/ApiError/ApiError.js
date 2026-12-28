@@ -1,4 +1,5 @@
 import React from 'react'
+import { theme } from 'theme'
 import { Link } from 'components/elements/Link'
 import SignupLink from 'components/patterns/SignupLink'
 import { getErrorMeta } from 'helpers/api-error'
@@ -81,7 +82,13 @@ export const ApiErrorTitle = ({ code }) => {
 
 export const ApiErrorBody = ({ code, fallback, variant }) => {
   const fragment = (variant === 'tool' ? TOOL_FRAGMENTS : FRAGMENTS)[code]
-  if (!fragment) return <>{fallback || 'Something went wrong.'}</>
+  if (!fragment) {
+    return (
+      <span css={theme({ overflowWrap: 'anywhere' })}>
+        {fallback || 'Something went wrong.'}
+      </span>
+    )
+  }
 
   return <>{fragment(PricingLink)}</>
 }

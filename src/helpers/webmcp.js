@@ -1,3 +1,4 @@
+import { reasonOf } from './api-reason.js'
 import { KEYLESS_REQUESTS_PER_DAY } from './free-tier.js'
 
 export const MICROLINK_API_ENDPOINT = 'https://api.microlink.io'
@@ -65,7 +66,9 @@ export const createMicrolinkRequest =
       if (payload.status !== 'success') {
         throw new Error(
         `${payload.code ?? response.status}: ${
-          payload.message ?? 'Microlink API request failed'
+          reasonOf(payload.data) ||
+          payload.message ||
+          'Microlink API request failed'
         }`
         )
       }
