@@ -2,6 +2,10 @@ import React, { createElement } from 'react'
 import { Microlink } from 'components/logos'
 import { ToolbarNavLink } from './ToolbarLinks'
 
+const MENU_ICON_WIDTH = 18
+const LOGO_DRAWN_WIDTH_RATIO = 0.691
+const MOBILE_LOGO_SIZE = Math.round(MENU_ICON_WIDTH / LOGO_DRAWN_WIDTH_RATIO)
+
 const NavLogoMobile = props => (
   <ToolbarNavLink
     href='/'
@@ -11,7 +15,7 @@ const NavLogoMobile = props => (
   >
     <Microlink
       css={{
-        height: 16,
+        height: MOBILE_LOGO_SIZE,
         width: 'auto'
       }}
     />
