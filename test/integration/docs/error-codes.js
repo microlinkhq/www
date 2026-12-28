@@ -71,7 +71,7 @@ test('a code with no retry path does not offer one', () => {
     showRetry: false
   })
   expect(getErrorMeta('EIMAGESIZE')).toEqual({
-    title: 'Screenshot too large for its format',
+    title: 'Capture too large',
     showRetry: false
   })
   expect(getErrorMeta('EPDFTOOLARGE').showRetry).toBe(false)
@@ -216,10 +216,13 @@ test('EPROMPT asks for a paid plan, since a free key does not unlock prompt', ()
   })
 })
 
-test('EIMAGESIZE documents the side limit of every format that has one', () => {
+test('EIMAGESIZE documents the side and pixel limits of a capture', () => {
   const imageSize = sectionOf(
     'src/content/docs/api/basics/error-codes.md',
     'EIMAGESIZE'
+  )
+  expect(imageSize).toContain(
+    'The capture would be larger than its image format can hold, or larger than image processing can hold.'
   )
   expect(imageSize).toContain('A WebP image holds at most 16,383 pixels a side')
   expect(imageSize).toContain('a JPEG at most 65,535')
@@ -234,7 +237,25 @@ test('EIMAGESIZE documents the side limit of every format that has one', () => {
     'With `overlay` or `screenshot.overlay`, use `png` and drop the overlay'
   )
   expect(imageSize).toContain(
-    'a `png` or `jpeg` canvas over 32,767 pixels a side fails'
+    'a canvas over 32,767 pixels a side fails in any type, unless `overlay.background` is an image and there is no `overlay.browser`'
+  )
+  expect(imageSize).toContain(
+    '268,402,689 pixels in total, whatever the `type`'
+  )
+  expect(imageSize).toContain(
+    'the overlay canvas unless `overlay.background` is an image and there is no `overlay.browser`, in which case it applies to the capture'
+  )
+  expect(imageSize).toContain(
+    'the capture Microlink checks for a blank page under the default `waitUntil` `auto`'
+  )
+  expect(imageSize).toContain(
+    'a [pdf](/docs/api/parameters/pdf) or [brand](/docs/api/parameters/brand) request'
+  )
+  expect(imageSize).toContain(
+    'For the overlay, drop `overlay` or capture a smaller area'
+  )
+  expect(imageSize).toContain(
+    'For the blank page check, use a lower `deviceScaleFactor` or a smaller `viewport`, `clip` or `element`'
   )
 
   const fullPage = read(

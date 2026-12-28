@@ -292,7 +292,7 @@ Request the file directly, or pass a page that is HTML.
 
 **Message**
 
-The screenshot would be larger than its image format can hold.
+The capture would be larger than its image format can hold, or larger than image processing can hold.
 
 **Solution**
 
@@ -300,7 +300,9 @@ A WebP image holds at most 16,383 pixels a side, and a JPEG at most 65,535. The 
 
 The [screenshot](/docs/api/parameters/screenshot) asked for with [type](/docs/api/parameters/screenshot/type) `webp` or `jpeg` would be taller or wider than that, which happens with a [fullPage](/docs/api/parameters/screenshot/fullPage) capture of a long page, or with a wide [viewport](/docs/api/parameters/viewport), [clip](/docs/api/parameters/screenshot/clip) or [element](/docs/api/parameters/screenshot/element).
 
-Without `overlay`, use `png`, which has no side limit. For a WebP, `jpeg` also works when both sides are at most 65,500 pixels. With `overlay` or `screenshot.overlay`, use `png` and drop the overlay: it is drawn on a canvas larger than the capture, and a `png` or `jpeg` canvas over 32,767 pixels a side fails too. Or capture a smaller area: a lower [deviceScaleFactor](/docs/api/parameters/viewport), a narrower `viewport`, a smaller `clip` or `element`, or no `fullPage`.
+Without `overlay`, use `png`, which has no side limit. For a WebP, `jpeg` also works when both sides are at most 65,500 pixels. With `overlay` or `screenshot.overlay`, use `png` and drop the overlay: it is drawn on a canvas larger than the capture, and a canvas over 32,767 pixels a side fails in any type, unless `overlay.background` is an image and there is no `overlay.browser`. Or capture a smaller area: a lower [deviceScaleFactor](/docs/api/parameters/viewport), a narrower `viewport`, a smaller `clip` or `element`, or no `fullPage`.
+
+There is also a limit of 268,402,689 pixels in total, whatever the `type`. It applies to the overlay canvas unless `overlay.background` is an image and there is no `overlay.browser`, in which case it applies to the capture. It also applies to the capture Microlink checks for a blank page under the default `waitUntil` `auto`, so a [pdf](/docs/api/parameters/pdf) or [brand](/docs/api/parameters/brand) request with a very large `viewport` can fail with this error too. For the overlay, drop `overlay` or capture a smaller area. For the blank page check, use a lower `deviceScaleFactor` or a smaller `viewport`, `clip` or `element`.
 
 ## EINVALURL
 
