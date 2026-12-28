@@ -22,7 +22,7 @@ const styledOf = element => {
 const restingRulesFor = (css, classNames) =>
   classNames
     .map(name =>
-      [...css.matchAll(new RegExp(`\\.${name}(?![\\w-])\\{([^}]*)\\}`, 'g'))]
+      [...css.matchAll(new RegExp(`\\.${name}\\{([^}]*)\\}`, 'g'))]
         .map(match => match[1])
         .join(' ')
     )
