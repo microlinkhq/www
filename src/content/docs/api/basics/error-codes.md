@@ -310,7 +310,7 @@ The target URL is considered not valid.
 
 **Solution**
 
-Ensure the [url](/docs/api/parameters/url) provided has protocol, hostname and follows [WHATWG URL](https://nodejs.org/api/url.html#url_the_whatwg_url_api) standard. An [email address](/docs/api/parameters/url#email-addresses) is the exception: it needs no protocol, but it has to be the whole value.
+Ensure the [url](/docs/api/parameters/url) provided has protocol, hostname and follows [WHATWG URL](https://nodejs.org/api/url.html#url_the_whatwg_url_api) standard. An [email address](/docs/api/parameters/url#email-addresses) is the exception: it is read as the URL of its domain, as long as it is the whole value.
 
 ## EINVALPROXY
 

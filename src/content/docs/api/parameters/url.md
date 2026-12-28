@@ -23,7 +23,9 @@ The URL provided must be:
 
 - **Publicly reachable** by the service (no localhost or private IPs)
 - **Well-formed** following the [WHATWG URL](https://nodejs.org/api/url.html#url_the_whatwg_url_api) standard
-- **Including protocol** (http:// or https://), unless it is an [email address](#email-addresses)
+- **Including protocol** (http:// or https://)
+
+An [email address](#email-addresses) is the one exception to the last two: it is read as the URL of its domain.
 
 If you want to extract content behind a login panel, the URL provided should contain the authentication step as part of the query string, or provide the authentication credentials using [headers](/docs/api/parameters/headers).
 
