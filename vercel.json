@@ -799,6 +799,10 @@
       "destination": "/docs/api/basics/error-codes#eimagesize"
     },
     {
+      "source": "/edownload",
+      "destination": "/docs/api/basics/error-codes#edownload"
+    },
+    {
       "source": "/epagerange",
       "destination": "/docs/api/basics/error-codes#epagerange"
     },

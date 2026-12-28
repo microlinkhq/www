@@ -1619,6 +1619,7 @@
               "ECONCURRENCY",
               "EDETACHFAILED",
               "EDETACHQUEUE",
+              "EDOWNLOAD",
               "EFATAL",
               "EFILENAME",
               "EFUNCTION",
