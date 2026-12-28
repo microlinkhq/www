@@ -5,10 +5,15 @@ const LINE_WIDTH = 80
 const INDENT = '  '
 const IDENTIFIER = /^[A-Za-z_$][\w$]*$/
 
+const LINE_SEPARATORS = /[\u2028\u2029]/g
+
 const isCollection = value => typeof value === 'object' && value !== null
 
 const formatString = value => {
-  const escaped = JSON.stringify(value).slice(1, -1).replaceAll('\\"', '"')
+  const escaped = JSON.stringify(value)
+    .slice(1, -1)
+    .replaceAll('\\"', '"')
+    .replace(LINE_SEPARATORS, char => `\\u${char.charCodeAt(0).toString(16)}`)
   return value.includes("'") && !value.includes('"')
     ? `"${escaped}"`
     : `'${escaped.replaceAll("'", "\\'")}'`

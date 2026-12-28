@@ -70,7 +70,7 @@ const EDGE_EXAMPLES = [
       },
       meta: false
     },
-    response: { title: "it's", note: {} }
+    response: { title: "it's", note: { line: 'a\u2028b' } }
   },
   {
     id: 'field names that cannot be variables',

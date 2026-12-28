@@ -72,6 +72,12 @@ describe('/scraping', () => {
     )
   })
 
+  test('names the API key only where the example needs one', () => {
+    LIVE_EXAMPLES.forEach(({ id, description, request }) => {
+      expect(description.includes('API key'), id).toBe('apiKey' in request)
+    })
+  })
+
   test('explains every type', () => {
     expect(TYPES.rows.map(({ type }) => type)).toEqual([
       'number',

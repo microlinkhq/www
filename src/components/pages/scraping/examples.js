@@ -68,7 +68,7 @@ export const LIVE_EXAMPLES = [
   {
     id: 'bot-protection',
     title: 'Pages behind bot protection',
-    description: 'A blocked request is tried again through a proxy.',
+    description: 'With an API key, a blocked request is retried by proxy.',
     request: {
       url: 'https://www.scrapingcourse.com/cloudflare-challenge',
       apiKey: API_KEY_PLACEHOLDER,
@@ -123,7 +123,7 @@ export const LIVE_EXAMPLES = [
   {
     id: 'network',
     title: 'The data behind the page',
-    description: 'Scroll, and keep the JSON it loads, shortened here.',
+    description: 'With an API key, keep the JSON it loads, shortened here.',
     request: {
       url: 'https://quotes.toscrape.com/scroll',
       apiKey: API_KEY_PLACEHOLDER,
