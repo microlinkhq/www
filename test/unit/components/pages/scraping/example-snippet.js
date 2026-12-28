@@ -103,6 +103,12 @@ describe.each([...LIVE_EXAMPLES, ...EDGE_EXAMPLES])(
       expect(log).toHaveBeenCalledWith(example.response)
     })
 
+    test('reads an API key only where the request needs one', () => {
+      expect(snippet.includes('MICROLINK_API_KEY')).toBe(
+        Boolean(apiKey || network)
+      )
+    })
+
     test('shows the response that is checked against the live API', async () => {
       const comment = snippet.split('// → ')[1].replaceAll(/^\/\/ /gm, '')
       const shown = await new AsyncFunction(`return (${comment})`)()

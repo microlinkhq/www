@@ -1,5 +1,5 @@
-import { sdkExample } from 'components/patterns/ExamplesSwitcher'
-import { toFieldsBinding } from 'helpers/mql-code'
+import { sdkPreamble, toFieldsBinding } from 'helpers/mql-code'
+import { usesApiKey } from 'helpers/needs-api-key'
 
 const LINE_WIDTH = 80
 const INDENT = '  '
@@ -113,11 +113,11 @@ export const toPanel = ({ id, title, description, request, response }) => {
     id,
     title,
     description,
-    snippet: sdkExample(
-      `${code}
+    snippet: `${sdkPreamble(usesApiKey(request))}
+
+${code}
 
 console.log(${logged})
 ${commentOf(response)}`
-    )
   }
 }
