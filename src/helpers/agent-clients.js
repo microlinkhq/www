@@ -1,5 +1,7 @@
 import { integrationPath } from './agent-setup'
 
+export const CURSOR_LOGO = '/images/agents/cursor.svg'
+
 export const AGENT_CLIENTS = [
   {
     id: 'claude',

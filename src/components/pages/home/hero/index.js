@@ -1,4 +1,5 @@
 import { parse } from '@microlink/prompt'
+import { useIsomorphicLayoutEffect } from 'components/hook/use-isomorphic-layout-effect'
 import Container from 'components/elements/Container'
 import Caption from 'components/patterns/Caption/Caption'
 import LineBreak from 'components/elements/LineBreak'
@@ -6,14 +7,7 @@ import Overlay from 'components/pages/home/overlay'
 import heroDemoRequests from 'components/pages/home/hero-demo-requests'
 import { trackEvent } from 'helpers/gtag'
 import { layout, timings, space, theme } from 'theme'
-import React, {
-  useCallback,
-  useEffect,
-  useLayoutEffect,
-  useMemo,
-  useRef,
-  useState
-} from 'react'
+import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import styled from 'styled-components'
 
 import {
@@ -51,9 +45,6 @@ const { shortUrl } = heroDemoRequests
 const REMOVE_URL_BUTTON = '[data-prompt-remove]'
 const URL_ACTION = 'screenshot'
 const INITIAL_ENTRY = { q: CYCLE[0], product: null }
-
-const useIsomorphicLayoutEffect =
-  typeof window === 'undefined' ? useEffect : useLayoutEffect
 
 const GUTTER_X = `clamp(${space[3]}, 4vw, 40px)`
 const PADDING_BOTTOM = `clamp(${space[4]}, 5vw, ${space[5]})`

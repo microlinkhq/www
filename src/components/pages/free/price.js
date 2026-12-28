@@ -12,9 +12,10 @@ export const PAID_REQUEST_PRICE = `$${(
   DEFAULT_PLAN.monthlyPrice.USD / DEFAULT_PLAN.reqsPerMonthTotal
 ).toFixed(PRICE_DECIMALS)}`
 
-export const FreePrice = () => (
+export const FreePrice = ({ id }) => (
   <Flex
     as='span'
+    id={id}
     css={theme({
       flexDirection: 'column',
       alignItems: 'flex-end',

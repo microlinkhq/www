@@ -17,8 +17,7 @@ const FAQ_ITEMS = [
       <>
         <div>
           Yes. The free plan is forever free, no credit card required, and it
-          covers
-          <Link href='/free'>all these APIs</Link>. Sign up and you get an API
+          covers <Link href='/free'>every API</Link>. Sign up and you get an API
           key with {FREE_PLAN_REQUESTS_PER_DAY}
           &nbsp;requests per day on the{' '}
           <Link href='/docs/api/basics/endpoint'>endpoint</Link>, with the same

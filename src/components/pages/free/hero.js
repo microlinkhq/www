@@ -20,7 +20,7 @@ import { SECTION_VERTICAL_SPACING, theme } from 'theme'
 
 import { CATALOG_ID } from './catalog-section'
 import { FreePass } from './free-pass'
-import { TOUCH_LINK } from './touch-link'
+import { TOUCH_LINK } from './shared'
 
 const trackPromptCopy = () =>
   trackEvent('free setup prompt', { client: 'any', action: 'copy' })

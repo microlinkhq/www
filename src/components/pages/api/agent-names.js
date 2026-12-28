@@ -1,12 +1,13 @@
 import React from 'react'
 import { theme } from 'theme'
+import { CURSOR_LOGO } from 'helpers/agent-clients'
 import { unavatarDomainUrl } from 'helpers/unavatar'
 
 import Box from 'components/elements/Box'
 
 const SKILL_AGENTS = [
   { name: 'Claude', domain: 'claude.ai' },
-  { name: 'Cursor', domain: 'cursor.com', logo: '/images/agents/cursor.svg' },
+  { name: 'Cursor', domain: 'cursor.com', logo: CURSOR_LOGO },
   { name: 'ChatGPT', domain: 'chatgpt.com' }
 ]
 

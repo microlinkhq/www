@@ -8,7 +8,7 @@ import { Microlink } from 'components/logos'
 import { useHover } from 'components/hook/use-hover'
 import { Silk } from 'components/patterns/Silk'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
-import { shadows, theme, transition } from 'theme'
+import { theme, transition } from 'theme'
 
 const SILK_PURPLE = '#5227ff'
 const PASS_WIDTH = '440px'
@@ -25,12 +25,12 @@ const Pass = styled(Box)`
     justifyContent: 'space-between',
     bg: SILK_PURPLE,
     color: 'white',
-    borderRadius: 5
+    borderRadius: 5,
+    overflow: 'hidden',
+    boxShadow: 4
   })};
   aspect-ratio: ${PASS_ASPECT_RATIO};
-  overflow: hidden;
   isolation: isolate;
-  box-shadow: ${shadows[4]};
   transform: rotate(-5deg);
 
   @media (prefers-reduced-motion: no-preference) {
@@ -43,10 +43,14 @@ const Pass = styled(Box)`
 `
 
 const Sheen = styled(Silk)`
-  ${theme({ position: 'absolute', width: '100%', height: '100%' })};
-  top: 0;
-  left: 0;
-  z-index: -1;
+  ${theme({
+    position: 'absolute',
+    top: 0,
+    left: 0,
+    zIndex: -1,
+    width: '100%',
+    height: '100%'
+  })};
 `
 
 const LogoTile = styled(Flex)`

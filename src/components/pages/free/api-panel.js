@@ -13,7 +13,7 @@ import { whenCopied } from 'helpers/copy-text'
 import { visuallyHiddenCss } from 'helpers/visually-hidden'
 import { theme } from 'theme'
 
-import { TOUCH_LINK } from './touch-link'
+import { TOUCH_LINK } from './shared'
 
 const EDITOR_HEIGHT = 200
 const COPY_BUTTON_MIN_WIDTH = '168px'
@@ -60,7 +60,7 @@ const CopyPrompt = ({ label, prompt }) => {
     <>
       <Button
         type='button'
-        aria-label={`Copy the ${label} prompt for your agent`}
+        aria-label={`Copy prompt for the ${label} API`}
         onClick={() => whenCopied(prompt, markCopied)}
         css={theme({ minWidth: COPY_BUTTON_MIN_WIDTH })}
       >

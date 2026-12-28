@@ -1,13 +1,11 @@
-import { useEffect, useLayoutEffect, useRef } from 'react'
+import { useEffect, useRef } from 'react'
 import { useLocation } from '@gatsbyjs/reach-router'
 
+import { useIsomorphicLayoutEffect } from 'components/hook/use-isomorphic-layout-effect'
 import { useMounted } from 'components/hook/use-mounted'
 import { navigateInPlace } from 'helpers/in-place-navigation'
-import { isSSR } from 'helpers/is-ssr'
 
 import { ALL_GROUPS, groupIdOf } from './catalog'
-
-const useBrowserLayoutEffect = isSSR ? useEffect : useLayoutEffect
 
 const withoutEmpty = query =>
   Object.fromEntries(Object.entries(query).filter(([, value]) => value))
@@ -17,7 +15,7 @@ const topOf = element => element.getBoundingClientRect().top
 const useKeepInPlace = openApi => {
   const anchorRef = useRef(null)
 
-  useBrowserLayoutEffect(() => {
+  useIsomorphicLayoutEffect(() => {
     const anchor = anchorRef.current
     anchorRef.current = null
     if (anchor) window.scrollBy(0, topOf(anchor.element) - anchor.top)

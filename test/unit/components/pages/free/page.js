@@ -31,7 +31,33 @@ describe('free API list', () => {
     )
     expect(html).toContain('aria-expanded="true"')
     expect(html).toContain(markdown.request.url)
-    expect(html).toContain('Copy the Markdown prompt for your agent')
+    expect(html).toContain('Copy prompt for the Markdown API')
+  })
+
+  test('a screen reader hears the price of each row', () => {
+    const html = renderMarkup(
+      <ApiRow api={markdown} isOpen={false} onToggle={() => {}} />
+    )
+    expect(html).toContain(
+      'aria-describedby="api-markdown-details api-markdown-price"'
+    )
+    expect(html).toContain('id="api-markdown-price"')
+  })
+
+  test('a row without a live call shows its code', () => {
+    const search = APIS.find(({ id }) => id === 'search')
+    const html = renderMarkup(
+      <ApiRow api={search} isOpen onToggle={() => {}} />
+    )
+    expect(textOf(html)).toContain('Search.js')
+    expect(html).not.toContain('<pre>undefined</pre>')
+  })
+
+  test('a closed row hides its panel and renders nothing in it', () => {
+    const html = renderMarkup(
+      <ApiRow api={markdown} isOpen={false} onToggle={() => {}} />
+    )
+    expect(html).toContain('<div id="api-markdown" hidden=""></div>')
   })
 
   test('the crossed out price is what one request costs on the entry plan', () => {

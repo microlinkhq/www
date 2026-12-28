@@ -49,8 +49,9 @@ export const FAQ_ITEMS = [
     answer: (
       <div>
         Volume, and the prompt parameter. The free key also runs up to{' '}
-        {FREE_PLAN_CONCURRENT_REQUESTS} requests at a time, and paid plans raise
-        that. Compare them on the <Link href='/pricing'>pricing page</Link>.
+        {FREE_PLAN_CONCURRENT_REQUESTS} requests at a time and has tighter{' '}
+        <Link href='/function'>Function</Link> limits. Paid plans raise both.
+        Compare them on the <Link href='/pricing'>pricing page</Link>.
       </div>
     )
   },

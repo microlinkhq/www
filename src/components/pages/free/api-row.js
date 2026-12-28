@@ -73,6 +73,7 @@ export const ApiRow = ({ api, isOpen, onToggle }) => {
   const panelId = `api-${id}`
   const nameId = `${panelId}-name`
   const detailsId = `${panelId}-details`
+  const priceId = `${panelId}-price`
 
   return (
     <Box
@@ -88,7 +89,7 @@ export const ApiRow = ({ api, isOpen, onToggle }) => {
         <Trigger
           type='button'
           aria-labelledby={nameId}
-          aria-describedby={detailsId}
+          aria-describedby={`${detailsId} ${priceId}`}
           aria-expanded={isOpen}
           aria-controls={panelId}
           onClick={event => onToggle(id, event.currentTarget)}
@@ -121,7 +122,7 @@ export const ApiRow = ({ api, isOpen, onToggle }) => {
               {description}
             </Text>
           </Box>
-          <FreePrice />
+          <FreePrice id={priceId} />
           <LucideIcon
             aria-hidden='true'
             icon={isOpen ? Minus : Plus}
