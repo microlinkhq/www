@@ -190,7 +190,7 @@ const CookieConsent = () => {
     if (leaveTimerRef.current) return
     updateConsent(value)
     if (value === 'denied') clearAttribution()
-    else recordAttribution()
+    else recordAttribution({ replacesAdClick: false })
     setIsLeaving(true)
     leaveTimerRef.current = setTimeout(() => {
       if (

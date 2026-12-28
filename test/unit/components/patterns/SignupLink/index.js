@@ -158,6 +158,39 @@ test('a link already on screen drops the ad click another tab cleared', async ()
   await page.unmount()
 })
 
+test('a link already on screen drops the ad click when another tab declines', async () => {
+  const page = await mountSignupLink({
+    [AD_CLICK_STORAGE_KEY]: JSON.stringify({
+      gclid: 'a',
+      ad_at: new Date().toISOString()
+    })
+  })
+  expect(page.href()).toContain('gclid=a')
+
+  page.data[CONSENT_STORAGE_KEY] = 'denied'
+  await page.changeInAnotherTab(CONSENT_STORAGE_KEY)
+
+  expect(page.href()).not.toContain('gclid')
+  await page.unmount()
+})
+
+test('accepting cookies on an older landing keeps the newer ad click', async () => {
+  const page = await mountSignupLink(
+    {
+      [AD_CLICK_STORAGE_KEY]: JSON.stringify({
+        gclid: 'newer',
+        ad_at: new Date().toISOString()
+      })
+    },
+    { search: AD_LANDING, link: linkWithConsent }
+  )
+
+  await chooseCookies(page, 'Accept')
+
+  expect(signupHref(page)).toContain('gclid=newer')
+  await page.unmount()
+})
+
 const chooseCookies = async (page, label) => {
   await page.click(page.byLabel('Cookie preferences'))
   const [button] = page.all(

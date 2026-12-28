@@ -30,7 +30,8 @@ vi.mock('components/hook/use-zip-download', () => ({
 vi.mock('components/hook/use-query-state', () => ({
   useQueryState: () => [globalThis.__query ?? {}, () => {}]
 }))
-vi.mock('helpers/gtag', () => ({
+vi.mock('helpers/gtag', async importOriginal => ({
+  ...(await importOriginal()),
   trackEvent: (...args) => globalThis.__trackEvent(...args)
 }))
 vi.mock('helpers/microlink', () => ({

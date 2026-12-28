@@ -459,6 +459,11 @@ describe('dashboard-url', () => {
       expect(Object.keys(query(url))).toEqual(['from', 'utm_source'])
     })
 
+    it('survives a stored value that ends in half an emoji', () => {
+      const url = signupUrl({ adClick: { ad_campaign: 'spring\ud83d' } })
+      expect(query(url).ad_campaign).toBe('spring')
+    })
+
     it('gives way to what the destination already names', () => {
       const url = dashboardUrl('/signup?gclid=own', { adClick })
       expect(new URL(url).searchParams.getAll('gclid')).toEqual(['own'])

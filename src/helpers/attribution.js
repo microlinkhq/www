@@ -1,4 +1,4 @@
-import { getStoredConsent } from './gtag'
+import { CONSENT_STORAGE_KEY, getStoredConsent } from './gtag'
 
 export const ATTRIBUTION_STORAGE_KEY = 'microlink.attribution'
 export const AD_CLICK_STORAGE_KEY = 'microlink.ad-click'
@@ -23,6 +23,7 @@ export const AD_KEYS = [
 const CLICK_ID = /^[A-Za-z0-9_-]{1,300}$/
 const PAID_MEDIUM = /^(?:cpc|ppc|paid)$/i
 const VALUETRACK_PLACEHOLDER = /\{[^{}]*\}/
+const LONE_SURROGATE = /\p{Surrogate}/gu
 const VISIT_ID =
   /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/
 
@@ -35,8 +36,7 @@ export const validVisitId = matching(VISIT_ID)
 
 export const truncate = (value, max = ATTRIBUTION_VALUE_MAX_LENGTH) => {
   if (typeof value !== 'string') return undefined
-  const trimmed = value.trim()
-  return trimmed ? trimmed.slice(0, max) : undefined
+  return value.trim().slice(0, max).replace(LONE_SURROGATE, '') || undefined
 }
 
 export const normalizePath = pathname => {
@@ -87,7 +87,8 @@ const notifyChange = () => changeListeners.forEach(listener => listener())
 
 export const onAttributionChange = listener => {
   const onStorage = ({ key }) => {
-    if (key === null || STORAGE_KEYS.includes(key)) listener()
+    const canChangeVisit = [null, CONSENT_STORAGE_KEY, ...STORAGE_KEYS]
+    if (canChangeVisit.includes(key)) listener()
   }
   const onPageShow = ({ persisted }) => {
     if (persisted) listener()
@@ -213,11 +214,11 @@ const isSameClick = (stored, click) =>
   CLICK_ID_KEYS.some(key => click[key]) &&
   CLICK_ID_KEYS.every(key => stored[key] === click[key])
 
-const recordAdClick = ({ location, now, storage }) => {
+const recordAdClick = ({ location, now, storage, replacesAdClick }) => {
   const click = parseAdClick(location, now)
   if (!click) return
   const stored = readEntry(storage, AD_CLICK, now)
-  if (stored && isSameClick(stored, click)) return
+  if (stored && (!replacesAdClick || isSameClick(stored, click))) return
   writeEntry(storage, AD_CLICK, click)
 }
 
@@ -249,13 +250,16 @@ const recordFirstTouch = ({ location, referrer, now, storage }) => {
   )
 }
 
+const readAllowedEntry = (storage, record, now) =>
+  storage && canStoreAttribution() ? readEntry(storage, record, now) : undefined
+
 export const getAttribution = ({
   now = Date.now(),
   storage = getStorage()
-} = {}) => (storage ? readEntry(storage, FIRST_TOUCH, now) : undefined)
+} = {}) => readAllowedEntry(storage, FIRST_TOUCH, now)
 
 export const getAdClick = ({ now = Date.now(), storage = getStorage() } = {}) =>
-  storage ? readEntry(storage, AD_CLICK, now) : undefined
+  readAllowedEntry(storage, AD_CLICK, now)
 
 export const clearAttribution = ({ storage = getStorage() } = {}) => {
   if (storage) removeKeys(storage, STORAGE_KEYS)
@@ -265,7 +269,8 @@ export const recordAttribution = ({
   location = typeof window === 'undefined' ? undefined : window.location,
   referrer = currentReferrer(),
   now = Date.now(),
-  storage = getStorage()
+  storage = getStorage(),
+  replacesAdClick = true
 } = {}) => {
   if (!storage || !location) return undefined
   if (!canStoreAttribution()) {
@@ -273,6 +278,6 @@ export const recordAttribution = ({
     return undefined
   }
 
-  recordAdClick({ location, now, storage })
+  recordAdClick({ location, now, storage, replacesAdClick })
   return recordFirstTouch({ location, referrer, now, storage })
 }

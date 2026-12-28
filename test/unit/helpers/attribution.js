@@ -12,7 +12,8 @@ import {
   onAttributionChange,
   parseUtms,
   recordAttribution,
-  referrerHost
+  referrerHost,
+  truncate
 } from '../../../src/helpers/attribution.js'
 
 const NOW = Date.parse('2026-10-07T10:00:00.000Z')
@@ -74,6 +75,18 @@ describe('attribution', () => {
 
     it('caps the value at 200 characters', () => {
       expect(normalizePath(`/${'a'.repeat(400)}`)).toHaveLength(200)
+    })
+  })
+
+  describe('truncate', () => {
+    it('never leaves half an emoji at the cut', () => {
+      expect(truncate(`${'x'.repeat(199)}😀`)).toBe('x'.repeat(199))
+      expect(truncate(`${'x'.repeat(198)}😀`)).toBe(`${'x'.repeat(198)}😀`)
+    })
+
+    it('repairs a value stored with half an emoji', () => {
+      expect(truncate('a\ud83db')).toBe('ab')
+      expect(truncate('\ud83d')).toBeUndefined()
     })
   })
 
@@ -434,6 +447,32 @@ describe('attribution', () => {
       expect(storedAdClick(storage).ad_at).toBe('2026-10-07T10:00:00.000Z')
     })
 
+    it('stays when an older landing is recorded again', () => {
+      const storage = createStorage()
+      const resume = search =>
+        recordAttribution({
+          location: location('/markdown', search),
+          now: NOW + 1000,
+          storage,
+          replacesAdClick: false
+        })
+      resume('?gclid=a')
+      expect(storedAdClick(storage).gclid).toBe('a')
+      land(storage, '/pdf', '?gclid=b', NOW + 2000)
+      resume('?gclid=a')
+      expect(storedAdClick(storage).gclid).toBe('b')
+    })
+
+    it('is not read once consent was denied, even if still stored', () => {
+      const storage = createStorage()
+      land(storage, '/markdown', '?gclid=a')
+      vi.stubGlobal('window', {
+        localStorage: createStorage({ 'microlink-cookie-consent': 'denied' })
+      })
+      expect(getAdClick({ now: NOW, storage })).toBeUndefined()
+      expect(getAttribution({ now: NOW, storage })).toBeUndefined()
+    })
+
     it('expires on its own while the first touch lives', () => {
       const storage = createStorage()
       const lateVisit = NOW + ATTRIBUTION_MAX_AGE_MS - 1000
@@ -626,16 +665,17 @@ describe('attribution', () => {
       unsubscribe()
     })
 
-    it('fires for another tab only when the entry can have changed', () => {
+    it('fires for another tab only when the visit can have changed', () => {
       const { listener, unsubscribe, fromAnotherTab } = subscribe()
 
-      fromAnotherTab('microlink-cookie-consent')
+      fromAnotherTab('microlink.other')
       expect(listener).not.toHaveBeenCalled()
 
       fromAnotherTab(ATTRIBUTION_STORAGE_KEY)
       fromAnotherTab(AD_CLICK_STORAGE_KEY)
+      fromAnotherTab('microlink-cookie-consent')
       fromAnotherTab(null)
-      expect(listener).toHaveBeenCalledTimes(3)
+      expect(listener).toHaveBeenCalledTimes(4)
       unsubscribe()
     })
 
