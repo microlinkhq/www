@@ -25,6 +25,8 @@ The URL provided must be:
 - **Well-formed** following the [WHATWG URL](https://nodejs.org/api/url.html#url_the_whatwg_url_api) standard
 - **Including protocol** (http:// or https://)
 
+An [email address](#email-addresses) is the one exception to the last two: it is read as the URL of its domain.
+
 If you want to extract content behind a login panel, the URL provided should contain the authentication step as part of the query string, or provide the authentication credentials using [headers](/docs/api/parameters/headers).
 
 ## URL encoding
@@ -58,6 +60,31 @@ Here are examples of different URL types you can process:
 **Internationalized domain names**
 
 <MultiCodeEditorInteractive mqlCode={{ url: 'https://例え.jp' }} />
+
+## Email addresses
+
+An email address is read as the website of its domain, so you can pass the address someone typed into a signup form, with or without `mailto:`:
+
+```bash
+# Both are answered as https://acme.com
+curl -G https://api.microlink.io --data-urlencode 'url=ana@acme.com' -d screenshot=true
+curl -G https://api.microlink.io --data-urlencode 'url=mailto:ana@acme.com' -d screenshot=true
+```
+
+[Encode the address](#url-encoding) like any other value: a `+` left as it is in a query string is read as a space, so `ana+news@acme.com` would be answered with **EINVALURL**.
+
+The response, with every other parameter, is the one `url=https://acme.com` gets. The part before the `@` is never used, so every address of a domain shares one response and one [unified cache](/docs/api/basics/cache) entry.
+
+It is a plain rewrite with no list of email providers: `ana@gmail.com` is read as `https://gmail.com`. When the domain has no website, you get the same error its URL gives.
+
+The whole value has to be one address. These are answered with **EINVALURL**:
+
+- An address followed by a path, a port or a query, such as `ana@acme.com/about` or `ana@acme.com:8080`
+- Two addresses in one value
+- A domain with no dot or an IP address, such as `ana@localhost`
+- A URL with credentials, such as `https://ana@acme.com`
+
+The [SDK](/docs/sdk/getting-started/overview) and the [Microlink CLI](/docs/api/getting-started/cli) check that `url` is a URL before they send it, so pass them the domain (`https://acme.com`) instead of the address.
 
 ## Error handling
 
