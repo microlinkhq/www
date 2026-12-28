@@ -48,7 +48,7 @@ export const FAQ_ITEMS = [
     question: 'What do paid plans add?',
     answer: (
       <div>
-        Volume first. The free key also runs up to{' '}
+        Volume, and the prompt parameter. The free key also runs up to{' '}
         {FREE_PLAN_CONCURRENT_REQUESTS} requests at a time, and paid plans raise
         that. Compare them on the <Link href='/pricing'>pricing page</Link>.
       </div>
@@ -61,7 +61,8 @@ export const FAQ_ITEMS = [
         Most of them, for {KEYLESS_REQUESTS_PER_DAY}&nbsp;requests a day.{' '}
         <Link href='/search'>Search</Link> and{' '}
         <Link href='/function'>Function</Link> need a key, and the free one
-        works.
+        works. For one page at a time, the{' '}
+        <Link href='/free-tools'>free tools</Link> need no code.
       </div>
     )
   },

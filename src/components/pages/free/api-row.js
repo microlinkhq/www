@@ -6,7 +6,7 @@ import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
 import LucideIcon from 'components/icons/Lucide'
-import { colors, theme, transition } from 'theme'
+import { colors, space, theme, transition } from 'theme'
 
 import { ApiPanel } from './api-panel'
 import { FreePrice } from './price'
@@ -68,12 +68,15 @@ const ProductIcon = ({ icon: Icon, tile }) => (
 export const ApiRow = ({ api, isOpen, onToggle }) => {
   const { id, label, description, icon, tile } = api
   const panelId = `api-${id}`
+  const nameId = `${panelId}-name`
+  const detailsId = `${panelId}-details`
 
   return (
     <Box
       as='li'
       css={theme({
         minWidth: 0,
+        scrollMarginTop: space[5],
         borderBottom: 1,
         borderBottomColor: 'black10'
       })}
@@ -81,14 +84,17 @@ export const ApiRow = ({ api, isOpen, onToggle }) => {
       <Text as='h4' css={theme({ fontSize: 'inherit' })}>
         <Trigger
           type='button'
+          aria-labelledby={nameId}
+          aria-describedby={detailsId}
           aria-expanded={isOpen}
           aria-controls={panelId}
-          onClick={() => onToggle(id)}
+          onClick={event => onToggle(id, event.currentTarget)}
         >
           <ProductIcon icon={icon} tile={tile} />
           <Box as='span' css={theme({ flex: 1, minWidth: 0 })}>
             <Text
               as='span'
+              id={nameId}
               data-api-name=''
               css={theme({
                 display: 'block',
@@ -100,6 +106,7 @@ export const ApiRow = ({ api, isOpen, onToggle }) => {
             </Text>
             <Text
               as='span'
+              id={detailsId}
               css={theme({
                 display: 'block',
                 pt: 1,

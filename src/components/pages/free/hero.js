@@ -20,6 +20,7 @@ import { SECTION_VERTICAL_SPACING, theme } from 'theme'
 
 import { CATALOG_ID } from './catalog-section'
 import { FreePass } from './free-pass'
+import { TOUCH_LINK } from './touch-link'
 
 const trackPromptCopy = () =>
   trackEvent('free setup prompt', { client: 'any', action: 'copy' })
@@ -89,7 +90,7 @@ export const Hero = () => (
           css={theme({ pt: 4, gap: 3, flexWrap: 'wrap', alignItems: 'center' })}
         >
           <SignupButton cta='free:hero'>Get your free API key</SignupButton>
-          <ArrowLink href={`#${CATALOG_ID}`} css={theme({ fontSize: 1 })}>
+          <ArrowLink href={`#${CATALOG_ID}`} css={theme(TOUCH_LINK)}>
             Browse the free APIs
           </ArrowLink>
         </Flex>

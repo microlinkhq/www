@@ -7,10 +7,13 @@ import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
 import { useCopiedFlag } from 'components/hook/use-copied-flag'
 import ArrowLink from 'components/patterns/ArrowLink'
+import { SignupLink } from 'components/patterns/SignupLink'
 import MultiCodeEditorInteractive from 'components/patterns/MultiCodeEditor/MultiCodeEditorInteractive'
 import { whenCopied } from 'helpers/copy-text'
 import { visuallyHiddenCss } from 'helpers/visually-hidden'
 import { theme } from 'theme'
+
+import { TOUCH_LINK } from './touch-link'
 
 const EDITOR_HEIGHT = 200
 const COPY_BUTTON_MIN_WIDTH = '168px'
@@ -106,9 +109,16 @@ export const ApiPanel = ({ label, href, fields, request, code, prompt }) => (
       css={theme({ pt: 3, gap: 3, flexWrap: 'wrap', alignItems: 'center' })}
     >
       <CopyPrompt label={label} prompt={prompt} />
-      <ArrowLink href={href} css={theme({ fontSize: 1 })}>
+      <ArrowLink href={href} css={theme(TOUCH_LINK)}>
         See the {label} API
       </ArrowLink>
+      <SignupLink
+        component={ArrowLink}
+        cta='free:api-panel'
+        css={theme(TOUCH_LINK)}
+      >
+        Get your free API key
+      </SignupLink>
     </Flex>
   </Box>
 )

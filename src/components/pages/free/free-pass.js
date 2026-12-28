@@ -5,6 +5,7 @@ import Box from 'components/elements/Box'
 import Flex from 'components/elements/Flex'
 import Text from 'components/elements/Text'
 import { Microlink } from 'components/logos'
+import { useHover } from 'components/hook/use-hover'
 import { Silk } from 'components/patterns/Silk'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { shadows, theme, transition } from 'theme'
@@ -60,27 +61,31 @@ const LogoTile = styled(Flex)`
   })};
 `
 
-export const FreePass = () => (
-  <Pass aria-hidden='true'>
-    <Sheen color={SILK_PURPLE} dpr={1} />
-    <LogoTile>
-      <Microlink alt='' />
-    </LogoTile>
-    <Box>
-      <Text
-        css={theme({
-          fontSize: [3, 3, 4, 4],
-          fontWeight: 'bold',
-          lineHeight: 0
-        })}
-      >
-        Free pass
-      </Text>
-      <Text
-        css={theme({ pt: 2, fontFamily: 'mono', fontSize: 0, lineHeight: 1 })}
-      >
-        {FREE_PLAN_REQUESTS_PER_DAY} requests / day
-      </Text>
-    </Box>
-  </Pass>
-)
+export const FreePass = () => {
+  const [ref, isHover] = useHover()
+
+  return (
+    <Pass ref={ref} aria-hidden='true'>
+      <Sheen paused={!isHover} intro={false} color={SILK_PURPLE} dpr={1} />
+      <LogoTile>
+        <Microlink alt='' />
+      </LogoTile>
+      <Box>
+        <Text
+          css={theme({
+            fontSize: [3, 3, 4, 4],
+            fontWeight: 'bold',
+            lineHeight: 0
+          })}
+        >
+          Free pass
+        </Text>
+        <Text
+          css={theme({ pt: 2, fontFamily: 'mono', fontSize: 0, lineHeight: 1 })}
+        >
+          {FREE_PLAN_REQUESTS_PER_DAY} requests / day
+        </Text>
+      </Box>
+    </Pass>
+  )
+}

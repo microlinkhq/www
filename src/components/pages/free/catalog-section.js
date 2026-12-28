@@ -12,7 +12,7 @@ import {
   ENTRY_VOLUME,
   STARTING_PRICE_USD
 } from 'helpers/pro-plans'
-import { layout, SECTION_VERTICAL_SPACING, theme } from 'theme'
+import { layout, SECTION_VERTICAL_SPACING, space, theme } from 'theme'
 
 import { ApiRow } from './api-row'
 import { GROUP_OPTIONS, groupsFor } from './catalog'
@@ -67,7 +67,7 @@ export const CatalogSection = () => {
         py: SECTION_VERTICAL_SPACING,
         borderTop: 1,
         borderTopColor: 'black05',
-        scrollMarginTop: 5
+        scrollMarginTop: space[5]
       })}
     >
       <Box css={theme({ maxWidth: HOME_CONTENT_WIDTH, mx: 'auto' })}>
