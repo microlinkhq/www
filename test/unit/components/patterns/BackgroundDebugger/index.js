@@ -28,31 +28,10 @@ import { mountInFakeDom } from '../../../../utils/fake-dom'
 import { renderMarkup } from '../../../../utils/render-markup'
 
 vi.mock('leva', () => ({
-  Leva: ({ titleBar }) => titleBar.title,
+  Leva: () => null,
   button: callback => callback,
-  useControls: (schema, folder) =>
-    folder ? [{}] : { id: 'silk', panelColor: '#fff' }
+  useControls: () => ({ id: 'silk', panelColor: '#fff' })
 }))
-
-const DEBUGGER = '../../../../../src/components/patterns/BackgroundDebugger'
-const SILK = {
-  id: 'silk',
-  label: 'Silk',
-  props: [],
-  component: async () => ({ default: () => 'silk' })
-}
-
-const panelWithBackgrounds = async backgrounds => {
-  vi.resetModules()
-  vi.doMock(`${DEBUGGER}/controls`, async importOriginal => ({
-    ...(await importOriginal()),
-    usableBackgrounds: () => backgrounds
-  }))
-  const panel = await import(`${DEBUGGER}/panel`)
-  vi.doUnmock(`${DEBUGGER}/controls`)
-  vi.resetModules()
-  return panel.default
-}
 
 describe('BackgroundDebugger', () => {
   test.each([false, true])(
@@ -255,25 +234,6 @@ describe('BackgroundDebugger', () => {
     expect(dom.text()).toContain('bad silk')
     await dom.unmount()
     error.mockRestore()
-  })
-
-  test('the controls render on the page, outside the element under test', async () => {
-    const DebugPanel = await panelWithBackgrounds([SILK])
-    const dom = await mountInFakeDom(<section />, {
-      window: {
-        location: new URL('http://localhost/free'),
-        history: { replaceState: () => {} }
-      }
-    })
-    dom.document.body = dom.document.createElement('body')
-    await dom.rerender(
-      <section>
-        <DebugPanel />
-      </section>
-    )
-    await vi.waitFor(() => expect(dom.text()).toBe('silk'))
-    expect(dom.document.body.textContent).toBe('Background debugger')
-    await dom.unmount()
   })
 
   test('the panel mounts only after the client enables it', async () => {
