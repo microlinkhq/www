@@ -1,12 +1,13 @@
 import React from 'react'
 import { theme } from 'theme'
+import { CURSOR_LOGO } from 'helpers/agent-clients'
 import { unavatarDomainUrl } from 'helpers/unavatar'
 
 import Box from 'components/elements/Box'
 
 const SKILL_AGENTS = [
   { name: 'Claude', domain: 'claude.ai' },
-  { name: 'Cursor', domain: 'cursor.com' },
+  { name: 'Cursor', domain: 'cursor.com', logo: CURSOR_LOGO },
   { name: 'ChatGPT', domain: 'chatgpt.com' }
 ]
 
@@ -18,14 +19,14 @@ const nameCss = theme({
   verticalAlign: 'middle'
 })
 
-const AgentIcon = ({ domain }) => (
+const AgentIcon = ({ domain, logo }) => (
   <Box
     as='img'
     alt=''
     width={16}
     height={16}
     decoding='async'
-    src={unavatarDomainUrl(domain)}
+    src={logo || unavatarDomainUrl(domain)}
     css={theme({
       display: 'block',
       width: '16px',
@@ -41,7 +42,7 @@ export const AgentNames = ({ agents = SKILL_AGENTS }) =>
     <React.Fragment key={agent.name}>
       {index > 0 && ', '}
       <Box as='span' css={nameCss}>
-        <AgentIcon domain={agent.domain} />
+        <AgentIcon domain={agent.domain} logo={agent.logo} />
         {agent.name}
       </Box>
     </React.Fragment>

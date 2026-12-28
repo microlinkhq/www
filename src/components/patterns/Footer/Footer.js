@@ -29,6 +29,7 @@ const FOOTER_COLUMNS = [
     title: 'Products',
     links: [
       { label: 'Microlink API', href: '/api' },
+      { label: 'Free APIs', href: '/free' },
       { label: 'Screenshot', href: '/screenshot' },
       { label: 'Link Preview', href: '/link-preview' },
       { label: 'Markdown', href: '/markdown' },

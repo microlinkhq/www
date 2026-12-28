@@ -9,6 +9,7 @@ import InputIcon from 'components/elements/Input/InputIcon'
 import Caption from 'components/patterns/Caption/Caption'
 import { trackEvent } from 'helpers/gtag'
 import { SegmentedControl } from 'components/elements/SegmentedControl/SegmentedControl'
+import { CURSOR_LOGO } from 'helpers/agent-clients'
 import { unavatarDomainUrl } from 'helpers/unavatar'
 import { Results } from 'components/pages/design-md/results'
 import exampleLight from 'components/pages/design-md/example/light.json'
@@ -27,17 +28,17 @@ const HIGHLIGHTS = [
 
 const AGENTS = {
   claudeCode: { name: 'Claude Code', domain: 'claude.ai' },
-  cursor: { name: 'Cursor', domain: 'cursor.com' },
+  cursor: { name: 'Cursor', domain: 'cursor.com', logo: CURSOR_LOGO },
   codex: { name: 'Codex', domain: 'chatgpt.com' }
 }
 
 const AGENT_LOGO_SIZE = '0.9em'
 
-const Agent = ({ name, domain }) => (
+const Agent = ({ name, domain, logo }) => (
   <Box as='span' css={theme({ whiteSpace: 'nowrap' })}>
     <Box
       as='img'
-      src={unavatarDomainUrl(domain)}
+      src={logo || unavatarDomainUrl(domain)}
       alt=''
       decoding='async'
       css={theme({

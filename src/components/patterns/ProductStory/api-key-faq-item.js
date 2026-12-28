@@ -8,7 +8,8 @@ export const API_KEY_FAQ_ITEM = {
   answer: (
     <>
       <div>
-        Yes, and it is free: sign up and you get {FREE_PLAN_REQUESTS_PER_DAY}
+        Yes, and it is <Link href='/free'>free</Link>: sign up and you get{' '}
+        {FREE_PLAN_REQUESTS_PER_DAY}
         &nbsp;requests per day with proxy, headers, ttl and Search included, no
         credit card.
       </div>

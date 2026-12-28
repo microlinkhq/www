@@ -2,7 +2,7 @@ import React, { useRef } from 'react'
 import styled from 'styled-components'
 
 import Flex from 'components/elements/Flex'
-import { clientById } from 'helpers/agent-clients'
+import { clientById, CURSOR_LOGO } from 'helpers/agent-clients'
 import { REDUCED_MOTION_MEDIA } from 'helpers/reduced-motion'
 import { visuallyHiddenCss } from 'helpers/visually-hidden'
 import { theme } from 'theme'
@@ -15,7 +15,7 @@ const STACK_OVERLAP = '-10px'
 export const CODING_AGENTS = [
   { label: 'Claude Code', domain: 'claude.ai' },
   { label: 'Codex', domain: 'chatgpt.com' },
-  { label: 'Cursor', domain: 'cursor.com' },
+  { label: 'Cursor', domain: 'cursor.com', logo: CURSOR_LOGO },
   clientById('hermes'),
   clientById('openclaw')
 ]

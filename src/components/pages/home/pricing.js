@@ -1,4 +1,5 @@
 import Container from 'components/elements/Container'
+import { Link } from 'components/elements/Link'
 import Subhead from 'components/elements/Subhead'
 import Caption from 'components/patterns/Caption/Caption'
 import Plans from 'components/patterns/Plans/Plans'
@@ -31,8 +32,9 @@ const Pricing = () => {
             maxWidth: [layout.small, layout.small, layout.normal, layout.normal]
           })}
         >
-          Start free, no card needed. When you need volume, pick the plan that
-          fits your traffic. Priced by requests, not seats.
+          <Link href='/free'>Start free</Link>, no card needed. When you need
+          volume, pick the plan that fits your traffic. Priced by requests, not
+          seats.
         </Caption>
       </Container>
       <Plans footer='compare' />

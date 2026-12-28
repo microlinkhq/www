@@ -178,8 +178,9 @@ export const FAQ_ITEMS = [
       <>
         <div>
           {' '}
-          {FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests per day on every product,
-          Search, proxy, headers and ttl included, no credit card.
+          {FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests per day on{' '}
+          <Link href='/free'>every product</Link>, Search, proxy, headers and
+          ttl included, no credit card.
         </div>
         <div>
           <Link href='/features/adblock'>Adblock</Link> and cookie-banner
