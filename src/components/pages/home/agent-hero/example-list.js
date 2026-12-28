@@ -1,35 +1,46 @@
 import { ProviderGlyph } from 'components/pages/home/hero/providers'
 import { VertGlyph } from 'components/pages/home/hero/primitives'
 import { colors, theme, transition } from 'theme'
-import React from 'react'
+import React, { useEffect, useRef } from 'react'
 import styled from 'styled-components'
 
 import { PRODUCT_EXAMPLES, PROVIDER_EXAMPLES, activeExample } from './examples'
 
 const GLYPH_SIZE = 15
 const PILL_HEIGHT = ['44px', '44px', '34px', '34px']
-const GROUP_ALIGN = ['center', 'center', 'flex-start', 'flex-start']
 
 const Examples = styled.nav`
-  ${theme({ display: 'grid', rowGap: 3, pt: 4 })};
+  ${theme({
+    display: 'grid',
+    rowGap: 3,
+    pt: 4,
+    minWidth: 0,
+    textAlign: 'left'
+  })};
 `
 
 const Group = styled.div`
-  ${theme({
-    display: 'flex',
-    flexWrap: 'wrap',
-    justifyContent: GROUP_ALIGN,
-    gap: 2
-  })};
+  ${theme({ display: 'grid', rowGap: 2, minWidth: 0 })};
 `
 
 const Label = styled.span`
+  ${theme({ fontSize: 0, fontWeight: 'bold', color: 'black50' })};
+`
+
+const Row = styled.div`
+  scrollbar-width: none;
+  overscroll-behavior-x: contain;
   ${theme({
-    width: '100%',
-    fontSize: 0,
-    fontWeight: 'bold',
-    color: 'black50'
+    display: 'flex',
+    flexWrap: ['nowrap', 'nowrap', 'wrap', 'wrap'],
+    gap: 2,
+    minWidth: 0,
+    overflowX: ['auto', 'auto', 'visible', 'visible']
   })};
+
+  &::-webkit-scrollbar {
+    display: none;
+  }
 `
 
 const Pill = styled.button`
@@ -52,6 +63,7 @@ const Pill = styled.button`
     bg: 'white',
     color: 'black80',
     fontSize: 0,
+    flexShrink: 0,
     whiteSpace: 'nowrap',
     cursor: 'pointer'
   })};
@@ -88,37 +100,64 @@ const Example = ({ active, onPick, glyph, children }) => (
   </Pill>
 )
 
+const centerInRow = pill => {
+  const row = pill.parentElement
+  row.scrollLeft = pill.offsetLeft - (row.clientWidth - pill.offsetWidth) / 2
+}
+
+const ExampleGroup = ({ id, label, examples, active, onPick, glyphOf }) => (
+  <Group role='group' aria-labelledby={id}>
+    <Label id={id}>{label}</Label>
+    <Row>
+      {examples.map(example => (
+        <Example
+          key={example.key}
+          active={active === example.key}
+          onPick={() => onPick(example)}
+          glyph={glyphOf(example)}
+        >
+          {example.label}
+        </Example>
+      ))}
+    </Row>
+  </Group>
+)
+
+const providerGlyph = ({ icon }) => (
+  <ProviderGlyph icon={icon} size={GLYPH_SIZE} />
+)
+
+const productGlyph = ({ vertical }) => (
+  <VertGlyph vertical={vertical} size={GLYPH_SIZE} />
+)
+
 export const ExampleList = ({ current, onPick }) => {
   const active = activeExample(current)
+  const listRef = useRef(null)
+
+  useEffect(() => {
+    const pill = listRef.current.querySelector('[aria-current="true"]')
+    if (pill) centerInRow(pill)
+  }, [active])
 
   return (
-    <Examples aria-label='Examples'>
-      <Group role='group' aria-labelledby='hero-examples-providers'>
-        <Label id='hero-examples-providers'>Try it on</Label>
-        {PROVIDER_EXAMPLES.map(provider => (
-          <Example
-            key={provider.key}
-            active={active === provider.key}
-            onPick={() => onPick(provider)}
-            glyph={<ProviderGlyph icon={provider.icon} size={GLYPH_SIZE} />}
-          >
-            {provider.label}
-          </Example>
-        ))}
-      </Group>
-      <Group role='group' aria-labelledby='hero-examples-products'>
-        <Label id='hero-examples-products'>Ask for</Label>
-        {PRODUCT_EXAMPLES.map(product => (
-          <Example
-            key={product.key}
-            active={active === product.key}
-            onPick={() => onPick(product)}
-            glyph={<VertGlyph vertical={product.vertical} size={GLYPH_SIZE} />}
-          >
-            {product.label}
-          </Example>
-        ))}
-      </Group>
+    <Examples ref={listRef} aria-label='Examples'>
+      <ExampleGroup
+        id='hero-examples-providers'
+        label='Try it on'
+        examples={PROVIDER_EXAMPLES}
+        active={active}
+        onPick={onPick}
+        glyphOf={providerGlyph}
+      />
+      <ExampleGroup
+        id='hero-examples-products'
+        label='Ask for'
+        examples={PRODUCT_EXAMPLES}
+        active={active}
+        onPick={onPick}
+        glyphOf={productGlyph}
+      />
     </Examples>
   )
 }
