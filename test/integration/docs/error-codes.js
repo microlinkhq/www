@@ -216,7 +216,7 @@ test('EPROMPT asks for a paid plan, since a free key does not unlock prompt', ()
   })
 })
 
-test('EIMAGESIZE documents the side limit of every format that has one', () => {
+test('EIMAGESIZE documents the side and pixel limits of a capture', () => {
   const imageSize = sectionOf(
     'src/content/docs/api/basics/error-codes.md',
     'EIMAGESIZE'
