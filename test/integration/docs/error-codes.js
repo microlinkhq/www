@@ -222,7 +222,7 @@ test('EIMAGESIZE documents the side and pixel limits of a capture', () => {
     'EIMAGESIZE'
   )
   expect(imageSize).toContain(
-    'The capture would be larger than its image format, or the image processing, can hold.'
+    'The capture would be larger than its image format can hold, or larger than image processing can hold.'
   )
   expect(imageSize).toContain('A WebP image holds at most 16,383 pixels a side')
   expect(imageSize).toContain('a JPEG at most 65,535')

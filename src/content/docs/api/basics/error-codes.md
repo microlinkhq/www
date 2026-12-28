@@ -292,7 +292,7 @@ Request the file directly, or pass a page that is HTML.
 
 **Message**
 
-The capture would be larger than its image format, or the image processing, can hold.
+The capture would be larger than its image format can hold, or larger than image processing can hold.
 
 **Solution**
 
