@@ -45,7 +45,7 @@ export const getFaqQuestions = () => {
             Narrow it with markdown.selector=main and turn off the table of
             contents with markdown.toc=false, since it repeats every heading.
             Try any URL in the free{' '}
-            <Link href='/tools/url-to-markdown'>URL to Markdown tool</Link>.
+            <Link href='/tools/url-to-markdown'>Website to Markdown tool</Link>.
           </div>
         </>
       )
@@ -147,7 +147,7 @@ export const getFaqQuestions = () => {
           <div>
             The HTML and Markdown comparison on this page estimates the tokens
             of both. Try any page in the{' '}
-            <Link href='/tools/url-to-markdown'>URL to Markdown tool</Link>.
+            <Link href='/tools/url-to-markdown'>Website to Markdown tool</Link>.
           </div>
         </>
       )

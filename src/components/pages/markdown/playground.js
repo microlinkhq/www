@@ -7,7 +7,7 @@ import { PlaygroundSection, ToolCard } from 'components/patterns/ToolPlayground'
 export const Playground = () => (
   <PlaygroundSection
     accent={colors.orange7}
-    caption='No setup and no key. Paste any URL into the free URL to Markdown tool, pick the options, then copy or download the Markdown.'
+    caption='No setup and no key. Paste any URL into the free Website to Markdown tool, pick the options, then copy or download the Markdown.'
   >
     <Flex
       css={theme({

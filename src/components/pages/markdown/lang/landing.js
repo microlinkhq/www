@@ -185,7 +185,7 @@ export const markdownLanding = ({
     tool: {
       caption: `Paste a URL and see the exact markdown output before you write a line of ${label}.`,
       cta: {
-        label: 'Open the URL to Markdown tool',
+        label: 'Open the Website to Markdown tool',
         href: '/tools/url-to-markdown'
       }
     },
