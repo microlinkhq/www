@@ -78,7 +78,7 @@ describe('toolbar grouped sections', () => {
     ])
     expect(labelsOf(groupOf('Tools', 'Convert').items)).toEqual([
       'Website to PDF',
-      'URL to Markdown',
+      'Website to Markdown',
       'HTML to Image',
       'Image Extractor',
       'Email & Phone Extractor',

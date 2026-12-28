@@ -280,7 +280,7 @@ export const TOOLS = [
       'Convert any webpage into clean, structured markdown. Extract content from blogs, docs, and SPAs. Edit, copy, or download the result instantly.',
     tools: [
       {
-        title: 'URL to Markdown',
+        title: 'Website to Markdown',
         description:
           'Turn any URL into clean, structured markdown. Supports ad blocking, HTML selectors, JavaScript rendering, and inline editing. Copy or download the result. No login required.',
         href: '/tools/url-to-markdown',

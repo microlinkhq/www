@@ -370,14 +370,14 @@ export const NAVIGATION_SECTIONS = [
             label: 'Website to PDF',
             href: '/tools/website-to-pdf',
             actively: variantMatcher('/tools/website-to-pdf'),
-            description: 'Save one URL or many as PDF',
+            description: 'Save one page or many as PDF',
             icon: FileText
           }),
           createNavigationItem({
-            label: 'URL to Markdown',
+            label: 'Website to Markdown',
             href: '/tools/url-to-markdown',
             actively: 'exact',
-            description: 'Convert any URL to markdown',
+            description: 'Turn any page into Markdown',
             icon: MarkdownIcon
           }),
           createNavigationItem({

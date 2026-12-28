@@ -59,7 +59,7 @@ export const VERTICALS = [
     docsHref: '/docs/guides/content-conversion/url-to-markdown',
     docsLabel: 'URL to Markdown guide',
     toolHref: '/tools/url-to-markdown',
-    toolLabel: 'Free URL to Markdown tool',
+    toolLabel: 'Free website to Markdown tool',
     icon: 'markdown',
     iconBg: 'violet7',
     hub: {
