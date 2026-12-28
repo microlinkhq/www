@@ -23,9 +23,25 @@ const runSnippet = async (snippet, response) => {
 
 const PAGE = `https://example.com/${'a'.repeat(80)}`
 const PATTERN = 'https://example.com/api/*'
+const SHORT_PAGE = 'https://a.co'
 const RULE = { selector: 'h1', attr: 'text' }
 
 const EDGE_EXAMPLES = [
+  {
+    id: 'a network request with no options, on a short url',
+    request: { url: SHORT_PAGE, network: PATTERN, meta: false },
+    response: { network: [] }
+  },
+  {
+    id: 'options on a short url',
+    request: {
+      url: SHORT_PAGE,
+      click: 'button',
+      data: { title: RULE },
+      meta: false
+    },
+    response: { title: 'A title' }
+  },
   {
     id: 'a network request with no options, on a long url',
     request: { url: PAGE, network: PATTERN, meta: false },
@@ -97,3 +113,16 @@ describe.each([...LIVE_EXAMPLES, ...EDGE_EXAMPLES])(
     })
   }
 )
+
+test('writes quotes and empty objects the way the editor keeps them', () => {
+  const { snippet } = toPanel({
+    request: {
+      url: SHORT_PAGE,
+      data: { title: { selector: 'a[title="x"]' } },
+      meta: false
+    },
+    response: { title: {} }
+  })
+  expect(snippet).toContain('selector: \'a[title="x"]\'')
+  expect(snippet).toContain('//   title: {}')
+})
