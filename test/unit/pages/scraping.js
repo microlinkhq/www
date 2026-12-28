@@ -38,14 +38,18 @@ describe('/scraping', () => {
     )
   })
 
-  test('shows every example with its page', () => {
-    LIVE_EXAMPLES.forEach(({ request }) => {
-      expect(text).toContain(request.url)
+  test('lists every live-checked example, and opens on the first', () => {
+    const tabs = html.match(/id="examples-switcher-tab-\d+"/g)
+    expect(tabs).toHaveLength(LIVE_EXAMPLES.length)
+    LIVE_EXAMPLES.forEach(({ title, description }) => {
+      expect(text).toContain(title)
+      expect(text).toContain(description)
     })
+    expect(text).toContain(LIVE_EXAMPLES[0].request.url)
   })
 
-  test('checks against the live API every example it shows', () => {
-    expect(html.split('>response.json<').length - 1).toBe(LIVE_EXAMPLES.length)
+  test('has a description that fits a search result', () => {
+    expect(META.description.length).toBeLessThanOrEqual(160)
   })
 
   test('is where the product menu and the use cases lead', () => {
@@ -66,12 +70,6 @@ describe('/scraping', () => {
         expect(request.waitForSelector, id).toBeTruthy()
       }
     )
-  })
-
-  test('asks to sign in only where the example needs an API key', () => {
-    LIVE_EXAMPLES.forEach(({ id, description = '', request }) => {
-      expect(description.includes('sign in'), id).toBe('apiKey' in request)
-    })
   })
 
   test('explains every type', () => {

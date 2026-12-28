@@ -344,6 +344,7 @@ const COMPARISON_DATA = [
   },
   {
     feature: 'Structured data\u00a0extraction',
+    href: '/scraping',
     microlink: true,
     firecrawl: true,
     note: `Both read a page with CSS\u2011selector rules at the base price. Firecrawl also takes an AI prompt or a JSON Schema, for +${LLM_FORMAT_SURCHARGE} credits per\u00a0page.`

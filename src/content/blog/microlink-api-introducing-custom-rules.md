@@ -373,4 +373,4 @@ The payload shrinks to the one field you asked for, with its `palette`, `backgro
 
 ## Start with one field
 
-Pick a value on a page, copy its selector from DevTools, and send it as `data.<field>.selector`, `data.<field>.attr`, and `data.<field>.type` with your next request to the [Microlink API](/docs/api/getting-started/overview).
+Pick a value on a page, copy its selector from DevTools, and send it as `data.<field>.selector`, `data.<field>.attr`, and `data.<field>.type` with your next request to the [web scraping API](/scraping).

@@ -20,7 +20,7 @@ A headless browser is [Chrome](https://www.google.com/chrome/) without the windo
 
 ## What is a headless browser
 
-A headless browser renders HTML and runs JavaScript like any browser, but it is driven from code or a **Command Line Interface (CLI)** instead of a visual display. That makes it useless for browsing and the standard tool for E2E testing, generating [PDFs and screenshots](/screenshot), and scraping modern SPAs.
+A headless browser renders HTML and runs JavaScript like any browser, but it is driven from code or a **Command Line Interface (CLI)** instead of a visual display. That makes it useless for browsing and the standard tool for E2E testing, generating [PDFs and screenshots](/screenshot), and [scraping modern SPAs](/scraping).
 
 Running one on a laptop takes a 10-line script. Running one in production brings memory leaks, missing fonts, and cold starts, and that gap is the reason Microlink exists.
 

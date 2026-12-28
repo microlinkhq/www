@@ -113,7 +113,7 @@ export const VERTICALS = [
     icon: 'code',
     iconBg: 'orange8',
     hub: {
-      title: 'Web scraping API use cases',
+      title: 'Web scraping use cases: recipes with code',
       description:
         'Web scraping recipes with code: any page to JSON, product prices, tables, JavaScript apps, pages behind a login and Puppeteer without hosting Chrome.',
       h1: 'Web scraping use cases',
