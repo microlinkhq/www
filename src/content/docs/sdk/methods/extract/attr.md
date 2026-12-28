@@ -172,6 +172,25 @@ Setting `selector: ':scope'` in a nested rule still works and gives the same res
 
 Nested rules can nest again, so a parent rule can describe a whole section of a page as one JSON document.
 
+A nested field also takes an array of [fallback rules](/docs/sdk/methods/extract#fallback-rules), as a top-level field does. The first rule that yields a value wins:
+
+```js
+const { article } = await microlink.extract('https://example.com', {
+  article: {
+    selector: 'body',
+    attr: {
+      title: [
+        { selector: 'h2', attr: 'text' },
+        { selector: 'h1', attr: 'text' }
+      ]
+    }
+  }
+})
+
+console.log(article)
+// => { title: 'Example Domain' }
+```
+
 A nested rule with `attr: 'markdown'` takes the same <Link href='/docs/guides/content-conversion/url-to-markdown' children='Markdown options' /> as a top-level one: `exclude`, `toc`, `images`, `links` and `chunk`.
 
 ## Fallback values
