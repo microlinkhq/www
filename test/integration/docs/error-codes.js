@@ -74,6 +74,10 @@ test('a code with no retry path does not offer one', () => {
     title: 'Capture too large',
     showRetry: false
   })
+  expect(getErrorMeta('EDOWNLOAD')).toEqual({
+    title: 'URL is a download',
+    showRetry: false
+  })
   expect(getErrorMeta('EPDFTOOLARGE').showRetry).toBe(false)
   expect(getErrorMeta('EUNREACHABLE').showRetry).toBe(false)
   expect(getErrorMeta('ETIMEOUT').showRetry).toBe(true)

@@ -115,7 +115,7 @@ describe('OpenAPI document', () => {
 
   test('gives 4xx and 5xx a typed error schema', () => {
     const responses = spec.paths['/'].get.responses
-    for (const status of ['400', '401', '403', '408', '429', '500']) {
+    for (const status of ['400', '401', '403', '408', '422', '429', '500']) {
       expect(responses[status].content['application/json'].schema.$ref).toBe(
         '#/components/schemas/Error'
       )
