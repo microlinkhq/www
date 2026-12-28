@@ -61,15 +61,17 @@ Here are examples of different URL types you can process:
 
 ## Email addresses
 
-An email address is read as the website of its domain, so you can pass the address someone typed into a signup form as it is:
+An email address is read as the website of its domain, so you can pass the address someone typed into a signup form, with or without `mailto:`:
 
 ```bash
 # Both are answered as https://acme.com
-https://api.microlink.io?url=ana@acme.com&screenshot=true
-https://api.microlink.io?url=mailto:ana@acme.com&screenshot=true
+curl -G https://api.microlink.io --data-urlencode 'url=ana@acme.com' -d screenshot=true
+curl -G https://api.microlink.io --data-urlencode 'url=mailto:ana@acme.com' -d screenshot=true
 ```
 
-The response, with every other parameter, is the one `url=https://acme.com` gets. The part before the `@` is never used, so every address of a domain shares the same response and the same [cache](/docs/api/basics/cache) entry.
+[Encode the address](#url-encoding) like any other value: a `+` left as it is in a query string is read as a space, so `ana+news@acme.com` would be answered with **EINVALURL**.
+
+The response, with every other parameter, is the one `url=https://acme.com` gets. The part before the `@` is never used, so every address of a domain shares one response and one [unified cache](/docs/api/basics/cache) entry.
 
 It is a plain rewrite with no list of email providers: `ana@gmail.com` is read as `https://gmail.com`. When the domain has no website, you get the same error its URL gives.
 
