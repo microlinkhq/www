@@ -1,4 +1,3 @@
-import { useEffect, useLayoutEffect } from 'react'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
 const load = async () => {
@@ -15,12 +14,12 @@ afterEach(() => vi.unstubAllGlobals())
 describe('useIsomorphicLayoutEffect', () => {
   test('is a passive effect on the server', async () => {
     const { react, effect } = await load()
-    expect(effect).toBe(react.useEffect ?? useEffect)
+    expect(effect).toBe(react.useEffect)
   })
 
   test('is a layout effect in the browser', async () => {
     vi.stubGlobal('window', {})
     const { react, effect } = await load()
-    expect(effect).toBe(react.useLayoutEffect ?? useLayoutEffect)
+    expect(effect).toBe(react.useLayoutEffect)
   })
 })

@@ -39,7 +39,7 @@ const mount = async search => {
 
 const goTo = async (dom, search) => {
   page.search = search
-  await dom.rerender(<Probe key={undefined} />)
+  await dom.rerender(<Probe />)
 }
 
 const paint = () => frames.splice(0).forEach(frame => frame?.())
