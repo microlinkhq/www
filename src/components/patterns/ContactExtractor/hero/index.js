@@ -14,6 +14,7 @@ import { ToolHighlights } from 'components/patterns/Tools/ToolHighlights'
 import { CARD_MARGIN_ON_TABLET } from 'components/patterns/Tools/side-margin'
 import { ToolLoadingState } from 'components/patterns/Tools/ToolLoadingState'
 import { ToolSurface } from 'components/patterns/Tools/ToolSurface'
+import { ToolVariants } from 'components/patterns/Tools/ToolVariants'
 import { UrlForm } from 'components/patterns/Tools/UrlForm'
 import { useReferrerPolicy } from 'components/hook/use-referrer-policy'
 import { visuallyHiddenCss } from 'helpers/visually-hidden'
@@ -68,6 +69,8 @@ export const Hero = ({ tool, onPageResult }) => {
       <Caption forwardedAs='p' css={theme({ pt: [3, 3, 4, 4], px: [4, 0] })}>
         {tool.lead}
       </Caption>
+
+      <ToolVariants />
 
       <ToolHighlights items={tool.highlights} />
 

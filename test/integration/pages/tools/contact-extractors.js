@@ -12,7 +12,7 @@ describe.each(['/tools/email-extractor', '/tools/phone-number-extractor'])(
   toolPath => {
     test.each([
       'src/components/patterns/Tools/toolCatalog.js',
-      'src/components/patterns/Toolbar/ToolbarLinks.js',
+      'src/helpers/tool-variants.js',
       'src/components/patterns/Footer/Footer.js'
     ])('is linked from %s', file => {
       expect(read(file)).toContain(`'${toolPath}'`)

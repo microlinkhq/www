@@ -6,6 +6,10 @@ import {
   getToolbarSectionFromPathname,
   withGroupItems
 } from '../../../../../src/components/patterns/Toolbar/ToolbarLinks'
+import {
+  TOOL_VARIANTS,
+  variantsOf
+} from '../../../../../src/helpers/tool-variants'
 import { AGENT_CLIENTS } from '../../../../../src/helpers/agent-clients'
 
 const sectionOf = name =>
@@ -47,10 +51,45 @@ describe('toolbar grouped sections', () => {
     expect(labelsOf(stacked)).toEqual(['Build'])
   })
 
+  test.each(TOOL_VARIANTS.map(variants => [variants[0].href, variants]))(
+    'the menu lists exactly one version of %s',
+    (_, variants) => {
+      const hrefs = sectionOf('Tools').items.map(({ href }) => href)
+      const listed = variants.filter(({ href }) => hrefs.includes(href))
+      expect(listed).toHaveLength(1)
+    }
+  )
+
+  test('a menu entry stays active on every version of its tool', () => {
+    sectionOf('Tools').items.forEach(({ href, actively }) =>
+      variantsOf(href).forEach(variant =>
+        expect(
+          actively({ location: { pathname: variant.href } }),
+          variant.href
+        ).toBe(true)
+      )
+    )
+  })
+
+  test('Capture and Convert name each tool once', () => {
+    expect(labelsOf(groupOf('Tools', 'Capture').items)).toEqual([
+      'Website Screenshot',
+      'Tweet Screenshot'
+    ])
+    expect(labelsOf(groupOf('Tools', 'Convert').items)).toEqual([
+      'Website to PDF',
+      'URL to Markdown',
+      'HTML to Image',
+      'Image Extractor',
+      'Email & Phone Extractor',
+      'Embed URL',
+      'Video Downloader'
+    ])
+  })
+
   test('Inspect holds the tools that look into a URL', () => {
     expect(labelsOf(groupOf('Tools', 'Inspect').items)).toEqual([
       'Sharing Debugger',
-      'LinkedIn Post Inspector',
       'Difftool',
       'Geolocation',
       'Sitemap URLs',
@@ -169,6 +208,8 @@ describe('toolbar grouped sections', () => {
   test.each([
     ['/tools/website-screenshot/bulk', 'Tools'],
     ['/tools/website-screenshot/mobile', 'Tools'],
+    ['/tools/linkedin-post-inspector', 'Tools'],
+    ['/tools/phone-number-extractor', 'Tools'],
     ['/editor', 'Tools'],
     ['/integrations', 'Tools'],
     ['/extensions', 'Tools'],

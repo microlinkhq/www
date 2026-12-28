@@ -1,5 +1,6 @@
 import React, { isValidElement, useEffect, useRef } from 'react'
-import styled from 'styled-components'
+import { Link as GatsbyLink } from 'gatsby'
+import styled, { css } from 'styled-components'
 import { colors, shadows, theme, touchTargets, transition } from 'theme'
 
 import Box from 'components/elements/Box'
@@ -7,6 +8,7 @@ import Flex from 'components/elements/Flex'
 import { focusRing } from 'components/elements/field-chrome'
 import { FadeBackgroundHorizontalProvider } from 'components/elements/FadeBackground/FadeBackground'
 
+import { withAnalytics } from 'helpers/hoc/with-analytics'
 import { prefersReducedMotion } from 'helpers/reduced-motion'
 
 const MOBILE_MAX_WIDTH = '767px'
@@ -15,11 +17,7 @@ export const SegmentedTrack = styled(Flex)`
   ${theme({ bg: 'black05', borderRadius: 2, p: '3px' })}
 `
 
-export const SegmentedOption = styled(Box)
-  .withConfig({
-    shouldForwardProp: prop => !['$active'].includes(prop)
-  })
-  .attrs({ as: 'button', type: 'button' })`
+const segmentStyle = css`
   ${theme({
     px: 3,
     py: '7px',
@@ -78,6 +76,14 @@ export const SegmentedOption = styled(Box)
     align-items: center;
     justify-content: center;
   }
+`
+
+export const SegmentedOption = styled(Box)
+  .withConfig({
+    shouldForwardProp: prop => !['$active'].includes(prop)
+  })
+  .attrs({ as: 'button', type: 'button' })`
+  ${segmentStyle}
 `
 
 const noId = () => undefined
@@ -149,6 +155,11 @@ const ContentSizedOption = styled(SegmentedOption)`
   ${theme({ flex: 'none', whiteSpace: 'nowrap' })}
 `
 
+const LinkOption = withAnalytics(styled(GatsbyLink)`
+  ${segmentStyle}
+  ${theme({ flex: 'none', whiteSpace: 'nowrap', textDecoration: 'none' })}
+`)
+
 const WrappingTrack = styled(SegmentedTrack)`
   ${theme({ flexWrap: 'wrap', justifyContent: 'center' })}
 `
@@ -176,7 +187,7 @@ export const revealAxisOf = strip =>
 export const revealSelectedSegment = (strip, axis = revealAxisOf(strip)) => {
   const { scrollSize, clientSize, offset, size, edge } = SCROLL_AXES[axis]
   const selected = strip?.querySelector(
-    '[aria-selected="true"], [aria-checked="true"]'
+    '[aria-selected="true"], [aria-checked="true"], [aria-current="page"]'
   )
   if (!selected || strip[scrollSize] <= strip[clientSize]) return
 
@@ -497,3 +508,23 @@ export const SegmentedTabs = ({
     </Strip>
   )
 }
+
+export const SegmentedLinks = ({ options, value, label, eventLocation }) => (
+  <ScrollingStrip as='nav' value={value} aria-label={label}>
+    {options.map(option => {
+      const isActive = option.href === value
+      return (
+        <LinkOption
+          key={option.href}
+          to={option.href}
+          aria-current={isActive ? 'page' : undefined}
+          $active={isActive}
+          data-event-location={eventLocation}
+          data-event-name={option.href}
+        >
+          {option.label}
+        </LinkOption>
+      )
+    })}
+  </ScrollingStrip>
+)
