@@ -6,7 +6,7 @@ import { Hero } from '../../../../../../src/components/pages/sharing-debugger/he
 
 const LOGO = 'https://stripe.com/logo.png'
 
-const FETCHED = vi.hoisted(() => ({
+const FETCHED = {
   status: 'fetched',
   data: {
     url: 'https://stripe.com/',
@@ -14,13 +14,12 @@ const FETCHED = vi.hoisted(() => ({
     logo: { url: 'https://stripe.com/logo.png' }
   },
   error: null
-}))
+}
 
-const fetchState = vi.hoisted(() => ({ current: null }))
+let fetchState = FETCHED
 
 vi.mock('components/patterns/FetchProvider', () => ({
-  default: ({ children }) =>
-    children({ doFetch () {}, ...(fetchState.current ?? FETCHED) })
+  default: ({ children }) => children({ doFetch () {}, ...fetchState })
 }))
 
 vi.mock('components/hook/use-forced-error', () => ({
@@ -63,7 +62,7 @@ const GENERIC =
 
 describe('sharing debugger Hero failure', () => {
   test('shows why the request failed, not the generic sentence', () => {
-    fetchState.current = {
+    fetchState = {
       status: 'error',
       data: null,
       error: {
@@ -74,7 +73,7 @@ describe('sharing debugger Hero failure', () => {
       }
     }
     const markup = renderMarkup(<Hero />)
-    fetchState.current = null
+    fetchState = FETCHED
     expect(markup).toContain('The URL did not respond.')
     expect(markup).not.toContain(GENERIC)
   })
