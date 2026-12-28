@@ -125,13 +125,13 @@ const markExpired = (storage, key) => {
     storage.setItem(key, EXPIRED)
     return true
   } catch {
-    return removeKey(storage, key)
+    return false
   }
 }
 
-const hasExpired = (storage, { key }) => {
+const canBeFilled = (storage, { key }) => {
   try {
-    return storage.getItem(key) === EXPIRED
+    return storage.getItem(key) === null
   } catch {
     return false
   }
@@ -251,8 +251,8 @@ const recordAdClick = ({ location, now, storage, replacesAdClick }) => {
   const click = parseAdClick(location, now)
   if (!click) return
   const stored = readEntry(storage, AD_CLICK, now)
-  if (stored && (!replacesAdClick || isSameClick(stored, click))) return
-  if (!replacesAdClick && hasExpired(storage, AD_CLICK)) return
+  if (stored && isSameClick(stored, click)) return
+  if (!replacesAdClick && !canBeFilled(storage, AD_CLICK)) return
   writeEntry(storage, AD_CLICK, click)
 }
 

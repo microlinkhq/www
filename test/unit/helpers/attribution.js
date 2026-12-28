@@ -490,6 +490,25 @@ describe('attribution', () => {
       )
     })
 
+    it('stays expired when its marker cannot be written', () => {
+      const storage = createStorage()
+      const now = NOW + ATTRIBUTION_MAX_AGE_MS + 1
+      land(storage, '/markdown', '?gclid=a')
+      const { setItem } = storage
+      storage.setItem = () => {
+        storage.setItem = setItem
+        throw new Error('QuotaExceededError')
+      }
+      recordAttribution({
+        location: location('/markdown', '?gclid=a'),
+        now,
+        storage,
+        replacesAdClick: false
+      })
+      expect(getAdClick({ now, storage })).toBeUndefined()
+      expect(storage.data[AD_CLICK_STORAGE_KEY]).toBe('expired')
+    })
+
     it('is stored again when an ad is clicked after the last one expired', () => {
       const storage = createStorage()
       const now = NOW + ATTRIBUTION_MAX_AGE_MS + 1

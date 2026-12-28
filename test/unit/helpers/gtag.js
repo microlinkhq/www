@@ -5,14 +5,19 @@ const KEY = 'microlink-cookie-consent'
 describe('stored consent', () => {
   let saved
   let refusesWrites
+  let refusesReads
   let gtag
 
   beforeEach(async () => {
     saved = {}
     refusesWrites = false
+    refusesReads = false
     vi.stubGlobal('window', {
       localStorage: {
-        getItem: key => saved[key] ?? null,
+        getItem: key => {
+          if (refusesReads) throw new Error('SecurityError')
+          return saved[key] ?? null
+        },
         setItem: (key, value) => {
           if (refusesWrites) throw new Error('QuotaExceededError')
           saved[key] = value
@@ -31,25 +36,59 @@ describe('stored consent', () => {
     expect(gtag.getStoredConsent()).toBe('granted')
   })
 
-  it.each([
-    [undefined, 'denied'],
-    ['granted', 'denied'],
-    ['denied', 'granted']
-  ])('with %s saved, keeps a failed %s for the page', (before, choice) => {
-    if (before) saved[KEY] = before
+  it.each([undefined, 'granted', 'denied'])(
+    'with %s saved, a denial that cannot be saved holds on the page',
+    before => {
+      if (before) saved[KEY] = before
+      refusesWrites = true
+      gtag.updateConsent('denied')
+      expect(gtag.getStoredConsent()).toBe('denied')
+      expect(gtag.getStoredConsent()).toBe('denied')
+    }
+  )
+
+  it('an unsaved denial survives reads that fail', () => {
+    saved[KEY] = 'granted'
     refusesWrites = true
-    gtag.updateConsent(choice)
-    expect(gtag.getStoredConsent()).toBe(choice)
-    expect(gtag.getStoredConsent()).toBe(choice)
+    gtag.updateConsent('denied')
+    refusesReads = true
+    expect(gtag.getStoredConsent()).toBe('denied')
+    refusesReads = false
+    expect(gtag.getStoredConsent()).toBe('denied')
   })
 
-  it.each([
-    ['granted', 'denied'],
-    ['denied', 'granted']
-  ])('a failed %s gives way to a later %s from another tab', (own, other) => {
+  it('an unsaved denial holds when the choice before it was unreadable', () => {
+    saved[KEY] = 'granted'
     refusesWrites = true
-    gtag.updateConsent(own)
-    saved[KEY] = other
-    expect(gtag.getStoredConsent()).toBe(other)
+    refusesReads = true
+    gtag.updateConsent('denied')
+    refusesReads = false
+    expect(gtag.getStoredConsent()).toBe('denied')
   })
+
+  it('an unsaved denial gives way to a later grant from another tab', () => {
+    refusesWrites = true
+    gtag.updateConsent('denied')
+    saved[KEY] = 'granted'
+    expect(gtag.getStoredConsent()).toBe('granted')
+  })
+
+  it('an unsaved denial is undone by accepting on the same page', () => {
+    refusesWrites = true
+    gtag.updateConsent('denied')
+    gtag.updateConsent('granted')
+    expect(gtag.getStoredConsent()).toBeUndefined()
+  })
+
+  it.each([undefined, 'denied'])(
+    'with %s saved, a grant that cannot be saved never hides a denial',
+    before => {
+      if (before) saved[KEY] = before
+      refusesWrites = true
+      gtag.updateConsent('granted')
+      expect(gtag.getStoredConsent()).toBe(before)
+      saved[KEY] = 'denied'
+      expect(gtag.getStoredConsent()).toBe('denied')
+    }
+  )
 })

@@ -26,30 +26,36 @@ export function trackEvent (name, props = {}) {
 
 const readSavedConsent = () => {
   try {
-    const value = window.localStorage.getItem(CONSENT_STORAGE_KEY)
-    return value === 'granted' || value === 'denied' ? value : undefined
+    return window.localStorage.getItem(CONSENT_STORAGE_KEY)
   } catch {
     return undefined
   }
 }
 
-let unsavedConsent
+let unsavedDenial
+
+const isReplaced = (denial, saved) =>
+  saved === 'granted' &&
+  denial.saved !== undefined &&
+  denial.saved !== 'granted'
 
 export function getStoredConsent () {
   if (typeof window === 'undefined') return undefined
   const saved = readSavedConsent()
-  if (unsavedConsent && unsavedConsent.saved !== saved) {
-    unsavedConsent = undefined
+  if (unsavedDenial && isReplaced(unsavedDenial, saved)) {
+    unsavedDenial = undefined
   }
-  return unsavedConsent ? unsavedConsent.value : saved
+  if (unsavedDenial) return 'denied'
+  return saved === 'granted' || saved === 'denied' ? saved : undefined
 }
 
 export function updateConsent (value) {
   try {
     window.localStorage.setItem(CONSENT_STORAGE_KEY, value)
-    unsavedConsent = undefined
+    unsavedDenial = undefined
   } catch {
-    unsavedConsent = { value, saved: readSavedConsent() }
+    unsavedDenial =
+      value === 'denied' ? { saved: readSavedConsent() } : undefined
   }
 
   if (typeof window.gtag === 'function') {
