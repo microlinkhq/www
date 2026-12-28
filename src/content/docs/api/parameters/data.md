@@ -58,7 +58,7 @@ The extracted data will be part of the `data` payload in the response:
 
 Each rule name becomes a key under `data`, so it can't be `prototype` or a name every JavaScript object inherits, such as `constructor`, `toString` or `valueOf`. This applies to nested rules too. Rename the rule, for example `ctor` instead of `constructor`.
 
-A rule named after an inherited property, other than `__proto__`, fails the request. This is the same in a JSON `data` query parameter and in dot notation, such as `data.constructor.selector=p`, which is what the [SDK](/docs/sdk/getting-started/overview) sends. For `constructor`, the response is [EINVALQUERY](/docs/api/basics/error-codes#einvalquery):
+A rule with one of these names, or `__proto__`, fails the request. This is the same in a JSON `data` query parameter and in dot notation, such as `data.constructor.selector=p`, which is what the [SDK](/docs/sdk/getting-started/overview) sends. For `constructor`, the response is [EINVALQUERY](/docs/api/basics/error-codes#einvalquery):
 
 ```json
 {
@@ -71,8 +71,6 @@ A rule named after an inherited property, other than `__proto__`, fails the requ
   }
 }
 ```
-
-Don't use `prototype` or `__proto__` either. The API can drop a rule with one of these names and still answer with a success.
 
 ## Rule properties
 
