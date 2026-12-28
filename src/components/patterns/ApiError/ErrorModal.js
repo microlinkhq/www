@@ -50,7 +50,7 @@ const ErrorModalHeader = styled('div')`
     justifyContent: 'space-between',
     position: 'sticky',
     top: 0,
-    bg: 'black95'
+    bg: 'black'
   })};
   padding: ${space[3]} ${space[3]} ${space[2]};
   border-bottom: ${borders[1]} ${colors.white05};
