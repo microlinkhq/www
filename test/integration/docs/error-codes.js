@@ -243,10 +243,7 @@ test('EIMAGESIZE documents the side limit of every format that has one', () => {
     '268,402,689 pixels in total, whatever the `type`'
   )
   expect(imageSize).toContain(
-    'the overlay canvas when Microlink draws a color, a gradient, or a browser frame'
-  )
-  expect(imageSize).toContain(
-    'the capture when `overlay.background` is an image and there is no `overlay.browser`'
+    'the overlay canvas unless `overlay.background` is an image and there is no `overlay.browser`, in which case it applies to the capture'
   )
   expect(imageSize).toContain(
     'the capture Microlink checks for a blank page under the default `waitUntil` `auto`'
