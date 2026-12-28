@@ -11,10 +11,12 @@ import { colors, space, theme, transition } from 'theme'
 import { ApiPanel } from './api-panel'
 import { FreePrice } from './price'
 
+const TILE_SIZE = '40px'
+
 const Trigger = styled.button`
   ${theme({
     display: 'flex',
-    alignItems: 'center',
+    alignItems: 'flex-start',
     gap: [2, 3, 3, 3],
     width: '100%',
     minWidth: 0,
@@ -48,8 +50,9 @@ const Trigger = styled.button`
 
 const Tile = styled(Flex)`
   ${theme({
-    width: '40px',
-    height: '40px',
+    width: TILE_SIZE,
+    height: TILE_SIZE,
+    mt: 1,
     flexShrink: 0,
     alignItems: 'center',
     justifyContent: 'center',
@@ -124,6 +127,7 @@ export const ApiRow = ({ api, isOpen, onToggle }) => {
             icon={isOpen ? Minus : Plus}
             size={1}
             color='black60'
+            css={theme({ height: TILE_SIZE, mt: 1 })}
           />
         </Trigger>
       </Text>
