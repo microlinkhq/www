@@ -22,14 +22,12 @@ export const TOOL_VARIANTS = [
 
 const withoutTrailingSlash = pathname => pathname.replace(/\/+$/, '')
 
-const EMPTY = []
-
 export const variantsOf = pathname => {
   const path = withoutTrailingSlash(pathname)
   return (
     TOOL_VARIANTS.find(variants =>
       variants.some(({ href }) => href === path)
-    ) ?? EMPTY
+    ) ?? []
   )
 }
 
