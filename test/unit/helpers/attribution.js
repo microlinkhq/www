@@ -473,6 +473,30 @@ describe('attribution', () => {
         repeat(storage, '?gclid=a')
         expect(storedAdClick(storage).gclid).toBe('a')
       })
+
+      it.each(['?gclid=a', '?utm_medium=cpc'])(
+        'does not bring back the expired click of %s',
+        search => {
+          const storage = createStorage()
+          const expiredAt = NOW + ATTRIBUTION_MAX_AGE_MS + 1
+          land(storage, '/markdown', search)
+          expect(getAdClick({ now: expiredAt, storage })).toBeUndefined()
+          vi.stubGlobal('performance', { getEntriesByType: () => [{ type }] })
+          land(storage, '/markdown', search, expiredAt)
+          land(storage, '/markdown', search, expiredAt + 1000)
+          expect(getAdClick({ now: expiredAt + 1000, storage })).toBeUndefined()
+          expect(storage.data[AD_CLICK_STORAGE_KEY]).toBe('expired')
+        }
+      )
+    })
+
+    it('is stored again when an ad is clicked after the last one expired', () => {
+      const storage = createStorage()
+      const now = NOW + ATTRIBUTION_MAX_AGE_MS + 1
+      land(storage, '/markdown', '?gclid=a')
+      expect(getAdClick({ now, storage })).toBeUndefined()
+      land(storage, '/pdf', '?gclid=b', now)
+      expect(storedAdClick(storage).gclid).toBe('b')
     })
 
     it('is new when the same paid landing without a click id is visited again', () => {

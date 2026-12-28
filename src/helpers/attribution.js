@@ -78,7 +78,12 @@ const isFresh = (timestamp, now) => {
 }
 
 const FIRST_TOUCH = { key: ATTRIBUTION_STORAGE_KEY, startedAt: 'first_seen_at' }
-const AD_CLICK = { key: AD_CLICK_STORAGE_KEY, startedAt: 'ad_at' }
+const AD_CLICK = {
+  key: AD_CLICK_STORAGE_KEY,
+  startedAt: 'ad_at',
+  remembersExpiry: true
+}
+const EXPIRED = 'expired'
 const STORAGE_KEYS = [FIRST_TOUCH.key, AD_CLICK.key]
 
 const changeListeners = new Set()
@@ -115,17 +120,35 @@ const removeKey = (storage, key) => {
 const removeKeys = (storage, keys) =>
   keys.forEach(key => removeKey(storage, key))
 
-const readEntry = (storage, { key, startedAt }, now) => {
+const markExpired = (storage, key) => {
+  try {
+    storage.setItem(key, EXPIRED)
+    return true
+  } catch {
+    return removeKey(storage, key)
+  }
+}
+
+const hasExpired = (storage, { key }) => {
+  try {
+    return storage.getItem(key) === EXPIRED
+  } catch {
+    return false
+  }
+}
+
+const readEntry = (storage, { key, startedAt, remembersExpiry }, now) => {
   try {
     const raw = storage.getItem(key)
-    if (!raw) return undefined
+    if (!raw || raw === EXPIRED) return undefined
     const entry = JSON.parse(raw)
     if (
       !entry ||
       typeof entry !== 'object' ||
       !isFresh(entry[startedAt], now)
     ) {
-      if (removeKey(storage, key)) notifyChange()
+      const discard = remembersExpiry ? markExpired : removeKey
+      if (discard(storage, key)) notifyChange()
       return undefined
     }
     return entry
@@ -229,6 +252,7 @@ const recordAdClick = ({ location, now, storage, replacesAdClick }) => {
   if (!click) return
   const stored = readEntry(storage, AD_CLICK, now)
   if (stored && (!replacesAdClick || isSameClick(stored, click))) return
+  if (!replacesAdClick && hasExpired(storage, AD_CLICK)) return
   writeEntry(storage, AD_CLICK, click)
 }
 

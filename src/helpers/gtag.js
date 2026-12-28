@@ -24,11 +24,7 @@ export function trackEvent (name, props = {}) {
   }
 }
 
-let unsavedConsent
-
-export function getStoredConsent () {
-  if (typeof window === 'undefined') return undefined
-  if (unsavedConsent) return unsavedConsent
+const readSavedConsent = () => {
   try {
     const value = window.localStorage.getItem(CONSENT_STORAGE_KEY)
     return value === 'granted' || value === 'denied' ? value : undefined
@@ -37,12 +33,23 @@ export function getStoredConsent () {
   }
 }
 
+let unsavedConsent
+
+export function getStoredConsent () {
+  if (typeof window === 'undefined') return undefined
+  const saved = readSavedConsent()
+  if (unsavedConsent && unsavedConsent.saved !== saved) {
+    unsavedConsent = undefined
+  }
+  return unsavedConsent ? unsavedConsent.value : saved
+}
+
 export function updateConsent (value) {
   try {
     window.localStorage.setItem(CONSENT_STORAGE_KEY, value)
     unsavedConsent = undefined
   } catch {
-    unsavedConsent = value
+    unsavedConsent = { value, saved: readSavedConsent() }
   }
 
   if (typeof window.gtag === 'function') {
