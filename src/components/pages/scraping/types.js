@@ -2,7 +2,6 @@ import React from 'react'
 import styled from 'styled-components'
 import { theme } from 'theme'
 
-import Box from 'components/elements/Box'
 import { Link } from 'components/elements/Link'
 import {
   FeatureTable,
@@ -10,9 +9,7 @@ import {
   SectionHeader,
   TableScroll
 } from 'components/patterns/ProductStory'
-import { RequestExamples } from 'components/patterns/RequestExample'
 
-import { TYPE_EXAMPLES } from './examples'
 import { TYPES } from './shared'
 
 const LinkedTable = styled(FeatureTable)`
@@ -48,8 +45,5 @@ export const Types = () => (
   <Section id='types'>
     <SectionHeader title={TYPES.title} caption={TYPES.caption} />
     <TypesTable />
-    <Box css={theme({ pt: [4, 4, 5, 5] })}>
-      <RequestExamples examples={TYPE_EXAMPLES} />
-    </Box>
   </Section>
 )

@@ -364,6 +364,7 @@ const COMPARISON_DATA = [
   },
   {
     feature: 'Structured data\u00a0extraction',
+    href: '/scraping',
     microlink: true,
     contextdev: true,
     note: `Context.dev JSON extraction bills ${JSON_EXTRACTION_CREDITS} credits per page; Microlink MQL selector rules run at the flat request\u00a0price.`

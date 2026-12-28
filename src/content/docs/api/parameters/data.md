@@ -19,7 +19,7 @@ import UnknownType from 'content/fragments/unknown-type.md'
 
 Type: <Type children='<object>'/>
 
-It enables specific data extraction over the target [url](/docs/api/parameters/url), turning Microlink API into a powerful web scraping tool.
+It enables specific data extraction over the target [url](/docs/api/parameters/url), turning Microlink API into a [web scraping API](/scraping).
 
 <MultiCodeEditorInteractive 
   mqlCode={{

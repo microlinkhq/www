@@ -9,7 +9,7 @@ import { Link } from 'components/elements/Link'
 import ProBadge from 'components/patterns/ProBadge/ProBadge'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
-Custom data extraction with Microlink API starts with two things: the target `url` and a `data` object.
+Custom data extraction with the [web scraping API](/scraping) starts with two things: the target `url` and a `data` object.
 
 Each key inside `data` becomes a field in the response, and each rule tells Microlink how to obtain that field from the page. A key [can't be `prototype` or a name every object inherits](/docs/api/parameters/data#response-structure), such as `constructor`. For a worked example, see how to [turn a website into JSON](/use-cases/scraping/website-to-json).
 

@@ -10,12 +10,11 @@ import {
   productStructured,
   toFaqQuestions
 } from 'components/patterns/ProductStory'
-import { BrowserPages } from 'components/pages/scraping/browser-pages'
 import { Hero } from 'components/pages/scraping/hero'
 import { HowItWorks } from 'components/pages/scraping/how-it-works'
 import { Limits } from 'components/pages/scraping/limits'
 import { Outputs } from 'components/pages/scraping/outputs'
-import { Rules } from 'components/pages/scraping/rules'
+import { PageExamples } from 'components/pages/scraping/page-examples'
 import {
   ACCENT,
   CTA,
@@ -50,9 +49,8 @@ const ScrapingPage = () => (
   <Layout>
     <Hero />
     <HowItWorks />
-    <Rules />
+    <PageExamples />
     <Types />
-    <BrowserPages />
     <Outputs />
     <ProductPricing title='One page, one request' caption={PRICING_CAPTION} />
     <Limits />

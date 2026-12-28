@@ -261,7 +261,7 @@ const NAMES_WITHOUT_VARIABLE = new Set(
 const canNameVariable = name =>
   IDENTIFIER.test(name) && !NAMES_WITHOUT_VARIABLE.has(name)
 
-const toFieldsBinding = names =>
+export const toFieldsBinding = names =>
   names.every(canNameVariable) ? `{ ${names.join(', ')} }` : 'data'
 
 const getExtractFields = ({ data, embed, filter, meta }) => {

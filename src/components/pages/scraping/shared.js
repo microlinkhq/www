@@ -7,7 +7,8 @@ export const ACCENT = colors.violet7
 
 export const META = {
   title: 'Web Scraping API: Turn Any Page into JSON',
-  description: `The web scraping API for apps and AI agents. Write CSS selector rules, get typed JSON from any page, JavaScript and bot protection included. ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0free requests a day.`,
+  description:
+    'The web scraping API for apps and AI agents. Write CSS selector rules, get typed JSON from any page, browser and proxy included. One call is one request.',
   structuredName: 'Microlink Web Scraping API',
   structuredDescription:
     'An API that opens a web page and returns the fields you ask for as typed JSON, with CSS selector rules, checked values, background responses, browser actions and automatic proxy resolution.',
@@ -40,23 +41,25 @@ export const HERO = {
 }
 
 export const HOW = {
-  title: 'Send the shape. Get the data.',
+  title: 'Send a URL. Get JSON back.',
   caption:
     'You send a URL and the fields you want. Microlink opens the page, runs a browser when the page needs one, applies your rules, and answers with JSON.'
 }
 
-export const RULES = {
-  title: 'Rules you can read.',
+export const EXAMPLES = {
+  title: 'Scrape any page with CSS selectors.',
   caption: (
     <>
-      Each field is a name, a CSS selector and what to take from it. See{' '}
-      <Link href='/docs/api/parameters/data'>every rule option</Link>.
+      Each field is a name, a selector and what to take from it. Click, scroll
+      or wait first, in the same request. See{' '}
+      <Link href='/docs/api/parameters/data'>every rule option</Link>, or send
+      your own code with <Link href='/function'>functions</Link>.
     </>
   )
 }
 
 export const TYPES = {
-  title: 'Values you can trust.',
+  title: 'Typed data, already checked.',
   caption:
     'A type turns text into a value your code can use, and checks it on the way.',
   rows: [
@@ -99,19 +102,8 @@ export const TYPES = {
   ]
 }
 
-export const BROWSER = {
-  title: 'For pages a plain request can’t read.',
-  caption: (
-    <>
-      Click, scroll or wait before the rules run, all in the same request. For
-      anything longer, send your own code with{' '}
-      <Link href='/function'>functions</Link>.
-    </>
-  )
-}
-
 export const OUTPUTS = {
-  title: 'Every output, same request.',
+  title: 'JSON, Markdown and HTML in one request.',
   caption:
     'Rules are one way to read a page. Add any of these to the same call, and it still counts as one request.',
   items: [
@@ -205,6 +197,23 @@ export const FAQ_ITEMS = [
     text: 'A service that opens a web page for you and returns the data in it. You send a URL and the fields you want, and get JSON back. The browser, the proxies and the retries run on our side.'
   },
   {
+    question: 'What is the difference between web scraping and an API?',
+    answer: (
+      <div>
+        An API gives you the data a site chose to publish, in the format it
+        chose. Web scraping reads the page a visitor sees, so it also works
+        where there is no API. A web scraping API does the reading for you. Some
+        pages load their data from an API of their own: you can{' '}
+        <Link href='/use-cases/scraping/page-api-data'>read that JSON</Link>{' '}
+        with no selectors.
+      </div>
+    )
+  },
+  {
+    question: 'Can I choose the structure of the JSON?',
+    text: 'Yes. The names in your rules are the names in the answer. Put rules inside a rule to get an object, and use selectorAll to get a list. You write selectors, not a JSON Schema.'
+  },
+  {
     question: 'Can I scrape JavaScript-rendered pages?',
     answer: (
       <div>
@@ -259,9 +268,25 @@ export const FAQ_ITEMS = [
         Any that can send an HTTP request. There is an{' '}
         <Link href='/integrations/sdk'>SDK for JavaScript</Link>, a{' '}
         <Link href='/integrations/cli'>command line tool</Link>, and a{' '}
-        <Link href='/integrations'>connector for AI agents</Link>. The examples
-        on this page show the call in several languages.
+        <Link href='/integrations'>connector for AI agents</Link>. The call at
+        the top of this page is written in several languages.
       </div>
     )
+  },
+  {
+    question: 'Can ChatGPT or another AI agent scrape pages with it?',
+    answer: (
+      <div>
+        Yes. Connect Microlink to{' '}
+        <Link href='/integrations/chatgpt'>ChatGPT</Link>,{' '}
+        <Link href='/integrations/claude'>Claude</Link> or any client that
+        supports MCP, and the agent can read a page and pull out its fields on
+        its own.
+      </div>
+    )
+  },
+  {
+    question: 'Is web scraping legal?',
+    text: 'It depends on what you collect, why, and the law that applies to you, so treat this as context and not as legal advice. Read the terms of the site before you build on its data. Names, photos and email addresses can be personal data, and collecting them falls under laws such as the GDPR. You are responsible for how you use the result.'
   }
 ]

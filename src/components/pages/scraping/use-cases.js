@@ -16,7 +16,7 @@ export const UseCases = () => (
   <ProductUseCases
     vertical='scraping'
     slugs={USE_CASES}
-    title={<Subhead>Scraping, in practice.</Subhead>}
+    title={<Subhead>Web scraping, in practice.</Subhead>}
     caption='One job per page, with the rules that do it, code to paste, and the limits to plan for.'
   />
 )
