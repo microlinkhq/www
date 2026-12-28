@@ -65,20 +65,39 @@ const formatCall = (method, args) => {
   return `${method}(\n${lines.join(',\n')}\n)`
 }
 
+const describeCall = (data, network) => {
+  if (network && !data) {
+    return {
+      method: 'network',
+      binding: 'network',
+      input: network,
+      logged: '{ network }'
+    }
+  }
+  const binding = toFieldsBinding(Object.keys(data))
+  return {
+    method: 'extract',
+    binding,
+    input: data,
+    logged: binding,
+    extraOptions: network && { network }
+  }
+}
+
 const toCall = ({ url, data, network, apiKey, meta, ...options }) => {
-  const shared = { ...options, ...(meta && { meta }) }
-  const isNetworkOnly = network && !data
-  const sent = isNetworkOnly || !network ? shared : { network, ...shared }
+  const { method, binding, input, logged, extraOptions } = describeCall(
+    data,
+    network
+  )
+  const sent = { ...extraOptions, ...options, ...(meta && { meta }) }
   const rest = Object.keys(sent).length > 0 ? [sent] : []
-  const binding = isNetworkOnly ? 'network' : toFieldsBinding(Object.keys(data))
-  const method = isNetworkOnly ? 'network' : 'extract'
   return {
     code: formatCall(`const ${binding} = await microlink.${method}`, [
       url,
-      isNetworkOnly ? network : data,
+      input,
       ...rest
     ]),
-    logged: isNetworkOnly ? '{ network }' : binding
+    logged
   }
 }
 
