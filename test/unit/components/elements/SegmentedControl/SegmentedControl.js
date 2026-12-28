@@ -5,6 +5,7 @@ import { afterEach, describe, expect, test, vi } from 'vitest'
 import themeSpec, { colors } from '../../../../../src/theme'
 import {
   SegmentedControl,
+  SegmentedLinks,
   SegmentedTabs,
   handleSegmentKeyDown,
   RADIO_MOVES,
@@ -18,6 +19,40 @@ import {
 } from '../../../../../src/components/elements/SegmentedControl/SegmentedControl'
 import { renderMarkup } from '../../../../utils/render-markup'
 import { createHeadlessRoot } from '../../../../utils/headless-root'
+
+const track = vi.hoisted(() => vi.fn())
+
+vi.mock('@vercel/analytics', () => ({ track }))
+
+describe('SegmentedLinks', () => {
+  test('only the link of the open page gets the selected look', () => {
+    const strip = SegmentedLinks({
+      options: [
+        { label: 'Single', href: '/tools/website-to-pdf' },
+        { label: 'Bulk', href: '/tools/website-to-pdf/bulk' }
+      ],
+      value: '/tools/website-to-pdf/bulk'
+    })
+    expect(strip.props.children.map(link => link.props.$active)).toEqual([
+      false,
+      true
+    ])
+  })
+
+  test('a click on a link sends its page and where it was', () => {
+    const strip = SegmentedLinks({
+      options: [{ label: 'Bulk', href: '/tools/website-to-pdf/bulk' }],
+      value: '/tools/website-to-pdf',
+      eventLocation: 'Tool Variants'
+    })
+    const [link] = strip.props.children
+    link.type.render(link.props, null).props.onClick({})
+    expect(track).toHaveBeenCalledExactlyOnceWith(
+      '/tools/website-to-pdf/bulk',
+      { location: 'Tool Variants' }
+    )
+  })
+})
 
 const cssOf = element => {
   const sheet = new ServerStyleSheet()
@@ -265,7 +300,7 @@ const stripOf = ({
   scrollWidth,
   clientWidth,
   tab,
-  selectedBy = 'aria-selected'
+  selectedBy = 'aria-selected="true"'
 }) => {
   const scrolls = []
   return {
@@ -274,7 +309,7 @@ const stripOf = ({
       scrollWidth,
       clientWidth,
       querySelector: selector =>
-        selector.includes(`[${selectedBy}="true"]`) ? tab : null,
+        selector.includes(`[${selectedBy}]`) ? tab : null,
       scrollTo: options => scrolls.push(options)
     }
   }
@@ -306,6 +341,17 @@ describe('revealSelectedSegment', () => {
     expect(scrolls).toEqual([{ left: 300, behavior: 'smooth' }])
   })
 
+  test('centers the link of the open page', () => {
+    const { strip, scrolls } = stripOf({
+      scrollWidth: 600,
+      clientWidth: 300,
+      tab: { offsetLeft: 400, offsetWidth: 100 },
+      selectedBy: 'aria-current="page"'
+    })
+    revealSelectedSegment(strip)
+    expect(scrolls).toEqual([{ left: 300, behavior: 'smooth' }])
+  })
+
   test.each([
     ['the strip fits', { scrollWidth: 300, clientWidth: 300 }],
     ['no tab is selected', { scrollWidth: 600, clientWidth: 300, tab: null }]
@@ -323,7 +369,7 @@ describe('revealSelectedSegment', () => {
       scrollWidth: 600,
       clientWidth: 300,
       tab: { offsetLeft: 400, offsetWidth: 100 },
-      selectedBy: 'aria-checked'
+      selectedBy: 'aria-checked="true"'
     })
     revealSelectedSegment(strip)
     expect(scrolls).toEqual([{ left: 300, behavior: 'smooth' }])

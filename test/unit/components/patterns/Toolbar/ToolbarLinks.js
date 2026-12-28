@@ -6,7 +6,10 @@ import {
   getToolbarSectionFromPathname,
   withGroupItems
 } from '../../../../../src/components/patterns/Toolbar/ToolbarLinks'
-import { variantsOf } from '../../../../../src/helpers/tool-variants'
+import {
+  TOOL_VARIANTS,
+  variantsOf
+} from '../../../../../src/helpers/tool-variants'
 import { AGENT_CLIENTS } from '../../../../../src/helpers/agent-clients'
 
 const sectionOf = name =>
@@ -48,15 +51,14 @@ describe('toolbar grouped sections', () => {
     expect(labelsOf(stacked)).toEqual(['Build'])
   })
 
-  test('versions of one tool share a single menu entry', () => {
-    const hrefs = sectionOf('Tools').items.map(({ href }) => href)
-    hrefs.forEach(href => {
-      const listed = variantsOf(href).filter(variant =>
-        hrefs.includes(variant.href)
-      )
-      expect(listed.length, href).toBeLessThanOrEqual(1)
-    })
-  })
+  test.each(TOOL_VARIANTS.map(variants => [variants[0].href, variants]))(
+    'the menu lists exactly one version of %s',
+    (_, variants) => {
+      const hrefs = sectionOf('Tools').items.map(({ href }) => href)
+      const listed = variants.filter(({ href }) => hrefs.includes(href))
+      expect(listed).toHaveLength(1)
+    }
+  )
 
   test('a menu entry stays active on every version of its tool', () => {
     sectionOf('Tools').items.forEach(({ href, actively }) =>

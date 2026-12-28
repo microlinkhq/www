@@ -2,34 +2,47 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { expect, test } from 'vitest'
 
-const read = file =>
-  fs.readFileSync(path.join(process.cwd(), 'src', file), 'utf8')
+import { TOOL_VARIANTS } from '../../src/helpers/tool-variants'
 
-const hrefs = Array.from(
-  read('helpers/tool-variants.js').matchAll(/href: '([^']+)'/g),
-  ([, href]) => href
-)
+const SRC = path.join(process.cwd(), 'src')
 
-const hasPage = href =>
-  [`pages${href}.js`, `pages${href}/index.js`].some(file =>
-    fs.existsSync(path.join(process.cwd(), 'src', file))
+const read = file => fs.readFileSync(path.join(SRC, file), 'utf8')
+
+const hrefs = TOOL_VARIANTS.flat().map(({ href }) => href)
+
+const moduleFile = specifier =>
+  [`${specifier}.js`, `${specifier}/index.js`].find(file =>
+    fs.existsSync(path.join(SRC, file))
   )
 
-const HEROES = [
-  'components/patterns/Tools/marketing/hero.js',
-  'components/patterns/ContactExtractor/hero/index.js',
-  'components/pages/linkedin-post-inspector/hero/index.js',
-  'components/pages/sharing-debugger/hero/index.js'
-]
+const importsOf = file =>
+  Array.from(
+    read(file).matchAll(/from '((?:components|\.{1,2})\/[^']+)'/g),
+    ([, specifier]) =>
+      moduleFile(
+        specifier.startsWith('.')
+          ? path.join(path.dirname(file), specifier)
+          : specifier
+      )
+  ).filter(Boolean)
+
+const drawsVersionTabs = (file, seen = new Set()) => {
+  if (seen.has(file)) return false
+  seen.add(file)
+  return (
+    read(file).includes('<ToolVariants />') ||
+    importsOf(file).some(imported => drawsVersionTabs(imported, seen))
+  )
+}
 
 test.each(hrefs)('%s is a page the footer and tools index link to', href => {
-  expect(hasPage(href)).toBe(true)
+  expect(moduleFile(`pages${href}`)).toBeDefined()
   expect(read('components/patterns/Footer/Footer.js')).toContain(`'${href}'`)
   expect(read('components/patterns/Tools/toolCatalog.js')).toContain(
     `'${href}'`
   )
 })
 
-test.each(HEROES)('%s draws the version tabs', file => {
-  expect(read(file)).toContain('<ToolVariants />')
+test.each(hrefs)('%s draws the version tabs', href => {
+  expect(drawsVersionTabs(moduleFile(`pages${href}`))).toBe(true)
 })

@@ -1,4 +1,4 @@
-const TOOL_VARIANTS = [
+export const TOOL_VARIANTS = [
   [
     { label: 'Screenshot', href: '/tools/website-screenshot' },
     { label: 'Full page', href: '/tools/website-screenshot/full-page' },
@@ -20,7 +20,7 @@ const TOOL_VARIANTS = [
   ]
 ]
 
-const withoutTrailingSlash = pathname => pathname.replace(/(.)\/+$/, '$1')
+const withoutTrailingSlash = pathname => pathname.replace(/\/+$/, '')
 
 const EMPTY = []
 
