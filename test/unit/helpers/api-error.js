@@ -175,10 +175,14 @@ describe('the reason of a failed request', () => {
     expect(messagesFor({ link: '', url: REASON })).toEqual([REASON, REASON])
   })
 
-  it.each([[undefined], [null], [{}], [{ url: '' }], [{ function: {} }]])(
-    'is the top-level message when data is %j',
-    data => {
-      expect(messagesFor(data)).toEqual([GENERIC, GENERIC])
-    }
-  )
+  it.each([
+    [undefined],
+    [null],
+    [{}],
+    [{ url: '' }],
+    [{ url: '   ' }],
+    [{ function: {} }]
+  ])('is the top-level message when data is %j', data => {
+    expect(messagesFor(data)).toEqual([GENERIC, GENERIC])
+  })
 })

@@ -41,5 +41,6 @@ describe('a reason taller than the error modal frame', () => {
     expect(css).toContain('max-height:100%')
     expect(css).toContain('overflow-y:auto')
     expect(css).toContain('position:sticky')
+    expect(css).toContain('scroll-padding-top:64px')
   })
 })

@@ -39,6 +39,7 @@ const ErrorModalWindow = styled('div')`
   })};
   border: ${borders[1]} ${colors.red7};
   width: 340px;
+  scroll-padding-top: ${space[5]};
   box-shadow: 0 24px 64px ${colors.black80}, 0 4px 16px ${colors.black40};
   overscroll-behavior: contain;
 `
