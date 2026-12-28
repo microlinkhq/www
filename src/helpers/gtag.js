@@ -24,8 +24,11 @@ export function trackEvent (name, props = {}) {
   }
 }
 
+let unsavedConsent
+
 export function getStoredConsent () {
   if (typeof window === 'undefined') return undefined
+  if (unsavedConsent) return unsavedConsent
   try {
     const value = window.localStorage.getItem(CONSENT_STORAGE_KEY)
     return value === 'granted' || value === 'denied' ? value : undefined
@@ -37,7 +40,10 @@ export function getStoredConsent () {
 export function updateConsent (value) {
   try {
     window.localStorage.setItem(CONSENT_STORAGE_KEY, value)
-  } catch {}
+    unsavedConsent = undefined
+  } catch {
+    unsavedConsent = value
+  }
 
   if (typeof window.gtag === 'function') {
     window.gtag(

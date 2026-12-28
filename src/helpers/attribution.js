@@ -112,9 +112,8 @@ const removeKey = (storage, key) => {
   }
 }
 
-const removeKeys = (storage, keys) => {
-  if (keys.filter(key => removeKey(storage, key)).length > 0) notifyChange()
-}
+const removeKeys = (storage, keys) =>
+  keys.forEach(key => removeKey(storage, key))
 
 const readEntry = (storage, { key, startedAt }, now) => {
   try {
@@ -126,7 +125,7 @@ const readEntry = (storage, { key, startedAt }, now) => {
       typeof entry !== 'object' ||
       !isFresh(entry[startedAt], now)
     ) {
-      removeKeys(storage, [key])
+      if (removeKey(storage, key)) notifyChange()
       return undefined
     }
     return entry
@@ -210,6 +209,17 @@ export const parseAdClick = ({ search, pathname }, now = Date.now()) => {
   })
 }
 
+const REPEATED_VISITS = ['reload', 'back_forward']
+
+const isNewVisit = () => {
+  try {
+    const [navigation] = globalThis.performance.getEntriesByType('navigation')
+    return !REPEATED_VISITS.includes(navigation?.type)
+  } catch {
+    return true
+  }
+}
+
 const isSameClick = (stored, click) =>
   CLICK_ID_KEYS.some(key => click[key]) &&
   CLICK_ID_KEYS.every(key => stored[key] === click[key])
@@ -250,8 +260,12 @@ const recordFirstTouch = ({ location, referrer, now, storage }) => {
   )
 }
 
-const readAllowedEntry = (storage, record, now) =>
-  storage && canStoreAttribution() ? readEntry(storage, record, now) : undefined
+const readAllowedEntry = (storage, record, now) => {
+  if (!storage) return undefined
+  if (canStoreAttribution()) return readEntry(storage, record, now)
+  removeKeys(storage, STORAGE_KEYS)
+  return undefined
+}
 
 export const getAttribution = ({
   now = Date.now(),
@@ -263,6 +277,7 @@ export const getAdClick = ({ now = Date.now(), storage = getStorage() } = {}) =>
 
 export const clearAttribution = ({ storage = getStorage() } = {}) => {
   if (storage) removeKeys(storage, STORAGE_KEYS)
+  notifyChange()
 }
 
 export const recordAttribution = ({
@@ -270,7 +285,7 @@ export const recordAttribution = ({
   referrer = currentReferrer(),
   now = Date.now(),
   storage = getStorage(),
-  replacesAdClick = true
+  replacesAdClick = isNewVisit()
 } = {}) => {
   if (!storage || !location) return undefined
   if (!canStoreAttribution()) {

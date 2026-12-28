@@ -447,6 +447,44 @@ describe('attribution', () => {
       expect(storedAdClick(storage).ad_at).toBe('2026-10-07T10:00:00.000Z')
     })
 
+    describe.each(['reload', 'back_forward'])('on a %s', type => {
+      const repeat = (storage, search) => {
+        vi.stubGlobal('performance', { getEntriesByType: () => [{ type }] })
+        land(storage, '/markdown', search, NOW + 60000)
+      }
+
+      it('keeps the time of a paid landing without a click id', () => {
+        const storage = createStorage()
+        land(storage, '/markdown', '?utm_medium=cpc&utm_campaign=246')
+        repeat(storage, '?utm_medium=cpc&utm_campaign=246')
+        expect(storedAdClick(storage).ad_at).toBe('2026-10-07T10:00:00.000Z')
+      })
+
+      it('keeps the newer click of another tab', () => {
+        const storage = createStorage()
+        land(storage, '/markdown', '?gclid=a')
+        land(storage, '/pdf', '?gclid=b', NOW + 1000)
+        repeat(storage, '?gclid=a')
+        expect(storedAdClick(storage).gclid).toBe('b')
+      })
+
+      it('is stored when there is none', () => {
+        const storage = createStorage()
+        repeat(storage, '?gclid=a')
+        expect(storedAdClick(storage).gclid).toBe('a')
+      })
+    })
+
+    it('is new when the same paid landing without a click id is visited again', () => {
+      const storage = createStorage()
+      vi.stubGlobal('performance', {
+        getEntriesByType: () => [{ type: 'navigate' }]
+      })
+      land(storage, '/markdown', '?utm_medium=cpc')
+      land(storage, '/markdown', '?utm_medium=cpc', NOW + 1000)
+      expect(storedAdClick(storage).ad_at).toBe('2026-10-07T10:00:01.000Z')
+    })
+
     it('stays when an older landing is recorded again', () => {
       const storage = createStorage()
       const resume = search =>
@@ -463,7 +501,7 @@ describe('attribution', () => {
       expect(storedAdClick(storage).gclid).toBe('b')
     })
 
-    it('is not read once consent was denied, even if still stored', () => {
+    it('is neither read nor kept once consent was denied elsewhere', () => {
       const storage = createStorage()
       land(storage, '/markdown', '?gclid=a')
       vi.stubGlobal('window', {
@@ -471,6 +509,7 @@ describe('attribution', () => {
       })
       expect(getAdClick({ now: NOW, storage })).toBeUndefined()
       expect(getAttribution({ now: NOW, storage })).toBeUndefined()
+      expect(storage.data).toEqual({})
     })
 
     it('expires on its own while the first touch lives', () => {
@@ -659,9 +698,17 @@ describe('attribution', () => {
 
       visit(throwingStorage())
       visit({ ...throwingStorage(), getItem: () => null })
-      clearAttribution({ storage: throwingStorage() })
 
       expect(listener).not.toHaveBeenCalled()
+      unsubscribe()
+    })
+
+    it('fires on a clear even when storage refuses it', () => {
+      const { listener, unsubscribe } = subscribe()
+
+      clearAttribution({ storage: throwingStorage() })
+
+      expect(listener).toHaveBeenCalledTimes(1)
       unsubscribe()
     })
 

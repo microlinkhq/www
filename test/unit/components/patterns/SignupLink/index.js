@@ -13,7 +13,10 @@ import {
   clearAttribution,
   recordAttribution
 } from '../../../../../src/helpers/attribution'
-import { CONSENT_STORAGE_KEY } from '../../../../../src/helpers/gtag'
+import {
+  CONSENT_STORAGE_KEY,
+  updateConsent
+} from '../../../../../src/helpers/gtag'
 import { mountInFakeDom } from '../../../../utils/fake-dom'
 
 const STORED_VALUES = /news\.example\.com|spring|markdown/
@@ -223,6 +226,32 @@ test('declining cookies strips the visit from the links on screen', async () => 
     'https://dashboard.microlink.io/signup?from=/pricing&cta=faq&signup_page=/pricing'
   )
   expect(page.data).toEqual({ [CONSENT_STORAGE_KEY]: 'denied' })
+  await page.unmount()
+})
+
+test('declining works on this page when storage refuses every change', async () => {
+  const refuse = () => {
+    throw new Error('QuotaExceededError')
+  }
+  const adClick = JSON.stringify({
+    gclid: 'a',
+    ad_at: new Date().toISOString()
+  })
+  const localStorage = {
+    getItem: key => (key === AD_CLICK_STORAGE_KEY ? adClick : null),
+    setItem: refuse,
+    removeItem: refuse
+  }
+  const page = await mountInFakeDom(linkWithConsent, {
+    window: { location: { pathname: '/pricing', search: '' }, localStorage }
+  })
+  expect(signupHref(page)).toContain('gclid=a')
+
+  await chooseCookies(page, 'Decline')
+
+  expect(signupHref(page)).not.toContain('gclid')
+  localStorage.setItem = () => {}
+  updateConsent('granted')
   await page.unmount()
 })
 
