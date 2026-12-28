@@ -1,6 +1,7 @@
 import { Markdown as MarkdownIcon } from 'components/icons/Markdown'
 import { AGENT_CLIENTS } from 'helpers/agent-clients'
 import { INTEGRATIONS_PATH } from 'helpers/agent-setup'
+import { variantMatcher } from 'helpers/tool-variants'
 import { Bot as BotIcon } from 'components/icons/Bot'
 import { Award as AwardIcon } from 'components/icons/Award'
 import { Building2 as Building2Icon } from 'components/icons/Building2'
@@ -8,7 +9,6 @@ import { Bug as BugIcon } from 'components/icons/Bug'
 import { Camera as CameraIcon } from 'components/icons/Camera'
 import { Focus as FocusIcon } from 'components/icons/Focus'
 import { Inbox as InboxIcon } from 'components/icons/Inbox'
-import { BookImage as BookImageIcon } from 'components/icons/BookImage'
 import {
   Layers,
   ChartNoAxesColumn,
@@ -19,14 +19,12 @@ import {
   Images,
   Mail,
   Map,
-  Phone,
   Search as SearchIcon,
   SlidersVertical,
   Tag as TagIcon,
   Users,
   Activity,
   TextAlignStart as AlignLeftIcon,
-  Maximize,
   Server as ServerIcon,
   Package as PackageIcon,
   Share2 as Share2Icon,
@@ -100,12 +98,6 @@ export const ToolbarActionLink = styled(ToolbarNavLink)`
 const docsMatcher = ({ location }) => location.pathname.startsWith('/docs')
 const pricingMatcher = ({ location }) =>
   location.pathname.startsWith('/pricing')
-const screenshotToolMatcher = ({ location }) =>
-  [
-    '/tools/website-screenshot',
-    '/tools/website-screenshot/full-page',
-    '/tools/website-screenshot/mobile'
-  ].some(path => location.pathname === path)
 
 const AGENT_PATHS = new Set([
   INTEGRATIONS_PATH,
@@ -332,23 +324,9 @@ export const NAVIGATION_SECTIONS = [
           createNavigationItem({
             label: 'Website Screenshot',
             href: '/tools/website-screenshot',
-            actively: screenshotToolMatcher,
-            description: 'Capture any site as an image',
+            actively: variantMatcher('/tools/website-screenshot'),
+            description: 'Full page, mobile or in bulk',
             icon: CameraIcon
-          }),
-          createNavigationItem({
-            label: 'Full Page Screenshot',
-            href: '/tools/website-screenshot/full-page',
-            actively: 'exact',
-            description: 'Capture the entire page',
-            icon: Maximize
-          }),
-          createNavigationItem({
-            label: 'Bulk Screenshots',
-            href: '/tools/website-screenshot/bulk',
-            actively: 'exact',
-            description: 'Capture many sites at once',
-            icon: BookImageIcon
           }),
           createNavigationItem({
             label: 'Tweet Screenshot',
@@ -391,16 +369,9 @@ export const NAVIGATION_SECTIONS = [
           createNavigationItem({
             label: 'Website to PDF',
             href: '/tools/website-to-pdf',
-            actively: 'exact',
-            description: 'Convert any URL to a PDF file',
+            actively: variantMatcher('/tools/website-to-pdf'),
+            description: 'Save one URL or many as PDF',
             icon: FileText
-          }),
-          createNavigationItem({
-            label: 'Bulk URLs to PDFs',
-            href: '/tools/website-to-pdf/bulk',
-            actively: 'exact',
-            description: 'Convert many URLs to PDFs',
-            icon: Layers
           }),
           createNavigationItem({
             label: 'URL to Markdown',
@@ -413,29 +384,22 @@ export const NAVIGATION_SECTIONS = [
             label: 'HTML to Image',
             href: '/tools/html-to-image',
             actively: 'exact',
-            description: 'Render HTML and CSS as an image',
+            description: 'Render HTML as PNG or JPG',
             icon: Image
           }),
           createNavigationItem({
             label: 'Image Extractor',
             href: '/tools/image-extractor',
             actively: 'exact',
-            description: 'Download the images of a page',
+            description: 'Save the images of a page',
             icon: Images
           }),
           createNavigationItem({
-            label: 'Email Extractor',
+            label: 'Email & Phone Extractor',
             href: '/tools/email-extractor',
-            actively: 'exact',
-            description: 'Emails from a page or text',
+            actively: variantMatcher('/tools/email-extractor'),
+            description: 'Contacts from a page or text',
             icon: Mail
-          }),
-          createNavigationItem({
-            label: 'Phone Number Extractor',
-            href: '/tools/phone-number-extractor',
-            actively: 'exact',
-            description: 'Phones from a page or text',
-            icon: Phone
           }),
           createNavigationItem({
             label: 'Embed URL',
@@ -459,16 +423,9 @@ export const NAVIGATION_SECTIONS = [
           createNavigationItem({
             label: 'Sharing Debugger',
             href: '/tools/sharing-debugger',
-            actively: 'exact',
+            actively: variantMatcher('/tools/sharing-debugger'),
             description: 'Preview social share cards',
             icon: BugIcon
-          }),
-          createNavigationItem({
-            label: 'LinkedIn Post Inspector',
-            href: '/tools/linkedin-post-inspector',
-            actively: 'exact',
-            description: 'Check a link before sharing it on LinkedIn',
-            icon: SearchIcon
           }),
           createNavigationItem({
             label: 'Difftool',

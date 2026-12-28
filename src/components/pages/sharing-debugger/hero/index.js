@@ -17,6 +17,7 @@ import {
   buildSharingDebuggerDisplayUrl
 } from 'helpers/share-debugger-url'
 import { Link } from 'components/elements/Link'
+import { ToolVariants } from 'components/patterns/Tools/ToolVariants'
 import { UrlForm } from 'components/patterns/Tools/UrlForm'
 import { ToolError } from 'components/patterns/ApiError/ToolError'
 import { PlatformTabs } from './platform-tabs'
@@ -134,6 +135,8 @@ export const Hero = () => {
                 and every major network. Validate its Open Graph, Twitter Cards,
                 JSON-LD, microdata, and RDFa.
               </Caption>
+
+              <ToolVariants />
 
               <UrlForm
                 id='sharing-debugger-url'

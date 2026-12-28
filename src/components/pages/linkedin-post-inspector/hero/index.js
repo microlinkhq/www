@@ -6,6 +6,7 @@ import Box from 'components/elements/Box'
 import Heading from 'components/elements/Heading'
 import InputIcon from 'components/elements/Input/InputIcon'
 import Caption from 'components/patterns/Caption/Caption'
+import { ToolVariants } from 'components/patterns/Tools/ToolVariants'
 import { UrlForm } from 'components/patterns/Tools/UrlForm'
 import { ToolError } from 'components/patterns/ApiError/ToolError'
 import { ToolHighlights } from 'components/patterns/Tools/ToolHighlights'
@@ -44,6 +45,8 @@ export const Hero = () => {
         Paste a URL. See the card LinkedIn will draw for it and which og tags
         are missing. No LinkedIn account needed.
       </Caption>
+
+      <ToolVariants />
 
       <ToolHighlights items={HIGHLIGHTS} />
 

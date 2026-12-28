@@ -4,6 +4,7 @@ import { layout, theme, SECTION_VERTICAL_SPACING } from 'theme'
 import Flex from 'components/elements/Flex'
 import Heading from 'components/elements/Heading'
 import Caption from 'components/patterns/Caption/Caption'
+import { ToolVariants } from 'components/patterns/Tools/ToolVariants'
 
 export const ToolHero = ({
   title,
@@ -32,5 +33,6 @@ export const ToolHero = ({
     >
       {caption}
     </Caption>
+    <ToolVariants />
   </Flex>
 )
