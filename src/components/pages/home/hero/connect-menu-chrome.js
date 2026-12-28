@@ -4,6 +4,7 @@ import { ChevronDown } from 'lucide-react'
 import styled, { css, keyframes } from 'styled-components'
 
 const TRIGGER_PADDING_Y = '10px'
+const COMPACT_PADDING_X = '12px'
 const LOGO_OVERLAP = '-6px'
 const POPOVER_WIDTH = '380px'
 const POPOVER_WIDE_WIDTH = '600px'
@@ -40,6 +41,12 @@ export const Trigger = styled.button`
     fontWeight: 'regular',
     whiteSpace: 'nowrap'
   })};
+  ${({ $compact }) =>
+    $compact &&
+    theme({
+      pl: [COMPACT_PADDING_X, TRIGGER_PADDING_Y],
+      pr: [COMPACT_PADDING_X, 3]
+    })};
 
   @media (hover: hover) and (pointer: fine) {
     &:hover {
@@ -57,8 +64,16 @@ export const Trigger = styled.button`
   }
 `
 
+const WIDE_ONLY_INLINE = ['none', 'inline']
+const WIDE_ONLY_FLEX = ['none', 'inline-flex']
+
+export const TriggerDetail = styled.span`
+  ${({ $compact }) => $compact && theme({ display: WIDE_ONLY_INLINE })};
+`
+
 export const LogoStack = styled.span`
   ${theme({ display: 'inline-flex', alignItems: 'center' })};
+  ${({ $compact }) => $compact && theme({ display: WIDE_ONLY_FLEX })};
 
   & > img + img {
     margin-left: ${LOGO_OVERLAP};

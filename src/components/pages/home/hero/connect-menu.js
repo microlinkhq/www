@@ -22,7 +22,8 @@ import {
   RowDescription,
   RowGrid,
   RowText,
-  Trigger
+  Trigger,
+  TriggerDetail
 } from './connect-menu-chrome'
 import {
   CONNECT_CLIENTS,
@@ -228,7 +229,7 @@ export const copiedAnnouncement = copied => {
   return item ? `Copied ${item.copies}` : ''
 }
 
-export const ConnectMenu = () => {
+export const ConnectMenu = ({ compact = false }) => {
   const [open, setOpen] = useState(false)
   const [copied, copy] = useCopied()
   const rootRef = useRef(null)
@@ -274,18 +275,22 @@ export const ConnectMenu = () => {
       <Trigger
         ref={triggerRef}
         type='button'
+        aria-label='Connect Microlink'
         aria-haspopup='dialog'
         aria-expanded={open}
         aria-controls={popoverControl(open)}
         onMouseDown={keepFocus}
         {...tapToggle}
+        $compact={compact}
       >
-        <LogoStack aria-hidden='true'>
+        <LogoStack aria-hidden='true' $compact={compact}>
           {TRIGGER_LOGOS.map(domain => (
             <ClientLogo key={domain} domain={domain} size={TRIGGER_LOGO_SIZE} />
           ))}
         </LogoStack>
-        Connect Microlink
+        <span>
+          Connect<TriggerDetail $compact={compact}> Microlink</TriggerDetail>
+        </span>
         <Chevron size={ICON_SIZE} aria-hidden='true' />
       </Trigger>
       {open && (

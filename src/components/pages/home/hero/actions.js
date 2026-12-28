@@ -14,14 +14,14 @@ export const HeroActions = () => (
       zIndex: ACTIONS_LAYER,
       pt: 4,
       pb: 2,
-      columnGap: 3,
+      columnGap: [2, 3],
       rowGap: 3,
       flexWrap: 'wrap',
-      alignItems: 'center',
+      alignItems: 'stretch',
       justifyContent: 'center'
     })}
   >
     <SignupButton cta='home:hero'>Start for free</SignupButton>
-    <ConnectMenu />
+    <ConnectMenu compact />
   </Flex>
 )
