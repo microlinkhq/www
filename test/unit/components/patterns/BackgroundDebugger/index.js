@@ -18,6 +18,7 @@ import {
 } from '../../../../../src/components/patterns/BackgroundDebugger/controls'
 import Panel, {
   Boundary,
+  PageControls,
   backgroundFromSearch,
   clientBackground,
   componentOf,
@@ -28,7 +29,7 @@ import { mountInFakeDom } from '../../../../utils/fake-dom'
 import { renderMarkup } from '../../../../utils/render-markup'
 
 vi.mock('leva', () => ({
-  Leva: () => null,
+  Leva: ({ titleBar }) => titleBar.title,
   button: callback => callback,
   useControls: () => ({ id: 'silk', panelColor: '#fff' })
 }))
@@ -234,6 +235,19 @@ describe('BackgroundDebugger', () => {
     expect(dom.text()).toContain('bad silk')
     await dom.unmount()
     error.mockRestore()
+  })
+
+  test('the controls render on the page, outside the element under test', async () => {
+    const dom = await mountInFakeDom(<section />)
+    dom.document.body = dom.document.createElement('body')
+    await dom.rerender(
+      <section>
+        <PageControls />
+      </section>
+    )
+    expect(dom.text()).toBe('')
+    expect(dom.document.body.textContent).toBe('Background debugger')
+    await dom.unmount()
   })
 
   test('the panel mounts only after the client enables it', async () => {

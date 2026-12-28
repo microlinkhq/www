@@ -6,6 +6,7 @@ import React, {
   useMemo,
   useSyncExternalStore
 } from 'react'
+import { createPortal } from 'react-dom'
 
 import { gradientStops } from 'theme'
 
@@ -149,6 +150,14 @@ const Lab = ({ initial }) => {
 
 const copy = text => window.navigator.clipboard.writeText(text)
 
+export const PageControls = () =>
+  createPortal(
+    <Leva
+      titleBar={{ title: 'Background debugger', position: PANEL_POSITION }}
+    />,
+    document.body
+  )
+
 const Panel = ({ initial, children }) => {
   if (!BACKGROUNDS.length) {
     console.warn('BackgroundDebugger: run `npm run backgrounds:fetch` first.')
@@ -156,9 +165,7 @@ const Panel = ({ initial, children }) => {
   }
   return (
     <>
-      <Leva
-        titleBar={{ title: 'Background debugger', position: PANEL_POSITION }}
-      />
+      <PageControls />
       <Lab initial={initial} />
     </>
   )
