@@ -36,10 +36,11 @@ const REMOVE_URL_BUTTON = '[data-prompt-remove]'
 const URL_ACTION = 'screenshot'
 const PICK_KEYSTROKE_MS = 22
 
-const initialRequest = cycle =>
-  cycle === CYCLE
-    ? { req: INITIAL_REQ, snapshot: INITIAL_SNAPSHOT }
-    : (snapshot => ({ req: loadingReq(snapshot), snapshot }))(derive(cycle[0]))
+const initialRequest = cycle => {
+  if (cycle === CYCLE) return { req: INITIAL_REQ, snapshot: INITIAL_SNAPSHOT }
+  const snapshot = derive(cycle[0])
+  return { req: loadingReq(snapshot), snapshot }
+}
 
 export const useHeroDemo = ({
   cycle = CYCLE,
