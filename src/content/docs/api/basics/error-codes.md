@@ -129,7 +129,7 @@ The target URL is a download the browser cannot show, so it has no screenshot or
 
 **Solution**
 
-The [url](/docs/api/parameters/url) answers with a file the browser downloads instead of showing, such as a `content-disposition: attachment` header or a ZIP archive. A video, audio or image download is shown in a page and captured: a [screenshot](/docs/api/parameters/screenshot) shows the first frame of a video, an [animated](/docs/api/parameters/screenshot/animated) one plays it and a [pdf](/docs/api/parameters/pdf) prints it. Any other file, or media the browser cannot decode, answers this error, which names the file type and is never cached.
+The [url](/docs/api/parameters/url) answers with a file the browser downloads instead of showing, such as a ZIP archive or a response sent with a `content-disposition: attachment` header. A video, audio or image download is shown in a page and captured: a [screenshot](/docs/api/parameters/screenshot) shows the first frame of a video, an [animated](/docs/api/parameters/screenshot/animated) one plays it and a [pdf](/docs/api/parameters/pdf) prints it. Any other file, or media the browser cannot decode, answers this error, which names the file type and is never cached.
 
 Point the request at the page that shows the file instead of the file itself.
 
