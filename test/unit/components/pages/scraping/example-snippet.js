@@ -66,7 +66,8 @@ const EDGE_EXAMPLES = [
           selector: 'a[title="x"]',
           type: ['pattern', '^\\d+\\"$']
         },
-        note: { selector: '[alt="it\'s"]', attr: 'a\nb' }
+        note: { selector: '[alt="it\'s"]', attr: 'a\nb' },
+        label: { selector: "[a='1'][b='2'][c=\"3\"]" }
       },
       meta: false
     },

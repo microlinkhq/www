@@ -9,14 +9,16 @@ const LINE_SEPARATORS = /[\u2028\u2029]/g
 
 const isCollection = value => typeof value === 'object' && value !== null
 
+const countOf = (text, character) => text.split(character).length - 1
+
 const formatString = value => {
+  const quote = countOf(value, "'") > countOf(value, '"') ? '"' : "'"
   const escaped = JSON.stringify(value)
     .slice(1, -1)
     .replaceAll('\\"', '"')
+    .replaceAll(quote, `\\${quote}`)
     .replace(LINE_SEPARATORS, char => `\\u${char.charCodeAt(0).toString(16)}`)
-  return value.includes("'") && !value.includes('"')
-    ? `"${escaped}"`
-    : `'${escaped.replaceAll("'", "\\'")}'`
+  return `${quote}${escaped}${quote}`
 }
 
 const formatPrimitive = value =>
