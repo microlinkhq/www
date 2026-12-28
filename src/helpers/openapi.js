@@ -177,6 +177,9 @@ export const buildOpenApi = ({ parameters, errorCodes }) => ({
           408: errorResponse(
             'The request reached its timeout. Typical codes: ETIMEOUT, EBRWSRTIMEOUT.'
           ),
+          422: errorResponse(
+            'The target url answered, but it cannot produce the requested result. Codes: EDOWNLOAD, EHTMLNESTED, EPAGERANGE, EPDFTOOLARGE.'
+          ),
           424: errorResponse(
             'The target url sent no response in the time Microlink waited for it. Code: EUNREACHABLE. The `Retry-After` header says when to try again.',
             {

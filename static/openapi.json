@@ -1339,6 +1339,16 @@
               }
             }
           },
+          "422": {
+            "description": "The target url answered, but it cannot produce the requested result. Codes: EDOWNLOAD, EHTMLNESTED, EPAGERANGE, EPDFTOOLARGE.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
           "424": {
             "description": "The target url sent no response in the time Microlink waited for it. Code: EUNREACHABLE. The `Retry-After` header says when to try again.",
             "headers": {
