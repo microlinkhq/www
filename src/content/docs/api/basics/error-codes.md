@@ -81,7 +81,7 @@ A [function](/docs/api/parameters/function) whose own code hits a protocol error
 
 **Message**
 
-The URL provided reached the maximum browser navigation time allowed.
+The URL `<url>` did not finish after `<N>`s.
 
 **Solution**
 
