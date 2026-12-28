@@ -73,6 +73,7 @@ export const useHeroDemo = ({
   const menuRaf = useRef(null)
   const pickTimer = useRef(null)
   const [isFocused, setIsFocused] = useState(false)
+  const [autoTyping, setAutoTyping] = useState(false)
   const sectionRef = useRef(null)
 
   const stopTyping = () => {
@@ -83,6 +84,7 @@ export const useHeroDemo = ({
     if (nextId !== reqId.current) releaseLoading()
     reqId.current = nextId
     anim.current.userTook = true
+    setAutoTyping(false)
     clearTimeout(anim.current.timer)
     clearTimeout(pickTimer.current)
   }
@@ -129,7 +131,7 @@ export const useHeroDemo = ({
     [veilSwap, anim, runRequest]
   )
 
-  usePrecacheDemos()
+  usePrecacheDemos(cycle)
 
   useAttractCycle({
     cycle,
@@ -137,7 +139,8 @@ export const useHeroDemo = ({
     anim,
     sectionRef,
     setDText,
-    onTyped: showTypedPrompt
+    onTyped: showTypedPrompt,
+    onTypingChange: setAutoTyping
   })
 
   const outputStale = veiled && !anim.current.userTook
@@ -212,8 +215,9 @@ export const useHeroDemo = ({
   const onEditorFocus = () => {
     if (!anim.current.userTook) {
       const target = cycle[anim.current.ci]
+      const incomplete = anim.current.text !== target
       takeOver(target)
-      runRequest(derive(target))
+      if (incomplete) runRequest(derive(target))
     } else {
       stopTyping()
     }
@@ -239,11 +243,16 @@ export const useHeroDemo = ({
 
   const typePick = (text, onTyped) => {
     stopTyping()
+    reqId.current = cancelInFlight(reqId.current)
+    setAutoTyping(true)
     const typeNext = typedLength => {
       const typed = text.slice(0, typedLength)
       anim.current.text = typed
       setDText(typed)
-      if (typedLength >= text.length) return onTyped()
+      if (typedLength >= text.length) {
+        setAutoTyping(false)
+        return onTyped()
+      }
       pickTimer.current = setTimeout(
         () => typeNext(typedLength + 1),
         PICK_KEYSTROKE_MS
@@ -277,14 +286,18 @@ export const useHeroDemo = ({
     applyPick(url ? `${template} of ${url}` : template, k)
   }
 
-  const pickProvider = ({ key, demo }) => {
-    const { prompt: text, vertical } = demoPick(demo)
+  const pickExample = ({ prompt: text, vertical, provider }) => {
     trackEvent('hero run request', {
       product: vertical,
-      provider: key,
+      ...(provider && { provider }),
       source: 'menu'
     })
     applyPick(text, vertical)
+  }
+
+  const pickProvider = ({ key, demo }) => {
+    const { prompt: text, vertical } = demoPick(demo)
+    pickExample({ prompt: text, vertical, provider: key })
   }
 
   const onMenuKeyDown = e => {
@@ -303,7 +316,6 @@ export const useHeroDemo = ({
     setTab: setDTab,
     req,
     stale: outputStale,
-    userTook: anim.current.userTook,
     composer: {
       editorRef,
       chipRef,
@@ -315,6 +327,7 @@ export const useHeroDemo = ({
       menuVisible,
       req,
       canRun,
+      autoTyping,
       onPromptChange,
       onEditorClick,
       onEditorFocus,
@@ -323,6 +336,7 @@ export const useHeroDemo = ({
       stopTyping,
       toggleMenu,
       onMenuKeyDown,
+      pickExample,
       pickVertical,
       pickProvider,
       navIndex: runHistory.index,

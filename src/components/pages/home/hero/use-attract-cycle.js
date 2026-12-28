@@ -12,7 +12,8 @@ export const useAttractCycle = ({
   anim,
   sectionRef,
   setDText,
-  onTyped
+  onTyped,
+  onTypingChange
 }) => {
   useEffect(() => {
     if (readSharedState() || prefersReducedMotion()) {
@@ -25,10 +26,14 @@ export const useAttractCycle = ({
       a.text = t
       setDText(t)
     }
+    const setPhase = phase => {
+      a.phase = phase
+      if (onTypingChange) onTypingChange(phase === 'typing')
+    }
     const tick = () => {
       if (a.userTook || a.paused) return
       if (a.phase === 'pause') {
-        a.phase = 'deleting'
+        setPhase('deleting')
         a.timer = setTimeout(tick, 50)
         return
       }
@@ -39,7 +44,7 @@ export const useAttractCycle = ({
           return
         }
         a.ci = (a.ci + 1) % cycle.length
-        a.phase = 'typing'
+        setPhase('typing')
         a.timer = setTimeout(tick, 160)
         return
       }
@@ -49,7 +54,7 @@ export const useAttractCycle = ({
         a.timer = setTimeout(tick, 48 + Math.random() * 40)
         return
       }
-      a.phase = 'pause'
+      setPhase('pause')
       onTyped(target)
       a.timer = setTimeout(tick, pauseMs)
     }
@@ -77,5 +82,5 @@ export const useAttractCycle = ({
       unsubscribeMenu()
       if (observer) observer.disconnect()
     }
-  }, [cycle, pauseMs, anim, sectionRef, setDText, onTyped])
+  }, [cycle, pauseMs, anim, sectionRef, setDText, onTyped, onTypingChange])
 }

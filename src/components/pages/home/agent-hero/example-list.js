@@ -31,6 +31,7 @@ const Row = styled.div`
   scrollbar-width: none;
   overscroll-behavior-x: contain;
   ${theme({
+    position: 'relative',
     display: 'flex',
     flexWrap: ['nowrap', 'nowrap', 'wrap', 'wrap'],
     gap: 2,
@@ -102,6 +103,7 @@ const Example = ({ active, onPick, glyph, children }) => (
 
 const centerInRow = pill => {
   const row = pill.parentElement
+  if (!row || row.scrollWidth <= row.clientWidth) return
   row.scrollLeft = pill.offsetLeft - (row.clientWidth - pill.offsetWidth) / 2
 }
 
@@ -136,7 +138,7 @@ export const ExampleList = ({ current, onPick }) => {
   const listRef = useRef(null)
 
   useEffect(() => {
-    const pill = listRef.current.querySelector('[aria-current="true"]')
+    const pill = listRef.current?.querySelector('[aria-current="true"]')
     if (pill) centerInRow(pill)
   }, [active])
 

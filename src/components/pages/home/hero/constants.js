@@ -274,6 +274,7 @@ const derive = (text, override) => {
         ? canonicalDemoUrl(url, v)
         : DEFAULT_URLS[v]
   return {
+    prompt: text,
     vertical: v,
     label: PRODUCTS[v].label,
     fullUrl,

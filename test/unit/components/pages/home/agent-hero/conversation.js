@@ -1,11 +1,14 @@
+import { readFileSync } from 'node:fs'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, test, vi } from 'vitest'
 
+import { AloneView } from '../../../../../../src/components/pages/home/agent-hero/alone-view'
 import { Conversation } from '../../../../../../src/components/pages/home/agent-hero/conversation'
 import { ExampleList } from '../../../../../../src/components/pages/home/agent-hero/example-list'
 import {
   BotResult,
+  replyFor,
   toolName
 } from '../../../../../../src/components/pages/home/agent-hero/bot-result'
 import {
@@ -14,11 +17,24 @@ import {
   PROVIDER_EXAMPLES,
   activeExample
 } from '../../../../../../src/components/pages/home/agent-hero/examples'
+import heroDemoRequests from '../../../../../../src/components/pages/home/hero-demo-requests'
 import {
   demoPick,
   derive
 } from '../../../../../../src/components/pages/home/hero/constants'
 import { aloneScript } from '../../../../../../src/components/pages/home/agent-hero/alone-script'
+import { PRODUCTS } from '../../../../../../src/data/products'
+
+const MCP_DOCS = readFileSync(
+  new URL(
+    '../../../../../../src/content/docs/api/getting-started/mcp.md',
+    import.meta.url
+  ),
+  'utf8'
+)
+const DOCUMENTED_MCP_TOOLS = new Set(
+  Array.from(MCP_DOCS.matchAll(/\*\*(microlink_\w+)\*\*/g), ([, name]) => name)
+)
 
 vi.mock('helpers/gtag', () => ({ trackEvent: () => {} }))
 vi.mock('components/elements/Link', () => ({
@@ -112,10 +128,70 @@ describe('Conversation', () => {
     expect(activeExample(derive(demoPick(amazon.demo).prompt))).toBe('amazon')
   })
 
-  test('names a real Microlink tool for every product', () => {
+  test('hides tool call and reply when an initial request is cancelled to idle', () => {
+    const html = renderToStaticMarkup(
+      <BotResult req={{ status: 'idle', D }} replied />
+    )
+    expect(html).toBe('')
+  })
+
+  test('names a real documented Microlink MCP tool and custom reply for every product', () => {
+    for (const vertical of Object.keys(PRODUCTS)) {
+      expect(DOCUMENTED_MCP_TOOLS.has(toolName(vertical)), vertical).toBe(true)
+      expect(
+        replyFor({
+          status: 'success',
+          D: { vertical, fullUrl: 'https://example.com' }
+        })
+      ).not.toBe('Here’s the result from example.com.')
+    }
     expect(toolName('animated')).toBe('microlink_screenshot')
     expect(toolName('pdf')).toBe('microlink_pdf')
     expect(toolName('text')).toBe('microlink_extract')
+  })
+
+  test('derives product demo availability from SNAPSHOT_DEMOS', () => {
+    for (const example of PRODUCT_EXAMPLES) {
+      const hasSnapshot = Object.hasOwn(
+        heroDemoRequests.SNAPSHOT_DEMOS,
+        example.vertical
+      )
+      expect(example.demo).toBe(hasSnapshot ? example.vertical : null)
+      expect(example.provider).toBeNull()
+    }
+  })
+
+  test('AloneView pluralizes overflow steps and preserves unmatched markdown delimiters', () => {
+    const makeStep = i => ({
+      tool: 'fetch',
+      target: `host-${i}.com`,
+      status: null,
+      count: 1
+    })
+    const five = renderToStaticMarkup(
+      <AloneView
+        script={{
+          recorded: false,
+          steps: [1, 2, 3, 4, 5].map(makeStep),
+          reply: ['Unmatched **bold and `code stay intact.']
+        }}
+      />
+    )
+    expect(five).toContain('and 1 more step<')
+    expect(five).toContain('Unmatched **bold and `code stay intact.')
+
+    const six = renderToStaticMarkup(
+      <AloneView
+        script={{
+          recorded: false,
+          steps: [1, 2, 3, 4, 5, 6].map(makeStep),
+          reply: ['Matched **bold** and `code`.']
+        }}
+      />
+    )
+    expect(six).toContain('and 2 more steps<')
+    expect(six).toContain('<b>bold</b>')
+    expect(six).toContain('>code</code>')
   })
 })
 

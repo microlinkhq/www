@@ -33,7 +33,10 @@ const unrecorded = ({ vertical, fullUrl }) =>
 export const RECORDING = { model: recorded.model, date: recorded.recorded }
 
 export const aloneScript = (D, asked) => {
-  const reply = recorded.replies[replyKey(asked)]
+  const key = replyKey(asked)
+  const reply = Object.hasOwn(recorded.replies, key)
+    ? recorded.replies[key]
+    : null
   return reply
     ? { ...reply, recorded: true }
     : { ...unrecorded(D), recorded: false }

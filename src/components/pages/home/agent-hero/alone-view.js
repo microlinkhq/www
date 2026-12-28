@@ -102,8 +102,12 @@ const Source = styled.p`
 
 const inline = text =>
   text.split(INLINE_MARKUP).map((part, index) => {
-    if (part.startsWith('**')) return <b key={index}>{part.slice(2, -2)}</b>
-    if (part.startsWith('`')) { return <Code key={index}>{part.slice(1, -1)}</Code> }
+    if (part.startsWith('**') && part.endsWith('**') && part.length > 4) {
+      return <b key={index}>{part.slice(2, -2)}</b>
+    }
+    if (part.startsWith('`') && part.endsWith('`') && part.length > 2) {
+      return <Code key={index}>{part.slice(1, -1)}</Code>
+    }
     return part
   })
 
@@ -132,7 +136,9 @@ export const AloneView = ({ script }) => {
         <StepRow key={index} step={step} at={stepAt(index)} />
       ))}
       {hidden > 0 && (
-        <Step $at={stepAt(shown.length - 1)}>and {hidden} more steps</Step>
+        <Step $at={stepAt(shown.length - 1)}>
+          and {hidden} more {hidden === 1 ? 'step' : 'steps'}
+        </Step>
       )}
       <Reply $at={replyAt}>
         {script.reply.map((paragraph, index) => (

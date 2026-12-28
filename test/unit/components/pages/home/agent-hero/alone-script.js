@@ -10,20 +10,10 @@ import {
   PRODUCT_EXAMPLES,
   PROVIDER_EXAMPLES
 } from '../../../../../../src/components/pages/home/agent-hero/examples'
-import heroDemoRequests from '../../../../../../src/components/pages/home/hero-demo-requests'
-import {
-  DEFAULT_URLS,
-  PROMPTS,
-  demoPick
-} from '../../../../../../src/components/pages/home/hero/constants'
+import { demoPick } from '../../../../../../src/components/pages/home/hero/constants'
 
 const EXAMPLE_PROMPTS = [...PROVIDER_EXAMPLES, ...PRODUCT_EXAMPLES].map(
-  ({ demo, vertical }) =>
-    demo
-      ? demoPick(demo).prompt
-      : `${PROMPTS[vertical]} of ${heroDemoRequests.shortUrl(
-        DEFAULT_URLS[vertical]
-      )}`
+  ({ prompt }) => prompt
 )
 
 describe('aloneScript', () => {
@@ -73,6 +63,19 @@ describe('aloneScript', () => {
     ])
     expect(script.reply[0]).toContain('example.com')
   })
+
+  test.each(['constructor', '__proto__', 'toString'])(
+    'ignores Object.prototype key "%s" instead of returning a broken reply',
+    prompt => {
+      const script = aloneScript(
+        { vertical: 'markdown', fullUrl: 'https://example.com' },
+        prompt
+      )
+      expect(script.recorded).toBe(false)
+      expect(Array.isArray(script.steps)).toBe(true)
+      expect(Array.isArray(script.reply)).toBe(true)
+    }
+  )
 
   test('the recording names its model and date', () => {
     expect(recorded.model).toMatch(/^Claude /)

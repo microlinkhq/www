@@ -3,17 +3,17 @@ import { useEffect, useState } from 'react'
 
 export const REPLY_DELAY_MS = 900
 
-export const useReplyDelay = asked => {
-  const [replied, setReplied] = useState(asked)
+export const useReplyDelay = run => {
+  const [replied, setReplied] = useState(run)
 
   useEffect(() => {
     if (prefersReducedMotion()) {
-      setReplied(asked)
+      setReplied(run)
       return undefined
     }
-    const timer = window.setTimeout(() => setReplied(asked), REPLY_DELAY_MS)
+    const timer = window.setTimeout(() => setReplied(run), REPLY_DELAY_MS)
     return () => window.clearTimeout(timer)
-  }, [asked])
+  }, [run])
 
-  return replied === asked
+  return replied === run || prefersReducedMotion()
 }

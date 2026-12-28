@@ -1,18 +1,20 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 
-export const useSentInput = ({ asked, typed }) => {
-  const [sent, setSent] = useState(false)
-  const typedLength = useRef(typed.length)
+export const useSentInput = ({ run, typed, autoTyping = false }) => {
+  const [state, setState] = useState({ run, sent: true })
 
-  useEffect(() => {
-    setSent(true)
-  }, [asked])
+  const submitted = state.run !== run && typed === run.prompt
 
-  useEffect(() => {
-    const typing = typed.length > typedLength.current && typed !== asked
-    if (typing) setSent(false)
-    typedLength.current = typed.length
-  }, [typed, asked])
+  if (submitted) {
+    setState({ run, sent: true })
+  } else if (autoTyping && state.sent) {
+    setState({ run, sent: false })
+  }
 
-  return { sent, edit: () => setSent(false) }
+  const sent = submitted ? true : autoTyping ? false : state.sent
+
+  return {
+    sent,
+    edit: () => setState({ run, sent: false })
+  }
 }

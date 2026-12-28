@@ -1,0 +1,243 @@
+import React from 'react'
+import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
+
+import AgentHero from '../../../../../../src/components/pages/home/agent-hero/index'
+import { AGENT_CYCLE } from '../../../../../../src/components/pages/home/agent-hero/examples'
+import { REPLY_DELAY_MS } from '../../../../../../src/components/pages/home/agent-hero/use-reply-delay'
+import heroDemoRequests from '../../../../../../src/components/pages/home/hero-demo-requests'
+import microlink from '../../../../../../src/helpers/microlink'
+import { mountInFakeDom } from '../../../../../utils/fake-dom'
+
+const { trackEvent } = vi.hoisted(() => ({ trackEvent: vi.fn() }))
+
+vi.mock('helpers/gtag', () => ({ trackEvent }))
+vi.mock('components/elements/Link', () => ({
+  Link: ({ href, children }) => <a href={href}>{children}</a>
+}))
+vi.mock('components/pages/home/agent-hero/alone-view', () =>
+  import('components/pages/home/agent-hero/alone-view?css-prop')
+)
+vi.mock('components/pages/home/output', async importOriginal => ({
+  ...(await importOriginal()),
+  default: ({ req }) => (
+    <div data-output={req.D.vertical}>{req.body?.data?.title || ''}</div>
+  )
+}))
+vi.mock('components/pages/home/hero/result-contents', () => ({
+  ErrorContent: () => <div data-error />,
+  RateLimitedContent: () => <div data-rate-limited />
+}))
+
+const { REQUEST_OPTS, SNAPSHOT_DEMOS } = heroDemoRequests
+
+const STEP_MS = 20
+const MAX_STEPS = 400
+const IDLE_MS = 2000
+
+const savedFile = path => {
+  const key = path.match(/([\w-]+)\.json$/)[1]
+  const demo = SNAPSHOT_DEMOS[key]
+  return {
+    apiUrl: microlink.apiUrl(demo.url, REQUEST_OPTS[demo.vertical]),
+    body: { status: 'success', data: { title: `saved ${key}` } },
+    headers: { 'server-timing': 'total;dur=1' }
+  }
+}
+
+const answer = async path => ({ ok: true, json: async () => savedFile(path) })
+
+let page
+let live
+let fetchedPaths
+
+const createRange = () => ({
+  setStart () {},
+  setStartBefore () {},
+  setStartAfter () {},
+  selectNodeContents () {},
+  collapse () {}
+})
+
+const mountAgentHero = async ({
+  Component = AgentHero,
+  fetch = path => {
+    fetchedPaths.push(path)
+    return answer(path)
+  },
+  window
+} = {}) => {
+  page = await mountInFakeDom(<Component />, {
+    window: {
+      location: { search: '', pathname: '/', hash: '' },
+      history: { state: null, replaceState: () => {} },
+      performance: globalThis.performance,
+      setTimeout: globalThis.setTimeout,
+      clearTimeout: globalThis.clearTimeout,
+      requestAnimationFrame: run => setTimeout(run, 16),
+      cancelAnimationFrame: id => clearTimeout(id),
+      matchMedia: () => ({ matches: false }),
+      navigator: {},
+      Image: class {},
+      NodeFilter: { SHOW_TEXT: 4 },
+      getSelection: () => ({
+        rangeCount: 0,
+        removeAllRanges () {},
+        addRange () {}
+      }),
+      fetch,
+      ...window
+    }
+  })
+  page.document.createRange = createRange
+}
+
+const editor = () => page.byLabel('Tell the agent what to do')
+const sendButton = () => page.byLabel('Send')
+const mcpSwitch = () => page.byLabel('Microlink MCP')
+const editorText = () => editor().textContent.replace(/\u00a0/g, ' ')
+const pill = label =>
+  page.all(
+    node =>
+      node.nodeName === 'BUTTON' &&
+      node.childNodes.at(-1)?.textContent === label
+  )[0]
+
+const until = async condition => {
+  for (let step = 0; step < MAX_STEPS; step++) {
+    if (condition()) return
+    await page.wait(STEP_MS)
+  }
+  throw new Error(`condition never met; text is "${page.text()}"`)
+}
+
+const typeInEditor = async text => {
+  await page.focus(editor())
+  editor().textContent = text
+  await page.input(editor())
+}
+
+beforeEach(() => {
+  vi.useFakeTimers()
+  trackEvent.mockClear()
+  live = []
+  fetchedPaths = []
+  vi.spyOn(microlink, 'request').mockImplementation(
+    url =>
+      new Promise((resolve, reject) => {
+        live.push({
+          url,
+          succeed: title => resolve({ status: 'success', data: { title } }),
+          reject
+        })
+      })
+  )
+})
+
+afterEach(async () => {
+  await page.unmount()
+  vi.restoreAllMocks()
+  vi.useRealTimers()
+})
+
+describe('AgentHero interactions', () => {
+  test('opens with an empty composer, disabled Send, and ignores Enter while empty', async () => {
+    await mountAgentHero()
+    await until(() => page.text().includes('saved screenshot'))
+    expect(editorText()).toBe('')
+    expect(page.props(sendButton()).disabled).toBe(true)
+    expect(page.text()).toContain(AGENT_CYCLE[0])
+
+    await page.focus(editor())
+    await page.press(editor(), 'Enter')
+    expect(live).toEqual([])
+    expect(page.text()).toContain('saved screenshot')
+  })
+
+  test('precaches every AGENT_CYCLE demo including animated', async () => {
+    vi.resetModules()
+    const { default: FreshAgentHero } = await import(
+      '../../../../../../src/components/pages/home/agent-hero/index'
+    )
+    await mountAgentHero({ Component: FreshAgentHero })
+    await page.wait(IDLE_MS)
+    const keys = fetchedPaths.map(path => path.match(/([\w-]+)\.json$/)[1])
+    expect(keys).toContain('animated')
+    expect(keys).toContain('pdf')
+    expect(keys).toContain('screenshot')
+  })
+
+  test('clicking a product pill shows char 1 immediately, clears on send, and logs no provider', async () => {
+    await mountAgentHero()
+    await until(() => page.text().includes('saved screenshot'))
+
+    await page.click(pill('PDF'))
+    expect(editorText()).toBe('g')
+    expect(trackEvent).toHaveBeenCalledWith('hero run request', {
+      product: 'pdf',
+      source: 'menu'
+    })
+
+    await until(
+      () =>
+        editorText() === '' &&
+        page.text().includes('generate PDF of raycast.com')
+    )
+    await page.wait(REPLY_DELAY_MS)
+    expect(page.text()).toContain('saved pdf')
+    expect(page.props(sendButton()).disabled).toBe(true)
+  })
+
+  test('clicking the same example pill again still clears the composer after re-running', async () => {
+    await mountAgentHero()
+    await until(() => page.text().includes('saved screenshot'))
+
+    await page.click(pill('Screenshot'))
+    expect(editorText()).toBe('t')
+    await until(() => editorText() === '')
+    expect(page.props(sendButton()).disabled).toBe(true)
+  })
+
+  test('typing while a live request loads restores the previous bubble and keeps the typed text', async () => {
+    await mountAgentHero()
+    await until(() => page.text().includes('saved screenshot'))
+
+    await typeInEditor('take screenshot of slow.example.com')
+    await page.press(editor(), 'Enter')
+    expect(live.map(({ url }) => url)).toEqual(['https://slow.example.com'])
+    expect(page.text()).toContain('take screenshot of slow.example.com')
+
+    await typeInEditor('x')
+    expect(editorText()).toBe('x')
+    expect(page.text()).toContain(AGENT_CYCLE[0])
+    expect(page.text()).toContain('saved screenshot')
+    expect(page.text()).not.toContain('take screenshot of slow.example.com')
+  })
+
+  test('clicking Lighthouse runs its example prompt even after typing a custom URL', async () => {
+    await mountAgentHero({ window: { matchMedia: () => ({ matches: true }) } })
+    await until(() => page.text().includes('saved screenshot'))
+
+    await typeInEditor('take screenshot of custom.example.com')
+    await page.click(pill('Lighthouse'))
+    expect(live.map(({ url }) => url)).toEqual(['https://simonwillison.net'])
+    expect(page.text()).toContain('run lighthouse audit of simonwillison.net')
+    expect(editorText()).toBe('')
+  })
+
+  test('toggling Microlink MCP switches between tool output and the recorded reply without a delay', async () => {
+    await mountAgentHero({ window: { matchMedia: () => ({ matches: true }) } })
+    await until(() => page.text().includes('saved screenshot'))
+    expect(mcpSwitch().attributes['aria-checked']).toBe('true')
+
+    await page.click(mcpSwitch())
+    expect(mcpSwitch().attributes['aria-checked']).toBe('false')
+    expect(page.text()).toContain('take screenshots here.')
+    expect(page.text()).not.toContain('saved screenshot')
+
+    await page.click(pill('PDF'))
+    expect(page.text()).toContain('generate PDF of raycast.com')
+    await page.click(mcpSwitch())
+    expect(page.text()).toContain('saved pdf')
+    expect(page.text()).not.toContain('Using')
+  })
+})

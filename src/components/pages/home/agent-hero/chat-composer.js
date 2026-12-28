@@ -11,7 +11,7 @@ import styled from 'styled-components'
 
 import { useSentInput } from './use-sent-input'
 
-const SEND_SIZE = '36px'
+const SEND_SIZE = ['44px', '44px', '36px', '36px']
 const SEND_ICON_SIZE = 18
 const FIELD_RADIUS = '24px'
 const EMPTY_PROMPT = parse('')
@@ -36,16 +36,16 @@ const Field = styled.div`
   })};
 
   &:has([contenteditable='true']:focus) {
-    border-color: ${colors.link};
+    ${theme({ borderColor: 'link' })};
   }
 `
 
 const Send = styled.button`
   appearance: none;
   touch-action: manipulation;
-  width: ${SEND_SIZE};
-  height: ${SEND_SIZE};
   ${theme({
+    width: SEND_SIZE,
+    height: SEND_SIZE,
     display: 'inline-flex',
     alignItems: 'center',
     justifyContent: 'center',
@@ -74,14 +74,18 @@ export const ChatComposer = ({
   dText,
   req,
   canRun,
+  autoTyping,
   onPromptChange,
   onEditorClick,
   onEditorFocus,
   setIsFocused,
-  handleRun,
-  asked
+  handleRun
 }) => {
-  const { sent, edit } = useSentInput({ asked, typed: dText })
+  const { sent, edit } = useSentInput({
+    run: req.D,
+    typed: dText,
+    autoTyping
+  })
 
   return (
     <Field>
@@ -101,7 +105,8 @@ export const ChatComposer = ({
         onFocus={onEditorFocus}
         onBlur={() => setIsFocused(false)}
         onSubmit={() => {
-          editorRef.current.blur()
+          if (sent || !canRun) return
+          editorRef.current?.blur()
           handleRun()
         }}
       />

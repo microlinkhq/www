@@ -1,6 +1,5 @@
 import { Link } from 'components/elements/Link'
 import { Microlink } from 'components/logos'
-import { REDUCED_MOTION_MEDIA } from 'helpers/reduced-motion'
 import { colors, theme, transition } from 'theme'
 import React from 'react'
 import styled from 'styled-components'
@@ -92,21 +91,19 @@ const Switch = styled.button`
   })};
 
   &[aria-checked='true'] ${Track} {
-    background: ${colors.link};
+    ${theme({ bg: 'link' })};
   }
 
   &[aria-checked='true'] ${Track}::after {
     transform: translateX(${THUMB_TRAVEL});
   }
 
-  &:focus-visible ${Track} {
-    outline: 2px solid ${colors.link};
-    outline-offset: 2px;
-  }
+  &:focus-visible {
+    outline: none;
 
-  ${REDUCED_MOTION_MEDIA} {
-    ${Track}::after {
-      transition: none;
+    ${Track} {
+      outline: 2px solid ${colors.link};
+      outline-offset: 2px;
     }
   }
 `

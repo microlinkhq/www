@@ -230,10 +230,39 @@ describe('hero connect menu', () => {
     const html = renderMarkup(<ConnectMenu />)
     expect(html).toContain('aria-haspopup="dialog"')
     expect(html).toContain('aria-expanded="false"')
-    expect(html).toContain('Connect Microlink')
+    expect(html).toContain('aria-label="Connect Microlink"')
+    expect(html).toContain('Connect')
+    expect(html).toContain('Microlink')
     expect(html).not.toContain('role="dialog"')
     expect(html).not.toContain('aria-controls')
     expect(html.match(/<img /g)).toHaveLength(TRIGGER_LOGOS.length)
+  })
+
+  test('compact hides the trigger logos and "Microlink" on narrow phones while keeping its accessible name', () => {
+    const regular = styledTree(<ConnectMenu />)
+    const compact = styledTree(<ConnectMenu compact />)
+    const triggerOf = tree => tree.byLabel('Connect Microlink')
+    const detailOf = tree =>
+      tree.find(
+        node => node.nodeName === 'SPAN' && node.textContent === ' Microlink'
+      )
+    const logosOf = tree =>
+      tree.find(
+        node =>
+          node.nodeName === 'SPAN' && node.attributes['aria-hidden'] === 'true'
+      )
+
+    expect(compact.styleOf(triggerOf(compact))).toContain('padding-left:12px')
+    expect(compact.styleOf(detailOf(compact))).toContain('display:none')
+    expect(compact.mediaStyleOf(detailOf(compact), 'min-width')).toContain(
+      'display:inline'
+    )
+    expect(compact.styleOf(logosOf(compact))).toContain('display:none')
+    expect(compact.mediaStyleOf(logosOf(compact), 'min-width')).toContain(
+      'display:inline-flex'
+    )
+    expect(regular.styleOf(detailOf(regular))).not.toContain('display:none')
+    expect(regular.styleOf(logosOf(regular))).not.toContain('display:none')
   })
 
   test('a press on the trigger keeps focus where it is, so Safari never blurs the open menu before the click', () => {

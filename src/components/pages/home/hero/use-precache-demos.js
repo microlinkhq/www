@@ -11,16 +11,16 @@ const warmImage = url => {
   image.src = url
 }
 
-export const usePrecacheDemos = () =>
+export const usePrecacheDemos = (cycle = CYCLE) =>
   useEffect(
     () =>
       whenIdle(() =>
         precacheDemos({
-          keys: precacheKeys(CYCLE, PROVIDERS),
+          keys: precacheKeys(cycle, PROVIDERS),
           fetchSnapshot: fetchDemoSnapshot,
           warmImage,
           saveData: Boolean(window.navigator.connection?.saveData)
         })
       ),
-    []
+    [cycle]
   )

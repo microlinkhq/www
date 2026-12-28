@@ -5,7 +5,7 @@ import {
 } from 'components/pages/home/hero/result-contents'
 import { REDUCED_MOTION_MEDIA } from 'helpers/reduced-motion'
 import { riseIn } from 'helpers/rise-in'
-import { colors, theme, timings } from 'theme'
+import { theme, timings } from 'theme'
 import { Plug } from 'lucide-react'
 import React from 'react'
 import styled, { keyframes } from 'styled-components'
@@ -69,10 +69,14 @@ const Reply = styled.p`
 const Spinner = styled.span`
   width: ${ICON_SIZE}px;
   height: ${ICON_SIZE}px;
-  border: 2px solid ${colors.black10};
-  border-top-color: ${colors.black50};
   animation: ${spin} 700ms linear infinite;
-  ${theme({ borderRadius: '50%', flexShrink: 0 })};
+  ${theme({
+    border: 2,
+    borderColor: 'black10',
+    borderTopColor: 'black50',
+    borderRadius: '50%',
+    flexShrink: 0
+  })};
 
   ${REDUCED_MOTION_MEDIA} {
     animation: none;
@@ -150,13 +154,20 @@ const ATTACHMENT = {
 }
 
 export const BotResult = ({ req, replied = true }) => {
+  if (req.status === 'idle') return null
   const status = replied ? req.status : 'loading'
   const attachment = ATTACHMENT[status]
   const settled = status !== 'loading'
   return (
     <Result data-status={status}>
       <ToolCall>
-        {settled ? <Plug size={ICON_SIZE} aria-hidden='true' /> : <Spinner />}
+        {settled
+          ? (
+            <Plug size={ICON_SIZE} aria-hidden='true' />
+            )
+          : (
+            <Spinner aria-hidden='true' />
+            )}
         <span>
           {TOOL_VERB[status]} <ToolName>{toolName(req.D.vertical)}</ToolName>
           {!settled && '…'}

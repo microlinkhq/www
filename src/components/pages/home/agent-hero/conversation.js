@@ -25,7 +25,7 @@ const Window = styled.div`
     width: '100%',
     maxWidth: WINDOW_MAX_WIDTH,
     mx: 'auto',
-    mt: [4, 4, 0, 0],
+    mt: [4, 4, 4, 0],
     textAlign: 'left'
   })};
 `
@@ -40,8 +40,8 @@ const Thread = styled.div`
     maxWidth: THREAD_MAX_WIDTH,
     mx: 'auto',
     py: 3,
-    height: ['auto', 'auto', THREAD_HEIGHT, THREAD_HEIGHT],
-    minHeight: ['320px', '320px', 0, 0],
+    height: ['auto', 'auto', 'auto', THREAD_HEIGHT],
+    minHeight: ['320px', '320px', '320px', 0],
     overflowY: 'auto'
   })};
 `
@@ -84,12 +84,12 @@ const ComposerSlot = styled.div`
 `
 
 export const Conversation = ({ asked, req, enabled, onToggle, children }) => {
-  const replied = useReplyDelay(asked)
+  const replied = useReplyDelay(req.D)
   const threadRef = useRef(null)
 
   useEffect(() => {
-    threadRef.current.scrollTop = 0
-  }, [asked])
+    if (threadRef.current) threadRef.current.scrollTop = 0
+  }, [req.D])
 
   return (
     <Window

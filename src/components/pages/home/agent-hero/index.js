@@ -5,7 +5,7 @@ import { useHeroDemo } from 'components/pages/home/hero/use-hero-demo'
 import Caption from 'components/patterns/Caption/Caption'
 import { riseInStagger } from 'helpers/rise-in'
 import { breakpoints, space, theme } from 'theme'
-import React, { useState } from 'react'
+import React from 'react'
 import styled from 'styled-components'
 
 import { ChatComposer } from './chat-composer'
@@ -20,8 +20,8 @@ const CONTENT_MAX_WIDTH = '1240px'
 const COPY_MAX_WIDTH = '600px'
 const STACKED_COLUMNS = 'minmax(0, 1fr)'
 const SPLIT_COLUMNS = 'minmax(0, 1fr) minmax(0, 600px)'
-const SPLIT_ALIGN = ['center', 'center', 'left', 'left']
-const SPLIT_MEDIA = `@media (min-width: ${breakpoints[1]})`
+const SPLIT_ALIGN = ['center', 'center', 'center', 'left']
+const SPLIT_MEDIA = `@media (min-width: ${breakpoints[2]})`
 const CONTENT_BLOCKS = 2
 const EXAMPLE_HOLD_MS = 10000
 
@@ -45,7 +45,7 @@ const Content = styled.div`
     gridTemplateColumns: [
       STACKED_COLUMNS,
       STACKED_COLUMNS,
-      SPLIT_COLUMNS,
+      STACKED_COLUMNS,
       SPLIT_COLUMNS
     ],
     alignItems: 'center',
@@ -63,7 +63,7 @@ const Copy = styled.div`
     width: '100%',
     minWidth: 0,
     maxWidth: COPY_MAX_WIDTH,
-    mx: ['auto', 'auto', 0, 0],
+    mx: ['auto', 'auto', 'auto', 0],
     textAlign: SPLIT_ALIGN
   })};
 
@@ -74,19 +74,13 @@ const Copy = styled.div`
   }
 `
 
-const useAskedPrompt = ({ run, typed }) => {
-  const [asked, setAsked] = useState({ run, prompt: typed })
-  if (asked.run !== run) setAsked({ run, prompt: typed })
-  return asked.run === run ? asked.prompt : typed
-}
-
 const AgentHero = () => {
   const { sectionRef, req, composer } = useHeroDemo({
     cycle: AGENT_CYCLE,
     pauseMs: EXAMPLE_HOLD_MS,
     typePicks: true
   })
-  const asked = useAskedPrompt({ run: req.D, typed: composer.dText })
+  const asked = req.D.prompt
   const { enabled, toggle } = useMicrolinkSwitch()
 
   return (
@@ -107,10 +101,7 @@ const AgentHero = () => {
           <HeroActions />
           <ExampleList
             current={req.D}
-            onPick={example =>
-              example.demo
-                ? composer.pickProvider(example)
-                : composer.pickVertical(example.vertical)}
+            onPick={example => composer.pickExample(example)}
           />
         </Copy>
         <Conversation
@@ -119,7 +110,7 @@ const AgentHero = () => {
           enabled={enabled}
           onToggle={toggle}
         >
-          <ChatComposer {...composer} asked={asked} />
+          <ChatComposer {...composer} />
         </Conversation>
       </Content>
     </Section>
