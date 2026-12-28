@@ -21,25 +21,79 @@ const runSnippet = async (snippet, response) => {
   return { client, log }
 }
 
-describe.each(LIVE_EXAMPLES)('snippet for $id', example => {
-  const { url, data, network, apiKey, meta, ...options } = example.request
-  const { snippet } = toPanel(example)
+const PAGE = `https://example.com/${'a'.repeat(80)}`
+const PATTERN = 'https://example.com/api/*'
+const RULE = { selector: 'h1', attr: 'text' }
 
-  test('sends the request that is checked against the live API', async () => {
-    const { client, log } = await runSnippet(snippet, example.response)
-    const rest = Object.keys(options).length > 0 ? [options] : []
-    const method = network ? client.network : client.extract
-    expect(method).toHaveBeenCalledWith(url, network ?? data, ...rest)
-    expect(log).toHaveBeenCalledWith(example.response)
-  })
+const EDGE_EXAMPLES = [
+  {
+    id: 'a network request with no options, on a long url',
+    request: { url: PAGE, network: PATTERN, meta: false },
+    response: { network: [] }
+  },
+  {
+    id: 'rules and network together, with metadata',
+    request: {
+      url: PAGE,
+      data: { title: RULE },
+      network: PATTERN,
+      meta: true
+    },
+    response: { title: 'A title' }
+  },
+  {
+    id: 'quotes, backslashes and new lines',
+    request: {
+      url: "https://example.com/it's",
+      data: {
+        title: {
+          selector: 'a[title="x"]',
+          type: ['pattern', '^\\d+\\"$']
+        },
+        note: { selector: '[alt="it\'s"]', attr: 'a\nb' }
+      },
+      meta: false
+    },
+    response: { title: "it's", note: {} }
+  },
+  {
+    id: 'field names that cannot be variables',
+    request: {
+      url: PAGE,
+      data: { 'og:title': RULE, '2x': RULE, default: RULE },
+      meta: false
+    },
+    response: { 'og:title': 'a', '2x': 'b', default: 'c' }
+  }
+]
 
-  test('shows the response that is checked against the live API', async () => {
-    const comment = snippet.split('// → ')[1].replaceAll(/^\/\/ /gm, '')
-    const shown = await new AsyncFunction(`return (${comment})`)()
-    expect(shown).toEqual(example.response)
-  })
+describe.each([...LIVE_EXAMPLES, ...EDGE_EXAMPLES])(
+  'snippet for $id',
+  example => {
+    const { url, data, network, apiKey, meta, ...options } = example.request
+    const { snippet } = toPanel(example)
 
-  test('is already formatted, so the editor does not reflow it', async () => {
-    expect((await prettier(snippet)).trim()).toBe(snippet)
-  })
-})
+    test('sends the request that is checked against the live API', async () => {
+      const { client, log } = await runSnippet(snippet, example.response)
+      const sent = {
+        ...(data && network && { network }),
+        ...options,
+        ...(meta && { meta })
+      }
+      const rest = Object.keys(sent).length > 0 ? [sent] : []
+      const method = data ? client.extract : client.network
+      expect(method).toHaveBeenCalledWith(url, data ?? network, ...rest)
+      expect(log).toHaveBeenCalledWith(example.response)
+    })
+
+    test('shows the response that is checked against the live API', async () => {
+      const comment = snippet.split('// → ')[1].replaceAll(/^\/\/ /gm, '')
+      const shown = await new AsyncFunction(`return (${comment})`)()
+      expect(shown).toEqual(example.response)
+    })
+
+    test('is already formatted, so the editor does not reflow it', async () => {
+      expect((await prettier(snippet)).trim()).toBe(snippet)
+    })
+  }
+)

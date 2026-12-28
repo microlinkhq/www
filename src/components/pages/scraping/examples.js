@@ -123,7 +123,7 @@ export const LIVE_EXAMPLES = [
   {
     id: 'network',
     title: 'The data behind the page',
-    description: 'Scroll, and keep the JSON the page loads.',
+    description: 'Scroll, and keep the JSON it loads, shortened here.',
     request: {
       url: 'https://quotes.toscrape.com/scroll',
       apiKey: API_KEY_PLACEHOLDER,
