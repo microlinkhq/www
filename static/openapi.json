@@ -1340,7 +1340,7 @@
             }
           },
           "422": {
-            "description": "The target url answered, but it cannot produce the requested result. Codes: EDOWNLOAD, EHTMLNESTED, EPAGERANGE, EPDFTOOLARGE.",
+            "description": "The target url answered, but it cannot produce the requested result. Typical codes: EDOWNLOAD, EHTMLNESTED, EPAGERANGE, EPDFTOOLARGE.",
             "content": {
               "application/json": {
                 "schema": {
