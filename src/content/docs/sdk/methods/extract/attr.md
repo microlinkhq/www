@@ -179,16 +179,16 @@ const { article } = await microlink.extract('https://example.com', {
   article: {
     selector: 'body',
     attr: {
-      title: [
+      summary: [
         { selector: 'h2', attr: 'text' },
-        { selector: 'h1', attr: 'text' }
+        { selector: 'p', attr: 'text' }
       ]
     }
   }
 })
 
 console.log(article)
-// => { title: 'Example Domain' }
+// => { summary: 'This domain is for use in documentation examples without needing permission…' }
 ```
 
 A nested rule with `attr: 'markdown'` takes the same <Link href='/docs/guides/content-conversion/url-to-markdown' children='Markdown options' /> as a top-level one: `exclude`, `toc`, `images`, `links` and `chunk`.
