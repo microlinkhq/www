@@ -23,15 +23,13 @@ const Field = styled.button`
     pl: 3,
     pr: 3,
     py: 3,
+    bg: 'white',
     border: 1,
     borderRadius: 3,
     textAlign: 'left'
   })};
   ${({ $highlight }) =>
-    theme({
-      bg: $highlight ? 'pinky' : 'white',
-      borderColor: $highlight ? 'link' : 'black20'
-    })};
+    theme({ borderColor: $highlight ? 'link' : 'black20' })};
   cursor: pointer;
   touch-action: manipulation;
   transition: border-color ${transition.short}, box-shadow ${transition.short};
