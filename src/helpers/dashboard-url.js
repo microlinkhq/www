@@ -1,10 +1,14 @@
 import {
+  AD_KEYS,
+  CLICK_ID_KEYS,
   UTM_KEYS,
   hasUtms,
   normalizePath,
   parseUtms,
   pickUtms,
-  truncate
+  truncate,
+  validClickId,
+  validVisitId
 } from './attribution'
 
 export const DASHBOARD_URL = 'https://dashboard.microlink.io'
@@ -155,6 +159,9 @@ export const eventLocation = pathname => {
   return segment || 'home'
 }
 
+const cleanParam = (key, value) =>
+  CLICK_ID_KEYS.includes(key) ? validClickId(value) : truncate(value)
+
 export const dashboardParams = ({
   cta,
   product,
@@ -162,6 +169,7 @@ export const dashboardParams = ({
   requests,
   pathname,
   attribution,
+  adClick,
   search
 } = {}) => {
   const currentPath = normalizePath(pathname)
@@ -179,15 +187,20 @@ export const dashboardParams = ({
   const params = [
     ['from', landing],
     ['ref', attribution ? attribution.referrer_host : undefined],
+    ['vid', attribution ? validVisitId(attribution.vid) : undefined],
     ['product', resolvedProduct],
     ...UTM_KEYS.map(key => [key, utms[key]]),
+    ...[...CLICK_ID_KEYS, ...AD_KEYS].map(key => [
+      key,
+      adClick ? adClick[key] : undefined
+    ]),
     ['cta', cta],
     ['redirect', isInternalRedirect(redirect) ? redirect : undefined],
     ['requests', isRequestVolume(requests) ? String(requests) : undefined]
   ]
 
   return params
-    .map(([key, value]) => [key, truncate(value)])
+    .map(([key, value]) => [key, cleanParam(key, value)])
     .filter(([, value]) => Boolean(value))
 }
 

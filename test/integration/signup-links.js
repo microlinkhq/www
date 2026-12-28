@@ -19,15 +19,15 @@ const URL_BUILDER = /\b(?:signupUrl|dashboardUrl)\b/g
 const HAND_BUILT_SIGNUP =
   /dashboard\.microlink\.io\/signup|\bSIGNUP_PATH\b|['"`}]\/signup\b/g
 
-const JSX_SIGNUP_ATTRIBUTE =
-  /\b(?:href|to)\s*=\s*\{?\s*['"`](?:https?:)?\/\/dashboard\.microlink\.io\/signup/g
+const JSX_DASHBOARD_ATTRIBUTE =
+  /\b(?:href|to)\s*=\s*\{?\s*['"`](?:https?:)?\/\/dashboard\.microlink\.io\b/g
 
 const RULES = [
   {
     files: /\.(?:[cm]?[jt]sx?|json)$/,
     patterns: [URL_BUILDER, HAND_BUILT_SIGNUP]
   },
-  { files: /\.mdx?$/, patterns: [URL_BUILDER, JSX_SIGNUP_ATTRIBUTE] }
+  { files: /\.mdx?$/, patterns: [URL_BUILDER, JSX_DASHBOARD_ATTRIBUTE] }
 ]
 
 const hasRule = file => RULES.some(({ files }) => files.test(file))
@@ -72,7 +72,9 @@ describe('sign-up links', () => {
     ['post.md', "<a href='//dashboard.microlink.io/signup'>a</a>"],
     ['post.md', "<Link href={'https://dashboard.microlink.io/signup'} />"],
     ['post.md', '<Link href={`https://dashboard.microlink.io/signup`} />'],
-    ['post.md', '<Link to="https://dashboard.microlink.io/signup" />']
+    ['post.md', '<Link to="https://dashboard.microlink.io/signup" />'],
+    ['post.md', "<Link href='https://dashboard.microlink.io/login' />"],
+    ['post.md', '<a href="https://dashboard.microlink.io">a</a>']
   ])('a hand built link in %s is reported: %s', (file, src) => {
     expect(offencesIn(file, src)).not.toEqual([])
   })
