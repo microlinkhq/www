@@ -58,7 +58,8 @@ const OTHER_PRODUCT_PAGES = [
   'pages/alternative/serpapi.js',
   'pages/alternative/thumio.js',
   'pages/alternative/url2png.js',
-  'pages/alternative/urlbox.js'
+  'pages/alternative/urlbox.js',
+  'pages/free.js'
 ]
 
 const PRODUCT_PAGES = [
