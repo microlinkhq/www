@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, test, vi } from 'vitest'
 import AgentHero from '../../../../../../src/components/pages/home/agent-hero/index'
 import { AGENT_CYCLE } from '../../../../../../src/components/pages/home/agent-hero/examples'
 import { REPLY_DELAY_MS } from '../../../../../../src/components/pages/home/agent-hero/use-reply-delay'
+import { useSentInput } from '../../../../../../src/components/pages/home/agent-hero/use-sent-input'
 import heroDemoRequests from '../../../../../../src/components/pages/home/hero-demo-requests'
 import microlink from '../../../../../../src/helpers/microlink'
 import { mountInFakeDom } from '../../../../../utils/fake-dom'
@@ -151,6 +152,40 @@ describe('AgentHero interactions', () => {
     await page.press(editor(), 'Enter')
     expect(live).toEqual([])
     expect(page.text()).toContain('saved screenshot')
+
+    await typeInEditor('   ')
+    await page.press(editor(), 'Enter')
+    expect(live).toEqual([])
+    expect(page.document.activeElement).toBe(editor())
+  })
+
+  test('focusing during attract-cycle deletion does not re-run the already displayed example', async () => {
+    await mountAgentHero()
+    await until(() => page.text().includes('saved screenshot'))
+    await page.wait(2600)
+    await page.focus(editor())
+    expect(page.text()).not.toContain('Using')
+    expect(page.text()).toContain('saved screenshot')
+  })
+
+  test('useSentInput keeps the composer open after autoTyping stops until the new run arrives', async () => {
+    const run1 = { prompt: 'first' }
+    const run2 = { prompt: 'second' }
+    let current
+    const Probe = props => {
+      current = useSentInput(props)
+      return <div data-sent={String(current.sent)} />
+    }
+    page = await mountInFakeDom(
+      <Probe run={run1} typed='first' autoTyping={false} />
+    )
+    expect(current.sent).toBe(true)
+    await page.rerender(<Probe run={run1} typed='s' autoTyping />)
+    expect(current.sent).toBe(false)
+    await page.rerender(<Probe run={run1} typed='second' autoTyping={false} />)
+    expect(current.sent).toBe(false)
+    await page.rerender(<Probe run={run2} typed='second' autoTyping={false} />)
+    expect(current.sent).toBe(true)
   })
 
   test('precaches every AGENT_CYCLE demo including animated', async () => {
@@ -239,5 +274,22 @@ describe('AgentHero interactions', () => {
     await page.click(mcpSwitch())
     expect(page.text()).toContain('saved pdf')
     expect(page.text()).not.toContain('Using')
+  })
+
+  test('reduced motion skips scheduling the reply delay timer on new runs', async () => {
+    const scheduled = []
+    await mountAgentHero({
+      window: {
+        matchMedia: () => ({ matches: true }),
+        setTimeout: (fn, ms) => {
+          scheduled.push(ms)
+          return globalThis.setTimeout(fn, ms)
+        }
+      }
+    })
+    await until(() => page.text().includes('saved screenshot'))
+    scheduled.length = 0
+    await page.click(pill('PDF'))
+    expect(scheduled).not.toContain(REPLY_DELAY_MS)
   })
 })

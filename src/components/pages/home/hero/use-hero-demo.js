@@ -215,7 +215,8 @@ export const useHeroDemo = ({
   const onEditorFocus = () => {
     if (!anim.current.userTook) {
       const target = cycle[anim.current.ci]
-      const incomplete = anim.current.text !== target
+      const incomplete =
+        anim.current.phase === 'typing' && anim.current.text !== target
       takeOver(target)
       if (incomplete) runRequest(derive(target))
     } else {

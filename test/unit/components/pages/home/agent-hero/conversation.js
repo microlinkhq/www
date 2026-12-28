@@ -3,7 +3,10 @@ import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { describe, expect, test, vi } from 'vitest'
 
-import { AloneView } from '../../../../../../src/components/pages/home/agent-hero/alone-view'
+import {
+  AloneView,
+  aloneTimeline
+} from '../../../../../../src/components/pages/home/agent-hero/alone-view'
 import { Conversation } from '../../../../../../src/components/pages/home/agent-hero/conversation'
 import { ExampleList } from '../../../../../../src/components/pages/home/agent-hero/example-list'
 import {
@@ -67,7 +70,9 @@ const count = (html, text) => html.split(text).length - 1
 describe('Conversation', () => {
   test('without Microlink, the agent says it cannot and shows no result', () => {
     const html = render(false)
+    expect(html).toContain('data-mode="alone"')
     expect(html).toContain('aria-checked="false"')
+    expect(html).toContain('Not connected')
     expect(html).toContain(ASKED)
     expect(html).toContain('take screenshots here.')
     expect(html).toContain('Start of a real Claude')
@@ -76,7 +81,9 @@ describe('Conversation', () => {
 
   test('with Microlink, the same prompt gets the tool result', () => {
     const html = render(true)
+    expect(html).toContain('data-mode="microlink"')
     expect(html).toContain('aria-checked="true"')
+    expect(html).toContain('Connected')
     expect(html).toContain('<a href="/integrations">Microlink MCP</a>')
     expect(html).toContain(ASKED)
     expect(html).toContain('microlink_screenshot')
@@ -86,13 +93,35 @@ describe('Conversation', () => {
   })
 
   test.each([
-    ['loading', 'Using', 'data-output'],
-    ['error', 'Failed', 'data-output'],
-    ['rate-limited', 'Limit reached', 'data-output']
-  ])('a %s request says so and shows no result', (status, note, absent) => {
-    const html = render(true, { status, D })
-    expect(html).toContain(note)
-    expect(html).not.toContain(absent)
+    ['loading', 'Using', null, 'data-output'],
+    [
+      'error',
+      'Failed',
+      'Microlink returned an error for this page.',
+      'data-output'
+    ],
+    [
+      'rate-limited',
+      'Limit reached',
+      'The free daily limit for this demo is used up.',
+      'data-output'
+    ]
+  ])(
+    'a %s request says so and shows no result',
+    (status, note, reply, absent) => {
+      const html = render(true, { status, D })
+      expect(html).toContain(note)
+      if (reply) expect(html).toContain(reply)
+      expect(html).not.toContain(absent)
+    }
+  )
+
+  test('omits the output attachment when a success request has no body yet', () => {
+    const html = renderToStaticMarkup(
+      <BotResult req={{ status: 'success', D }} replied />
+    )
+    expect(html).toContain('Here’s the screenshot of apple.com.')
+    expect(html).not.toContain('data-output')
   })
 
   test('shows the tool running until the reply is due', () => {
@@ -145,6 +174,12 @@ describe('Conversation', () => {
         })
       ).not.toBe('Here’s the result from example.com.')
     }
+    expect(
+      replyFor({
+        status: 'success',
+        D: { vertical: 'unknown', fullUrl: 'https://example.com' }
+      })
+    ).toBe('Here’s the result from example.com.')
     expect(toolName('animated')).toBe('microlink_screenshot')
     expect(toolName('pdf')).toBe('microlink_pdf')
     expect(toolName('text')).toBe('microlink_extract')
@@ -161,24 +196,32 @@ describe('Conversation', () => {
     }
   })
 
-  test('AloneView pluralizes overflow steps and preserves unmatched markdown delimiters', () => {
+  test('AloneView schedules step timings, shows counts and statuses, pluralizes overflow, and keeps unmatched delimiters', () => {
+    expect(aloneTimeline([]).replyAt).toBe(0)
+    expect(aloneTimeline([1, 2]).stepAt(1)).toBe(600)
+    expect(aloneTimeline([1, 2]).replyAt).toBe(1500)
+    expect(aloneTimeline([1, 2, 3, 4, 5]).replyAt).toBe(2700)
+
     const makeStep = i => ({
       tool: 'fetch',
       target: `host-${i}.com`,
-      status: null,
-      count: 1
+      status: i === 1 ? 'HTTP 503' : null,
+      count: i === 1 ? 2 : 1
     })
     const five = renderToStaticMarkup(
       <AloneView
         script={{
           recorded: false,
           steps: [1, 2, 3, 4, 5].map(makeStep),
-          reply: ['Unmatched **bold and `code stay intact.']
+          reply: ['**unmatched bold', '`unmatched code']
         }}
       />
     )
+    expect(five).toContain('Fetched host-1.com ×2')
+    expect(five).toContain('HTTP 503')
     expect(five).toContain('and 1 more step<')
-    expect(five).toContain('Unmatched **bold and `code stay intact.')
+    expect(five).toContain('**unmatched bold')
+    expect(five).toContain('`unmatched code')
 
     const six = renderToStaticMarkup(
       <AloneView
