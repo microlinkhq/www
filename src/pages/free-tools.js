@@ -117,8 +117,8 @@ const FreeToolsPage = () => (
             pt: [4, null, 5]
           })}
         >
-          Need these as an API instead of a web page? Every tool here is one
-          HTTP call. Read the{' '}
+          Need these as an API instead of a web page? The same jobs run on our{' '}
+          <Link href='/free'>free APIs</Link>, one HTTP call each. Read the{' '}
           <Link href='/docs/api/getting-started/overview'>documentation</Link>{' '}
           or see <Link href='/pricing'>pricing</Link> for higher volumes.
         </Text>

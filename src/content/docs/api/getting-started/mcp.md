@@ -47,7 +47,7 @@ Use this `mcpServers` entry:
 }
 ```
 
-Sign up for a free API key at [dashboard.microlink.io](https://dashboard.microlink.io/signup): {FREE_PLAN_REQUESTS_PER_DAY} requests per day with proxy, headers and ttl. Paid plans at [microlink.io/pricing](/pricing) add volume.
+Sign up for a [free API key](/free) at [dashboard.microlink.io](https://dashboard.microlink.io/signup): {FREE_PLAN_REQUESTS_PER_DAY} requests per day with proxy, headers and ttl. Paid plans at [microlink.io/pricing](/pricing) add volume.
 
 ## Usage
 

@@ -40,8 +40,9 @@ export const getFaqQuestions = () => {
         <>
           <div>
             Yes. Sign up for a free API key and you get{' '}
-            {FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests a day on every product,
-            Search, proxy, headers and ttl included, no credit card. See the{' '}
+            {FREE_PLAN_REQUESTS_PER_DAY}&nbsp;requests a day on{' '}
+            <Link href='/free'>every product</Link>, Search, proxy, headers and
+            ttl included, no credit card. See the{' '}
             <Link href='/docs/api/basics/endpoint'>endpoint docs</Link>.
           </div>
           <div>

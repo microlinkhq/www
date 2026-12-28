@@ -180,7 +180,8 @@ export const FAQ_ITEMS = [
     answer: (
       <>
         <div>
-          Yes. A free account gives you {FREE_PLAN_REQUESTS_PER_DAY}
+          Yes. A <Link href='/free'>free account</Link> gives you{' '}
+          {FREE_PLAN_REQUESTS_PER_DAY}
           &nbsp;requests per day with proxy, headers, ttl and Search included,
           no credit card.
         </div>

@@ -118,6 +118,7 @@ const ToolsPage = () => (
             pt: [4, null, 5]
           })}
         >
+          Build your own on the <Link href='/free'>free Microlink APIs</Link>.
           More tools are on the way.{' '}
           <Link href='mailto:hello@microlink.io'>Let&nbsp;us&nbsp;know</Link>{' '}
           what you'd like to see next.

@@ -41,7 +41,9 @@ const FreePlanSignupLink = () => {
 const FreePlanCard = ({ nameAs }) => (
   <PricingCard id={planCardId('free')}>
     <PlanName as={nameAs}>Free</PlanName>
-    <PlanTagline>Every API to build and try with. No card needed.</PlanTagline>
+    <PlanTagline>
+      <Link href='/free'>Every API</Link> to build and try with. No card needed.
+    </PlanTagline>
     <Box css={theme({ pt: [3, 3, 4, 4] })}>
       <PriceTag prices={0} />
       <Text
