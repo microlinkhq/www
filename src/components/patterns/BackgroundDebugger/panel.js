@@ -150,7 +150,7 @@ const Lab = ({ initial }) => {
 
 const copy = text => window.navigator.clipboard.writeText(text)
 
-export const PageControls = () =>
+const PageControls = () =>
   createPortal(
     <Leva
       titleBar={{ title: 'Background debugger', position: PANEL_POSITION }}
