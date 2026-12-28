@@ -180,7 +180,7 @@ const { article } = await microlink.extract('https://example.com', {
     selector: 'body',
     attr: {
       summary: [
-        { selector: 'h2', attr: 'text' },
+        { selector: 'p.summary', attr: 'text' },
         { selector: 'p', attr: 'text' }
       ]
     }
@@ -191,7 +191,9 @@ console.log(article)
 // => { summary: 'This domain is for use in documentation examples without needing permission…' }
 ```
 
-A nested rule with `attr: 'markdown'` takes the same <Link href='/docs/guides/content-conversion/url-to-markdown' children='Markdown options' /> as a top-level one: `exclude`, `toc`, `images`, `links` and `chunk`.
+A list in a nested `selector` or `selectorAll` falls back the same way, as one rule per selector. Lists inside lists multiply, and a request that expands them into more than 500 rules fails with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery).
+
+A nested rule with `attr: 'markdown'` takes the same <Link href='/docs/guides/content-conversion/url-to-markdown' children='Markdown options' /> as a top-level one: `exclude`, `toc`, `images`, `links` and `chunk`. In a list of fallback rules, one that fails to render hands over to the next rule.
 
 ## Fallback values
 
