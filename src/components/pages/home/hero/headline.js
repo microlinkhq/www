@@ -33,7 +33,7 @@ const OneLineHeading = styled(Heading)`
   }
 `
 
-const GlintHeading = styled(Heading)`
+export const GlintHeading = styled(Heading)`
   ${theme({
     fontSize: 'inherit',
     fontStyle: 'italic',

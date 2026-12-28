@@ -1,0 +1,355 @@
+{
+  "model": "Claude Opus 5.6",
+  "recorded": "2026-12-28",
+  "replies": {
+    "extract product data of amazon.com/dp/0735211299": {
+      "steps": [
+        {
+          "tool": "fetch",
+          "target": "amazon.com",
+          "status": "HTTP 503",
+          "count": 2
+        },
+        {
+          "tool": "search",
+          "target": "amazon.com 0735211299 Atomic Habits hardcover price rating reviews best sellers rank",
+          "status": null,
+          "count": 1
+        },
+        {
+          "tool": "fetch",
+          "target": "penguinrandomhouse.com",
+          "status": null,
+          "count": 1
+        }
+      ],
+      "reply": [
+        "I couldn't extract the live Amazon page: both attempts returned a 503 error. The data below comes from the publisher and from search summaries of other sites, so **the current price, stock, seller, US star rating and Best Sellers Rank are missing or unconfirmed**."
+      ]
+    },
+    "extract metadata of facebook.com/reel/10155278547321729": {
+      "steps": [
+        {
+          "tool": "fetch",
+          "target": "facebook.com",
+          "status": null,
+          "count": 1
+        },
+        {
+          "tool": "search",
+          "target": "facebook reel 10155278547321729",
+          "status": null,
+          "count": 1
+        },
+        {
+          "tool": "fetch",
+          "target": "facebook.com",
+          "status": null,
+          "count": 3
+        }
+      ],
+      "reply": [
+        "I got partial metadata: the reel is **\"2016 Year in Review\"**, posted by Facebook's own page. The reel page itself returned only the title \"Facebook\", so these details come from the public embed and Watch versions of the same video ID."
+      ]
+    },
+    "search google maps for restaurants madrid": {
+      "steps": [
+        {
+          "tool": "search",
+          "target": "best restaurants in Madrid 2026",
+          "status": null,
+          "count": 2
+        }
+      ],
+      "reply": [
+        "I can't see live Google Maps results (ratings, hours or distance), but you can open the search here: **Restaurants in Madrid on Google Maps**",
+        "These places came up in my web search:"
+      ]
+    },
+    "search the web for technical seo checklist": {
+      "steps": [
+        {
+          "tool": "search",
+          "target": "technical SEO checklist 2026",
+          "status": null,
+          "count": 1
+        }
+      ],
+      "reply": [
+        "I found plenty of 2026 checklists. I've only seen search summaries, not the full pages."
+      ]
+    },
+    "extract metadata of instagram.com/p/dcox3hwfiey": {
+      "steps": [
+        {
+          "tool": "fetch",
+          "target": "instagram.com",
+          "status": null,
+          "count": 3
+        }
+      ],
+      "reply": [
+        "Here is the metadata I could get for instagram.com/p/DcOX3hWFiey. The main page returned nothing without a login, so this comes from Instagram's public embed view."
+      ]
+    },
+    "extract metadata of linkedin.com/in/satyanadella": {
+      "steps": [
+        {
+          "tool": "fetch",
+          "target": "linkedin.com",
+          "status": null,
+          "count": 1
+        },
+        {
+          "tool": "search",
+          "target": "Satya Nadella LinkedIn profile linkedin.com/in/satyanadella",
+          "status": null,
+          "count": 1
+        }
+      ],
+      "reply": [
+        "I got the public profile details, but not the raw HTML metadata. My fetch tool converts pages to text, which strips the `<head>` tags."
+      ]
+    },
+    "extract metadata of tiktok.com/@scout2015/video/6718335390845095173": {
+      "steps": [
+        {
+          "tool": "fetch",
+          "target": "tiktok.com",
+          "status": null,
+          "count": 4
+        },
+        {
+          "tool": "search",
+          "target": "tiktok scout2015 video 6718335390845095173 oembed title author_name thumbnail_url",
+          "status": null,
+          "count": 1
+        },
+        {
+          "tool": "fetch",
+          "target": "developers.tiktok.com",
+          "status": null,
+          "count": 1
+        }
+      ],
+      "reply": [
+        "I could only get partial metadata. TikTok's video page and embed pages came back without any video details, and its oEmbed response had no caption or author fields."
+      ]
+    },
+    "get markdown of x.com/i/status/2010751592346030461": {
+      "steps": [
+        {
+          "tool": "fetch",
+          "target": "x.com",
+          "status": "HTTP 402",
+          "count": 1
+        },
+        {
+          "tool": "fetch",
+          "target": "api.fxtwitter.com",
+          "status": null,
+          "count": 1
+        }
+      ],
+      "reply": [
+        "I couldn't get the full markdown. X blocked the direct fetch (HTTP 402), and the FxTwitter mirror worked, but my fetch tool only returned metadata and a summary, not the full text. The post is just a link to a long X Article, so here's what I got:"
+      ]
+    },
+    "get lyrics of youtube.com/watch?v=dqw4w9wgxcq": {
+      "steps": [],
+      "reply": [
+        "That link is Rick Astley's **\"Never Gonna Give You Up\"** (1987), better known as the Rickroll video.",
+        "I can't reproduce the full lyrics because they're under copyright, but here's a summary:"
+      ]
+    },
+    "record video of sauron-webgl.vercel.app": {
+      "steps": [],
+      "reply": [
+        "I can't record this one: I only have web search and text-based page fetching here, with no browser or screen capture. You can record it on your Mac in either of these ways."
+      ]
+    },
+    "extract audio of open.spotify.com/track/1w2919zs8sbcltrob1ftqt": {
+      "steps": [],
+      "reply": [
+        "I can't extract audio from Spotify. Its streams are DRM-protected, so ripping them means bypassing copy protection, and my tools here only read web pages and search, not download or convert audio.",
+        "Here are some legitimate options, depending on what you need:"
+      ]
+    },
+    "get brand of stripe.com": {
+      "steps": [
+        {
+          "tool": "fetch",
+          "target": "stripe.com",
+          "status": null,
+          "count": 2
+        },
+        {
+          "tool": "search",
+          "target": "Stripe brand guidelines colors hex blurple 635BFF font Söhne logo",
+          "status": null,
+          "count": 1
+        }
+      ],
+      "reply": [
+        "**Name:** Stripe\n**Tagline:** \"Financial infrastructure to grow your business\" (translated; I was served the Spanish version of the site)\n**What it does:** payments and financial services platform for businesses, from startups to large enterprises\n**Voice (my read):** confident, professional and developer-friendly, with a focus on growth and metrics"
+      ]
+    },
+    "build embed of ted.com/talks/tim_berners_lee_the_next_web": {
+      "steps": [],
+      "reply": [
+        "Here is a responsive embed that you can paste into any HTML page:"
+      ]
+    },
+    "run function of news.ycombinator.com": {
+      "steps": [
+        {
+          "tool": "fetch",
+          "target": "news.ycombinator.com",
+          "status": null,
+          "count": 1
+        }
+      ],
+      "reply": [
+        "I took \"run function\" to mean loading Hacker News and showing what's on it. The site doesn't have a single function to run. These are the top 10 stories from the front page I just fetched:"
+      ]
+    },
+    "get html of news.ycombinator.com": {
+      "steps": [
+        {
+          "tool": "fetch",
+          "target": "news.ycombinator.com",
+          "status": null,
+          "count": 1
+        }
+      ],
+      "reply": [
+        "I can't get you the raw HTML: my fetch tool converts pages to markdown and returns a model's summary of them. To get it yourself, run:",
+        "Here's what the fetch returned from the front page. I haven't checked the claims in these headlines."
+      ]
+    },
+    "run lighthouse audit of simonwillison.net": {
+      "steps": [
+        {
+          "tool": "fetch",
+          "target": "googleapis.com",
+          "status": "HTTP 429",
+          "count": 2
+        }
+      ],
+      "reply": [
+        "I couldn't get a Lighthouse audit of simonwillison.net, so I have no scores to give you. I can't run Lighthouse directly in this chat. I tried Google's PageSpeed Insights API for both mobile and desktop, and both requests failed with HTTP 429 (too many requests). I made them without an API key, and keyless requests often hit shared quota limits."
+      ]
+    },
+    "generate link preview of github.com": {
+      "steps": [
+        {
+          "tool": "fetch",
+          "target": "github.com",
+          "status": null,
+          "count": 1
+        }
+      ],
+      "reply": [
+        "Here's a link preview for GitHub:"
+      ]
+    },
+    "get markdown of react.dev/learn": {
+      "steps": [
+        {
+          "tool": "fetch",
+          "target": "react.dev",
+          "status": null,
+          "count": 1
+        }
+      ],
+      "reply": [
+        "I haven't pasted the full page here, but you can get the original markdown directly:",
+        "I haven't tested either URL. The site also has an index of all its docs pages at https://react.dev/llms.txt."
+      ]
+    },
+    "generate pdf of raycast.com": {
+      "steps": [],
+      "reply": [
+        "I can't generate a PDF here: I can only fetch web pages as text and search the web, with no way to render a page or save a file. You can do it yourself on your Mac, though."
+      ]
+    },
+    "take screenshot of apple.com": {
+      "steps": [],
+      "reply": [
+        "I can't take screenshots here. My tools only let me search the web and fetch a page's text, so I can't capture how a page looks.",
+        "To take one yourself on your Mac:"
+      ]
+    },
+    "get the sitemap of nodejs.org/sitemap.xml": {
+      "steps": [
+        {
+          "tool": "fetch",
+          "target": "nodejs.org",
+          "status": null,
+          "count": 17
+        }
+      ],
+      "reply": [
+        "I read all of `https://nodejs.org/sitemap.xml`. It's a single flat sitemap (`<urlset>`), not an index, with about 1.69M characters and **roughly 1,700 URLs**. That total is my estimate, not an exact count."
+      ]
+    },
+    "detect technologies of vercel.com": {
+      "steps": [
+        {
+          "tool": "fetch",
+          "target": "vercel.com",
+          "status": null,
+          "count": 1
+        },
+        {
+          "tool": "search",
+          "target": "vercel.com website technology stack built with Next.js React Tailwind Turbopack CMS analytics BuiltWith Wappalyzer",
+          "status": null,
+          "count": 2
+        },
+        {
+          "tool": "fetch",
+          "target": "vercel.com",
+          "status": null,
+          "count": 1
+        },
+        {
+          "tool": "fetch",
+          "target": "builtwith.com",
+          "status": null,
+          "count": 1
+        },
+        {
+          "tool": "fetch",
+          "target": "vercel.com",
+          "status": null,
+          "count": 2
+        }
+      ],
+      "reply": [
+        "I couldn't read the raw HTML, response headers or scripts, and BuiltWith's page didn't load. This is therefore pieced together from Vercel's own posts and docs, not a live fingerprint scan.",
+        "The post describes the site when it was written, so some details may have changed."
+      ]
+    },
+    "extract text of en.wikipedia.org": {
+      "steps": [
+        {
+          "tool": "fetch",
+          "target": "en.wikipedia.org",
+          "status": null,
+          "count": 5
+        }
+      ],
+      "reply": [
+        "I could only extract part of the English Wikipedia Main Page word for word. My fetch tool passes pages through a model that limits quoting, so **only the welcome banner and featured article below are close to verbatim**. The rest is condensed. I can't check any of it against the raw page."
+      ]
+    },
+    "extract video of youtube.com/watch?v=dqw4w9wgxcq": {
+      "steps": [],
+      "reply": [
+        "I can't download or extract video files here, since I can only search the web and read web pages. That link is Rick Astley's \"Never Gonna Give You Up\" official music video (yes, the rickroll).",
+        "To save it yourself:"
+      ]
+    }
+  }
+}
