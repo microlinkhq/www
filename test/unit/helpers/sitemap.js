@@ -164,6 +164,49 @@ describe('a partial answer', () => {
   })
 })
 
+describe('a partial answer whose errors have codes', () => {
+  const problem = (code, message = 'It was not read') => ({
+    url: 'https://a.com/',
+    ...(code && { code }),
+    message
+  })
+  const answer = (...errors) => ({ total: 1, errors })
+  const LATE = 'The sitemap was not read in time'
+
+  test.each(['ETIMEOUT', 'EROBOTSTIMEOUT', 'ELINKSTIMEOUT', 'ECOUNTTIMEOUT'])(
+    'is told by %s, whatever the message says',
+    code => {
+      expect(isPartial(answer(problem('ESTATUS'), problem(code)))).toBe(true)
+    }
+  )
+
+  test('is not told by a message', () => {
+    expect(isPartial(answer(problem('ESTATUS', LATE)))).toBe(false)
+    expect(
+      isPartial(answer(problem('EMAXFILES', 'Not read: 1,120 or more')))
+    ).toBe(false)
+  })
+
+  test('is not told by a full list, which counts what it leaves out', () => {
+    const failed = Array(99).fill(problem('ESTATUS'))
+    const others = 'Others not listed: 5'
+    expect(isPartial(answer(...failed, problem('ESTATUS', others)))).toBe(false)
+    expect(isPartial(answer(...failed, problem('ETIMEOUT', others)))).toBe(true)
+  })
+
+  test('is one with under half of the highest total of its list', () => {
+    expect(isPartial(answer(problem('ESTATUS')), 100)).toBe(true)
+  })
+
+  test('is still told by the message of an older answer joined with it', () => {
+    const joined = joinAnswers(
+      { ...answer(problem(undefined, LATE)), pages: [] },
+      { ...answer(problem('ESTATUS')), pages: [], cursor: null }
+    )
+    expect(isPartial(joined)).toBe(true)
+  })
+})
+
 describe('fetchSitemap', () => {
   const CLIENT = {
     response: {

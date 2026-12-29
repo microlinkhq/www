@@ -30,16 +30,24 @@ export const fetchSitemap = async (
   return data.sitemap
 }
 
+const TIMEOUT_CODE = /TIMEOUT$/
+
 const OUT_OF_TIME = / in time\b| or more$/
 
 export const MAX_ERRORS_PER_ANSWER = 100
 
 const LEAST_SHARE_OF_TOTAL = 0.5
 
+const isOutOfTime = ({ code, message }) =>
+  code ? TIMEOUT_CODE.test(code) : OUT_OF_TIME.test(message)
+
+const canHideErrors = errors =>
+  errors.length >= MAX_ERRORS_PER_ANSWER && !errors.some(({ code }) => code)
+
 export const isPartial = ({ total, errors }, highestTotal = 0) =>
   total < highestTotal * LEAST_SHARE_OF_TOTAL ||
-  errors.length >= MAX_ERRORS_PER_ANSWER ||
-  errors.some(({ message }) => OUT_OF_TIME.test(message))
+  canHideErrors(errors) ||
+  errors.some(isOutOfTime)
 
 const isMoreComplete = (answer, other) =>
   answer.total > other.total ||
