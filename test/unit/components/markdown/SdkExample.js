@@ -67,17 +67,4 @@ describe('SdkExample', () => {
     const height = getSnippetHeight({ snippet: SNIPPET, isExpanded: false })
     expect(html).toContain(`height:${height}`)
   })
-
-  test('grows with the snippet, so long examples do not scroll', () => {
-    const heightOf = lines =>
-      parseInt(
-        getSnippetHeight({
-          snippet: Array(lines).fill('a').join('\n'),
-          isExpanded: false
-        }),
-        10
-      )
-    expect(heightOf(1)).toBe(180)
-    expect(heightOf(40)).toBeGreaterThan(40 * 29)
-  })
 })

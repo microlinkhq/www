@@ -97,13 +97,32 @@ describe('the SDK example runner', () => {
 
   test.each([
     ['throws before any request', "throw new TypeError('boom')"],
-    ['uses a name the reader lacks', `${REQUEST}\nmissing()`]
+    ['uses a name the reader lacks', `${REQUEST}\nmissing()`],
+    ['throws after its request', `${REQUEST}\nnull.title`]
   ])('fails a snippet that %s', async (_, code) => {
     await expect(runSnippet(code)).rejects.toThrow()
   })
 
-  test('accepts a snippet that fails on the empty reply', async () => {
-    await expect(runSnippet(`${REQUEST}\nnull.title`)).resolves.toHaveLength(1)
+  test('counts a request made after reading the reply', async () => {
+    const code = [
+      `const { image } = ${REQUEST}`,
+      'const [first] = image.sizes',
+      "console.log('' + first.url, Object.values(first))",
+      'for (const size of image.sizes) await size',
+      REQUEST
+    ].join('\n')
+    await expect(runSnippet(code)).resolves.toHaveLength(2)
+  })
+
+  test.each([
+    ['a copy of a wrapped example', '```js\nfirst\n```'],
+    ['a tilde fence', '~~~js\nsecond\n~~~'],
+    ['a longer fence with a title', '````javascript title\nthird\n````']
+  ])('finds %s outside a wrapper', (_, bare) => {
+    const wrapped =
+      "<SdkExample mqlCode={{ url: 'a' }}>\n\n```js\nfirst\n```\n\n</SdkExample>\n"
+    expect(staticExamples(wrapped)).toEqual([])
+    expect(staticExamples(`${wrapped}\n${bare}\n`)).toHaveLength(1)
   })
 
   test('records the headers a snippet forwards to the page', async () => {

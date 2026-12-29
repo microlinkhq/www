@@ -54,12 +54,12 @@ const images = await microlink.images('https://verlok.github.io/vanilla-lazyload
 
 </SdkExample>
 
-Or let the page render first so the real `src` is in place:
+A gallery built in the browser has no images until it renders, so wait for them:
 
 <SdkExample mqlCode={{
-  url: 'https://verlok.github.io/vanilla-lazyload/demos/image_basic.html',
+  url: 'https://picsum.photos/images',
   prerender: true,
-  scroll: 'img:last-of-type',
+  waitForSelector: 'img[src*="367/267"]',
   meta: false,
   data: {
     images: {
@@ -71,9 +71,9 @@ Or let the page render first so the real `src` is in place:
 }}>
 
 ```js
-const images = await microlink.images('https://verlok.github.io/vanilla-lazyload/demos/image_basic.html', {
+const images = await microlink.images('https://picsum.photos/images', {
   prerender: true,
-  scroll: 'img:last-of-type'
+  waitForSelector: 'img[src*="367/267"]'
 })
 ```
 

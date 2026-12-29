@@ -56,7 +56,7 @@ const emails = await microlink.emails('https://microlink.io', {
 
 </SdkExample>
 
-Addresses on a contact page rendered on the client:
+Render a contact page and wait for its content before reading it:
 
 <SdkExample mqlCode={{
   url: 'https://www.python.org/about/help/',

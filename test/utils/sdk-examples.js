@@ -16,7 +16,8 @@ const SDK_IMPORT = /^import .* from 'microlink\.io'$/gm
 
 const DECLARES_CLIENT = /const microlink = /
 
-const JS_FENCE = /^```(?:js|javascript|ts)\n(.*?)^```$/gms
+const JS_FENCE =
+  /^ {0,3}(`{3,}|~{3,}) *(?:js|jsx|javascript|mjs|cjs|ts|tsx)\b[^\n]*\n(.*?)^ {0,3}\1[`~]* *$/gms
 
 const SDK_EXAMPLE =
   /<SdkExample mqlCode=\{(\{.*?\})\}>\n\n```js\n(.*?)^```\n\n<\/SdkExample>/gms
@@ -34,20 +35,28 @@ export const sdkDocs = () =>
 export const sdkExamples = source =>
   [...source.matchAll(SDK_EXAMPLE)].map(match => ({
     mqlCode: vm.runInThisContext(`(${match[1]})`),
-    code: match[2]
+    code: match[2],
+    start: match.index,
+    end: match.index + match[0].length
   }))
 
 export const staticExamples = source => {
-  const runnable = new Set(sdkExamples(source).map(({ code }) => code))
+  const wrappers = sdkExamples(source)
   return [...source.matchAll(JS_FENCE)]
-    .map(match => match[1])
-    .filter(code => !runnable.has(code))
+    .filter(
+      ({ index }) =>
+        !wrappers.some(({ start, end }) => index > start && index < end)
+    )
+    .map(match => match[2])
 }
 
 const emptyReply = () =>
-  new Response(JSON.stringify({ status: 'success', data: { results: [] } }), {
-    headers: { 'content-type': 'application/json' }
-  })
+  new Response(
+    JSON.stringify({ status: 'success', data: { results: [], insights: {} } }),
+    {
+      headers: { 'content-type': 'application/json' }
+    }
+  )
 
 const readerGlobals = () => ({
   player: {},
@@ -69,14 +78,42 @@ export const recordRequests = async run => {
     return emptyReply()
   }
   try {
-    await run().catch(error => {
-      if (requests.length === 0 || error instanceof ReferenceError) throw error
-    })
+    await run()
   } finally {
     globalThis.fetch = fetch
     functionPacker.compress = compress
   }
   return requests
+}
+
+const unreadReply = () => {
+  const value = new Proxy(() => {}, {
+    get: (_, key) => {
+      if (key === 'then') return undefined
+      if (key === Symbol.iterator) return () => [value][Symbol.iterator]()
+      if (key === Symbol.toPrimitive) return () => ''
+      return value
+    },
+    apply: () => value,
+    ownKeys: () => []
+  })
+  return value
+}
+
+const createAnsweringClient = options => {
+  const client = createClient(options)
+  return new Proxy(
+    {},
+    {
+      get: (_, key) =>
+        typeof client[key] === 'function'
+          ? async (...args) => {
+            await client[key](...args)
+            return unreadReply()
+          }
+          : unreadReply()
+    }
+  )
 }
 
 export const runSnippet = code => {
@@ -85,7 +122,7 @@ export const runSnippet = code => {
     ? body
     : `const microlink = createClient()\n${body}`
   const scope = {
-    createClient,
+    createClient: createAnsweringClient,
     MicrolinkError: createClient.MicrolinkError,
     process: { env: { MICROLINK_API_KEY: 'test-key' } },
     console: { log: () => {}, error: () => {} },
