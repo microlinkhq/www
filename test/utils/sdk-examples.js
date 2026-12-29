@@ -31,17 +31,18 @@ export const sdkDocs = () =>
       source: fs.readFileSync(path.join(SDK_DOCS_DIR, file), 'utf8')
     }))
 
-export const jsBlocks = source =>
-  [...source.matchAll(JS_FENCE)].map(match => ({
-    code: match[1],
-    index: match.index
-  }))
-
 export const sdkExamples = source =>
   [...source.matchAll(SDK_EXAMPLE)].map(match => ({
     mqlCode: vm.runInThisContext(`(${match[1]})`),
     code: match[2]
   }))
+
+export const staticExamples = source => {
+  const runnable = new Set(sdkExamples(source).map(({ code }) => code))
+  return [...source.matchAll(JS_FENCE)]
+    .map(match => match[1])
+    .filter(code => !runnable.has(code))
+}
 
 const emptyReply = () =>
   new Response(JSON.stringify({ status: 'success', data: { results: [] } }), {
@@ -75,7 +76,7 @@ export const recordRequests = async run => {
     globalThis.fetch = fetch
     functionPacker.compress = compress
   }
-  return { requests }
+  return requests
 }
 
 export const runSnippet = code => {

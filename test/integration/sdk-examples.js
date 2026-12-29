@@ -2,11 +2,11 @@ import { describe, expect, test } from 'vitest'
 
 import microlink from '../../src/helpers/microlink.js'
 import {
-  jsBlocks,
   recordRequests,
   runSnippet,
   sdkDocs,
-  sdkExamples
+  sdkExamples,
+  staticExamples
 } from '../utils/sdk-examples.js'
 
 const STATIC_EXAMPLES = {
@@ -37,7 +37,7 @@ const examples = docs.flatMap(({ file, source }) =>
 
 const PRO_HOST = 'pro.microlink.io'
 
-const sentBy = ({ requests }) =>
+const sentBy = requests =>
   requests.map(({ host, pathname, searchParams, headers }) => ({
     host: host === PRO_HOST ? 'api.microlink.io' : host,
     pathname,
@@ -47,26 +47,22 @@ const sentBy = ({ requests }) =>
 
 describe('SDK docs examples', () => {
   test('every JavaScript example is runnable or listed as static', () => {
-    const unexpected = docs.flatMap(({ file, source }) => {
-      const runnable = new Set(sdkExamples(source).map(({ code }) => code))
-      return jsBlocks(source)
-        .filter(({ code }) => !runnable.has(code))
+    const unexpected = docs.flatMap(({ file, source }) =>
+      staticExamples(source)
         .filter(
-          ({ code }) =>
-            !STATIC_EXAMPLES[file]?.some(marker => code.includes(marker))
+          code => !STATIC_EXAMPLES[file]?.some(marker => code.includes(marker))
         )
-        .map(({ code }) => `${file}: ${code.split('\n')[0]}`)
-    })
+        .map(code => `${file}: ${code.split('\n')[0]}`)
+    )
     expect(unexpected).toEqual([])
   })
 
   test('every static entry still names a static example', () => {
     const stale = Object.entries(STATIC_EXAMPLES).flatMap(([file, markers]) => {
       const { source } = docs.find(doc => doc.file === file)
-      const runnable = new Set(sdkExamples(source).map(({ code }) => code))
-      const statics = jsBlocks(source).filter(({ code }) => !runnable.has(code))
+      const statics = staticExamples(source)
       return markers
-        .filter(marker => !statics.some(({ code }) => code.includes(marker)))
+        .filter(marker => !statics.some(code => code.includes(marker)))
         .map(marker => `${file}: ${marker}`)
     })
     expect(stale).toEqual([])
@@ -90,7 +86,7 @@ describe('SDK docs examples', () => {
       const { url, ...options } = mqlCode
       const snippet = await runSnippet(code)
       const run = await recordRequests(() => microlink.request(url, options))
-      expect(snippet.requests, 'Run sends one request').toHaveLength(1)
+      expect(snippet, 'Run sends one request').toHaveLength(1)
       expect(sentBy(run)).toEqual(sentBy(snippet))
     }
   )
@@ -107,14 +103,13 @@ describe('the SDK example runner', () => {
   })
 
   test('accepts a snippet that fails on the empty reply', async () => {
-    const { requests } = await runSnippet(`${REQUEST}\nnull.title`)
-    expect(requests).toHaveLength(1)
+    await expect(runSnippet(`${REQUEST}\nnull.title`)).resolves.toHaveLength(1)
   })
 
   test('records the headers a snippet forwards to the page', async () => {
-    const { requests } = await runSnippet(
+    const [request] = await runSnippet(
       "await microlink.metadata('https://example.com', { headers: { 'x-api-header-cookie': 'a=1' } })"
     )
-    expect(requests[0].headers).toEqual([['x-api-header-cookie', 'a=1']])
+    expect(request.headers).toEqual([['x-api-header-cookie', 'a=1']])
   })
 })
