@@ -53,21 +53,32 @@ describe.skipIf(!API_KEY)('the sitemap examples on the live API', () => {
     'following the cursor lists every page once',
     async () => {
       const [first] = parameterExamples()
+      const listUrls = async sitemap => {
+        const answer = await list({ ...first, sitemap })
+        return {
+          urls: answer.pages.map(({ url }) => url),
+          cursor: answer.cursor
+        }
+      }
+      const whole = { ...first.sitemap, limit: 50_000 }
+
+      const before = await listUrls(whole)
       const urls = []
-      const totals = []
       let cursor
       do {
-        const answer = await list({
-          ...first,
-          sitemap: { ...first.sitemap, ...(cursor && { cursor }) }
+        const page = await listUrls({
+          ...first.sitemap,
+          ...(cursor && { cursor })
         })
-        urls.push(...answer.pages.map(({ url }) => url))
-        totals.push(answer.total)
-        ;({ cursor } = answer)
+        urls.push(...page.urls)
+        ;({ cursor } = page)
       } while (cursor)
+      const after = await listUrls(whole)
+
+      const stayed = before.urls.filter(url => after.urls.includes(url))
+      expect(stayed.length).toBeGreaterThan(first.sitemap.limit)
+      expect(urls).toEqual(expect.arrayContaining(stayed))
       expect(new Set(urls).size).toBe(urls.length)
-      expect(urls.length).toBeGreaterThanOrEqual(Math.min(...totals))
-      expect(urls.length).toBeLessThanOrEqual(Math.max(...totals))
     },
     TEST_TIMEOUT
   )
