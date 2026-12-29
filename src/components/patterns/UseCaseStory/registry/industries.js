@@ -125,7 +125,7 @@ export const INDUSTRIES = [
           kicker: 'Audit',
           title: 'Check how every page looks when it is shared.',
           body: 'The Metadata API normalizes title, description, image and logo for any URL, so broken or missing Open Graph tags show up in a spreadsheet instead of a Slack preview.',
-          note: 'When not to: for a full technical crawl of your own site, use a crawler. These recipes are for checking results and pages at the scale of a keyword or URL list.'
+          note: 'Start from the list of pages: the [sitemap parameter](/docs/api/parameters/sitemap) lists the pages of a site, up to 50,000 per request. When not to: for a full technical crawl of your own site, use a crawler. These recipes are for checking results and pages at the scale of a keyword or URL list.'
         }
       ]
     },

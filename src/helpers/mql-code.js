@@ -13,7 +13,7 @@ export const mqlCode = (url, options = {}) => {
     throw new Error('URL parameter is required and must be a string')
   }
 
-  const sdkOptions = withEmptyChunksEnabled(withEmptyBrandEnabled(options))
+  const sdkOptions = withEmptyChunksEnabled(withEmptyProductsEnabled(options))
   const { binding, sdkMethod, ...publicOptions } = sdkOptions
 
   const cliCommand = generateCliCommand(url, publicOptions)
@@ -70,8 +70,16 @@ const isMarkdownRule = rule => isOptionObject(rule) && rule.attr === 'markdown'
 
 const isFunctionRequest = options => typeof options.function === 'string'
 
-const withEmptyBrandEnabled = options =>
-  isEmptyOptionObject(options.brand) ? { ...options, brand: true } : options
+const PRODUCTS_ENABLED_WHEN_EMPTY = ['brand', 'sitemap']
+
+const withEmptyProductsEnabled = options => ({
+  ...options,
+  ...Object.fromEntries(
+    PRODUCTS_ENABLED_WHEN_EMPTY.filter(name =>
+      isEmptyOptionObject(options[name])
+    ).map(name => [name, true])
+  )
+})
 
 const withEmptyChunksEnabled = options => {
   if (isFunctionRequest(options)) return options
@@ -152,6 +160,7 @@ const METHOD_OPTIONS = {
     'preferCSSPageSize'
   ],
   brand: ['logo', 'colors', 'typography', 'layout', 'components'],
+  sitemap: ['include', 'exclude', 'subdomains', 'limit'],
   embed: ['maxWidth', 'maxHeight'],
   video: [],
   audio: [],
@@ -281,7 +290,8 @@ const DATA_PRODUCTS = [
   'data',
   'function',
   'brand',
-  'network'
+  'network',
+  'sitemap'
 ]
 
 const DATA_PRODUCTS_WITH_METHOD = ['screenshot', 'pdf', 'video', 'audio']
@@ -292,7 +302,10 @@ const soleProductOf = options => {
 }
 
 const combinesIntoMetadata = options =>
-  Boolean(options.brand || (options.network && !isFunctionRequest(options)))
+  Boolean(
+    options.brand ||
+      ((options.network || options.sitemap) && !isFunctionRequest(options))
+  )
 
 const INSIGHT_BINDINGS = { technologies: 'technologies', lighthouse: 'report' }
 
@@ -315,6 +328,7 @@ const methodsSendSameOptions = ({ insights, ...options }) =>
     ['screenshot', options.screenshot],
     ['pdf', options.pdf],
     ['brand', options.brand],
+    ['sitemap', options.sitemap],
     ['embed', options.iframe],
     ['video', options.video],
     ['audio', options.audio],
@@ -336,10 +350,13 @@ const translateToSdkCalls = ({ sdkMethod, ...options }) => {
   const selectsMeta = isOptionObject(meta) && !isEmptyOptionObject(meta)
   const withMeta = opts => (meta ? { meta, ...opts } : opts)
 
+  const sendsMeta =
+    meta === false || isOptionObject(meta) || (meta === true && rest.sitemap)
+
   const metadataCall = {
     method: 'metadata',
     binding: 'data',
-    opts: meta === false || isOptionObject(meta) ? { meta, ...rest } : rest
+    opts: sendsMeta ? { meta, ...rest } : rest
   }
 
   if (sdkMethod === 'metadata' || !methodsSendSameOptions(rest)) {
@@ -348,6 +365,17 @@ const translateToSdkCalls = ({ sdkMethod, ...options }) => {
 
   if (selectsMeta && !PRODUCTS_THAT_TAKE_META.includes(soleProductOf(rest))) {
     return [metadataCall]
+  }
+
+  if (!meta && soleProductOf(rest) === 'sitemap') {
+    const { sitemap, ...shared } = rest
+    return [
+      {
+        method: 'sitemap',
+        binding: '{ pages, total }',
+        opts: { ...toOwnOptions(sitemap), ...shared }
+      }
+    ]
   }
 
   const soleProduct = meta === false ? soleProductOf(rest) : undefined

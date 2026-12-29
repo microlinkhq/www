@@ -16,6 +16,7 @@ import {
   Layers,
   PanelsTopLeft,
   Link2,
+  Map as MapIcon,
   Phone,
   EighthNotes,
   Play,
@@ -180,6 +181,11 @@ export const METHOD_GROUPS = [
         title: 'links',
         icon: Link2,
         description: 'Matching hrefs as absolute, deduped URLs.'
+      },
+      {
+        title: 'sitemap',
+        icon: MapIcon,
+        description: 'Pages of a site, with change dates when it has them.'
       },
       {
         title: 'images',

@@ -52,6 +52,12 @@ const PRODUCTS_WITH_THEIR_OWN_BRANCH = [
   )
 ]
 
+const METHOD_VALUES = {
+  brand: true,
+  network: 'https://example.com/api/*',
+  sitemap: true
+}
+
 const PRODUCT_VALUES = {
   data: { title: { selector: 'h1' } },
   function: '() => 1'
@@ -64,17 +70,18 @@ describe('the SDK snippet keeps every product asked for', () => {
 
   test.each(
     PRODUCTS_WITH_THEIR_OWN_BRANCH.flatMap(product =>
-      ['brand', 'network'].map(method => [method, product])
+      Object.keys(METHOD_VALUES).map(method => [method, product])
     )
   )(
     '%s does not take over a request that also asks for %s',
     (method, product) => {
       const snippet = sdkCall('https://example.com', {
         meta: false,
-        [method]: 'https://example.com/api/*',
+        [method]: METHOD_VALUES[method],
         [product]: PRODUCT_VALUES[product] ?? true
       })
       expect(snippet).not.toContain(`microlink.${method}(`)
+      expect(snippet).toMatch(/microlink\.(metadata|function)\(/)
     }
   )
 })

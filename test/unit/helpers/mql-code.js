@@ -1477,6 +1477,90 @@ const { value } = await microlink.function(
     })
   })
 
+  describe('sitemap', () => {
+    const javaScriptOf = options => mqlCode(testUrl, options).JavaScript
+    const callOf = options =>
+      javaScriptOf(options).slice(javaScriptOf(options).indexOf('const {'))
+
+    test.each([[true], [{}]])('%j lists every page', sitemap => {
+      expect(javaScriptOf({ sitemap })).toContain(
+        `const { pages, total } = await microlink.sitemap('${testUrl}')`
+      )
+    })
+
+    test('sends an empty object as the API default in every language', () => {
+      expect(mqlCode(testUrl, { sitemap: {} }).cURL).toContain('sitemap=true')
+    })
+
+    test('passes its options and keeps the shared ones', () => {
+      const options = {
+        sitemap: {
+          include: ['/docs/*', '/blog/*'],
+          exclude: '/docs/api/*',
+          subdomains: true,
+          limit: 100
+        },
+        meta: false,
+        force: true
+      }
+      expect(callOf(options)).toBe(
+        `const { pages, total } = await microlink.sitemap('${testUrl}', {
+  include: [
+    "/docs/*",
+    "/blog/*"
+  ],
+  exclude: "/docs/api/*",
+  subdomains: true,
+  limit: 100,
+  force: true
+})`
+      )
+    })
+
+    test('a cursor stays on a metadata call, since the method pages by itself', () => {
+      const code = javaScriptOf({ sitemap: { limit: 2, cursor: 'abc' } })
+      expect(code).toContain('const data = await microlink.metadata(')
+      expect(code).toContain('cursor: "abc"')
+    })
+
+    test.each([[true], [{ title: true }]])(
+      'keeps meta %j, which is off by default next to sitemap',
+      meta => {
+        const code = javaScriptOf({ sitemap: true, meta })
+        expect(code).toContain('const data = await microlink.metadata(')
+        expect(code).toContain('meta: ')
+        expect(code).toContain('sitemap: true')
+      }
+    )
+
+    test.each(['screenshot', 'pdf', 'video', 'insights', 'brand', 'network'])(
+      'stays on one metadata call next to %s',
+      product => {
+        const code = javaScriptOf({
+          sitemap: true,
+          meta: false,
+          [product]: true
+        })
+        expect(code).toContain('const data = await microlink.metadata(')
+        expect(code).toContain('sitemap: true')
+      }
+    )
+
+    test('is a value for the function next to one', () => {
+      const code = javaScriptOf({ sitemap: true, function: '() => 1' })
+      expect(code).toContain('await microlink.function(')
+      expect(code).toContain('sitemap: true')
+    })
+
+    test('runs without an API key', () => {
+      for (const snippet of Object.values(
+        mqlCode(testUrl, { sitemap: true })
+      )) {
+        expect(snippet).not.toContain('MICROLINK_API_KEY')
+      }
+    })
+  })
+
   describe('network', () => {
     const network = 'https://github.com/api/*'
 

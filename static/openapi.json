@@ -1077,6 +1077,26 @@
             }
           },
           {
+            "name": "sitemap",
+            "in": "query",
+            "required": false,
+            "description": "List the pages of a website as JSON, with last change dates when the site gives them. Filter by path, include subdomains, and follow a cursor on large sites.",
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "boolean"
+                },
+                {
+                  "type": "object",
+                  "additionalProperties": true
+                }
+              ]
+            },
+            "externalDocs": {
+              "url": "https://microlink.io/docs/api/parameters/sitemap"
+            }
+          },
+          {
             "name": "staleTtl",
             "in": "query",
             "required": false,
