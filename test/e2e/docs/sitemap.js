@@ -1,17 +1,11 @@
 import { describe, expect, test } from 'vitest'
 
-import { flattenObject } from '../../../src/helpers/mql-code'
 import { parameterExamples } from '../../utils/sitemap-docs'
-import { API_KEY, TEST_TIMEOUT } from '../../utils/live-examples'
+import { API_KEY, TEST_TIMEOUT, run } from '../../utils/live-examples'
 
 const list = async options => {
-  const url = new URL('https://pro.microlink.io')
-  for (const [name, value] of Object.entries(flattenObject(options))) {
-    url.searchParams.set(name, value)
-  }
-  const response = await fetch(url, { headers: { 'x-api-key': API_KEY } })
-  const { data, message } = await response.json()
-  expect(response.status, message).toBe(200)
+  const { status, data, message } = await run(options)
+  expect(status, message).toBe('success')
   return data.sitemap
 }
 
