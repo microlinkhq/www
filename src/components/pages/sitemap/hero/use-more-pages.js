@@ -15,7 +15,8 @@ const listFrom = ({ previous, cursor, answer, isRepeated }) => ({
   cursor,
   answer,
   sitemap: previous ? joinAnswers(previous, answer) : answer,
-  needsRepeat: isPartial(answer) && !(isRepeated && answer.cursor)
+  needsRepeat:
+    isPartial(answer, previous?.total) && !(isRepeated && answer.cursor)
 })
 
 const repeatLast = async ({ previous, cursor, answer }, ask) =>

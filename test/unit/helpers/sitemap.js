@@ -133,9 +133,9 @@ describe('a partial answer', () => {
     expect(isPartial(answer(1, message))).toBe(false)
   })
 
-  test('gives way to a whole one, or to one with more pages', () => {
+  test('gives way to one with more pages, or as many and fewer errors', () => {
     const first = answer(5, LATE)
-    const whole = answer(4)
+    const whole = answer(5)
     const more = answer(6, LATE)
     const fewer = answer(3, LATE)
     expect(mostComplete(first, whole)).toBe(whole)
@@ -147,6 +147,14 @@ describe('a partial answer', () => {
     const first = answer(5, LATE)
     const blocked = answer(0, 'The sitemap answered 429')
     expect(mostComplete(first, blocked)).toBe(first)
+    expect(mostComplete(first, answer(0))).toBe(first)
+    expect(mostComplete(first, answer(5, LATE))).toBe(first)
+  })
+
+  test('is one with under half of the highest total of its list', () => {
+    expect(isPartial(answer(49), 100)).toBe(true)
+    expect(isPartial(answer(50), 100)).toBe(false)
+    expect(isPartial(answer(0))).toBe(false)
   })
 
   test('is any one with a full list of errors, whatever they say', () => {

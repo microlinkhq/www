@@ -19,12 +19,15 @@ const downloadTxt = pages => {
   saveBlob(blob, 'sitemap-urls.txt')
 }
 
-const isUnfinished = sitemap => Boolean(sitemap.cursor) || isPartial(sitemap)
+const isCutShort = ({ total, pages, cursor }) => !cursor && pages.length < total
+
+const isUnfinished = sitemap =>
+  Boolean(sitemap.cursor) || isPartial(sitemap) || isCutShort(sitemap)
 
 const countOf = sitemap => {
-  const { total, pages, cursor } = sitemap
+  const { total, pages } = sitemap
   const listed = formatNumber(pages.length)
-  if (cursor && total > pages.length) {
+  if (total > pages.length) {
     return `${listed} of ${formatNumber(total)} pages`
   }
   const count = pages.length === 1 ? '1 page' : `${listed} pages`
@@ -87,8 +90,8 @@ const LoadMore = ({
           textAlign: 'center'
         })}
       >
-        Some sitemaps were not read. Reading them again can find more pages, and
-        uses one more request.
+        The site did not send everything. Reading it again can find more pages,
+        and uses one more request.
       </Text>
     )}
     {error && (
@@ -222,6 +225,21 @@ export const Results = ({
           onLoadMore={onLoadMore}
           onRetryLoad={onRetryLoad}
         />
+      )}
+      {isCutShort(sitemap) && !canLoadMore && (
+        <Text
+          as='p'
+          css={theme({
+            m: 0,
+            pt: 3,
+            fontSize: 1,
+            color: 'black80',
+            textAlign: 'center'
+          })}
+        >
+          The site changed or stopped answering before the end of the list.
+          Reload this page later to list it again.
+        </Text>
       )}
       {errors.length > 0 && <UnreadSitemaps errors={errors} />}
     </Box>

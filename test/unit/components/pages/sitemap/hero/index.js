@@ -651,6 +651,20 @@ describe('sitemap hero', () => {
       expect(page.text()).toContain(B)
     })
 
+    test('is one the site blocks in the middle of a list', async () => {
+      await list(answerOf([A, B], { total: 4, cursor: 'after-b' }))
+      await press('Load more')
+      await settle(1, 'resolve', answerOf([]))
+      expect(page.text()).toContain('2 of 4 pages')
+      expect(buttonNamed('Load more')).toBeUndefined()
+
+      await press('Read again')
+      expect(sent(2)).toMatchObject({ cursor: 'after-b', force: true })
+      await settle(2, 'resolve', answerOf([C, D], { total: 4 }))
+      expect(page.text()).toContain('4 pages')
+      expect(buttonNamed('Copy all')).toBeDefined()
+    })
+
     test('without a cursor is not shown as the whole list', async () => {
       await list(partial([A, B]))
       expect(page.text()).toContain('2 pages so far')
@@ -707,6 +721,24 @@ describe('sitemap hero', () => {
     expect(page.text()).toContain('1 page so far')
     expect(buttonNamed('Read again')).toBeUndefined()
     expect(buttonNamed('Load more')).toBeDefined()
+  })
+
+  test('a list that ends before its total says so', async () => {
+    await mount()
+    await submit('example.com')
+    await settle(
+      0,
+      'resolve',
+      answerOf([FOUND_URL], { total: 10, cursor: 'x' })
+    )
+    await page.run(() => {
+      page.props(buttonNamed('Load more')).onClick()
+    })
+    await settle(1, 'resolve', answerOf([OTHER_URL], { total: 8 }))
+    expect(page.text()).toContain('2 of 10 pages')
+    expect(page.text()).toContain('Reload this page later to list it again.')
+    expect(buttonNamed('Copy loaded')).toBeDefined()
+    expect(buttonNamed('Read again')).toBeUndefined()
   })
 
   test('a full list of problems says there can be more', async () => {

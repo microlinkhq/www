@@ -34,14 +34,19 @@ const OUT_OF_TIME = / in time\b| or more$/
 
 export const MAX_ERRORS_PER_ANSWER = 100
 
-export const isPartial = ({ errors }) =>
+const LEAST_SHARE_OF_TOTAL = 0.5
+
+export const isPartial = ({ total, errors }, highestTotal = 0) =>
+  total < highestTotal * LEAST_SHARE_OF_TOTAL ||
   errors.length >= MAX_ERRORS_PER_ANSWER ||
   errors.some(({ message }) => OUT_OF_TIME.test(message))
 
+const isMoreComplete = (answer, other) =>
+  answer.total > other.total ||
+  (answer.total === other.total && answer.errors.length < other.errors.length)
+
 export const mostComplete = (first, repeated) =>
-  repeated.errors.length === 0 || repeated.total >= first.total
-    ? repeated
-    : first
+  isMoreComplete(repeated, first) ? repeated : first
 
 const COUNT_AT_THE_END = /: [\d,]+(?: or more)?$/
 

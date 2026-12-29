@@ -84,7 +84,7 @@ export const TOP_FAQ_ITEMS = [
     answer: (
       <>
         <div>
-          The site did not send all its sitemaps in time, so some pages can be
+          The site was too slow or blocked the request, so some pages can be
           missing. <b>Read again</b> asks for them once more before you load the
           next pages, and uses one request.
         </div>
