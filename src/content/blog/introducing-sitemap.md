@@ -123,7 +123,7 @@ Some sites refuse requests that come from a data center, even for their sitemap.
 
 We tried it on a travel site that blocks these requests. One request listed 48,512 pages in 13 seconds.
 
-It does not get past every block. There is a cap on how much one request reads through the proxy, and a file that stays blocked is listed in `errors`.
+It does not get past every block. One request reads up to 25 [blocked files](/docs/api/parameters/sitemap#blocked-sites) this way, and fewer on a site that is harder to open. A file that stays blocked is listed in `errors`.
 
 ## You can tell when a list is incomplete
 
