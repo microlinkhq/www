@@ -1,12 +1,8 @@
 import React from 'react'
-import { describe, expect, test, vi } from 'vitest'
+import { describe, expect, test } from 'vitest'
 
-import AgentHero from '../../../../../../src/components/pages/home/agent-hero/index?css-prop'
+import AgentHero from '../../../../../../src/components/pages/home/agent-hero/index'
 import { styledTree } from '../../../../../utils/styled-tree'
-
-vi.mock('components/pages/home/agent-hero/alone-view', () =>
-  import('components/pages/home/agent-hero/alone-view?css-prop')
-)
 
 const hero = styledTree(<AgentHero />)
 
