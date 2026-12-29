@@ -122,6 +122,7 @@ Our thanks to the researchers who have reported vulnerabilities to us:
   researchers={[
     { name: 'Daniel Wang', email: 'hello@danielwang.dev' },
     { name: 'Haaris B', email: 'haaris.blacktech@gmail.com' },
+    { name: 'Muhammad Suharto', email: 'mizumoeza@gmail.com' },
     {
       name: 'Peter Levashov',
       email: 'peter@severadao.ai',
