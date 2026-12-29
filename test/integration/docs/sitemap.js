@@ -4,7 +4,9 @@ import { mqlCode } from '../../../src/helpers/mql-code'
 import { codeFences, read } from '../../utils/mql-examples'
 import { PARAMETER_PAGE, parameterExamples } from '../../utils/sitemap-docs'
 
-const LANGUAGES = ['cURL', 'JavaScript', 'Python', 'Ruby', 'PHP', 'Golang']
+const LANGUAGES = Object.keys(
+  mqlCode('https://microlink.io', { sitemap: true })
+)
 
 const OPTIONS = ['include', 'exclude', 'subdomains', 'limit', 'cursor']
 
@@ -40,7 +42,9 @@ describe('the sitemap parameter page', () => {
     for (const { url, sitemap } of parameterExamples()) {
       const snippet = decodeURIComponent(mqlCode(url, { sitemap })[language])
       for (const [name, value] of Object.entries(sitemap)) {
-        for (const text of [name, ...[value].flat().map(String)]) {
+        const isBareFlag = language === 'CLI' && value === true
+        const values = isBareFlag ? [] : [value].flat().map(String)
+        for (const text of [name, ...values]) {
           expect(snippet).toContain(text)
         }
       }
