@@ -117,7 +117,12 @@ describe('the SDK example runner', () => {
   test.each([
     ['a copy of a wrapped example', '```js\nfirst\n```'],
     ['a tilde fence', '~~~js\nsecond\n~~~'],
-    ['a longer fence with a title', '````javascript title\nthird\n````']
+    ['a longer fence with a title', '````javascript title\nthird\n````'],
+    ['an indented fence', '   ```js\n   fourth\n   ```'],
+    ...['jsx', 'mjs', 'cjs', 'ts', 'tsx'].map(language => [
+      `a ${language} fence`,
+      `\`\`\`${language}\nother\n\`\`\``
+    ])
   ])('finds %s outside a wrapper', (_, bare) => {
     const wrapped =
       "<SdkExample mqlCode={{ url: 'a' }}>\n\n```js\nfirst\n```\n\n</SdkExample>\n"
