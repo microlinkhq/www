@@ -59,14 +59,20 @@ If one of the requests fails, the call throws a [MicrolinkError](/docs/sdk/getti
 With `for await`, you get the pages one by one, without waiting for the whole list or keeping it in memory:
 
 ```js
-for await (const page of microlink.sitemap('https://microlink.io')) {
+const list = microlink.sitemap('https://microlink.io')
+
+for await (const page of list) {
   console.log(page.url, page.lastmod)
+}
+
+if (list.errors.length > 0) {
+  console.warn('Pages can be missing', list.errors)
 }
 ```
 
 The next request is made only when the pages of the last one run out, and leaving the loop stops it. If a later request fails, the loop throws after giving you the earlier pages.
 
-The loop gives only pages. Use `await` when you need `total`, or `errors` to know if something is missing.
+The loop ends as usual when pages are missing. `list.errors` fills up while it reads, so check it once after the loop. Use `await` when you need `total`.
 
 ## How many requests it spends
 
@@ -81,9 +87,9 @@ Each request brings up to 50,000 pages, or about 8 MB, whichever comes first:
 
 Very long URLs can reach 8 MB before 50,000 pages, and then it takes more requests.
 
-When the list takes several requests and one runs out of time, its cursor could skip pages. The method repeats that request first, up to 3 times per list, and each repeat counts as one more. If the site is still too slow, the list goes on without those pages, and `errors` says `The sitemap was not read in time`.
+When the list takes several requests and one runs out of time, its cursor could skip pages. The method repeats that request first, up to 3 times per list, and each repeat counts as one more. If the site is still too slow, the list goes on without those pages, and `errors` says so, with an entry such as `The sitemap was not read in time`, or with 100 entries, the most one request lists.
 
-A site with more than 500 sitemap files is never listed whole, because a request reads only the first 500. `errors` then says how many were not read, so use `await` to know. The [limits](/docs/api/parameters/sitemap#limits) of the parameter apply here too.
+A site with more than 500 sitemap files is never listed whole, because a request reads only the first 500. `errors` then says how many were not read. The [limits](/docs/api/parameters/sitemap#limits) of the parameter apply here too.
 
 See [rate limit](/docs/api/basics/rate-limit) for the requests of each plan.
 
