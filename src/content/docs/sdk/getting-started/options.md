@@ -3,6 +3,7 @@ title: 'Options'
 description: 'How the Microlink SDK routes options, plus the shared options every method accepts: browser emulation, page lifecycle, cache, and request controls.'
 ---
 
+import { SdkExample } from 'components/markdown/SdkExample'
 import { PLANS } from 'helpers/pro-plans'
 
 import {
@@ -17,12 +18,23 @@ Every method accepts an options object as its last argument. Its keys are routed
 - **`headers`**: sent as HTTP request headers, never serialized into the URL.
 - **Everything else**: passed through as top-level API query parameters. The useful ones are listed below.
 
+<SdkExample mqlCode={{
+  url: 'https://example.com',
+  device: 'iPhone 11',
+  meta: false,
+  screenshot: {
+    fullPage: true
+  }
+}}>
+
 ```js
 const { url } = await microlink.screenshot('https://example.com', {
   fullPage: true,
   device: 'iPhone 11'
 })
 ```
+
+</SdkExample>
 
 Here `fullPage` nests under [screenshot](/docs/api/parameters/screenshot) while `device` stays a top-level [query parameter](/docs/api/parameters/device).
 
@@ -42,6 +54,19 @@ Any method can combine its own keys with these. They control the browser session
 
 A retina-density mobile capture in dark mode:
 
+<SdkExample mqlCode={{
+  url: 'https://example.com',
+  colorScheme: 'dark',
+  viewport: {
+    width: 640,
+    height: 400,
+    deviceScaleFactor: 2,
+    isMobile: true
+  },
+  meta: false,
+  screenshot: true
+}}>
+
 ```js
 const { url } = await microlink.screenshot('https://example.com', {
   colorScheme: 'dark',
@@ -53,6 +78,8 @@ const { url } = await microlink.screenshot('https://example.com', {
   }
 })
 ```
+
+</SdkExample>
 
 ### Page
 
@@ -67,15 +94,26 @@ const { url } = await microlink.screenshot('https://example.com', {
 - [modules](/docs/api/parameters/modules) `<string> | <string[]>`: injects ES modules into the page. It needs an `apiKey`.
 - [network](/docs/api/parameters/network) `<string> | <string[]>`: returns the XHR and fetch responses whose URL matches a pattern. It needs an `apiKey`.
 
-Dismiss a consent dialog, hide the promo banner, and wait for the chart to render before capturing:
+Click through to the next page, hide the header, and wait for the content before capturing:
+
+<SdkExample mqlCode={{
+  url: 'https://quotes.toscrape.com/js/',
+  click: '.pager .next a',
+  styles: ['.header-box { display: none }'],
+  waitForSelector: '.quote',
+  meta: false,
+  screenshot: true
+}}>
 
 ```js
-const { url } = await microlink.screenshot('https://example.com/dashboard', {
-  click: '.cookie-accept',
-  styles: ['.promo-banner { display: none }'],
-  waitForSelector: '.chart'
+const { url } = await microlink.screenshot('https://quotes.toscrape.com/js/', {
+  click: '.pager .next a',
+  styles: ['.header-box { display: none }'],
+  waitForSelector: '.quote'
 })
 ```
+
+</SdkExample>
 
 ### Cache
 
@@ -86,12 +124,20 @@ const { url } = await microlink.screenshot('https://example.com/dashboard', {
 
 Cache for six days, serving stale copies instantly while a fresh one regenerates behind the scenes:
 
+<SdkExample mqlCode={{
+  url: 'https://example.com',
+  ttl: '6d',
+  staleTtl: '1d'
+}}>
+
 ```js
 const metadata = await microlink.metadata('https://example.com', {
   ttl: '6d',
   staleTtl: '1d'
 })
 ```
+
+</SdkExample>
 
 ### Request
 
@@ -104,13 +150,24 @@ const metadata = await microlink.metadata('https://example.com', {
 
 On {PLANS[3].name} or {PLANS[4].name}, give a slow page the full {MAX_PLAN_REQUEST_TIMEOUT_SECONDS}s, retry harder, and name the resulting document:
 
-```js
-const { url } = await microlink.pdf('https://example.com/report', {
+<SdkExample mqlCode={{
+  url: 'https://paulgraham.com/greatwork.html',
   timeout: '90s',
   retry: 3,
-  filename: 'report.pdf'
+  filename: 'greatwork.pdf',
+  meta: false,
+  pdf: true
+}}>
+
+```js
+const { url } = await microlink.pdf('https://paulgraham.com/greatwork.html', {
+  timeout: '90s',
+  retry: 3,
+  filename: 'greatwork.pdf'
 })
 ```
+
+</SdkExample>
 
 ## Headers
 
@@ -133,6 +190,13 @@ See [headers](/docs/api/parameters/headers) for the full behavior.
 
 Options passed to `createClient` apply to every call, and per-call options win over them:
 
+<SdkExample mqlCode={{
+  url: 'https://example.com',
+  ttl: '12h',
+  meta: false,
+  pdf: true
+}}>
+
 ```js
 const microlink = createClient({
   apiKey: process.env.MICROLINK_API_KEY,
@@ -141,6 +205,8 @@ const microlink = createClient({
 
 await microlink.pdf('https://example.com', { ttl: '12h' })
 ```
+
+</SdkExample>
 
 Two options only make sense at the client level:
 

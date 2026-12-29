@@ -4,11 +4,16 @@ isPro: true
 description: 'Get Google autocomplete suggestions as structured data with the Microlink SDK: query strings for expansion, demand modeling, and prompt seeding.'
 ---
 
+import { SdkExample } from 'components/markdown/SdkExample'
 import { Type } from 'components/markdown/Type'
 
 Type: <Type children="'autocomplete'"/>
 
 Query suggestions as the user types. Pass `type: 'autocomplete'` to [search](/docs/sdk/methods/search):
+
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/javascript+debounce?type=autocomplete'
+}}>
 
 ```js
 const { results } = await microlink.search('javascript debounce', { type: 'autocomplete' })
@@ -21,6 +26,8 @@ results.map(({ value }) => value)
 //   …
 // ]
 ```
+
+</SdkExample>
 
 | Field | Type | Description |
 |-------|------|-------------|

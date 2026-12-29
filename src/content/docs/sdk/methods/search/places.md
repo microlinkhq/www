@@ -4,11 +4,16 @@ isPro: true
 description: 'Get Google Places listings as structured data with the Microlink SDK: address, coordinates, rating, phone, and category.'
 ---
 
+import { SdkExample } from 'components/markdown/SdkExample'
 import { Type } from 'components/markdown/Type'
 
 Type: <Type children="'places'"/>
 
 Local listings with coordinates and contact info. Pass `type: 'places'` to [search](/docs/sdk/methods/search):
+
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/coworking+spaces+barcelona?type=places'
+}}>
 
 ```js
 const { results } = await microlink.search('coworking spaces barcelona', { type: 'places' })
@@ -27,6 +32,8 @@ results[0]
 //   cid: '15533147541347981884'
 // }
 ```
+
+</SdkExample>
 
 | Field | Type | Description |
 |-------|------|-------------|

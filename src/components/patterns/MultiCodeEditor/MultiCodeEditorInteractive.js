@@ -17,15 +17,24 @@ import Toolbar from './interactive/toolbar'
 import {
   getApiQuery,
   getDefaultLanguage,
-  getEditorHeight
+  getEditorHeight,
+  getSnippetHeight
 } from './interactive/editor-state'
 import { useExecuteRequest } from './interactive/use-execute-request'
 import { showResponseFade, useCurrentViewText } from './interactive/hooks'
 
 const DEFAULT_VIEW = 'code'
+const SNIPPET_LANGUAGE = 'JavaScript'
+const SNIPPET_METHOD = /microlink\.(\w+)\(/
+
+const snippetLabel = snippet => {
+  const method = snippet.match(SNIPPET_METHOD)?.[1]
+  return method ? `Runnable ${method} example` : 'Runnable example'
+}
 
 function MultiCodeEditorInteractive ({
   mqlCode: mqlCodeProps,
+  snippet,
   height = 180,
   defaultResponseData,
   headerContent,
@@ -36,17 +45,15 @@ function MultiCodeEditorInteractive ({
 }) {
   const { url, binding, sdkMethod, ...mqlOpts } = mqlCodeProps || {}
 
-  const codeSnippets = useMemo(
-    () =>
-      url
-        ? mqlCode(url, {
-          ...mqlOpts,
-          ...(binding && { binding }),
-          ...(sdkMethod && { sdkMethod })
-        })
-        : {},
-    [url, binding, sdkMethod, mqlOpts]
-  )
+  const codeSnippets = useMemo(() => {
+    if (snippet) return { [SNIPPET_LANGUAGE]: snippet }
+    if (!url) return {}
+    return mqlCode(url, {
+      ...mqlOpts,
+      ...(binding && { binding }),
+      ...(sdkMethod && { sdkMethod })
+    })
+  }, [snippet, url, binding, sdkMethod, mqlOpts])
 
   const availableLanguages = useMemo(
     () => Object.keys(codeSnippets),
@@ -148,11 +155,13 @@ function MultiCodeEditorInteractive ({
 
   return (
     <>
-      <SeoCodeSnippets
-        codeSnippets={codeSnippets}
-        url={url}
-        mqlOpts={mqlOpts}
-      />
+      {!snippet && (
+        <SeoCodeSnippets
+          codeSnippets={codeSnippets}
+          url={url}
+          mqlOpts={mqlOpts}
+        />
+      )}
 
       <div>
         <Terminal
@@ -166,11 +175,19 @@ function MultiCodeEditorInteractive ({
           contentLabelledBy={contentLabelledBy}
           css={theme({ width: TERMINAL_WIDTH })}
           style={{ position: 'relative' }}
-          role='application'
-          aria-label='Interactive code editor and API testing tool'
+          role={snippet ? 'group' : 'application'}
+          aria-label={
+            snippet
+              ? snippetLabel(snippet)
+              : 'Interactive code editor and API testing tool'
+          }
         >
           <div
-            style={{ height: getEditorHeight({ height, isExpanded }) }}
+            style={{
+              height: snippet
+                ? getSnippetHeight({ snippet, isExpanded })
+                : getEditorHeight({ height, isExpanded })
+            }}
             aria-live='polite'
             aria-busy={isLoading}
           >

@@ -4,11 +4,16 @@ isPro: true
 description: 'Get Google Images results as structured data with the Microlink SDK: full-resolution URLs, dimensions, thumbnails, and creator attribution.'
 ---
 
+import { SdkExample } from 'components/markdown/SdkExample'
 import { Type } from 'components/markdown/Type'
 
 Type: <Type children="'images'"/>
 
 Full-resolution image URLs with dimensions. Pass `type: 'images'` to [search](/docs/sdk/methods/search):
+
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/northern+lights?type=images'
+}}>
 
 ```js
 const { results } = await microlink.search('northern lights', { type: 'images' })
@@ -22,6 +27,8 @@ results[0]
 //   thumbnail: { url: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:…', width: 300, height: 168 }
 // }
 ```
+
+</SdkExample>
 
 | Field | Type | Description |
 |-------|------|-------------|

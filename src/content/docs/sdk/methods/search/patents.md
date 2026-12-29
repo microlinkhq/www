@@ -4,11 +4,16 @@ isPro: true
 description: 'Get Google Patents filings as structured data with the Microlink SDK: inventor, assignee, ISO 8601 dates, figures, and PDF links.'
 ---
 
+import { SdkExample } from 'components/markdown/SdkExample'
 import { Type } from 'components/markdown/Type'
 
 Type: <Type children="'patents'"/>
 
 Patent filings with ISO 8601 dates, figures, and PDF links. Pass `type: 'patents'` to [search](/docs/sdk/methods/search):
+
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/compiler+optimization?type=patents'
+}}>
 
 ```js
 const { results } = await microlink.search('compiler optimization', { type: 'patents' })
@@ -27,6 +32,8 @@ results[0]
 //   figures: [{ image: { url: 'https://…' }, thumbnail: { url: 'https://…' } }]
 // }
 ```
+
+</SdkExample>
 
 | Field | Type | Description |
 |-------|------|-------------|

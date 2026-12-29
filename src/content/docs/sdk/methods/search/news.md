@@ -4,11 +4,16 @@ isPro: true
 description: 'Get Google News articles as structured data with the Microlink SDK: headline, publisher, publication date, snippet, and thumbnail.'
 ---
 
+import { SdkExample } from 'components/markdown/SdkExample'
 import { Type } from 'components/markdown/Type'
 
 Type: <Type children="'news'"/>
 
 Recent articles with publisher, date, and thumbnail. Pass `type: 'news'` to [search](/docs/sdk/methods/search):
+
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/artificial+intelligence?type=news'
+}}>
 
 ```js
 const { results } = await microlink.search('artificial intelligence', { type: 'news' })
@@ -24,6 +29,8 @@ results[0]
 // }
 ```
 
+</SdkExample>
+
 | Field | Type | Description |
 |-------|------|-------------|
 | `title` | `string` | Article headline |
@@ -35,9 +42,24 @@ results[0]
 
 Narrow the window with `period`, or the region with `location`:
 
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/tech+acquisitions?type=news&period=week'
+}}>
+
 ```js
 await microlink.search('tech acquisitions', { type: 'news', period: 'week' })
+```
+
+</SdkExample>
+
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/regulatory+update/de?type=news&period=day'
+}}>
+
+```js
 await microlink.search('regulatory update', { type: 'news', location: 'de', period: 'day' })
 ```
+
+</SdkExample>
 
 See the [news guide](/docs/guides/search/news) for monitoring patterns.

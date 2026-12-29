@@ -3,6 +3,7 @@ title: 'Overview'
 description: 'Get started with the Microlink SDK. The microlink.io package exposes every Microlink product as a method for Node.js, browsers, and Deno, custom data extraction rules included.'
 ---
 
+import { SdkExample } from 'components/markdown/SdkExample'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
 **Microlink SDK** is the official way to consume [Microlink API](/docs/api/getting-started/overview) programmatically. It's published on npm as [microlink.io](https://www.npmjs.com/package/microlink.io) and organizes the API into products, one method per product, so you call `microlink.screenshot(url)` instead of composing query strings by hand.
@@ -13,6 +14,10 @@ npm install microlink.io
 
 Create a client once and call any product from it:
 
+<SdkExample mqlCode={{
+  url: 'https://vercel.com'
+}}>
+
 ```js
 import createClient from 'microlink.io'
 
@@ -20,6 +25,8 @@ const microlink = createClient()
 
 const { title, description } = await microlink.metadata('https://vercel.com')
 ```
+
+</SdkExample>
 
 CommonJS is supported too:
 

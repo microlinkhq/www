@@ -3,7 +3,25 @@ title: 'phones'
 description: 'Get every phone number found on a page in international format with the Microlink SDK, and read local numbers from one or several countries.'
 ---
 
+import { SdkExample } from 'components/markdown/SdkExample'
+
 Reads the `tel:` links and the text of the page, and returns every phone number found in international format, without duplicates:
+
+<SdkExample mqlCode={{
+  url: 'https://web.mit.edu/contact/',
+  meta: false,
+  data: {
+    phones: {
+      selector: 'body',
+      type: [
+        'phone',
+        {
+          country: 'US'
+        }
+      ]
+    }
+  }
+}}>
 
 ```js
 const phones = await microlink.phones('https://web.mit.edu/contact/', {
@@ -13,6 +31,8 @@ const phones = await microlink.phones('https://web.mit.edu/contact/', {
 console.log(phones)
 // => ['+16172531000']
 ```
+
+</SdkExample>
 
 When the page has no numbers, it resolves to an empty list.
 
@@ -26,11 +46,29 @@ The two-letter code of the country whose local numbers to read. Without it, only
 
 Pass a list of up to 5 when the page mixes countries. The first country that accepts a number wins, so put the most likely one first:
 
+<SdkExample mqlCode={{
+  url: 'https://web.mit.edu/contact/',
+  meta: false,
+  data: {
+    phones: {
+      selector: 'body',
+      type: [
+        'phone',
+        {
+          country: ['US', 'ES']
+        }
+      ]
+    }
+  }
+}}>
+
 ```js
 const phones = await microlink.phones('https://web.mit.edu/contact/', {
   country: ['US', 'ES']
 })
 ```
+
+</SdkExample>
 
 An unknown country, or more than 5, throws a [MicrolinkError](/docs/sdk/getting-started/errors) with the code [EINVALQUERY](/docs/api/basics/error-codes#einvalquery).
 

@@ -4,11 +4,16 @@ isPro: true
 description: 'Get Google Videos results as structured data with the Microlink SDK: title, channel, duration, publish date, and thumbnail.'
 ---
 
+import { SdkExample } from 'components/markdown/SdkExample'
 import { Type } from 'components/markdown/Type'
 
 Type: <Type children="'videos'"/>
 
 Video metadata with duration and channel. Pass `type: 'videos'` to [search](/docs/sdk/methods/search):
+
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/node.js+streams?type=videos'
+}}>
 
 ```js
 const { results } = await microlink.search('node.js streams', { type: 'videos' })
@@ -25,6 +30,8 @@ results[0]
 //   duration_pretty: '25m'
 // }
 ```
+
+</SdkExample>
 
 | Field | Type | Description |
 |-------|------|-------------|

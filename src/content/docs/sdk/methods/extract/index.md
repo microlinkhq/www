@@ -3,6 +3,7 @@ title: 'extract'
 description: 'Pull typed values from any URL with your own CSS selector rules using the Microlink SDK: selectors, attributes, types, nested rules, fallbacks, JavaScript evaluation, and rules alongside metadata.'
 ---
 
+import { SdkExample } from 'components/markdown/SdkExample'
 import Selector from './selector.md'
 import SelectorAll from './selectorAll.md'
 import Attr from './attr.md'
@@ -10,6 +11,18 @@ import TypeDoc from './type.md'
 import Evaluate from './evaluate.md'
 
 Typed values pulled with your own rules. Declare the data you want from a page (a CSS selector, the attribute to read, the type to validate it as) and get it back normalized. It takes the rules as its second argument and resolves to an object with one key per rule:
+
+<SdkExample mqlCode={{
+  url: 'https://microlink.io',
+  meta: false,
+  data: {
+    image: {
+      selector: 'meta[property="og:image"]',
+      attr: 'content',
+      type: 'image'
+    }
+  }
+}}>
 
 ```js
 import createClient from 'microlink.io'
@@ -26,6 +39,8 @@ const { image } = await microlink.extract('https://microlink.io', {
 
 console.log(image.url, image.width, image.height)
 ```
+
+</SdkExample>
 
 For any [url](/docs/api/parameters/url), [Microlink API](/docs/api/getting-started/overview) already returns normalized [data fields](/docs/api/getting-started/data-fields) extracted from Open Graph, JSON-LD, and a series of DOM fallbacks. Rules let you go further: extract any value present on any website, overwrite a normalized field whose source is wrong, and build your own API on top of any site. Every example on this page assumes the `microlink` client above.
 
@@ -71,13 +86,30 @@ Rules compose in two ways: an object under `attr` builds [nested](#nested-rules)
 
 A third argument takes the [shared options](/docs/sdk/getting-started/options), useful for pairing rules with [prerender](/docs/api/parameters/prerender), [waitForSelector](/docs/api/parameters/waitForSelector), [ttl](/docs/api/parameters/ttl), or [headers](/docs/api/parameters/headers) forwarded to the target page:
 
+<SdkExample mqlCode={{
+  url: 'https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html',
+  meta: false,
+  prerender: true,
+  waitForSelector: '.price_color',
+  ttl: '1h',
+  data: {
+    price: {
+      selector: '.price_color',
+      attr: 'text',
+      type: 'number'
+    }
+  }
+}}>
+
 ```js
 const { price } = await microlink.extract(
-  'https://example.com/product',
-  { price: { selector: '.price', attr: 'text', type: 'number' } },
-  { prerender: true, waitForSelector: '.price', ttl: '1h' }
+  'https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html',
+  { price: { selector: '.price_color', attr: 'text', type: 'number' } },
+  { prerender: true, waitForSelector: '.price_color', ttl: '1h' }
 )
 ```
+
+</SdkExample>
 
 ## Result
 
@@ -89,19 +121,51 @@ The complete API response (its [status](/docs/api/basics/format#status), the pay
 
 `extract` returns only your fields. To evaluate rules next to the normalized [data fields](/docs/api/getting-started/data-fields) in one request, pass them as the `data` option of [metadata](/docs/sdk/methods/metadata):
 
-```js
-const { title, description, price } = await microlink.metadata('https://example.com/product', {
+<SdkExample mqlCode={{
+  url: 'https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html',
   data: {
-    price: { selector: '.price', attr: 'text', type: 'number' }
+    price: {
+      selector: '.price_color',
+      attr: 'text',
+      type: 'number'
+    }
+  }
+}}>
+
+```js
+const { title, description, price } = await microlink.metadata('https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html', {
+  data: {
+    price: { selector: '.price_color', attr: 'text', type: 'number' }
   }
 })
 ```
+
+</SdkExample>
 
 A rule named after a normalized field (`title`, `image`, `author`) overrides that field, which is how you fix a page whose metadata is wrong or missing.
 
 ## Fallback rules
 
 A field can be defined by more than one rule. Pass an array and the rules are evaluated respecting the order: if the first one fails, the second is tried, then the third, and so on. The value is the one obtained by the first rule that succeeds:
+
+<SdkExample mqlCode={{
+  url: 'https://github.com/kikobeats',
+  meta: false,
+  data: {
+    avatar: [
+      {
+        selector: 'meta[name="twitter:image:src"]:not([content=""])',
+        attr: 'content',
+        type: 'image'
+      },
+      {
+        selector: 'meta[property="og:image"]:not([content=""])',
+        attr: 'content',
+        type: 'image'
+      }
+    ]
+  }
+}}>
 
 ```js
 const github = username =>
@@ -125,6 +189,8 @@ const { avatar } = await github(username)
 
 console.log(`GitHub avatar for @${username}: ${avatar.url} (${avatar.size_pretty})`)
 ```
+
+</SdkExample>
 
 A rule fails when its query matches nothing or when the value doesn't pass its [type](#type), so a fallback chain is also how you make a rule resilient to pages whose markup varies. The same array form works for [selector](#fallback-selectors) and [attr](#fallback-values) on their own.
 

@@ -3,11 +3,23 @@ title: 'pdf'
 description: 'Print any URL to a hosted PDF with the Microlink SDK: paper format, landscape, margins, scale, page ranges, custom paper size, and background graphics.'
 ---
 
+import { SdkExample } from 'components/markdown/SdkExample'
+
 Print any URL to PDF. The result is an asset object pointing to the hosted document, with `url`, `type`, `size`, and `size_pretty`:
+
+<SdkExample mqlCode={{
+  url: 'https://example.com',
+  meta: false,
+  pdf: {
+    format: 'A4'
+  }
+}}>
 
 ```js
 const { url } = await microlink.pdf('https://example.com', { format: 'A4' })
 ```
+
+</SdkExample>
 
 The browser renders the page with the `print` media type, so print stylesheets apply. Set [mediaType](/docs/api/parameters/mediaType) to `'screen'` to print the page exactly as it looks on screen.
 
@@ -28,8 +40,24 @@ Any [shared option](/docs/sdk/getting-started/options) applies too: [waitForSele
 
 Print the first three pages on landscape Letter paper with asymmetric margins:
 
+<SdkExample mqlCode={{
+  url: 'https://paulgraham.com/greatwork.html',
+  meta: false,
+  pdf: {
+    format: 'Letter',
+    landscape: true,
+    margin: {
+      top: '1cm',
+      right: '4mm',
+      bottom: '1cm',
+      left: '4mm'
+    },
+    pageRanges: '1-3'
+  }
+}}>
+
 ```js
-const { url } = await microlink.pdf('https://basecamp.com/shapeup/0.3-chapter-01', {
+const { url } = await microlink.pdf('https://paulgraham.com/greatwork.html', {
   format: 'Letter',
   landscape: true,
   margin: { top: '1cm', right: '4mm', bottom: '1cm', left: '4mm' },
@@ -37,7 +65,20 @@ const { url } = await microlink.pdf('https://basecamp.com/shapeup/0.3-chapter-01
 })
 ```
 
+</SdkExample>
+
 Or drop the standard formats entirely and print onto custom paper:
+
+<SdkExample mqlCode={{
+  url: 'https://www.raycast.com',
+  meta: false,
+  pdf: {
+    width: '640px',
+    height: '480px',
+    scale: 0.8,
+    printBackground: true
+  }
+}}>
 
 ```js
 const { url } = await microlink.pdf('https://www.raycast.com', {
@@ -47,6 +88,8 @@ const { url } = await microlink.pdf('https://www.raycast.com', {
   printBackground: true
 })
 ```
+
+</SdkExample>
 
 Print an invoice from an authenticated dashboard, hiding the sidebar, and name the file for the download:
 
