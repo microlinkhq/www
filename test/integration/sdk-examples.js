@@ -69,7 +69,7 @@ describe('SDK docs examples', () => {
   })
 
   test.each(examples)('$id holds no real functions', ({ mqlCode }) => {
-    expect(mqlCode).toEqual(JSON.parse(JSON.stringify(mqlCode)))
+    expect(() => structuredClone(mqlCode)).not.toThrow()
   })
 
   test('the Run button reads every SdkExample tag', () => {

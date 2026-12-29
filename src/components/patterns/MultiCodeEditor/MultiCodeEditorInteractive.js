@@ -17,20 +17,13 @@ import Toolbar from './interactive/toolbar'
 import {
   getApiQuery,
   getDefaultLanguage,
-  getEditorHeight,
-  getSnippetHeight
+  getEditorFrame
 } from './interactive/editor-state'
 import { useExecuteRequest } from './interactive/use-execute-request'
 import { showResponseFade, useCurrentViewText } from './interactive/hooks'
 
 const DEFAULT_VIEW = 'code'
 const SNIPPET_LANGUAGE = 'JavaScript'
-const SNIPPET_METHOD = /microlink\.(\w+)\(/
-
-const snippetLabel = snippet => {
-  const method = snippet.match(SNIPPET_METHOD)?.[1]
-  return method ? `Runnable ${method} example` : 'Runnable example'
-}
 
 function MultiCodeEditorInteractive ({
   mqlCode: mqlCodeProps,
@@ -153,6 +146,8 @@ function MultiCodeEditorInteractive ({
     return null
   }
 
+  const frame = getEditorFrame({ snippet, height, isExpanded })
+
   return (
     <>
       {!snippet && (
@@ -175,19 +170,11 @@ function MultiCodeEditorInteractive ({
           contentLabelledBy={contentLabelledBy}
           css={theme({ width: TERMINAL_WIDTH })}
           style={{ position: 'relative' }}
-          role={snippet ? 'group' : 'application'}
-          aria-label={
-            snippet
-              ? snippetLabel(snippet)
-              : 'Interactive code editor and API testing tool'
-          }
+          role={frame.role}
+          aria-label={frame.label}
         >
           <div
-            style={{
-              height: snippet
-                ? getSnippetHeight({ snippet, isExpanded })
-                : getEditorHeight({ height, isExpanded })
-            }}
+            style={{ height: frame.height }}
             aria-live='polite'
             aria-busy={isLoading}
           >
