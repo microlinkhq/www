@@ -133,9 +133,18 @@ describe('a partial answer', () => {
     expect(isPartial(answer(1, message))).toBe(false)
   })
 
-  test('gives way to one with more pages, or as many and fewer errors', () => {
-    const first = answer(5, LATE)
-    const whole = answer(5)
+  test('gives way to a whole one, even with a slightly lower total', () => {
+    const first = answer(100, LATE)
+    const whole = answer(98, 'The sitemap answered 404')
+    expect(mostComplete(first, whole)).toBe(whole)
+    expect(mostComplete(first, answer(49))).toBe(first)
+    expect(mostComplete(answer(10), whole, 300)).toBe(whole)
+    expect(mostComplete(first, whole, 300)).toBe(first)
+  })
+
+  test('gives way to a partial one with more pages, or as many and fewer errors', () => {
+    const first = answer(5, LATE, LATE)
+    const whole = answer(5, LATE)
     const more = answer(6, LATE)
     const fewer = answer(3, LATE)
     expect(mostComplete(first, whole)).toBe(whole)

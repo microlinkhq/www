@@ -616,6 +616,25 @@ describe('sitemap hero', () => {
       expect(buttonNamed('Read again')).toBeUndefined()
     })
 
+    test('gives way to a whole one with a slightly lower total', async () => {
+      await list(partial([A, C], { total: 4 }))
+      await press('Read again')
+      await settle(1, 'resolve', answerOf([A, B, D], { total: 3 }))
+      expect(page.text()).toContain('3 pages')
+      expect(page.text()).not.toContain(LATE.message)
+      expect(buttonNamed('Copy all')).toBeDefined()
+    })
+
+    test('keeps the higher total when the site blocks both calls', async () => {
+      await list(answerOf([A], { total: 300, cursor: 'after-a' }))
+      await press('Load more')
+      await settle(1, 'resolve', answerOf([B, C], { total: 10 }))
+      await press('Read again')
+      await settle(2, 'resolve', answerOf([D], { total: 8 }))
+      expect(page.text()).toContain('3 of 300 pages')
+      expect(page.text()).not.toContain(D)
+    })
+
     test('goes on after one repeat, and still says what is missing', async () => {
       await list(partial([A, C], { total: 3, cursor: 'after-c' }))
       await press('Read again')

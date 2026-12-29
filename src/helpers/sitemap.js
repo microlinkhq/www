@@ -53,8 +53,11 @@ const isMoreComplete = (answer, other) =>
   answer.total > other.total ||
   (answer.total === other.total && answer.errors.length < other.errors.length)
 
-export const mostComplete = (first, repeated) =>
-  isMoreComplete(repeated, first) ? repeated : first
+export const mostComplete = (first, repeated, highestTotal = 0) =>
+  !isPartial(repeated, Math.max(highestTotal, first.total)) ||
+  isMoreComplete(repeated, first)
+    ? repeated
+    : first
 
 const COUNT_AT_THE_END = /: [\d,]+(?: or more)?$/
 

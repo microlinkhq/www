@@ -23,7 +23,11 @@ const repeatLast = async ({ previous, cursor, answer }, ask) =>
   listFrom({
     previous,
     cursor,
-    answer: mostComplete(answer, await ask({ cursor, force: true })),
+    answer: mostComplete(
+      answer,
+      await ask({ cursor, force: true }),
+      previous?.total
+    ),
     isRepeated: true
   })
 
