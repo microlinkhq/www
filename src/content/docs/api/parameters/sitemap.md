@@ -176,45 +176,65 @@ def ask(params):
 
 def is_partial(sitemap):
     messages = [error["message"] for error in sitemap["errors"]]
-    return any(" in time" in m or m.endswith(" or more") for m in messages)
+    return len(messages) >= 100 or any(
+        " in time" in message or message.endswith(" or more")
+        for message in messages
+    )
+
+def read(params):
+    first = ask(params)
+    if not is_partial(first):
+        return first
+    again = ask({**params, "force": "true"})
+    is_better = not again["errors"] or again["total"] >= first["total"]
+    return again if is_better else first
 
 params = {
     "url": "https://microlink.io",
     "sitemap.include": "/docs/*",
-    "sitemap.limit": 100
+    "sitemap.limit": 50000
 }
 pages = []
+errors = {}
 
 while True:
-    sitemap = ask(params)
-    if is_partial(sitemap):
-        sitemap = ask({**params, "force": "true"})
+    sitemap = read(params)
     pages += sitemap["pages"]
+    for error in sitemap["errors"]:
+        errors[error["url"], error["message"]] = error
     if sitemap["cursor"] is None:
         break
     params["sitemap.cursor"] = sitemap["cursor"]
 
-print(len(pages), "of", sitemap["total"])
+print(len(pages), "pages")
+for error in errors.values():
+    print(error["url"], error["message"])
 ```
 
 Keep the same `url`, `include`, `exclude` and `subdomains` in every call. If they change, the list can miss pages.
+
+Each answer has its own `errors`, so a sitemap that fails is listed again in every call. Keep one for each `url` and `message`, as the example does.
 
 From JavaScript, the [sitemap method](/docs/sdk/methods/sitemap) of the SDK follows the cursor for you.
 
 ### Partial answers
 
-A request can run out of time before it reads every sitemap. The answer still succeeds, and `errors` says so, with a message such as `The sitemap was not read in time`.
+A request can run out of time before it reads every sitemap. The answer still succeeds, and it is partial when `errors` has one of these:
 
-The `cursor` of that answer can skip the pages of the sitemaps it did not read. Send the same request again before you follow it, with [force](/docs/api/parameters/force) set to <Type children='true'/>, because an answer with errors is cached for 1 minute.
+- A message that says something was not read or counted `in time`, such as `The sitemap was not read in time`.
+- A count that ends in `or more`.
+- 100 entries. The list is full, so it may leave out a sitemap that was not read in time.
+
+The `cursor` of that answer can skip the pages of the sitemaps it did not read. Send the same request again before you follow it, with [force](/docs/api/parameters/force) set to <Type children='true'/>, because an answer with errors is cached for 1 minute. Keep the answer with the higher `total`.
 
 If the second answer is partial too, the site is too slow for the [timeout](/docs/api/parameters/timeout) of your plan. You can go on with the cursor, but the list may miss pages.
 
-Repeating the request does not help with other errors, such as a sitemap that answers 404 or a site with more than 500 sitemaps.
+A sitemap that answers with an error such as 503 leaves its pages out too, and a later request may read it. A repeat does not change a 404, or the count of a site with more than 500 sitemaps.
 
 ## Limits
 
 - It lists what the sitemap says and never opens the pages, so a listed page may be gone.
-- One request reads up to 500 sitemap files, index files included. On a site with more, it always reads the same first 500, and no `cursor` reaches the pages of the rest. To list one of those, send its address as the `url`.
+- One request reads up to 500 sitemap files, index files included. On a site with more, it always reads the same first 500, and no `cursor` reaches the pages of the rest. To list one of those, find its address in `robots.txt` or in the sitemap index, and send it as the `url`. It works for a `.xml` or `.txt` file on the same host as the pages.
 - A sitemap can be up to 50 MB uncompressed, and up to 5 indexes deep.
 - An answer stops at about 8 MB, even below the `limit`, and returns a `cursor`.
 

@@ -83,6 +83,8 @@ Very long URLs can reach 8 MB before 50,000 pages, and then it takes more reques
 
 When the list takes several requests and one runs out of time, its cursor could skip pages. The method repeats that request first, up to 3 times per list, and each repeat counts as one more. If the site is still too slow, the list goes on without those pages, and `errors` says `The sitemap was not read in time`.
 
+A site with more than 500 sitemap files is never listed whole, because a request reads only the first 500. `errors` then says how many were not read, so use `await` to know. The [limits](/docs/api/parameters/sitemap#limits) of the parameter apply here too.
+
 See [rate limit](/docs/api/basics/rate-limit) for the requests of each plan.
 
 ## Options
@@ -90,7 +92,7 @@ See [rate limit](/docs/api/basics/rate-limit) for the requests of each plan.
 - `include` `<string | string[]>`: lists only the pages whose path matches, such as `'/docs/*'`.
 - `exclude` `<string | string[]>`: leaves out the pages whose path matches. It wins over `include`.
 - `subdomains` `<boolean>`: also lists the pages of the subdomains (default: `false`).
-- `limit` `<number>`: the most pages you want in total. Without it, you get all of them.
+- `limit` `<number>`: the most pages you want in total. Without it, you get every page that could be read.
 
 The [sitemap parameter](/docs/api/parameters/sitemap#options) explains the patterns. Any [shared option](/docs/sdk/getting-started/options) applies too.
 
