@@ -137,7 +137,7 @@
     "@xterm/xterm": "~6.0.0",
     "babel-plugin-styled-components": "~2.4.0",
     "beauty-error": "~1.2.23",
-    "cloudflare-bot-directory": "~1.0.62",
+    "cloudflare-bot-directory": "~1.0.63",
     "country-flag-icons": "~1.6.20",
     "cssnano": "~9.9.0",
     "cssnano-preset-advanced": "~9.1.4",
@@ -197,7 +197,7 @@
     "sucrase": "~3.35.1",
     "sugar-high": "~2.7.0",
     "swr": "~2.5.1",
-    "top-user-agents": "~2.1.152",
+    "top-user-agents": "~2.1.153",
     "truncate-url": "~3.0.0",
     "unique-random-array": "~4.0.0",
     "yaml": "~2.9.1"
