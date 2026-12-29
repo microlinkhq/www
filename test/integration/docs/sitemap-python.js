@@ -38,10 +38,12 @@ const answer = ({ total, pages = 1, cursor = null, errors = [] }) => ({
   errors
 })
 
+const wordsOf = code => `what ${code.toLowerCase()} means`
+
 const failure = (code, url = 'https://example.com/a.xml') => ({
   url,
   code,
-  message: code
+  message: wordsOf(code)
 })
 
 let directory
@@ -87,9 +89,9 @@ describe('the Python loop of the sitemap parameter page', () => {
     expect(sent).toEqual([first, { cursor: 'a', force: undefined }])
     expect(lines).toEqual([
       '2 of 2 pages',
-      'https://example.com/a.xml ESTATUS',
-      'https://example.com/a.xml EINVALXML',
-      'https://example.com/b.xml ESTATUS'
+      `https://example.com/a.xml ${wordsOf('ESTATUS')}`,
+      `https://example.com/a.xml ${wordsOf('EINVALXML')}`,
+      `https://example.com/b.xml ${wordsOf('ESTATUS')}`
     ])
   })
 
