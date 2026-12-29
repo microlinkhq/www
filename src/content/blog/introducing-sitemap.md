@@ -100,7 +100,7 @@ console.log(list.total, 'pages', list.errors)
 
 Run it with `node list.mjs`. On December 30, 2026 it printed 605 pages, and the request behind it took under a second. The loop gives you the pages one by one and asks for more only when it runs out. If you want an array instead, `await` the same call and read its `pages`.
 
-We ran the same loop on figma.com that day. It got 815,627 pages, none repeated, in 17 requests and about 10 minutes. One of the site's sitemaps answered with a 500, and `list.errors` named it.
+We ran the same loop on figma.com that day. It got 815,627 pages, none repeated, in 17 requests. One of the site's sitemaps answered with a 500, and `list.errors` named it.
 
 From a terminal, the CLI prints the same list with no code:
 
