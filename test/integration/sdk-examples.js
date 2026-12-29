@@ -95,3 +95,26 @@ describe('SDK docs examples', () => {
     }
   )
 })
+
+describe('the SDK example runner', () => {
+  const REQUEST = "await microlink.metadata('https://example.com')"
+
+  test.each([
+    ['throws before any request', "throw new TypeError('boom')"],
+    ['uses a name the reader lacks', `${REQUEST}\nmissing()`]
+  ])('fails a snippet that %s', async (_, code) => {
+    await expect(runSnippet(code)).rejects.toThrow()
+  })
+
+  test('accepts a snippet that fails on the empty reply', async () => {
+    const { requests } = await runSnippet(`${REQUEST}\nnull.title`)
+    expect(requests).toHaveLength(1)
+  })
+
+  test('records the headers a snippet forwards to the page', async () => {
+    const { requests } = await runSnippet(
+      "await microlink.metadata('https://example.com', { headers: { 'x-api-header-cookie': 'a=1' } })"
+    )
+    expect(requests[0].headers).toEqual([['x-api-header-cookie', 'a=1']])
+  })
+})

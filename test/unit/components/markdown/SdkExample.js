@@ -63,6 +63,11 @@ describe('SdkExample', () => {
     expect(html).not.toContain('Select programming language')
   })
 
+  test('leaves the closing newline of the fence out of the editor', () => {
+    const height = getSnippetHeight({ snippet: SNIPPET, isExpanded: false })
+    expect(html).toContain(`height:${height}`)
+  })
+
   test('grows with the snippet, so long examples do not scroll', () => {
     const heightOf = lines =>
       parseInt(
