@@ -23,7 +23,8 @@ const STATIC_EXAMPLES = {
   'methods/search/index.md': ['await first.next()', 'await result.markdown()'],
   'methods/video.md': ['await Promise.all(['],
   'methods/search/search.md': ['page.results[0]\n'],
-  'methods/search/shopping.md': ['results.filter(']
+  'methods/search/shopping.md': ['results.filter('],
+  'methods/sitemap.md': ['for await (']
 }
 
 const docs = sdkDocs()

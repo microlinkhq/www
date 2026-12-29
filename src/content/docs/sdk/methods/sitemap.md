@@ -3,7 +3,15 @@ title: 'sitemap'
 description: 'List every page of a website with the Microlink SDK. Await the whole list, or loop over it with for await on very large sites. Paging is automatic.'
 ---
 
+import { SdkExample } from 'components/markdown/SdkExample'
+
 Lists the pages of a site, even when the site has no sitemap file. Paging is automatic, so there is no cursor to follow:
+
+<SdkExample mqlCode={{
+  url: 'https://microlink.io',
+  meta: false,
+  sitemap: { limit: 50000 }
+}}>
 
 ```js
 import createClient from 'microlink.io'
@@ -15,6 +23,8 @@ const { pages, total, errors } = await microlink.sitemap('https://microlink.io')
 console.log(`${pages.length} of ${total} pages`)
 ```
 
+</SdkExample>
+
 It works without an API key. The examples below use the same `microlink` client.
 
 ## The result
@@ -22,17 +32,25 @@ It works without an API key. The examples below use the same `microlink` client.
 - `pages` `<object[]>`: the pages, sorted by URL.
   - `url` `<string>`: the full URL of the page.
   - `lastmod` `<string | null>`: when the page last changed, as the site wrote it, or `null` when the site gives no date.
-- `total` `<number>`: how many pages match your filters, even when `limit` returns fewer.
-- `errors` `<object[]>`: the sitemaps that could not be read, each with its `url` and a `message`. When it is not empty, the list may be incomplete.
+- `total` `<number>`: how many pages match your filters, even when `limit` returns fewer. It can change between calls, because a live site can answer each one differently.
+- `errors` `<object[]>`: what could not be read, each with a `url` and a `message`. When it is not empty, the list may be incomplete. The [sitemap parameter](/docs/api/parameters/sitemap#the-response) explains the messages.
 
 ## Get the whole list
 
 With `await`, you get every page at once, after as many requests as it takes:
 
+<SdkExample mqlCode={{
+  url: 'https://microlink.io',
+  meta: false,
+  sitemap: { limit: 50000 }
+}}>
+
 ```js
 const { pages } = await microlink.sitemap('https://microlink.io')
 const urls = pages.map(({ url }) => url)
 ```
+
+</SdkExample>
 
 If one of the requests fails, the call throws a [MicrolinkError](/docs/sdk/getting-started/errors) and returns no pages.
 
@@ -48,7 +66,7 @@ for await (const page of microlink.sitemap('https://microlink.io')) {
 
 The next request is made only when the pages of the last one run out, and leaving the loop stops it. If a later request fails, the loop throws after giving you the earlier pages.
 
-The loop gives only pages. Use `await` when you need `total` or `errors`.
+The loop gives only pages. Use `await` when you need `total`, or `errors` to know if something is missing.
 
 ## How many requests it spends
 
@@ -61,7 +79,11 @@ Each request brings up to 50,000 pages, or about 8 MB, whichever comes first:
 | The first 60,000 of 120,000 | 2 requests, with `limit: 60000` | 2 requests, with `limit` or a `break` |
 | The first 100 of 120,000 | 1 request, with `limit: 100` | 1 request, with `limit` or a `break` |
 
-Very long URLs can reach 8 MB before 50,000 pages, and then it takes more requests. See [rate limit](/docs/api/basics/rate-limit) for the requests of each plan.
+Very long URLs can reach 8 MB before 50,000 pages, and then it takes more requests.
+
+When the list takes several requests and one runs out of time, its cursor could skip pages. The method repeats that request first, up to 3 times per list, and each repeat counts as one more. If the site is still too slow, the list goes on without those pages, and `errors` says `The sitemap was not read in time`.
+
+See [rate limit](/docs/api/basics/rate-limit) for the requests of each plan.
 
 ## Options
 
@@ -76,6 +98,12 @@ The [sitemap parameter](/docs/api/parameters/sitemap#options) explains the patte
 
 At most 100 pages of one section:
 
+<SdkExample mqlCode={{
+  url: 'https://microlink.io',
+  meta: false,
+  sitemap: { include: '/docs/*', limit: 100 }
+}}>
+
 ```js
 const { pages } = await microlink.sitemap('https://microlink.io', {
   include: '/docs/*',
@@ -83,7 +111,15 @@ const { pages } = await microlink.sitemap('https://microlink.io', {
 })
 ```
 
+</SdkExample>
+
 The site and its subdomains, without the blog:
+
+<SdkExample mqlCode={{
+  url: 'https://microlink.io',
+  meta: false,
+  sitemap: { exclude: '/blog/*', subdomains: true, limit: 50000 }
+}}>
 
 ```js
 const { pages } = await microlink.sitemap('https://microlink.io', {
@@ -92,12 +128,22 @@ const { pages } = await microlink.sitemap('https://microlink.io', {
 })
 ```
 
+</SdkExample>
+
 The pages that changed this month:
+
+<SdkExample mqlCode={{
+  url: 'https://microlink.io',
+  meta: false,
+  sitemap: { limit: 50000 }
+}}>
 
 ```js
 const { pages } = await microlink.sitemap('https://microlink.io')
 const month = new Date().toISOString().slice(0, 7)
 const changed = pages.filter(({ lastmod }) => lastmod?.startsWith(month))
 ```
+
+</SdkExample>
 
 It lists what the sitemap says and never opens the pages, so a listed page may be gone. To read each one, pass its `url` to another method, such as [markdown](/docs/sdk/methods/markdown).
