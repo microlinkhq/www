@@ -284,13 +284,17 @@ describe('AgentHero interactions', () => {
     expect(pill('Data extraction').attributes['aria-current']).toBe('true')
     expect(pill('Amazon').attributes['aria-current']).toBe('false')
 
-    await page.click(pill('Amazon'))
-    expect(pill('Amazon').attributes['aria-current']).toBe('true')
-    expect(pill('Data extraction').attributes['aria-current']).toBe('false')
-
     await typeInEditor('extract product data of amazon.com/dp/0735211299')
     await page.press(editor(), 'Enter')
     expect(pill('Amazon').attributes['aria-current']).toBe('true')
+    expect(pill('Data extraction').attributes['aria-current']).toBe('false')
+
+    await page.click(pill('Data extraction'))
+    expect(pill('Data extraction').attributes['aria-current']).toBe('true')
+
+    await page.click(pill('Amazon'))
+    expect(pill('Amazon').attributes['aria-current']).toBe('true')
+    expect(pill('Data extraction').attributes['aria-current']).toBe('false')
   })
 
   test('re-selecting the same example with Microlink disconnected remounts the turn', async () => {
