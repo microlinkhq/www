@@ -44,6 +44,18 @@ describe.skipIf(!API_KEY)('the sitemap examples on the live API', () => {
   )
 
   test(
+    'an unread sitemap says why with a code',
+    async () => {
+      const url = 'https://microlink.io/sitemap-that-is-not-there.xml'
+      const { errors } = await list({ url, sitemap: true })
+      expect(errors).toEqual([
+        { url, code: 'ESTATUS', message: 'The sitemap answered 404' }
+      ])
+    },
+    TEST_TIMEOUT
+  )
+
+  test(
     'following the cursor lists every page once',
     async () => {
       const [first] = parameterExamples()

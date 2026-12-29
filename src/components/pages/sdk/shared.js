@@ -16,7 +16,7 @@ import {
   Layers,
   PanelsTopLeft,
   Link2,
-  Map,
+  Map as MapIcon,
   Phone,
   EighthNotes,
   Play,
@@ -184,7 +184,7 @@ export const METHOD_GROUPS = [
       },
       {
         title: 'sitemap',
-        icon: Map,
+        icon: MapIcon,
         description: 'Every page of a site, with its last change date.'
       },
       {

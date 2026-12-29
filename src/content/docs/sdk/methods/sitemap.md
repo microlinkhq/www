@@ -33,7 +33,7 @@ It works without an API key. The examples below use the same `microlink` client.
   - `url` `<string>`: the full URL of the page.
   - `lastmod` `<string | null>`: when the page last changed, as the site wrote it, or `null` when the site gives no date.
 - `total` `<number>`: how many pages match your filters, even when `limit` returns fewer. It can change between calls, because a live site can answer each one differently.
-- `errors` `<object[]>`: what could not be read, each with a `url` and a `message`. When it is not empty, the list may be incomplete. The [sitemap parameter](/docs/api/parameters/sitemap#the-response) explains the messages.
+- `errors` `<object[]>`: what could not be read, each with a `url`, a `code` and a `message`. When it is not empty, the list may be incomplete. The [sitemap parameter](/docs/api/parameters/sitemap#error-codes) explains each code.
 
 ## Get the whole list
 
@@ -96,7 +96,7 @@ Each request brings up to 50,000 pages, or about 8 MB, whichever comes first:
 
 Very long URLs can reach 8 MB before 50,000 pages, and then it takes more requests.
 
-When the list takes several requests, one can run out of time, or have a `total` under half of the highest one because the site blocked it. Going on from it could skip pages. The method repeats that request first, up to 3 times per list, and each repeat counts as one more. It keeps a repeat that read everything, or else the answer with the highest `total`. If that does not help, the list goes on without those pages, or ends there. `errors` then has what failed, such as `The sitemap was not read in time`.
+When the list takes several requests, one can run out of time, or have a `total` under half of the highest one because the site blocked it. Going on from it could skip pages. The method repeats that request first, up to 3 times per list, and each repeat counts as one more. It keeps a repeat that read everything, or else the answer with the highest `total`. If that does not help, the list goes on without those pages, or ends there. `errors` then has what failed, such as an entry with the code `ETIMEOUT`.
 
 A site with more than 500 sitemap files is never listed whole, because a request reads only the first 500. `errors` then says how many were not read. The [limits](/docs/api/parameters/sitemap#limits) of the parameter apply here too.
 

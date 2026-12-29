@@ -53,7 +53,7 @@ Set it to <Type children='true'/> to use the default of every option. It works o
   - `url`: the full URL of the page.
   - `lastmod`: when the page last changed, copied from the sitemap as the site wrote it. It is `null` when the site gives no date.
 - `cursor`: the value to send to get the next pages, or `null` when there are no more.
-- `errors`: what could not be read, each with a `url` and a `message`. It is empty when everything was read.
+- `errors`: what could not be read, each with a `url`, a `code` and a `message`. It is empty when everything was read.
 
 A sitemap that cannot be read does not fail the request. The answer has the pages of the others, and the list may be incomplete:
 
@@ -62,22 +62,57 @@ A sitemap that cannot be read does not fail the request. The answer has the page
   "errors": [
     {
       "url": "https://example.com/sitemap-old.xml",
+      "code": "ESTATUS",
       "message": "The sitemap answered 404"
     },
     {
       "url": "https://example.com",
+      "code": "EMAXFILES",
       "message": "Only 500 sitemaps are read per request. Not read: 120"
     }
   ]
 }
 ```
 
-It has up to 100 entries. Two of them are counts, with the `url` you sent, and they are always listed when they apply:
+It has up to 100 entries, and no `code` is left out of them. When there are more failures than that, the list ends with counts, with the `url` you sent:
 
-- `Only 500 sitemaps are read per request. Not read: 120`: the site has more sitemaps than one request reads.
+- `The sitemap answered an error status. Not listed: 40`: one for each `code` of the entries that did not fit.
 - `Some sitemap addresses are not valid. Not listed: 30`: more invalid addresses than fit in the list.
+- `Only 500 sitemaps are read per request. Not read: 120`: the site has more sitemaps than one request reads.
 
-A count that ends in `or more` was cut by the time of the request. See [partial answers](#partial-answers).
+A count that ends in `or more` was cut by the time of the request.
+
+### Error codes
+
+Read the `code` in your program. The `message` is for people, and it can change.
+
+| Code | What happened |
+|------|---------------|
+| `ETIMEOUT` | A sitemap was not read in time |
+| `EROBOTSTIMEOUT` | `robots.txt` was not read in time |
+| `ELINKSTIMEOUT` | The links of the page were not all read in time |
+| `ECOUNTTIMEOUT` | The pages were not all counted in time, so `total` can be low |
+| `ESTATUS` | A sitemap answered with an error status |
+| `ENETWORK` | A sitemap did not answer, or the answer broke |
+| `EBLOCKED` | The site blocked the request for a sitemap |
+| `EROBOTSBLOCKED` | The site blocked the request for `robots.txt` |
+| `EROBOTS` | `robots.txt` could not be read |
+| `ENOTSITEMAP` | The file is not a sitemap |
+| `EINVALXML` | The sitemap is not valid XML |
+| `EINVALGZIP` | The sitemap is not valid gzip |
+| `ECUTOFF` | The sitemap ends before it is complete |
+| `EEMPTY` | The sitemap is empty |
+| `EINVALADDRESS` | A sitemap address is not valid |
+| `EREDIRECT` | The redirect of a sitemap was refused |
+| `EPRIVATEADDRESS` | A sitemap is on a private address |
+| `EMOVED` | The address redirects to another site, so send that one as `url` |
+| `EBASELENGTH` | The base address of the page is too long to read its relative links |
+| `EMAXFILES` | The site has more than 500 sitemaps |
+| `EMAXDEPTH` | A sitemap is more than 5 indexes deep |
+| `EMAXSIZE` | A sitemap is over 50 MB |
+| `EMAXTOTALSIZE` | The sitemaps are over 4 GB together |
+| `EROBOTSSIZE` | `robots.txt` is over 512,000 bytes |
+| `EMAXCOUNT` | The count of pages stopped at 10,000,000 |
 
 ## Where the pages come from
 
@@ -86,7 +121,7 @@ It stops at the first of these that gives a sitemap:
 1. The sitemaps named in `robots.txt`.
 2. `/sitemap.xml`, then `/sitemap-index.xml`.
 
-When there is none, it collects the links on the page you send as [url](/docs/api/parameters/url).
+When there is none, or none of the files named in `robots.txt` can be read, it collects the links on the page you send as [url](/docs/api/parameters/url).
 
 The `url` also sets how much of the site is listed. `https://microlink.io` lists the whole site, and `https://microlink.io/docs` lists only that page and the ones under it. When the `url` is a sitemap file, ending in `.xml`, `.txt`, `.xml.gz` or `.txt.gz`, only that sitemap is read.
 
@@ -175,11 +210,8 @@ def ask(params):
     return response.json()["data"]["sitemap"]
 
 def is_partial(sitemap, highest):
-    messages = [error["message"] for error in sitemap["errors"]]
-    return (
-        sitemap["total"] < highest / 2
-        or len(messages) >= 100
-        or any(" in time" in m or m.endswith(" or more") for m in messages)
+    return sitemap["total"] < highest / 2 or any(
+        error["code"].endswith("TIMEOUT") for error in sitemap["errors"]
     )
 
 def completeness(sitemap):
@@ -222,7 +254,7 @@ Keep the same `url`, `include`, `exclude` and `subdomains` in every call. If the
 
 Each answer has its own `errors`, so a sitemap that fails is listed again in every call. Keep one for each `url` and `message`, as the example does.
 
-When the loop ends with fewer pages than the highest `total`, the site stopped answering part way, even if `errors` is empty. Run it again later.
+When the loop ends with fewer pages than the highest `total`, either the site changed between calls, by a few pages, or it stopped answering part way, even if `errors` is empty. In the second case, run it again later.
 
 From JavaScript, the [sitemap method](/docs/sdk/methods/sitemap) of the SDK follows the cursor for you.
 
@@ -230,9 +262,7 @@ From JavaScript, the [sitemap method](/docs/sdk/methods/sitemap) of the SDK foll
 
 A request can run out of time, or the site can block it, before it reads every sitemap. The answer still succeeds, and it is partial when one of these is true:
 
-- `errors` has a message that says something was not read or counted `in time`, such as `The sitemap was not read in time`.
-- `errors` has a count that ends in `or more`.
-- `errors` has 100 entries. The list is full, so it may leave out a sitemap that was not read in time.
+- `errors` has a `code` that ends in `TIMEOUT`.
 - You are following a `cursor`, and `total` is under half of the highest one you got. A live site moves it by a few percent, so a bigger drop means that the site blocked or failed the request.
 
 The `cursor` of that answer can skip the pages of the sitemaps it did not read. Send the same request again before you follow it, with [force](/docs/api/parameters/force) set to <Type children='true'/>, because the partial answer can be cached. If the second answer is not partial, keep it, even when its `total` is slightly lower. A `total` under half of the first one means that the site blocked it. If both are partial, keep the one with the higher `total`, or with fewer `errors` when both have the same.
@@ -250,10 +280,10 @@ A sitemap that answers with an error such as 503 leaves its pages out too, and a
 
 ## Cost and speed
 
-A call counts as 1 request, whatever the number of pages. Each call with a `cursor` is another one, so a high `limit` spends fewer. A request you repeat counts too. See [rate limit](/docs/api/basics/rate-limit).
+A call counts as 1 request, whatever the number of pages. Each call with a `cursor` is another one, so a high `limit` spends fewer. A repeat with [force](/docs/api/parameters/force) counts too. See [rate limit](/docs/api/basics/rate-limit).
 
 Most sites answer in a few seconds. A very large one can use the whole [timeout](/docs/api/parameters/timeout) of your plan.
 
 The metadata of the page is left out, which keeps the request fast. Set [meta](/docs/api/parameters/meta) to <Type children='true'/> to get it too.
 
-A `limit` over 50,000, a `cursor` that Microlink did not return or that belongs to another site, and an option that does not exist all fail with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery).
+These fail with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery): a `limit` outside 1 to 50,000, more than 20 patterns, a pattern that does not start with `/` or has a `?` or `#`, a `cursor` that Microlink did not return or that belongs to another site, and an option that does not exist.

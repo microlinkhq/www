@@ -47,6 +47,20 @@ describe('the sitemap parameter page', () => {
     }
   })
 
+  test('every error it shows has a code from its table', () => {
+    const table = Array.from(
+      parameterPage.matchAll(/^\| `(E\w+)` \|/gm),
+      ([, code]) => code
+    )
+    const shown = Array.from(
+      parameterPage.matchAll(/"code": "(E\w+)"/g),
+      ([, code]) => code
+    )
+    expect(shown).not.toHaveLength(0)
+    expect(table).toEqual(expect.arrayContaining(shown))
+    expect(table.filter(code => code.endsWith('TIMEOUT'))).toHaveLength(4)
+  })
+
   test('the requests written by hand send only options that exist', () => {
     const byHand = codeFences(parameterPage).filter(code =>
       code.includes('https://api.microlink.io')
