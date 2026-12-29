@@ -125,6 +125,17 @@ When there is none, or none of the files named in `robots.txt` can be read, it c
 
 The `url` also sets how much of the site is listed. `https://microlink.io` lists the whole site, and `https://microlink.io/docs` lists only that page and the ones under it. When the `url` is a sitemap file, ending in `.xml`, `.txt`, `.xml.gz` or `.txt.gz`, only that sitemap is read.
 
+### Blocked sites
+
+Some sites block requests that come from a server. With the API key of a paid plan, a `robots.txt` or a sitemap that is blocked (a 403, a 429 or a bot wall) is read again through a proxy. There is nothing to set, and the call still counts as 1 request.
+
+Without a key, or with the free one, that file stays in `errors`, and the list can be only the links of the page.
+
+- **The limit**: a request stops after 25 proxy credits. Most files take 1, so it reads about 25 blocked files. The others stay in `errors`, and so does a file that the proxy can't open.
+- **How to tell**: the `x-fetch-mode` response header ends in <Type children="'-proxy'"/> when a file was read through the proxy.
+
+On a site with more blocked files than that, each call can read different ones. A list that follows the `cursor` may then miss pages.
+
 ## Options
 
 In a raw URL, write each option with a dot, such as `sitemap.limit=100`. Any option turns `sitemap` on.

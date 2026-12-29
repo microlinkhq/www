@@ -27,7 +27,7 @@ The [url](/docs/api/parameters/proxy/url) must be a [WHATWG URL](https://nodejs.
 
 The automatic proxy resolution doesn't run for a target [url](/docs/api/parameters/url) on a port other than 80 or 443, and setting [proxy.location](/docs/api/parameters/proxy/location) on it is rejected with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery). Your own [proxy.url](/docs/api/parameters/proxy/url) still applies.
 
-Check the `x-fetch-mode` response header. A value ending in <Type children="'-proxy'"/> means the HTML fetch used a proxy. It doesn't show how a screenshot or PDF was routed.
+Check the `x-fetch-mode` response header. A value ending in <Type children="'-proxy'"/> means the HTML fetch used a proxy. It doesn't show how a screenshot or PDF was routed. With [sitemap](/docs/api/parameters/sitemap#blocked-sites), it means that a blocked `robots.txt` or sitemap was read through one.
 
 ```bash{5}
 HTTP/2 200
