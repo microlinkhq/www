@@ -38,7 +38,7 @@ const ERROR_META = {
   EMODULES: { title: 'Modules need an API key', showRetry: false },
   ENETWORK: { title: 'Network needs an API key', showRetry: false },
   EPROMPT: { title: 'Prompt needs a paid plan', showRetry: false },
-  EUNREACHABLE: { title: 'URL did not respond', showRetry: false },
+  EUNREACHABLE: { title: 'URL is unreachable', showRetry: false },
   EMPTY_MARKDOWN: {
     title: 'This URL couldn\u2019t be analyzed',
     showRetry: true

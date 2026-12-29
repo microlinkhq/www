@@ -115,7 +115,17 @@ describe('OpenAPI document', () => {
 
   test('gives 4xx and 5xx a typed error schema', () => {
     const responses = spec.paths['/'].get.responses
-    for (const status of ['400', '401', '403', '408', '422', '429', '500']) {
+    for (const status of [
+      '400',
+      '401',
+      '403',
+      '408',
+      '422',
+      '424',
+      '429',
+      '500',
+      '503'
+    ]) {
       expect(responses[status].content['application/json'].schema.$ref).toBe(
         '#/components/schemas/Error'
       )
@@ -127,6 +137,21 @@ describe('OpenAPI document', () => {
     expect(error.properties.message.type).toBe('string')
     expect(errorCodes).toContain('EAUTH')
     expect(errorCodes).toContain('ERATE')
+  })
+
+  test('explains both EUNREACHABLE causes on the 424 response', () => {
+    const unreachable = spec.paths['/'].get.responses['424']
+    expect(unreachable.description).toContain('EUNREACHABLE')
+    expect(unreachable.description).toContain(
+      'sent no response in the time Microlink waited for it'
+    )
+    expect(unreachable.description).toContain(
+      'answered an error status with a response the browser cannot show'
+    )
+    expect(unreachable.headers['Retry-After'].schema).toEqual({
+      type: 'integer',
+      minimum: 0
+    })
   })
 
   test('names a lost browser on the 500 response', () => {
