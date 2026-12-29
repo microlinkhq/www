@@ -162,10 +162,69 @@ describe('AgentHero interactions', () => {
   test('focusing during attract-cycle deletion does not re-run the already displayed example', async () => {
     await mountAgentHero()
     await until(() => page.text().includes('saved screenshot'))
-    await page.wait(2600)
+    await page.wait(5000)
+    expect(page.text()).toContain('saved screenshot')
+    await page.wait(5200)
     await page.focus(editor())
     expect(page.text()).not.toContain('Using')
     expect(page.text()).toContain('saved screenshot')
+  })
+
+  test('focusing before the initial example finishes loading still completes its request', async () => {
+    vi.resetModules()
+    const { default: FreshAgentHero } = await import(
+      '../../../../../../src/components/pages/home/agent-hero/index'
+    )
+    let release
+    let fetches = 0
+    await mountAgentHero({
+      Component: FreshAgentHero,
+      fetch: path => {
+        fetches += 1
+        return new Promise(resolve => {
+          release = () => resolve(answer(path))
+        })
+      }
+    })
+    await page.focus(editor())
+    expect(fetches).toBeGreaterThanOrEqual(1)
+    release()
+    await until(() => page.text().includes('saved screenshot'))
+    expect(page.text()).toContain('saved screenshot')
+  })
+
+  test('interrupting a picked example after a pending live request leaves Send enabled', async () => {
+    await mountAgentHero()
+    await until(() => page.text().includes('saved screenshot'))
+
+    await typeInEditor('take screenshot of slow.example.com')
+    await page.press(editor(), 'Enter')
+    expect(live).toHaveLength(1)
+
+    await page.click(pill('PDF'))
+    expect(editorText()).toBe('g')
+    await page.focus(editor())
+    expect(page.props(sendButton()).disabled).toBe(false)
+  })
+
+  test('re-submitting the exact same prompt manually allocates a fresh turn and clears the composer', async () => {
+    await mountAgentHero({ window: { matchMedia: () => ({ matches: true }) } })
+    await until(() => page.text().includes('saved screenshot'))
+
+    await typeInEditor('take screenshot of custom.example.com')
+    await page.press(editor(), 'Enter')
+    expect(live).toHaveLength(1)
+    await page.run(() => live[0].succeed('first custom'))
+    expect(editorText()).toBe('')
+    const thread = page.all(node => 'data-mode' in node.attributes)[0]
+      .childNodes[0]
+    const firstTurn = thread.childNodes[0]
+
+    await typeInEditor('take screenshot of custom.example.com')
+    await page.press(editor(), 'Enter')
+    expect(live).toHaveLength(2)
+    expect(editorText()).toBe('')
+    expect(thread.childNodes[0]).not.toBe(firstTurn)
   })
 
   test('useSentInput keeps the composer open after autoTyping stops until the new run arrives', async () => {
@@ -312,11 +371,12 @@ describe('AgentHero interactions', () => {
     expect(thread.childNodes[0]).not.toBe(firstTurn)
   })
 
-  test('reduced motion skips scheduling the reply delay timer on new runs', async () => {
+  test('reduced motion skips scheduling the reply delay timer and stays replied if motion is re-enabled', async () => {
+    let reduced = true
     const scheduled = []
     await mountAgentHero({
       window: {
-        matchMedia: () => ({ matches: true }),
+        matchMedia: () => ({ matches: reduced }),
         setTimeout: (fn, ms) => {
           scheduled.push(ms)
           return globalThis.setTimeout(fn, ms)
@@ -327,5 +387,12 @@ describe('AgentHero interactions', () => {
     scheduled.length = 0
     await page.click(pill('PDF'))
     expect(scheduled).not.toContain(REPLY_DELAY_MS)
+    expect(page.text()).toContain('saved pdf')
+
+    reduced = false
+    await page.click(mcpSwitch())
+    await page.click(mcpSwitch())
+    expect(page.text()).toContain('saved pdf')
+    expect(page.text()).not.toContain('Using')
   })
 })

@@ -175,7 +175,7 @@ export const useHeroDemo = ({
     closeMenu()
     writeSharedState(dText, dVert)
     runHistory.visit(dText, dVert)
-    runRequest(D)
+    runRequest(derive(dText, dVert))
   }
 
   const navigate = offset => {
@@ -218,8 +218,9 @@ export const useHeroDemo = ({
       const target = cycle[anim.current.ci]
       const incomplete =
         anim.current.phase === 'typing' && anim.current.text !== target
+      const pendingTarget = req.status === 'loading' && req.D.prompt === target
       takeOver(target)
-      if (incomplete) runRequest(derive(target))
+      if (incomplete || pendingTarget) runRequest(derive(target))
     } else {
       stopTyping()
     }
@@ -246,6 +247,7 @@ export const useHeroDemo = ({
   const typePick = (text, onTyped) => {
     stopTyping()
     reqId.current = cancelInFlight(reqId.current)
+    releaseLoading()
     setAutoTyping(true)
     const typeNext = typedLength => {
       const typed = text.slice(0, typedLength)

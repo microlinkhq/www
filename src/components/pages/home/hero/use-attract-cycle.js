@@ -4,17 +4,20 @@ import { useEffect } from 'react'
 
 import { readSharedState } from './share-state'
 
+const INITIAL_PAUSE_MS = 2400
 const TYPED_PAUSE_MS = 2600
 
 export const useAttractCycle = ({
   cycle,
-  pauseMs = TYPED_PAUSE_MS,
+  pauseMs,
   anim,
   sectionRef,
   setDText,
   onTyped,
   onTypingChange
 }) => {
+  const initialPauseMs = pauseMs ?? INITIAL_PAUSE_MS
+  const typedPauseMs = pauseMs ?? TYPED_PAUSE_MS
   useEffect(() => {
     if (readSharedState() || prefersReducedMotion()) {
       return undefined
@@ -56,7 +59,7 @@ export const useAttractCycle = ({
       }
       setPhase('pause')
       onTyped(target)
-      a.timer = setTimeout(tick, pauseMs)
+      a.timer = setTimeout(tick, typedPauseMs)
     }
     const syncActivity = () => {
       const shouldPause = document.hidden || !a.inView || isMobileMenuOpen()
@@ -75,12 +78,21 @@ export const useAttractCycle = ({
       })
       observer.observe(sectionRef.current)
     }
-    a.timer = setTimeout(tick, 2400)
+    a.timer = setTimeout(tick, initialPauseMs)
     return () => {
       clearTimeout(a.timer)
       document.removeEventListener('visibilitychange', syncActivity)
       unsubscribeMenu()
       if (observer) observer.disconnect()
     }
-  }, [cycle, pauseMs, anim, sectionRef, setDText, onTyped, onTypingChange])
+  }, [
+    cycle,
+    initialPauseMs,
+    typedPauseMs,
+    anim,
+    sectionRef,
+    setDText,
+    onTyped,
+    onTypingChange
+  ])
 }

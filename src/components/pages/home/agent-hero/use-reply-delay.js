@@ -7,7 +7,10 @@ export const useReplyDelay = run => {
   const [replied, setReplied] = useState(run)
 
   useEffect(() => {
-    if (prefersReducedMotion()) return undefined
+    if (prefersReducedMotion()) {
+      setReplied(run)
+      return undefined
+    }
     const timer = window.setTimeout(() => setReplied(run), REPLY_DELAY_MS)
     return () => window.clearTimeout(timer)
   }, [run])
