@@ -48,7 +48,7 @@ const Content = styled.div`
       STACKED_COLUMNS,
       SPLIT_COLUMNS
     ],
-    alignItems: 'center',
+    alignItems: 'start',
     columnGap: 5,
     maxWidth: CONTENT_MAX_WIDTH,
     mx: 'auto',
