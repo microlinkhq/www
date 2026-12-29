@@ -190,6 +190,8 @@ def read(params, highest):
     if not is_partial(first, highest):
         return first
     again = ask({**params, "force": "true"})
+    if not is_partial(again, max(highest, first["total"])):
+        return again
     return max(first, again, key=completeness)
 
 params = {
@@ -233,7 +235,7 @@ A request can run out of time, or the site can block it, before it reads every s
 - `errors` has 100 entries. The list is full, so it may leave out a sitemap that was not read in time.
 - You are following a `cursor`, and `total` is under half of the highest one you got. A live site moves it by a few percent, so a bigger drop means that the site blocked or failed the request.
 
-The `cursor` of that answer can skip the pages of the sitemaps it did not read. Send the same request again before you follow it, with [force](/docs/api/parameters/force) set to <Type children='true'/>, because the partial answer can be cached. Keep the answer with the higher `total`, or the one with fewer `errors` when both have the same.
+The `cursor` of that answer can skip the pages of the sitemaps it did not read. Send the same request again before you follow it, with [force](/docs/api/parameters/force) set to <Type children='true'/>, because the partial answer can be cached. If the second answer is not partial, keep it, even when its `total` is slightly lower. A `total` under half of the first one means that the site blocked it. If both are partial, keep the one with the higher `total`, or with fewer `errors` when both have the same.
 
 If the second answer is partial too, the site is blocking the requests or is too slow for the [timeout](/docs/api/parameters/timeout) of your plan. You can go on with the cursor, but the list may miss pages.
 
