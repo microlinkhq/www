@@ -8,6 +8,7 @@ import { ToolError } from 'components/patterns/ApiError/ToolError'
 import { useClipboard } from 'components/hook/use-clipboard'
 import { formatNumber } from 'helpers/format-number'
 import { saveBlob } from 'helpers/save-blob'
+import { isPartial } from 'helpers/sitemap'
 import { UnreadSitemaps } from './unread-sitemaps'
 import { UrlList } from './url-list'
 
@@ -20,21 +21,28 @@ const downloadTxt = pages => {
 
 const countOf = ({ total, pages, cursor }) => {
   const listed = formatNumber(pages.length)
-  if (cursor) return `${listed} of ${formatNumber(total)} pages`
-  return pages.length === 1 ? '1 page' : `${listed} pages`
+  if (cursor && total > pages.length) {
+    return `${listed} of ${formatNumber(total)} pages`
+  }
+  const count = pages.length === 1 ? '1 page' : `${listed} pages`
+  return cursor ? `${count} so far` : count
 }
 
-const emptyMessageFor = ({ include }) =>
-  include
+const emptyMessageFor = (sitemap, { include }) => {
+  if (isPartial(sitemap)) return 'The site was too slow to list its pages.'
+  return include
     ? `No page matches ${include}. Use * for any text, such as /blog/*.`
     : 'No pages found on this site.'
+}
 
 export const announcementOf = (sitemap, filters) =>
-  sitemap.pages.length > 0 ? countOf(sitemap) : emptyMessageFor(filters)
+  sitemap.pages.length > 0
+    ? countOf(sitemap)
+    : emptyMessageFor(sitemap, filters)
 
 const ActionButton = props => <Button type='button' {...props} />
 
-const Actions = ({ pages, isPartial }) => {
+const Actions = ({ pages, hasMore }) => {
   const [ClipboardComponent, toClipboard] = useClipboard()
 
   return (
@@ -48,17 +56,32 @@ const Actions = ({ pages, isPartial }) => {
           })
         }}
       >
-        {isPartial ? 'Copy loaded' : 'Copy all'}
+        {hasMore ? 'Copy loaded' : 'Copy all'}
       </ActionButton>
       <ActionButton onClick={() => downloadTxt(pages)}>
-        {isPartial ? 'Download loaded' : 'Download'}
+        {hasMore ? 'Download loaded' : 'Download'}
       </ActionButton>
     </Flex>
   )
 }
 
-const LoadMore = ({ isLoading, error, onLoadMore }) => (
+const LoadMore = ({ needsRepeat, isLoading, error, onLoadMore }) => (
   <>
+    {needsRepeat && (
+      <Text
+        as='p'
+        css={theme({
+          m: 0,
+          pt: 3,
+          fontSize: 1,
+          color: 'black80',
+          textAlign: 'center'
+        })}
+      >
+        Some sitemaps were not read in time. Read them again to get their pages.
+        It uses one more request.
+      </Text>
+    )}
     {error && (
       <ToolError
         framed
@@ -70,26 +93,26 @@ const LoadMore = ({ isLoading, error, onLoadMore }) => (
     )}
     <Flex css={theme({ mt: 3, justifyContent: 'center' })}>
       <ActionButton loading={isLoading} onClick={onLoadMore}>
-        Load more
+        {needsRepeat ? 'Read again' : 'Load more'}
       </ActionButton>
     </Flex>
   </>
 )
 
-const useFocusAfterLastPage = cursor => {
+const useFocusAfterLastPage = canLoadMore => {
   const ref = useRef(null)
-  const hadCursorRef = useRef(false)
+  const couldLoadMoreRef = useRef(false)
 
   useEffect(() => {
-    if (hadCursorRef.current && !cursor) ref.current.focus()
-    hadCursorRef.current = Boolean(cursor)
-  }, [cursor])
+    if (couldLoadMoreRef.current && !canLoadMore) ref.current.focus()
+    couldLoadMoreRef.current = canLoadMore
+  }, [canLoadMore])
 
   return ref
 }
 
-const Pages = ({ site, sitemap, isLoadingMore, moreError, onLoadMore }) => {
-  const countRef = useFocusAfterLastPage(sitemap.cursor)
+const Pages = ({ site, sitemap, canLoadMore }) => {
+  const countRef = useFocusAfterLastPage(canLoadMore)
   const hasDates = sitemap.pages.some(({ lastmod }) => lastmod)
 
   return (
@@ -128,7 +151,7 @@ const Pages = ({ site, sitemap, isLoadingMore, moreError, onLoadMore }) => {
               : `On ${site}.`}
           </Text>
         </Box>
-        <Actions pages={sitemap.pages} isPartial={Boolean(sitemap.cursor)} />
+        <Actions pages={sitemap.pages} hasMore={Boolean(sitemap.cursor)} />
       </Flex>
       <Box
         css={theme({
@@ -141,19 +164,21 @@ const Pages = ({ site, sitemap, isLoadingMore, moreError, onLoadMore }) => {
       >
         <UrlList pages={sitemap.pages} />
       </Box>
-      {sitemap.cursor && (
-        <LoadMore
-          isLoading={isLoadingMore}
-          error={moreError}
-          onLoadMore={onLoadMore}
-        />
-      )}
     </>
   )
 }
 
-export const Results = ({ filters, ...props }) => {
-  const { pages, errors } = props.sitemap
+export const Results = ({
+  site,
+  sitemap,
+  filters,
+  needsRepeat,
+  isLoadingMore,
+  moreError,
+  onLoadMore
+}) => {
+  const { pages, errors, cursor } = sitemap
+  const canLoadMore = needsRepeat || Boolean(cursor)
 
   return (
     <Box
@@ -167,16 +192,24 @@ export const Results = ({ filters, ...props }) => {
     >
       {pages.length > 0
         ? (
-          <Pages {...props} />
+          <Pages site={site} sitemap={sitemap} canLoadMore={canLoadMore} />
           )
         : (
           <Text
             as='p'
             css={theme({ fontSize: 1, color: 'black80', textAlign: 'center' })}
           >
-            {emptyMessageFor(filters)}
+            {emptyMessageFor(sitemap, filters)}
           </Text>
           )}
+      {canLoadMore && (
+        <LoadMore
+          needsRepeat={needsRepeat}
+          isLoading={isLoadingMore}
+          error={moreError}
+          onLoadMore={onLoadMore}
+        />
+      )}
       {errors.length > 0 && <UnreadSitemaps errors={errors} />}
     </Box>
   )

@@ -5,6 +5,14 @@ import Text from 'components/elements/Text'
 
 const MAX_HEIGHT = '240px'
 
+const MAX_ERRORS_PER_ANSWER = 100
+
+const titleOf = ({ length }) => {
+  if (length === 1) return '1 problem while reading the sitemaps'
+  const count = length < MAX_ERRORS_PER_ANSWER ? length : `${length} or more`
+  return `${count} problems while reading the sitemaps`
+}
+
 export const UnreadSitemaps = ({ errors }) => (
   <Box
     as='section'
@@ -23,9 +31,7 @@ export const UnreadSitemaps = ({ errors }) => (
       id='unread-sitemaps'
       css={theme({ m: 0, fontSize: 1, fontWeight: 'bold' })}
     >
-      {errors.length === 1
-        ? '1 problem while reading the sitemaps'
-        : `${errors.length} problems while reading the sitemaps`}
+      {titleOf(errors)}
     </Text>
     <Text as='p' css={theme({ m: 0, pt: 1, fontSize: 1, color: 'black60' })}>
       Some pages may be missing from the list.

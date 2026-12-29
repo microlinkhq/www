@@ -44,7 +44,8 @@ export const Hero = () => {
     handleExample,
     retry
   } = useSitemapState()
-  const { sitemap, isLoadingMore, moreError, loadMore } = useMorePages(result)
+  const { sitemap, needsRepeat, isLoadingMore, moreError, loadMore } =
+    useMorePages(result)
 
   const trimmedInput = inputUrl.trim()
 
@@ -116,6 +117,7 @@ export const Hero = () => {
           site={new URL(result.site).host}
           sitemap={sitemap}
           filters={result.filters}
+          needsRepeat={needsRepeat}
           isLoadingMore={isLoadingMore}
           moreError={moreError}
           onLoadMore={loadMore}

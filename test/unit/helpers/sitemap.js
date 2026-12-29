@@ -11,7 +11,9 @@ import {
 } from '../../../src/helpers/session-request'
 import {
   fetchSitemap,
+  isPartial,
   joinAnswers,
+  mostComplete,
   toPathPattern,
   toSiteUrl
 } from '../../../src/helpers/sitemap'
@@ -74,6 +76,74 @@ test('joined answers keep every page, the last cursor and each error once', () =
   })
 })
 
+describe('joined answers of a site that changes between calls', () => {
+  const answer = (total, ...messages) => ({
+    total,
+    pages: [],
+    cursor: null,
+    errors: messages.map(message => ({ url: 'https://a.com/', message }))
+  })
+
+  test('keep the highest total', () => {
+    expect(joinAnswers(answer(9), answer(7)).total).toBe(9)
+  })
+
+  test('keep only the last number of each count', () => {
+    const files = 'Only 500 sitemaps are read per request. Not read:'
+    const invalid = 'Some sitemap addresses are not valid. Not listed:'
+    const { errors } = joinAnswers(
+      answer(1, `${files} 1,120 or more`, `${invalid} 3`),
+      answer(1, `${files} 1,240`, `${invalid} 3`)
+    )
+    expect(errors.map(({ message }) => message)).toEqual([
+      `${files} 1,240`,
+      `${invalid} 3`
+    ])
+  })
+})
+
+describe('a partial answer', () => {
+  const answer = (total, ...messages) => ({
+    total,
+    errors: messages.map(message => ({ url: 'https://a.com/', message }))
+  })
+  const LATE = 'The sitemap was not read in time'
+
+  test.each([
+    LATE,
+    'The links of the page were not all read in time',
+    'The robots.txt was not read to its end in time, and it may name other sitemaps',
+    'The pages were not all counted in time, and there may be more than `total`',
+    'Only 500 sitemaps are read per request. Not read: 1,120 or more',
+    'Some sitemap addresses are not valid. Not listed: 3 or more'
+  ])('is told by "%s"', message => {
+    expect(isPartial(answer(1, 'The sitemap answered 404', message))).toBe(true)
+  })
+
+  test.each([
+    'The sitemap answered 503',
+    'The sitemap could not be read',
+    'The count of pages stopped at 10,000,000',
+    'The sitemap redirects more than 10 times',
+    'The robots.txt could not be read, and it may name other sitemaps',
+    'The address redirects to another site: https://b.com/just-in-time',
+    'Only 500 sitemaps are read per request. Not read: 1,120',
+    'Some sitemap addresses are not valid. Not listed: 3'
+  ])('is not told by "%s", which a repeat gives again', message => {
+    expect(isPartial(answer(1, message))).toBe(false)
+  })
+
+  test('gives way to a whole one, or to one with more pages', () => {
+    const first = answer(5, LATE)
+    const whole = answer(4)
+    const more = answer(6, LATE)
+    const fewer = answer(3, LATE)
+    expect(mostComplete(first, whole)).toBe(whole)
+    expect(mostComplete(first, more)).toBe(more)
+    expect(mostComplete(first, fewer)).toBe(first)
+  })
+})
+
 describe('fetchSitemap', () => {
   const CLIENT = {
     response: {
@@ -128,6 +198,7 @@ describe('fetchSitemap', () => {
     [{}, { sitemap: 'true' }],
     [{ include: '', subdomains: false }, { sitemap: 'true' }],
     [{ include: '/blog/*' }, { 'sitemap.include': '/blog/*' }],
+    [{ force: true }, { sitemap: 'true', force: 'true' }],
     [
       { include: '/blog/*', subdomains: true, cursor: 'abc' },
       {

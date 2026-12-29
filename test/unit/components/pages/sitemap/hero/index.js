@@ -554,4 +554,128 @@ describe('sitemap hero', () => {
       expect(await blob.text()).toBe(`${FOUND_URL}\n${NEXT_URL}`)
     })
   })
+
+  describe('an answer that ran out of time', () => {
+    const LATE = {
+      url: 'https://example.com/slow.xml',
+      message: 'The sitemap was not read in time'
+    }
+    const [A, B, C, D] = ['a', 'b', 'c', 'd'].map(
+      name => `https://example.com/${name}`
+    )
+    const partial = (urls, answer) =>
+      answerOf(urls, { errors: [LATE], ...answer })
+
+    const list = async answer => {
+      await mount()
+      await submit('example.com')
+      await settle(0, 'resolve', answer)
+    }
+    const press = name =>
+      page.run(() => {
+        page.props(buttonNamed(name)).onClick()
+      })
+    const sent = index => requests[index].options
+
+    test('is read again before its cursor is followed', async () => {
+      await list(partial([A, C], { total: 3, cursor: 'after-c' }))
+      expect(buttonNamed('Load more')).toBeUndefined()
+      expect(page.text()).toContain('It uses one more request.')
+
+      await press('Read again')
+      expect(sent(1)).toEqual({
+        ...NO_FILTERS,
+        cursor: undefined,
+        force: true
+      })
+      await settle(
+        1,
+        'resolve',
+        answerOf([A, B], { total: 4, cursor: 'after-b' })
+      )
+      expect(page.text()).toContain('2 of 4 pages')
+      expect(page.text()).toContain(B)
+      expect(page.text()).not.toContain(C)
+      expect(page.text()).not.toContain(LATE.message)
+
+      await press('Load more')
+      expect(sent(2)).toEqual({ ...NO_FILTERS, cursor: 'after-b' })
+      await settle(2, 'resolve', answerOf([C, D], { total: 4 }))
+      expect(page.text()).toContain('4 pages')
+    })
+
+    test('is read again with its own cursor in the middle of a list', async () => {
+      await list(answerOf([A], { total: 3, cursor: 'after-a' }))
+      await press('Load more')
+      await settle(1, 'resolve', partial([C], { total: 2 }))
+      await press('Read again')
+      expect(sent(2)).toMatchObject({ cursor: 'after-a', force: true })
+      await settle(2, 'resolve', answerOf([B, C], { total: 3 }))
+      expect(page.text()).toContain('3 pages')
+      expect(page.text().split(C)).toHaveLength(2)
+      expect(buttonNamed('Read again')).toBeUndefined()
+    })
+
+    test('goes on after one repeat, and still says what is missing', async () => {
+      await list(partial([A, C], { total: 3, cursor: 'after-c' }))
+      await press('Read again')
+      await settle(1, 'resolve', partial([A], { total: 2, cursor: 'after-a' }))
+      expect(page.text()).toContain('2 of 3 pages')
+      expect(page.text()).toContain(LATE.message)
+      await press('Load more')
+      expect(sent(2)).toEqual({ ...NO_FILTERS, cursor: 'after-c' })
+      await settle(2, 'resolve', answerOf([D], { total: 3 }))
+      expect(page.text()).toContain(LATE.message)
+      expect(buttonNamed('Read again')).toBeUndefined()
+    })
+
+    test('can be read again when the repeat fails', async () => {
+      await list(partial([A], { cursor: 'after-a' }))
+      await press('Read again')
+      await settle(1, 'reject', { code: 'ETIMEOUT' })
+      expect(page.text()).toContain(A)
+      await press('Try again')
+      expect(sent(2)).toMatchObject({ force: true })
+    })
+
+    test('with no page says the site was slow and offers a repeat', async () => {
+      await list(partial([]))
+      expect(page.text()).toContain('The site was too slow to list its pages.')
+      expect(page.text()).not.toContain('No pages found')
+      await press('Read again')
+      await settle(1, 'resolve', answerOf([A]))
+      expect(page.text()).toContain('1 page')
+    })
+  })
+
+  test('a site over the 500 sitemaps is not read again', async () => {
+    const url = 'https://example.com/'
+    const message = 'Only 500 sitemaps are read per request. Not read: 120'
+    await mount()
+    await submit('example.com')
+    await settle(
+      0,
+      'resolve',
+      answerOf([FOUND_URL], {
+        total: 1,
+        cursor: 'x',
+        errors: [{ url, message }]
+      })
+    )
+    expect(page.text()).toContain(message)
+    expect(page.text()).toContain('1 page so far')
+    expect(buttonNamed('Read again')).toBeUndefined()
+    expect(buttonNamed('Load more')).toBeDefined()
+  })
+
+  test('a full list of problems says there can be more', async () => {
+    const errors = Array.from({ length: 100 }, (_, index) => ({
+      url: `https://example.com/${index}.xml`,
+      message: 'The sitemap answered 503'
+    }))
+    await mount()
+    await submit('example.com')
+    await settle(0, 'resolve', answerOf([FOUND_URL], { errors }))
+    expect(page.text()).toContain('100 or more problems while reading')
+  })
 })

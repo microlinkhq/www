@@ -14,24 +14,42 @@ export const toPathPattern = value => {
   return !pattern || pattern.startsWith('/') ? pattern : `/${pattern}`
 }
 
-export const fetchSitemap = async (url, { include, subdomains, cursor }) => {
+export const fetchSitemap = async (
+  url,
+  { include, subdomains, cursor, force }
+) => {
   const options = {
     ...(include && { include }),
     ...(subdomains && { subdomains }),
     ...(cursor && { cursor })
   }
   const { data } = await microlink.request(url, {
-    sitemap: Object.keys(options).length > 0 ? options : true
+    sitemap: Object.keys(options).length > 0 ? options : true,
+    ...(force && { force })
   })
   return data.sitemap
 }
 
+const OUT_OF_TIME = / in time\b| or more$/
+
+export const isPartial = ({ errors }) =>
+  errors.some(({ message }) => OUT_OF_TIME.test(message))
+
+export const mostComplete = (first, repeated) =>
+  !isPartial(repeated) || repeated.total > first.total ? repeated : first
+
+const COUNT_AT_THE_END = /: [\d,]+(?: or more)?$/
+
+const problemOf = ({ url, message }) =>
+  `${url} ${message.replace(COUNT_AT_THE_END, '')}`
+
 const withoutRepeats = errors => [
-  ...new Map(errors.map(error => [JSON.stringify(error), error])).values()
+  ...new Map(errors.map(error => [problemOf(error), error])).values()
 ]
 
 export const joinAnswers = (previous, next) => ({
   ...next,
+  total: Math.max(previous.total, next.total),
   pages: [...previous.pages, ...next.pages],
   errors: withoutRepeats([...previous.errors, ...next.errors])
 })

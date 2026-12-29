@@ -2,6 +2,7 @@ import React from 'react'
 import Faq from 'components/patterns/Faq/Faq'
 import { Link } from 'components/elements/Link'
 import { KEYLESS_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { FREE_PLAN_REQUEST_TIMEOUT_SECONDS } from 'helpers/plan-timeouts'
 
 export const TOP_FAQ_ITEMS = [
   {
@@ -64,11 +65,35 @@ export const TOP_FAQ_ITEMS = [
   {
     question: 'Is there a limit of pages?',
     answer: (
-      <div>
-        There is no limit for the site. The first answer has up to 10,000 pages
-        and the total. When there are more, <b>Load more</b> brings the next
-        ones, and each time uses one request.
-      </div>
+      <>
+        <div>
+          The first answer has up to 10,000 pages and the total. When there are
+          more, <b>Load more</b> brings the next ones, and each time uses one
+          request.
+        </div>
+        <div>
+          It reads up to 500 sitemap files. When a site has more, a note under
+          the list says how many were not read. Paste the address of one of them
+          to list its pages.
+        </div>
+      </>
+    )
+  },
+  {
+    question: 'Why does it ask me to read the sitemaps again?',
+    answer: (
+      <>
+        <div>
+          The site did not send all its sitemaps in time, so some pages are
+          missing. <b>Read again</b> asks for them once more before you load the
+          next pages, and uses one request.
+        </div>
+        <div>
+          Without a paid plan, each try has {FREE_PLAN_REQUEST_TIMEOUT_SECONDS}
+          &nbsp;seconds. The larger <Link href='/pricing'>paid plans</Link> give
+          a very large site more time.
+        </div>
+      </>
     )
   },
   {
