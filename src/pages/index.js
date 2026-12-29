@@ -1,5 +1,5 @@
 import GradualBlur from 'components/pages/home/gradual-blur'
-import Hero from 'components/pages/home/hero'
+import Hero from 'components/pages/home/agent-hero'
 import { getFaqQuestions } from 'components/pages/home/faqs'
 import { ORGANIZATION_SCHEMA } from 'components/pages/home/organization-schema'
 import Meta from 'components/elements/Meta/Meta'

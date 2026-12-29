@@ -2,10 +2,23 @@ import { isMobileMenuOpen, subscribeMobileMenuOpen } from 'helpers/mobile-menu'
 import { prefersReducedMotion } from 'helpers/reduced-motion'
 import { useEffect } from 'react'
 
-import { CYCLE } from './constants'
 import { readSharedState } from './share-state'
 
-export const useAttractCycle = ({ anim, sectionRef, setDText, onTyped }) => {
+const INITIAL_PAUSE_MS = 2400
+const TYPED_PAUSE_MS = 2600
+const RESUME_DELAY_MS = 600
+
+export const useAttractCycle = ({
+  cycle,
+  pauseMs,
+  anim,
+  sectionRef,
+  setDText,
+  onTyped,
+  onTypingChange
+}) => {
+  const initialPauseMs = pauseMs ?? INITIAL_PAUSE_MS
+  const typedPauseMs = pauseMs ?? TYPED_PAUSE_MS
   useEffect(() => {
     if (readSharedState() || prefersReducedMotion()) {
       return undefined
@@ -17,10 +30,19 @@ export const useAttractCycle = ({ anim, sectionRef, setDText, onTyped }) => {
       a.text = t
       setDText(t)
     }
+    const setPhase = phase => {
+      a.phase = phase
+      if (onTypingChange) onTypingChange(phase === 'typing')
+    }
+    const scheduleHold = ms => {
+      a.holdUntil = Date.now() + ms
+      a.holdLeft = ms
+      a.timer = setTimeout(tick, ms)
+    }
     const tick = () => {
       if (a.userTook || a.paused) return
       if (a.phase === 'pause') {
-        a.phase = 'deleting'
+        setPhase('deleting')
         a.timer = setTimeout(tick, 50)
         return
       }
@@ -30,27 +52,37 @@ export const useAttractCycle = ({ anim, sectionRef, setDText, onTyped }) => {
           a.timer = setTimeout(tick, 28)
           return
         }
-        a.ci = (a.ci + 1) % CYCLE.length
-        a.phase = 'typing'
+        a.ci = (a.ci + 1) % cycle.length
+        setPhase('typing')
         a.timer = setTimeout(tick, 160)
         return
       }
-      const target = CYCLE[a.ci]
+      const target = cycle[a.ci]
       if (a.text.length < target.length) {
         apply(target.slice(0, a.text.length + 1))
         a.timer = setTimeout(tick, 48 + Math.random() * 40)
         return
       }
-      a.phase = 'pause'
+      setPhase('pause')
       onTyped(target)
-      a.timer = setTimeout(tick, 2600)
+      scheduleHold(typedPauseMs)
     }
     const syncActivity = () => {
       const shouldPause = document.hidden || !a.inView || isMobileMenuOpen()
       if (shouldPause === a.paused) return
       a.paused = shouldPause
       clearTimeout(a.timer)
-      if (!shouldPause && !a.userTook) a.timer = setTimeout(tick, 600)
+      if (shouldPause) {
+        if (a.phase === 'pause') {
+          a.holdLeft = Math.max(0, a.holdUntil - Date.now())
+        }
+      } else if (!a.userTook) {
+        if (a.phase === 'pause') {
+          scheduleHold(Math.max(RESUME_DELAY_MS, a.holdLeft ?? RESUME_DELAY_MS))
+        } else {
+          a.timer = setTimeout(tick, RESUME_DELAY_MS)
+        }
+      }
     }
     document.addEventListener('visibilitychange', syncActivity)
     const unsubscribeMenu = subscribeMobileMenuOpen(syncActivity)
@@ -62,12 +94,21 @@ export const useAttractCycle = ({ anim, sectionRef, setDText, onTyped }) => {
       })
       observer.observe(sectionRef.current)
     }
-    a.timer = setTimeout(tick, 2400)
+    scheduleHold(initialPauseMs)
     return () => {
       clearTimeout(a.timer)
       document.removeEventListener('visibilitychange', syncActivity)
       unsubscribeMenu()
       if (observer) observer.disconnect()
     }
-  }, [anim, sectionRef, setDText, onTyped])
+  }, [
+    cycle,
+    initialPauseMs,
+    typedPauseMs,
+    anim,
+    sectionRef,
+    setDText,
+    onTyped,
+    onTypingChange
+  ])
 }

@@ -158,9 +158,12 @@ const CODE_TAB = {
 
 CODE_TAB.preview = CODE_TAB.metadata
 
-const PROMPTS = Object.fromEntries(
-  ACTIONS.map(({ id, phrase }) => [id, phrase])
-)
+const NATURAL_PHRASES = { animated: 'record video' }
+
+const PROMPTS = {
+  ...Object.fromEntries(ACTIONS.map(({ id, phrase }) => [id, phrase])),
+  ...NATURAL_PHRASES
+}
 
 const DEFAULT_URLS = {
   ...heroDemoRequests.DEMO_URLS,
@@ -271,6 +274,7 @@ const derive = (text, override) => {
         ? canonicalDemoUrl(url, v)
         : DEFAULT_URLS[v]
   return {
+    prompt: text,
     vertical: v,
     label: PRODUCTS[v].label,
     fullUrl,

@@ -104,6 +104,7 @@ describe('the caption', () => {
 
 test('the agent prompt is one of the result tabs', () => {
   expect(tabs.childNodes.map(node => node.textContent)).toContain('Prompt')
+  expect(output.textContent).toContain('Saved markdown')
 })
 
 describe('the demo is one browser window', () => {

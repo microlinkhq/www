@@ -35,7 +35,7 @@ const Composer = styled.div`
   }
 `
 
-const PROMPT_COLORS = {
+export const PROMPT_COLORS = {
   '--prompt-action-border': colors.indigo2,
   '--prompt-action-background': colors.indigo0,
   '--prompt-action-color': colors.indigo8,

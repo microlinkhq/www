@@ -197,6 +197,7 @@
       },
       {
         "files": [
+          "src/components/pages/home/agent-hero/alone-view.js",
           "src/components/pages/markdown/shared.js",
           "src/components/pages/media/capabilities-visual.js",
           "src/components/pages/metadata/hero/json-lines.js",
@@ -414,6 +415,17 @@
         ],
         "rules": [
           "react-doctor/js-hoist-intl"
+        ]
+      },
+      {
+        "files": [
+          "src/components/pages/home/hero/use-hero-demo.js"
+        ],
+        "rules": [
+          "react-doctor/no-side-effect-in-state-updater-function",
+          "react-doctor/no-pass-data-to-parent",
+          "react-doctor/no-derived-state",
+          "react-doctor/no-derived-state-effect"
         ]
       }
     ]

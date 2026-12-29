@@ -29,7 +29,7 @@ const { section } = vi.hoisted(() => ({
   })
 }))
 
-vi.mock('components/pages/home/hero', () => section('hero'))
+vi.mock('components/pages/home/agent-hero', () => section('hero'))
 vi.mock('components/pages/home/products', () => section('products'))
 vi.mock('components/pages/home/cli-banner', () => section('cli-banner'))
 vi.mock('components/pages/home/examples', () => section('examples'))
