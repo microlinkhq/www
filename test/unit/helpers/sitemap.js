@@ -103,39 +103,31 @@ describe('joined answers of a site that changes between calls', () => {
 })
 
 describe('a partial answer', () => {
-  const answer = (total, ...messages) => ({
+  const answer = (total, ...codes) => ({
     total,
-    errors: messages.map(message => ({ url: 'https://a.com/', message }))
+    errors: codes.map(code => ({ url: 'https://a.com/', code }))
   })
-  const LATE = 'The sitemap was not read in time'
+  const LATE = 'ETIMEOUT'
 
-  test.each([
-    LATE,
-    'The links of the page were not all read in time',
-    'The robots.txt was not read to its end in time, and it may name other sitemaps',
-    'The pages were not all counted in time, and there may be more than `total`',
-    'Only 500 sitemaps are read per request. Not read: 1,120 or more',
-    'Some sitemap addresses are not valid. Not listed: 3 or more'
-  ])('is told by "%s"', message => {
-    expect(isPartial(answer(1, 'The sitemap answered 404', message))).toBe(true)
-  })
+  test.each(['ETIMEOUT', 'EROBOTSTIMEOUT', 'ELINKSTIMEOUT', 'ECOUNTTIMEOUT'])(
+    'is told by %s',
+    code => {
+      expect(isPartial(answer(1, 'ESTATUS', code))).toBe(true)
+    }
+  )
 
-  test.each([
-    'The sitemap answered 503',
-    'The sitemap could not be read',
-    'The count of pages stopped at 10,000,000',
-    'The sitemap redirects more than 10 times',
-    'The robots.txt could not be read, and it may name other sitemaps',
-    'The address redirects to another site: https://b.com/just-in-time',
-    'Only 500 sitemaps are read per request. Not read: 1,120',
-    'Some sitemap addresses are not valid. Not listed: 3'
-  ])('is not told by "%s", which a repeat gives again', message => {
-    expect(isPartial(answer(1, message))).toBe(false)
+  test('is not told by a message, or by how many errors it has', () => {
+    const failed = Array(100).fill({
+      url: 'https://a.com/',
+      code: 'ESTATUS',
+      message: 'The sitemap was not read in time'
+    })
+    expect(isPartial({ total: 1, errors: failed })).toBe(false)
   })
 
   test('gives way to a whole one, even with a slightly lower total', () => {
     const first = answer(100, LATE)
-    const whole = answer(98, 'The sitemap answered 404')
+    const whole = answer(98, 'ESTATUS')
     expect(mostComplete(first, whole)).toBe(whole)
     expect(mostComplete(first, answer(49))).toBe(first)
     expect(mostComplete(answer(10), whole, 300)).toBe(whole)
@@ -154,7 +146,7 @@ describe('a partial answer', () => {
 
   test('never gives way to a repeat that failed and lists less', () => {
     const first = answer(5, LATE)
-    const blocked = answer(0, 'The sitemap answered 429')
+    const blocked = answer(0, 'ESTATUS')
     expect(mostComplete(first, blocked)).toBe(first)
     expect(mostComplete(first, answer(0))).toBe(first)
     expect(mostComplete(first, answer(5, LATE))).toBe(first)
@@ -164,55 +156,6 @@ describe('a partial answer', () => {
     expect(isPartial(answer(49), 100)).toBe(true)
     expect(isPartial(answer(50), 100)).toBe(false)
     expect(isPartial(answer(0))).toBe(false)
-  })
-
-  test('is any one with a full list of errors, whatever they say', () => {
-    const failed = Array(99).fill('The sitemap answered 503')
-    expect(isPartial(answer(1, ...failed))).toBe(false)
-    expect(isPartial(answer(1, ...failed, failed[0]))).toBe(true)
-  })
-})
-
-describe('a partial answer whose errors have codes', () => {
-  const problem = (code, message = 'It was not read') => ({
-    url: 'https://a.com/',
-    ...(code && { code }),
-    message
-  })
-  const answer = (...errors) => ({ total: 1, errors })
-  const LATE = 'The sitemap was not read in time'
-
-  test.each(['ETIMEOUT', 'EROBOTSTIMEOUT', 'ELINKSTIMEOUT', 'ECOUNTTIMEOUT'])(
-    'is told by %s, whatever the message says',
-    code => {
-      expect(isPartial(answer(problem('ESTATUS'), problem(code)))).toBe(true)
-    }
-  )
-
-  test('is not told by a message', () => {
-    expect(isPartial(answer(problem('ESTATUS', LATE)))).toBe(false)
-    expect(
-      isPartial(answer(problem('EMAXFILES', 'Not read: 1,120 or more')))
-    ).toBe(false)
-  })
-
-  test('is not told by a full list, which counts what it leaves out', () => {
-    const failed = Array(99).fill(problem('ESTATUS'))
-    const others = 'Others not listed: 5'
-    expect(isPartial(answer(...failed, problem('ESTATUS', others)))).toBe(false)
-    expect(isPartial(answer(...failed, problem('ETIMEOUT', others)))).toBe(true)
-  })
-
-  test('is one with under half of the highest total of its list', () => {
-    expect(isPartial(answer(problem('ESTATUS')), 100)).toBe(true)
-  })
-
-  test('is still told by the message of an older answer joined with it', () => {
-    const joined = joinAnswers(
-      { ...answer(problem(undefined, LATE)), pages: [] },
-      { ...answer(problem('ESTATUS')), pages: [], cursor: null }
-    )
-    expect(isPartial(joined)).toBe(true)
   })
 })
 

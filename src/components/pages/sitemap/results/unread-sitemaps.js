@@ -2,9 +2,10 @@ import React from 'react'
 import { theme } from 'theme'
 import Box from 'components/elements/Box'
 import Text from 'components/elements/Text'
-import { MAX_ERRORS_PER_ANSWER } from 'helpers/sitemap'
 
 const MAX_HEIGHT = '240px'
+
+const MAX_ERRORS_PER_ANSWER = 100
 
 const titleOf = ({ length }) => {
   if (length === 1) return '1 problem while reading the sitemaps'

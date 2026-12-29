@@ -429,6 +429,7 @@ describe('sitemap hero', () => {
     test('shows the sitemaps that could not be read, with the reason', async () => {
       const error = {
         url: 'https://example.com/old.xml',
+        code: 'ESTATUS',
         message: 'The sitemap answered 404'
       }
       await mount()
@@ -558,6 +559,7 @@ describe('sitemap hero', () => {
   describe('an answer that ran out of time', () => {
     const LATE = {
       url: 'https://example.com/slow.xml',
+      code: 'ETIMEOUT',
       message: 'The sitemap was not read in time'
     }
     const [A, B, C, D] = ['a', 'b', 'c', 'd'].map(
@@ -665,7 +667,11 @@ describe('sitemap hero', () => {
       await press('Read again')
       const url = 'https://example.com/slow.xml'
       const message = 'The sitemap answered 429'
-      await settle(1, 'resolve', answerOf([], { errors: [{ url, message }] }))
+      await settle(
+        1,
+        'resolve',
+        answerOf([], { errors: [{ url, code: 'ESTATUS', message }] })
+      )
       expect(page.text()).toContain('2 pages so far')
       expect(page.text()).toContain(B)
     })
@@ -733,7 +739,7 @@ describe('sitemap hero', () => {
       answerOf([FOUND_URL], {
         total: 1,
         cursor: 'x',
-        errors: [{ url, message }]
+        errors: [{ url, code: 'EMAXFILES', message }]
       })
     )
     expect(page.text()).toContain(message)
@@ -763,6 +769,7 @@ describe('sitemap hero', () => {
   test('a full list of problems says there can be more', async () => {
     const errors = Array.from({ length: 100 }, (_, index) => ({
       url: `https://example.com/${index}.xml`,
+      code: 'ESTATUS',
       message: 'The sitemap answered 503'
     }))
     await mount()
