@@ -44,7 +44,8 @@ export const activeProvider = D =>
       vertical === D.vertical && isDemoSite(demo, D.fullUrl)
   )
 
-export const activeExample = D => {
+export const activeExample = (D, selected = null) => {
+  if (selected) return selected
   const provider = activeProvider(D)
   return provider ? provider.key : D.vertical
 }

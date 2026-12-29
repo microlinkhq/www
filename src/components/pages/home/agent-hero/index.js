@@ -5,7 +5,7 @@ import { useHeroDemo } from 'components/pages/home/hero/use-hero-demo'
 import Caption from 'components/patterns/Caption/Caption'
 import { riseInStagger } from 'helpers/rise-in'
 import { breakpoints, space, theme } from 'theme'
-import React from 'react'
+import React, { useState } from 'react'
 import styled from 'styled-components'
 
 import { ChatComposer } from './chat-composer'
@@ -81,6 +81,8 @@ const AgentHero = () => {
     typePicks: true
   })
   const asked = req.D.prompt
+  const [picked, setPicked] = useState(null)
+  const selected = picked && picked.prompt === asked ? picked.key : null
   const { enabled, toggle } = useMicrolinkSwitch()
 
   return (
@@ -101,7 +103,11 @@ const AgentHero = () => {
           <HeroActions />
           <ExampleList
             current={req.D}
-            onPick={example => composer.pickExample(example)}
+            selected={selected}
+            onPick={example => {
+              setPicked({ key: example.key, prompt: example.prompt })
+              composer.pickExample(example)
+            }}
           />
         </Copy>
         <Conversation
@@ -110,7 +116,13 @@ const AgentHero = () => {
           enabled={enabled}
           onToggle={toggle}
         >
-          <ChatComposer {...composer} />
+          <ChatComposer
+            {...composer}
+            onPromptChange={text => {
+              setPicked(null)
+              composer.onPromptChange(text)
+            }}
+          />
         </Conversation>
       </Content>
     </Section>

@@ -133,8 +133,8 @@ const productGlyph = ({ vertical }) => (
   <VertGlyph vertical={vertical} size={GLYPH_SIZE} />
 )
 
-export const ExampleList = ({ current, onPick }) => {
-  const active = activeExample(current)
+export const ExampleList = ({ current, selected = null, onPick }) => {
+  const active = activeExample(current, selected)
   const listRef = useRef(null)
 
   useEffect(() => {

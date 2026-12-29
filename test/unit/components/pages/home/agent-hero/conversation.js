@@ -152,9 +152,11 @@ describe('Conversation', () => {
     expect(activeExample(D)).toBe('screenshot')
   })
 
-  test('a provider demo marks the provider, not its product', () => {
+  test('a provider demo marks the provider unless a specific example key is selected', () => {
     const amazon = PROVIDER_EXAMPLES.find(({ key }) => key === 'amazon')
-    expect(activeExample(derive(demoPick(amazon.demo).prompt))).toBe('amazon')
+    const amazonRun = derive(demoPick(amazon.demo).prompt)
+    expect(activeExample(amazonRun)).toBe('amazon')
+    expect(activeExample(amazonRun, 'extract')).toBe('extract')
   })
 
   test('hides tool call and reply when an initial request is cancelled to idle', () => {

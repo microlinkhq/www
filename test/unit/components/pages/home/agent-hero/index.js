@@ -276,6 +276,38 @@ describe('AgentHero interactions', () => {
     expect(page.text()).not.toContain('Using')
   })
 
+  test('picking a product that shares a target with a provider keeps the product pill selected', async () => {
+    await mountAgentHero({ window: { matchMedia: () => ({ matches: true }) } })
+    await until(() => page.text().includes('saved screenshot'))
+
+    await page.click(pill('Data extraction'))
+    expect(pill('Data extraction').attributes['aria-current']).toBe('true')
+    expect(pill('Amazon').attributes['aria-current']).toBe('false')
+
+    await page.click(pill('Amazon'))
+    expect(pill('Amazon').attributes['aria-current']).toBe('true')
+    expect(pill('Data extraction').attributes['aria-current']).toBe('false')
+
+    await typeInEditor('extract product data of amazon.com/dp/0735211299')
+    await page.press(editor(), 'Enter')
+    expect(pill('Amazon').attributes['aria-current']).toBe('true')
+  })
+
+  test('re-selecting the same example with Microlink disconnected remounts the turn', async () => {
+    await mountAgentHero({ window: { matchMedia: () => ({ matches: true }) } })
+    await until(() => page.text().includes('saved screenshot'))
+    await page.click(mcpSwitch())
+
+    await page.click(pill('Amazon'))
+    const thread = page.all(node => 'data-mode' in node.attributes)[0]
+      .childNodes[0]
+    const firstTurn = thread.childNodes[0]
+    expect(firstTurn).toBeDefined()
+
+    await page.click(pill('Amazon'))
+    expect(thread.childNodes[0]).not.toBe(firstTurn)
+  })
+
   test('reduced motion skips scheduling the reply delay timer on new runs', async () => {
     const scheduled = []
     await mountAgentHero({

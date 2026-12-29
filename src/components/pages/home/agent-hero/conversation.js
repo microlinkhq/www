@@ -1,7 +1,7 @@
 import { REDUCED_MOTION_MEDIA } from 'helpers/reduced-motion'
 import { riseIn } from 'helpers/rise-in'
 import { theme, timings } from 'theme'
-import React, { useEffect, useRef } from 'react'
+import React, { useEffect, useRef, useState } from 'react'
 import styled from 'styled-components'
 
 import { aloneScript } from './alone-script'
@@ -83,7 +83,18 @@ const ComposerSlot = styled.div`
   })};
 `
 
+const useTurnId = run => {
+  const [turn, setTurn] = useState({ run, id: 0 })
+  if (turn.run !== run) {
+    const next = { run, id: turn.id + 1 }
+    setTurn(next)
+    return next.id
+  }
+  return turn.id
+}
+
 export const Conversation = ({ asked, req, enabled, onToggle, children }) => {
+  const turnId = useTurnId(req.D)
   const replied = useReplyDelay(req.D)
   const threadRef = useRef(null)
 
@@ -98,7 +109,7 @@ export const Conversation = ({ asked, req, enabled, onToggle, children }) => {
       data-mode={enabled ? 'microlink' : 'alone'}
     >
       <Thread ref={threadRef} aria-live='polite'>
-        <Turn key={asked}>
+        <Turn key={turnId}>
           <Bubble>{asked}</Bubble>
           {enabled
             ? (
