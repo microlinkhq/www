@@ -1350,7 +1350,7 @@
             }
           },
           "424": {
-            "description": "The target url sent no response in the time Microlink waited for it. Code: EUNREACHABLE. The `Retry-After` header says when to try again.",
+            "description": "The target url sent no response in the time Microlink waited for it, or answered an error status with a response the browser cannot show. Code: EUNREACHABLE. The `Retry-After` header says when to try again.",
             "headers": {
               "Retry-After": {
                 "description": "Seconds to wait before requesting the url again.",

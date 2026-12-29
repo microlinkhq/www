@@ -181,7 +181,7 @@ export const buildOpenApi = ({ parameters, errorCodes }) => ({
             'The target url answered, but it cannot produce the requested result. Typical codes: EDOWNLOAD, EHTMLNESTED, EPAGERANGE, EPDFTOOLARGE.'
           ),
           424: errorResponse(
-            'The target url sent no response in the time Microlink waited for it. Code: EUNREACHABLE. The `Retry-After` header says when to try again.',
+            'The target url sent no response in the time Microlink waited for it, or answered an error status with a response the browser cannot show. Code: EUNREACHABLE. The `Retry-After` header says when to try again.',
             {
               'Retry-After': {
                 description: 'Seconds to wait before requesting the url again.',
