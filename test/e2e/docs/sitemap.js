@@ -55,6 +55,7 @@ describe.skipIf(!API_KEY)('the sitemap examples on the live API', () => {
       const [first] = parameterExamples()
       const listUrls = async sitemap => {
         const answer = await list({ ...first, sitemap })
+        expect(answer.errors).toEqual([])
         return {
           urls: answer.pages.map(({ url }) => url),
           cursor: answer.cursor
