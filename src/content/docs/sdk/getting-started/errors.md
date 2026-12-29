@@ -3,7 +3,15 @@ title: 'Errors'
 description: 'Handle Microlink SDK failures with MicrolinkError. Every method throws a typed error carrying code, statusCode, and a human-readable description, and the client keeps the last request around for debugging.'
 ---
 
+import { SdkExample } from 'components/markdown/SdkExample'
+
 Every method throws a `MicrolinkError` when the underlying API call fails, so a single `try/catch` covers the whole client. Retries happen automatically underneath before the error surfaces.
+
+<SdkExample mqlCode={{
+  url: 'https://example.com',
+  meta: false,
+  screenshot: true
+}}>
 
 ```js
 import createClient, { MicrolinkError } from 'microlink.io'
@@ -18,6 +26,8 @@ try {
   }
 }
 ```
+
+</SdkExample>
 
 The error carries:
 
@@ -43,6 +53,16 @@ Some errors never reach the API. Passing something that isn't an `http` or `http
 
 The client keeps the last request it made under `microlink.last`, which is handy when a call doesn't return what you expect:
 
+<SdkExample mqlCode={{
+  url: 'https://example.com',
+  meta: false,
+  data: {
+    markdown: {
+      attr: 'markdown'
+    }
+  }
+}}>
+
 ```js
 const markdown = await microlink.markdown('https://example.com')
 
@@ -52,6 +72,8 @@ console.log(microlink.last.requestUrl)
 console.log(microlink.last.response.headers.get('x-cache-status'))
 // => 'HIT'
 ```
+
+</SdkExample>
 
 The client writes the Markdown request as a data rule. Called by hand, [markdown](/docs/api/parameters/markdown) is the shorter form of it: `?url=https%3A%2F%2Fexample.com&meta=false&markdown=true` returns the same response under the same cache key.
 

@@ -4,6 +4,7 @@ isPro: true
 description: 'Get Google results as structured data with the Microlink SDK: web, news, images, videos, places, maps, shopping, scholar, patents, and autocomplete, with pagination and per-result content expansion.'
 ---
 
+import { SdkExample } from 'components/markdown/SdkExample'
 import SearchType from './search.md'
 import News from './news.md'
 import Images from './images.md'
@@ -17,6 +18,10 @@ import Autocomplete from './autocomplete.md'
 
 Google results as structured data. Unlike the other methods, `search` takes a query instead of a URL and requires an [apiKey](/docs/sdk/getting-started/overview#authentication) on every request:
 
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/Lotus+Elise+S2'
+}}>
+
 ```js
 const microlink = createClient({ apiKey: process.env.MICROLINK_API_KEY })
 
@@ -24,6 +29,8 @@ const page = await microlink.search('Lotus Elise S2')
 
 console.log(page.results)
 ```
+
+</SdkExample>
 
 The resolved page carries `results` (the shape of each item depends on `type`) plus page extras such as `knowledgeGraph` when the vertical returns them. Every example on this page assumes the `microlink` client above.
 
@@ -101,6 +108,10 @@ Omit `type` and you get [search](#search). Start with the lightest surface that 
 - `html` `<boolean>`: eagerly fetches the HTML of the results page and of every result (default: `false`).
 - `markdown` `<boolean>`: eagerly fetches the Markdown of the results page and of every result (default: `false`).
 
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/open+source+llm/10/us?type=news&period=week'
+}}>
+
 ```js
 const { results } = await microlink.search('open source llm', {
   type: 'news',
@@ -109,6 +120,8 @@ const { results } = await microlink.search('open source llm', {
   limit: 10
 })
 ```
+
+</SdkExample>
 
 `search` issues its requests through its own transport, so the [shared options](/docs/sdk/getting-started/options) for browser and page control don't apply; `timeout` and `detach` do.
 
@@ -125,9 +138,15 @@ const second = await first.next()
 
 Or jump straight to a page with the `page` option:
 
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/node.js+frameworks?page=3'
+}}>
+
 ```js
 const { results } = await microlink.search('node.js frameworks', { page: 3 })
 ```
+
+</SdkExample>
 
 ## Content expansion
 

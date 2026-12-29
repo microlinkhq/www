@@ -4,7 +4,15 @@ isPro: true
 description: 'Get the data a page loads in the background with the Microlink SDK: the XHR and fetch responses that match your URL patterns, usually clean JSON.'
 ---
 
+import { SdkExample } from 'components/markdown/SdkExample'
+
 The data a page loads in the background, usually clean JSON from the site's own API. It resolves to a list with every `xhr` and `fetch` response whose URL matches your pattern:
+
+<SdkExample mqlCode={{
+  url: 'https://quotes.toscrape.com/scroll',
+  meta: false,
+  network: 'https://quotes.toscrape.com/api/quotes*'
+}}>
 
 ```js
 import createClient from 'microlink.io'
@@ -19,6 +27,8 @@ const [response] = await microlink.network(
 console.log(response.body.quotes.length) // 10
 ```
 
+</SdkExample>
+
 It needs an [API key](/docs/api/basics/authentication), and the free one works. Without one, it throws a [MicrolinkError](/docs/sdk/getting-started/errors) with the code [ENETWORK](/docs/api/basics/error-codes#enetwork).
 
 To find the URL to match, follow the [page API guide](/docs/guides/data-extraction/page-api).
@@ -26,6 +36,15 @@ To find the URL to match, follow the [page API guide](/docs/guides/data-extracti
 ## Patterns
 
 The second argument is a full URL, protocol included, where `*` matches any text. Pass a list of up to 10 to match any of them, still in one request:
+
+<SdkExample mqlCode={{
+  url: 'https://crates.io/crates/serde',
+  meta: false,
+  network: [
+    'https://crates.io/api/v1/crates/serde/*',
+    'https://docs.rs/crate/*'
+  ]
+}}>
 
 ```js
 const responses = await microlink.network('https://crates.io/crates/serde', [
@@ -35,6 +54,8 @@ const responses = await microlink.network('https://crates.io/crates/serde', [
 
 const downloads = responses.find(({ url }) => url.includes('/downloads'))?.body
 ```
+
+</SdkExample>
 
 ## The result
 
@@ -56,11 +77,18 @@ Any [shared option](/docs/sdk/getting-started/options) applies, except [prerende
 
 The responses next to the metadata, in one [metadata](/docs/sdk/methods/metadata) call:
 
+<SdkExample mqlCode={{
+  url: 'https://quotes.toscrape.com/scroll',
+  network: 'https://quotes.toscrape.com/api/quotes*'
+}}>
+
 ```js
 const { title, network } = await microlink.metadata('https://quotes.toscrape.com/scroll', {
   network: 'https://quotes.toscrape.com/api/quotes*'
 })
 ```
+
+</SdkExample>
 
 From the command line, repeat `--network` for several patterns:
 

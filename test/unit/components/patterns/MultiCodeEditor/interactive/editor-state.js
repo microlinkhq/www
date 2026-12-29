@@ -3,7 +3,8 @@ import { describe, expect, test } from 'vitest'
 import {
   getApiQuery,
   getDefaultLanguage,
-  getEditorHeight
+  getEditorHeight,
+  getSnippetHeight
 } from '../../../../../../src/components/patterns/MultiCodeEditor/interactive/editor-state'
 
 describe('getDefaultLanguage', () => {
@@ -40,5 +41,20 @@ describe('getEditorHeight', () => {
   test('doubles when expanded', () => {
     expect(getEditorHeight({ height: 180, isExpanded: false })).toBe('298px')
     expect(getEditorHeight({ height: 180, isExpanded: true })).toBe('596px')
+  })
+})
+
+describe('getSnippetHeight', () => {
+  test('grows with the snippet, so long examples do not scroll', () => {
+    const heightOf = lines =>
+      parseInt(
+        getSnippetHeight({
+          snippet: Array(lines).fill('a').join('\n'),
+          isExpanded: false
+        }),
+        10
+      )
+    expect(heightOf(1)).toBe(180)
+    expect(heightOf(40)).toBeGreaterThan(40 * 29)
   })
 })

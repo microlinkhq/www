@@ -3,13 +3,25 @@ title: 'screenshot'
 description: 'Capture any URL as a hosted image with the Microlink SDK: full page, element, JPEG quality, transparent background, browser overlays, device emulation, and short video recordings.'
 ---
 
+import { SdkExample } from 'components/markdown/SdkExample'
+
 Any URL as a hosted image. The result is an asset object with `url`, `type`, `width`, `height`, `size`, and `size_pretty`:
+
+<SdkExample mqlCode={{
+  url: 'https://example.com',
+  meta: false,
+  screenshot: {
+    fullPage: true
+  }
+}}>
 
 ```js
 const { url } = await microlink.screenshot('https://example.com', {
   fullPage: true
 })
 ```
+
+</SdkExample>
 
 The image is uploaded to the Microlink CDN and cached according to [ttl](/docs/api/parameters/ttl), so the same call returns the same `url` until the cache expires.
 
@@ -31,6 +43,15 @@ Any [shared option](/docs/sdk/getting-started/options) composes naturally here: 
 
 Capture a single element with a transparent background:
 
+<SdkExample mqlCode={{
+  url: 'https://codepen.io/fossheim/full/oNjxrZa',
+  meta: false,
+  screenshot: {
+    element: '#result-iframe-wrap',
+    omitBackground: true
+  }
+}}>
+
 ```js
 const { url } = await microlink.screenshot('https://codepen.io/fossheim/full/oNjxrZa', {
   element: '#result-iframe-wrap',
@@ -38,7 +59,22 @@ const { url } = await microlink.screenshot('https://codepen.io/fossheim/full/oNj
 })
 ```
 
+</SdkExample>
+
 Compose a compressed JPEG over a browser frame and a gradient:
+
+<SdkExample mqlCode={{
+  url: 'https://www.apple.com/music',
+  meta: false,
+  screenshot: {
+    type: 'jpeg',
+    quality: 60,
+    overlay: {
+      browser: 'dark',
+      background: 'linear-gradient(225deg, #FF057C 0%, #8D0B93 50%, #321575 100%)'
+    }
+  }
+}}>
 
 ```js
 const { url } = await microlink.screenshot('https://www.apple.com/music', {
@@ -51,27 +87,54 @@ const { url } = await microlink.screenshot('https://www.apple.com/music', {
 })
 ```
 
-Emulate a phone in dark mode, dismiss the cookie banner, and wait for the hero to render:
+</SdkExample>
 
-```js
-const { url, width, height } = await microlink.screenshot('https://example.com', {
+Emulate a phone in dark mode, open an article from the home page, and wait for it to render:
+
+<SdkExample mqlCode={{
+  url: 'https://overreacted.io',
   device: 'iPhone 11',
   colorScheme: 'dark',
-  click: '.cookie-accept',
-  waitForSelector: '#hero'
+  click: 'a[href$="a-social-filesystem/"]',
+  waitForSelector: 'article',
+  meta: false,
+  screenshot: true
+}}>
+
+```js
+const { url, width, height } = await microlink.screenshot('https://overreacted.io', {
+  device: 'iPhone 11',
+  colorScheme: 'dark',
+  click: 'a[href$="a-social-filesystem/"]',
+  waitForSelector: 'article'
 })
 ```
 
+</SdkExample>
+
 Record the page as a short video instead of a static image. Passing `animated: true` records with the defaults; passing an object tunes the result:
+
+<SdkExample mqlCode={{
+  url: 'https://threejs.org/examples/webgl_animation_skinning_blending',
+  meta: false,
+  screenshot: {
+    animated: {
+      duration: '3s',
+      fps: 60
+    }
+  }
+}}>
 
 ```js
 const { animated } = await microlink.screenshot(
   'https://threejs.org/examples/webgl_animation_skinning_blending',
-  { animated: { duration: '8s', fps: 60 } }
+  { animated: { duration: '3s', fps: 60 } }
 )
 
 console.log(animated.url, animated.type)
 ```
+
+</SdkExample>
 
 The asset gains an `animated` object carrying the recording: its `url`, `duration`, `fps`, `type`, `codec`, and `size`.
 

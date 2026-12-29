@@ -4,11 +4,16 @@ isPro: true
 description: 'Get Google Maps places as structured data with the Microlink SDK: hours, price level, ratings, place types, and Place IDs.'
 ---
 
+import { SdkExample } from 'components/markdown/SdkExample'
 import { Type } from 'components/markdown/Type'
 
 Type: <Type children="'maps'"/>
 
 Richer place data than [places](/docs/sdk/methods/search/places): opening hours, price levels, place types, and thumbnails. Pass `type: 'maps'` to [search](/docs/sdk/methods/search):
+
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/restaurants+madrid?type=maps'
+}}>
 
 ```js
 const { results } = await microlink.search('restaurants madrid', { type: 'maps' })
@@ -31,6 +36,8 @@ results[0]
 //   cid: '7112650868937611535'
 // }
 ```
+
+</SdkExample>
 
 | Field | Type | Description |
 |-------|------|-------------|

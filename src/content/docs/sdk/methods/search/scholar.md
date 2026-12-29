@@ -4,11 +4,16 @@ isPro: true
 description: 'Get Google Scholar papers as structured data with the Microlink SDK: citations, publication year, publisher line, and PDF links.'
 ---
 
+import { SdkExample } from 'components/markdown/SdkExample'
 import { Type } from 'components/markdown/Type'
 
 Type: <Type children="'scholar'"/>
 
 Academic papers with citation counts and PDF links. Pass `type: 'scholar'` to [search](/docs/sdk/methods/search):
+
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/attention+is+all+you+need?type=scholar'
+}}>
 
 ```js
 const { results } = await microlink.search('attention is all you need', { type: 'scholar' })
@@ -25,6 +30,8 @@ results[0]
 //   id: '5Gohgn6QFikJ'
 // }
 ```
+
+</SdkExample>
 
 | Field | Type | Description |
 |-------|------|-------------|

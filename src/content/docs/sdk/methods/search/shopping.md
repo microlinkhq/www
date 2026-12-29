@@ -4,11 +4,16 @@ isPro: true
 description: 'Get Google Shopping results as structured data with the Microlink SDK: parsed prices, merchant, ratings, and product identifiers.'
 ---
 
+import { SdkExample } from 'components/markdown/SdkExample'
 import { Type } from 'components/markdown/Type'
 
 Type: <Type children="'shopping'"/>
 
 Product listings with parsed prices and structured ratings. Pass `type: 'shopping'` to [search](/docs/sdk/methods/search):
+
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/macbook+pro?type=shopping'
+}}>
 
 ```js
 const { results } = await microlink.search('macbook pro', { type: 'shopping' })
@@ -23,6 +28,8 @@ results[0]
 //   id: '1293272249390991376'
 // }
 ```
+
+</SdkExample>
 
 | Field | Type | Description |
 |-------|------|-------------|
