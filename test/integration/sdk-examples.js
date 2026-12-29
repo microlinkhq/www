@@ -60,6 +60,22 @@ describe('SDK docs examples', () => {
     expect(unexpected).toEqual([])
   })
 
+  test('every static entry still names a static example', () => {
+    const stale = Object.entries(STATIC_EXAMPLES).flatMap(([file, markers]) => {
+      const { source } = docs.find(doc => doc.file === file)
+      const runnable = new Set(sdkExamples(source).map(({ code }) => code))
+      const statics = jsBlocks(source).filter(({ code }) => !runnable.has(code))
+      return markers
+        .filter(marker => !statics.some(({ code }) => code.includes(marker)))
+        .map(marker => `${file}: ${marker}`)
+    })
+    expect(stale).toEqual([])
+  })
+
+  test.each(examples)('$id holds no real functions', ({ mqlCode }) => {
+    expect(mqlCode).toEqual(JSON.parse(JSON.stringify(mqlCode)))
+  })
+
   test('the Run button reads every SdkExample tag', () => {
     for (const { file, source } of docs) {
       expect(sdkExamples(source).length, file).toBe(

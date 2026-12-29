@@ -47,6 +47,17 @@ describe('SdkExample', () => {
     expect(html).not.toContain('role="application"')
   })
 
+  test('is named without a method when the snippet calls none', () => {
+    const unnamed = renderMarkup(
+      <SdkExample mqlCode={{ url: 'https://example.com' }}>
+        <pre>
+          <code className='language-js'>{'await client.metadata(url)\n'}</code>
+        </pre>
+      </SdkExample>
+    )
+    expect(unnamed).toContain('aria-label="Runnable example"')
+  })
+
   test('offers Run and no other language', () => {
     expect(html).toContain('aria-label="Execute code"')
     expect(html).not.toContain('Select programming language')

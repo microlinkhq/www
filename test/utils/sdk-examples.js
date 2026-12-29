@@ -6,7 +6,6 @@ import vm from 'node:vm'
 const require = createRequire(import.meta.url)
 const createClient = require('microlink.io')
 const requireFromSdk = createRequire(require.resolve('microlink.io'))
-const mql = requireFromSdk('@microlink/mql')
 const functionPacker = requireFromSdk('@microlink/function')
 
 export const SDK_DOCS_DIR = path.join(process.cwd(), 'src/content/docs/sdk')
@@ -58,15 +57,9 @@ const readerGlobals = () => ({
 
 export const recordRequests = async run => {
   const requests = []
-  const calls = []
   const { fetch } = globalThis
-  const { getApiUrl } = mql
   const { compress } = functionPacker
   functionPacker.compress = async code => String(code)
-  mql.getApiUrl = (url, options, got) => {
-    calls.push({ url, options: options ?? {} })
-    return getApiUrl(url, options, got)
-  }
   globalThis.fetch = async request => {
     const headers = [...new Headers(request.headers)].filter(([name]) =>
       name.startsWith('x-api-header-')
@@ -80,10 +73,9 @@ export const recordRequests = async run => {
     })
   } finally {
     globalThis.fetch = fetch
-    mql.getApiUrl = getApiUrl
     functionPacker.compress = compress
   }
-  return { requests, calls }
+  return { requests }
 }
 
 export const runSnippet = code => {
