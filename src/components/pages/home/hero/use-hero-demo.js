@@ -216,11 +216,9 @@ export const useHeroDemo = ({
   const onEditorFocus = () => {
     if (!anim.current.userTook) {
       const target = cycle[anim.current.ci]
-      const incomplete =
-        anim.current.phase === 'typing' && anim.current.text !== target
-      const pendingTarget = req.status === 'loading' && req.D.prompt === target
+      const needsRequest = req.D.prompt !== target || req.status === 'loading'
       takeOver(target)
-      if (incomplete || pendingTarget) runRequest(derive(target))
+      if (needsRequest) runRequest(derive(target))
     } else {
       stopTyping()
     }

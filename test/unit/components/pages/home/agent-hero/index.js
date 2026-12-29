@@ -193,7 +193,7 @@ describe('AgentHero interactions', () => {
     expect(page.text()).toContain('saved screenshot')
   })
 
-  test('interrupting a picked example after a pending live request leaves Send enabled', async () => {
+  test('interrupting a picked example after a pending live request leaves Send enabled without replaying the prior reply', async () => {
     await mountAgentHero()
     await until(() => page.text().includes('saved screenshot'))
 
@@ -203,8 +203,37 @@ describe('AgentHero interactions', () => {
 
     await page.click(pill('PDF'))
     expect(editorText()).toBe('g')
+    expect(page.text()).toContain('saved screenshot')
+    expect(page.text()).not.toContain('Using')
     await page.focus(editor())
     expect(page.props(sendButton()).disabled).toBe(false)
+  })
+
+  test('focusing right after the attract loop finishes typing still requests the typed prompt', async () => {
+    await mountAgentHero()
+    await until(() => page.text().includes('saved screenshot'))
+    await page.wait(10000)
+    await until(() => editorText() === AGENT_CYCLE[1])
+    await page.focus(editor())
+    await page.wait(REPLY_DELAY_MS)
+    expect(page.text()).toContain(AGENT_CYCLE[1])
+    expect(page.text()).toContain('saved pdf')
+  })
+
+  test('pausing and resuming during the initial hold preserves the remaining 10s hold', async () => {
+    await mountAgentHero()
+    await until(() => page.text().includes('saved screenshot'))
+    await page.wait(3000)
+    page.document.hidden = true
+    await page.fireOnDocument('visibilitychange')
+    await page.wait(2000)
+    page.document.hidden = false
+    await page.fireOnDocument('visibilitychange')
+    await page.wait(4000)
+    expect(editorText()).toBe('')
+    expect(page.text()).toContain(AGENT_CYCLE[0])
+    await until(() => editorText() === AGENT_CYCLE[1])
+    expect(editorText()).toBe(AGENT_CYCLE[1])
   })
 
   test('re-submitting the exact same prompt manually allocates a fresh turn and clears the composer', async () => {

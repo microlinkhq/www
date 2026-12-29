@@ -6,6 +6,7 @@ import { readSharedState } from './share-state'
 
 const INITIAL_PAUSE_MS = 2400
 const TYPED_PAUSE_MS = 2600
+const RESUME_DELAY_MS = 600
 
 export const useAttractCycle = ({
   cycle,
@@ -33,6 +34,11 @@ export const useAttractCycle = ({
       a.phase = phase
       if (onTypingChange) onTypingChange(phase === 'typing')
     }
+    const scheduleHold = ms => {
+      a.holdUntil = Date.now() + ms
+      a.holdLeft = ms
+      a.timer = setTimeout(tick, ms)
+    }
     const tick = () => {
       if (a.userTook || a.paused) return
       if (a.phase === 'pause') {
@@ -59,14 +65,24 @@ export const useAttractCycle = ({
       }
       setPhase('pause')
       onTyped(target)
-      a.timer = setTimeout(tick, typedPauseMs)
+      scheduleHold(typedPauseMs)
     }
     const syncActivity = () => {
       const shouldPause = document.hidden || !a.inView || isMobileMenuOpen()
       if (shouldPause === a.paused) return
       a.paused = shouldPause
       clearTimeout(a.timer)
-      if (!shouldPause && !a.userTook) a.timer = setTimeout(tick, 600)
+      if (shouldPause) {
+        if (a.phase === 'pause') {
+          a.holdLeft = Math.max(0, a.holdUntil - Date.now())
+        }
+      } else if (!a.userTook) {
+        if (a.phase === 'pause') {
+          scheduleHold(Math.max(RESUME_DELAY_MS, a.holdLeft ?? RESUME_DELAY_MS))
+        } else {
+          a.timer = setTimeout(tick, RESUME_DELAY_MS)
+        }
+      }
     }
     document.addEventListener('visibilitychange', syncActivity)
     const unsubscribeMenu = subscribeMobileMenuOpen(syncActivity)
@@ -78,7 +94,7 @@ export const useAttractCycle = ({
       })
       observer.observe(sectionRef.current)
     }
-    a.timer = setTimeout(tick, initialPauseMs)
+    scheduleHold(initialPauseMs)
     return () => {
       clearTimeout(a.timer)
       document.removeEventListener('visibilitychange', syncActivity)

@@ -4,16 +4,21 @@ import { useEffect, useState } from 'react'
 export const REPLY_DELAY_MS = 900
 
 export const useReplyDelay = run => {
-  const [replied, setReplied] = useState(run)
+  const [completed] = useState(() => new WeakSet([run]))
+  const [, setLast] = useState(run)
 
   useEffect(() => {
+    if (completed.has(run)) return undefined
     if (prefersReducedMotion()) {
-      setReplied(run)
+      completed.add(run)
       return undefined
     }
-    const timer = window.setTimeout(() => setReplied(run), REPLY_DELAY_MS)
+    const timer = window.setTimeout(() => {
+      completed.add(run)
+      setLast(run)
+    }, REPLY_DELAY_MS)
     return () => window.clearTimeout(timer)
-  }, [run])
+  }, [completed, run])
 
-  return replied === run || prefersReducedMotion()
+  return completed.has(run) || prefersReducedMotion()
 }
