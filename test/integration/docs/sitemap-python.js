@@ -75,13 +75,22 @@ describe('the Python loop of the sitemap parameter page', () => {
   afterAll(() => rmSync(directory, { recursive: true, force: true }))
 
   test('follows the cursor to the end and keeps one of each error', () => {
-    const errors = [failure('ESTATUS')]
+    const errors = [
+      failure('ESTATUS'),
+      failure('EINVALXML'),
+      failure('ESTATUS', 'https://example.com/b.xml')
+    ]
     const { lines, sent } = run([
       answer({ total: 2, cursor: 'a', errors }),
       answer({ total: 2, errors })
     ])
     expect(sent).toEqual([first, { cursor: 'a', force: undefined }])
-    expect(lines).toEqual(['2 of 2 pages', 'https://example.com/a.xml ESTATUS'])
+    expect(lines).toEqual([
+      '2 of 2 pages',
+      'https://example.com/a.xml ESTATUS',
+      'https://example.com/a.xml EINVALXML',
+      'https://example.com/b.xml ESTATUS'
+    ])
   })
 
   test.each(['ETIMEOUT', 'EROBOTSTIMEOUT', 'ELINKSTIMEOUT', 'ECOUNTTIMEOUT'])(
