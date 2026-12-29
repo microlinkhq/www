@@ -438,7 +438,7 @@ A [pdf.headerTemplate](/docs/api/parameters/pdf/headerTemplate) or [pdf.footerTe
 
 A search is rejected when it cannot use one of its [date or site filters](/docs/guides/search/filters#errors).
 
-[sitemap](/docs/api/parameters/sitemap) is rejected when its `limit` is outside 1 to 50,000, when `include` or `exclude` has more than 20 patterns or one that does not start with `/`, when its `cursor` was not returned by Microlink or belongs to another site, and when an option does not exist.
+[sitemap](/docs/api/parameters/sitemap) is rejected when it gets an option or a value it does not take, such as a `limit` over 50,000, a pattern that does not start with `/`, or a `cursor` of another site. See [every case](/docs/api/parameters/sitemap#rejected-requests).
 
 [detach](/docs/api/parameters/detach) is rejected when combined with [force](/docs/api/parameters/force), when the URL and request headers are too large to queue, or on an endpoint that does not support it.
 

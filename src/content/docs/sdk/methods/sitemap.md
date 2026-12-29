@@ -81,7 +81,7 @@ The next request is made only when the pages of the last one run out, and leavin
 The loop ends as usual when pages are missing, so check the list once after it:
 
 - `list.errors`: what could not be read so far. When it is not empty, pages can be missing.
-- `list.total`: the highest `total` of the requests so far, and 0 before the first answer. When you set no `limit` and got fewer pages, the site stopped answering part way, even if `list.errors` is empty.
+- `list.total`: the highest `total` of the requests so far, and 0 before the first answer. When you set no `limit` and got fewer pages, either the site changed between requests, by a few pages, or it stopped answering part way, even if `list.errors` is empty.
 
 ## How many requests it spends
 

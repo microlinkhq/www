@@ -74,9 +74,9 @@ A sitemap that cannot be read does not fail the request. The answer has the page
 }
 ```
 
-It has up to 100 entries, and no `code` is left out of them. When there are more failures than that, the list ends with counts, with the `url` you sent:
+It has up to 100 entries, and no `code` is left out of them. Some entries are counts, with the `url` you sent, and they are listed whenever they apply:
 
-- `The sitemap answered an error status. Not listed: 40`: one for each `code` of the entries that did not fit.
+- `The sitemap answered an error status. Not listed: 40`: one for each `code` of the entries that did not fit in the 100.
 - `Some sitemap addresses are not valid. Not listed: 30`: more invalid addresses than fit in the list.
 - `Only 500 sitemaps are read per request. Not read: 120`: the site has more sitemaps than one request reads.
 
@@ -271,6 +271,16 @@ If the second answer is partial too, the site is blocking the requests or is too
 
 A sitemap that answers with an error such as 503 leaves its pages out too, and a later request may read it. A repeat does not change a 404, or the count of a site with more than 500 sitemaps.
 
+## Rejected requests
+
+These fail with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery):
+
+- A `sitemap` that is not `true`, `false` or a set of options, or an option that does not exist.
+- A `limit` that is not a whole number from 1 to 50,000.
+- A `subdomains` that is not `true` or `false`.
+- More than 20 patterns in `include` or `exclude`, or a pattern that does not start with `/`, has a `?` or `#`, or is over 2,048 characters.
+- A `cursor` that Microlink did not return, or that belongs to another site.
+
 ## Limits
 
 - It lists what the sitemap says and never opens the pages, so a listed page may be gone.
@@ -285,5 +295,3 @@ A call counts as 1 request, whatever the number of pages. Each call with a `curs
 Most sites answer in a few seconds. A very large one can use the whole [timeout](/docs/api/parameters/timeout) of your plan.
 
 The metadata of the page is left out, which keeps the request fast. Set [meta](/docs/api/parameters/meta) to <Type children='true'/> to get it too.
-
-These fail with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery): a `limit` outside 1 to 50,000, more than 20 patterns, a pattern that does not start with `/` or has a `?` or `#`, a `cursor` that Microlink did not return or that belongs to another site, and an option that does not exist.
