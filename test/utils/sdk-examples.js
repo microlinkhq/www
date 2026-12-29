@@ -94,8 +94,7 @@ const unreadReply = () => {
       if (key === Symbol.toPrimitive) return () => ''
       return value
     },
-    apply: () => value,
-    ownKeys: () => []
+    apply: () => value
   })
   return value
 }
