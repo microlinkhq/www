@@ -185,7 +185,7 @@ export const METHOD_GROUPS = [
       {
         title: 'sitemap',
         icon: MapIcon,
-        description: 'Every page of a site, with its last change date.'
+        description: 'Pages of a site, with change dates when it has them.'
       },
       {
         title: 'images',

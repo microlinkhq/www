@@ -1,6 +1,6 @@
 ---
 title: 'sitemap'
-description: 'List every page of a website with the Microlink SDK. Await the whole list, or loop over it with for await on very large sites. Paging is automatic.'
+description: 'List the pages of a website with the Microlink SDK. Await the whole list, or loop over it with for await on very large sites. Paging is automatic.'
 ---
 
 import { SdkExample } from 'components/markdown/SdkExample'
@@ -37,7 +37,7 @@ It works without an API key. The examples below use the same `microlink` client.
 
 ## Get the whole list
 
-With `await`, you get every page at once, after as many requests as it takes:
+With `await`, you get the whole list at once, after as many requests as it takes:
 
 <SdkExample mqlCode={{
   url: 'https://microlink.io',

@@ -1,6 +1,6 @@
 ---
 title: 'sitemap'
-description: 'List every page of a website as JSON, with the date each one last changed. Filter by path, include subdomains, and follow a cursor on large sites.'
+description: 'List the pages of a website as JSON, with last change dates when the site gives them. Filter by path, include subdomains, and follow a cursor on large sites.'
 ---
 
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'

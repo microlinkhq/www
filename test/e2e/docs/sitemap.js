@@ -54,7 +54,7 @@ describe.skipIf(!API_KEY)('the sitemap examples on the live API', () => {
     async () => {
       const [first] = parameterExamples()
       const urls = []
-      let total
+      const totals = []
       let cursor
       do {
         const answer = await list({
@@ -62,10 +62,12 @@ describe.skipIf(!API_KEY)('the sitemap examples on the live API', () => {
           sitemap: { ...first.sitemap, ...(cursor && { cursor }) }
         })
         urls.push(...answer.pages.map(({ url }) => url))
-        ;({ total, cursor } = answer)
+        totals.push(answer.total)
+        ;({ cursor } = answer)
       } while (cursor)
       expect(new Set(urls).size).toBe(urls.length)
-      expect(urls).toHaveLength(total)
+      expect(urls.length).toBeGreaterThanOrEqual(Math.min(...totals))
+      expect(urls.length).toBeLessThanOrEqual(Math.max(...totals))
     },
     TEST_TIMEOUT
   )
