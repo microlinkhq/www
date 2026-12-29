@@ -73,8 +73,8 @@ export const TOP_FAQ_ITEMS = [
         </div>
         <div>
           It reads up to 500 sitemap files. When a site has more, a note under
-          the list says how many were not read. Paste the address of one of them
-          to list its pages.
+          the list says how many were not read. Paste the address of one of its
+          sitemap files, such as example.com/sitemap-2.xml, to list its pages.
         </div>
       </>
     )
@@ -84,7 +84,7 @@ export const TOP_FAQ_ITEMS = [
     answer: (
       <>
         <div>
-          The site did not send all its sitemaps in time, so some pages are
+          The site did not send all its sitemaps in time, so some pages can be
           missing. <b>Read again</b> asks for them once more before you load the
           next pages, and uses one request.
         </div>

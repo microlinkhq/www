@@ -580,7 +580,7 @@ describe('sitemap hero', () => {
     test('is read again before its cursor is followed', async () => {
       await list(partial([A, C], { total: 3, cursor: 'after-c' }))
       expect(buttonNamed('Load more')).toBeUndefined()
-      expect(page.text()).toContain('It uses one more request.')
+      expect(page.text()).toContain('uses one more request.')
 
       await press('Read again')
       expect(sent(1)).toEqual({
@@ -629,13 +629,52 @@ describe('sitemap hero', () => {
       expect(buttonNamed('Read again')).toBeUndefined()
     })
 
-    test('can be read again when the repeat fails', async () => {
+    test('can be read again, or passed over, when the repeat fails', async () => {
       await list(partial([A], { cursor: 'after-a' }))
       await press('Read again')
       await settle(1, 'reject', { code: 'ETIMEOUT' })
       expect(page.text()).toContain(A)
       await press('Try again')
       expect(sent(2)).toMatchObject({ force: true })
+      await settle(2, 'reject', { code: 'ETIMEOUT' })
+      await press('Load more')
+      expect(sent(3)).toEqual({ ...NO_FILTERS, cursor: 'after-a' })
+    })
+
+    test('keeps its pages when the repeat is blocked by the site', async () => {
+      await list(partial([A, B], { total: 2 }))
+      await press('Read again')
+      const url = 'https://example.com/slow.xml'
+      const message = 'The sitemap answered 429'
+      await settle(1, 'resolve', answerOf([], { errors: [{ url, message }] }))
+      expect(page.text()).toContain('2 pages so far')
+      expect(page.text()).toContain(B)
+    })
+
+    test('without a cursor is not shown as the whole list', async () => {
+      await list(partial([A, B]))
+      expect(page.text()).toContain('2 pages so far')
+      expect(buttonNamed('Copy loaded')).toBeDefined()
+      expect(buttonNamed('Copy all')).toBeUndefined()
+    })
+
+    test('without a cursor can be read again as often as needed', async () => {
+      await list(partial([]))
+      await press('Read again')
+      await settle(1, 'resolve', partial([]))
+      await press('Read again')
+      expect(sent(2)).toMatchObject({ force: true })
+    })
+
+    test('says it is loading, so the same outcome is announced again', async () => {
+      const status = () =>
+        page.all(node => node.attributes.role === 'status')[0].textContent
+      await list(partial([A]))
+      expect(status()).toBe('1 page so far')
+      await press('Read again')
+      expect(status()).toBe('Loading…')
+      await settle(1, 'resolve', partial([A]))
+      expect(status()).toBe('1 page so far')
     })
 
     test('with no page says the site was slow and offers a repeat', async () => {
@@ -644,7 +683,9 @@ describe('sitemap hero', () => {
       expect(page.text()).not.toContain('No pages found')
       await press('Read again')
       await settle(1, 'resolve', answerOf([A]))
-      expect(page.text()).toContain('1 page')
+      const [count] = page.all(node => node.attributes.tabindex === '-1')
+      expect(count.textContent).toBe('1 page')
+      expect(count.focusRuns).toBe(1)
     })
   })
 

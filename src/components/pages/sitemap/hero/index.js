@@ -44,8 +44,14 @@ export const Hero = () => {
     handleExample,
     retry
   } = useSitemapState()
-  const { sitemap, needsRepeat, isLoadingMore, moreError, loadMore } =
-    useMorePages(result)
+  const {
+    sitemap,
+    needsRepeat,
+    isLoadingMore,
+    moreError,
+    loadMore,
+    retryLoad
+  } = useMorePages(result)
 
   const trimmedInput = inputUrl.trim()
 
@@ -109,7 +115,10 @@ export const Hero = () => {
       )}
 
       <Box role='status' aria-live='polite' css={visuallyHiddenCss}>
-        {sitemap && announcementOf(sitemap, result.filters)}
+        {sitemap &&
+          (isLoadingMore
+            ? 'Loading…'
+            : announcementOf(sitemap, result.filters))}
       </Box>
 
       {sitemap && (
@@ -121,6 +130,7 @@ export const Hero = () => {
           isLoadingMore={isLoadingMore}
           moreError={moreError}
           onLoadMore={loadMore}
+          onRetryLoad={retryLoad}
         />
       )}
     </Box>

@@ -32,11 +32,16 @@ export const fetchSitemap = async (
 
 const OUT_OF_TIME = / in time\b| or more$/
 
+export const MAX_ERRORS_PER_ANSWER = 100
+
 export const isPartial = ({ errors }) =>
+  errors.length >= MAX_ERRORS_PER_ANSWER ||
   errors.some(({ message }) => OUT_OF_TIME.test(message))
 
 export const mostComplete = (first, repeated) =>
-  !isPartial(repeated) || repeated.total > first.total ? repeated : first
+  repeated.errors.length === 0 || repeated.total >= first.total
+    ? repeated
+    : first
 
 const COUNT_AT_THE_END = /: [\d,]+(?: or more)?$/
 

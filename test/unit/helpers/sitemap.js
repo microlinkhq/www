@@ -142,6 +142,18 @@ describe('a partial answer', () => {
     expect(mostComplete(first, more)).toBe(more)
     expect(mostComplete(first, fewer)).toBe(first)
   })
+
+  test('never gives way to a repeat that failed and lists less', () => {
+    const first = answer(5, LATE)
+    const blocked = answer(0, 'The sitemap answered 429')
+    expect(mostComplete(first, blocked)).toBe(first)
+  })
+
+  test('is any one with a full list of errors, whatever they say', () => {
+    const failed = Array(99).fill('The sitemap answered 503')
+    expect(isPartial(answer(1, ...failed))).toBe(false)
+    expect(isPartial(answer(1, ...failed, failed[0]))).toBe(true)
+  })
 })
 
 describe('fetchSitemap', () => {

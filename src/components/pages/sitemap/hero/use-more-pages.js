@@ -15,7 +15,7 @@ const listFrom = ({ previous, cursor, answer, isRepeated }) => ({
   cursor,
   answer,
   sitemap: previous ? joinAnswers(previous, answer) : answer,
-  needsRepeat: isPartial(answer) && !isRepeated
+  needsRepeat: isPartial(answer) && !(isRepeated && answer.cursor)
 })
 
 const repeatLast = async ({ previous, cursor, answer }, ask) =>
@@ -36,7 +36,7 @@ export const useMorePages = result => {
     ? state
     : { result, ...(result && listFrom({ answer: result.sitemap })) }
 
-  const loadMore = async () => {
+  const load = async step => {
     if (list.isLoading) return
     const { site, filters } = result
     const ask = options => fetchSitemap(site, { ...filters, ...options })
@@ -49,9 +49,13 @@ export const useMorePages = result => {
 
     setState({ ...list, isLoading: true, error: null })
     try {
-      settle(await (list.needsRepeat ? repeatLast : followCursor)(list, ask))
+      settle({ ...(await step(list, ask)), failedStep: null })
     } catch (error) {
-      settle({ error: normalizeApiError.fromMql(error, LOAD_MORE_FAILED) })
+      settle({
+        error: normalizeApiError.fromMql(error, LOAD_MORE_FAILED),
+        failedStep: step,
+        needsRepeat: list.needsRepeat && !list.answer.cursor
+      })
     }
   }
 
@@ -60,6 +64,7 @@ export const useMorePages = result => {
     needsRepeat: Boolean(list.needsRepeat),
     isLoadingMore: Boolean(list.isLoading),
     moreError: list.error,
-    loadMore
+    loadMore: () => load(list.needsRepeat ? repeatLast : followCursor),
+    retryLoad: () => load(list.failedStep)
   }
 }

@@ -19,13 +19,16 @@ const downloadTxt = pages => {
   saveBlob(blob, 'sitemap-urls.txt')
 }
 
-const countOf = ({ total, pages, cursor }) => {
+const isUnfinished = sitemap => Boolean(sitemap.cursor) || isPartial(sitemap)
+
+const countOf = sitemap => {
+  const { total, pages, cursor } = sitemap
   const listed = formatNumber(pages.length)
   if (cursor && total > pages.length) {
     return `${listed} of ${formatNumber(total)} pages`
   }
   const count = pages.length === 1 ? '1 page' : `${listed} pages`
-  return cursor ? `${count} so far` : count
+  return isUnfinished(sitemap) ? `${count} so far` : count
 }
 
 const emptyMessageFor = (sitemap, { include }) => {
@@ -65,7 +68,13 @@ const Actions = ({ pages, hasMore }) => {
   )
 }
 
-const LoadMore = ({ needsRepeat, isLoading, error, onLoadMore }) => (
+const LoadMore = ({
+  needsRepeat,
+  isLoading,
+  error,
+  onLoadMore,
+  onRetryLoad
+}) => (
   <>
     {needsRepeat && (
       <Text
@@ -78,15 +87,15 @@ const LoadMore = ({ needsRepeat, isLoading, error, onLoadMore }) => (
           textAlign: 'center'
         })}
       >
-        Some sitemaps were not read in time. Read them again to get their pages.
-        It uses one more request.
+        Some sitemaps were not read. Reading them again can find more pages, and
+        uses one more request.
       </Text>
     )}
     {error && (
       <ToolError
         framed
         error={error}
-        onRetry={onLoadMore}
+        onRetry={onRetryLoad}
         fallback={error.message}
         source='sitemap'
       />
@@ -111,8 +120,7 @@ const useFocusAfterLastPage = canLoadMore => {
   return ref
 }
 
-const Pages = ({ site, sitemap, canLoadMore }) => {
-  const countRef = useFocusAfterLastPage(canLoadMore)
+const Pages = ({ site, sitemap, countRef }) => {
   const hasDates = sitemap.pages.some(({ lastmod }) => lastmod)
 
   return (
@@ -151,7 +159,7 @@ const Pages = ({ site, sitemap, canLoadMore }) => {
               : `On ${site}.`}
           </Text>
         </Box>
-        <Actions pages={sitemap.pages} hasMore={Boolean(sitemap.cursor)} />
+        <Actions pages={sitemap.pages} hasMore={isUnfinished(sitemap)} />
       </Flex>
       <Box
         css={theme({
@@ -175,10 +183,12 @@ export const Results = ({
   needsRepeat,
   isLoadingMore,
   moreError,
-  onLoadMore
+  onLoadMore,
+  onRetryLoad
 }) => {
   const { pages, errors, cursor } = sitemap
   const canLoadMore = needsRepeat || Boolean(cursor)
+  const outcomeRef = useFocusAfterLastPage(canLoadMore)
 
   return (
     <Box
@@ -192,11 +202,13 @@ export const Results = ({
     >
       {pages.length > 0
         ? (
-          <Pages site={site} sitemap={sitemap} canLoadMore={canLoadMore} />
+          <Pages site={site} sitemap={sitemap} countRef={outcomeRef} />
           )
         : (
           <Text
             as='p'
+            ref={outcomeRef}
+            tabIndex={-1}
             css={theme({ fontSize: 1, color: 'black80', textAlign: 'center' })}
           >
             {emptyMessageFor(sitemap, filters)}
@@ -208,6 +220,7 @@ export const Results = ({
           isLoading={isLoadingMore}
           error={moreError}
           onLoadMore={onLoadMore}
+          onRetryLoad={onRetryLoad}
         />
       )}
       {errors.length > 0 && <UnreadSitemaps errors={errors} />}
