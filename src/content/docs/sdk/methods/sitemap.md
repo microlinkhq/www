@@ -60,19 +60,28 @@ With `for await`, you get the pages one by one, without waiting for the whole li
 
 ```js
 const list = microlink.sitemap('https://microlink.io')
+let count = 0
 
 for await (const page of list) {
+  count++
   console.log(page.url, page.lastmod)
 }
 
 if (list.errors.length > 0) {
   console.warn('Pages can be missing', list.errors)
 }
+
+if (count < list.total) {
+  console.warn(`Only ${count} of ${list.total} pages, run it again later`)
+}
 ```
 
 The next request is made only when the pages of the last one run out, and leaving the loop stops it. If a later request fails, the loop throws after giving you the earlier pages.
 
-The loop ends as usual when pages are missing. `list.errors` fills up while it reads, so check it once after the loop. Use `await` when you need `total`.
+The loop ends as usual when pages are missing, so check the list once after it:
+
+- `list.errors`: what could not be read so far. When it is not empty, pages can be missing.
+- `list.total`: the highest `total` of the requests so far, and 0 before the first answer. When you set no `limit` and got fewer pages, the site stopped answering part way, even if `list.errors` is empty.
 
 ## How many requests it spends
 
@@ -87,7 +96,7 @@ Each request brings up to 50,000 pages, or about 8 MB, whichever comes first:
 
 Very long URLs can reach 8 MB before 50,000 pages, and then it takes more requests.
 
-When the list takes several requests and one runs out of time, its cursor could skip pages. The method repeats that request first, up to 3 times per list, and each repeat counts as one more. If the site is still too slow, the list goes on without those pages, and `errors` says so, with an entry such as `The sitemap was not read in time`, or with 100 entries, the most one request lists.
+When the list takes several requests, one can run out of time, or have a `total` under half of the highest one because the site blocked it. Going on from it could skip pages. The method repeats that request first, up to 3 times per list, and each repeat counts as one more. If that does not help, the list goes on without those pages, or ends there. `errors` then has what failed, such as `The sitemap was not read in time`.
 
 A site with more than 500 sitemap files is never listed whole, because a request reads only the first 500. `errors` then says how many were not read. The [limits](/docs/api/parameters/sitemap#limits) of the parameter apply here too.
 

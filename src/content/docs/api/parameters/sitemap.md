@@ -174,20 +174,23 @@ def ask(params):
     response.raise_for_status()
     return response.json()["data"]["sitemap"]
 
-def is_partial(sitemap):
+def is_partial(sitemap, highest):
     messages = [error["message"] for error in sitemap["errors"]]
-    return len(messages) >= 100 or any(
-        " in time" in message or message.endswith(" or more")
-        for message in messages
+    return (
+        sitemap["total"] < highest / 2
+        or len(messages) >= 100
+        or any(" in time" in m or m.endswith(" or more") for m in messages)
     )
 
-def read(params):
+def completeness(sitemap):
+    return sitemap["total"], -len(sitemap["errors"])
+
+def read(params, highest):
     first = ask(params)
-    if not is_partial(first):
+    if not is_partial(first, highest):
         return first
     again = ask({**params, "force": "true"})
-    is_better = not again["errors"] or again["total"] >= first["total"]
-    return again if is_better else first
+    return max(first, again, key=completeness)
 
 params = {
     "url": "https://microlink.io",
@@ -196,9 +199,11 @@ params = {
 }
 pages = []
 errors = {}
+highest = 0
 
 while True:
-    sitemap = read(params)
+    sitemap = read(params, highest)
+    highest = max(highest, sitemap["total"])
     pages += sitemap["pages"]
     for error in sitemap["errors"]:
         errors[error["url"], error["message"]] = error
@@ -206,7 +211,7 @@ while True:
         break
     params["sitemap.cursor"] = sitemap["cursor"]
 
-print(len(pages), "pages")
+print(len(pages), "of", highest, "pages")
 for error in errors.values():
     print(error["url"], error["message"])
 ```
@@ -215,19 +220,22 @@ Keep the same `url`, `include`, `exclude` and `subdomains` in every call. If the
 
 Each answer has its own `errors`, so a sitemap that fails is listed again in every call. Keep one for each `url` and `message`, as the example does.
 
+When the loop ends with fewer pages than the highest `total`, the site stopped answering part way, even if `errors` is empty. Run it again later.
+
 From JavaScript, the [sitemap method](/docs/sdk/methods/sitemap) of the SDK follows the cursor for you.
 
 ### Partial answers
 
-A request can run out of time before it reads every sitemap. The answer still succeeds, and it is partial when `errors` has one of these:
+A request can run out of time, or the site can block it, before it reads every sitemap. The answer still succeeds, and it is partial when one of these is true:
 
-- A message that says something was not read or counted `in time`, such as `The sitemap was not read in time`.
-- A count that ends in `or more`.
-- 100 entries. The list is full, so it may leave out a sitemap that was not read in time.
+- `errors` has a message that says something was not read or counted `in time`, such as `The sitemap was not read in time`.
+- `errors` has a count that ends in `or more`.
+- `errors` has 100 entries. The list is full, so it may leave out a sitemap that was not read in time.
+- You are following a `cursor`, and `total` is under half of the highest one you got. A live site moves it by a few percent, so a bigger drop means that the site blocked or failed the request.
 
-The `cursor` of that answer can skip the pages of the sitemaps it did not read. Send the same request again before you follow it, with [force](/docs/api/parameters/force) set to <Type children='true'/>, because an answer with errors is cached for 1 minute. Keep the answer with the higher `total`.
+The `cursor` of that answer can skip the pages of the sitemaps it did not read. Send the same request again before you follow it, with [force](/docs/api/parameters/force) set to <Type children='true'/>, because the partial answer can be cached. Keep the answer with the higher `total`, or the one with fewer `errors` when both have the same.
 
-If the second answer is partial too, the site is too slow for the [timeout](/docs/api/parameters/timeout) of your plan. You can go on with the cursor, but the list may miss pages.
+If the second answer is partial too, the site is blocking the requests or is too slow for the [timeout](/docs/api/parameters/timeout) of your plan. You can go on with the cursor, but the list may miss pages.
 
 A sitemap that answers with an error such as 503 leaves its pages out too, and a later request may read it. A repeat does not change a 404, or the count of a site with more than 500 sitemaps.
 
