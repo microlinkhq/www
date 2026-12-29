@@ -31,9 +31,9 @@ If you hit `ETIMEOUT` or `EBRWSRTIMEOUT`, reduce the amount of work:
 
 ## The URL does not respond
 
-`EUNREACHABLE` means the target sent no response within the time Microlink waited for it, and the message says how long that was. Check that the URL loads from another network. If it does, the site is most likely slow or throttling traffic for a while: wait the seconds in the `Retry-After` header before asking again, instead of retrying right away.
+When `EUNREACHABLE` says the URL did not respond, the target sent no response within the time Microlink waited for it, and the message says how long that was. Check that the URL loads from another network. If it does, the site is most likely slow or throttling traffic for a while: wait the seconds in the `Retry-After` header before asking again, instead of retrying right away.
 
-When the message says the URL answered a status with a response the browser cannot show, the site did respond, with an error status and a file in place of a page. Retrying does not help: check the URL.
+When the message says the URL answered a status with a response the browser cannot show, the site did respond, with an error status and a body the browser cannot display instead of a page. Retrying does not help: check the URL.
 
 ## The site blocks the browser <ProBadge />
 

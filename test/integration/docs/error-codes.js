@@ -79,7 +79,10 @@ test('a code with no retry path does not offer one', () => {
     showRetry: false
   })
   expect(getErrorMeta('EPDFTOOLARGE').showRetry).toBe(false)
-  expect(getErrorMeta('EUNREACHABLE').showRetry).toBe(false)
+  expect(getErrorMeta('EUNREACHABLE')).toEqual({
+    title: 'URL is unreachable',
+    showRetry: false
+  })
   expect(getErrorMeta('ETIMEOUT').showRetry).toBe(true)
 })
 
@@ -275,4 +278,39 @@ test('EIMAGESIZE documents the side and pixel limits of a capture', () => {
   expect(read('src/content/docs/api/parameters/screenshot/type.md')).toContain(
     'Without [overlay](/docs/api/parameters/screenshot/overlay), PNG has no side limit'
   )
+})
+
+test('EUNREACHABLE covers both no response and an undisplayable error status', () => {
+  const section = sectionOf(
+    'src/content/docs/api/basics/error-codes.md',
+    'EUNREACHABLE'
+  )
+  expect(section).toContain('The URL did not respond after 9.5s.')
+  expect(section).toContain(
+    'The URL answered 404 with a response the browser cannot show.'
+  )
+  expect(section).toContain('error status (`400` or above)')
+  expect(section).toContain(
+    '[screenshot](/docs/api/parameters/screenshot), [pdf](/docs/api/parameters/pdf), [brand](/docs/api/parameters/brand) and [network](/docs/api/parameters/network)'
+  )
+  expect(section).toContain('HTTP status `424`')
+
+  const urlDoc = read('src/content/docs/api/parameters/url.md')
+  expect(urlDoc).toContain(
+    '- **EUNREACHABLE**: The URL sent no response in the time Microlink waited for it, or answered an error status with a response the browser cannot show'
+  )
+
+  const troubleshooting = read(
+    'src/content/docs/guides/common/troubleshooting.md'
+  )
+  expect(troubleshooting).toContain(
+    'When `EUNREACHABLE` says the URL did not respond'
+  )
+  expect(troubleshooting).toContain(
+    'When the message says the URL answered a status with a response the browser cannot show'
+  )
+  expect(troubleshooting).not.toContain('`EUNREACHABLE` means the target sent')
+
+  const detachDoc = read('src/content/docs/api/parameters/detach/index.md')
+  expect(detachDoc).toContain('the page was unreachable')
 })
