@@ -11,6 +11,7 @@ const REPO = path.resolve(import.meta.dirname, '../../..')
 const VITEST = path.join(REPO, 'node_modules/vitest/vitest.mjs')
 const SETUP = path.join(REPO, 'test/utils/temp-root.js')
 const ROOT_NAME = `www-tests-${process.getuid()}`
+const IS_ROOT = process.getuid() === 0
 const RUN_TIMEOUT = 60_000
 const TEST_TIMEOUT = RUN_TIMEOUT * 3
 const ENDED_PID = '999999999'
@@ -118,7 +119,7 @@ describe('temp root', () => {
     TEST_TIMEOUT
   )
 
-  test(
+  test.skipIf(IS_ROOT)(
     'a folder that cannot be removed is reported and does not stop the run',
     async () => {
       const tmp = sandbox()
@@ -146,19 +147,22 @@ describe('temp root', () => {
     teardown()
   })
 
-  test('a run starts in a folder of its process id that cannot be removed', () => {
-    const tmp = sandbox()
-    const own = path.join(tmp, ROOT_NAME, String(process.pid))
-    const stale = path.join(own, 'stale')
-    fs.mkdirSync(path.join(stale, 'file'), { recursive: true, mode: 0o700 })
-    fs.chmodSync(stale, 0o500)
-    onTestFinished(() => fs.chmodSync(stale, 0o700))
-    vi.stubEnv('TMPDIR', tmp)
-    vi.spyOn(process.stderr, 'write').mockReturnValue(true)
-    const teardown = setup()
-    expect(process.env.TMPDIR).toBe(own)
-    teardown()
-  })
+  test.skipIf(IS_ROOT)(
+    'a run starts in a folder of its process id that cannot be removed',
+    () => {
+      const tmp = sandbox()
+      const own = path.join(tmp, ROOT_NAME, String(process.pid))
+      const stale = path.join(own, 'stale')
+      fs.mkdirSync(path.join(stale, 'file'), { recursive: true, mode: 0o700 })
+      fs.chmodSync(stale, 0o500)
+      onTestFinished(() => fs.chmodSync(stale, 0o700))
+      vi.stubEnv('TMPDIR', tmp)
+      vi.spyOn(process.stderr, 'write').mockReturnValue(true)
+      const teardown = setup()
+      expect(process.env.TMPDIR).toBe(own)
+      teardown()
+    }
+  )
 
   test('only the user can enter the folder of all runs', () => {
     const tmp = sandbox()
