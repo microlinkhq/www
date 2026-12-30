@@ -292,11 +292,11 @@ Send the request with an [API key](/docs/api/basics/authentication). The free on
 
 **Message**
 
-The document is too deeply nested to read as HTML.
+The document is too deeply nested, or leaves too many tags unclosed, to read as HTML.
 
 **Solution**
 
-The target is XML or another document whose tags do not close the way HTML expects, so it cannot be read back as HTML.
+The target breaks one of two limits. Its tags are nested more than 512 levels deep, or it leaves formatting tags such as `<b>` or `<font>` unclosed and HTML parsing copies them into each element that follows, past 2MiB of copied markup. XML and other documents whose tags do not close the way HTML expects are the usual cause.
 
 Request the file directly, or pass a page that is HTML.
 
