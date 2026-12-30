@@ -11,25 +11,18 @@ export const CRAWL_EXAMPLE = {
         total: 2,
         completed: 2,
         failed: 0,
-        stopped: null,
         pages: [
           {
             url: 'https://microlink.io/docs/guides/pdf/caching-and-performance',
-            statusCode: 200,
             data: {
-              title: 'PDF: Caching and performance - Microlink Guides',
               markdown: '---\ntitle: "PDF: Caching and performance …'
-            },
-            error: null
+            }
           },
           {
             url: 'https://microlink.io/docs/guides/pdf/embedding',
-            statusCode: 200,
             data: {
-              title: 'PDF: Delivery and embedding - Microlink Guides',
               markdown: '---\ntitle: "PDF: Delivery and embedding …'
-            },
-            error: null
+            }
           }
         ],
         cursor: null

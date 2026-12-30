@@ -1,5 +1,8 @@
 import React from 'react'
 
+import { theme } from 'theme'
+
+import Box from 'components/elements/Box'
 import CodeEditor from 'components/elements/CodeEditor/CodeEditor'
 import { Link } from 'components/elements/Link'
 import {
@@ -20,7 +23,9 @@ import { HOW, LIMITS, OUTPUTS, WEBHOOK } from './shared'
 export const HowItWorks = () => (
   <Section id='how'>
     <SectionHeader title={HOW.title} caption={HOW.caption} />
-    <CrawlFlowVisual />
+    <Box css={theme({ display: ['none', 'none', 'block'] })}>
+      <CrawlFlowVisual />
+    </Box>
   </Section>
 )
 

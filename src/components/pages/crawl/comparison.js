@@ -87,13 +87,12 @@ export const COMPARISON = {
   ],
   note: (
     <>
-      Firecrawl facts come from its docs on{' '}
-      <Link href={`${FIRECRAWL_DOCS}/features/crawl`}>crawling</Link>,{' '}
-      <Link href={`${FIRECRAWL_DOCS}/webhooks/events`}>webhooks</Link> and{' '}
-      <Link href={`${FIRECRAWL_DOCS}/billing`}>billing</Link>, and from its{' '}
-      <Link href='https://www.firecrawl.dev/pricing'>prices</Link>, last
-      verified in {formatCheckedAt(CHECKED_AT)}. See the{' '}
-      <Link href='/alternative/firecrawl'>full comparison</Link>.
+      See the <Link href='/alternative/firecrawl'>full comparison</Link>.
+      Firecrawl facts were last verified in {formatCheckedAt(CHECKED_AT)}:{' '}
+      <Link href={`${FIRECRAWL_DOCS}/features/crawl`}>crawling</Link> ·{' '}
+      <Link href={`${FIRECRAWL_DOCS}/webhooks/events`}>webhooks</Link> ·{' '}
+      <Link href={`${FIRECRAWL_DOCS}/billing`}>billing</Link> ·{' '}
+      <Link href='https://www.firecrawl.dev/pricing'>prices</Link>
     </>
   )
 }

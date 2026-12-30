@@ -9,6 +9,11 @@ import {
   TableScroll
 } from 'components/patterns/ProductStory'
 import Text from 'components/elements/Text'
+import {
+  CurrencyProvider,
+  useCurrencyContext
+} from 'components/hook/use-currency'
+import { CURRENCIES } from 'components/patterns/Plans/shared'
 import { formatNumber } from 'helpers/format-number'
 import { PLANS } from 'helpers/pro-plans'
 
@@ -22,10 +27,11 @@ const CENTS = 2
 export const EXAMPLE_REQUESTS = START + EXAMPLE_PAGES + EXAMPLE_CHECKS
 export const WEBHOOK_REQUESTS = START + EXAMPLE_PAGES
 
-export const crawlCostOf = ({ reqsPerMonthTotal, monthlyPrice }) => ({
-  price: ((monthlyPrice.USD * EXAMPLE_REQUESTS) / reqsPerMonthTotal).toFixed(
-    CENTS
-  ),
+export const crawlCostOf = ({ reqsPerMonthTotal, monthlyPrice }, currency) => ({
+  price: (
+    (monthlyPrice[currency] * EXAMPLE_REQUESTS) /
+    reqsPerMonthTotal
+  ).toFixed(CENTS),
   perMonth: Math.floor(reqsPerMonthTotal / EXAMPLE_REQUESTS)
 })
 
@@ -45,6 +51,26 @@ const NumberCell = ({ as = 'td', children, ...props }) => (
     {children}
   </Text>
 )
+
+const PlanRow = ({ plan }) => {
+  const [currency] = useCurrencyContext()
+  const { symbol } = CURRENCIES[currency]
+  const { price, perMonth } = crawlCostOf(plan, currency)
+  return (
+    <tr>
+      <th scope='row'>
+        {plan.name}, {symbol}
+        {plan.monthlyPrice[currency]}
+      </th>
+      <NumberCell>{plan.reqsPerMonth}</NumberCell>
+      <NumberCell>
+        {symbol}
+        {price}
+      </NumberCell>
+      <NumberCell>{formatNumber(perMonth)}</NumberCell>
+    </tr>
+  )
+}
 
 export const Cost = () => (
   <Section id='cost'>
@@ -69,19 +95,11 @@ export const Cost = () => (
           </tr>
         </thead>
         <tbody>
-          {PLANS.map(plan => {
-            const { price, perMonth } = crawlCostOf(plan)
-            return (
-              <tr key={plan.id}>
-                <th scope='row'>
-                  {plan.name}, ${plan.monthlyPrice.USD}
-                </th>
-                <NumberCell>{plan.reqsPerMonth}</NumberCell>
-                <NumberCell>${price}</NumberCell>
-                <NumberCell>{formatNumber(perMonth)}</NumberCell>
-              </tr>
-            )
-          })}
+          <CurrencyProvider>
+            {PLANS.map(plan => (
+              <PlanRow key={plan.id} plan={plan} />
+            ))}
+          </CurrencyProvider>
         </tbody>
       </FeatureTable>
     </TableScroll>

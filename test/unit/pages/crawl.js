@@ -95,17 +95,17 @@ describe('/crawl', () => {
   })
 
   test('prices a crawl from the plans of the pricing page', () => {
-    expect(crawlCostOf(planCalled('Hobby'))).toEqual({
+    expect(crawlCostOf(planCalled('Hobby'), 'USD')).toEqual({
       price: '0.51',
       perMonth: 37
     })
-    expect(crawlCostOf(planCalled('Pro'))).toEqual({
+    expect(crawlCostOf(planCalled('Pro'), 'EUR')).toEqual({
       price: '0.21',
       perMonth: 462
     })
     PLANS.forEach(plan => {
       expect(text).toContain(`${plan.name}, $${plan.monthlyPrice.USD}`)
-      expect(text).toContain(`$${crawlCostOf(plan).price}`)
+      expect(text).toContain(`$${crawlCostOf(plan, 'USD').price}`)
     })
   })
 
