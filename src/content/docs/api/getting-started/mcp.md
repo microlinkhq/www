@@ -61,6 +61,7 @@ Once you've added the MCP to your favorite LLM client, try asking it to take a s
 - **microlink_markdown**: Convert a page to Markdown. It also takes `exclude`, `toc`, `images` and `links` to trim the output, as the [markdown method](/docs/sdk/methods/markdown) does.
 - **microlink_metadata**: Get a page's normalized metadata, such as its title, description, image, and author.
 - **microlink_brand**: Get a site's design: its logo variants, colors, typography, layout, and components. See the [brand method](/docs/sdk/methods/brand).
+- **microlink_sitemap**: List every page of a site from its sitemaps, with the last change date they give. It takes `include` and `exclude` to filter by path, and works without an API key. See [List the pages of a site](#list-the-pages-of-a-site).
 - **microlink_extract**: Get every field you need from a page in one request: emails, links, images, text, media, metadata, a screenshot and your own rules. See [Extract several fields in one request](#extract-several-fields-in-one-request).
 
 ### Capture pages
@@ -78,7 +79,7 @@ Once you've added the MCP to your favorite LLM client, try asking it to take a s
 
 Each of these tools takes a `url` and an `action`.
 
-- **microlink_seo**: Audit the pages in a site's sitemaps, check one page, read the sitemaps, see which crawlers `robots.txt` allows, or find broken links. It needs a paid plan.
+- **microlink_seo**: Audit the pages in a site's sitemaps, check one page, see which crawlers `robots.txt` allows, or find broken links. It needs a paid plan.
 - **microlink_x**: Read an X post, a profile, its latest posts or an article, or take a screenshot of a post. Reading a post, a profile or a list of posts needs a paid plan.
 - **microlink_instagram**: Get an Instagram post, its embed or screenshot, or a profile.
 - **microlink_youtube**: Get a YouTube video's transcript, metadata, video or audio file URL, or player.
@@ -158,6 +159,10 @@ A rule in `data` can have more rules in its `attr`. Use them to turn a list on t
 ```
 
 Each item of `stories` is an object with a `title` and an `href`. In this tool, every nested rule needs its own `selector` or `selectorAll`.
+
+## Update from version 3
+
+Version 4 of `@microlink/mcp` removes the `sitemap` action of `microlink_seo`. Call `microlink_sitemap` with the same `url` instead: it lists the pages of the site and the sitemaps that could not be read, and it doesn't need a paid plan.
 
 ## Update from version 2
 
@@ -268,6 +273,26 @@ When a call fails, the server sets `isError` to `true` and returns the error in 
   }
 }
 ```
+
+### List the pages of a site
+
+*"List the blog posts of microlink.io"*
+
+```json
+{
+  "tool": "microlink_sitemap",
+  "arguments": {
+    "url": "https://microlink.io",
+    "include": "/blog/*"
+  }
+}
+```
+
+- The answer has the `total` and up to `limit` pages, 100 by default. A tool result has room for about 1,000.
+- When there are more pages, the answer has a `cursor`. Repeat the call with it and the same filters to read the next ones.
+- When a call could not read every sitemap, `hint` tells the agent how to repeat it. See [partial answers](/docs/api/parameters/sitemap#partial-answers).
+
+A very large site can take 90 seconds. If your client stops waiting sooner, give it a longer time limit.
 
 ### Search Google
 
