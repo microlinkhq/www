@@ -3,12 +3,15 @@ title: 'Common patterns: Crawl a site'
 description: 'Crawl a site from start to end: choose the pages with sitemap, start the crawl, wait for it, read the pages in parts, and receive a signed webhook.'
 ---
 
+import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { DETACHED_RESULT_HOURS } from 'helpers/plan-timeouts'
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
 
 A crawl runs the same request on many pages of a site. You send it once, the API requests each page in the background, and you collect all the results together. This guide goes through a whole crawl, from choosing the pages to receiving the result in a webhook.
 
 The site in the examples is `microlink.io`, and the result is the Markdown of its PDF guides. Each script uses an [API key](/docs/api/basics/authentication), in the `MICROLINK_API_KEY` environment variable.
+
+The whole guide takes about 15 requests, so follow it with a paid plan. The free plan has {FREE_PLAN_REQUESTS_PER_DAY} a day. To try step 3 with it, set `crawl.limit` to 3 and remove `crawl.pageSize`: that is the start, 3 pages and one read, with nothing left for a second check.
 
 ## 1. Choose the pages
 
@@ -185,7 +188,12 @@ An answer has as many pages as fit in about 8&nbsp;MB. `crawl.pageSize` makes th
 
 ### If it runs out of requests
 
-Reading a crawl takes requests too. When there are none left, the script ends with a `429`. The crawl is kept, so run the script again when your quota resets.
+Reading a crawl takes requests too. When there are none left, the script ends with a `429`. What to do depends on what you had read:
+
+- Nothing yet: the crawl is kept for up to 32 days. Run the script again when your quota resets.
+- Some of its parts: the pages last {DETACHED_RESULT_HOURS} hours from the first one you read. After that, the script starts a new crawl and pays for every page again.
+
+To be sure that it only reads, add `'crawl.start': false` to `query` before you run it again.
 
 ### Look at each page
 
@@ -252,7 +260,7 @@ Three things make it work:
 Add your address in [detach.webhook](/docs/api/parameters/detach/webhook) to the request that starts the crawl. Two things to look at before you send it:
 
 - **The address.** Change `https://example.com/microlink` for yours. A crawl keeps the webhook it started with, so with a wrong one there is no delivery, and you have to start another crawl.
-- **The API key.** Use the one your server has. The delivery is signed with the key of the request, and with another one your server refuses it.
+- **The API key.** A webhook needs one, so add it to the request. Use the one your server has. The delivery is signed with the key of the request, and with another one your server refuses it.
 
 The crawl of the steps before is already running or kept, so adding a webhook to it gets you an error or the pages, and no delivery. This one has a different `limit`, so it is a new crawl:
 
