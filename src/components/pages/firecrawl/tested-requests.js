@@ -1,10 +1,13 @@
 const API_KEY_PLACEHOLDER = 'YOUR_API_TOKEN'
 
+const SIGN_IN_FIRST =
+  'It needs an API key, and the free one works: sign in before you press\u00a0play.'
+
 const CONTACT_PAGE = 'https://www.iana.org/contact'
 const BOOK_PAGE =
   'https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html'
 
-export const TESTED_AT = '2026-12-26'
+export const TESTED_AT = '2026-12-30'
 
 export const TESTED_REQUESTS = [
   {
@@ -71,10 +74,49 @@ export const TESTED_REQUESTS = [
     response: { genre: 'Poetry', price: 51.77, code: 'a897fe39b1053632' }
   },
   {
+    id: 'own-function',
+    title: 'A value converted by your own function',
+    description: `The page says “In stock (22 available)”, and the function returns the number. ${SIGN_IN_FIRST}`,
+    request: {
+      apiKey: API_KEY_PLACEHOLDER,
+      url: BOOK_PAGE,
+      data: {
+        stock: {
+          selector: '.product_main .availability',
+          attr: 'text',
+          type: 'text => Number(text.match(/[0-9]+/)[0])'
+        }
+      },
+      meta: false
+    },
+    response: { stock: 22 }
+  },
+  {
+    id: 'images',
+    title: 'Images without duplicates',
+    description: `The page links to the same painting in several sizes, and the rule keeps the largest. ${SIGN_IN_FIRST}`,
+    request: {
+      apiKey: API_KEY_PLACEHOLDER,
+      url: 'https://commons.wikimedia.org/wiki/File:Mona_Lisa.jpg',
+      data: {
+        photos: {
+          selectorAll: '.mw-thumbnail-link',
+          attr: 'href',
+          type: ['image', { dedupe: true }]
+        }
+      },
+      meta: false
+    },
+    response: {
+      photos: [
+        'https://upload.wikimedia.org/wikipedia/commons/6/6a/Mona_Lisa.jpg'
+      ]
+    }
+  },
+  {
     id: 'network',
     title: 'The data a page loads in the background',
-    description:
-      'The page arrives empty and asks its own API for the quotes. You get that answer as JSON, with every response header. It needs an API key, and the free one works: sign in before you press\u00a0play.',
+    description: `The page arrives empty and asks its own API for the quotes. You get that answer as JSON, with every response header. ${SIGN_IN_FIRST}`,
     request: {
       apiKey: API_KEY_PLACEHOLDER,
       url: 'https://quotes.toscrape.com/scroll',
@@ -89,7 +131,7 @@ export const TESTED_REQUESTS = [
           headers: {
             'content-encoding': 'br',
             'content-type': 'application/json',
-            date: 'Sat, 26 Dec 2026 10:16:45 GMT',
+            date: 'Wed, 30 Dec 2026 12:51:01 GMT',
             'strict-transport-security': 'max-age=0; includeSubDomains; preload'
           },
           body: {
