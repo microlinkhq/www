@@ -6,7 +6,7 @@ import Text from 'components/elements/Text'
 import { Button } from 'components/elements/Button/Button'
 import { ToolError } from 'components/patterns/ApiError/ToolError'
 import { useClipboard } from 'components/hook/use-clipboard'
-import { formatNumber } from 'helpers/format-number'
+import { formatNumber, pluralize } from 'helpers/format-number'
 import { saveBlob } from 'helpers/save-blob'
 import { isPartial } from 'helpers/sitemap'
 import { UnreadSitemaps } from './unread-sitemaps'
@@ -26,18 +26,20 @@ const isUnfinished = sitemap =>
 
 const countOf = sitemap => {
   const { total, pages } = sitemap
-  const listed = formatNumber(pages.length)
   if (total > pages.length) {
-    return `${listed} of ${formatNumber(total)} pages`
+    return `${formatNumber(pages.length)} of ${formatNumber(total)} pages`
   }
-  const count = pages.length === 1 ? '1 page' : `${listed} pages`
+  const count = pluralize(pages.length, 'page')
   return isUnfinished(sitemap) ? `${count} so far` : count
 }
 
 const emptyMessageFor = (sitemap, { include }) => {
   if (isPartial(sitemap)) return 'The site was too slow to list its pages.'
-  return include
-    ? `No page matches ${include}. Use * for any text, such as /blog/*.`
+  if (include) {
+    return `No page matches ${include}. Use * for any text, such as /blog/*.`
+  }
+  return sitemap.errors.length > 0
+    ? 'No page of this site could be listed.'
     : 'No pages found on this site.'
 }
 
@@ -58,7 +60,7 @@ const Actions = ({ pages, hasMore }) => {
         onClick={() => {
           toClipboard({
             copy: toText(pages),
-            text: `${formatNumber(pages.length)} URLs copied`
+            text: `${pluralize(pages.length, 'URL')} copied`
           })
         }}
       >

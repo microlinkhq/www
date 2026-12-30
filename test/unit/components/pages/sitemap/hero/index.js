@@ -728,6 +728,26 @@ describe('sitemap hero', () => {
     })
   })
 
+  test('a list that could not be read does not claim the site has no pages', async () => {
+    const error = {
+      url: 'https://example.com/sitemap.xml',
+      code: 'EBLOCKED',
+      message: 'The site blocked the request'
+    }
+    await mount()
+    await submit('example.com')
+    await settle(0, 'resolve', answerOf([], { errors: [error] }))
+    expect(page.text()).toContain('No page of this site could be listed.')
+    expect(page.text()).not.toContain('No pages found')
+  })
+
+  test('a site with nothing to list says so', async () => {
+    await mount()
+    await submit('example.com')
+    await settle(0, 'resolve', answerOf([]))
+    expect(page.text()).toContain('No pages found on this site.')
+  })
+
   test('a site over the 500 sitemaps is not read again', async () => {
     const url = 'https://example.com/'
     const message = 'Only 500 sitemaps are read per request. Not read: 120'

@@ -63,7 +63,7 @@ export const TOP_FAQ_ITEMS = [
     )
   },
   {
-    question: 'Is there a limit of pages?',
+    question: 'Is there a page limit?',
     answer: (
       <>
         <div>
@@ -168,8 +168,9 @@ export const TOP_FAQ_ITEMS = [
       <>
         <div>
           Yes, with no account and no credit card. You get{' '}
-          <b>{KEYLESS_REQUESTS_PER_DAY}&nbsp;requests per day</b>, and each list
-          uses one, whatever the number of pages.
+          <b>{KEYLESS_REQUESTS_PER_DAY}&nbsp;requests per day</b>. A list of up
+          to 10,000 pages uses one, and each <b>Load more</b> or{' '}
+          <b>Read again</b> uses another.
         </div>
         <div>
           For more, use the <Link href='/docs/api/parameters/sitemap'>API</Link>{' '}

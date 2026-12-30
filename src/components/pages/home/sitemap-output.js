@@ -4,15 +4,11 @@ import { theme } from 'theme'
 import React from 'react'
 
 import { formatLastmod } from 'helpers/format-date'
+import { formatNumber, pluralize } from 'helpers/format-number'
 
 import { openHref } from './result-list'
 
 const MAX_ROWS = 50
-
-const countFormat = new Intl.NumberFormat('en-US')
-
-export const pluralize = (count, noun) =>
-  `${countFormat.format(count)} ${noun}${count === 1 ? '' : 's'}`
 
 export const displayPath = loc => {
   try {
@@ -130,7 +126,7 @@ export const SitemapOutput = ({ data, maxHeight }) => {
           as='span'
           css={theme({ display: 'block', pt: 3, fontSize: 0, color: 'gray6' })}
         >
-          {`+${countFormat.format(hidden)} more ${
+          {`+${formatNumber(hidden)} more ${
             hidden === 1 ? 'entry' : 'entries'
           } in the JSON tab`}
         </Box>

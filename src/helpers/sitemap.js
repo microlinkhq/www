@@ -1,3 +1,5 @@
+import { isPartial } from 'microlink.io/sitemap'
+
 import microlink from './microlink'
 
 const SITEMAP_FILE = /\.(?:xml|txt)(?:\.gz)?$/i
@@ -30,11 +32,7 @@ export const fetchSitemap = async (
   return data.sitemap
 }
 
-const LEAST_SHARE_OF_TOTAL = 0.5
-
-export const isPartial = ({ total, errors }, highestTotal = 0) =>
-  total < highestTotal * LEAST_SHARE_OF_TOTAL ||
-  errors.some(({ code }) => code.endsWith('TIMEOUT'))
+export { isPartial }
 
 const isMoreComplete = (answer, other) =>
   answer.total > other.total ||
