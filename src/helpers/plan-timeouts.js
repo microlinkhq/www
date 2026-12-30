@@ -58,4 +58,6 @@ export const DETACHED_RETRY_AFTER_SECONDS = 5
 
 export const DETACHED_RESULT_HOURS = 24
 
+export const UNREAD_CRAWL_DAYS = 28
+
 export const DETACHED_PENDING_EDGE_MINUTES = 5
