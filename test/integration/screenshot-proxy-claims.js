@@ -35,6 +35,12 @@ const BOT_WALL_DOCS = ['screenshot', 'pdf'].flatMap(name => [
   `src/content/docs/guides/${name}/troubleshooting.md`
 ])
 
+const FORWARDED_SESSION_CLAIM =
+  'only proxy that receives the cookies and tokens you forward'
+
+const OWN_PROXY_URL =
+  /\byour own (?:`proxy\.url`|<Link href='\/docs\/api\/parameters\/proxy\/url' children='proxy\.url' \/>)/i
+
 const AUTOMATIC_PROXY_CLAIMS = [
   /\bbuilt[\s-]?in (?:rotating )?prox(?:y|ies|ying)\b/i,
   /\brotating prox(?:y|ies)\b/i,
@@ -152,11 +158,11 @@ test('the private page scan reaches the shared guide', () => {
 test.each(PRIVATE_PAGE_DOCS)(
   '$file says which proxy keeps the forwarded session',
   ({ source }) => {
-    const prose = toProse(source)
-    expect(prose).toContain(
-      'only proxy that receives the cookies and tokens you forward'
-    )
-    expect(prose).toContain(
+    const guidance = source
+      .split('\n')
+      .find(line => line.includes(FORWARDED_SESSION_CLAIM))
+    expect(guidance).toMatch(OWN_PROXY_URL)
+    expect(guidance).toContain(
       "Microlink's proxies, `proxy.location` included, read the page without them"
     )
   }
