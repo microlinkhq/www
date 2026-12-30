@@ -319,6 +319,8 @@ The same request reads the crawl that is running or kept. These make it another 
 
 A change of `cursor`, `pageSize`, `start`, [timeout](/docs/api/parameters/timeout) or [ttl](/docs/api/parameters/ttl) reads the same crawl.
 
+A crawl that started without an API key can't be read with one, nor the other way round. Set the [key](/docs/api/basics/authentication) before the first call.
+
 ### How long pages are kept
 
 - The pages are kept until {DETACHED_RESULT_HOURS} hours after you first read them, or 32 days from the end of the crawl if you never do.
