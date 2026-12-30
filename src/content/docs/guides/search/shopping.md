@@ -3,13 +3,20 @@ title: 'Search: Shopping'
 description: 'Product listings with parsed prices and structured ratings. Use it for product intelligence, price comparison, and merchant research.'
 ---
 
+import { SdkExample } from 'components/markdown/SdkExample'
 import { Link } from 'components/elements/Link'
 
 Product listings with parsed prices and structured ratings. Use it for product intelligence, price comparison, and merchant research.
 
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/macbook+pro?type=shopping'
+}}>
+
 ```js
 const page = await microlink.search('macbook pro', { type: 'shopping' })
 ```
+
+</SdkExample>
 
 ## Result fields
 
@@ -22,6 +29,10 @@ const page = await microlink.search('macbook pro', { type: 'shopping' })
 | `image` | `{ url }?` | Product image |
 | `rating` | `{ score, total, reviews? }?` | Rating with score, total (scale), and review count |
 | `id` | `string?` | Product identifier |
+
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/macbook+pro?type=shopping'
+}}>
 
 ```js
 const page = await microlink.search('macbook pro', { type: 'shopping' })
@@ -37,7 +48,13 @@ page.results[0]
 // }
 ```
 
+</SdkExample>
+
 Parsed prices carry a numeric `amount`, so there is no need to strip currency strings in your pipeline. Keep only the results that have one:
+
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/macbook+pro?type=shopping'
+}}>
 
 ```js
 const page = await microlink.search('macbook pro', { type: 'shopping' })
@@ -46,6 +63,8 @@ const priced = page.results.filter(r => typeof r.price?.amount === 'number')
 const affordable = priced.filter(r => r.price.amount < 500)
 const avgPrice = priced.reduce((sum, r) => sum + r.price.amount, 0) / priced.length
 ```
+
+</SdkExample>
 
 ## See also
 

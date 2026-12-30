@@ -43,16 +43,17 @@ If you are using another language, you do not need to install the SDK to follow 
 
 As soon as you want to customize the capture, switch from `true` to a `screenshot` object:
 
-```js
-{
-  url: 'https://microlink.io',
-  screenshot: {
-    fullPage: true,
-    type: 'jpeg'
-  },
-  meta: false
-}
-```
+<MultiCodeEditorInteractive
+  height={240}
+  mqlCode={{
+    url: 'https://microlink.io',
+    screenshot: {
+      fullPage: true,
+      type: 'jpeg'
+    },
+    meta: false
+  }}
+/>
 
 This guide uses the nested object form consistently because it's the clearest way to group screenshot-specific options. In raw query strings, the same options are expressed with dot notation such as `screenshot.fullPage=true`.
 

@@ -4,30 +4,97 @@ import microlink from '../../src/helpers/microlink.js'
 import {
   recordRequests,
   runSnippet,
-  sdkDocs,
+  readDocs,
   sdkExamples,
   staticExamples
-} from '../utils/sdk-examples.js'
+} from '../utils/docs-examples.js'
 
 const STATIC_EXAMPLES = {
-  'getting-started/options.md': [
+  'guides/common/background-requests.md': [
+    "import mql from '@microlink/mql'",
+    "import pMap from 'p-map'"
+  ],
+  'guides/common/private-pages.md': [
+    'createHmac',
+    'https://example.com/dashboard'
+  ],
+  'guides/common/production-patterns.md': [
+    'const { status, data, headers } = response'
+  ],
+  'guides/common/proxy.md': ['process.env.PROXY_URL'],
+  'guides/embed/caching-and-performance.md': [
+    "rootMargin: '400px'",
+    'setData={prefetchedData}'
+  ],
+  'guides/embed/custom-previews-with-ai.md': [
+    'export async function getPreview',
+    'LinkPreview.tsx',
+    'useLinkPreview',
+    'const heroImage'
+  ],
+  'guides/embed/iframe.md': [
+    'const SANDBOX',
+    'function ProviderEmbed',
+    'res.send(',
+    'renderCard('
+  ],
+  'guides/embed/index.md': ["import Microlink from '@microlink/react'"],
+  'guides/embed/metadata-api.md': ['export async function renderCard'],
+  'guides/embed/private-pages-and-proxy.md': [
+    'process.env.PROXY_URL',
+    'regionalEmbed'
+  ],
+  'guides/embed/sdk.md': [
+    "<Microlink url='https://stripe.com' />",
+    'Real YouTube player',
+    "media={['iframe'"
+  ],
+  'guides/embed/troubleshooting.md': [
+    'renderCustomCard',
+    'const heroImage',
+    'rootMargin'
+  ],
+  'guides/function/writing-functions.md': ["require('cheerio@1.0.0')"],
+  'guides/screenshot/troubleshooting.md': ["{ background: '#F76698' }"],
+  'guides/search/content-expansion.md': [
+    'result.html()',
+    'page.html()',
+    'page.results.slice(0, 3)',
+    'allSources'
+  ],
+  'guides/search/filters.md': ["webhook: 'https://example.com/microlink'"],
+  'guides/search/patterns.md': [
+    'const searchTool',
+    'const expandTool',
+    'const documents',
+    'allResults',
+    'page.next()',
+    'const regions',
+    'PDF available',
+    'const priced',
+    'const route'
+  ],
+  'sdk/getting-started/options.md': [
     "const markdown = await microlink.markdown('https://x.com/some/article'",
     "endpoint: 'https://microlink.internal.example.com'"
   ],
-  'getting-started/overview.md': [
+  'sdk/getting-started/overview.md': [
     "const createClient = require('microlink.io')",
     'apiKey: process.env.MICROLINK_API_KEY\n})',
     'export default {'
   ],
-  'methods/pdf.md': ['https://app.example.com/invoices/42'],
-  'methods/search/index.md': ['await first.next()', 'await result.markdown()'],
-  'methods/video.md': ['await Promise.all(['],
-  'methods/search/search.md': ['page.results[0]\n'],
-  'methods/search/shopping.md': ['results.filter('],
-  'methods/sitemap.md': ['for await (']
+  'sdk/methods/pdf.md': ['https://app.example.com/invoices/42'],
+  'sdk/methods/search/index.md': [
+    'await first.next()',
+    'await result.markdown()'
+  ],
+  'sdk/methods/video.md': ['await Promise.all(['],
+  'sdk/methods/search/search.md': ['page.results[0]\n'],
+  'sdk/methods/search/shopping.md': ['results.filter('],
+  'sdk/methods/sitemap.md': ['for await (']
 }
 
-const docs = sdkDocs()
+const docs = readDocs()
 
 const examples = docs.flatMap(({ file, source }) =>
   sdkExamples(source).map((example, position) => ({
@@ -46,7 +113,7 @@ const sentBy = requests =>
     headers
   }))
 
-describe('SDK docs examples', () => {
+describe('docs examples', () => {
   test('every JavaScript example is runnable or listed as static', () => {
     const unexpected = docs.flatMap(({ file, source }) =>
       staticExamples(source)
@@ -93,7 +160,7 @@ describe('SDK docs examples', () => {
   )
 })
 
-describe('the SDK example runner', () => {
+describe('the docs example runner', () => {
   const REQUEST = "await microlink.metadata('https://example.com')"
 
   test.each([

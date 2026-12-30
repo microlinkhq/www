@@ -4,6 +4,7 @@ isPro: true
 description: 'Structured search results as JSON: no HTML parsing, no browser. Built for agents, prompts, and RAG pipelines.'
 ---
 
+import { SdkExample } from 'components/markdown/SdkExample'
 import { Link } from 'components/elements/Link'
 
 Microlink Search turns public search surfaces into structured JSON through the [search](/docs/sdk/methods/search) method of the [Microlink SDK](/docs/sdk/getting-started/overview).
@@ -22,6 +23,10 @@ npm install microlink.io
 
 Create a client with your [API key](https://dashboard.microlink.io/signup), then query any surface:
 
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/technical+seo+checklist'
+}}>
+
 ```js
 import createClient from 'microlink.io'
 
@@ -34,6 +39,8 @@ const page = await microlink.search('technical seo checklist')
 console.log(page.results[0])
 // { title: '...', url: '...', description: '...' }
 ```
+
+</SdkExample>
 
 When you omit `type`, the client defaults to web search. The same `microlink.search(query, options)` shape works for every surface, and every example in these guides assumes the `microlink` client above.
 

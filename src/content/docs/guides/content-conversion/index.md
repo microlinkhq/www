@@ -3,6 +3,7 @@ title: 'Content conversion'
 description: 'Convert any URL (a web page, a PDF, a docx, xlsx, or pptx document, or a JSON endpoint) into text, Markdown, HTML, or structured JSON with Microlink API.'
 ---
 
+import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
 import { Link } from 'components/elements/Link'
 
 Point [url](/docs/api/parameters/url) at anything and pick the output with [attr](/docs/sdk/methods/extract/attr). Documents are converted to an HTML DOM at fetch time, so the same rule reads a PDF or `.docx` just like a web page.
@@ -34,17 +35,18 @@ Each guide shows the same recipe across a web page, a PDF, and an office documen
 
 ## The shared pattern
 
-```js
-{
-  url: 'https://example.com',
-  data: {
-    content: {
-      attr: 'markdown'
-    }
-  },
-  meta: false
-}
-```
+<MultiCodeEditorInteractive
+  height={260}
+  mqlCode={{
+    url: 'https://example.com',
+    data: {
+      content: {
+        attr: 'markdown'
+      }
+    },
+    meta: false
+  }}
+/>
 
 Rename `content` to whatever your app expects, and switch `attr` to change the output. By default the field comes back inside a JSON envelope:
 
@@ -57,20 +59,21 @@ Rename `content` to whatever your app expects, and switch `attr` to change the o
 }
 ```
 
-Add [embed](/docs/api/parameters/embed) with the field name to return the converted body directly instead:
+To get the converted body directly from the API, add [embed](/docs/api/parameters/embed) with the field name. The SDK already hands you the field on its own:
 
-```js
-{
-  url: 'https://example.com',
-  data: {
-    content: {
-      attr: 'markdown'
-    }
-  },
-  meta: false,
-  embed: 'content'
-}
-```
+<MultiCodeEditorInteractive
+  height={280}
+  mqlCode={{
+    url: 'https://example.com',
+    data: {
+      content: {
+        attr: 'markdown'
+      }
+    },
+    meta: false,
+    embed: 'content'
+  }}
+/>
 
 ## Go deeper
 

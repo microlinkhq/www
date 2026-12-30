@@ -177,20 +177,21 @@ This means `attr: 'json'` works regardless of whether you use `prerender: true` 
 
 For delivery options (`embed`, `filter`, caching, and private endpoint handling), the same patterns from <Link href='/docs/guides/data-extraction/delivery-and-response' children='delivery and response shaping' /> apply. A common production setup for JSON proxying:
 
-```js
-{
-  url: 'https://pokeapi.co/api/v2/pokemon',
-  data: {
-    content: {
-      attr: 'json'
-    }
-  },
-  meta: false,
-  prerender: false,
-  ttl: '1d',
-  staleTtl: '1h'
-}
-```
+<MultiCodeEditorInteractive
+  height={320}
+  mqlCode={{
+    url: 'https://pokeapi.co/api/v2/pokemon',
+    data: {
+      content: {
+        attr: 'json'
+      }
+    },
+    meta: false,
+    prerender: false,
+    ttl: '1d',
+    staleTtl: '1h'
+  }}
+/>
 
 ## Use evaluate for custom values
 

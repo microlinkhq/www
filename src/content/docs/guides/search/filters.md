@@ -3,6 +3,7 @@ title: 'Search: Dates and sites'
 description: 'Limit a search to the pages published between two dates, or to the sites you choose. Use it to see what a few sites published last month about a topic.'
 ---
 
+import { SdkExample } from 'components/markdown/SdkExample'
 import { Link } from 'components/elements/Link'
 import {
   DETACHED_REQUEST_TIMEOUT_MINUTES,
@@ -15,6 +16,10 @@ Limit a search to the pages published between two dates, to the sites you choose
 ## What a few sites published in one month
 
 This search gets what GitHub and Hacker News published about web scraping in November 2026:
+
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/web+scraping?from=2026-11-01&to=2026-11-30&include=github.com&include=news.ycombinator.com'
+}}>
 
 ```js
 const page = await microlink.search('web scraping', {
@@ -31,6 +36,8 @@ page.results[0]
 //   date: '2026-11-04T12:00:00.000Z'
 // }
 ```
+
+</SdkExample>
 
 `page.next()` keeps the filters, so the next page has the same dates and sites.
 
@@ -56,6 +63,10 @@ microlink search "web scraping" --from 2026-11-01 --to 2026-11-30 --include gith
 
 Set the search type with `type`. This search gets the news of November 2026:
 
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/browser+automation?type=news&from=2026-11-01&to=2026-11-30'
+}}>
+
 ```js
 const page = await microlink.search('browser automation', {
   type: 'news',
@@ -64,11 +75,18 @@ const page = await microlink.search('browser automation', {
 })
 ```
 
+</SdkExample>
+
 ## Time limits
 
 A search with dates or sites can take a minute, because Google holds back some of its links. It can take up to {MAX_PLAN_REQUEST_TIMEOUT_SECONDS} seconds, within the [time limit of your plan](/docs/api/parameters/timeout#plan-limits), which is {FREE_PLAN_REQUEST_TIMEOUT_SECONDS} seconds on the free one. A search that reaches the limit may answer fewer results.
 
 To give it more time, set [detach](/docs/api/parameters/detach). The search then runs in the background for up to {DETACHED_REQUEST_TIMEOUT_MINUTES} minutes, on any plan, and `search` waits for the results:
+
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/kubernetes+operator+pattern?include=github.com&include=news.ycombinator.com&include=reddit.com',
+  detach: true
+}}>
 
 ```js
 const page = await microlink.search('kubernetes operator pattern', {
@@ -76,6 +94,8 @@ const page = await microlink.search('kubernetes operator pattern', {
   detach: true
 })
 ```
+
+</SdkExample>
 
 `page.next()` runs in the background too. `detach` needs version 1.19.0 of [microlink.io](https://www.npmjs.com/package/microlink.io) or later. The command line takes it as a flag:
 
@@ -119,6 +139,10 @@ Encode the whole address, as `--data-urlencode` does. Otherwise the API reads `t
 
 A filter that the search cannot use fails with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery). The reason is in `data`, under the name of the parameter:
 
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/web+scraping?from=2026-13-01'
+}}>
+
 ```js
 try {
   await microlink.search('web scraping', { from: '2026-13-01' })
@@ -127,6 +151,8 @@ try {
   // EINVALQUERY { from: 'The `from` query parameter must be a date like `2026-11-01`.' }
 }
 ```
+
+</SdkExample>
 
 | Filters | Reason |
 |---------|--------|

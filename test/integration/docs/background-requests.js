@@ -267,9 +267,9 @@ test('every detach page example sets detach', () => {
         full.endsWith(`${path.sep}parameters${path.sep}detach.md`) ||
         text.includes('/docs/api/parameters/detach')
       if (!onDetachPage) return []
-      return [...text.matchAll(/mqlCode=\{\{([^}]+)\}\}/g)].map(
-        match => match[1]
-      )
+      return [
+        ...text.matchAll(/(?<!<SdkExample )mqlCode=\{\{([^}]+)\}\}/g)
+      ].map(match => match[1])
     })
   expect(examples.length).toBeGreaterThan(0)
   expect(examples.filter(props => !props.includes('detach: true'))).toEqual([])

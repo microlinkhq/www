@@ -3,6 +3,7 @@ title: 'Embed'
 description: 'Turn any URL into a rich preview, an interactive player, or an asset URL. Pick the Embed SDK, the oEmbed iframe or metadata HTML. Each starts from one API call.'
 ---
 
+import { SdkExample } from 'components/markdown/SdkExample'
 import { Figcaption } from 'components/markdown/Figcaption'
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
 import { Link } from 'components/elements/Link'
@@ -64,6 +65,10 @@ If you call the API directly with `fetch`, `curl`, or any HTTP client, you do no
 
 Every example in this guide uses the same canonical shape:
 
+<SdkExample mqlCode={{
+  url: 'https://example.com'
+}}>
+
 ```js
 import createClient from 'microlink.io'
 
@@ -71,6 +76,8 @@ const microlink = createClient()
 
 const { title, description, image } = await microlink.metadata('https://example.com')
 ```
+
+</SdkExample>
 
 Each capability is a method: `microlink.embed(url)` calls `?url=…&iframe=true&meta=false` and returns `data.iframe`.
 

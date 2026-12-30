@@ -8,11 +8,14 @@ const createClient = require('microlink.io')
 const requireFromSdk = createRequire(require.resolve('microlink.io'))
 const functionPacker = requireFromSdk('@microlink/function')
 
-export const SDK_DOCS_DIR = path.join(process.cwd(), 'src/content/docs/sdk')
+export const DOCS_DIR = path.join(process.cwd(), 'src/content/docs')
+
+const RUNNABLE_SECTIONS = ['guides', 'sdk']
 
 const AsyncFunction = (async () => {}).constructor
 
-const SDK_IMPORT = /^import .* from 'microlink\.io'$/gm
+const PROVIDED_IMPORT =
+  /^import .* from '(?:microlink\.io|\.\/embed-frame\.js)'$/gm
 
 const DECLARES_CLIENT = /const microlink = /
 
@@ -22,15 +25,17 @@ const JS_FENCE =
 const SDK_EXAMPLE =
   /<SdkExample mqlCode=\{(\{.*?\})\}>\n\n```js\n(.*?)^```\n\n<\/SdkExample>/gms
 
-export const sdkDocs = () =>
-  fs
-    .readdirSync(SDK_DOCS_DIR, { recursive: true })
-    .filter(file => file.endsWith('.md'))
-    .sort()
-    .map(file => ({
-      file,
-      source: fs.readFileSync(path.join(SDK_DOCS_DIR, file), 'utf8')
-    }))
+export const readDocs = () =>
+  RUNNABLE_SECTIONS.flatMap(section =>
+    fs
+      .readdirSync(path.join(DOCS_DIR, section), { recursive: true })
+      .filter(file => file.endsWith('.md'))
+      .sort()
+      .map(file => ({
+        file: `${section}/${file}`,
+        source: fs.readFileSync(path.join(DOCS_DIR, section, file), 'utf8')
+      }))
+  )
 
 export const sdkExamples = source =>
   [...source.matchAll(SDK_EXAMPLE)].map(match => ({
@@ -58,10 +63,27 @@ const emptyReply = () =>
     }
   )
 
+const unreadReply = () => {
+  const value = new Proxy(() => {}, {
+    get: (_, key) => {
+      if (key === 'then') return undefined
+      if (key === Symbol.iterator) return () => [value][Symbol.iterator]()
+      if (key === Symbol.toPrimitive) return () => ''
+      return value
+    },
+    apply: () => value
+  })
+  return value
+}
+
 const readerGlobals = () => ({
   player: {},
   caption: {},
-  document: { querySelector: () => ({ replaceChildren: () => {} }) },
+  card: unreadReply(),
+  document: {
+    getElementById: () => ({ replaceChildren: () => {} }),
+    querySelector: () => ({ replaceChildren: () => {} })
+  },
   createEmbedFrame: () => {}
 })
 
@@ -86,19 +108,6 @@ export const recordRequests = async run => {
   return requests
 }
 
-const unreadReply = () => {
-  const value = new Proxy(() => {}, {
-    get: (_, key) => {
-      if (key === 'then') return undefined
-      if (key === Symbol.iterator) return () => [value][Symbol.iterator]()
-      if (key === Symbol.toPrimitive) return () => ''
-      return value
-    },
-    apply: () => value
-  })
-  return value
-}
-
 const createAnsweringClient = options => {
   const client = createClient(options)
   return new Proxy(
@@ -116,7 +125,7 @@ const createAnsweringClient = options => {
 }
 
 export const runSnippet = code => {
-  const body = code.replace(SDK_IMPORT, '')
+  const body = code.replace(PROVIDED_IMPORT, '')
   const source = DECLARES_CLIENT.test(body)
     ? body
     : `const microlink = createClient()\n${body}`

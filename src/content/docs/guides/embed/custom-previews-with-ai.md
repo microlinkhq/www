@@ -3,6 +3,7 @@ title: 'Embed: Generate custom previews with AI'
 description: 'Build link previews in your own design system. Fetch the data from the Microlink metadata API and let an AI coding assistant write the markup.'
 ---
 
+import { SdkExample } from 'components/markdown/SdkExample'
 import { Figcaption } from 'components/markdown/Figcaption'
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
 import { Link } from 'components/elements/Link'
@@ -223,13 +224,20 @@ See the <Link href='/docs/api/parameters/embed' children='embed reference' /> fo
 
 Ask your assistant to make any recipe brand-aware once `palette: true` is on. The pattern:
 
+<SdkExample mqlCode={{
+  url: 'https://stripe.com',
+  palette: true
+}}>
+
 ```js
-const { image } = await microlink.metadata(url, { palette: true })
+const { image } = await microlink.metadata('https://stripe.com', { palette: true })
 
 card.style.setProperty('--brand', image.background_color)
 card.style.setProperty('--brand-text', image.color)
 card.style.setProperty('--brand-accent', image.palette[0])
 ```
+
+</SdkExample>
 
 The contrast pair (`background_color` + `color`) is WCAG-checked, so foreground text stays readable. See <Link href='/docs/api/parameters/palette' children='palette reference' />.
 

@@ -410,6 +410,76 @@ describe('request on the signed-in account', () => {
     })
   })
 
+  const pending = () => apiJson({ status: 'pending' }, 202)
+
+  const answerSessionInOrder = (...replies) => {
+    const queue = [...replies]
+    answerSession(() => queue.shift())
+  }
+
+  const settleDetached = async request => {
+    vi.useFakeTimers()
+    try {
+      const settled = request.then(
+        value => ({ value }),
+        error => ({ error })
+      )
+      await vi.advanceTimersByTimeAsync(60_000)
+      return await settled
+    } finally {
+      vi.useRealTimers()
+    }
+  }
+
+  test('a detached request sends the same query until the job answers', async () => {
+    answerSessionInOrder(
+      pending(),
+      pending(),
+      apiJson({ status: 'success', data: { title: 'done' } })
+    )
+    const { value } = await settleDetached(
+      microlink.request(URL_TO_FETCH, {
+        detach: true,
+        headers: 'googlebot'
+      })
+    )
+    expect(value.data.title).toBe('done')
+    expect(value.response.statusCode).toBe(200)
+    const calls = sessionCalls()
+    expect(calls).toHaveLength(3)
+    expect(new Set(calls.map(([url]) => url)).size).toBe(1)
+    expect(calls[0][0]).toContain('detach=true')
+    expect(calls[0][0]).toContain('headers=googlebot')
+    expect(calls[0][1].headers).toEqual({ authorization: 'Bearer jwt' })
+    expect(calls[0][1].signal).toBeInstanceOf(AbortSignal)
+  })
+
+  test('a detached request with a webhook returns once it is queued', async () => {
+    answerSessionInOrder(
+      apiJson({ status: 'fail', code: 'EDETACHQUEUE' }, 503),
+      pending()
+    )
+    const { value } = await settleDetached(
+      microlink.request(URL_TO_FETCH, {
+        detach: { webhook: 'https://example.com/hook' }
+      })
+    )
+    expect(value.status).toBe('pending')
+    expect(sessionCalls()).toHaveLength(2)
+    expect(sessionCalls()[1][0]).not.toContain('headers=')
+  })
+
+  test('a detached request that loses the session throws an account error', async () => {
+    answerSessionInOrder(pending(), apiJson({ error: 'Unauthorized' }, 401))
+    const { error } = await settleDetached(
+      microlink.request(URL_TO_FETCH, { detach: true })
+    )
+    expect(error.code).toBe('EACCOUNT')
+    expect(error.description).toMatch(/session could not be reached/)
+    expect(error.keyed).toBe(true)
+    expect(sessionCalls()).toHaveLength(2)
+  })
+
   test('a session that cannot be reached throws an account error, with no keyless run', async () => {
     fetchMock.mockImplementation(async () => {
       throw new TypeError('Failed to fetch')

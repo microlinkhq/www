@@ -116,8 +116,21 @@ const toResult = async (response, raw) => {
   return { ...body, response: { ...reply, body } }
 }
 
+const requestDetachedOnSession = async (url, options, query) => {
+  try {
+    return await client.request(url, {
+      ...prepareOptions(options).options,
+      fetch: ({ signal }) => sessionRequest(query, { signal })
+    })
+  } catch (err) {
+    err.keyed = true
+    throw err
+  }
+}
+
 const requestOnSession = async (url, options) => {
   const query = new URL(apiUrl(url, options)).search.slice(1)
+  if (options.detach) return requestDetachedOnSession(url, options, query)
   return toResult(await sessionRequest(query), wantsRawBody(options))
 }
 

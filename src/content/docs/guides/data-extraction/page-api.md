@@ -3,6 +3,7 @@ title: 'Data extraction: Page API'
 description: "Get a page's data from its own API. Find the call in the browser's network tab, write a URL pattern for it, and read the JSON it returns."
 ---
 
+import { SdkExample } from 'components/markdown/SdkExample'
 import { Figcaption } from 'components/markdown/Figcaption'
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
 import { Link } from 'components/elements/Link'
@@ -65,6 +66,12 @@ Send the page as `url` and the pattern as `network`:
 
 `data.network` is a list, because a pattern can match several calls. Each item has the `url`, `status`, `headers` and `body` of one response, and `body` is already parsed when it is JSON:
 
+<SdkExample mqlCode={{
+  url: 'https://quotes.toscrape.com/scroll',
+  network: 'https://quotes.toscrape.com/api/quotes*',
+  meta: false
+}}>
+
 ```js
 import createClient from 'microlink.io'
 
@@ -82,6 +89,8 @@ const quotes = data.network
 console.log(quotes.length, quotes[0]?.author.name)
 // 10 Albert Einstein
 ```
+
+</SdkExample>
 
 The filter skips a response that came without a body. Its `error` field says why.
 

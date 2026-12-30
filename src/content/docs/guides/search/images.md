@@ -3,13 +3,20 @@ title: 'Search: Images'
 description: 'Full-resolution image URLs with dimensions. Use it for visual references, asset discovery, and image metadata retrieval.'
 ---
 
+import { SdkExample } from 'components/markdown/SdkExample'
 import { Link } from 'components/elements/Link'
 
 Full-resolution image URLs with dimensions. Use it for visual references, asset discovery, and image metadata retrieval.
 
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/northern+lights?type=images'
+}}>
+
 ```js
 const page = await microlink.search('northern lights', { type: 'images' })
 ```
+
+</SdkExample>
 
 ## Result fields
 
@@ -22,6 +29,10 @@ const page = await microlink.search('northern lights', { type: 'images' })
 | `google` | `{ url }?` | Google Images viewer link |
 | `creator` | `string?` | Image creator attribution |
 | `credit` | `string?` | Image credit or copyright |
+
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/northern+lights?type=images'
+}}>
 
 ```js
 const page = await microlink.search('northern lights', { type: 'images' })
@@ -43,6 +54,8 @@ page.results[0]
 //   }
 // }
 ```
+
+</SdkExample>
 
 ## See also
 

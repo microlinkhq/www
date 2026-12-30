@@ -3,6 +3,7 @@ title: 'Embed: Metadata API with custom HTML/CSS'
 description: 'Build link previews entirely in your own markup. Use the Microlink metadata API to fetch normalized fields, then style them with custom HTML and CSS to match your design system.'
 ---
 
+import { SdkExample } from 'components/markdown/SdkExample'
 import { Figcaption } from 'components/markdown/Figcaption'
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
 import { Link } from 'components/elements/Link'
@@ -178,6 +179,11 @@ For UI that adapts to each link's brand, request `palette: true`:
 
 Use those fields directly:
 
+<SdkExample mqlCode={{
+  url: 'https://stripe.com',
+  palette: true
+}}>
+
 ```js
 const { image } = await microlink.metadata('https://stripe.com', { palette: true })
 
@@ -185,6 +191,8 @@ card.style.background = image.background_color
 card.style.color = image.color
 card.querySelector('.accent-bar').style.background = image.palette[0]
 ```
+
+</SdkExample>
 
 See the <Link href='/docs/api/parameters/palette' children='palette reference' /> for details.
 

@@ -35,17 +35,18 @@ If you are using another language, you do not need to install the SDK to follow 
 
 As soon as you want to customize paper size, margins, or scale, switch from `true` to a `pdf` object:
 
-```js
-{
-  url: 'https://rauchg.com/2014/7-principles-of-rich-web-applications',
-  pdf: {
-    format: 'A4',
-    margin: '1cm',
-    scale: 0.8
-  },
-  meta: false
-}
-```
+<MultiCodeEditorInteractive
+  height={260}
+  mqlCode={{
+    url: 'https://rauchg.com/2014/7-principles-of-rich-web-applications',
+    pdf: {
+      format: 'A4',
+      margin: '1cm',
+      scale: 0.8
+    },
+    meta: false
+  }}
+/>
 
 This guide uses the nested object form consistently because it keeps PDF-specific options grouped together. In raw query strings, the same options are expressed with dot notation such as `pdf.format=A4`.
 

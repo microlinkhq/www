@@ -3,13 +3,20 @@ title: 'Search: Scholar'
 description: 'Academic papers with citation counts and PDF links. Use it for technical or scientific research workflows that need papers, citations, and publication context.'
 ---
 
+import { SdkExample } from 'components/markdown/SdkExample'
 import { Link } from 'components/elements/Link'
 
 Academic papers with citation counts and PDF links. Use it for technical or scientific research workflows that need papers, citations, and publication context.
 
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/attention+is+all+you+need?type=scholar'
+}}>
+
 ```js
 const page = await microlink.search('attention is all you need', { type: 'scholar' })
 ```
+
+</SdkExample>
 
 ## Result fields
 
@@ -23,6 +30,10 @@ const page = await microlink.search('attention is all you need', { type: 'schola
 | `citations` | `number` | Citation count |
 | `pdf` | `{ url }?` | Direct PDF link when available |
 | `id` | `string` | Google Scholar ID |
+
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/attention+is+all+you+need?type=scholar'
+}}>
 
 ```js
 const page = await microlink.search('attention is all you need', { type: 'scholar' })
@@ -39,6 +50,8 @@ page.results[0]
 //   id: '5Gohgn6QFikJ'
 // }
 ```
+
+</SdkExample>
 
 Sort or filter by `citations` to surface the most impactful papers. Use `pdf.url` when your workflow needs the full document content.
 

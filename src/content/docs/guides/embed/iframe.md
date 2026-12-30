@@ -3,6 +3,7 @@ title: 'Embed: iframe parameter'
 description: 'Return embed HTML and scripts from any oEmbed provider. Learn what the iframe field returns, how to show it safely, when to use it instead of a custom card, and which providers are supported.'
 ---
 
+import { SdkExample } from 'components/markdown/SdkExample'
 import { Figcaption } from 'components/markdown/Figcaption'
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
 import { Iframe } from 'components/markdown/Iframe'
@@ -115,18 +116,26 @@ A player keeps the `width` and `height` the provider hands out, and a widget sta
 
 Then add the frame to your page:
 
+<SdkExample mqlCode={{
+  url: 'https://www.youtube.com/watch?v=9P6rdqiybaw',
+  meta: false,
+  iframe: true
+}}>
+
 ```js
 import createClient from 'microlink.io'
 import { createEmbedFrame } from './embed-frame.js'
 
 const microlink = createClient()
 
-const embed = await microlink.embed(url)
+const embed = await microlink.embed('https://www.youtube.com/watch?v=9P6rdqiybaw')
 
 if (embed) {
   document.getElementById('embed').replaceChildren(createEmbedFrame(embed))
 }
 ```
+
+</SdkExample>
 
 Do not swap the `data:` document for `srcdoc`. With `allow-same-origin`, a `srcdoc` frame shares your page's origin and is no longer isolated.
 
