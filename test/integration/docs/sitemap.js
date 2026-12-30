@@ -86,6 +86,17 @@ describe('the sitemap parameter page', () => {
     expect(afterOf(answer.cursor)).toBe(urls.at(-1))
   })
 
+  test('explains every field of the answer it shows', () => {
+    const fields = Array.from(
+      parameterPage
+        .split('\n## The response\n')[1]
+        .split('\n### ')[0]
+        .matchAll(/^- `(\w+)`: /gm),
+      ([, name]) => name
+    )
+    expect(fields).toEqual(Object.keys(answer))
+  })
+
   test('asks for the next pages with the cursor and filters of that answer', () => {
     const [first] = parameterExamples()
     const next = parameterExamples().find(({ sitemap }) => sitemap.cursor)

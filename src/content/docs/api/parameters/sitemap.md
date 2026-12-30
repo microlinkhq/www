@@ -30,6 +30,7 @@ Set it to <Type children='true'/> to use the default of every option. It works o
   "status": "success",
   "data": {
     "sitemap": {
+      "source": "sitemap",
       "total": 6,
       "pages": [
         {
@@ -48,6 +49,7 @@ Set it to <Type children='true'/> to use the default of every option. It works o
 }
 ```
 
+- `source`: [where the pages come from](#where-the-pages-come-from). It is `sitemap`, or `links` when no sitemap could be read and the pages are only the links of the page you sent. An answer cached before this field existed doesn't have it.
 - `total`: how many pages match your filters, not only the ones in this answer. It can change between calls, because a live site can answer each one differently.
 - `pages`: the pages in this answer, sorted by URL.
   - `url`: the full URL of the page.
@@ -121,7 +123,7 @@ It stops at the first of these that gives a sitemap:
 1. The sitemaps named in `robots.txt`.
 2. `/sitemap.xml`, then `/sitemap-index.xml`.
 
-When there is none, or none of the files named in `robots.txt` can be read, it collects the links on the page you send as [url](/docs/api/parameters/url).
+When there is none, or none of the files named in `robots.txt` can be read, it collects the links on the page you send as [url](/docs/api/parameters/url). Then `source` is `links`, and the site may have more pages, even when `errors` is empty.
 
 The `url` also sets how much of the site is listed. `https://microlink.io` lists the whole site, and `https://microlink.io/docs` lists only that page and the ones under it. When the `url` is a sitemap file, ending in `.xml`, `.txt`, `.xml.gz` or `.txt.gz`, only that sitemap is read.
 
@@ -129,7 +131,7 @@ The `url` also sets how much of the site is listed. `https://microlink.io` lists
 
 Some sites block requests that come from a server. With the API key of a paid plan, a `robots.txt` or a sitemap that is blocked (a 403, a 429 or a bot wall) is read again through a proxy. There is nothing to set, and the call still counts as 1 request.
 
-Without a key, or with the free one, that file stays in `errors`, and the list can be only the links of the page.
+Without a key, or with the free one, that file stays in `errors`, and the list can be only the links of the page. Then `source` is `links`.
 
 - **The limit**: a request reads up to 25 blocked files this way, and fewer on a site that is harder to open. The others stay in `errors`, and so does a file that the proxy can't open.
 - **How to tell**: the `x-fetch-mode` response header ends in <Type children="'-proxy'"/> when a file was read through the proxy.
