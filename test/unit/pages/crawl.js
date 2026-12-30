@@ -1,0 +1,124 @@
+import React from 'react'
+import { describe, expect, test, vi } from 'vitest'
+
+import {
+  CHECKED_AT,
+  COMPARISON
+} from '../../../src/components/pages/crawl/comparison'
+import {
+  crawlCostOf,
+  EXAMPLE_REQUESTS,
+  WEBHOOK_REQUESTS
+} from '../../../src/components/pages/crawl/cost'
+import {
+  CRAWL_EXAMPLE,
+  WEBHOOK_REQUEST
+} from '../../../src/components/pages/crawl/example'
+import {
+  FAQ_ITEMS,
+  LIMITS,
+  META,
+  OUTPUTS
+} from '../../../src/components/pages/crawl/shared'
+import { COMPARISON as FIRECRAWL_COMPARISON } from '../../../src/components/pages/firecrawl/shared'
+import { PLANS } from '../../../src/helpers/pro-plans'
+import CrawlPage, { Head } from '../../../src/pages/crawl'
+import { renderMarkup, textOf } from '../../utils/render-markup'
+
+vi.mock('components/hook/use-oss-total-stars', () => ({
+  useOssTotalStars: () => 1000
+}))
+vi.mock('components/patterns/Layout', () => ({
+  default: ({ children }) => <main>{children}</main>
+}))
+vi.mock('components/elements/Meta/Meta', () => ({
+  default: props => (
+    <script dangerouslySetInnerHTML={{ __html: JSON.stringify(props) }} />
+  )
+}))
+
+const plain = text => text.replaceAll('\u00a0', ' ')
+const html = renderMarkup(<CrawlPage />)
+const text = plain(textOf(html).replaceAll('&#x27;', "'"))
+const planCalled = name => PLANS.find(plan => plan.name === name)
+
+describe('/crawl', () => {
+  test('is about crawling a website, in its title and its heading', () => {
+    expect(META.title).toMatch(/^Website Crawler API/)
+    expect(textOf(html.match(/<h1[^>]*>(.*?)<\/h1>/s)[1])).toMatch(
+      /^Crawl a website/
+    )
+  })
+
+  test('has a description that fits a search result', () => {
+    expect(META.description.length).toBeLessThanOrEqual(160)
+  })
+
+  test('publishes its questions as structured data', () => {
+    const head = renderMarkup(<Head />)
+    FAQ_ITEMS.forEach(({ question }) => expect(head).toContain(question))
+  })
+
+  test('the recorded answer is the answer to the request beside it', () => {
+    const { request, response } = CRAWL_EXAMPLE
+    const { crawl } = response.data
+    const prefix = request.url + request.crawl.include.replace('*', '')
+    expect(crawl.pages).toHaveLength(request.crawl.limit)
+    expect(crawl.completed + crawl.failed).toBe(crawl.total)
+    crawl.pages.forEach(({ url, data }) => {
+      expect(url.startsWith(prefix)).toBe(true)
+      expect(data).toHaveProperty('markdown')
+    })
+  })
+
+  test('the webhook request starts the same crawl', () => {
+    const { crawl, url } = CRAWL_EXAMPLE.request
+    expect(WEBHOOK_REQUEST).toContain(`url=${url}`)
+    expect(WEBHOOK_REQUEST).toContain(`crawl.include=${crawl.include}`)
+    expect(WEBHOOK_REQUEST).toContain(`crawl.limit=${crawl.limit}`)
+    expect(WEBHOOK_REQUEST).toContain('detach.webhook=https://')
+  })
+
+  test('counts the start, the pages and the checks', () => {
+    expect(EXAMPLE_REQUESTS).toBe(54)
+    expect(WEBHOOK_REQUESTS).toBe(51)
+  })
+
+  test('prices a crawl from the plans of the pricing page', () => {
+    expect(crawlCostOf(planCalled('Hobby'))).toEqual({
+      price: '0.51',
+      perMonth: 37
+    })
+    expect(crawlCostOf(planCalled('Pro'))).toEqual({
+      price: '0.21',
+      perMonth: 462
+    })
+    PLANS.forEach(plan => {
+      expect(text).toContain(`${plan.name}, $${plan.monthlyPrice.USD}`)
+      expect(text).toContain(`$${crawlCostOf(plan).price}`)
+    })
+  })
+
+  test('renders every output, limit and comparison row', () => {
+    const titles = [...OUTPUTS.items, ...LIMITS.items].map(({ title }) => title)
+    const features = COMPARISON.rows.map(({ feature }) => feature)
+    titles.concat(features).forEach(name => expect(text).toContain(name))
+  })
+
+  test('dates the comparison and says where the other side does more', () => {
+    expect(CHECKED_AT).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+    const wins = COMPARISON.rows.filter(
+      ({ microlink, firecrawl }) => firecrawl === true && microlink === false
+    )
+    expect(wins.length).toBeGreaterThan(0)
+  })
+
+  test('agrees with the Firecrawl page on who can crawl', () => {
+    const row = FIRECRAWL_COMPARISON.rows.find(({ href }) => href === '/crawl')
+    expect(row).toMatchObject({ microlink: true, firecrawl: true })
+  })
+
+  test('has no em dash', () => {
+    expect(text).not.toContain('—')
+  })
+})

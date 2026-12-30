@@ -63,7 +63,7 @@ const FREE_REQUESTS_PER_MONTH = formatNumber(
   FREE_PLAN_REQUESTS_PER_DAY * DAYS_PER_MONTH
 )
 
-export const DIRECT_ANSWER = `Microlink is a Firecrawl alternative for long PDFs and structured data: one request per URL, at one flat price, proxy included. Firecrawl adds 1 credit per PDF page and ${LLM_FORMAT_SURCHARGE} per page to extract JSON with AI, but it is the better pick for scanned PDFs, crawling whole sites, or plain pages at\u00a0volume.`
+export const DIRECT_ANSWER = `Microlink is a Firecrawl alternative for long PDFs and structured data: one request per URL, at one flat price, proxy included. Firecrawl adds 1 credit per PDF page and ${LLM_FORMAT_SURCHARGE} per page to extract JSON with AI, but it is the better pick for scanned PDFs, following links across a site, or plain pages at\u00a0volume.`
 
 const PDF_JOB_MATH = `Converting ${formatNumber(
   PDF_JOB_REPORTS
@@ -255,12 +255,10 @@ export const FAQ_ITEMS = [
     answer: (
       <>
         <div>
-          Crawling and monitoring are Firecrawl’s territory: Microlink converts
-          one URL per call and does not watch pages for changes. It does list
-          the pages in the{' '}
-          <Link href='/docs/api/parameters/sitemap'>sitemap</Link> of a site, or
-          the links of one page when there is none. You own the loop and
-          the&nbsp;diffing.
+          Both crawl a site. Microlink’s <Link href='/crawl'>crawl</Link>{' '}
+          requests the pages in its sitemap, and Firecrawl also follows links.
+          Monitoring is Firecrawl’s territory: Microlink does not watch pages
+          for&nbsp;changes.
         </div>
         <div>
           Search is covered: <Link href='/search'>Microlink&nbsp;Search</Link>{' '}
@@ -458,9 +456,10 @@ const COMPARISON_DATA = [
     firecrawl: true,
     note: (
       <>
-        Microlink runs one URL per job with{' '}
-        <Link href='/docs/api/parameters/detach'>detach</Link>, and its webhook
-        needs an API key; Firecrawl also runs batch and crawl&nbsp;jobs.
+        Microlink runs one URL with{' '}
+        <Link href='/docs/api/parameters/detach'>detach</Link> or a whole site
+        with <Link href='/crawl'>crawl</Link>, and its webhook needs an API key;
+        Firecrawl also runs batch&nbsp;jobs.
       </>
     )
   },
@@ -504,8 +503,10 @@ const COMPARISON_DATA = [
   },
   {
     feature: 'Multi\u2011page\u00a0crawling',
-    microlink: false,
-    firecrawl: true
+    href: '/crawl',
+    microlink: true,
+    firecrawl: true,
+    note: 'Microlink requests the pages in the sitemap. Firecrawl also follows links from page to\u00a0page.'
   },
   {
     feature: 'Change monitoring &\u00a0alerts',
@@ -615,7 +616,7 @@ const HONESTY_ITEMS = [
   {
     title: 'Discovery and change\u00a0monitoring',
     description:
-      'Firecrawl bundles search\u2011and\u2011scrape in one call, crawls whole sites, orders the pages of a site by a search text, and watches pages for changes with webhook, email, and Slack alerts. Microlink lists the pages in the sitemap of a site, or the links of one page when there is none, and leaves requesting each one, scheduling, and diffing to\u00a0you.'
+      'Firecrawl bundles search\u2011and\u2011scrape in one call, follows links to pages that no sitemap lists, orders the pages of a site by a search text, and watches pages for changes with webhook, email, and Slack alerts. Microlink lists the pages in the sitemap of a site, or the links of one page when there is none, and leaves scheduling and diffing to\u00a0you.'
   },
   {
     title: 'Natural\u2011language\u00a0extraction',
@@ -656,7 +657,7 @@ export const COMPARISON = {
   caption: (
     <>
       Firecrawl facts come from its public docs and pricing page, and the last
-      three rows are where it does&nbsp;more.
+      two rows are where it does&nbsp;more.
     </>
   ),
   columns: ['Microlink', 'Firecrawl'],
@@ -672,6 +673,6 @@ export const HONESTY = {
     </>
   ),
   caption:
-    'Firecrawl crawls and monitors whole sites, reads scanned PDFs, and prices plain pages low. These are the jobs where that\u00a0wins.',
+    'Firecrawl follows links across a site, monitors pages, reads scanned PDFs, and prices plain pages low. These are the jobs where that\u00a0wins.',
   items: HONESTY_ITEMS
 }

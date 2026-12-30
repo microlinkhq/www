@@ -25,6 +25,7 @@ const PAGES = [
   'src/pages/media.js',
   'src/pages/file-conversion.js',
   'src/pages/brand.js',
+  'src/pages/crawl.js',
   'src/pages/integrations/sdk.js',
   'src/pages/integrations/n8n.js'
 ]

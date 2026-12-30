@@ -114,7 +114,7 @@ export const CONTENT = {
         kicker: 'Scoped and small',
         title: 'Convert the content, not the chrome.',
         body: 'Scoping every conversion to main or article keeps documents small. Across thousands of URLs that adds up to fewer tokens to embed, less storage and chunks that are about the page instead of its menu.',
-        note: 'When not to: Microlink converts the URLs you give it and does not follow links on its own. For a recursive crawl across thousands of unknown pages, pair a crawler or a queue for discovery with the API for the conversion step. [Clean Markdown without boilerplate](/use-cases/website-to-markdown/clean-content) covers the scoping side.'
+        note: 'When not to: for the pages of one site, [crawl](/crawl) runs the list for you in the background. It reads the sitemap and does not follow links, so for pages that no sitemap lists, pair a crawler for discovery with the API for the conversion step. [Clean Markdown without boilerplate](/use-cases/website-to-markdown/clean-content) covers the scoping side.'
       }
     ]
   },
@@ -138,7 +138,7 @@ export const CONTENT = {
       question:
         'Can Microlink crawl a whole site and return Markdown for every page?',
       answer:
-        'Microlink converts the URLs you send. Use links() to discover pages from a navigation or index page, or read the sitemap yourself, then feed the list to the pool. For recursive discovery, pair a crawler with the API for the conversion step.'
+        'Yes. [Crawl](/crawl) takes the address of a site and returns the Markdown of each page in its sitemap, up to 10,000 pages. It does not follow links from page to page: for pages that no sitemap lists, use links() to discover them and feed the list to the pool.'
     },
     {
       question: 'What happens if my bulk Markdown job exceeds the plan quota?',

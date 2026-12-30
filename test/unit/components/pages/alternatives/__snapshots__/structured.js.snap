@@ -357,7 +357,7 @@ exports[`alternative page structured data > context-dev 1`] = `
         "name": "Which Context.dev features does Microlink not cover?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "The company-data layer: NAICS and SIC classification, ticker lookup, transaction and merchant-descriptor identification, email-to-company lookup, and people search and enrichment. Microlink extracts what a URL contains. It does not resolve corporate entities behind it. Multi-page crawling, page monitors, and 100,000-URL batch jobs are also Context.dev territory. If those are the core of your workload, it is a different product."
+          "text": "The company-data layer: NAICS and SIC classification, ticker lookup, transaction and merchant-descriptor identification, email-to-company lookup, and people search and enrichment. Microlink extracts what a URL contains. It does not resolve corporate entities behind it. Page monitors and 100,000-URL batch jobs are also Context.dev territory. If those are the core of your workload, it is a different product."
         }
       },
       {
@@ -741,7 +741,7 @@ exports[`alternative page structured data > firecrawl 1`] = `
         "name": "What about crawling, search, and monitoring?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Crawling and monitoring are Firecrawl’s territory: Microlink converts one URL per call and does not watch pages for changes. It does list the pages in the sitemap of a site, or the links of one page when there is none. You own the loop and the diffing. Search is covered: Microlink Search returns normalized JSON for AI agents across 10 surfaces, where every result exposes a lazy .markdown() helper to expand top matches into LLM-ready content. You can limit web, news, video, and image results by date, and all but news by site too. Many dates are estimates, above all in news and videos, so results can fall outside yours."
+          "text": "Both crawl a site. Microlink’s crawl requests the pages in its sitemap, and Firecrawl also follows links. Monitoring is Firecrawl’s territory: Microlink does not watch pages for changes. Search is covered: Microlink Search returns normalized JSON for AI agents across 10 surfaces, where every result exposes a lazy .markdown() helper to expand top matches into LLM-ready content. You can limit web, news, video, and image results by date, and all but news by site too. Many dates are estimates, above all in news and videos, so results can fall outside yours."
         }
       },
       {

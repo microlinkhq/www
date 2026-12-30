@@ -103,6 +103,7 @@ export const PATH_PRODUCTS = {
     '/use-cases/website-to-markdown',
     '/use-cases/scraping',
     '/scraping',
+    '/crawl',
     '/docs/guides/content-conversion',
     '/docs/guides/data-extraction',
     '/alternative/firecrawl',

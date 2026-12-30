@@ -207,7 +207,7 @@ describe('alternative pages say Microlink runs background jobs', () => {
   })
 
   test.each([
-    ['firecrawl', /last three rows/, 3],
+    ['firecrawl', /last two rows/, 2],
     ['scraperapi', /last two/, 2],
     ['thumio', /last three rows/, 3]
   ])('%s caption counts its closing rows', async (slug, wording, count) => {

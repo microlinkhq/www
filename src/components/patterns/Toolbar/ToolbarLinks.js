@@ -36,7 +36,8 @@ import {
   Link as LinkIcon,
   Link2,
   Download as DownloadIcon,
-  Palette
+  Palette,
+  Network as NetworkIcon
 } from 'lucide-react'
 import { Chrome as ChromeIcon } from 'components/icons/Chrome'
 import { Lighthouse as LighthouseIcon } from 'components/icons/Lighthouse'
@@ -224,6 +225,12 @@ export const NAVIGATION_SECTIONS = [
             href: '/scraping',
             description: 'Any page as structured JSON',
             icon: Braces
+          }),
+          createNavigationItem({
+            label: 'Crawl',
+            href: '/crawl',
+            description: 'Every page of a site at once',
+            icon: NetworkIcon
           }),
           createNavigationItem({
             label: 'Markdown',

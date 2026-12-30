@@ -209,15 +209,15 @@ export const getFaqQuestions = () => {
       answer: (
         <>
           <div>
-            Choose Microlink when you already have the URLs. Each request
-            converts one URL, and the same API returns screenshots, PDFs, and
-            metadata. To find pages for a query and get their Markdown, use{' '}
-            <Link href='/search'>Microlink Search</Link>.
+            Choose Microlink when you have the URLs, or the address of a site.
+            Each request converts one URL, <Link href='/crawl'>crawl</Link>{' '}
+            converts the pages of a sitemap, and the same API returns
+            screenshots, PDFs, and metadata. To find pages for a query and get
+            their Markdown, use <Link href='/search'>Microlink Search</Link>.
           </div>
           <div>
-            Choose a crawler such as Firecrawl when you need to find and convert
-            the pages on a whole site. With Microlink, your code supplies each
-            URL.
+            Choose a crawler such as Firecrawl when you need to follow links to
+            pages that the sitemap of a site does not list.
           </div>
           <div>
             Microlink charges the same price for each request, whichever output

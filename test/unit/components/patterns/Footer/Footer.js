@@ -24,6 +24,7 @@ describe('footer', () => {
     })
     expect(html.split('href="/scraping"')).toHaveLength(2)
     expect(html).toMatch(/href="\/scraping"[^>]*>Web Scraping</)
+    expect(html).toMatch(/href="\/crawl"[^>]*>Crawl</)
   })
 
   test('links Nodebox next to the other hosted tools', () => {

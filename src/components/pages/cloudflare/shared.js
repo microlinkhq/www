@@ -347,7 +347,8 @@ const COMPARISON_DATA = [
   },
   {
     feature: 'Multi\u2011page\u00a0crawling',
-    microlink: false,
+    href: '/crawl',
+    microlink: true,
     cloudflare: true
   },
   {
@@ -474,9 +475,9 @@ const HONESTY_ITEMS = [
       'Puppeteer, Playwright, and CDP sessions stay open across steps, for logins and multi\u2011step automation. Microlink runs Puppeteer per request through the function\u00a0parameter.'
   },
   {
-    title: 'Crawling and AI\u00a0extraction',
+    title: 'AI\u00a0extraction',
     description:
-      'A crawl endpoint runs multi\u2011page jobs, and a JSON endpoint extracts structured data from a natural\u2011language prompt. Microlink works one URL per request and has\u00a0neither.'
+      'A JSON endpoint extracts structured data from a natural\u2011language prompt. Microlink takes CSS selectors and has no\u00a0prompt.'
   },
   {
     title: 'Raw compute is\u00a0cheap',
@@ -521,6 +522,6 @@ export const HONESTY = {
     </>
   ),
   caption:
-    'Cloudflare sells a browser you program: Workers bindings, persistent sessions, crawling, AI extraction, and cheap raw\u00a0compute.',
+    'Cloudflare sells a browser you program: Workers bindings, persistent sessions, AI extraction, and cheap raw\u00a0compute.',
   items: HONESTY_ITEMS
 }

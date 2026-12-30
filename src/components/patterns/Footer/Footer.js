@@ -34,6 +34,7 @@ const FOOTER_COLUMNS = [
       { label: 'Link Preview', href: '/link-preview' },
       { label: 'Markdown', href: '/markdown' },
       { label: 'Web Scraping', href: '/scraping' },
+      { label: 'Crawl', href: '/crawl' },
       { label: 'Metadata', href: '/metadata' },
       { label: 'Embed', href: '/embed' },
       { label: 'Search', href: '/search' },
