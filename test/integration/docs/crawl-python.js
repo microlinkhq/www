@@ -156,4 +156,13 @@ describe('the Python loop of the crawl parameter page', () => {
   ])('gives up on a %i %s', (status, code) => {
     expect(() => run([refused(status, code)])).toThrow(`raised ${status}`)
   })
+
+  test('gives up on a used up quota that comes without a code', () => {
+    const noQuotaLeft = {
+      status: 429,
+      headers: {},
+      body: { message: 'Limit Exceeded' }
+    }
+    expect(() => run([noQuotaLeft])).toThrow('raised 429')
+  })
 })
