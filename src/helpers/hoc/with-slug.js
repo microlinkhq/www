@@ -28,8 +28,8 @@ const PermalinkIcon = props => (
 )
 
 const Permalink = styled.span`
+  display: none;
   position: absolute;
-  visibility: hidden;
   g {
     fill: ${colors.gray};
     stroke: ${colors.gray};
@@ -48,8 +48,10 @@ const AnchorLink = styled.a`
     border-bottom: 1px ${colors.gray} dotted;
   }
 
-  &:hover ~ span {
-    visibility: visible;
+  @media (hover: hover) and (pointer: fine) {
+    &:hover ~ span {
+      display: inline;
+    }
   }
 `
 
