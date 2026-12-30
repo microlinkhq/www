@@ -148,9 +148,11 @@ Two limits to know:
 - One request reads up to 500 sitemap files. On a site with more, `errors` says how many were left out.
 - The listed pages are never opened. The list is what the sitemap says, so a page in it may be gone.
 
-{/* TODO(tool): link the /tools/sitemap page here once it is live. */}
+## In your browser, with no code
 
-{/* TODO(dashboard): mention sitemap in the dashboard playground here once it is live. */}
+The [sitemap extractor](/tools/sitemap) runs the same request on a page, with no account. Paste a URL, filter the list by path, then copy it or download it as a text file.
+
+The dashboard playground has a [Sitemap entry](https://dashboard.microlink.io/playground?product=sitemap) too, once you sign in.
 
 ## Get started
 
