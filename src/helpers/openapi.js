@@ -174,6 +174,9 @@ export const buildOpenApi = ({ parameters, errorCodes }) => ({
           403: errorResponse(
             'The request is not allowed. Typical codes: EFORBIDDENURL, EPRO, EINTEGRATION.'
           ),
+          404: errorResponse(
+            'There is no crawl to read with `crawl.cursor` or `crawl.start=false`. Code: ECRAWLNOTFOUND.'
+          ),
           408: errorResponse(
             'The request reached its timeout. Typical codes: ETIMEOUT, EBRWSRTIMEOUT.'
           ),
@@ -196,7 +199,7 @@ export const buildOpenApi = ({ parameters, errorCodes }) => ({
             'An unexpected error occurred. Typical codes: EBRWSRFAILED, EFATAL, EFATALCLIENT, EGOOGLELINK, EDETACHFAILED.'
           ),
           503: errorResponse(
-            'Google is holding the Google result link given as url before it redirects (EGOOGLELINK), or a `detach` request could not be queued (EDETACHQUEUE). The `Retry-After` header says when to try again.',
+            'Google is holding the Google result link given as url before it redirects (EGOOGLELINK), a `detach` request could not be queued (EDETACHQUEUE), or a `crawl` could not be started or read (ECRAWLQUEUE). The `Retry-After` header says when to try again.',
             {
               'Retry-After': {
                 description: 'Seconds to wait before requesting the url again.',

@@ -217,7 +217,7 @@
             "name": "crawl",
             "in": "query",
             "required": false,
-            "description": "Run the same request on every page of a website with one call. The API lists the pages, requests each one in the background, and keeps the results for 24 hours.",
+            "description": "Run the same request on every page of a website with one call. The API lists the pages, requests each one in the background, and keeps the results until you read them.",
             "schema": {
               "type": "object",
               "additionalProperties": true
@@ -1362,6 +1362,16 @@
               }
             }
           },
+          "404": {
+            "description": "There is no crawl to read with `crawl.cursor` or `crawl.start=false`. Code: ECRAWLNOTFOUND.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
           "408": {
             "description": "The request reached its timeout. Typical codes: ETIMEOUT, EBRWSRTIMEOUT.",
             "content": {
@@ -1422,7 +1432,7 @@
             }
           },
           "503": {
-            "description": "Google is holding the Google result link given as url before it redirects (EGOOGLELINK), or a `detach` request could not be queued (EDETACHQUEUE). The `Retry-After` header says when to try again.",
+            "description": "Google is holding the Google result link given as url before it redirects (EGOOGLELINK), a `detach` request could not be queued (EDETACHQUEUE), or a `crawl` could not be started or read (ECRAWLQUEUE). The `Retry-After` header says when to try again.",
             "headers": {
               "Retry-After": {
                 "description": "Seconds to wait before requesting the url again.",
@@ -1660,7 +1670,9 @@
               "EBRWSRFAILED",
               "EBRWSRTIMEOUT",
               "ECONCURRENCY",
+              "ECRAWLFAILED",
               "ECRAWLNOTFOUND",
+              "ECRAWLQUEUE",
               "EDETACHFAILED",
               "EDETACHQUEUE",
               "EDOWNLOAD",
@@ -1690,6 +1702,7 @@
               "EINVALSTTL",
               "EINVALOVERLAYBG",
               "EINTEGRATION",
+              "ELOST",
               "EMAXREDIRECTS",
               "EPAGERANGE",
               "EPDFTOOLARGE",

@@ -859,8 +859,20 @@
       "destination": "/docs/api/basics/error-codes#erate"
     },
     {
+      "source": "/ecrawlfailed",
+      "destination": "/docs/api/basics/error-codes#ecrawlfailed"
+    },
+    {
       "source": "/ecrawlnotfound",
       "destination": "/docs/api/basics/error-codes#ecrawlnotfound"
+    },
+    {
+      "source": "/ecrawlqueue",
+      "destination": "/docs/api/basics/error-codes#ecrawlqueue"
+    },
+    {
+      "source": "/elost",
+      "destination": "/docs/api/basics/error-codes#elost"
     },
     {
       "source": "/edetachfailed",
