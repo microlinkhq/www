@@ -1,18 +1,23 @@
-import { execFileSync, spawnSync } from 'node:child_process'
+import { execFileSync, spawn } from 'node:child_process'
+import { once } from 'node:events'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { describe, expect, test } from 'vitest'
+import { describe, expect, onTestFinished, test, vi } from 'vitest'
+
+import setup from '../../utils/temp-root'
 
 const REPO = path.resolve(import.meta.dirname, '../../..')
 const VITEST = path.join(REPO, 'node_modules/vitest/vitest.mjs')
 const SETUP = path.join(REPO, 'test/utils/temp-root.js')
-const ROOT_NAME = `www-tests-${process.getuid?.() ?? 'user'}`
-const RUN_TIMEOUT = 120_000
+const ROOT_NAME = `www-tests-${process.getuid()}`
+const RUN_TIMEOUT = 60_000
+const TEST_TIMEOUT = RUN_TIMEOUT * 3
+const HARDCODED_TEMP = /[\s'"`=](\/private|\/var)?\/tmp\b/
 
 const runFolders = tmp => fs.readdirSync(path.join(tmp, ROOT_NAME))
 
-const runVitest = (tmp, body) => {
+const runVitest = async (tmp, body) => {
   const fixture = fs.mkdtempSync(path.join(os.tmpdir(), 'temp-root-fixture-'))
   const made = path.join(fixture, 'made')
   fs.writeFileSync(
@@ -35,12 +40,15 @@ const runVitest = (tmp, body) => {
     })
   `
   )
-  const run = spawnSync(process.execPath, [VITEST, 'run', '--root', fixture], {
+  const run = spawn(process.execPath, [VITEST, 'run', '--root', fixture], {
     env: { ...process.env, TMPDIR: tmp },
     stdio: 'ignore',
-    timeout: RUN_TIMEOUT
+    detached: true
   })
-  return { ...run, made: fs.readFileSync(made, 'utf8') }
+  const timer = setTimeout(() => process.kill(-run.pid, 'SIGKILL'), RUN_TIMEOUT)
+  const [status, signal] = await once(run, 'exit')
+  clearTimeout(timer)
+  return { status, signal, made: fs.readFileSync(made, 'utf8') }
 }
 
 const sandbox = () => fs.mkdtempSync(path.join(os.tmpdir(), 'temp-root-'))
@@ -57,33 +65,36 @@ describe('temp root', () => {
     ['fails', "throw new Error('broken')", 1]
   ])(
     'the temp folders of a run that %s are removed',
-    (_, body, status) => {
+    async (_, body, status) => {
       const tmp = sandbox()
-      const run = runVitest(tmp, body)
+      const run = await runVitest(tmp, body)
       expect(run.status).toBe(status)
       expect(run.made.startsWith(path.join(tmp, ROOT_NAME))).toBe(true)
       expect(runFolders(tmp)).toEqual([])
     },
-    RUN_TIMEOUT
+    TEST_TIMEOUT
   )
 
   test(
     'the temp folders of a killed run are removed by the next one',
-    () => {
+    async () => {
       const tmp = sandbox()
-      const killed = runVitest(tmp, "process.kill(process.ppid, 'SIGKILL')")
+      const killed = await runVitest(
+        tmp,
+        "process.kill(process.ppid, 'SIGKILL')"
+      )
       expect(killed.signal).toBe('SIGKILL')
       expect(fs.existsSync(killed.made)).toBe(true)
-      expect(runVitest(tmp, '').status).toBe(0)
+      expect((await runVitest(tmp, '')).status).toBe(0)
       expect(fs.existsSync(killed.made)).toBe(false)
       expect(runFolders(tmp)).toEqual([])
     },
-    RUN_TIMEOUT * 2
+    TEST_TIMEOUT
   )
 
   test(
     'a run keeps the folders of running processes and anything it did not make',
-    () => {
+    async () => {
       const tmp = sandbox()
       const root = path.join(tmp, ROOT_NAME)
       const outside = path.join(tmp, 'outside')
@@ -93,26 +104,87 @@ describe('temp root', () => {
       for (const dir of [...kept, outside]) {
         fs.mkdirSync(dir, { recursive: true })
       }
-      const run = runVitest(
+      const run = await runVitest(
         tmp,
         `fs.symlinkSync(${JSON.stringify(outside)}, path.join(dir, 'link'))`
       )
       expect(run.status).toBe(0)
       expect([...kept, outside].filter(dir => !fs.existsSync(dir))).toEqual([])
     },
-    RUN_TIMEOUT
+    TEST_TIMEOUT
   )
 
-  test('no test makes a temp folder at a hardcoded path', () => {
-    const calls = execFileSync(
-      'git',
-      ['grep', '--no-color', '--untracked', '-nE', 'mkdtemp', '--', 'test'],
-      { cwd: REPO, encoding: 'utf8' }
-    )
-      .split('\n')
-      .filter(line =>
-        /mkdtemp(Sync)?\(\s*(path\.)?(join\()?\s*['"`]\//.test(line)
+  test(
+    'a folder that cannot be removed does not fail the run',
+    async () => {
+      const tmp = sandbox()
+      const killed = await runVitest(
+        tmp,
+        "process.kill(process.ppid, 'SIGKILL')"
       )
-    expect(calls).toEqual([])
+      fs.chmodSync(killed.made, 0o500)
+      onTestFinished(() => fs.chmodSync(killed.made, 0o700))
+      expect((await runVitest(tmp, '')).status).toBe(0)
+      expect(fs.existsSync(killed.made)).toBe(true)
+    },
+    TEST_TIMEOUT
+  )
+
+  test('a run starts empty when it gets the process id of a killed one', () => {
+    const tmp = sandbox()
+    const own = path.join(tmp, ROOT_NAME, String(process.pid))
+    fs.mkdirSync(path.join(own, 'stale'), { recursive: true })
+    vi.stubEnv('TMPDIR', tmp)
+    onTestFinished(() => vi.unstubAllEnvs())
+    const teardown = setup()
+    expect(fs.readdirSync(own)).toEqual([])
+    teardown()
+  })
+
+  test.each([
+    ['set', tmp => ({ TMPDIR: tmp })],
+    ['unset', tmp => ({ TMPDIR: undefined, TMP: tmp })]
+  ])('a run puts back a TMPDIR that was %s', (_, envFor) => {
+    const tmp = sandbox()
+    const env = envFor(tmp)
+    for (const [name, value] of Object.entries(env)) vi.stubEnv(name, value)
+    onTestFinished(() => vi.unstubAllEnvs())
+    const teardown = setup()
+    expect(process.env.TMPDIR).toBe(
+      path.join(tmp, ROOT_NAME, String(process.pid))
+    )
+    teardown()
+    expect(process.env.TMPDIR).toBe(env.TMPDIR)
+  })
+
+  test.each([
+    ["mkdtempSync('", ''],
+    ['mkdirSync("', ''],
+    ['writeFile(`', ''],
+    ['  mktemp -d ', ''],
+    ['TMPDIR=', ''],
+    ["'", '/private'],
+    ["'", '/var']
+  ])(
+    '%s%s followed by the system temp folder is hardcoded',
+    (before, parent) => {
+      expect(`${before}${parent}/${'tmp'}/x`).toMatch(HARDCODED_TEMP)
+    }
+  )
+
+  test.each(["'/tmpl/x'", "'./tmp/x'", 'dir/tmp/x'])(
+    '%s is not the system temp folder',
+    line => {
+      expect(line).not.toMatch(HARDCODED_TEMP)
+    }
+  )
+
+  test('no test names the system temp folder', () => {
+    const lines = execFileSync(
+      'git',
+      ['grep', '--no-color', '--untracked', '-n', 'tmp', '--', 'test'],
+      { cwd: REPO, encoding: 'utf8' }
+    ).split('\n')
+    expect(lines.filter(line => HARDCODED_TEMP.test(line))).toEqual([])
   })
 })

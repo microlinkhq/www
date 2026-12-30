@@ -2,7 +2,7 @@ import { mkdirSync, readdirSync, rmSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
 
-const ROOT_NAME = `www-tests-${process.getuid?.() ?? 'user'}`
+const ROOT_NAME = `www-tests-${process.getuid()}`
 const OWNER = /^\d+$/
 
 const isRunning = pid => {
