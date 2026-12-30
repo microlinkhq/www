@@ -12,7 +12,7 @@ The site in the examples is `microlink.io`, and the result is the Markdown of it
 
 ## 1. Choose the pages
 
-Each page of a crawl [counts as a request](/docs/api/parameters/crawl#cost), so look at the list before you start. [sitemap](/docs/api/parameters/sitemap) gives it to you for a single request, however many pages there are:
+Each page of a crawl [counts as a request](/docs/api/parameters/crawl#cost), so look at the list before you start. [sitemap](/docs/api/parameters/sitemap) gives it to you:
 
 <MultiCodeEditorInteractive mqlCode={{
     url: 'https://microlink.io',
@@ -21,28 +21,36 @@ Each page of a crawl [counts as a request](/docs/api/parameters/crawl#cost), so 
     }
   }} />
 
-`total` says how many pages match, and `pages` lists them:
+It takes a single request, unless the list has more than 10,000 pages. In `data.sitemap`, `total` says how many pages match, and `pages` lists them:
 
 ```json
 {
-  "total": 6,
-  "pages": [
-    { "url": "https://microlink.io/docs/guides/pdf/caching-and-performance", "lastmod": "2026-12-03T00:00:00.000Z" },
-    { "url": "https://microlink.io/docs/guides/pdf/embedding", "lastmod": "2026-12-03T00:00:00.000Z" },
-    { "url": "https://microlink.io/docs/guides/pdf/page-preparation", "lastmod": "2026-12-03T00:00:00.000Z" },
-    { "url": "https://microlink.io/docs/guides/pdf/page-size-and-layout", "lastmod": "2026-12-07T00:00:00.000Z" },
-    { "url": "https://microlink.io/docs/guides/pdf/private-pages", "lastmod": "2026-12-27T00:00:00.000Z" },
-    { "url": "https://microlink.io/docs/guides/pdf/troubleshooting", "lastmod": "2026-04-13T00:00:00.000Z" }
-  ],
-  "cursor": null,
-  "errors": []
+  "status": "success",
+  "data": {
+    "url": "https://microlink.io",
+    "sitemap": {
+      "total": 6,
+      "pages": [
+        { "url": "https://microlink.io/docs/guides/pdf/caching-and-performance", "lastmod": "2026-12-03T00:00:00.000Z" },
+        { "url": "https://microlink.io/docs/guides/pdf/embedding", "lastmod": "2026-12-03T00:00:00.000Z" },
+        { "url": "https://microlink.io/docs/guides/pdf/page-preparation", "lastmod": "2026-12-03T00:00:00.000Z" },
+        { "url": "https://microlink.io/docs/guides/pdf/page-size-and-layout", "lastmod": "2026-12-07T00:00:00.000Z" },
+        { "url": "https://microlink.io/docs/guides/pdf/private-pages", "lastmod": "2026-12-27T00:00:00.000Z" },
+        { "url": "https://microlink.io/docs/guides/pdf/troubleshooting", "lastmod": "2026-04-13T00:00:00.000Z" }
+      ],
+      "cursor": null,
+      "errors": []
+    }
+  }
 }
 ```
 
 Change the patterns until the list has only what you need:
 
-- `include` keeps the pages whose path matches. `*` matches any text, so `/docs/*` is everything under `/docs/`.
+- `include` keeps the pages whose path matches. `*` matches any text, so `/docs/*` is everything under `/docs/`. Without a `*`, a pattern is one exact path.
 - `exclude` leaves pages out, and wins when a page matches both.
+
+Each one takes a pattern or a list of up to 20. In a raw URL, [repeat the parameter](/docs/api/parameters/crawl#include) for each pattern.
 
 A crawl takes the same two options and reads the same list, so the patterns that work here work there. It can still request fewer pages than `total`, because it leaves out the ones that `robots.txt` does not allow.
 
@@ -76,7 +84,7 @@ The first answer is a `202`, and the crawl goes on by itself:
 }
 ```
 
-There is no job id to save. The request is the id: send the same one again to know how the crawl is going, and later to get its pages. [Some changes](/docs/api/parameters/crawl#what-makes-a-crawl-the-same) make it another crawl, such as a different `limit`, and then every page is requested again.
+There is no job id to save. The request is the id: send the same one again, with the same API key, to know how the crawl is going, and later to get its pages. [Some changes](/docs/api/parameters/crawl#what-makes-a-crawl-the-same) make it another crawl, such as a different `limit`, and then every page is requested again.
 
 A crawl can't be cancelled, so check the `limit` before you send it.
 
@@ -89,8 +97,8 @@ import { setTimeout } from 'node:timers/promises'
 
 const query = {
   url: 'https://microlink.io',
-  'crawl.include': '/docs/guides/pdf/*',
-  'crawl.exclude': '/docs/guides/pdf/troubleshooting',
+  'crawl.include': ['/docs/guides/pdf/*'],
+  'crawl.exclude': ['/docs/guides/pdf/troubleshooting'],
   'crawl.limit': 5,
   'crawl.pageSize': 2,
   markdown: true
@@ -98,13 +106,20 @@ const query = {
 
 const headers = { 'x-api-key': process.env.MICROLINK_API_KEY }
 
+const toSearch = query =>
+  new URLSearchParams(
+    Object.entries(query).flatMap(([name, value]) =>
+      [value].flat().map(item => [name, item])
+    )
+  )
+
 const isBusy = (status, body) =>
   status === 503 || (status === 429 && body.code === 'ECONCURRENCY')
 
 const ask = async () => {
   while (true) {
     const response = await fetch(
-      `https://pro.microlink.io?${new URLSearchParams(query)}`,
+      `https://pro.microlink.io?${toSearch(query)}`,
       { headers }
     )
     const body = await response.json().catch(() => ({}))
@@ -157,7 +172,7 @@ https://microlink.io/docs/guides/pdf/private-pages 13027 characters
 
 While the crawl runs, each answer is a `202` with a `Retry-After` header, and the script waits those seconds. Each check counts as a request, so asking sooner costs more and gets you nothing. The wait [grows with the crawl](/docs/api/parameters/crawl#while-it-runs), so don't replace it with a fixed one.
 
-After the first answer with `started` set to `true`, the script sends `crawl.start=false`. From then on it only reads. Without it, a script that comes back after the pages expired would start a new crawl and pay for it.
+After the first answer with `started` set to `true`, the script sends `crawl.start=false`. From then on it only reads, so it can't start a second crawl by accident. That lasts while the script runs: run it again after the pages expired, and it starts a new crawl.
 
 ### Read it in parts
 
@@ -171,14 +186,16 @@ The pages are kept for {DETACHED_RESULT_HOURS} hours after you first read them, 
 
 ## 4. Get a webhook instead of asking
 
-A script that waits is fine for a job you run by hand. In a server, let the API tell you. Add [detach.webhook](/docs/api/parameters/detach/webhook) to the first request, with a public `https` address of yours:
+A script that waits is fine for a job you run by hand. In a server, let the API tell you. Add [detach.webhook](/docs/api/parameters/detach/webhook) to the request that starts the crawl, with a public `https` address of yours.
+
+It has to be there from the start. The crawl of the steps before is already running or kept, so adding a webhook to it gets you an error or the pages, and no delivery. This one has a different `limit`, so it is a new crawl:
 
 <MultiCodeEditorInteractive mqlCode={{
     url: 'https://microlink.io',
     crawl: {
       include: '/docs/guides/pdf/*',
       exclude: '/docs/guides/pdf/troubleshooting',
-      limit: 5
+      limit: 4
     },
     markdown: true,
     detach: { webhook: 'https://example.com/microlink' }
@@ -211,7 +228,10 @@ const server = createServer(async (request, response) => {
   response.writeHead(payload ? 204 : 401).end()
   if (!payload) return
 
-  const { pages, completed, failed, cursor } = payload.data.crawl
+  const crawl = payload.data?.crawl
+  if (!crawl) return
+
+  const { pages, completed, failed, cursor } = crawl
   console.log(`${completed} completed, ${failed} failed`)
   for (const { url } of pages) console.log(url)
   if (cursor) console.log('There are more pages to read')
@@ -219,6 +239,8 @@ const server = createServer(async (request, response) => {
 
 server.listen(3000)
 ```
+
+It listens on port 3000 of your computer, where the API can't reach it. Deploy it, or put a tunnel with a public `https` address in front of it.
 
 Three things make it work:
 
@@ -228,7 +250,7 @@ Three things make it work:
 
 The delivery holds up to about 8&nbsp;MB. When its `cursor` is not `null`, send the same request with it, as in step 3, to read the rest.
 
-If the first request answers `200`, you already have the pages and there is no delivery. That happens when nothing matches, or when the same crawl [ended before](/docs/api/parameters/crawl#when-you-get-an-older-crawl) and is still kept.
+When the request answers `200` instead of `202`, there is no delivery: nothing matched, or the same crawl [ended before](/docs/api/parameters/crawl#when-you-get-an-older-crawl) and its pages are in that answer.
 
 ## What stops a crawl
 
@@ -238,19 +260,19 @@ A crawl that went through every page has `stopped` set to `null`. These end it b
 |-----------|---------------|------------|
 | `quota` | Your plan ran out of requests | The finished pages are kept. Read them when your quota resets. A crawl that started with a webhook sends them to it, with no request. |
 | `time` | It ran for 24 hours | Split the site in smaller crawls with `include`. |
-| `error` | It could not go on | Start another one for the pages that failed with `ECRAWLFAILED`. |
+| `error` | It could not go on | Send a normal request for each page that failed with `ECRAWLFAILED`, or start another crawl with a different `limit` or patterns. |
 
 A stopped crawl does not go on later.
 
 Three more things leave pages out without stopping it:
 
-- **Your `limit`.** `truncated` is `true` when the site has, or may have, pages that were not listed. Pages are taken in the order of their address, so the ones at the end are missing.
+- **Your `limit`.** `truncated` is `true` when the sitemap has, or may have, pages that were not listed. Pages are taken in the order of their address, so the ones at the end are missing. On a site without a sitemap, `truncated` doesn't tell you.
 - **`robots.txt`.** `disallowed` counts the pages it does not allow.
 - **A part of the site that could not be read.** `errors` says which one, and why.
 
 ## What it costs
 
-The crawl of this guide has 5 pages. With the webhook, it takes 6 requests: the one that starts it and 5 pages. With the script, it takes one more for each check and for each part it reads.
+A crawl of 5 pages takes about 6 requests with a webhook: the one that starts it and the 5 pages. With the script, it takes one more for each check and for each part it reads. When your plan is busy, a page can count twice.
 
 Pages that are already in the [cache](/docs/api/basics/cache) are free. See [the whole count](/docs/api/parameters/crawl#cost).
 

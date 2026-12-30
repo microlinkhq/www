@@ -51,25 +51,28 @@ const listen = handler =>
     server.listen(0, () => resolve(server))
   })
 
-const crawl = async answers => {
+const crawl = async (answers, source = crawlScript) => {
   const calls = []
+  let patterns
   const api = await listen((request, response) => {
+    const { searchParams } = new URL(request.url, 'http://api')
+    patterns = searchParams.getAll('crawl.exclude')
     calls.push({
       key: request.headers['x-api-key'],
-      ...Object.fromEntries(new URL(request.url, 'http://api').searchParams)
+      ...Object.fromEntries(searchParams)
     })
     const { status, body } = answers.shift()
     response.writeHead(status, { 'retry-after': NO_WAIT })
     response.end(typeof body === 'string' ? body : JSON.stringify(body))
   })
-  const script = crawlScript.replace(
+  const script = source.replace(
     'https://pro.microlink.io',
     `http://localhost:${api.address().port}`
   )
   const { exited, read } = start(script)
   const code = await exited
   api.close()
-  return { code, calls, output: read() }
+  return { code, calls, patterns, output: read() }
 }
 
 const running = (crawl = {}) => ({
@@ -170,6 +173,16 @@ describe('the script that waits for the crawl', () => {
     expect(output).toContain(message)
   })
 
+  test('sends each pattern of a list on its own', async () => {
+    const script = crawlScript.replace(
+      "['/docs/guides/pdf/troubleshooting']",
+      "['/a/*', '/b/*']"
+    )
+    const { patterns } = await crawl([ended()], script)
+    expect(script).not.toBe(crawlScript)
+    expect(patterns).toEqual(['/a/*', '/b/*'])
+  })
+
   test('says why the crawl stopped', async () => {
     const { output } = await crawl([ended({ stopped: 'quota' })])
     expect(output).toContain('Stopped: quota')
@@ -177,7 +190,7 @@ describe('the script that waits for the crawl', () => {
 })
 
 describe('the server that receives the webhook', () => {
-  const deliver = async (body, signature) => {
+  const receive = async () => {
     const server = start(
       serverScript.replace(
         'server.listen(3000)',
@@ -186,15 +199,30 @@ describe('the server that receives the webhook', () => {
     )
     await expect.poll(server.read).toMatch(/^\d+\n/)
     const [port] = server.read().split('\n')
-    const { status } = await fetch(`http://localhost:${port}`, {
-      method: 'POST',
-      headers: { 'webhook-signature': signature },
-      body
-    })
+    return {
+      read: server.read,
+      output: () => server.read().slice(port.length + 1),
+      post: async (body, signature) => {
+        const { status } = await fetch(`http://localhost:${port}`, {
+          method: 'POST',
+          headers: { 'webhook-signature': signature },
+          body
+        })
+        return status
+      },
+      stop: () => {
+        server.child.kill()
+        return server.exited
+      }
+    }
+  }
+
+  const deliver = async (body, signature) => {
+    const server = await receive()
+    const status = await server.post(body, signature)
     if (status === 204) await expect.poll(server.read).toContain('completed')
-    server.child.kill()
-    await server.exited
-    return { status, output: server.read().slice(port.length + 1) }
+    await server.stop()
+    return { status, output: server.output() }
   }
 
   test('takes a signed delivery and says when there is more to read', async () => {
@@ -211,6 +239,14 @@ describe('the server that receives the webhook', () => {
     ])
   })
 
+  test('survives a signed delivery without a crawl', async () => {
+    const body = JSON.stringify({ status: 'fail' })
+    const server = await receive()
+    expect(await server.post(body, `key raw ${body}`)).toBe(204)
+    expect(await server.post('{}', 'other')).toBe(401)
+    await server.stop()
+  })
+
   test('refuses a delivery that somebody changed', async () => {
     const { status, output } = await deliver('{}', 'key raw {"a":1}')
     expect(status).toBe(401)
@@ -218,9 +254,12 @@ describe('the server that receives the webhook', () => {
   })
 })
 
-test('every crawl of the guide has a limit', () => {
+const limitOf = code => code.match(/\blimit: (\d+)/)[1]
+
+test('every crawl of the guide has a limit, and the webhook starts its own', () => {
   const crawls = mqlObjects(guide).filter(code => code.includes('crawl: {'))
   expect(crawls).toHaveLength(2)
+  expect(new Set(crawls.map(limitOf)).size).toBe(crawls.length)
   crawls.forEach(code => expect(code).toMatch(/\blimit: \d+/))
   expect(crawlScript).toMatch(/'crawl\.limit': \d+/)
 })
