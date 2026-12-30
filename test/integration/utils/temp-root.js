@@ -13,6 +13,7 @@ const SETUP = path.join(REPO, 'test/utils/temp-root.js')
 const ROOT_NAME = `www-tests-${process.getuid()}`
 const RUN_TIMEOUT = 60_000
 const TEST_TIMEOUT = RUN_TIMEOUT * 3
+const KILL_RUN = "process.kill(process.ppid, 'SIGKILL')"
 const HARDCODED_TEMP = /[\s'"`=](\/private|\/var)?\/tmp\b/
 
 const runFolders = tmp => fs.readdirSync(path.join(tmp, ROOT_NAME))
@@ -84,10 +85,7 @@ describe('temp root', () => {
     'the temp folders of a killed run are removed by the next one',
     async () => {
       const tmp = sandbox()
-      const killed = await runVitest(
-        tmp,
-        "process.kill(process.ppid, 'SIGKILL')"
-      )
+      const killed = await runVitest(tmp, KILL_RUN)
       expect(killed.signal).toBe('SIGKILL')
       expect(fs.existsSync(killed.made)).toBe(true)
       expect((await runVitest(tmp, '')).status).toBe(0)
@@ -123,10 +121,7 @@ describe('temp root', () => {
     'a folder that cannot be removed is reported and does not stop the run',
     async () => {
       const tmp = sandbox()
-      const killed = await runVitest(
-        tmp,
-        "process.kill(process.ppid, 'SIGKILL')"
-      )
+      const killed = await runVitest(tmp, KILL_RUN)
       fs.chmodSync(killed.made, 0o500)
       onTestFinished(() => fs.chmodSync(killed.made, 0o700))
       vi.stubEnv('TMPDIR', tmp)
@@ -166,19 +161,16 @@ describe('temp root', () => {
   })
 
   test.each([
-    ["mkdtempSync('", ''],
-    ['mkdirSync("', ''],
-    ['writeFile(`', ''],
-    ['  mktemp -d ', ''],
-    ['TMPDIR=', ''],
-    ["'", '/private'],
-    ["'", '/var']
-  ])(
-    '%s%s followed by the system temp folder is hardcoded',
-    (before, parent) => {
-      expect(`${before}${parent}/${'tmp'}/x`).toMatch(HARDCODED_TEMP)
-    }
-  )
+    "mkdtempSync('",
+    'mkdirSync("',
+    'writeFile(`',
+    'mktemp -d ',
+    'TMPDIR=',
+    "'/private",
+    "'/var"
+  ])('%s followed by the system temp folder is hardcoded', before => {
+    expect(`${before}/${'tmp'}/x`).toMatch(HARDCODED_TEMP)
+  })
 
   test.each(["'/tmpl/x'", "'./tmp/x'", 'dir/tmp/x'])(
     '%s is not the system temp folder',
