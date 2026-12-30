@@ -253,8 +253,10 @@ export const FAQ_ITEMS = [
       <>
         <div>
           Crawling and monitoring are Firecrawl’s territory: Microlink converts
-          one URL per call and does not watch pages for changes. You bring the
-          URL list and own the&nbsp;diffing.
+          one URL per call and does not watch pages for changes. It does list
+          the pages of a site, with{' '}
+          <Link href='/docs/api/parameters/sitemap'>sitemap</Link>, and you own
+          the loop and the&nbsp;diffing.
         </div>
         <div>
           Search is covered: <Link href='/search'>Microlink&nbsp;Search</Link>{' '}
@@ -445,11 +447,23 @@ const COMPARISON_DATA = [
     firecrawl: false
   },
   {
+    feature: 'Site\u00a0mapping',
+    note: (
+      <>
+        Microlink’s <Link href='/docs/api/parameters/sitemap'>sitemap</Link>{' '}
+        lists up to 50,000 pages per request, and a cursor gets the rest.
+        Firecrawl lists up to 100,000 for 1&nbsp;credit, and adds pages from
+        search results and earlier&nbsp;crawls.
+      </>
+    ),
+    microlink: true,
+    firecrawl: true
+  },
+  {
     feature: 'Multi\u2011page\u00a0crawling',
     microlink: false,
     firecrawl: true
   },
-  { feature: 'Site\u00a0mapping', microlink: false, firecrawl: true },
   {
     feature: 'Change monitoring &\u00a0alerts',
     microlink: false,
@@ -558,7 +572,7 @@ const HONESTY_ITEMS = [
   {
     title: 'Discovery and change\u00a0monitoring',
     description:
-      'Firecrawl bundles search\u2011and\u2011scrape in one call, crawls whole sites, maps URL structures, and watches pages for changes with webhook, email, and Slack alerts. Microlink assumes you already know which URLs you need, and leaves scheduling and diffing to\u00a0you.'
+      'Firecrawl bundles search\u2011and\u2011scrape in one call, crawls whole sites, and watches pages for changes with webhook, email, and Slack alerts. Microlink lists the pages of a site from its sitemap, and leaves requesting each one, scheduling, and diffing to\u00a0you.'
   },
   {
     title: 'Natural\u2011language\u00a0extraction',
@@ -599,7 +613,7 @@ export const COMPARISON = {
   caption: (
     <>
       Firecrawl facts come from its public docs and pricing page, and the last
-      four rows are where it does&nbsp;more.
+      three rows are where it does&nbsp;more.
     </>
   ),
   columns: ['Microlink', 'Firecrawl'],
@@ -615,6 +629,6 @@ export const HONESTY = {
     </>
   ),
   caption:
-    'Firecrawl crawls, maps, and monitors whole sites, reads scanned PDFs, and prices plain pages low. These are the jobs where that\u00a0wins.',
+    'Firecrawl crawls and monitors whole sites, reads scanned PDFs, and prices plain pages low. These are the jobs where that\u00a0wins.',
   items: HONESTY_ITEMS
 }

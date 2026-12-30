@@ -127,8 +127,8 @@ describe('Firecrawl comparison rows', () => {
   test('the caption counts the closing rows only Firecrawl has', () => {
     const firecrawlOnly = row => row.firecrawl === true && !row.microlink
     const lastShared = COMPARISON.rows.findLastIndex(row => !firecrawlOnly(row))
-    expect(COMPARISON.rows.slice(lastShared + 1)).toHaveLength(4)
-    expect(plainText(COMPARISON.caption)).toContain('last four rows')
+    expect(COMPARISON.rows.slice(lastShared + 1)).toHaveLength(3)
+    expect(plainText(COMPARISON.caption)).toContain('last three rows')
   })
 })
 
@@ -136,6 +136,22 @@ describe('Firecrawl features that shipped on both sides', () => {
   const rowOf = feature =>
     COMPARISON.rows.find(row => normalize(row.feature) === feature)
   const noteOf = feature => plainText(rowOf(feature).note)
+
+  test('says both list the pages of a site', () => {
+    expect(rowOf('Site mapping')).toMatchObject({
+      microlink: true,
+      firecrawl: true
+    })
+    expect(noteOf('Site mapping')).toContain('50,000 pages per request')
+  })
+
+  test('never says Microlink needs the URL list from you', () => {
+    const answers = FAQ_ITEMS.map(faqText)
+    const limits = HONESTY.items.map(({ description }) => description)
+    expect([...answers, ...limits].join(' ')).not.toMatch(
+      /bring the URL list|already know which URLs/
+    )
+  })
 
   test('says Firecrawl also has CSS rules at the base price', () => {
     expect(noteOf('Structured data extraction')).toContain(
