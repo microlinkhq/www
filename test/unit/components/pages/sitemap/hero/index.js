@@ -859,6 +859,21 @@ describe('sitemap hero', () => {
     expect(page.text()).not.toContain('No pages found')
   })
 
+  test('a filter over sitemaps not all read says where it looked', async () => {
+    const error = {
+      url: 'https://example.com/old.xml',
+      code: 'ESTATUS',
+      message: 'The sitemap answered 404'
+    }
+    await mount()
+    await page.type(pathField(), '/nope')
+    await submit('example.com')
+    await settle(0, 'resolve', answerOf([], { errors: [error] }))
+    expect(page.text()).toContain(
+      'No page matches /nope in what could be read.'
+    )
+  })
+
   test('a site with nothing to list says so', async () => {
     await mount()
     await submit('example.com')

@@ -35,12 +35,15 @@ const countOf = sitemap => {
 
 const emptyMessageFor = (sitemap, { include }) => {
   if (isPartial(sitemap)) return 'The site was too slow to list its pages.'
+  const isAllRead = sitemap.errors.length === 0
   if (include) {
-    return `No page matches ${include}. Use * for any text, such as /blog/*.`
+    return isAllRead
+      ? `No page matches ${include}. Use * for any text, such as /blog/*.`
+      : `No page matches ${include} in what could be read.`
   }
-  return sitemap.errors.length > 0
-    ? 'No page of this site could be listed.'
-    : 'No pages found on this site.'
+  return isAllRead
+    ? 'No pages found on this site.'
+    : 'No page of this site could be listed.'
 }
 
 export const announcementOf = (sitemap, filters) =>
