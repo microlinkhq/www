@@ -554,11 +554,22 @@ describe('sitemap hero', () => {
 
     test('moves focus to the count when the button goes away', async () => {
       await listFirst()
+      await page.focus(buttonNamed('Load more'))
       await loadMore()
       await settle(1, 'resolve', LAST)
       const [count] = page.all(node => node.attributes.tabindex === '-1')
       expect(count.textContent).toBe('2 pages')
       expect(count.focusRuns).toBe(1)
+    })
+
+    test('leaves the focus in the path field when the visitor moved there', async () => {
+      await listFirst()
+      await loadMore()
+      await page.focus(pathField())
+      await settle(1, 'resolve', LAST)
+      const [count] = page.all(node => node.attributes.tabindex === '-1')
+      expect(count.focusRuns).toBeFalsy()
+      expect(pathField().focusRuns).toBe(1)
     })
 
     test('downloads every page loaded so far', async () => {
@@ -720,6 +731,7 @@ describe('sitemap hero', () => {
       await list(partial([]))
       expect(page.text()).toContain('The site was too slow to list its pages.')
       expect(page.text()).not.toContain('No pages found')
+      await page.focus(buttonNamed('Read again'))
       await press('Read again')
       await settle(1, 'resolve', answerOf([A]))
       const [count] = page.all(node => node.attributes.tabindex === '-1')

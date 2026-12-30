@@ -218,7 +218,7 @@ export const TOOLS = [
       {
         title: 'Sitemap Extractor',
         description:
-          'Find and list all the pages of a website, even without a sitemap file. Filter by path, then copy the list or download it as a text file.',
+          "Find and list all the pages in a website's sitemap, or the links of its home page when there is none. Filter by path, then copy or download the list.",
         href: '/tools/sitemap',
         icon: MapIcon,
         preview: SitemapPreview

@@ -116,12 +116,17 @@ const LoadMore = ({
   </>
 )
 
+const focusIfFree = node => {
+  const { activeElement, body } = node.ownerDocument
+  if (activeElement === body) node.focus()
+}
+
 const useFocusAfterLastPage = canLoadMore => {
   const ref = useRef(null)
   const couldLoadMoreRef = useRef(false)
 
   useEffect(() => {
-    if (couldLoadMoreRef.current && !canLoadMore) ref.current.focus()
+    if (couldLoadMoreRef.current && !canLoadMore) focusIfFree(ref.current)
     couldLoadMoreRef.current = canLoadMore
   }, [canLoadMore])
 

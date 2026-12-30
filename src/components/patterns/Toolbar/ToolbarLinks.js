@@ -445,7 +445,7 @@ export const NAVIGATION_SECTIONS = [
             label: 'Sitemap Extractor',
             href: '/tools/sitemap',
             actively: 'exact',
-            description: 'List all pages of a website',
+            description: 'List the pages of a website',
             icon: Map
           }),
           createNavigationItem({
