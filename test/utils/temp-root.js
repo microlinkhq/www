@@ -23,7 +23,7 @@ const remove = dir => {
   }
 }
 
-const makePrivate = dir => {
+const ensurePrivate = dir => {
   mkdirSync(dir, { recursive: true, mode: PRIVATE })
   const stats = lstatSync(dir)
   if (
@@ -42,9 +42,9 @@ export default function setup () {
   const root = path.join(tmpdir(), ROOT_NAME)
   const own = path.join(root, String(process.pid))
 
-  makePrivate(root)
+  ensurePrivate(root)
   remove(own)
-  mkdirSync(own)
+  mkdirSync(own, { recursive: true })
   for (const owner of readdirSync(root)) {
     if (OWNER.test(owner) && !isRunning(Number(owner))) {
       remove(path.join(root, owner))

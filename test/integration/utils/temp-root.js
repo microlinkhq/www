@@ -146,6 +146,20 @@ describe('temp root', () => {
     teardown()
   })
 
+  test('a run starts in a folder of its process id that cannot be removed', () => {
+    const tmp = sandbox()
+    const own = path.join(tmp, ROOT_NAME, String(process.pid))
+    const stale = path.join(own, 'stale')
+    fs.mkdirSync(path.join(stale, 'file'), { recursive: true, mode: 0o700 })
+    fs.chmodSync(stale, 0o500)
+    onTestFinished(() => fs.chmodSync(stale, 0o700))
+    vi.stubEnv('TMPDIR', tmp)
+    vi.spyOn(process.stderr, 'write').mockReturnValue(true)
+    const teardown = setup()
+    expect(process.env.TMPDIR).toBe(own)
+    teardown()
+  })
+
   test('only the user can enter the folder of all runs', () => {
     const tmp = sandbox()
     vi.stubEnv('TMPDIR', tmp)
