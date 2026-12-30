@@ -733,7 +733,7 @@ exports[`alternative page structured data > firecrawl 1`] = `
         "name": "Which Firecrawl scrape formats can I move to Microlink?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Emails, phone numbers, links, images, HTML, and Markdown each become one data rule, and all of them fit in one request. CSS rules from the parse format become data rules too, and those can also return a price with its currency, check a value against a list, a range, or a pattern, or convert it with a function you write. The dedupe option of images becomes an image rule with dedupe, which needs an API key. The network format becomes the network parameter, which returns every response header and needs an API key. The json format with a prompt has no equivalent: you write the selectors yourself."
+          "text": "Emails, phone numbers, links, images, HTML, and Markdown each become one data rule, and all of them fit in one request. CSS rules from the parse format become data rules too, and those can also return a price with its currency, check a value against a list, a range, or a pattern, or convert it with a function you write. The dedupe option of images becomes an image rule with dedupe. The function and dedupe need an API key, and the free one works. The network format becomes the network parameter, which returns every response header and needs an API key. The json format with a prompt has no equivalent: you write the selectors yourself."
         }
       },
       {

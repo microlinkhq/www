@@ -237,8 +237,8 @@ export const FAQ_ITEMS = [
           become data rules too, and those can also return a price with its
           currency, check a value against a list, a range, or a pattern, or
           convert it with a function you write. The <b>dedupe</b> option of
-          images becomes an image rule with <b>dedupe</b>, which needs an
-          API&nbsp;key.
+          images becomes an image rule with <b>dedupe</b>. The function and{' '}
+          <b>dedupe</b> need an API key, and the free one&nbsp;works.
         </div>
         <div>
           The <b>network</b> format becomes the{' '}
@@ -361,7 +361,7 @@ const COMPARISON_DATA = [
     feature: 'Prices with currency and checked\u00a0values',
     microlink: true,
     firecrawl: 'Partial',
-    note: `A Microlink rule returns a price with its currency, a value only when it fits a list, a range, or a pattern, or what your own function makes of\u00a0it. Firecrawl’s CSS rules return text, HTML, or an attribute. Its product format reads prices on product pages, and its JSON format takes a schema for +${LLM_FORMAT_SURCHARGE}\u00a0credits.`
+    note: `A Microlink rule returns a price with its currency, a value only when it fits a list, a range, or a pattern, or what your own function makes of it, with an API\u00a0key. Firecrawl’s CSS rules return text, HTML, or an attribute. Its product format reads prices on product pages, and its JSON format takes a schema for +${LLM_FORMAT_SURCHARGE}\u00a0credits.`
   },
   {
     feature: 'Phone\u00a0numbers',
