@@ -254,9 +254,10 @@ export const FAQ_ITEMS = [
         <div>
           Crawling and monitoring are Firecrawl’s territory: Microlink converts
           one URL per call and does not watch pages for changes. It does list
-          the pages of a site, with{' '}
-          <Link href='/docs/api/parameters/sitemap'>sitemap</Link>, and you own
-          the loop and the&nbsp;diffing.
+          the pages in the{' '}
+          <Link href='/docs/api/parameters/sitemap'>sitemap</Link> of a site, or
+          the links of one page when there is none. You own the loop and
+          the&nbsp;diffing.
         </div>
         <div>
           Search is covered: <Link href='/search'>Microlink&nbsp;Search</Link>{' '}
@@ -451,9 +452,10 @@ const COMPARISON_DATA = [
     note: (
       <>
         Microlink’s <Link href='/docs/api/parameters/sitemap'>sitemap</Link>{' '}
-        lists up to 50,000 pages per request, and a cursor gets the rest.
-        Firecrawl lists up to 100,000 for 1&nbsp;credit, and adds pages from
-        search results and earlier&nbsp;crawls.
+        lists up to 50,000 pages per request, with a cursor for more. It reads
+        up to 500 sitemap files, or the links of one page when the site has
+        none. Firecrawl lists up to 100,000 for 1&nbsp;credit, and adds pages
+        from search results and earlier&nbsp;crawls.
       </>
     ),
     microlink: true,
@@ -572,7 +574,7 @@ const HONESTY_ITEMS = [
   {
     title: 'Discovery and change\u00a0monitoring',
     description:
-      'Firecrawl bundles search\u2011and\u2011scrape in one call, crawls whole sites, and watches pages for changes with webhook, email, and Slack alerts. Microlink lists the pages of a site from its sitemap, and leaves requesting each one, scheduling, and diffing to\u00a0you.'
+      'Firecrawl bundles search\u2011and\u2011scrape in one call, crawls whole sites, and watches pages for changes with webhook, email, and Slack alerts. Microlink lists the pages in the sitemap of a site, or the links of one page when there is none, and leaves requesting each one, scheduling, and diffing to\u00a0you.'
   },
   {
     title: 'Natural\u2011language\u00a0extraction',
