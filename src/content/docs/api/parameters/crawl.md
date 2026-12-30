@@ -117,7 +117,7 @@ The answer is a `200`. This one shows 2 of its 50 pages:
   - `error`: why the page failed, as a `code` and a `message`, or `null`.
 - `cursor`: the value to send to [get the next pages](#get-every-page), or `null` when there are no more.
 - `errors`: what could not be read while it [listed the pages](#when-pages-are-missing). It is empty when everything was read.
-- `truncated`: `true` when the site has, or may have, pages that the crawl did not list, because of your `limit`, because the listing stopped early, or because `errors` has an entry.
+- `truncated`: `true` when the sitemap has, or may have, pages that the crawl did not list, because of your `limit`, because the listing stopped early, or because `errors` has an entry.
 - `disallowed`: how many of the pages it found `robots.txt` does not allow. They are not in `total`.
 - `endedAt`: when the crawl ended.
 - `expiresAt`: when the pages are deleted.
@@ -173,6 +173,8 @@ The codes are the [ones of sitemap](/docs/api/parameters/sitemap#error-codes). T
 - `ECRAWLPAGES`: the crawl stopped listing before the end of the site.
 
 The crawl follows the rules of `robots.txt` for `Microlink`, or the ones for `*` when there are none. A `robots.txt` that answers a 4xx, such as 403, 404 or 429, allows every page.
+
+When a site has no sitemap, the crawl requests only the pages linked from the `url` you send. There can be more, and `truncated` doesn't say so: it speaks only of the pages in a sitemap.
 
 To know how many pages a site has, use [sitemap](/docs/api/parameters/sitemap).
 
