@@ -61,6 +61,14 @@ If the page still needs cleanup:
 - Use `styles` to hide sticky headers, banners, or controls.
 - Use `mediaType: 'screen'` if the print stylesheet removes important content.
 
+## The site shows a bot wall
+
+With an [API key](/docs/api/basics/authentication), the free one included, Microlink reads a page behind a bot wall through its proxies and prints that page. There is nothing to set. The images, styles and scripts of the page still load directly, and content that loads late can be missing.
+
+Without an API key, or when the proxies cannot read the page either, the request returns [EPROXYNEEDED](/docs/api/basics/error-codes#eproxyneeded).
+
+To route the whole capture through a proxy, set [proxy.location](/docs/api/parameters/proxy/location) or [proxy.url](/docs/api/parameters/proxy/url).
+
 ## Still stuck
 
 Check the full <Link href='/docs/api/basics/error-codes' children='error codes reference' /> or see <Link href='/docs/guides/common/troubleshooting' children='common troubleshooting' /> for timeout, auth, and plan errors. If the issue is specific to authenticated targets, return to [private pages](/docs/guides/pdf/private-pages).

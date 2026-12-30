@@ -23,14 +23,31 @@ const SCREENSHOT_PAGE_PATHS = [
   'src/pages/screenshot/',
   'src/pages/use-cases/website-screenshot/',
   'src/pages/tools/website-screenshot/',
-  'src/pages/benchmarks/screenshot-api.js'
+  'src/pages/benchmarks/screenshot-api.js',
+  'src/content/docs/api/parameters/screenshot/',
+  'src/content/docs/api/parameters/pdf/',
+  'src/content/docs/guides/screenshot/',
+  'src/content/docs/guides/pdf/'
 ]
+
+const BOT_WALL_DOCS = ['screenshot', 'pdf'].flatMap(name => [
+  `src/content/docs/api/parameters/${name}/index.md`,
+  `src/content/docs/guides/${name}/troubleshooting.md`
+])
+
+const FORWARDED_SESSION_CLAIM =
+  'only proxy that receives the cookies and tokens you forward'
+
+const OWN_PROXY_URL =
+  /\byour own <Link href='\/docs\/api\/parameters\/proxy\/url' children='proxy\.url' \/>/i
 
 const AUTOMATIC_PROXY_CLAIMS = [
   /\bbuilt[\s-]?in (?:rotating )?prox(?:y|ies|ying)\b/i,
   /\brotating prox(?:y|ies)\b/i,
   /\brotates prox(?:y|ies) automatically\b/i,
-  /\bprox(?:y|ies)\b[^.]{0,60}\bon by default\b/i
+  /\bprox(?:y|ies)\b[^.]{0,60}\bon by default\b/i,
+  /\b(?:screenshots?|captures?|pdfs?)\b[^.]{0,60}\bprox(?:y|ies|ied)\b[^.]{0,30}\bautomatically\b/i,
+  /\b(?:screenshots?|captures?|pdfs?)\b[^.]{0,40}\bautomatically\b[^.]{0,40}\bprox(?:y|ies|ied)\b/i
 ]
 
 const NO_HELP_WITH_BOT_WALLS = [
@@ -75,6 +92,10 @@ const SCREENSHOT_SOURCES = readSources(SCREENSHOT_PAGE_PATHS)
 
 const COPY_SOURCES = readSources(['src/', '.cursor/skills/'])
 
+const PRIVATE_PAGE_DOCS = readSources([
+  'src/content/docs/guides/*/private-pages*.md'
+])
+
 const filesClaiming = (sources, claimOf) =>
   sources.flatMap(({ file, source }) => {
     const claim = claimOf(source)
@@ -108,6 +129,74 @@ test('no page says a screenshot or PDF gets no help with a bot wall', () => {
   expect(filesClaiming(COPY_SOURCES, deniesBotWallHelp)).toEqual([])
 })
 
+test.each(BOT_WALL_DOCS)('%s says what an API key does on a bot wall', path => {
+  const prose = toProse(fs.readFileSync(path, 'utf8'))
+  expect(prose).toMatch(
+    /API key\]\([^)]+\), the free one included, Microlink reads a page behind a bot wall through its proxies/
+  )
+  expect(prose).toContain(
+    'The images, styles and scripts of the page still load directly, and content that loads late can be missing.'
+  )
+  expect(prose).toContain(
+    'Without an API key, or when the proxies cannot read the page either, the request returns [EPROXYNEEDED]'
+  )
+  expect(prose).toMatch(
+    /To route the whole capture through a proxy, set \[proxy\.location\]\([^)]+\) or \[proxy\.url\]/
+  )
+})
+
+test.each(BOT_WALL_DOCS)('the automatic proxy scan reaches %s', path => {
+  expect(SCREENSHOT_SOURCES.map(({ file }) => file)).toContain(path)
+})
+
+test('the private page scan reaches the shared guide', () => {
+  expect(PRIVATE_PAGE_DOCS.map(({ file }) => file)).toContain(
+    'src/content/docs/guides/common/private-pages.md'
+  )
+})
+
+test.each(PRIVATE_PAGE_DOCS)(
+  '$file says which proxy keeps the forwarded session',
+  ({ source }) => {
+    const guidance = source
+      .split('\n')
+      .find(line => line.includes(FORWARDED_SESSION_CLAIM))
+    expect(guidance).toMatch(OWN_PROXY_URL)
+    expect(guidance).toContain(
+      "Microlink's proxies, `proxy.location` included, read the page without them"
+    )
+  }
+)
+
+test.each([
+  'src/components/pages/headers/shared.js',
+  'src/components/pages/proxy/shared.js'
+])('%s sends a forwarded session to your own proxy', path => {
+  expect(toProse(fs.readFileSync(path, 'utf8'))).toContain(
+    'To forward a session cookie, use your own proxy.url: Microlink proxies read the page without your cookies and tokens.'
+  )
+})
+
+test.each([
+  'src/content/docs/guides/common/private-pages.md',
+  'src/content/docs/guides/common/troubleshooting.md',
+  'src/content/docs/guides/insights/troubleshooting.md'
+])('%s says what EPROXYNEEDED means with and without an API key', path => {
+  expect(toProse(fs.readFileSync(path, 'utf8'))).toContain(
+    'If the API returns `EPROXYNEEDED` without an API key, send one, the free one included: Microlink can then read the page through its proxies. With a key, it means that they could not get past the wall either.'
+  )
+})
+
+test('the proxy guide lists EPROXYNEEDED with an API key too', () => {
+  const source = fs.readFileSync(
+    'src/content/docs/guides/common/proxy.md',
+    'utf8'
+  )
+  expect(source).toContain(
+    "With one: Microlink's proxies could not get past the block either"
+  )
+})
+
 test.each(SCREENSHOT_ALTERNATIVES)(
   '%s compares the opt-in proxy, not a built-in one',
   slug => {
@@ -139,13 +228,20 @@ describe('the automatic proxy check', () => {
     'Microlink <b>rotates proxies automatically</b> and detects',
     'CDN\\u2011hosted, banners removed, proxy on by\\u00a0default.',
     'With an API key the [proxy](/docs/api/parameters/proxy) is on by default, the free key included.',
-    'Screenshot blocked websites with a built-in proxy'
+    'Screenshot blocked websites with a built-in proxy',
+    'With an API key a blocked screenshot goes through a proxy automatically.',
+    'Blocked captures are proxied automatically.',
+    'PDFs go through our proxies automatically.',
+    'A PDF is automatically routed through our proxies.',
+    'A blocked screenshot automatically goes through a proxy.',
+    'Captures are automatically proxied.'
   ])('catches: %s', copy => {
     expect(automaticProxyClaim(copy)).toBeTruthy()
   })
 
   test.each([
     'With any API key, free included, a capture blocked by a bot wall is retried from the page HTML Microlink fetches through its proxy tiers. Set proxy.location (181 countries) or proxy.url to route the whole capture through a proxy.',
+    'Microlink reads a page behind a bot wall through its proxies and takes the screenshot from that page.',
     'Set proxy.location and the capture goes through a proxy in one of 181 countries.',
     'Cookie banners are blocked by default, and proxy.location is opt-in.',
     'ScreenshotOne routes IP location through datacenter proxies on Growth and Scale.'

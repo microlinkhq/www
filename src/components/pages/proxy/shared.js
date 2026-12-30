@@ -192,6 +192,6 @@ export const FAQ_ITEMS = faqFromItems([
   },
   {
     question: 'Does proxy compose with other options?',
-    text: 'Yes. proxy stacks with headers, ttl and automation options on the same request, so one call can use a chosen proxy, forward a session cookie, and cache the result.'
+    text: 'Yes. proxy stacks with headers, ttl and automation options on the same request, so one call can use a chosen proxy, set a language, and cache the result. To forward a session cookie, use your own proxy.url: Microlink proxies read the page without your cookies and tokens.'
   }
 ])

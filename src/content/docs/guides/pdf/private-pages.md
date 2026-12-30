@@ -46,7 +46,7 @@ The file is stored at a public URL, so share the link only with the user it belo
 
 ## When private PDFs still fail
 
-If the page is authenticated **and** protected by antibot systems, CAPTCHAs, or geofencing, you may also need <Link href='/docs/api/parameters/proxy' children='proxy' /> <ProBadge />. If you see `EPROXYNEEDED`, that confirms it.
+If the page needs a login **and** is geofenced or behind a bot wall, set your own <Link href='/docs/api/parameters/proxy/url' children='proxy.url' /> <ProBadge />. It is the only proxy that receives the cookies and tokens you forward. Microlink's proxies, `proxy.location` included, read the page without them, so the PDF can show the signed-out page.
 
 For other errors, continue with [troubleshooting](/docs/guides/pdf/troubleshooting).
 

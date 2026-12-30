@@ -126,6 +126,7 @@ Render the resulting URL into your `<meta property="og:image">` for that locale.
 
 If `x-api-header-*` and `proxy` are both set and the embed still returns wrong content:
 
+- Use your own <Link href='/docs/api/parameters/proxy/url' children='proxy.url' />. It is the only proxy that receives the cookies and tokens you forward. Microlink's proxies, `proxy.location` included, read the page without them, so the embed can show the signed-out page.
 - Confirm the cookie / token has not expired. Authenticated previews are only as fresh as the credential.
 - Check `x-fetch-mode`. A value ending in `-proxy` means the HTML fetch used a proxy. The header doesn't show how a screenshot was routed, and it is `skipped` when no HTML is fetched.
 - Look for `EPROXYNEEDED` or `EAUTH` in the response body. See <Link href='/docs/api/basics/error-codes' children='error codes' />.
