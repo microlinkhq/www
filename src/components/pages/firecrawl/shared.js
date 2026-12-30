@@ -266,9 +266,10 @@ export const FAQ_ITEMS = [
           Search is covered: <Link href='/search'>Microlink&nbsp;Search</Link>{' '}
           returns normalized JSON for AI agents across 10 surfaces, where every
           result exposes a lazy <b>.markdown()</b> helper to expand top matches
-          into LLM&#8209;ready content. It can keep only the{' '}
-          <Link href='/docs/guides/search/filters'>dates and sites</Link>{' '}
-          you&nbsp;choose.
+          into LLM&#8209;ready content. You can limit it{' '}
+          <Link href='/docs/guides/search/filters'>by date</Link>, and web,
+          video, and image results by site too. Some dates are estimates, so a
+          few results can fall outside&nbsp;yours.
         </div>
       </>
     )
