@@ -196,7 +196,7 @@ Leaves out the pages whose path matches, with the same patterns as [include](#in
 
 Type: <Type children='<number>'/>
 
-The most pages in one answer, from 1 to 10,000. Without it, an answer has as many pages as fit in about 8 MB. It changes how you read the crawl, not which pages it requests.
+The most pages in one answer, from 1 to 10,000. Without it, an answer has as many pages as fit in about 8 MB. It changes how you read the crawl, not which pages it requests, so it can be different in each call.
 
 ### cursor
 
@@ -209,7 +209,7 @@ The `cursor` of the previous answer, exactly as you got it. The answer has the p
 Type: <Type children='<boolean>'/><br/>
 Default: <Type children='true'/>
 
-Set it to <Type children='false'/> to read a crawl without ever starting one. When there is none to read, the call answers [ECRAWLNOTFOUND](/docs/api/basics/error-codes#ecrawlnotfound).
+Set it to <Type children='false'/> to read a crawl without ever starting one. Send it with the same `limit`, `include` and `exclude` that started the crawl, because they say which one to read. When there is none to read, the call answers [ECRAWLNOTFOUND](/docs/api/basics/error-codes#ecrawlnotfound).
 
 Without it, a call that arrives after the pages expire starts a new crawl, and pays for every page again.
 
