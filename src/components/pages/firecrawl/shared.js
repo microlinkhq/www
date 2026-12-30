@@ -266,10 +266,10 @@ export const FAQ_ITEMS = [
           Search is covered: <Link href='/search'>Microlink&nbsp;Search</Link>{' '}
           returns normalized JSON for AI agents across 10 surfaces, where every
           result exposes a lazy <b>.markdown()</b> helper to expand top matches
-          into LLM&#8209;ready content. You can limit it{' '}
-          <Link href='/docs/guides/search/filters'>by date</Link>, and web,
-          video, and image results by site too. Many dates are estimates, above
-          all in news and videos, so results can fall outside&nbsp;yours.
+          into LLM&#8209;ready content. You can limit web, news, video, and
+          image results <Link href='/docs/guides/search/filters'>by date</Link>,
+          and all but news by site too. Many dates are estimates, above all in
+          news and videos, so results can fall outside&nbsp;yours.
         </div>
       </>
     )
@@ -393,8 +393,8 @@ const COMPARISON_DATA = [
         <Link href='/docs/api/parameters/data#images-without-duplicates'>
           elements you select
         </Link>
-        , and needs an API key. Firecrawl can also label each image as a photo,
-        a logo, or an&nbsp;icon.
+        , and needs an API key. Firecrawl can also label the kind of each image,
+        such as a photo, a logo, or an&nbsp;icon.
       </>
     ),
     microlink: true,
@@ -408,8 +408,8 @@ const COMPARISON_DATA = [
         <Link href='/docs/guides/search/filters'>
           first day, a last day, and up to 10 domains
         </Link>
-        , with no domains in news. Firecrawl also sorts by date, searches
-        research papers, and returns the content of each result in the
+        , with no domains in news. Firecrawl also sorts by date, filters
+        research papers by date, and returns the content of each result in the
         same&nbsp;call.
       </>
     ),

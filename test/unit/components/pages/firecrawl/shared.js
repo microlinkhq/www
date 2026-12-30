@@ -161,7 +161,13 @@ describe('Firecrawl features that shipped on both sides', () => {
       firecrawl: true
     })
     expect(noteOf('Web search by date and site')).toContain(
-      'Firecrawl also sorts by date'
+      'Firecrawl also sorts by date, filters research papers by date'
+    )
+  })
+
+  test('names the searches that take a date, and not every surface', () => {
+    expect(plainText(faqAbout('crawling, search').answer)).toContain(
+      'You can limit web, news, video, and image results by date, and all but news by site too.'
     )
   })
 
@@ -171,6 +177,9 @@ describe('Firecrawl features that shipped on both sides', () => {
       firecrawl: true
     })
     expect(noteOf('Images without duplicates')).toContain('needs an API key')
+    expect(noteOf('Images without duplicates')).toContain(
+      'label the kind of each image, such as a photo'
+    )
   })
 
   test('says both convert office files', () => {
