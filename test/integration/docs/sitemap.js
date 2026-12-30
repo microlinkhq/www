@@ -16,9 +16,12 @@ const firstSentence = parameterPage
   .split('\n')
   .find(line => line.startsWith('It lists'))
 
-const answer = JSON.parse(
-  codeFences(parameterPage).find(code => code.includes('"status": "success"'))
-).data.sitemap
+const answerOf = page =>
+  JSON.parse(
+    codeFences(page).find(code => code.includes('"status": "success"'))
+  ).data.sitemap
+
+const answer = answerOf(parameterPage)
 
 const afterOf = cursor => JSON.parse(Buffer.from(cursor, 'base64url')).after
 
@@ -84,6 +87,22 @@ describe('the sitemap parameter page', () => {
     expect(urls).toEqual(urls.toSorted())
     expect(answer.total).toBeGreaterThan(urls.length)
     expect(afterOf(answer.cursor)).toBe(urls.at(-1))
+  })
+
+  test('explains every field of the answer it shows', () => {
+    const fields = Array.from(
+      parameterPage
+        .split('\n## The response\n')[1]
+        .split('\n### ')[0]
+        .matchAll(/^- `(\w+)`: /gm),
+      ([, name]) => name
+    )
+    expect(fields).toEqual(Object.keys(answer))
+  })
+
+  test('the blog answer has the same fields', () => {
+    const blogAnswer = answerOf(read('src/content/blog/introducing-sitemap.md'))
+    expect(Object.keys(blogAnswer)).toEqual(Object.keys(answer))
   })
 
   test('asks for the next pages with the cursor and filters of that answer', () => {

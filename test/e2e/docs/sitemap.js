@@ -23,9 +23,10 @@ describe.skipIf(!API_KEY)('the sitemap examples on the live API', () => {
     '$sitemap lists the pages it asks for',
     async options => {
       const { include = '/*', exclude = [], limit = 10_000 } = options.sitemap
-      const { total, pages, cursor, errors } = await list(options)
+      const { source, total, pages, cursor, errors } = await list(options)
       const paths = pages.map(({ url }) => new URL(url).pathname)
 
+      expect(source).toBe('sitemap')
       expect(errors).toEqual([])
       expect(pages.length).toBeGreaterThan(0)
       expect(pages.length).toBeLessThanOrEqual(limit)
@@ -41,10 +42,24 @@ describe.skipIf(!API_KEY)('the sitemap examples on the live API', () => {
     'an unread sitemap says why with a code',
     async () => {
       const url = 'https://microlink.io/sitemap-that-is-not-there.xml'
-      const { errors } = await list({ url, sitemap: true })
+      const { source, errors } = await list({ url, sitemap: true })
+      expect(source).toBe('sitemap')
       expect(errors).toEqual([
         { url, code: 'ESTATUS', message: 'The sitemap answered 404' }
       ])
+    },
+    TEST_TIMEOUT
+  )
+
+  test(
+    'a site with no sitemap says that its pages are links',
+    async () => {
+      const { source, pages } = await list({
+        url: 'https://toscrape.com',
+        sitemap: { subdomains: true }
+      })
+      expect(source).toBe('links')
+      expect(pages.length).toBeGreaterThan(0)
     },
     TEST_TIMEOUT
   )
