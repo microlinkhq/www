@@ -269,7 +269,7 @@ export const FAQ_ITEMS = [
           into LLM&#8209;ready content. You can limit it{' '}
           <Link href='/docs/guides/search/filters'>by date</Link>, and web,
           video, and image results by site too. Many dates are estimates, above
-          all in news, so results can fall outside&nbsp;yours.
+          all in news and videos, so results can fall outside&nbsp;yours.
         </div>
       </>
     )
@@ -362,7 +362,7 @@ const COMPARISON_DATA = [
     feature: 'Prices with currency and checked\u00a0values',
     microlink: true,
     firecrawl: 'Partial',
-    note: `A Microlink rule returns a price with its currency, a value only when it fits a list, a range, or a pattern, or what your own function makes of it, with an API\u00a0key. Firecrawl’s CSS rules return text, HTML, or an attribute. Its product format reads prices on product pages, and its JSON format takes a schema for +${LLM_FORMAT_SURCHARGE}\u00a0credits.`
+    note: `A Microlink rule returns a price with its currency, a value only when it fits a list, a range, or a pattern, or, with an API key, what your own function\u00a0returns. Firecrawl’s CSS rules return text, HTML, or an attribute. Its product format reads prices on product pages, and its JSON format takes a schema for +${LLM_FORMAT_SURCHARGE}\u00a0credits.`
   },
   {
     feature: 'Phone\u00a0numbers',
@@ -377,7 +377,8 @@ const COMPARISON_DATA = [
         Microlink’s <Link href='/docs/api/parameters/network'>network</Link>{' '}
         returns every response header and needs an API key. Firecrawl returns
         only the content type, and also matches scripts, documents, and iframes.
-        Both return up to 20 bodies of 2&nbsp;MiB per&nbsp;page.
+        Both return up to 20 bodies per page, of 2&nbsp;MiB each and 8&nbsp;MiB
+        in&nbsp;all.
       </>
     ),
     microlink: true,
@@ -407,8 +408,9 @@ const COMPARISON_DATA = [
         <Link href='/docs/guides/search/filters'>
           first day, a last day, and up to 10 domains
         </Link>
-        . Firecrawl also sorts by date, searches research papers, and returns
-        the content of each result in the same&nbsp;call.
+        , with no domains in news. Firecrawl also sorts by date, searches
+        research papers, and returns the content of each result in the
+        same&nbsp;call.
       </>
     ),
     microlink: true,
