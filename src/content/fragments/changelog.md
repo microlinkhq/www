@@ -1,5 +1,6 @@
 ### December 2026
 
+- **New** [Microlink Blog](/blog): Published [Introducing sitemap](/blog/introducing-sitemap).
 - **New** [Microlink MCP v4](/docs/api/getting-started/mcp#read-pages-and-find-data): Added `microlink_sitemap` to list the pages of a site. It replaces the `sitemap` action of `microlink_seo`, as [Update from version 3](/docs/api/getting-started/mcp#update-from-version-3) says.
 - **New** [Microlink API](/docs/api/parameters/sitemap): Added the [sitemap](/docs/api/parameters/sitemap) parameter to list the pages of a site, also as a [method of the SDK](/docs/sdk/methods/sitemap).
 - **New** [Microlink SDK](/docs/guides/search/filters#time-limits): A [search](/docs/sdk/methods/search) can run in the background with [detach](/docs/api/parameters/detach), also in the CLI.
