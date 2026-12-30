@@ -54,6 +54,7 @@ const CATEGORY_ICONS = {
 }
 
 const SKILL_ICONS = {
+  autonomous: GitPullRequest,
   browserless: Monitor,
   'create-local-skill': Terminal,
   difftool: Diff,
@@ -67,7 +68,6 @@ const SKILL_ICONS = {
   'microlink-mcp': Bot,
   'nodejs-performance': Activity,
   optimo: Sparkles,
-  'resolve-issues': GitPullRequest,
   'run-skill': Play,
   'seo-link-building': Waypoints,
   teardown: PencilRuler,

@@ -1,4 +1,5 @@
 [
+  "autonomous",
   "browserless",
   "create-local-skill",
   "difftool",
@@ -12,7 +13,6 @@
   "microlink-mcp",
   "nodejs-performance",
   "optimo",
-  "resolve-issues",
   "run-skill",
   "seo-link-building",
   "teardown",
