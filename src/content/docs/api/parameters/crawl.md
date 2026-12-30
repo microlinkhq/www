@@ -101,6 +101,7 @@ The answer is a `200`. This one shows 2 of its 50 pages:
       "errors": [],
       "truncated": false,
       "disallowed": 0,
+      "endedAt": "2027-01-14T10:20:00.000Z",
       "expiresAt": "2027-01-15T10:24:00.000Z"
     }
   }
@@ -116,11 +117,12 @@ The answer is a `200`. This one shows 2 of its 50 pages:
   - `error`: why the page failed, as a `code` and a `message`, or `null`.
 - `cursor`: the value to send to [get the next pages](#get-every-page), or `null` when there are no more.
 - `errors`: what could not be read while it [listed the pages](#when-pages-are-missing). It is empty when everything was read.
-- `truncated`: `true` when the site has, or may have, pages that the crawl did not list, because of your `limit` or because the listing stopped early.
+- `truncated`: `true` when the site has, or may have, pages that the crawl did not list, because of your `limit`, because the listing stopped early, or because `errors` has an entry.
 - `disallowed`: how many of the pages it found `robots.txt` does not allow. They are not in `total`.
+- `endedAt`: when the crawl ended.
 - `expiresAt`: when the pages are deleted.
 
-When the first call finds that there is no page to request, it answers this `200` at once, with a `total` of 0 and an `expiresAt` of `null`. If `disallowed` is over 0, `robots.txt` is the reason.
+When the first call finds that there is no page to request, it answers this `200` at once, with a `total` of 0, and `endedAt` and `expiresAt` are `null`. If `disallowed` is over 0, `robots.txt` is the reason.
 
 ### Failed pages
 
@@ -299,7 +301,7 @@ Set [detach.webhook](/docs/api/parameters/detach/webhook), and the API posts the
     detach: { webhook: 'https://example.com/microlink' }
   }} />
 
-The body is the same as the [final answer](#when-it-ends), up to about 8 MB. When its `cursor` is not `null`, send the request with it to read the rest. Check the signature and answer the delivery [as with detach](/docs/api/parameters/detach#webhook).
+The body is the same as the [final answer](#when-it-ends), up to about 8 MB. When its `cursor` is not `null`, send the request with it to read the rest. If you repeat the same crawl, for example each week, and never read the rest, the next call can [return the old pages](#when-you-get-an-older-crawl). Check the signature and answer the delivery [as with detach](/docs/api/parameters/detach#webhook).
 
 - It needs an [API key](/docs/api/basics/authentication), which signs the delivery.
 - Send it in the first call. While the crawl runs, a call with a webhook it did not start with is rejected. Once it ends, a new webhook is ignored.
@@ -318,8 +320,8 @@ A change of `cursor`, `pageSize`, `start`, [timeout](/docs/api/parameters/timeou
 ### How long pages are kept
 
 - The pages are kept until {DETACHED_RESULT_HOURS} hours after you first read them, or 32 days from the end of the crawl if you never do.
-- A [webhook](#webhook) delivery that you answer with a `2xx` is a first read.
-- When no page succeeded and you never read it, the crawl is kept for {DETACHED_RESULT_HOURS} hours from its end.
+- A [webhook](#webhook) delivery that you answer with a `2xx` is a first read when it has every page, so its `cursor` is `null`. With a `cursor`, the first read is your first call for the pages.
+- When no page succeeded, the crawl is kept for {DETACHED_RESULT_HOURS} hours from its end, whether you read it or not.
 
 ### When you get an older crawl
 
@@ -327,7 +329,7 @@ While a crawl is kept, the same request returns it instead of starting a new one
 
 You can tell from the first answer. A new crawl answers `202`, or `200` with a `total` of 0. A `200` with a `total` over 0 is a crawl that started before.
 
-The answer does not say when that crawl ended. `expiresAt` doesn't tell it either, because the first read sets it to {DETACHED_RESULT_HOURS} hours later. If the age matters to you, save the time when you start each crawl.
+`endedAt` says when that crawl ended, so check it when the age of the pages matters to you. `expiresAt` doesn't tell the age, because the first read sets it to {DETACHED_RESULT_HOURS} hours later.
 
 Once a crawl expires, the same request starts a new one. To start one sooner, send a new [cacheKey](/docs/api/parameters/cacheKey), which needs a paid plan.
 
