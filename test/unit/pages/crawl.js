@@ -22,6 +22,7 @@ import {
   OUTPUTS
 } from '../../../src/components/pages/crawl/shared'
 import { COMPARISON as FIRECRAWL_COMPARISON } from '../../../src/components/pages/firecrawl/shared'
+import { UNREAD_CRAWL_DAYS } from '../../../src/helpers/plan-timeouts'
 import { PLANS } from '../../../src/helpers/pro-plans'
 import CrawlPage, { Head } from '../../../src/pages/crawl'
 import { renderMarkup, textOf } from '../../utils/render-markup'
@@ -84,6 +85,17 @@ describe('/crawl', () => {
   test('the webhook example keeps the cursor of the pages that did not fit', () => {
     expect(WEBHOOK_CHECK).toContain('cursor')
     expect(text).toContain('about 8 MB of pages')
+  })
+
+  test('says how long unread pages are kept, and that they can expire before the quota is back', () => {
+    expect(text).toContain(`Up to ${UNREAD_CRAWL_DAYS} days`)
+    expect(text).toContain(`${UNREAD_CRAWL_DAYS} days after the crawl ends`)
+    expect(text).toContain(`kept up to ${UNREAD_CRAWL_DAYS} days`)
+    const { text: answer } = FAQ_ITEMS.find(({ question }) =>
+      question.includes('run out of requests')
+    )
+    expect(answer).toContain(`expire ${UNREAD_CRAWL_DAYS} days later`)
+    expect(answer).toContain('you pay for it again')
   })
 
   test('says that Firecrawl costs less for plain pages', () => {

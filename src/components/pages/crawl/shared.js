@@ -6,7 +6,7 @@ import {
   FREE_PLAN_CONCURRENT_REQUESTS,
   FREE_PLAN_REQUESTS_PER_DAY
 } from 'helpers/free-tier'
-import { DETACHED_RESULT_HOURS } from 'helpers/plan-timeouts'
+import { DETACHED_RESULT_HOURS, UNREAD_CRAWL_DAYS } from 'helpers/plan-timeouts'
 
 export const ACCENT = colors.violet7
 
@@ -97,7 +97,7 @@ export const OUTPUTS = {
 export const COST = {
   title: 'What 50 pages cost.',
   caption:
-    'Starting the crawl is 1 request, each page is 1, and each time you check it is 1. A browser, a proxy or an extra output adds nothing.'
+    'Starting the crawl is 1 request, each page is 1, and each call that checks it or reads its pages is 1. A browser, a proxy or an extra output adds nothing.'
 }
 
 export const PRICING_CAPTION = `The free plan has ${FREE_PLAN_REQUESTS_PER_DAY}\u00a0requests a day: enough to try a crawl of ${FREE_CRAWL_PAGES} pages and read it once. No credit card.`
@@ -210,7 +210,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What happens if I run out of requests?',
-    text: 'The crawl stops and keeps the pages it has. They wait for you up to 32 days, so you can read them when your quota is back. A crawl that started with a webhook sends them to it, without using a request.'
+    text: `The crawl stops and keeps the pages it has. If nobody reads them, they expire ${UNREAD_CRAWL_DAYS} days later. When your quota comes back after that, the same call starts a new crawl, and you pay for it again. A webhook avoids the wait: it gets up to about 8 MB of the pages without using a request.`
   },
   {
     question: 'Does it respect robots.txt?',
@@ -222,8 +222,9 @@ export const FAQ_ITEMS = [
       <div>
         Yes, if you read every page each time. {DETACHED_RESULT_HOURS} hours
         after you start to read them, the same call starts a new crawl. Pages
-        that nobody read are kept up to 32&nbsp;days, and the call returns those
-        instead. Every answer has the date the crawl ended, so you can tell.
+        that nobody read are kept up to {UNREAD_CRAWL_DAYS}&nbsp;days, and the
+        call returns those instead. Every answer has the date the crawl ended,
+        so you can tell.
       </div>
     )
   },

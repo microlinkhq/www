@@ -2,6 +2,7 @@ import React from 'react'
 
 import { Link } from 'components/elements/Link'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
+import { DETACHED_RESULT_HOURS, UNREAD_CRAWL_DAYS } from 'helpers/plan-timeouts'
 import { formatCheckedAt } from 'components/patterns/ProductStory/price-comparison'
 
 export const CHECKED_AT = '2026-12-30'
@@ -31,7 +32,7 @@ export const COMPARISON = {
       feature: 'Price of a page',
       microlink: '1 request',
       firecrawl: 'From 1 credit',
-      note: 'For plain pages, Firecrawl costs less on every plan. It adds 4 credits per page for AI JSON, and 1 per PDF page it parses. Microlink charges the same for any result, and also counts the start of the crawl and each check.'
+      note: 'For plain pages, Firecrawl costs less on every plan. It adds 4 credits per page for AI JSON, and 1 per PDF page it parses. Microlink charges the same for any result, and also counts the start of the crawl and each call that checks it or reads its pages.'
     },
     {
       feature: 'Free plan',
@@ -64,9 +65,9 @@ export const COMPARISON = {
     },
     {
       feature: 'How long the results are kept',
-      microlink: 'Up to 32 days',
+      microlink: `Up to ${UNREAD_CRAWL_DAYS} days`,
       firecrawl: '24 hours',
-      note: 'Microlink keeps them until 24 hours after you first read them, or 32 days if you don’t. Firecrawl counts from the end of the crawl, and later shows them in its activity logs.'
+      note: `Microlink keeps them until ${DETACHED_RESULT_HOURS} hours after you first read them, or ${UNREAD_CRAWL_DAYS} days after the crawl ends if you don’t. Firecrawl counts from the end of the crawl, and later shows them in its activity logs.`
     },
     {
       feature: 'Follows robots.txt',
