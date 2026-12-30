@@ -151,6 +151,9 @@ describe('Firecrawl features that shipped on both sides', () => {
 
   test('never counts listing the pages as a Firecrawl win', () => {
     const limits = HONESTY.items.map(({ description }) => description)
+    expect(limits.join(' ')).toContain(
+      'Microlink lists the pages in the sitemap of a site'
+    )
     expect([HONESTY.caption, ...limits].join(' ')).not.toMatch(/\bmaps\b/)
   })
 
