@@ -110,6 +110,14 @@ From a terminal, the CLI prints a list as JSON with no code. This one has only o
 npx microlink.io sitemap https://microlink.io --include='/blog/*'
 ```
 
+## Your AI agent can list a site too
+
+Version 4.0.0 of the [Microlink MCP](/docs/api/getting-started/mcp) has a `microlink_sitemap` tool. Connect it to your AI app and ask in plain words:
+
+> List the blog posts of https://microlink.io
+
+The tool takes the same filters and gives the agent 100 pages at a time by default, with a `cursor` to ask for more. When we called it with `include` set to `/blog/*`, it listed our 40 blog posts.
+
 ## A site without a sitemap still answers
 
 The API looks for a sitemap in this order, and stops at the first place that has one:
@@ -139,8 +147,6 @@ Two limits to know:
 
 - One request reads up to 500 sitemap files. On a site with more, `errors` says how many were left out.
 - The listed pages are never opened. The list is what the sitemap says, so a page in it may be gone.
-
-{/* TODO(mcp): add the `microlink_sitemap` MCP tool here once it is live. */}
 
 {/* TODO(tool): link the /tools/sitemap page here once it is live. */}
 
