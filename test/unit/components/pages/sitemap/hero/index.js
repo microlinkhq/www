@@ -32,6 +32,11 @@ const NO_FILTERS = { include: '', subdomains: false }
 const EMPTY_INPUT = 'Enter a URL to inspect.'
 const INVALID_INPUT = 'Enter a valid URL format.'
 const FETCH_FAILED = "We couldn't list the pages of this site."
+const LATE = {
+  url: 'https://example.com/slow.xml',
+  code: 'ETIMEOUT',
+  message: 'The sitemap was not read in time'
+}
 
 describe('sitemap hero', () => {
   let page
@@ -92,6 +97,17 @@ describe('sitemap hero', () => {
     )
   const settle = (index, how, result) =>
     page.run(() => requests[index][how](result))
+  const list = async answer => {
+    await mount()
+    await submit('example.com')
+    await settle(0, 'resolve', answer)
+  }
+  const press = name =>
+    page.run(() => {
+      page.props(buttonNamed(name)).onClick()
+    })
+  const status = () =>
+    page.all(node => node.attributes.role === 'status')[0].textContent
   const requested = () => requests.map(({ url }) => url)
 
   beforeEach(() => {
@@ -557,26 +573,12 @@ describe('sitemap hero', () => {
   })
 
   describe('an answer that ran out of time', () => {
-    const LATE = {
-      url: 'https://example.com/slow.xml',
-      code: 'ETIMEOUT',
-      message: 'The sitemap was not read in time'
-    }
     const [A, B, C, D] = ['a', 'b', 'c', 'd'].map(
       name => `https://example.com/${name}`
     )
     const partial = (urls, answer) =>
       answerOf(urls, { errors: [LATE], ...answer })
 
-    const list = async answer => {
-      await mount()
-      await submit('example.com')
-      await settle(0, 'resolve', answer)
-    }
-    const press = name =>
-      page.run(() => {
-        page.props(buttonNamed(name)).onClick()
-      })
     const sent = index => requests[index].options
 
     test('is read again before its cursor is followed', async () => {
@@ -706,8 +708,6 @@ describe('sitemap hero', () => {
     })
 
     test('says it is loading, so the same outcome is announced again', async () => {
-      const status = () =>
-        page.all(node => node.attributes.role === 'status')[0].textContent
       await list(partial([A]))
       expect(status()).toBe('1 page so far')
       await press('Read again')
@@ -729,24 +729,7 @@ describe('sitemap hero', () => {
   })
 
   describe('the page around a list', () => {
-    const status = () =>
-      page.all(node => node.attributes.role === 'status')[0].textContent
-    const press = name =>
-      page.run(() => {
-        page.props(buttonNamed(name)).onClick()
-      })
-    const list = async answer => {
-      await mount()
-      await submit('example.com')
-      await settle(0, 'resolve', answer)
-    }
     const nodesNamed = name => page.all(node => node.nodeName === name)
-    const LATE = {
-      url: 'https://example.com/slow.xml',
-      code: 'ETIMEOUT',
-      message: 'The sitemap was not read in time'
-    }
-
     test('ignores a path filter the query does not give as text', async () => {
       globalThis.__query.value = { url: 'example.com', include: { a: '1' } }
       await mount()
