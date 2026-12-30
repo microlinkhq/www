@@ -69,7 +69,7 @@ Puppeteer helpers let you interact with the page before extracting data:
   page.click('#load-more-btn')
     .then(() => page.waitForSelector('.product-item:nth-child(13)'))
     .then(() => page.$$eval('.product-name', items =>
-      items.map(el => el.textContent.trim())
+      [...new Set(items.map(el => el.textContent.trim()))]
     ))`,
   meta: false
 }}>
@@ -79,7 +79,7 @@ const scrapeAfterClick = ({ page }) =>
   page.click('#load-more-btn')
     .then(() => page.waitForSelector('.product-item:nth-child(13)'))
     .then(() => page.$$eval('.product-name', items =>
-      items.map(el => el.textContent.trim())
+      [...new Set(items.map(el => el.textContent.trim()))]
     ))
 
 const result = await microlink.function('https://www.scrapingcourse.com/button-click', scrapeAfterClick)
