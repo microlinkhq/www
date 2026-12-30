@@ -39,7 +39,7 @@ const FORWARDED_SESSION_CLAIM =
   'only proxy that receives the cookies and tokens you forward'
 
 const OWN_PROXY_URL =
-  /\byour own (?:`proxy\.url`|<Link href='\/docs\/api\/parameters\/proxy\/url' children='proxy\.url' \/>)/i
+  /\byour own <Link href='\/docs\/api\/parameters\/proxy\/url' children='proxy\.url' \/>/i
 
 const AUTOMATIC_PROXY_CLAIMS = [
   /\bbuilt[\s-]?in (?:rotating )?prox(?:y|ies|ying)\b/i,
