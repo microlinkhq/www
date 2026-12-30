@@ -34,7 +34,6 @@ const STATIC_EXAMPLES = {
   ],
   'guides/embed/iframe.md': [
     'const SANDBOX',
-    "document.getElementById('embed').replaceChildren",
     'function ProviderEmbed',
     'res.send(',
     'renderCard('

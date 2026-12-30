@@ -14,7 +14,8 @@ const RUNNABLE_SECTIONS = ['guides', 'sdk']
 
 const AsyncFunction = (async () => {}).constructor
 
-const SDK_IMPORT = /^import .* from 'microlink\.io'$/gm
+const PROVIDED_IMPORT =
+  /^import .* from '(?:microlink\.io|\.\/embed-frame\.js)'$/gm
 
 const DECLARES_CLIENT = /const microlink = /
 
@@ -121,7 +122,7 @@ const createAnsweringClient = options => {
 }
 
 export const runSnippet = code => {
-  const body = code.replace(SDK_IMPORT, '')
+  const body = code.replace(PROVIDED_IMPORT, '')
   const source = DECLARES_CLIENT.test(body)
     ? body
     : `const microlink = createClient()\n${body}`

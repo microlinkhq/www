@@ -59,7 +59,7 @@ Rename `content` to whatever your app expects, and switch `attr` to change the o
 }
 ```
 
-Add [embed](/docs/api/parameters/embed) with the field name to return the converted body directly instead:
+To get the converted body directly from the API, add [embed](/docs/api/parameters/embed) with the field name. The SDK already hands you the field on its own:
 
 <MultiCodeEditorInteractive
   height={280}
