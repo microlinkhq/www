@@ -116,7 +116,29 @@ const toResult = async (response, raw) => {
   return { ...body, response: { ...reply, body } }
 }
 
+const fetchOnSession = scalar => request => {
+  const built =
+    scalar === undefined ? request.url : withScalarHeader(request.url, scalar)
+  return sessionRequest(new URL(built).search.slice(1), {
+    signal: request.signal
+  })
+}
+
+const requestDetachedOnSession = async (url, options) => {
+  const prepared = prepareOptions(options)
+  try {
+    return await client.request(url, {
+      ...prepared.options,
+      fetch: fetchOnSession(prepared.scalar)
+    })
+  } catch (err) {
+    err.keyed = true
+    throw err
+  }
+}
+
 const requestOnSession = async (url, options) => {
+  if (options.detach) return requestDetachedOnSession(url, options)
   const query = new URL(apiUrl(url, options)).search.slice(1)
   return toResult(await sessionRequest(query), wantsRawBody(options))
 }

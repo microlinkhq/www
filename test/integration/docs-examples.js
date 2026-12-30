@@ -4,7 +4,7 @@ import microlink from '../../src/helpers/microlink.js'
 import {
   recordRequests,
   runSnippet,
-  docs as readDocs,
+  readDocs,
   sdkExamples,
   staticExamples
 } from '../utils/docs-examples.js'

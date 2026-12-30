@@ -25,7 +25,7 @@ const JS_FENCE =
 const SDK_EXAMPLE =
   /<SdkExample mqlCode=\{(\{.*?\})\}>\n\n```js\n(.*?)^```\n\n<\/SdkExample>/gms
 
-export const docs = () =>
+export const readDocs = () =>
   RUNNABLE_SECTIONS.flatMap(section =>
     fs
       .readdirSync(path.join(DOCS_DIR, section), { recursive: true })
