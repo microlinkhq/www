@@ -26,7 +26,7 @@ class Response:
 
 def get(url, params, headers):
     with open(os.environ["CALLS"], "a") as calls:
-        calls.write(json.dumps({"cursor": params.get("crawl.cursor")}) + "\\n")
+        calls.write(json.dumps({"cursor": params.get("crawl.cursor"), "start": params.get("crawl.start")}) + "\\n")
     return Response(answers.pop(0))
 `
 
@@ -52,7 +52,10 @@ ${loop}`
 const running = {
   status: 202,
   headers: { 'retry-after': '30' },
-  body: { status: 'pending', data: { crawl: { total: 2, completed: 1 } } }
+  body: {
+    status: 'pending',
+    data: { crawl: { started: true, total: 2, completed: 1 } }
+  }
 }
 
 const refused = (status, code, headers = {}) => ({
@@ -91,7 +94,9 @@ const run = answers => {
   }
 }
 
-const asked = (cursor = null) => ({ cursor })
+const asked = ({ cursor = null, start = null } = {}) => ({ cursor, start })
+
+const onlyReads = { start: 'false' }
 
 describe('the Python loop of the crawl parameter page', () => {
   beforeAll(() => {
@@ -108,12 +113,17 @@ describe('the Python loop of the crawl parameter page', () => {
       ended({ pages: [page('a')], cursor: 'next' }),
       ended({ pages: [page('b', 'ENOTFOUND')] })
     ])
-    expect(calls).toEqual([asked(), { slept: 30 }, asked(), asked('next')])
+    expect(calls).toEqual([
+      asked(),
+      { slept: 30 },
+      asked(onlyReads),
+      asked({ ...onlyReads, cursor: 'next' })
+    ])
     expect(lines).toEqual(['2 completed, 1 failed', 'a ok', 'b ENOTFOUND'])
   })
 
   test.each([
-    [503, 'EDETACHQUEUE', 5],
+    [503, 'ECRAWLQUEUE', 5],
     [429, 'ECONCURRENCY', 1]
   ])('sends the request again after a %i %s', (status, code, seconds) => {
     const { calls } = run([
@@ -123,6 +133,17 @@ describe('the Python loop of the crawl parameter page', () => {
     expect(calls).toEqual([asked(), { slept: seconds }, asked()])
   })
 
+  test('can still start the crawl while nothing started it', () => {
+    const { calls } = run([
+      {
+        ...running,
+        body: { data: { crawl: { started: false, total: null } } }
+      },
+      ended({ pages: [page('a')] })
+    ])
+    expect(calls).toEqual([asked(), { slept: 30 }, asked()])
+  })
+
   test('says that the requests ran out', () => {
     const { lines } = run([ended({ pages: [page('a')], stopped: 'quota' })])
     expect(lines).toContain('Stopped: quota')
@@ -130,7 +151,8 @@ describe('the Python loop of the crawl parameter page', () => {
 
   test.each([
     [400, 'EINVALQUERY'],
-    [429, 'ERATE']
+    [429, 'ERATE'],
+    [404, 'ECRAWLNOTFOUND']
   ])('gives up on a %i %s', (status, code) => {
     expect(() => run([refused(status, code)])).toThrow(`raised ${status}`)
   })

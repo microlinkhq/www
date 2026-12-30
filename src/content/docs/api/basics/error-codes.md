@@ -101,6 +101,16 @@ Too many concurrent requests (limit: N). Wait for one to finish or upgrade your 
 
 Without an API key, each IP address runs up to 2 requests at the same time. With the free key, up to 2 copies of the same function run at once per URL. The free API key answers with the same code when it goes over its limit, and so does a paid key: paid plans run {PAID_CONCURRENCY}. Wait a second and retry, or upgrade to a bigger [plan](/pricing). See [rate limit](/docs/api/basics/rate-limit/).
 
+## ECRAWLFAILED
+
+**Message**
+
+The crawl ended before this page had a result
+
+**Solution**
+
+It is the `error` of a page in the answer of a [crawl](/docs/api/parameters/crawl#when-a-crawl-stops) that stopped early. `stopped` says why: `time` when it ran for 24 hours, or `error` when it could not go on. Send a normal request with the `url` of the page, or start another crawl with a lower [limit](/docs/api/parameters/crawl#limit).
+
 ## ECRAWLNOTFOUND
 
 **Message**
@@ -110,6 +120,16 @@ There is no crawl to read: it never started or is not kept anymore. Send the req
 **Solution**
 
 A [crawl](/docs/api/parameters/crawl) call with a [cursor](/docs/api/parameters/crawl#cursor), or with [start](/docs/api/parameters/crawl#start) set to `false`, only reads a crawl that exists. Check that the other parameters are the ones that started it, or start it again without those two. A new crawl requests every page again.
+
+## ECRAWLQUEUE
+
+**Message**
+
+The request could not be queued. Send it again.
+
+**Solution**
+
+A [crawl](/docs/api/parameters/crawl) could not be started or read. This is not a final answer: send the same request again after the seconds in the `Retry-After` header.
 
 ## EDETACHFAILED
 
@@ -121,8 +141,6 @@ The request did not finish after several attempts.
 
 A [detached](/docs/api/parameters/detach) request was started several times and never finished, so the API stopped trying. The same request answers with this error for {DETACHED_RESULT_HOURS} hours. Send it again with a different [timeout](/docs/api/parameters/timeout), or a new [cacheKey](/docs/api/parameters/cacheKey) on pro, to queue a new one, and [contact us](mailto:hello@microlink.io) with the URL if it keeps happening.
 
-In the pages of a [crawl](/docs/api/parameters/crawl#failed-pages), it means that the crawl ended before that page had a result.
-
 ## EDETACHQUEUE
 
 **Message**
@@ -131,7 +149,7 @@ The request could not be queued. Send it again.
 
 **Solution**
 
-A [detached](/docs/api/parameters/detach) request could not be added to the queue, so nothing was started. A [crawl](/docs/api/parameters/crawl) answers it too, when it could not be started or read. This is not a final answer: send the same request again after the seconds in the `Retry-After` header.
+A [detached](/docs/api/parameters/detach) request could not be added to the queue, so nothing was started. This is not a final answer: send the same request again after the seconds in the `Retry-After` header.
 
 ## EDOWNLOAD
 
@@ -494,6 +512,16 @@ You need a <ProBadge/> plan for using integrations.
 The [url](/docs/api/parameters/url) provided targets a service the API resolves through a dedicated integration rather than a normal fetch.
 
 Send the request with an [API key](/docs/api/basics/authentication). The free one works.
+
+## ELOST
+
+**Message**
+
+The answer of this page was lost. It was not requested again because that could count it twice.
+
+**Solution**
+
+It is the `error` of a page in the answer of a [crawl](/docs/api/parameters/crawl#failed-pages). The page was requested, but its result could not be saved. Send a normal request with the `url` of that page to get it.
 
 ## EMAXREDIRECTS
 

@@ -78,6 +78,6 @@ describe('the crawl parameter page', () => {
 
   test('the error of the page it shows is in its table', () => {
     const [failed] = answerOf('success').pages.filter(({ error }) => error)
-    expect(codesIn(/^\| `(E\w+)` \|/gm)).toContain(failed.error.code)
+    expect(codesIn(/^\| [`[](E\w+)[`\]]/gm)).toContain(failed.error.code)
   })
 })
