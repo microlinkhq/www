@@ -159,8 +159,7 @@ export const LIMITS = {
     },
     {
       title: 'It doesn’t mix with everything',
-      description:
-        'You can’t add force, embed or stream to a crawl. Every other result of a normal request works.'
+      description: 'You can’t add force, embed, stream or sitemap to a crawl.'
     }
   ]
 }
