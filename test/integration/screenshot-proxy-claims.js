@@ -164,6 +164,35 @@ test.each(PRIVATE_PAGE_DOCS)(
   }
 )
 
+test.each([
+  'src/components/pages/headers/shared.js',
+  'src/components/pages/proxy/shared.js'
+])('%s sends a forwarded session to your own proxy', path => {
+  expect(toProse(fs.readFileSync(path, 'utf8'))).toContain(
+    'To forward a session cookie, use your own proxy.url: Microlink proxies read the page without your cookies and tokens.'
+  )
+})
+
+test.each([
+  'src/content/docs/guides/common/private-pages.md',
+  'src/content/docs/guides/common/troubleshooting.md',
+  'src/content/docs/guides/insights/troubleshooting.md'
+])('%s says what EPROXYNEEDED means with and without an API key', path => {
+  expect(toProse(fs.readFileSync(path, 'utf8'))).toContain(
+    'If the API returns `EPROXYNEEDED` without an API key, send one, the free one included: Microlink can then read the page through its proxies. With a key, it means that they could not get past the wall either.'
+  )
+})
+
+test('the proxy guide lists EPROXYNEEDED with an API key too', () => {
+  const source = fs.readFileSync(
+    'src/content/docs/guides/common/proxy.md',
+    'utf8'
+  )
+  expect(source).toContain(
+    "With one: Microlink's proxies could not get past the block either"
+  )
+})
+
 test.each(SCREENSHOT_ALTERNATIVES)(
   '%s compares the opt-in proxy, not a built-in one',
   slug => {
