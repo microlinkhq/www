@@ -63,6 +63,8 @@ Send the same address and patterns in [crawl](/docs/api/parameters/crawl), with 
 - a `limit`, which is required: the most pages the crawl requests. Set it to the `total` you saw, or lower to try it first. Here `exclude` leaves out one of the 6 pages, so it is 5;
 - what you want from each page. Here it is [markdown](/docs/api/parameters/markdown). It can be [data](/docs/api/parameters/data), [screenshot](/docs/api/parameters/screenshot), [pdf](/docs/api/parameters/pdf) or several of them together.
 
+The script of the next step starts this same crawl. If you are going to use it, don't send this request first: without your API key, or with another one, it is a different crawl, and you pay for its pages twice.
+
 <MultiCodeEditorInteractive mqlCode={{
     url: 'https://microlink.io',
     crawl: {
@@ -149,14 +151,17 @@ do {
   query['crawl.cursor'] = crawl.cursor
 } while (crawl.cursor)
 
+const summary = ({ markdown, ...data }) =>
+  markdown ? `${markdown.length} characters` : Object.keys(data).join(', ')
+
 for (const { url, data, error } of pages) {
-  console.log(url, error ? error.code : `${data.markdown.length} characters`)
+  console.log(url, error ? error.code : summary(data))
 }
 console.log(`${crawl.completed} completed, ${crawl.failed} failed`)
 if (crawl.stopped) console.log(`Stopped: ${crawl.stopped}`)
 ```
 
-It prints the progress, then one line for each page:
+It prints the progress, then one line for each page. If you ask for something other than Markdown, the line has the names of the fields:
 
 ```text
 0 of 5 pages
@@ -178,6 +183,10 @@ After the first answer with `started` set to `true`, the script sends `crawl.sta
 
 An answer has as many pages as fit in about 8&nbsp;MB. `crawl.pageSize` makes the parts smaller: here, 2 pages each. While there are more, the answer has a `cursor`. Send it back as `crawl.cursor` to get the next part, until it is `null`. Each part counts as a request, so a small `pageSize` costs more.
 
+### If it runs out of requests
+
+Reading a crawl takes requests too. When there are none left, the script ends with a `429`. The crawl is kept, so run the script again when your quota resets.
+
 ### Look at each page
 
 A page that fails does not stop the crawl. It comes with `data` set to `null` and an `error` that has a `code`, such as `ENOTFOUND` for a page that answered 404. It is [not tried again](/docs/api/parameters/crawl#failed-pages): send a normal request with its `url` when you want another try.
@@ -186,22 +195,11 @@ The pages are kept for {DETACHED_RESULT_HOURS} hours after you first read them, 
 
 ## 4. Get a webhook instead of asking
 
-A script that waits is fine for a job you run by hand. In a server, let the API tell you. Add [detach.webhook](/docs/api/parameters/detach/webhook) to the request that starts the crawl, with a public `https` address of yours.
+A script that waits is fine for a job you run by hand. In a server, let the API tell you.
 
-It has to be there from the start. The crawl of the steps before is already running or kept, so adding a webhook to it gets you an error or the pages, and no delivery. This one has a different `limit`, so it is a new crawl:
+### Receive it
 
-<MultiCodeEditorInteractive mqlCode={{
-    url: 'https://microlink.io',
-    crawl: {
-      include: '/docs/guides/pdf/*',
-      exclude: '/docs/guides/pdf/troubleshooting',
-      limit: 4
-    },
-    markdown: true,
-    detach: { webhook: 'https://example.com/microlink' }
-  }} />
-
-When the crawl ends, the API sends one `POST` with the same body you would have read. It is signed with your API key the [Standard Webhooks](https://www.standardwebhooks.com) way, so your server can tell that it comes from us and that nobody changed it. This one checks the signature with the `standardwebhooks` package. Install it with `npm install standardwebhooks`, and save this as `server.mjs`:
+When the crawl ends, the API sends one `POST` to an address of yours, with the same body you would have read. It is signed with your API key the [Standard Webhooks](https://www.standardwebhooks.com) way, so your server can tell that it comes from us and that nobody changed it. This one checks the signature with the `standardwebhooks` package. Install it with `npm install standardwebhooks`, and save this as `server.mjs`:
 
 ```js
 import { createServer } from 'node:http'
@@ -229,26 +227,47 @@ const server = createServer(async (request, response) => {
   if (!payload) return
 
   const crawl = payload.data?.crawl
-  if (!crawl) return
+  if (!crawl) return console.log(`No crawl in it: ${payload.code}`)
 
-  const { pages, completed, failed, cursor } = crawl
+  const { pages, completed, failed, stopped, cursor } = crawl
   console.log(`${completed} completed, ${failed} failed`)
   for (const { url } of pages) console.log(url)
-  if (cursor) console.log('There are more pages to read')
+  if (stopped) console.log(`Stopped: ${stopped}`)
+  if (cursor) console.log(`More pages at the cursor ${cursor}`)
 })
 
 server.listen(3000)
 ```
 
-It listens on port 3000 of your computer, where the API can't reach it. Deploy it, or put a tunnel with a public `https` address in front of it.
+It listens on port 3000 of your computer, where the API can't reach it. Deploy it, or put a tunnel with a public `https` address in front of it, before you start the crawl.
 
 Three things make it work:
 
 - **Check the body as it came.** The signature is over the exact text, so read the body before anything parses it as JSON.
 - **Answer first, work later.** A delivery waits 10 seconds for a `2xx`. Any other answer is [tried again](/docs/api/parameters/detach#webhook) for up to {DETACHED_RESULT_HOURS} hours.
-- **Expect it twice.** A delivery can be repeated, always with the same `webhook-id` header. Save the ones you handled and skip those.
+- **Expect it twice.** A delivery can be repeated, always with the same `webhook-id` header. This server doesn't look at it: save the ones you handled and skip those.
 
-The delivery holds up to about 8&nbsp;MB. When its `cursor` is not `null`, send the same request with it, as in step 3, to read the rest.
+### Start the crawl with it
+
+Add your address in [detach.webhook](/docs/api/parameters/detach/webhook) to the request that starts the crawl. Two things to look at before you send it:
+
+- **The address.** Change `https://example.com/microlink` for yours. A crawl keeps the webhook it started with, so with a wrong one there is no delivery, and you have to start another crawl.
+- **The API key.** Use the one your server has. The delivery is signed with the key of the request, and with another one your server refuses it.
+
+The crawl of the steps before is already running or kept, so adding a webhook to it gets you an error or the pages, and no delivery. This one has a different `limit`, so it is a new crawl:
+
+<MultiCodeEditorInteractive mqlCode={{
+    url: 'https://microlink.io',
+    crawl: {
+      include: '/docs/guides/pdf/*',
+      exclude: '/docs/guides/pdf/troubleshooting',
+      limit: 4
+    },
+    markdown: true,
+    detach: { webhook: 'https://example.com/microlink' }
+  }} />
+
+The delivery holds up to about 8&nbsp;MB. When its `cursor` is not `null`, send the same request with it in `crawl.cursor` to read the rest.
 
 When the request answers `200` instead of `202`, there is no delivery: nothing matched, or the same crawl [ended before](/docs/api/parameters/crawl#when-you-get-an-older-crawl) and its pages are in that answer.
 

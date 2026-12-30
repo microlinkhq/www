@@ -173,6 +173,15 @@ describe('the script that waits for the crawl', () => {
     expect(output).toContain(message)
   })
 
+  test('lists the fields of a page when it has no Markdown', async () => {
+    const data = { title: 'A', pdf: { url: 'https://cdn.microlink.io/a.pdf' } }
+    const { code, output } = await crawl([
+      ended({ pages: [{ url: 'a', data, error: null }] })
+    ])
+    expect(code).toBe(0)
+    expect(output).toContain('a title, pdf\n')
+  })
+
   test('sends each pattern of a list on its own', async () => {
     const script = crawlScript.replace(
       "['/docs/guides/pdf/troubleshooting']",
@@ -225,17 +234,16 @@ describe('the server that receives the webhook', () => {
     return { status, output: server.output() }
   }
 
-  test('takes a signed delivery and says when there is more to read', async () => {
-    const body = JSON.stringify(ended({ cursor: 'next' }).body).replaceAll(
-      ',',
-      ', '
-    )
+  test('takes a signed delivery, says why it stopped and what is left', async () => {
+    const crawl = { stopped: 'quota', cursor: 'next' }
+    const body = JSON.stringify(ended(crawl).body).replaceAll(',', ', ')
     const { status, output } = await deliver(body, `key raw ${body}`)
     expect(status).toBe(204)
     expect(output.trim().split('\n')).toEqual([
       '2 completed, 1 failed',
       'a',
-      'There are more pages to read'
+      'Stopped: quota',
+      'More pages at the cursor next'
     ])
   })
 
