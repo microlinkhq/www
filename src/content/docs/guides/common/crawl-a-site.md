@@ -293,7 +293,7 @@ A stopped crawl does not go on later.
 
 Three more things leave pages out without stopping it:
 
-- **Your `limit`.** `truncated` is `true` when the sitemap has, or may have, pages that were not listed. Pages are taken in the order of their address, so the ones at the end are missing. On a site without a sitemap, `truncated` doesn't tell you.
+- **Your `limit`.** `truncated` is `true` when the sitemap has, or may have, pages that were not listed. Pages are taken in the order of their address, so the ones at the end are missing. When no sitemap can be read, it is `true` too, because the site may have more pages.
 - **`robots.txt`.** `disallowed` counts the pages it does not allow.
 - **A part of the site that could not be read.** `errors` says which one, and why.
 
