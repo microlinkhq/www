@@ -72,7 +72,7 @@ export const CONTENT = {
     paragraphs: [
       `Docs keep their old versions online. On December 30, 2026, the sitemap of the Jest docs listed ${ALL_PAGES} pages, and only ${CURRENT_PAGES} were of the current version. Convert them all and you pay for five copies of each guide. Then your search returns the answer for a version you don’t use.`,
       'Following the links of the menu doesn’t solve it. A script has to open every collapsed section, skip the version switcher, and remember where it has been. Copying the repository doesn’t either: the source files have components, imports and includes that only turn into text when the site is built.',
-      `A sitemap already has the whole list, and a path pattern cuts it to the version you need. Each page is then one request that returns [only the element you name](/use-cases/website-to-markdown/clean-content), without the sidebar and the footer. With ${ENTRY_CONCURRENCY} requests at a time, those ${CURRENT_PAGES} pages took about 9 seconds to save. The second run took under a second, because they were in the [cache](/docs/api/basics/cache), and cached pages don’t count against your quota.`
+      `A sitemap already has the whole list, and a path pattern cuts it to the version you need. Each page is then one request that returns [only the element you name](/use-cases/website-to-markdown/clean-content), without the sidebar and the footer. With ${ENTRY_CONCURRENCY} requests at a time, those ${CURRENT_PAGES} pages took less than half a minute to save. The second run took under a second, because they were in the [cache](/docs/api/basics/cache), and cached pages don’t count against your quota.`
     ]
   },
   how: {
@@ -166,7 +166,7 @@ export const CONTENT = {
       {
         kicker: 'Clean files',
         title: 'Headings, code blocks and tables stay.',
-        body: 'Each file keeps the structure of the page, so you can split it by heading. The script writes the address on the first line, so your search or your agent has a source to cite. Some things don’t carry over: the title of most pages, embedded videos, and the names on tabs such as npm and Yarn. The notes of Docusaurus leave a line such as -info above their text.',
+        body: 'Each file keeps the structure of the page, so you can split it by heading. The script writes the address on the first line, so your search or your agent has a source to cite. Some things don’t carry over: the title of most pages, embedded videos, and the names on tabs such as npm and Yarn.',
         note: 'When not to: many docs already publish Markdown. Look for llms.txt at the root of the site, or add .md to the address of a page. If it answers, download that. For what to do with the files, see [context for an LLM](/use-cases/website-to-markdown/llm-context).'
       }
     ]
