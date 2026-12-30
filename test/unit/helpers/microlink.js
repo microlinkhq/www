@@ -455,14 +455,18 @@ describe('request on the signed-in account', () => {
   })
 
   test('a detached request with a webhook returns once it is queued', async () => {
-    answerSessionInOrder(pending())
+    answerSessionInOrder(
+      apiJson({ status: 'fail', code: 'EDETACHQUEUE' }, 503),
+      pending()
+    )
     const { value } = await settleDetached(
       microlink.request(URL_TO_FETCH, {
         detach: { webhook: 'https://example.com/hook' }
       })
     )
     expect(value.status).toBe('pending')
-    expect(sessionCalls()).toHaveLength(1)
+    expect(sessionCalls()).toHaveLength(2)
+    expect(sessionCalls()[1][0]).not.toContain('headers=')
   })
 
   test('a detached request that loses the session throws an account error', async () => {
