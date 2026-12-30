@@ -9,7 +9,7 @@ date: '2026-12-30'
 
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
 
-Starting today, the Microlink API can list the pages of a website. Add [sitemap](/docs/api/parameters/sitemap) to a request and you get their URLs as JSON, with the date each page last changed when the site gives one. It works on every plan, and on the free endpoint without an API key.
+Starting today, the Microlink API can list the pages of a website. Add [sitemap](/docs/api/parameters/sitemap) to a request and you get their URLs as JSON, with the date each page last changed when the site gives one. It works on every plan, and without an API key on the free endpoint, which has a [daily limit](/docs/api/basics/rate-limit).
 
 <MultiCodeEditorInteractive mqlCode={{ url: 'https://microlink.io', sitemap: true }} />
 
@@ -39,7 +39,7 @@ curl -G https://pro.microlink.io \
   -d sitemap.limit=2
 ```
 
-The part to read is `data.sitemap`, with the pages and the `cursor` that gets the next ones:
+The part to read is `data.sitemap`, with the pages and the `cursor` that gets the next ones. Here is the answer, formatted and without the fields that this request does not use:
 
 ```json
 {
@@ -75,7 +75,7 @@ The `url` sets how much of the site is listed. `https://microlink.io` lists the 
 
 Four options narrow or widen the list:
 
-- **`include`** keeps the pages whose path matches, such as `/docs/*`. It takes up to 20 patterns.
+- **`include`** keeps the pages whose path matches, such as `/docs/*`. The `*` matches any text, and a pattern without it matches that path only. It takes up to 20 patterns.
 - **`exclude`** leaves out the pages whose path matches, and wins over `include`.
 - **`subdomains`** adds the pages of the subdomains that the sitemaps name.
 - **`limit`** sets the most pages in one answer, from 1 to 50,000. The default is 10,000, and an answer also stops at about 8&nbsp;MB. In the SDK, it is the most pages in total, and there is no default.
@@ -131,7 +131,7 @@ When there is none, or none of the files named in `robots.txt` can be read, it c
 
 Some sites refuse requests that come from a data center, even for their sitemap. With a paid API key, the API asks for a blocked file again through a proxy. You change nothing in the request, and the `x-fetch-mode` response header ends in `-proxy` when it happened.
 
-We tried it on a travel site that blocks these requests. One request listed 48,512 pages in 13 seconds.
+We tried it on a travel site that blocks these requests. One request with `limit` set to 50,000 listed 48,512 pages in 13 seconds.
 
 It does not get past every block. One request reads up to 25 [blocked files](/docs/api/parameters/sitemap#blocked-sites) this way, and fewer on a site that is harder to open. A file that stays blocked is listed in `errors`.
 
@@ -141,7 +141,12 @@ When one sitemap can't be read, you still get the pages of the others, and `erro
 
 On a list that takes several requests, also compare the pages you got with `total`, as `list.mjs` does. A site can stop answering part way, and then pages are missing even when `errors` is empty.
 
-If you follow the `cursor` yourself, look for a [partial answer](/docs/api/parameters/sitemap#partial-answers) first. Its `errors` have a `code` that ends in `TIMEOUT`, or a `total` under half of the highest one you got before. Send that request again with [force](/docs/api/parameters/force) before you go on, because its `cursor` can skip pages. The SDK does this for you, up to 3 times per list, and each repeat counts as 1 request.
+If you follow the `cursor` yourself, check that each answer is not [partial](/docs/api/parameters/sitemap#partial-answers) before you use its `cursor`. An answer is partial when one of these is true:
+
+- An entry in `errors` has a `code` that ends in `TIMEOUT`.
+- The `total` is under half of the highest one you got before.
+
+The `cursor` of a partial answer can skip pages, so send that request again with [force](/docs/api/parameters/force) first. If the second answer is not partial, keep it. The docs say [which one to keep](/docs/api/parameters/sitemap#partial-answers) in the other cases. The SDK does all this for you, up to 3 times per list, and each repeat counts as 1 request.
 
 Two limits to know:
 
@@ -150,7 +155,7 @@ Two limits to know:
 
 ## In your browser, with no code
 
-The [sitemap extractor](/tools/sitemap) runs the same request on a page, with no account. Paste a URL, filter the list by path, then copy it or download it as a text file.
+The [sitemap extractor](/tools/sitemap) lists the pages of a site in your browser, with no account. Paste a URL and it lists the whole site, even when you paste only one of its pages. Filter the list by path, then copy it or download it as a text file.
 
 The dashboard playground has a [Sitemap entry](https://dashboard.microlink.io/playground?product=sitemap) too, once you sign in.
 
