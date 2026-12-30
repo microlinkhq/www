@@ -1,5 +1,8 @@
 const API_KEY_PLACEHOLDER = 'YOUR_API_TOKEN'
 
+const SIGN_IN_FIRST =
+  'It needs an API key, and the free one works: sign in before you press\u00a0play.'
+
 const CONTACT_PAGE = 'https://www.iana.org/contact'
 const BOOK_PAGE =
   'https://books.toscrape.com/catalogue/a-light-in-the-attic_1000/index.html'
@@ -73,8 +76,7 @@ export const TESTED_REQUESTS = [
   {
     id: 'own-function',
     title: 'A value converted by your own function',
-    description:
-      'The page says “In stock (22 available)”, and the function returns the number. It needs an API key, and the free one works: sign in before you press\u00a0play.',
+    description: `The page says “In stock (22 available)”, and the function returns the number. ${SIGN_IN_FIRST}`,
     request: {
       apiKey: API_KEY_PLACEHOLDER,
       url: BOOK_PAGE,
@@ -92,8 +94,7 @@ export const TESTED_REQUESTS = [
   {
     id: 'images',
     title: 'Images without duplicates',
-    description:
-      'The page links to the same painting in several sizes, and the rule keeps the largest. It needs an API key, and the free one works: sign in before you press\u00a0play.',
+    description: `The page links to the same painting in several sizes, and the rule keeps the largest. ${SIGN_IN_FIRST}`,
     request: {
       apiKey: API_KEY_PLACEHOLDER,
       url: 'https://commons.wikimedia.org/wiki/File:Mona_Lisa.jpg',
@@ -115,8 +116,7 @@ export const TESTED_REQUESTS = [
   {
     id: 'network',
     title: 'The data a page loads in the background',
-    description:
-      'The page arrives empty and asks its own API for the quotes. You get that answer as JSON, with every response header. It needs an API key, and the free one works: sign in before you press\u00a0play.',
+    description: `The page arrives empty and asks its own API for the quotes. You get that answer as JSON, with every response header. ${SIGN_IN_FIRST}`,
     request: {
       apiKey: API_KEY_PLACEHOLDER,
       url: 'https://quotes.toscrape.com/scroll',
