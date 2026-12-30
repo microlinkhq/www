@@ -127,8 +127,8 @@ describe('Firecrawl comparison rows', () => {
   test('the caption counts the closing rows only Firecrawl has', () => {
     const firecrawlOnly = row => row.firecrawl === true && !row.microlink
     const lastShared = COMPARISON.rows.findLastIndex(row => !firecrawlOnly(row))
-    expect(COMPARISON.rows.slice(lastShared + 1)).toHaveLength(4)
-    expect(plainText(COMPARISON.caption)).toContain('last four rows')
+    expect(COMPARISON.rows.slice(lastShared + 1)).toHaveLength(3)
+    expect(plainText(COMPARISON.caption)).toContain('last three rows')
   })
 })
 
@@ -136,6 +136,34 @@ describe('Firecrawl features that shipped on both sides', () => {
   const rowOf = feature =>
     COMPARISON.rows.find(row => normalize(row.feature) === feature)
   const noteOf = feature => plainText(rowOf(feature).note)
+
+  test('says both list the pages of a site', () => {
+    expect(rowOf('Site mapping')).toMatchObject({
+      microlink: true,
+      firecrawl: true
+    })
+    const note = normalize(noteOf('Site mapping'))
+    expect(note).toContain('50,000 pages per request')
+    expect(note).toContain('up to 500 sitemap files')
+    expect(note).toContain('the links of one page when the site has none')
+    expect(note).toContain('Firecrawl lists up to 100,000 for 1 credit')
+  })
+
+  test('never counts listing the pages as a Firecrawl win', () => {
+    const limits = HONESTY.items.map(({ description }) => description)
+    expect(limits.join(' ')).toContain(
+      'Microlink lists the pages in the sitemap of a site'
+    )
+    expect([HONESTY.caption, ...limits].join(' ')).not.toMatch(/\bmaps\b/)
+  })
+
+  test('never says Microlink needs the URL list from you', () => {
+    const answers = FAQ_ITEMS.map(faqText)
+    const limits = HONESTY.items.map(({ description }) => description)
+    expect([...answers, ...limits].join(' ')).not.toMatch(
+      /bring the URL list|already know which URLs/
+    )
+  })
 
   test('says Firecrawl also has CSS rules at the base price', () => {
     expect(noteOf('Structured data extraction')).toContain(
