@@ -54,6 +54,7 @@ export const Hero = () => {
   } = useMorePages(result)
 
   const trimmedInput = inputUrl.trim()
+  const site = result && new URL(result.site).host
 
   return (
     <Box as='section' id='hero' css={theme({ width: '100%', minWidth: 0 })}>
@@ -118,12 +119,12 @@ export const Hero = () => {
         {sitemap &&
           (isLoadingMore
             ? 'Loading…'
-            : announcementOf(sitemap, result.filters))}
+            : announcementOf(sitemap, { site, filters: result.filters }))}
       </Box>
 
       {sitemap && (
         <Results
-          site={new URL(result.site).host}
+          site={site}
           sitemap={sitemap}
           filters={result.filters}
           needsRepeat={needsRepeat}
