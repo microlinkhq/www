@@ -214,6 +214,19 @@
             }
           },
           {
+            "name": "crawl",
+            "in": "query",
+            "required": false,
+            "description": "Run the same request on every page of a website with one call. The API lists the pages, requests each one in the background, and keeps the results for 24 hours.",
+            "schema": {
+              "type": "object",
+              "additionalProperties": true
+            },
+            "externalDocs": {
+              "url": "https://microlink.io/docs/api/parameters/crawl"
+            }
+          },
+          {
             "name": "data",
             "in": "query",
             "required": false,
@@ -1647,6 +1660,7 @@
               "EBRWSRFAILED",
               "EBRWSRTIMEOUT",
               "ECONCURRENCY",
+              "ECRAWLNOTFOUND",
               "EDETACHFAILED",
               "EDETACHQUEUE",
               "EDOWNLOAD",

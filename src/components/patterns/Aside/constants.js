@@ -327,6 +327,10 @@ const ROUTES_API = [
         href: '/docs/api/parameters/colorScheme'
       },
       {
+        name: 'crawl',
+        href: '/docs/api/parameters/crawl'
+      },
+      {
         name: 'data',
         href: '/docs/api/parameters/data'
       },

@@ -55,6 +55,7 @@ There are some of the most common workflow you can do with Microlink API:
 - Get a predominant color [palette](/docs/api/parameters/palette) per each image detected.
 - Get the [brand](/docs/api/parameters/brand) of a page: logo, colors, fonts, and the design system behind them.
 - List the pages of a site with [sitemap](/docs/api/parameters/sitemap).
+- Run the same request on every page of a site with [crawl](/docs/api/parameters/crawl).
 - Make easy [embed](/docs/api/parameters/embed) content directly in your HTML markup.
 - Identify [technologies](/docs/api/parameters/insights/technologies) behind a target URL.
 - [prerender](/docs/api/parameters/prerender) mode, useful for getting more information from websites that use client-side frameworks.

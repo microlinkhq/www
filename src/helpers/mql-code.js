@@ -359,7 +359,7 @@ const translateToSdkCalls = ({ sdkMethod, ...options }) => {
     opts: sendsMeta ? { meta, ...rest } : rest
   }
 
-  if (sdkMethod === 'metadata' || !methodsSendSameOptions(rest)) {
+  if (sdkMethod === 'metadata' || rest.crawl || !methodsSendSameOptions(rest)) {
     return [metadataCall]
   }
 
