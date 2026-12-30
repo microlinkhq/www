@@ -101,6 +101,16 @@ Too many concurrent requests (limit: N). Wait for one to finish or upgrade your 
 
 Without an API key, each IP address runs up to 2 requests at the same time. With the free key, up to 2 copies of the same function run at once per URL. The free API key answers with the same code when it goes over its limit, and so does a paid key: paid plans run {PAID_CONCURRENCY}. Wait a second and retry, or upgrade to a bigger [plan](/pricing). See [rate limit](/docs/api/basics/rate-limit/).
 
+## ECRAWLNOTFOUND
+
+**Message**
+
+There is no crawl to read: it never started or is not kept anymore. Send the request without `crawl.cursor` and `crawl.start` to start it.
+
+**Solution**
+
+A [crawl](/docs/api/parameters/crawl) call with a [cursor](/docs/api/parameters/crawl#cursor), or with [start](/docs/api/parameters/crawl#start) set to `false`, only reads a crawl that exists. Check that the other parameters are the ones that started it, or start it again without those two. A new crawl requests every page again.
+
 ## EDETACHFAILED
 
 **Message**
@@ -111,6 +121,8 @@ The request did not finish after several attempts.
 
 A [detached](/docs/api/parameters/detach) request was started several times and never finished, so the API stopped trying. The same request answers with this error for {DETACHED_RESULT_HOURS} hours. Send it again with a different [timeout](/docs/api/parameters/timeout), or a new [cacheKey](/docs/api/parameters/cacheKey) on pro, to queue a new one, and [contact us](mailto:hello@microlink.io) with the URL if it keeps happening.
 
+In the pages of a [crawl](/docs/api/parameters/crawl#failed-pages), it means that the crawl ended before that page had a result.
+
 ## EDETACHQUEUE
 
 **Message**
@@ -119,7 +131,7 @@ The request could not be queued. Send it again.
 
 **Solution**
 
-A [detached](/docs/api/parameters/detach) request could not be added to the queue, so nothing was started. This is not a final answer: send the same request again after the seconds in the `Retry-After` header.
+A [detached](/docs/api/parameters/detach) request could not be added to the queue, so nothing was started. A [crawl](/docs/api/parameters/crawl) answers it too, when it could not be started or read. This is not a final answer: send the same request again after the seconds in the `Retry-After` header.
 
 ## EDOWNLOAD
 
@@ -439,6 +451,8 @@ A [pdf.headerTemplate](/docs/api/parameters/pdf/headerTemplate) or [pdf.footerTe
 A search is rejected when it cannot use one of its [date or site filters](/docs/guides/search/filters#errors).
 
 [sitemap](/docs/api/parameters/sitemap) is rejected when it gets an option or a value it does not take, such as a `limit` over 50,000, a pattern that does not start with `/`, or a `cursor` of another site. See [every case](/docs/api/parameters/sitemap#rejected-requests).
+
+[crawl](/docs/api/parameters/crawl) is rejected without a `limit`, and when it is combined with [force](/docs/api/parameters/force), [embed](/docs/api/parameters/embed) or [sitemap](/docs/api/parameters/sitemap). See [every case](/docs/api/parameters/crawl#rejected-requests).
 
 [detach](/docs/api/parameters/detach) is rejected when combined with [force](/docs/api/parameters/force), when the URL and request headers are too large to queue, or on an endpoint that does not support it.
 

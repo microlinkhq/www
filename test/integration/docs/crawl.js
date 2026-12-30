@@ -1,0 +1,83 @@
+import { describe, expect, test } from 'vitest'
+
+import { flattenObject, mqlCode } from '../../../src/helpers/mql-code'
+import { CRAWL_PAGE, crawlExamples } from '../../utils/crawl-docs'
+import { codeFences, read } from '../../utils/mql-examples'
+
+const LANGUAGES = ['cURL', 'JavaScript', 'Python', 'Ruby', 'PHP', 'Golang']
+
+const OPTIONS = ['limit', 'include', 'exclude', 'pageSize', 'cursor', 'start']
+
+const page = read(CRAWL_PAGE)
+
+const answers = codeFences(page)
+  .filter(code => code.includes('"status": "'))
+  .map(JSON.parse)
+
+const answerOf = status =>
+  answers.find(answer => answer.status === status).data.crawl
+
+const codesIn = pattern =>
+  Array.from(page.matchAll(pattern), ([, code]) => code)
+
+describe('the crawl parameter page', () => {
+  test('has a section for each option', () => {
+    const sections = page
+      .split('\n## Options\n')[1]
+      .split('\n## ')[0]
+      .matchAll(/^### (\w+)$/gm)
+    expect(Array.from(sections, ([, name]) => name)).toEqual(OPTIONS)
+  })
+
+  test.each(LANGUAGES)('%s sends every option of each example', language => {
+    expect(crawlExamples()).not.toHaveLength(0)
+    for (const { url, ...options } of crawlExamples()) {
+      const snippet = decodeURIComponent(mqlCode(url, options)[language])
+      for (const [name, value] of Object.entries(flattenObject(options))) {
+        expect(snippet).toContain(name.split('.').at(-1))
+        if (value !== true) expect(snippet).toContain(String(value))
+      }
+    }
+  })
+
+  test('every request it shows has a limit', () => {
+    const byHand = codeFences(page).filter(code =>
+      /https:\/\/(?:api|pro)\.microlink\.io/.test(code)
+    )
+    expect(byHand).toHaveLength(2)
+    byHand.forEach(code => expect(code).toContain('crawl.limit'))
+    crawlExamples().forEach(({ crawl }) =>
+      expect(crawl.limit).toBeGreaterThan(0)
+    )
+  })
+
+  test('the requests written by hand send only options that exist', () => {
+    const sent = codeFences(page).flatMap(code =>
+      Array.from(code.matchAll(/crawl\.(\w+)["=]/g), ([, name]) => name)
+    )
+    expect(sent).not.toHaveLength(0)
+    expect(OPTIONS).toEqual(expect.arrayContaining(sent))
+  })
+
+  test('the counts of the final answer add up, and those of a running one do not', () => {
+    const ended = answerOf('success')
+    const running = answerOf('pending')
+    expect(ended.completed + ended.failed).toBe(ended.total)
+    expect(running.completed + running.failed).toBeLessThan(running.total)
+    expect(running.total).toBe(ended.total)
+  })
+
+  test('a page it shows has data or an error, never both', () => {
+    const { pages } = answerOf('success')
+    pages.forEach(({ data, error }) =>
+      expect([data, error].filter(Boolean)).toHaveLength(1)
+    )
+    const urls = pages.map(({ url }) => url)
+    expect(urls).toEqual(urls.toSorted())
+  })
+
+  test('the error of the page it shows is in its table', () => {
+    const [failed] = answerOf('success').pages.filter(({ error }) => error)
+    expect(codesIn(/^\| `(E\w+)` \|/gm)).toContain(failed.error.code)
+  })
+})

@@ -9,7 +9,7 @@ import { Type, TypeContainer } from 'components/markdown/Type'
 Type: <TypeContainer><Type children='<boolean>'/> | <Type children='<object>'/></TypeContainer><br/>
 Default: <Type children='false'/>
 
-It lists the pages of a site, even when the site has no sitemap file, so you can map a website before you extract, audit or migrate it.
+It lists the pages of a site, even when the site has no sitemap file, so you can map a website before you extract, audit or migrate it. To run a request on each of those pages, use [crawl](/docs/api/parameters/crawl).
 
 <MultiCodeEditorInteractive mqlCode={{
     url: 'https://microlink.io',

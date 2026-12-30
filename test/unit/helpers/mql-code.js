@@ -1477,6 +1477,32 @@ const { value } = await microlink.function(
     })
   })
 
+  describe('crawl', () => {
+    const crawl = { include: '/docs/*', limit: 2 }
+
+    test.each([
+      {},
+      { markdown: true },
+      { screenshot: true },
+      { pdf: true },
+      { data: { title: { selector: 'h1' } } },
+      { insights: { technologies: true, lighthouse: false } }
+    ])('stays on one metadata call next to %j', options => {
+      const { JavaScript } = mqlCode(testUrl, { crawl, ...options })
+      expect(JavaScript).toContain('const data = await microlink.metadata(')
+      expect(JavaScript).toContain('crawl: {')
+      expect(JavaScript.match(/await /g)).toHaveLength(1)
+    })
+
+    test('needs an API key only with a webhook', () => {
+      const webhook = 'https://example.com/microlink'
+      const keyIn = options =>
+        mqlCode(testUrl, { crawl, ...options }).cURL.includes('x-api-key')
+      expect(keyIn({})).toBe(false)
+      expect(keyIn({ detach: { webhook } })).toBe(true)
+    })
+  })
+
   describe('sitemap', () => {
     const javaScriptOf = options => mqlCode(testUrl, options).JavaScript
     const callOf = options =>

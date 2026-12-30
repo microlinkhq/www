@@ -55,6 +55,8 @@ A [detached](/docs/api/parameters/detach) request counts twice: the first reques
 
 A [sitemap](/docs/api/parameters/sitemap) call counts as one request, whatever the number of pages it returns. Each call with a `cursor` is another request.
 
+A [crawl](/docs/api/parameters/crawl) counts one request for the call that starts it, one for each page it requests, failed pages included, and one for each call that reads its progress or its pages. A page that is already in the cache at the edge is free. All your crawls together use at most half of your concurrent requests.
+
 If you often reach the daily quota, upgrade from [your dashboard](https://dashboard.microlink.io/subscriptions).
 
 ## Time and cache limits
