@@ -15,7 +15,7 @@ Starting today, the Microlink API can list the pages of a website. Add [sitemap]
 
 **TL;DR**
 
-- One request lists up to **50,000 pages**, and a `cursor` gets the next ones.
+- One request lists 10,000 pages by default, and up to **50,000 pages** with `limit`. A `cursor` gets the next ones.
 - On December 30, 2026, microlink.io answered with **605 pages in under a second**.
 - The [SDK](/docs/sdk/methods/sitemap) follows the cursor for you. It listed **815,627 pages** of figma.com in 17 requests.
 - A site with no sitemap file still gets an answer: the links on the page you send.
@@ -78,7 +78,7 @@ Four options narrow or widen the list:
 - **`include`** keeps the pages whose path matches, such as `/docs/*`. It takes up to 20 patterns.
 - **`exclude`** leaves out the pages whose path matches, and wins over `include`.
 - **`subdomains`** adds the pages of the subdomains that the sitemaps name.
-- **`limit`** sets the most pages in one answer, from 1 to 50,000. The default is 10,000. In the SDK, it is the most pages in total, and there is no default.
+- **`limit`** sets the most pages in one answer, from 1 to 50,000. The default is 10,000, and an answer also stops at about 8&nbsp;MB. In the SDK, it is the most pages in total, and there is no default.
 
 ## The SDK follows the cursor for you
 
@@ -100,7 +100,7 @@ for await (const { url, lastmod } of list) {
 console.log(count, 'of', list.total, 'pages', list.errors)
 ```
 
-Run it with `node list.mjs`. On December 30, 2026 it ended with `605 of 605 pages []`, and the request behind it took under a second. The loop gives you the pages one by one and asks for more only when it runs out. If you want an array instead, `await` the same call and read its `pages`.
+Set `MICROLINK_API_KEY` to your key, or leave `apiKey` out to use the free endpoint, and run it with `node list.mjs`. On December 30, 2026 it ended with `605 of 605 pages []`, and the request behind it took under a second. The loop gives you the pages one by one and asks for more only when it runs out. If you want an array instead, `await` the same call and read its `pages`.
 
 We ran the same loop on figma.com that day. It got 815,627 pages, none repeated, in 17 requests. One of the site's sitemaps answered with a 500, and `list.errors` named it.
 
@@ -117,7 +117,7 @@ The API looks for a sitemap in this order, and stops at the first place that has
 1. The sitemaps named in `robots.txt`.
 2. `/sitemap.xml`, then `/sitemap-index.xml`.
 
-When there is none, it collects the links on the page you send. That is a shorter list, because it covers one page and not the whole site. The front page of Hacker News, which has no sitemap, gave 134 addresses that way.
+When there is none, or none of the files named in `robots.txt` can be read, it collects the links on the page you send. That is a shorter list, because it covers one page and not the whole site. The front page of Hacker News, which has no sitemap, gave 134 addresses that way.
 
 ## Blocked sites, on paid plans
 
@@ -129,11 +129,11 @@ It does not get past every block. One request reads up to 25 [blocked files](/do
 
 ## Check that a list is complete
 
-A sitemap that fails does not fail the request. You get the pages of the others, and `errors` has a `url`, a `code` and a `message` for what is missing.
+When one sitemap can't be read, you still get the pages of the others, and `errors` has a `url`, a `code` and a `message` for what is missing.
 
 On a list that takes several requests, also compare the pages you got with `total`, as `list.mjs` does. A site can stop answering part way, and then pages are missing even when `errors` is empty.
 
-If you follow the `cursor` yourself, look for a [partial answer](/docs/api/parameters/sitemap#partial-answers) first. It has a `code` that ends in `TIMEOUT`, or a `total` under half of the highest one you got before. Send that request again with [force](/docs/api/parameters/force) before you go on, because its `cursor` can skip pages. The SDK does this for you, up to 3 times per list, and each repeat counts as 1 request.
+If you follow the `cursor` yourself, look for a [partial answer](/docs/api/parameters/sitemap#partial-answers) first. Its `errors` have a `code` that ends in `TIMEOUT`, or a `total` under half of the highest one you got before. Send that request again with [force](/docs/api/parameters/force) before you go on, because its `cursor` can skip pages. The SDK does this for you, up to 3 times per list, and each repeat counts as 1 request.
 
 Two limits to know:
 
