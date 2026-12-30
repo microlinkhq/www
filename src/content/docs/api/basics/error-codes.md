@@ -296,9 +296,9 @@ The document is too deeply nested, or leaves too many tags unclosed, to read as 
 
 **Solution**
 
-The target breaks one of two limits. Its tags are nested more than 512 levels deep, or it leaves formatting tags such as `<b>` or `<font>` unclosed and HTML parsing copies them into each element that follows, past 2MiB of copied markup. XML and other documents whose tags do not close the way HTML expects are the usual cause.
+The target breaks one of two limits. Its tags are nested more than 512 levels deep, or it leaves formatting tags such as `<b>` or `<font>` unclosed and HTML parsing copies them into each element that follows, past 2 MiB of copied markup. XML and other documents whose tags do not close the way HTML expects are the usual cause.
 
-Request the file directly, or pass a page that is HTML.
+If the target is not HTML, request the file directly, or pass a page that is HTML. If it is an HTML page you control, close its tags, and nest them at most 512 levels deep.
 
 ## EIMAGESIZE
 
