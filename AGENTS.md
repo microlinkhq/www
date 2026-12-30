@@ -27,6 +27,7 @@ Concise rules for building accessible, fast, delightful UIs. Use MUST/SHOULD/NEV
 The required `test` check runs unit and integration only, so an outage elsewhere never fails it. `.github/workflows/deploy-routes.yml` runs `test/e2e/agent-routes.js` against every www deploy, previews included. `.github/workflows/live.yml` runs all three layers every night, after `build:data`, so the tests that need downloaded data run there.
 
 - MUST: Mirror the source path under the layer folder (`src/helpers/x.js` → `test/unit/helpers/x.js`). Shared helpers stay in `test/utils/`.
+- MUST: Make temp folders under `os.tmpdir()`, never a hardcoded `/tmp`. `test/utils/temp-root.js` (vitest `globalSetup`) points `TMPDIR` at one folder per run and removes it at the end, and the next run removes what a killed run left. A child process given its own `env` keeps `TMPDIR` in it.
 
 ## Demo Correctness
 

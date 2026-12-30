@@ -54,6 +54,7 @@ const unit = {
 
 export default defineConfig({
   test: {
+    globalSetup: ['./test/utils/temp-root.js'],
     projects: [
       unit,
       { ...project('integration'), resolve: { alias: [INTEGRATIONS_MANIFEST] } },
