@@ -725,7 +725,7 @@ exports[`alternative page structured data > firecrawl 1`] = `
         "name": "Can Microlink convert PDFs and office documents like Firecrawl?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. Point the same request at a web page, a PDF, or a docx, xlsx, or pptx file. Microlink converts the document to an HTML DOM at fetch time, so the identical markdown request works across all of them. A YouTube URL even returns the video’s caption transcript as the markdown body. Firecrawl parses web-hosted and local PDFs too; the difference is the price. Converting 2,000 reports of 40 pages a month takes at least 80,000 Firecrawl credits, which fit its $99 Standard plan. On Microlink that is 2,000 requests, the $19 Hobby plan. Scanned PDFs are the exception: Firecrawl reads them with OCR, and Microlink needs a PDF with a text layer."
+          "text": "Yes. Point the same request at a web page, a PDF, or a docx, xlsx, or pptx file. Microlink converts the document to an HTML DOM at fetch time, so the identical markdown request works across all of them. A YouTube URL even returns the video’s caption transcript as the markdown body. Firecrawl parses PDFs and office files too, web-hosted or local; the difference is the price of a PDF. Converting 2,000 reports of 40 pages a month takes at least 80,000 Firecrawl credits, which fit its $99 Standard plan. On Microlink that is 2,000 requests, the $19 Hobby plan. Scanned PDFs are the exception: Firecrawl reads them with OCR, and Microlink needs a PDF with a text layer."
         }
       },
       {
@@ -733,7 +733,7 @@ exports[`alternative page structured data > firecrawl 1`] = `
         "name": "Which Firecrawl scrape formats can I move to Microlink?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Emails, phone numbers, links, images, HTML, and Markdown each become one data rule, and all of them fit in one request. CSS rules from the parse format become data rules too, and those can also return a price with its currency or check a value against a list, a range, or a pattern. The network format becomes the network parameter, which returns every response header and needs an API key. The json format with a prompt has no equivalent: you write the selectors yourself."
+          "text": "Emails, phone numbers, links, images, HTML, and Markdown each become one data rule, and all of them fit in one request. CSS rules from the parse format become data rules too, and those can also return a price with its currency, check a value against a list, a range, or a pattern, or convert it with a function you write. The dedupe option of images becomes an image rule with dedupe, which needs an API key. The network format becomes the network parameter, which returns every response header and needs an API key. The json format with a prompt has no equivalent: you write the selectors yourself."
         }
       },
       {
@@ -741,7 +741,7 @@ exports[`alternative page structured data > firecrawl 1`] = `
         "name": "What about crawling, search, and monitoring?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Crawling and monitoring are Firecrawl’s territory: Microlink converts one URL per call and does not watch pages for changes. It does list the pages in the sitemap of a site, or the links of one page when there is none. You own the loop and the diffing. Search is covered: Microlink Search returns normalized JSON for AI agents across 10 surfaces, where every result exposes a lazy .markdown() helper to expand top matches into LLM-ready content."
+          "text": "Crawling and monitoring are Firecrawl’s territory: Microlink converts one URL per call and does not watch pages for changes. It does list the pages in the sitemap of a site, or the links of one page when there is none. You own the loop and the diffing. Search is covered: Microlink Search returns normalized JSON for AI agents across 10 surfaces, where every result exposes a lazy .markdown() helper to expand top matches into LLM-ready content. It can keep only the dates and sites you choose."
         }
       },
       {

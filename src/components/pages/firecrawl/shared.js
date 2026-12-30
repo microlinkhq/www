@@ -23,7 +23,7 @@ const COMPETITOR_FREE_CREDITS = 1000
 const LLM_FORMAT_SURCHARGE = 4
 const LLM_FORMAT_CREDITS = 1 + LLM_FORMAT_SURCHARGE
 const DAYS_PER_MONTH = 30
-const CHECKED_AT = '2026-12-26'
+const CHECKED_AT = '2026-12-30'
 
 const PDF_JOB_REPORTS = 2000
 const PDF_JOB_PAGES = 40
@@ -224,7 +224,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Can Microlink convert PDFs and office documents like Firecrawl?',
-    text: `Yes. Point the same request at a web page, a PDF, or a docx, xlsx, or pptx file. Microlink converts the document to an HTML DOM at fetch time, so the identical markdown request works across all of them. A YouTube URL even returns the video’s caption transcript as the markdown body. Firecrawl parses web\u2011hosted and local PDFs too; the difference is the price. ${PDF_JOB_MATH} Scanned PDFs are the exception: Firecrawl reads them with OCR, and Microlink needs a PDF with a text\u00a0layer.`
+    text: `Yes. Point the same request at a web page, a PDF, or a docx, xlsx, or pptx file. Microlink converts the document to an HTML DOM at fetch time, so the identical markdown request works across all of them. A YouTube URL even returns the video’s caption transcript as the markdown body. Firecrawl parses PDFs and office files too, web\u2011hosted or local; the difference is the price of a\u00a0PDF. ${PDF_JOB_MATH} Scanned PDFs are the exception: Firecrawl reads them with OCR, and Microlink needs a PDF with a text\u00a0layer.`
   },
   {
     question: 'Which Firecrawl scrape formats can I move to Microlink?',
@@ -235,7 +235,10 @@ export const FAQ_ITEMS = [
           one <Link href='/docs/api/parameters/data'>data</Link> rule, and all
           of them fit in one request. CSS rules from the <b>parse</b> format
           become data rules too, and those can also return a price with its
-          currency or check a value against a list, a range, or a&nbsp;pattern.
+          currency, check a value against a list, a range, or a pattern, or
+          convert it with a function you write. The <b>dedupe</b> option of
+          images becomes an image rule with <b>dedupe</b>, which needs an
+          API&nbsp;key.
         </div>
         <div>
           The <b>network</b> format becomes the{' '}
@@ -263,7 +266,9 @@ export const FAQ_ITEMS = [
           Search is covered: <Link href='/search'>Microlink&nbsp;Search</Link>{' '}
           returns normalized JSON for AI agents across 10 surfaces, where every
           result exposes a lazy <b>.markdown()</b> helper to expand top matches
-          into LLM&#8209;ready&nbsp;content.
+          into LLM&#8209;ready content. It can keep only the{' '}
+          <Link href='/docs/guides/search/filters'>dates and sites</Link>{' '}
+          you&nbsp;choose.
         </div>
       </>
     )
@@ -343,7 +348,7 @@ const COMPARISON_DATA = [
     feature: 'PDF parsing (PDF →\u00a0markdown)',
     microlink: true,
     firecrawl: true,
-    note: 'Microlink also converts docx, xlsx, and pptx documents with the same request. It needs a text layer in the PDF; Firecrawl also reads scanned PDFs with\u00a0OCR.'
+    note: 'Both also convert docx, xlsx, and pptx files. Microlink needs a text layer in the PDF; Firecrawl also reads scanned PDFs with\u00a0OCR.'
   },
   {
     feature: 'Structured data\u00a0extraction',
@@ -356,7 +361,7 @@ const COMPARISON_DATA = [
     feature: 'Prices with currency and checked\u00a0values',
     microlink: true,
     firecrawl: 'Partial',
-    note: `A Microlink rule returns a price with its currency, or a value only when it fits a list, a range, or a pattern. Firecrawl’s CSS rules return text, HTML, or an attribute. Its product format reads prices on product pages, and its JSON format takes a schema for +${LLM_FORMAT_SURCHARGE}\u00a0credits.`
+    note: `A Microlink rule returns a price with its currency, a value only when it fits a list, a range, or a pattern, or what your own function makes of\u00a0it. Firecrawl’s CSS rules return text, HTML, or an attribute. Its product format reads prices on product pages, and its JSON format takes a schema for +${LLM_FORMAT_SURCHARGE}\u00a0credits.`
   },
   {
     feature: 'Phone\u00a0numbers',
@@ -370,8 +375,39 @@ const COMPARISON_DATA = [
       <>
         Microlink’s <Link href='/docs/api/parameters/network'>network</Link>{' '}
         returns every response header and needs an API key. Firecrawl returns
-        only the content type, and also matches scripts, documents,
-        and&nbsp;iframes.
+        only the content type, and also matches scripts, documents, and iframes.
+        Both return up to 20 bodies of 2&nbsp;MiB per&nbsp;page.
+      </>
+    ),
+    microlink: true,
+    firecrawl: true
+  },
+  {
+    feature: 'Images without\u00a0duplicates',
+    note: (
+      <>
+        Both keep the largest copy of each image. Microlink compares up to 50
+        per request, from the{' '}
+        <Link href='/docs/api/parameters/data#images-without-duplicates'>
+          elements you select
+        </Link>
+        , and needs an API key. Firecrawl can also label each image as a photo,
+        a logo, or an&nbsp;icon.
+      </>
+    ),
+    microlink: true,
+    firecrawl: true
+  },
+  {
+    feature: 'Web search by date and\u00a0site',
+    note: (
+      <>
+        Microlink takes a{' '}
+        <Link href='/docs/guides/search/filters'>
+          first day, a last day, and up to 10 domains
+        </Link>
+        . Firecrawl also sorts by date, searches research papers, and returns
+        the content of each result in the same&nbsp;call.
       </>
     ),
     microlink: true,
@@ -452,10 +488,12 @@ const COMPARISON_DATA = [
     note: (
       <>
         Microlink’s <Link href='/docs/api/parameters/sitemap'>sitemap</Link>{' '}
-        lists up to 50,000 pages per request, with a cursor for more. It reads
-        up to 500 sitemap files, or the links of one page when the site has
-        none. Firecrawl lists up to 100,000 for 1&nbsp;credit, and adds pages
-        from search results and earlier&nbsp;crawls.
+        lists up to 50,000 pages per request, with a cursor for more, and
+        filters them by path. It reads up to 500 sitemap files, or the links of
+        one page when the site has none. Firecrawl lists up to 100,000 for
+        1&nbsp;credit. It also adds pages from search results and earlier
+        crawls, orders them by a search text, and can leave out addresses with a
+        query string, which Microlink doesn’t&nbsp;do.
       </>
     ),
     microlink: true,
@@ -574,12 +612,12 @@ const HONESTY_ITEMS = [
   {
     title: 'Discovery and change\u00a0monitoring',
     description:
-      'Firecrawl bundles search\u2011and\u2011scrape in one call, crawls whole sites, and watches pages for changes with webhook, email, and Slack alerts. Microlink lists the pages in the sitemap of a site, or the links of one page when there is none, and leaves requesting each one, scheduling, and diffing to\u00a0you.'
+      'Firecrawl bundles search\u2011and\u2011scrape in one call, crawls whole sites, orders the pages of a site by a search text, and watches pages for changes with webhook, email, and Slack alerts. Microlink lists the pages in the sitemap of a site, or the links of one page when there is none, and leaves requesting each one, scheduling, and diffing to\u00a0you.'
   },
   {
     title: 'Natural\u2011language\u00a0extraction',
     description:
-      'Firecrawl extracts structured data from a plain\u2011English prompt or a JSON Schema, on top of its own CSS rules. Microlink only takes CSS selectors: precise and deterministic, but you write\u00a0them.'
+      'Firecrawl extracts structured data from a plain\u2011English prompt or a JSON Schema, on top of its own CSS rules. Microlink takes CSS selectors and functions of yours: precise and deterministic, but you write\u00a0them.'
   },
   {
     title: 'Self\u2011hosting the whole\u00a0platform',

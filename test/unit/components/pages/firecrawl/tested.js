@@ -14,7 +14,7 @@ const textOf = html => html.replace(/<[^>]+>/g, '')
 
 test('shows the day the requests ran, whatever the reader’s timezone', () => {
   expect(renderMarkup(<TestedRequests />)).toContain(
-    '<time dateTime="2026-12-26">December 26, 2026</time>'
+    '<time dateTime="2026-12-30">December 30, 2026</time>'
   )
 })
 

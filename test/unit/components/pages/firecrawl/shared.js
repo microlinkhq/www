@@ -26,7 +26,7 @@ const faqAbout = topic =>
 
 describe('Firecrawl pricing claims', () => {
   test('does not claim 403 or 404 pages are billed while keeping rollover limits', () => {
-    expect(PRICE_COMPARISON.competitor.checkedAt).toBe('2026-12-26')
+    expect(PRICE_COMPARISON.competitor.checkedAt).toBe('2026-12-30')
 
     const items = PRICE_COMPARISON.competitor.items.map(itemText)
     expect(items).toContain('Unused credits don’t roll over')
@@ -147,6 +147,36 @@ describe('Firecrawl features that shipped on both sides', () => {
     expect(note).toContain('up to 500 sitemap files')
     expect(note).toContain('the links of one page when the site has none')
     expect(note).toContain('Firecrawl lists up to 100,000 for 1 credit')
+  })
+
+  test('says what a site map still lacks on Microlink', () => {
+    expect(noteOf('Site mapping')).toContain(
+      'orders them by a search text, and can leave out addresses with a query string, which Microlink doesn’t'
+    )
+  })
+
+  test('says both filter a search by date and site, and what only Firecrawl adds', () => {
+    expect(rowOf('Web search by date and site')).toMatchObject({
+      microlink: true,
+      firecrawl: true
+    })
+    expect(noteOf('Web search by date and site')).toContain(
+      'Firecrawl also sorts by date'
+    )
+  })
+
+  test('says both drop duplicated images', () => {
+    expect(rowOf('Images without duplicates')).toMatchObject({
+      microlink: true,
+      firecrawl: true
+    })
+    expect(noteOf('Images without duplicates')).toContain('needs an API key')
+  })
+
+  test('says both convert office files', () => {
+    expect(noteOf('PDF parsing (PDF → markdown)')).toContain(
+      'Both also convert docx, xlsx, and pptx files'
+    )
   })
 
   test('never counts listing the pages as a Firecrawl win', () => {
