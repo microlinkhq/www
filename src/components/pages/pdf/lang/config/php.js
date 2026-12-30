@@ -80,13 +80,9 @@ $ch = curl_init("https://api.microlink.io?$query");
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 curl_setopt($ch, CURLOPT_TIMEOUT, 120);
 
-try {
-  $body = curl_exec($ch);
-  if ($body === false) throw new RuntimeException(curl_error($ch));
-  $code = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
-} finally {
-  curl_close($ch);
-}
+$body = curl_exec($ch);
+if ($body === false) throw new RuntimeException(curl_error($ch));
+$code = curl_getinfo($ch, CURLINFO_RESPONSE_CODE);
 
 $res = json_decode($body, true, 512, JSON_THROW_ON_ERROR);
 
