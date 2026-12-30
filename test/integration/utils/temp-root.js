@@ -3,7 +3,7 @@ import { once } from 'node:events'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
-import { describe, expect, onTestFinished, test, vi } from 'vitest'
+import { afterEach, describe, expect, onTestFinished, test, vi } from 'vitest'
 
 import setup from '../../utils/temp-root'
 
@@ -54,6 +54,11 @@ const runVitest = async (tmp, body) => {
 const sandbox = () => fs.mkdtempSync(path.join(os.tmpdir(), 'temp-root-'))
 
 describe('temp root', () => {
+  afterEach(() => {
+    vi.unstubAllEnvs()
+    vi.restoreAllMocks()
+  })
+
   test('test files see the folder of their run as the system temp folder', () => {
     const own = os.tmpdir()
     expect(path.basename(path.dirname(own))).toBe(ROOT_NAME)
@@ -98,8 +103,8 @@ describe('temp root', () => {
       const tmp = sandbox()
       const root = path.join(tmp, ROOT_NAME)
       const outside = path.join(tmp, 'outside')
-      const kept = [String(process.pid), '1', 'notes'].map(name =>
-        path.join(root, name)
+      const kept = [String(process.pid), '1', 'notes', '1st', 'run-1'].map(
+        name => path.join(root, name)
       )
       for (const dir of [...kept, outside]) {
         fs.mkdirSync(dir, { recursive: true })
@@ -115,7 +120,7 @@ describe('temp root', () => {
   )
 
   test(
-    'a folder that cannot be removed does not fail the run',
+    'a folder that cannot be removed is reported and does not stop the run',
     async () => {
       const tmp = sandbox()
       const killed = await runVitest(
@@ -124,7 +129,12 @@ describe('temp root', () => {
       )
       fs.chmodSync(killed.made, 0o500)
       onTestFinished(() => fs.chmodSync(killed.made, 0o700))
-      expect((await runVitest(tmp, '')).status).toBe(0)
+      vi.stubEnv('TMPDIR', tmp)
+      const stderr = vi.spyOn(process.stderr, 'write').mockReturnValue(true)
+      setup()()
+      expect(stderr).toHaveBeenCalledExactlyOnceWith(
+        expect.stringContaining(path.dirname(killed.made))
+      )
       expect(fs.existsSync(killed.made)).toBe(true)
     },
     TEST_TIMEOUT
@@ -135,7 +145,6 @@ describe('temp root', () => {
     const own = path.join(tmp, ROOT_NAME, String(process.pid))
     fs.mkdirSync(path.join(own, 'stale'), { recursive: true })
     vi.stubEnv('TMPDIR', tmp)
-    onTestFinished(() => vi.unstubAllEnvs())
     const teardown = setup()
     expect(fs.readdirSync(own)).toEqual([])
     teardown()
@@ -148,7 +157,6 @@ describe('temp root', () => {
     const tmp = sandbox()
     const env = envFor(tmp)
     for (const [name, value] of Object.entries(env)) vi.stubEnv(name, value)
-    onTestFinished(() => vi.unstubAllEnvs())
     const teardown = setup()
     expect(process.env.TMPDIR).toBe(
       path.join(tmp, ROOT_NAME, String(process.pid))
