@@ -3,6 +3,7 @@ title: 'Function: Browser interaction'
 description: 'Use Puppeteer to interact with a headless browser: click, wait, navigate, extract data, and combine with other Microlink parameters.'
 ---
 
+import { SdkExample } from 'components/markdown/SdkExample'
 import { Figcaption } from 'components/markdown/Figcaption'
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
 import { Link } from 'components/elements/Link'
@@ -10,6 +11,13 @@ import { Link } from 'components/elements/Link'
 Microlink functions can interact with a browser. 
 
 `page` is a [Puppeteer Page](https://pptr.dev/api/puppeteer.page) for the URL you asked for:
+
+<SdkExample mqlCode={{
+  url: 'https://example.com',
+  function: `({ page }) =>
+  page.$eval('title', el => el.textContent.trim())`,
+  meta: false
+}}>
 
 ```js
 import createClient from 'microlink.io'
@@ -23,6 +31,8 @@ const result = await microlink.function('https://example.com', scrape)
 
 console.log(result.value) // 'Example Domain'
 ```
+
+</SdkExample>
 
 Start with the high-level helpers before reaching for lower-level APIs:
 
@@ -53,22 +63,42 @@ Two methods extend `page`:
 
 Puppeteer helpers let you interact with the page before extracting data:
 
+<SdkExample mqlCode={{
+  url: 'https://www.scrapingcourse.com/button-click',
+  function: `({ page }) =>
+  page.click('#load-more-btn')
+    .then(() => page.waitForSelector('.product-item:nth-child(13)'))
+    .then(() => page.$$eval('.product-name', items =>
+      items.map(el => el.textContent.trim())
+    ))`,
+  meta: false
+}}>
+
 ```js
 const scrapeAfterClick = ({ page }) =>
-  page.click('button.load-more')
-    .then(() => page.waitForSelector('.results'))
-    .then(() => page.$$eval('.results li', items =>
+  page.click('#load-more-btn')
+    .then(() => page.waitForSelector('.product-item:nth-child(13)'))
+    .then(() => page.$$eval('.product-name', items =>
       items.map(el => el.textContent.trim())
     ))
 
-const result = await microlink.function('https://example.com/catalog', scrapeAfterClick)
+const result = await microlink.function('https://www.scrapingcourse.com/button-click', scrapeAfterClick)
 ```
+
+</SdkExample>
 
 Replace fixed waits like `page.waitForTimeout(3000)` with [page.waitForSelector](https://pptr.dev/api/puppeteer.page.waitforselector) or [page.waitForNavigation](https://pptr.dev/api/puppeteer.page.waitfornavigation) whenever possible. They are faster and more reliable.
 
 ## Combine with other parameters
 
 Because [function](/docs/api/parameters/function) is just another Microlink parameter, you can prepare the page before your function runs using [scripts](/docs/api/parameters/scripts), [modules](/docs/api/parameters/modules), [click](/docs/api/parameters/click), or [waitForSelector](/docs/api/parameters/waitForSelector). In the SDK they travel as the third argument of `run`:
+
+<SdkExample mqlCode={{
+  url: 'https://microlink.io',
+  function: '({ page }) => page.evaluate(\'jQuery.fn.jquery\')',
+  meta: false,
+  scripts: 'https://code.jquery.com/jquery-3.5.0.min.js'
+}}>
 
 ```js
 const { value } = await microlink.function(
@@ -77,6 +107,8 @@ const { value } = await microlink.function(
   { scripts: 'https://code.jquery.com/jquery-3.5.0.min.js' }
 )
 ```
+
+</SdkExample>
 
 <MultiCodeEditorInteractive height={250} mqlCode={{
   apiKey: 'YOUR_API_TOKEN',

@@ -3,13 +3,20 @@ title: 'Search: Web Search'
 description: 'Web results with knowledge graph, related questions, and related searches. The default surface when you omit type.'
 ---
 
+import { SdkExample } from 'components/markdown/SdkExample'
 import { Link } from 'components/elements/Link'
 
 Web results with knowledge graph, related questions, and related searches. This is the default surface when you omit `type`.
 
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/technical+seo+checklist'
+}}>
+
 ```js
 const page = await microlink.search('technical seo checklist')
 ```
+
+</SdkExample>
 
 ## Result fields
 
@@ -19,6 +26,10 @@ const page = await microlink.search('technical seo checklist')
 | `url` | `string` | Destination URL, never a [Google goto URL](/blog/google-goto-urls-explained) |
 | `description` | `string` | Snippet or meta description |
 | `date` | `string?` | Publication date in ISO 8601, when Google gives one |
+
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/technical+seo+checklist'
+}}>
 
 ```js
 const page = await microlink.search('technical seo checklist')
@@ -30,6 +41,8 @@ page.results[0]
 //   description: 'The full technical SEO checklist covers crawling and indexing issues, optimizing for user experience,. While creating this checklist, we also ...'
 // }
 ```
+
+</SdkExample>
 
 ## Page extras
 
@@ -44,6 +57,10 @@ The `search` surface can also return these top-level fields alongside `results`:
 ### Knowledge graph
 
 When the query matches a well-known entity, the response includes structured attributes:
+
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/apple+inc'
+}}>
 
 ```js
 const page = await microlink.search('apple inc')
@@ -61,9 +78,15 @@ page.knowledgeGraph
 // }
 ```
 
+</SdkExample>
+
 ### Related searches
 
 Use `relatedSearches` for query expansion in retrieval workflows:
+
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/apple+inc'
+}}>
 
 ```js
 const page = await microlink.search('apple inc')
@@ -71,6 +94,8 @@ const page = await microlink.search('apple inc')
 page.relatedSearches.map(s => s.query)
 // ['Apple Inc full form', 'Apple Inc address', 'Apple Inc usa', 'Apple Inc stock']
 ```
+
+</SdkExample>
 
 ## See also
 

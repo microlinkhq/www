@@ -54,21 +54,29 @@ The `data` object is your output schema. A field can be:
 - A fallback array of rules tried in priority order.
 - A computed value produced with `evaluate`.
 
-```js
-{
-  url: 'https://news.ycombinator.com',
-  data: {
-    stories: {
-      selectorAll: '.athing',
-      attr: {
-        title: { selector: '.titleline > a', attr: 'text' },
-        href: { selector: '.titleline > a', attr: 'href', type: 'url' }
+<MultiCodeEditorInteractive
+  height={400}
+  mqlCode={{
+    url: 'https://news.ycombinator.com',
+    data: {
+      stories: {
+        selectorAll: '.athing',
+        attr: {
+          title: {
+            selector: '.titleline > a',
+            attr: 'text'
+          },
+          href: {
+            selector: '.titleline > a',
+            attr: 'href',
+            type: 'url'
+          }
+        }
       }
-    }
-  },
-  meta: false
-}
-```
+    },
+    meta: false
+  }}
+/>
 
 This guide uses the `data` object form consistently because it keeps the response shape and the extraction logic in one place.
 

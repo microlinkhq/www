@@ -3,13 +3,20 @@ title: 'Search: News'
 description: 'Recent articles with publisher, date, and thumbnail. Use it when freshness matters and your workflow depends on publication timestamps.'
 ---
 
+import { SdkExample } from 'components/markdown/SdkExample'
 import { Link } from 'components/elements/Link'
 
 Recent articles with publisher, date, and thumbnail. Use it when freshness matters and your workflow depends on publication timestamps.
 
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/artificial+intelligence?type=news'
+}}>
+
 ```js
 const page = await microlink.search('artificial intelligence', { type: 'news' })
 ```
+
+</SdkExample>
 
 ## Result fields
 
@@ -21,6 +28,10 @@ const page = await microlink.search('artificial intelligence', { type: 'news' })
 | `date` | `string` | ISO 8601 publication date |
 | `publisher` | `string` | Source name |
 | `image` | `{ url }?` | Thumbnail image |
+
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/artificial+intelligence?type=news'
+}}>
 
 ```js
 const page = await microlink.search('artificial intelligence', { type: 'news' })
@@ -36,17 +47,31 @@ page.results[0]
 // }
 ```
 
+</SdkExample>
+
 Combine with `period` to narrow the time window:
+
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/tech+acquisitions?type=news&period=week'
+}}>
 
 ```js
 await microlink.search('tech acquisitions', { type: 'news', period: 'week' })
 ```
 
+</SdkExample>
+
 Combine with `location` for regional coverage:
+
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/regulatory+update/de?type=news&period=day'
+}}>
 
 ```js
 await microlink.search('regulatory update', { type: 'news', location: 'de', period: 'day' })
 ```
+
+</SdkExample>
 
 ## See also
 

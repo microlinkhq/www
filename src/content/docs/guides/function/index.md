@@ -3,6 +3,7 @@ title: 'Function'
 description: "Run custom JavaScript remotely inside Microlink's headless browser, return exactly the result you need, and know when to reach for functions over simpler workflows."
 ---
 
+import { SdkExample } from 'components/markdown/SdkExample'
 import { Figcaption } from 'components/markdown/Figcaption'
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
 import { Link } from 'components/elements/Link'
@@ -25,6 +26,12 @@ npm install microlink.io
 
 Pass a target URL and a JavaScript function. The SDK sends it to the Microlink API and returns the result:
 
+<SdkExample mqlCode={{
+  url: 'https://example.com',
+  function: '() => 40 + 2',
+  meta: false
+}}>
+
 ```js
 import createClient from 'microlink.io'
 
@@ -35,6 +42,8 @@ const result = await microlink.function('https://example.com', () => 40 + 2)
 console.log(result.isFulfilled) // true
 console.log(result.value)       // 42
 ```
+
+</SdkExample>
 
 <Figcaption>The function runs remotely. The result includes the returned value at <code>result.value</code> and execution metrics at <code>result.profiling</code>.</Figcaption>
 

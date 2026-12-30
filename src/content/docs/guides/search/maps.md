@@ -3,13 +3,20 @@ title: 'Search: Maps'
 description: 'Detailed place data with ratings, hours, and pricing. Use it when you need richer metadata than Places provides.'
 ---
 
+import { SdkExample } from 'components/markdown/SdkExample'
 import { Link } from 'components/elements/Link'
 
 Detailed place data with ratings, hours, and pricing. Use it when you need richer metadata than <Link href='/docs/guides/search/places' children='Places' /> provides: opening hours, price levels, place types, and thumbnails.
 
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/restaurants+madrid?type=maps'
+}}>
+
 ```js
 const page = await microlink.search('restaurants madrid', { type: 'maps' })
 ```
+
+</SdkExample>
 
 ## Result fields
 
@@ -32,6 +39,10 @@ const page = await microlink.search('restaurants madrid', { type: 'maps' })
 | `cid` | `string` | Google CID identifier |
 | `fid` | `string?` | Google FID identifier |
 | `place` | `{ id }?` | Google Place ID |
+
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/restaurants+madrid?type=maps'
+}}>
 
 ```js
 const page = await microlink.search('restaurants madrid', { type: 'maps' })
@@ -62,6 +73,8 @@ page.results[0]
 //   cid: '7112650868937611535'
 // }
 ```
+
+</SdkExample>
 
 ## See also
 

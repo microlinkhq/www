@@ -35,15 +35,16 @@ If you are using another language, you do not need to install the SDK to follow 
 
 Because metadata extraction is already enabled, `meta: true` is usually unnecessary. You only need to pass `meta` when you want to customize which fields are detected:
 
-```js
-{
-  url: 'https://github.com/microlinkhq',
-  meta: {
-    title: true,
-    description: true
-  }
-}
-```
+<MultiCodeEditorInteractive
+  height={220}
+  mqlCode={{
+    url: 'https://github.com/microlinkhq',
+    meta: {
+      title: true,
+      description: true
+    }
+  }}
+/>
 
 Use the `meta` object when you want a smaller, more intentional payload. In raw query strings, the same options are expressed with dot notation such as `meta.title=true`.
 

@@ -60,18 +60,21 @@ You can set:
 - One value for all sides: `margin: '1cm'`
 - Different values per side:
 
-```js
-{
-  pdf: {
-    margin: {
-      top: '12mm',
-      bottom: '16mm',
-      left: '10mm',
-      right: '10mm'
-    }
-  }
-}
-```
+<MultiCodeEditorInteractive
+  height={320}
+  mqlCode={{
+    url: 'https://basecamp.com/shapeup/0.3-chapter-01',
+    pdf: {
+      margin: {
+        top: '12mm',
+        bottom: '16mm',
+        left: '10mm',
+        right: '10mm'
+      }
+    },
+    meta: false
+  }}
+/>
 
 A larger margin also makes room for a title or page numbers printed on every page with [displayHeaderFooter](/docs/api/parameters/pdf/displayHeaderFooter).
 

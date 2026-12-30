@@ -56,18 +56,19 @@ https://api.microlink.io?url=https://pokeapi.co/api/v2/pokemon/pikachu&data.json
 
 `attr: 'json'` is whole-page only. Do not combine it with [selector](/docs/sdk/methods/extract/selector) or [selectorAll](/docs/sdk/methods/extract/selectorAll); Microlink parses the entire endpoint response.
 
-```js
-{
-  url: 'https://pokeapi.co/api/v2/pokemon/pikachu',
-  data: {
-    json: {
-      attr: 'json'
-    }
-  },
-  meta: false,
-  prerender: false
-}
-```
+<MultiCodeEditorInteractive
+  height={280}
+  mqlCode={{
+    url: 'https://pokeapi.co/api/v2/pokemon/pikachu',
+    data: {
+      json: {
+        attr: 'json'
+      }
+    },
+    meta: false,
+    prerender: false
+  }}
+/>
 
 The original JSON shape is preserved as structured data. Strings that contain HTML-like text, such as `"<b>bold</b>"`, stay as strings and are not interpreted as DOM markup.
 

@@ -3,6 +3,7 @@ title: 'Function: Troubleshooting'
 description: 'Handle function errors, understand resource limit errors, and debug common failure modes in function requests.'
 ---
 
+import { SdkExample } from 'components/markdown/SdkExample'
 import {
   FREE_PLAN_FUNCTION_TIMEOUT_SECONDS,
   PAID_PLAN_FUNCTION_TIMEOUTS
@@ -13,6 +14,13 @@ import { FREE_PLAN_FUNCTION_CODE_SIZE } from 'helpers/free-tier'
 ## Error handling
 
 When a function throws, the result comes back with `isFulfilled: false` and the error details at `result.value`:
+
+<SdkExample mqlCode={{
+  url: 'https://example.com',
+  function: '({ name }) => name()',
+  meta: false,
+  name: 'Kiko'
+}}>
 
 ```js
 import createClient from 'microlink.io'
@@ -27,6 +35,8 @@ console.log(result.isFulfilled)    // false
 console.log(result.value.name)     // 'TypeError'
 console.log(result.value.message)  // 'name is not a function'
 ```
+
+</SdkExample>
 
 The promise only rejects when the API call itself fails (an invalid URL, an expired API key, a timeout), and then it throws a [MicrolinkError](/docs/sdk/getting-started/errors) like every other SDK method.
 

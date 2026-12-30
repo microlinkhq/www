@@ -3,13 +3,20 @@ title: 'Search: Patents'
 description: 'Patent filings with ISO 8601 dates and metadata. Use it for prior-art research, invention monitoring, and filing lookup.'
 ---
 
+import { SdkExample } from 'components/markdown/SdkExample'
 import { Link } from 'components/elements/Link'
 
 Patent filings with ISO 8601 dates and metadata. Use it for prior-art research, invention monitoring, and filing lookup.
 
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/compiler+optimization?type=patents'
+}}>
+
 ```js
 const page = await microlink.search('compiler optimization', { type: 'patents' })
 ```
+
+</SdkExample>
 
 ## Result fields
 
@@ -30,6 +37,10 @@ const page = await microlink.search('compiler optimization', { type: 'patents' }
 | `figures` | `array?` | Patent figures with `image` and `thumbnail` objects |
 | `id` | `string?` | Patent identifier |
 
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/compiler+optimization?type=patents'
+}}>
+
 ```js
 const page = await microlink.search('compiler optimization', { type: 'patents' })
 
@@ -49,6 +60,8 @@ page.results[0]
 //   ]
 // }
 ```
+
+</SdkExample>
 
 ## See also
 

@@ -33,16 +33,17 @@ If you are using another language, you do not need to install the SDK to follow 
 
 Switch to an `insights` object when you want only one analysis:
 
-```js
-{
-  url: 'https://vercel.com',
-  insights: {
-    technologies: true,
-    lighthouse: false
-  },
-  meta: false
-}
-```
+<MultiCodeEditorInteractive
+  height={240}
+  mqlCode={{
+    url: 'https://vercel.com',
+    insights: {
+      technologies: true,
+      lighthouse: false
+    },
+    meta: false
+  }}
+/>
 
 In practice, you will usually read one of these fields:
 

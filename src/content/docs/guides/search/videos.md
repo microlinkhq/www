@@ -3,13 +3,20 @@ title: 'Search: Videos'
 description: 'Video metadata with duration in milliseconds. Use it for tutorial discovery, content research, and video SERP coverage.'
 ---
 
+import { SdkExample } from 'components/markdown/SdkExample'
 import { Link } from 'components/elements/Link'
 
 Video metadata with duration in milliseconds. Use it for tutorial discovery, content research, and video SERP coverage.
 
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/node.js+streams?type=videos'
+}}>
+
 ```js
 const page = await microlink.search('node.js streams', { type: 'videos' })
 ```
+
+</SdkExample>
 
 ## Result fields
 
@@ -26,6 +33,10 @@ const page = await microlink.search('node.js streams', { type: 'videos' })
 | `channel` | `string?` | Channel or creator name |
 | `date` | `string?` | ISO 8601 publish date |
 
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/node.js+streams?type=videos'
+}}>
+
 ```js
 const page = await microlink.search('node.js streams', { type: 'videos' })
 
@@ -41,6 +52,8 @@ page.results[0]
 //   duration_pretty: '25m'
 // }
 ```
+
+</SdkExample>
 
 ## See also
 

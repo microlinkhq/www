@@ -3,6 +3,7 @@ title: 'Function: Profiling and performance'
 description: 'Understand execution phases, plan limits, and optimization techniques for function requests. Use profiling data to find bottlenecks and reduce execution time.'
 ---
 
+import { SdkExample } from 'components/markdown/SdkExample'
 import { PAID_CONCURRENCY_SPAN } from 'helpers/pro-plans'
 import {
   FREE_PLAN_FUNCTION_TIMEOUT_SECONDS,
@@ -20,6 +21,12 @@ Every function response includes profiling data with phase-level timing and reso
 
 ## Profiling
 
+<SdkExample mqlCode={{
+  url: 'https://example.com',
+  function: '({ page }) => page.title()',
+  meta: false
+}}>
+
 ```js
 import createClient from 'microlink.io'
 
@@ -35,6 +42,8 @@ console.log(profiling)
 //   size: 156
 // }
 ```
+
+</SdkExample>
 
 | Field            | Description                                                     |
 | ---------------- | --------------------------------------------------------------- |
@@ -68,6 +77,12 @@ A free API key runs the examples in this guide, a few each day; `headers`, `prox
 
 To authenticate, pass your API key:
 
+<SdkExample mqlCode={{
+  url: 'https://example.com',
+  function: '({ page }) => page.title()',
+  meta: false
+}}>
+
 ```js
 import createClient from 'microlink.io'
 
@@ -77,6 +92,8 @@ const microlink = createClient({
 
 const { value } = await microlink.function('https://example.com', ({ page }) => page.title())
 ```
+
+</SdkExample>
 
 See the <Link href='/docs/api/basics/authentication' children='authentication' /> and <Link href='/docs/api/basics/rate-limit' children='rate limit' /> docs for endpoint and quota details.
 
@@ -100,6 +117,12 @@ time and starts a full browser.
 Ask for [meta](/docs/api/parameters/meta) explicitly when you want normalized metadata alongside the
 function, or call [page.metadata](/docs/api/parameters/function#pagemetadata) inside it to get the same data for one page load:
 
+<SdkExample mqlCode={{
+  url: 'https://example.com',
+  function: 'async ({ page }) => (await page.metadata()).title',
+  meta: false
+}}>
+
 ```js
 import createClient from 'microlink.io'
 
@@ -112,6 +135,8 @@ const { value } = await microlink.function(
 
 console.log(value)
 ```
+
+</SdkExample>
 
 <Figcaption><code>page.metadata()</code> returns the same fields as meta.</Figcaption>
 

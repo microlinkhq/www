@@ -3,6 +3,7 @@ title: 'Search: Integration patterns'
 description: 'Practical patterns for using Microlink Search through the SDK in agent frameworks, RAG pipelines, news monitoring, entity lookup, academic research, and product intelligence workflows.'
 ---
 
+import { SdkExample } from 'components/markdown/SdkExample'
 import { Link } from 'components/elements/Link'
 import ProBadge from 'components/patterns/ProBadge/ProBadge'
 
@@ -109,6 +110,10 @@ if (sources.length < 5) {
 
 Use `news` with `period` to build monitoring and alerting workflows:
 
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/data+breach?type=news&period=day'
+}}>
+
 ```js
 const page = await microlink.search('data breach', {
   type: 'news',
@@ -122,6 +127,8 @@ const alerts = page.results.map(result => ({
   url: result.url
 }))
 ```
+
+</SdkExample>
 
 For multi-region monitoring, run parallel queries with different `location` values:
 
@@ -144,6 +151,10 @@ const results = await Promise.all(
 
 Use `places` or `maps` when your workflow needs business or geographic context:
 
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/coworking+spaces+barcelona?type=places'
+}}>
+
 ```js
 const page = await microlink.search('coworking spaces barcelona', { type: 'places' })
 
@@ -158,7 +169,13 @@ const locations = page.results.map(result => ({
 }))
 ```
 
+</SdkExample>
+
 Use `maps` instead of `places` when you also need opening hours, price levels, or Google Place IDs for downstream API calls:
+
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/restaurants+near+times+square?type=maps'
+}}>
 
 ```js
 const page = await microlink.search('restaurants near times square', { type: 'maps' })
@@ -170,9 +187,15 @@ page.results[0].place?.id
 // 'ChIJgTwKgJcpQg0RaSKMYcHeNsQ'
 ```
 
+</SdkExample>
+
 ## Academic research
 
 Use `scholar` to build literature review or citation analysis workflows:
+
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/retrieval+augmented+generation?type=scholar'
+}}>
 
 ```js
 const page = await microlink.search('retrieval augmented generation', { type: 'scholar' })
@@ -188,6 +211,8 @@ const papers = page.results
     url: result.url
   }))
 ```
+
+</SdkExample>
 
 For research agents, combine `scholar` with content expansion to fetch full papers:
 
@@ -208,6 +233,10 @@ for (const result of page.results.slice(0, 3)) {
 
 Use `shopping` for price monitoring, competitive analysis, and product comparison:
 
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/mechanical+keyboard?type=shopping'
+}}>
+
 ```js
 const page = await microlink.search('mechanical keyboard', { type: 'shopping' })
 
@@ -219,6 +248,8 @@ const products = page.results.map(result => ({
   rating: result.rating?.score
 }))
 ```
+
+</SdkExample>
 
 Parsed prices are numeric, so you can sort, filter, and aggregate without string processing. Skip the products whose price did not parse:
 
@@ -253,6 +284,10 @@ This reduces noise in the results and gives the downstream consumer exactly the 
 
 Use `autocomplete` to discover related queries before running heavier searches:
 
+<SdkExample mqlCode={{
+  url: 'https://microlink.google/how+to+deploy?type=autocomplete'
+}}>
+
 ```js
 const suggestions = await microlink.search('how to deploy', { type: 'autocomplete' })
 
@@ -264,6 +299,8 @@ console.log(suggestions.results.map(s => s.value))
 //   ...
 // ]
 ```
+
+</SdkExample>
 
 This is useful for:
 
