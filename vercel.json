@@ -1078,6 +1078,16 @@
       "destination": "/features/isolation"
     },
     {
+      "source": "/skills/resolve-issues",
+      "destination": "/skills/autonomous",
+      "permanent": true
+    },
+    {
+      "source": "/skills/resolve-issues.md",
+      "destination": "/skills/autonomous.md",
+      "permanent": true
+    },
+    {
       "source": "/oss",
       "destination": "/open-source"
     },

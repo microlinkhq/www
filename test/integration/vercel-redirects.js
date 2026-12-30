@@ -50,7 +50,9 @@ describe('vercel redirects', () => {
 
   test.each([
     ['/scrape', '/scraping'],
-    ['/scrape.md', '/scraping.md']
+    ['/scrape.md', '/scraping.md'],
+    ['/skills/resolve-issues', '/skills/autonomous'],
+    ['/skills/resolve-issues.md', '/skills/autonomous.md']
   ])('%s redirects to %s for good', (source, destination) => {
     expect(redirectFrom(source)).toEqual({
       source,
