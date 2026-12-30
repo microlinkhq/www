@@ -268,8 +268,8 @@ export const FAQ_ITEMS = [
           result exposes a lazy <b>.markdown()</b> helper to expand top matches
           into LLM&#8209;ready content. You can limit it{' '}
           <Link href='/docs/guides/search/filters'>by date</Link>, and web,
-          video, and image results by site too. Some dates are estimates, so a
-          few results can fall outside&nbsp;yours.
+          video, and image results by site too. Many dates are estimates, above
+          all in news, so results can fall outside&nbsp;yours.
         </div>
       </>
     )
