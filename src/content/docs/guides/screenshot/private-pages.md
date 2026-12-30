@@ -46,7 +46,7 @@ The file is stored at a public URL, so share the link only with the user it belo
 
 ## When private screenshots still fail
 
-If the page is authenticated **and** behind a bot wall, set your own <Link href='/docs/api/parameters/proxy/url' children='proxy.url' /> <ProBadge />. It is the only proxy that receives the cookies and headers you forward. Microlink's proxies read the page without them, so the screenshot can show the signed-out page.
+If the page needs a login **and** is geofenced or behind a bot wall, set your own <Link href='/docs/api/parameters/proxy/url' children='proxy.url' /> <ProBadge />. It is the only proxy that receives the cookies and tokens you forward. Microlink's proxies, `proxy.location` included, read the page without them, so the screenshot can show the signed-out page.
 
 For other errors, continue with [troubleshooting](/docs/guides/screenshot/troubleshooting).
 

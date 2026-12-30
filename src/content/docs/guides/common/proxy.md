@@ -174,7 +174,7 @@ const { title, description } = await microlink.metadata('https://example.com', {
 
 | Error | Cause | Fix |
 |-------|-------|-----|
-| `EPROXYNEEDED` | Without an API key: an antibot block on a page's HTML, or a request for the video or audio of a blocked YouTube or Instagram page, the video of a TikTok video, or a YouTube transcript | Send an API key, the free one included, so Microlink can go through the proxy |
+| `EPROXYNEEDED` | Without an API key: an antibot block on a page's HTML, or a request for the video or audio of a blocked YouTube or Instagram page, the video of a TikTok video, or a YouTube transcript. With one: Microlink's proxies could not get past the block either | Send an API key, the free one included, so Microlink can go through the proxy. If you already send one, try again later |
 | `EPROXY` | `proxy` parameter used without an API key | Send an API key, the free one included |
 | `EINVALPROXY` | `proxy.url` cannot be parsed as a URL | Follow the <Link href='/docs/api/parameters/proxy/url' children='proxy.url format' /> |
 | `EFORBIDDENURL` | The `proxy.url` host is a private or localhost address, or resolves to one. A forbidden target `url` answers the same code | Use a publicly reachable proxy |

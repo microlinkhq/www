@@ -49,7 +49,7 @@ The response is cached by URL, and the forwarded cookie is not part of it. Use a
 
 ## When private metadata still fails
 
-If the target blocks headless traffic, geofences content, or rate-limits the origin, use <Link href='/docs/api/parameters/proxy' children='proxy' /> <ProBadge />. If the API returns `EPROXYNEEDED`, that confirms it.
+If the page needs a login **and** is geofenced or behind a bot wall, set your own <Link href='/docs/api/parameters/proxy/url' children='proxy.url' /> <ProBadge />. It is the only proxy that receives the cookies and tokens you forward. Microlink's proxies, `proxy.location` included, read the page without them, so the metadata can describe the signed-out page. A geofenced page with no login only needs <Link href='/docs/api/parameters/proxy/location' children='proxy.location' />.
 
 For other errors, continue with [troubleshooting](/docs/guides/metadata/troubleshooting).
 

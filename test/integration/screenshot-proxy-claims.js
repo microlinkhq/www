@@ -30,24 +30,19 @@ const SCREENSHOT_PAGE_PATHS = [
   'src/content/docs/guides/pdf/'
 ]
 
-const BOT_WALL_DOCS = [
-  'src/content/docs/api/parameters/screenshot/index.md',
-  'src/content/docs/api/parameters/pdf/index.md',
-  'src/content/docs/guides/screenshot/troubleshooting.md',
-  'src/content/docs/guides/pdf/troubleshooting.md'
-]
+const CAPTURE_DOCS = ['screenshot', 'pdf'].map(name => ({
+  reference: `src/content/docs/api/parameters/${name}/index.md`,
+  troubleshooting: `src/content/docs/guides/${name}/troubleshooting.md`
+}))
 
-const PRIVATE_PAGE_DOCS = [
-  'src/content/docs/guides/screenshot/private-pages.md',
-  'src/content/docs/guides/pdf/private-pages.md'
-]
+const BOT_WALL_DOCS = CAPTURE_DOCS.flatMap(Object.values)
 
 const AUTOMATIC_PROXY_CLAIMS = [
   /\bbuilt[\s-]?in (?:rotating )?prox(?:y|ies|ying)\b/i,
   /\brotating prox(?:y|ies)\b/i,
   /\brotates prox(?:y|ies) automatically\b/i,
   /\bprox(?:y|ies)\b[^.]{0,60}\bon by default\b/i,
-  /\b(?:screenshots?|captures?|pdfs?)\b[^.]{0,40}\b(?:goes|go|is|are)\b[^.]{0,30}\bprox(?:y|ies|ied)\b[^.]{0,30}\bautomatically\b/i,
+  /\b(?:screenshots?|captures?|pdfs?)\b[^.]{0,60}\bprox(?:y|ies|ied)\b[^.]{0,30}\bautomatically\b/i,
   /\b(?:screenshots?|captures?|pdfs?)\b[^.]{0,40}\bautomatically\b[^.]{0,40}\bprox(?:y|ies|ied)\b/i
 ]
 
@@ -93,6 +88,10 @@ const SCREENSHOT_SOURCES = readSources(SCREENSHOT_PAGE_PATHS)
 
 const COPY_SOURCES = readSources(['src/', '.cursor/skills/'])
 
+const PRIVATE_PAGE_DOCS = readSources([
+  'src/content/docs/guides/*/private-pages*.md'
+])
+
 const filesClaiming = (sources, claimOf) =>
   sources.flatMap(({ file, source }) => {
     const claim = claimOf(source)
@@ -131,16 +130,36 @@ test.each(BOT_WALL_DOCS)('%s says what an API key does on a bot wall', path => {
   expect(prose).toMatch(
     /API key\]\([^)]+\), the free one included, Microlink reads a page behind a bot wall through its proxies/
   )
-  expect(prose).toContain('scripts of the page still load directly')
-  expect(prose).toContain('EPROXYNEEDED')
+  expect(prose).toContain(
+    'The images, styles and scripts of the page still load directly, and content that loads late can be missing.'
+  )
+  expect(prose).toContain(
+    'Without an API key, or when the proxies cannot read the page either, the request returns [EPROXYNEEDED]'
+  )
+  expect(prose).toMatch(
+    /To route the whole capture through a proxy, set \[proxy\.location\]\([^)]+\) or \[proxy\.url\]/
+  )
+})
+
+test.each(BOT_WALL_DOCS)('the automatic proxy scan reaches %s', path => {
+  expect(SCREENSHOT_SOURCES.map(({ file }) => file)).toContain(path)
+})
+
+test('the private page scan reaches the shared guide', () => {
+  expect(PRIVATE_PAGE_DOCS.map(({ file }) => file)).toContain(
+    'src/content/docs/guides/common/private-pages.md'
+  )
 })
 
 test.each(PRIVATE_PAGE_DOCS)(
-  '%s says which proxy keeps the forwarded session',
-  path => {
-    const prose = toProse(fs.readFileSync(path, 'utf8'))
+  '$file says which proxy keeps the forwarded session',
+  ({ source }) => {
+    const prose = toProse(source)
     expect(prose).toContain(
-      'only proxy that receives the cookies and headers you forward'
+      'only proxy that receives the cookies and tokens you forward'
+    )
+    expect(prose).toContain(
+      "Microlink's proxies, `proxy.location` included, read the page without them"
     )
   }
 )
@@ -178,7 +197,11 @@ describe('the automatic proxy check', () => {
     'With an API key the [proxy](/docs/api/parameters/proxy) is on by default, the free key included.',
     'Screenshot blocked websites with a built-in proxy',
     'With an API key a blocked screenshot goes through a proxy automatically.',
-    'A PDF is automatically routed through our proxies.'
+    'Blocked captures are proxied automatically.',
+    'PDFs go through our proxies automatically.',
+    'A PDF is automatically routed through our proxies.',
+    'A blocked screenshot automatically goes through a proxy.',
+    'Captures are automatically proxied.'
   ])('catches: %s', copy => {
     expect(automaticProxyClaim(copy)).toBeTruthy()
   })

@@ -126,4 +126,6 @@ When the target site blocks headless browsers, geofences content, or triggers an
 
 <Figcaption>Use a proxy URL when the target site blocks automation, needs a specific region, or rate-limits your origin.</Figcaption>
 
-If the API returns `EPROXYNEEDED`, that is the clearest signal that the target needs a proxy-backed request. See the <Link href='/docs/api/parameters/proxy' children='proxy reference' />.
+Your own `proxy.url` is the only proxy that receives the cookies and tokens you forward. Microlink's proxies, `proxy.location` included, read the page without them, so the response can show the signed-out page.
+
+If the API returns `EPROXYNEEDED` without an API key, send one, the free one included: Microlink can then read the page through its proxies. With a key, it means that they could not get past the wall either. See the <Link href='/docs/api/parameters/proxy' children='proxy reference' />.

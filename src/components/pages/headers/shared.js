@@ -191,6 +191,6 @@ export const FAQ_ITEMS = faqFromItems([
   },
   {
     question: 'Can I forward headers and use a proxy together?',
-    text: 'Yes. headers compose with proxy on the same request, so one call can route through a residential IP and still forward a session cookie to authenticate on the target.'
+    text: 'Yes. headers compose with proxy on the same request, so one call can set a language and an exit country. To forward a session cookie, use your own proxy.url: Microlink proxies read the page without your cookies and tokens.'
   }
 ])
