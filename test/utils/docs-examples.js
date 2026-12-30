@@ -80,7 +80,10 @@ const readerGlobals = () => ({
   player: {},
   caption: {},
   card: unreadReply(),
-  document: { querySelector: () => ({ replaceChildren: () => {} }) },
+  document: {
+    getElementById: () => ({ replaceChildren: () => {} }),
+    querySelector: () => ({ replaceChildren: () => {} })
+  },
   createEmbedFrame: () => {}
 })
 
