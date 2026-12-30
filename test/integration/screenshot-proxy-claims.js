@@ -23,14 +23,32 @@ const SCREENSHOT_PAGE_PATHS = [
   'src/pages/screenshot/',
   'src/pages/use-cases/website-screenshot/',
   'src/pages/tools/website-screenshot/',
-  'src/pages/benchmarks/screenshot-api.js'
+  'src/pages/benchmarks/screenshot-api.js',
+  'src/content/docs/api/parameters/screenshot/',
+  'src/content/docs/api/parameters/pdf/',
+  'src/content/docs/guides/screenshot/',
+  'src/content/docs/guides/pdf/'
+]
+
+const BOT_WALL_DOCS = [
+  'src/content/docs/api/parameters/screenshot/index.md',
+  'src/content/docs/api/parameters/pdf/index.md',
+  'src/content/docs/guides/screenshot/troubleshooting.md',
+  'src/content/docs/guides/pdf/troubleshooting.md'
+]
+
+const PRIVATE_PAGE_DOCS = [
+  'src/content/docs/guides/screenshot/private-pages.md',
+  'src/content/docs/guides/pdf/private-pages.md'
 ]
 
 const AUTOMATIC_PROXY_CLAIMS = [
   /\bbuilt[\s-]?in (?:rotating )?prox(?:y|ies|ying)\b/i,
   /\brotating prox(?:y|ies)\b/i,
   /\brotates prox(?:y|ies) automatically\b/i,
-  /\bprox(?:y|ies)\b[^.]{0,60}\bon by default\b/i
+  /\bprox(?:y|ies)\b[^.]{0,60}\bon by default\b/i,
+  /\b(?:screenshots?|captures?|pdfs?)\b[^.]{0,40}\b(?:goes|go|is|are)\b[^.]{0,30}\bprox(?:y|ies|ied)\b[^.]{0,30}\bautomatically\b/i,
+  /\b(?:screenshots?|captures?|pdfs?)\b[^.]{0,40}\bautomatically\b[^.]{0,40}\bprox(?:y|ies|ied)\b/i
 ]
 
 const NO_HELP_WITH_BOT_WALLS = [
@@ -108,6 +126,25 @@ test('no page says a screenshot or PDF gets no help with a bot wall', () => {
   expect(filesClaiming(COPY_SOURCES, deniesBotWallHelp)).toEqual([])
 })
 
+test.each(BOT_WALL_DOCS)('%s says what an API key does on a bot wall', path => {
+  const prose = toProse(fs.readFileSync(path, 'utf8'))
+  expect(prose).toMatch(
+    /API key\]\([^)]+\), the free one included, Microlink reads a page behind a bot wall through its proxies/
+  )
+  expect(prose).toContain('scripts of the page still load directly')
+  expect(prose).toContain('EPROXYNEEDED')
+})
+
+test.each(PRIVATE_PAGE_DOCS)(
+  '%s says which proxy keeps the forwarded session',
+  path => {
+    const prose = toProse(fs.readFileSync(path, 'utf8'))
+    expect(prose).toContain(
+      'only proxy that receives the cookies and headers you forward'
+    )
+  }
+)
+
 test.each(SCREENSHOT_ALTERNATIVES)(
   '%s compares the opt-in proxy, not a built-in one',
   slug => {
@@ -139,13 +176,16 @@ describe('the automatic proxy check', () => {
     'Microlink <b>rotates proxies automatically</b> and detects',
     'CDN\\u2011hosted, banners removed, proxy on by\\u00a0default.',
     'With an API key the [proxy](/docs/api/parameters/proxy) is on by default, the free key included.',
-    'Screenshot blocked websites with a built-in proxy'
+    'Screenshot blocked websites with a built-in proxy',
+    'With an API key a blocked screenshot goes through a proxy automatically.',
+    'A PDF is automatically routed through our proxies.'
   ])('catches: %s', copy => {
     expect(automaticProxyClaim(copy)).toBeTruthy()
   })
 
   test.each([
     'With any API key, free included, a capture blocked by a bot wall is retried from the page HTML Microlink fetches through its proxy tiers. Set proxy.location (181 countries) or proxy.url to route the whole capture through a proxy.',
+    'Microlink reads a page behind a bot wall through its proxies and takes the screenshot from that page.',
     'Set proxy.location and the capture goes through a proxy in one of 181 countries.',
     'Cookie banners are blocked by default, and proxy.location is opt-in.',
     'ScreenshotOne routes IP location through datacenter proxies on Growth and Scale.'

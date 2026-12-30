@@ -64,3 +64,11 @@ even in Markdown:
 ```md
 ![Screenshot](https://api.microlink.io?url=https://www.netflix.com/title/80057281&screenshot=true&meta=false&embed=screenshot.url)
 ```
+
+## Blocked sites
+
+With an [API key](/docs/api/basics/authentication), the free one included, Microlink reads a page behind a bot wall through its proxies and takes the screenshot from that page. There is nothing to set. The images, styles and scripts of the page still load directly, and content that loads late can be missing.
+
+Without an API key, or when the proxies cannot read the page either, the request returns [EPROXYNEEDED](/docs/api/basics/error-codes#eproxyneeded).
+
+To route the whole capture through a proxy, set [proxy.location](/docs/api/parameters/proxy/location) or [proxy.url](/docs/api/parameters/proxy/url).

@@ -84,3 +84,11 @@ The `data.pdf.url` field is a CDN-hosted PDF URL you can reuse directly. If you 
 ```
 
 When you generate a PDF, the default [mediaType](/docs/api/parameters/mediaType) is `'print'`.
+
+## Blocked sites
+
+With an [API key](/docs/api/basics/authentication), the free one included, Microlink reads a page behind a bot wall through its proxies and prints that page. There is nothing to set. The images, styles and scripts of the page still load directly, and content that loads late can be missing.
+
+Without an API key, or when the proxies cannot read the page either, the request returns [EPROXYNEEDED](/docs/api/basics/error-codes#eproxyneeded).
+
+To route the whole capture through a proxy, set [proxy.location](/docs/api/parameters/proxy/location) or [proxy.url](/docs/api/parameters/proxy/url).
