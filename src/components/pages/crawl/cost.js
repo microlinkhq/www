@@ -14,8 +14,8 @@ import { PLANS } from 'helpers/pro-plans'
 
 import { COST } from './shared'
 
-export const EXAMPLE_PAGES = 50
-export const EXAMPLE_CHECKS = 3
+const EXAMPLE_PAGES = 50
+const EXAMPLE_CHECKS = 3
 const START = 1
 const CENTS = 2
 
@@ -88,8 +88,9 @@ export const Cost = () => (
     <SectionNote>
       Counted as {EXAMPLE_REQUESTS} requests: 1 to start, {EXAMPLE_PAGES} pages
       and {EXAMPLE_CHECKS} checks. With a webhook there is nothing to check, so
-      it is {WEBHOOK_REQUESTS}. Pages already in the cache are free. When your
-      plan is busy, a crawl can take a few more.
+      it is {WEBHOOK_REQUESTS}. Pages already in the cache are free. A crawl
+      takes more when its pages don’t fit in one answer of about 8&nbsp;MB, or
+      when your plan is busy.
     </SectionNote>
   </Section>
 )

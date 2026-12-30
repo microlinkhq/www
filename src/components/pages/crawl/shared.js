@@ -15,10 +15,10 @@ const FREE_CRAWL_PAGES = FREE_PLAN_REQUESTS_PER_DAY - 2
 export const META = {
   title: 'Website Crawler API: Crawl a Site with One Call',
   description:
-    'Crawl a website with one API call. Get Markdown, JSON, screenshots or PDFs of every page in its sitemap, in one answer or a signed webhook.',
+    'Crawl a website with one API call. Get Markdown, JSON, screenshots or PDFs of the pages in its sitemap, up to 10,000, or receive them in a webhook.',
   structuredName: 'Microlink Crawl API',
   structuredDescription:
-    'An API that runs the same request on the pages of a website in the background, and returns the Markdown, JSON, screenshot or PDF of each one together.',
+    'An API that runs the same request on the pages of a website in the background, and returns the Markdown, JSON, screenshot or PDF of each one.',
   keywords: [
     'website crawler api',
     'crawl api',
@@ -38,8 +38,8 @@ export const HERO = {
   title: 'Crawl a website',
   titleAccent: 'with one call',
   description:
-    'Send the address of a site and what you want from each page. Microlink requests the pages in the background and gives you all the results together.',
-  note: 'The answer is a real one, shortened. The first call answers that the crawl started, and the same call returns the pages when it ends.',
+    'Send the address of a site and what you want from each page. Microlink requests the pages in the background, and you read all the results with the same call.',
+  note: 'A real answer, shortened. The first call answers that the crawl started, and the same call returns the pages when it ends.',
   cta: 'crawl:hero'
 }
 
@@ -57,9 +57,9 @@ export const HOW = {
 }
 
 export const OUTPUTS = {
-  title: 'Any request, on every page.',
+  title: 'What you get from each page.',
   caption:
-    'A crawl takes the parameters of a normal request. Ask for one of these, or several together, and each page still counts as one request.',
+    'A crawl runs one request on every page, with the parameters you already use. Ask for one of these, or several together, and each page still counts as one request.',
   items: [
     {
       title: 'Markdown',
@@ -110,7 +110,8 @@ export const WEBHOOK = {
     <>
       It needs an API key and a public https address. A delivery that your
       server doesn’t accept is tried again for up to {DETACHED_RESULT_HOURS}{' '}
-      hours, and it is never counted as a request. The{' '}
+      hours, and it is never counted as a request. It holds about 8&nbsp;MB of
+      pages. When there are more, its cursor reads the rest. The{' '}
       <Link href='/docs/guides/common/crawl-a-site'>guide</Link> has a complete
       server.
     </>
@@ -129,12 +130,17 @@ export const LIMITS = {
     {
       title: 'It takes up to 10,000 pages',
       description:
-        'You always set the limit, so a crawl never costs more pages than you allow. For a bigger site, start one crawl for each section.'
+        'You always set the limit, and the crawl never requests more pages than that. For a bigger site, start one crawl for each section.'
+    },
+    {
+      title: 'It splits a big answer',
+      description:
+        'An answer or a webhook holds about 8 MB of pages. A cursor reads the next part, and each part you read is 1 request.'
     },
     {
       title: 'It can’t be cancelled',
       description:
-        'A crawl goes on until its last page, 24 hours, or the end of your requests. Pages that finished are kept.'
+        'A crawl goes on until its last page, 24 hours, the end of your requests, or an error that stops it. Pages that finished are kept.'
     },
     {
       title: 'It doesn’t retry a failed page',
@@ -147,9 +153,14 @@ export const LIMITS = {
         'A crawl reads one host. Start another one for docs.example.com or blog.example.com.'
     },
     {
-      title: 'It leaves half of your plan free',
+      title: 'It doesn’t use your whole plan',
       description:
         'All your crawls together use at most half of the requests your plan runs at once, and at most 10 pages of the same site.'
+    },
+    {
+      title: 'It doesn’t mix with everything',
+      description:
+        'You can’t add force, embed or stream to a crawl. Every other result of a normal request works.'
     }
   ]
 }
@@ -210,9 +221,10 @@ export const FAQ_ITEMS = [
     question: 'Can I crawl the same site every week?',
     answer: (
       <div>
-        Yes. Results are kept for {DETACHED_RESULT_HOURS} hours after you read
-        them, and then the same call starts a new crawl. Every answer has the
-        date the crawl ended, so you know how old its pages are.
+        Yes, if you read every page each time. {DETACHED_RESULT_HOURS} hours
+        after you start to read them, the same call starts a new crawl. Pages
+        that nobody read are kept up to 32&nbsp;days, and the call returns those
+        instead. Every answer has the date the crawl ended, so you can tell.
       </div>
     )
   },

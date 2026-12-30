@@ -154,7 +154,7 @@ export const PDF_FEATURES = [
     id: 'webhooks',
     feature: 'Async with\u00a0webhooks',
     href: '/docs/api/parameters/detach',
-    note: 'Microlink runs one URL per job, and the webhook needs an API\u00a0key.',
+    note: 'Microlink runs one URL or a crawl of one site, and the webhook needs an API\u00a0key.',
     microlink: true
   },
   {

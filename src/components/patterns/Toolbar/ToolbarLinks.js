@@ -229,7 +229,7 @@ export const NAVIGATION_SECTIONS = [
           createNavigationItem({
             label: 'Crawl',
             href: '/crawl',
-            description: 'Every page of a site at once',
+            description: 'The pages of a site in one call',
             icon: NetworkIcon
           }),
           createNavigationItem({

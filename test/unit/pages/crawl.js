@@ -12,6 +12,7 @@ import {
 } from '../../../src/components/pages/crawl/cost'
 import {
   CRAWL_EXAMPLE,
+  WEBHOOK_CHECK,
   WEBHOOK_REQUEST
 } from '../../../src/components/pages/crawl/example'
 import {
@@ -77,6 +78,15 @@ describe('/crawl', () => {
     expect(WEBHOOK_REQUEST).toContain(`crawl.include=${crawl.include}`)
     expect(WEBHOOK_REQUEST).toContain(`crawl.limit=${crawl.limit}`)
     expect(WEBHOOK_REQUEST).toContain('detach.webhook=https://')
+  })
+
+  test('the webhook example keeps the cursor of the pages that did not fit', () => {
+    expect(WEBHOOK_CHECK).toContain('cursor')
+    expect(text).toContain('about 8 MB of pages')
+  })
+
+  test('says that Firecrawl costs less for plain pages', () => {
+    expect(text).toContain('Firecrawl costs less on every plan')
   })
 
   test('counts the start, the pages and the checks', () => {
