@@ -319,9 +319,17 @@ A change of `cursor`, `pageSize`, `start`, [timeout](/docs/api/parameters/timeou
 
 - The pages are kept until {DETACHED_RESULT_HOURS} hours after you first read them, or 32 days from the end of the crawl if you never do.
 - A [webhook](#webhook) delivery that you answer with a `2xx` is a first read.
-- When no page succeeded, the crawl is kept for {DETACHED_RESULT_HOURS} hours from its end.
+- When no page succeeded and you never read it, the crawl is kept for {DETACHED_RESULT_HOURS} hours from its end.
 
-While a crawl is kept, the same request always reads it. Once it expires, the same request starts a new one. To start one sooner, send a new [cacheKey](/docs/api/parameters/cacheKey), which needs a paid plan.
+### When you get an older crawl
+
+While a crawl is kept, the same request returns it instead of starting a new one. If nobody read it, its pages can be up to 32 days old.
+
+You can tell from the first answer. A new crawl answers `202`, or `200` with a `total` of 0. A `200` with a `total` over 0 is a crawl that started before.
+
+The answer does not say when that crawl ended. `expiresAt` doesn't tell it either, because the first read sets it to {DETACHED_RESULT_HOURS} hours later. If the age matters to you, save the time when you start each crawl.
+
+Once a crawl expires, the same request starts a new one. To start one sooner, send a new [cacheKey](/docs/api/parameters/cacheKey), which needs a paid plan.
 
 ## Cost
 
@@ -345,7 +353,7 @@ On the free plan, {FREE_PLAN_REQUESTS_PER_DAY} requests a day are enough for the
 
 The crawl stops, keeps the pages it has, and sets `stopped` to <Type children="'quota'"/>. The other pages are not in `pages`, so `completed` and `failed` add up to less than `total`.
 
-Reading the crawl takes a request too. Without any left, it answers [429](/docs/api/basics/rate-limit) until your quota resets. The pages wait for you: they are kept for up to 32 days if you have not read them.
+Reading the crawl takes a request too. Without any left, it answers [429](/docs/api/basics/rate-limit) until your quota resets. The body can have the [ERATE](/docs/api/basics/error-codes#erate) code or only a `message`, so check the status. A 429 with the [ECONCURRENCY](/docs/api/basics/error-codes#econcurrency) code is not about your quota. The pages wait for you: they are kept for up to 32 days if you have not read them.
 
 To read them sooner, set a `limit` that leaves some requests free, or use a [webhook](#webhook).
 
