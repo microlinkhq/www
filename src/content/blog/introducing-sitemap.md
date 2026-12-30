@@ -116,7 +116,7 @@ Version 4.0.0 of the [Microlink MCP](/docs/api/getting-started/mcp) has a `micro
 
 > List the blog posts of https://microlink.io
 
-The tool takes the same filters and gives the agent 100 pages at a time by default, with a `cursor` to ask for more. When we called it with `include` set to `/blog/*`, it listed our 40 blog posts.
+The tool takes the same filters and gives the agent 100 pages at a time by default, with a `cursor` to ask for more. When we called it on December 30, 2026 with `include` set to `/blog/*`, it listed our 40 blog posts.
 
 ## A site without a sitemap still answers
 
@@ -133,7 +133,7 @@ Some sites refuse requests that come from a data center, even for their sitemap.
 
 We tried it on a travel site that blocks these requests. One request with `limit` set to 50,000 listed 48,512 pages in 13 seconds.
 
-It does not get past every block. One request reads up to 25 [blocked files](/docs/api/parameters/sitemap#blocked-sites) this way, and fewer on a site that is harder to open. A file that stays blocked is listed in `errors`.
+It does not get past every block. One request reads up to 25 [blocked files](/docs/api/parameters/sitemap#blocked-sites) this way, and fewer on a site that is harder to open. A file that stays blocked is listed in `errors`. On a site with more blocked files than that, a list that takes several requests may miss pages.
 
 ## Check that a list is complete
 
@@ -155,7 +155,7 @@ Two limits to know:
 
 ## In your browser, with no code
 
-The [sitemap extractor](/tools/sitemap) lists the pages of a site in your browser, with no account. Paste a URL and it lists the whole site, even when you paste only one of its pages. Filter the list by path, then copy it or download it as a text file.
+The [sitemap extractor](/tools/sitemap) lists the pages of a site in your browser, with no account. Paste any page of a site and it lists the whole site, not only that page. It shows up to 10,000 pages at first, and **Load more** brings the next ones. Filter the list by path, then copy it or download it as a text file.
 
 The dashboard playground has a [Sitemap entry](https://dashboard.microlink.io/playground?product=sitemap) too, once you sign in.
 
