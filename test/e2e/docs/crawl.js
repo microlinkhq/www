@@ -2,7 +2,7 @@ import { setTimeout } from 'node:timers/promises'
 import { describe, expect, test } from 'vitest'
 
 import { flattenObject } from '../../../src/helpers/mql-code'
-import { crawlExamples } from '../../utils/crawl-docs'
+import { crawlAnswer, crawlExamples } from '../../utils/crawl-docs'
 import { API_KEY } from '../../utils/live-examples'
 
 const CRAWL_TIMEOUT = 180_000
@@ -30,6 +30,9 @@ describe.skipIf(!API_KEY)('the crawl examples on the live API', () => {
       const response = await untilEnded(example)
       const { data, message } = await response.json()
       expect(response.status, message).toBe(200)
+
+      const fields = Object.keys(crawlAnswer('success'))
+      expect(Object.keys(data.crawl).toSorted()).toEqual(fields.toSorted())
 
       const { total, completed, failed, stopped, pages, cursor } = data.crawl
       expect({ total, failed, stopped, cursor }).toEqual({

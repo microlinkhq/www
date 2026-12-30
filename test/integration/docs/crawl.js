@@ -1,7 +1,7 @@
 import { describe, expect, test } from 'vitest'
 
 import { flattenObject, mqlCode } from '../../../src/helpers/mql-code'
-import { CRAWL_PAGE, crawlExamples } from '../../utils/crawl-docs'
+import { CRAWL_PAGE, crawlAnswer, crawlExamples } from '../../utils/crawl-docs'
 import { codeFences, read } from '../../utils/mql-examples'
 
 const LANGUAGES = ['cURL', 'JavaScript', 'Python', 'Ruby', 'PHP', 'Golang']
@@ -9,13 +9,6 @@ const LANGUAGES = ['cURL', 'JavaScript', 'Python', 'Ruby', 'PHP', 'Golang']
 const OPTIONS = ['limit', 'include', 'exclude', 'pageSize', 'cursor', 'start']
 
 const page = read(CRAWL_PAGE)
-
-const answers = codeFences(page)
-  .filter(code => code.includes('"status": "'))
-  .map(JSON.parse)
-
-const answerOf = status =>
-  answers.find(answer => answer.status === status).data.crawl
 
 const codesIn = pattern =>
   Array.from(page.matchAll(pattern), ([, code]) => code)
@@ -60,15 +53,24 @@ describe('the crawl parameter page', () => {
   })
 
   test('the counts of the final answer add up, and those of a running one do not', () => {
-    const ended = answerOf('success')
-    const running = answerOf('pending')
+    const ended = crawlAnswer('success')
+    const running = crawlAnswer('pending')
     expect(ended.completed + ended.failed).toBe(ended.total)
     expect(running.completed + running.failed).toBeLessThan(running.total)
     expect(running.total).toBe(ended.total)
   })
 
+  test('every field of an answer is explained', () => {
+    const { pages, ...ended } = crawlAnswer('success')
+    const fields = { ...ended, ...crawlAnswer('pending'), pages, ...pages[0] }
+    const explained = page.match(/^ *- `.*?:/gm).join()
+    Object.keys(fields).forEach(field =>
+      expect(explained).toContain(`\`${field}\``)
+    )
+  })
+
   test('a page it shows has data or an error, never both', () => {
-    const { pages } = answerOf('success')
+    const { pages } = crawlAnswer('success')
     pages.forEach(({ data, error }) =>
       expect([data, error].filter(Boolean)).toHaveLength(1)
     )
@@ -77,7 +79,7 @@ describe('the crawl parameter page', () => {
   })
 
   test('the error of the page it shows is in its table', () => {
-    const [failed] = answerOf('success').pages.filter(({ error }) => error)
+    const [failed] = crawlAnswer('success').pages.filter(({ error }) => error)
     expect(codesIn(/^\| [`[](E\w+)[`\]]/gm)).toContain(failed.error.code)
   })
 })
