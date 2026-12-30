@@ -156,5 +156,6 @@ A successful result is also [cached](/docs/api/basics/cache) like any other resp
 ## See also
 
 - [detach](/docs/api/parameters/detach): the parameter reference.
+- [Crawl a site](/docs/guides/common/crawl-a-site): the same request on every page of a site.
 - [Production patterns](/docs/guides/common/production-patterns): rate limits, endpoints and credentials.
 - [Caching patterns](/docs/guides/common/caching): how long results are kept and served.
