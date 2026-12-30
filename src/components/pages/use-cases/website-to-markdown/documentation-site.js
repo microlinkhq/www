@@ -6,14 +6,11 @@ import {
   FREE_PLAN_CONCURRENT_REQUESTS,
   FREE_PLAN_REQUESTS_PER_DAY
 } from '../../../../helpers/free-tier'
-import {
-  CACHE_TTL_MAX,
-  DETACHED_RESULT_HOURS
-} from '../../../../helpers/plan-timeouts'
+import { DETACHED_RESULT_HOURS } from '../../../../helpers/plan-timeouts'
 
 const DOCS_URL = 'https://jestjs.io/docs'
 const OLD_VERSIONS = '/docs/*/*'
-const CONTENT_SELECTOR = 'article'
+const CONTENT_SELECTOR = '.theme-doc-markdown'
 const CURRENT_PAGES = 37
 const ALL_PAGES = 187
 
@@ -32,6 +29,7 @@ const { pages, errors } = await microlink.sitemap('${DOCS_URL}', {
 const save = async ({ url }) => {
   const markdown = await microlink.markdown(url, {
     selector: '${CONTENT_SELECTOR}',
+    toc: false,
     meta: false
   })
   if (!markdown) throw new Error('nothing matches the selector')
@@ -73,7 +71,7 @@ export const CONTENT = {
     paragraphs: [
       `Docs keep their old versions online. On December 30, 2026, the sitemap of the Jest docs listed ${ALL_PAGES} pages, and only ${CURRENT_PAGES} were of the current version. Convert them all and you pay for five copies of each guide. Then your search returns the answer for a version you don’t use.`,
       'Following the links of the menu doesn’t solve it. A script has to open every collapsed section, skip the version switcher, and remember where it has been. Copying the repository doesn’t either: the source files have components, imports and includes that only turn into text when the site is built.',
-      `A sitemap already has the whole list, and a path pattern cuts it to the version you need. Each page is then one request that returns [only the element you name](/use-cases/website-to-markdown/clean-content), without the sidebar and the footer. With ${ENTRY_CONCURRENCY} requests at a time, those ${CURRENT_PAGES} pages took 16 seconds to save. The second run took under a second, because they were in the [cache](/docs/api/basics/cache), and cached pages don’t count against your quota.`
+      `A sitemap already has the whole list, and a path pattern cuts it to the version you need. Each page is then one request that returns [only the element you name](/use-cases/website-to-markdown/clean-content), without the sidebar and the footer. With ${ENTRY_CONCURRENCY} requests at a time, those ${CURRENT_PAGES} pages took about 9 seconds to save. The second run took under a second, because they were in the [cache](/docs/api/basics/cache), and cached pages don’t count against your quota.`
     ]
   },
   how: {
@@ -88,12 +86,12 @@ export const CONTENT = {
           params: { sitemap: { exclude: OLD_VERSIONS } },
           pro: true
         },
-        note: `The address limits the list to /docs. The current version is at /docs/api and the old ones at /docs/29.7/api, so ${OLD_VERSIONS} leaves out every old page. Other docs have folders inside the current version, and there a pattern such as /docs/29.7/* for each old one is safer. Look at the addresses in data.sitemap.pages before you convert anything: this is a single request. The [sitemap extractor](/tools/sitemap) shows the same list in your browser.`
+        note: `The address limits the list to /docs. The current version is at /docs/api and the old ones at /docs/29.7/api, so ${OLD_VERSIONS} leaves out every old page. Other docs have folders inside the current version, or a home page for each old one. There, name the versions: /docs/2.*, /docs/3.* and /docs/next* do it for the docs of Docusaurus. Look at the addresses in data.sitemap.pages before you convert anything: this is a single request. The [sitemap extractor](/tools/sitemap) shows the same list in your browser.`
       },
       {
         label: '2 · Save each page as a file',
         code: SAVE_SCRIPT,
-        note: `Save it as docs.mjs, run npm install microlink.io, and start it with node docs.mjs. It prints “${CURRENT_PAGES} of ${CURRENT_PAGES} pages saved”, and the folder has the paths of the site: /docs/api is markdown/docs/api.md. A page that fails is listed at the end and doesn’t stop the others.`
+        note: `Save it as docs.mjs, run npm install microlink.io, set MICROLINK_API_KEY to your key, and start it with node docs.mjs. It prints “${CURRENT_PAGES} of ${CURRENT_PAGES} pages saved”, and the folder has the paths of the site: /docs/api is markdown/docs/api.md. A page that fails is listed at the end and doesn’t stop the others.`
       },
       {
         label: '3 · Or do it with one crawl',
@@ -101,7 +99,7 @@ export const CONTENT = {
           url: DOCS_URL,
           params: {
             crawl: { exclude: OLD_VERSIONS, limit: 40 },
-            markdown: { selector: CONTENT_SELECTOR },
+            markdown: { selector: CONTENT_SELECTOR, toc: false },
             meta: false
           },
           pro: true
@@ -118,12 +116,17 @@ export const CONTENT = {
       {
         name: 'markdown.selector',
         href: '/docs/api/parameters/markdown/selector',
-        note: 'The element with the content. In docs it is often article or main.'
+        note: 'The element with the content. The one here fits sites made with Docusaurus. In others it is often article or main.'
       },
       {
         name: 'markdown.exclude',
         href: '/docs/api/parameters/markdown/exclude',
         note: 'Elements to remove first, such as an “Edit this page” link.'
+      },
+      {
+        name: 'markdown.toc',
+        href: '/docs/api/parameters/markdown/toc',
+        note: 'Each page starts with a table of contents. Set it to false to keep only the content.'
       },
       {
         name: 'crawl.limit',
@@ -134,20 +137,15 @@ export const CONTENT = {
         name: 'detach.webhook',
         href: '/docs/api/parameters/detach/webhook',
         note: 'Get the pages of the crawl at an address of yours when it ends. Any API key.'
-      },
-      {
-        name: 'ttl',
-        href: '/docs/api/parameters/ttl',
-        note: `How long a page stays in the cache: 24 hours by default, up to ${CACHE_TTL_MAX} with any API key.`
       }
     ],
     outro:
-      'Try the selector on one page before you run it on all of them. If the menu is in the Markdown, the element is too big: some sites put the sidebar inside main.'
+      'Try the selector on one page before you run it on all of them. If the menu, the breadcrumbs or an “Edit this page” link are in the Markdown, choose a smaller element. The article of the Jest docs has all but the menu, and that is why the example goes one element deeper.'
   },
   why: {
     title: 'Why start from the sitemap of the docs',
     intro:
-      'The two ways read the same list and return the same Markdown. What changes is who does the waiting.',
+      'The two ways read the same list and ask for the same Markdown. What changes is who does the waiting.',
     cards: [
       {
         kicker: 'The loop',
@@ -164,7 +162,7 @@ export const CONTENT = {
       {
         kicker: 'Clean files',
         title: 'Headings, code blocks and tables stay.',
-        body: 'Each file keeps the structure of the page, so you can split it by heading. The script writes the address on the first line, which gives your search or your agent a source to cite.',
+        body: 'Each file keeps the structure of the page, so you can split it by heading. The script writes the address on the first line, so your search or your agent has a source to cite. The title of the page is not in the text when you choose an element.',
         note: 'When not to: many docs already publish Markdown. Look for llms.txt at the root of the site, or add .md to the address of a page. If it answers, download that. For what to do with the files, see [context for an LLM](/use-cases/website-to-markdown/llm-context).'
       }
     ]
@@ -180,17 +178,17 @@ export const CONTENT = {
         'How many requests does it take to convert a docs site to Markdown?',
       answer: `One for the list and one for each page, so ${
         CURRENT_PAGES + 1
-      } for the ${CURRENT_PAGES} pages of the example. Cached pages are free. The free plan has ${FREE_PLAN_REQUESTS_PER_DAY} requests a day, ${FREE_PLAN_CONCURRENT_REQUESTS} at a time: enough to list the pages and try the selector on a few, and a paid plan for the rest.`
+      } for the ${CURRENT_PAGES} pages of the example. Cached pages are free. The free plan has ${FREE_PLAN_REQUESTS_PER_DAY} requests a day, ${FREE_PLAN_CONCURRENT_REQUESTS} at a time: enough to list the pages and try the selector on a few. The rest needs a paid plan, and the ${ENTRY_CONCURRENCY} workers of the script fit all of them.`
     },
     {
       question: 'How do I keep the Markdown up to date when the docs change?',
       answer:
-        'Run the script again. Pages are cached for 24 hours by default, and older ones are converted again. When the sitemap has dates, each page comes with a lastmod: convert only the ones that are newer than your last run, with [force](/docs/api/parameters/force) to skip the cache. Jest’s sitemap has no dates, so there lastmod is null.'
+        'Run the script again. Pages stay in the cache for 24 hours by default, and after that they are converted again. To convert less, use the dates of the sitemap when it has them. Each page of the list has a lastmod: keep the ones newer than your last run, and add [force: true](/docs/api/parameters/force) to their options to skip the cache. The Jest sitemap has no dates, so there every lastmod is null.'
     },
     {
       question: 'What if the documentation site has no sitemap?',
       answer:
-        'You still get a list, but only with the links of the page you send. Send the page that links to the most others, usually the index of the docs, and check the total. To reach pages that nothing on that page links to, call [links](/docs/sdk/methods/links) on each section and join the results.'
+        'You still get a list, but only with the links of the page you send. Send the page that links to the most others, usually the index of the docs, and check the total. The list keeps only the addresses under the one you send. To reach pages that nothing on that page links to, call [links](/docs/sdk/methods/links) on each section and join the results.'
     },
     {
       question:
