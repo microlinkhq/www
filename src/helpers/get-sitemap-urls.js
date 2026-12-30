@@ -1,4 +1,3 @@
-import microlink from './microlink'
 import { sdkCall } from './mql-code'
 
 export const FREE_FUNCTION_CODE_LIMIT = 1024
@@ -14,23 +13,6 @@ export const getSitemapUrls = `async ({ url }) => {
   // Walk nested sitemap indexes. \`fetcher\` is how each document is loaded.
   return require('xml-urls')(sitemaps, { fetcher: fetch })
 }`
-
-export const fetchSitemapUrls = async siteUrl => {
-  const { data } = await microlink.request(siteUrl, {
-    function: getSitemapUrls,
-    meta: false
-  })
-  const { isFulfilled, value } = data.function
-
-  if (!isFulfilled) {
-    const error = new Error(value?.message || 'Function failed.')
-    error.name = value?.name || 'Error'
-    error.code = value?.name
-    throw error
-  }
-
-  return Array.isArray(value) ? value : []
-}
 
 export const sitemapCardCode = siteUrl =>
   sdkCall(siteUrl, {

@@ -84,7 +84,7 @@ export const CONTENT = {
       }
     ],
     outro:
-      'Both methods read one page per call; they do not crawl. To list every page a site wants indexed, the [sitemap tool](/tools/sitemap) reads its sitemap.xml, and you can run links() or emails() on each URL it returns.'
+      'Both methods read one page per call; they do not crawl. The [sitemap tool](/tools/sitemap) lists the pages of a site, and you can run links() or emails() on each URL it returns.'
   },
   why: {
     title: 'Why dedicated link and email methods beat a regex over HTML',

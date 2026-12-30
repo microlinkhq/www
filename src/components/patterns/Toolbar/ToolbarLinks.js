@@ -442,10 +442,10 @@ export const NAVIGATION_SECTIONS = [
             icon: GlobeIcon
           }),
           createNavigationItem({
-            label: 'Sitemap URLs',
+            label: 'Sitemap Extractor',
             href: '/tools/sitemap',
             actively: 'exact',
-            description: 'List all URLs in a sitemap',
+            description: 'List the pages of a website',
             icon: Map
           }),
           createNavigationItem({

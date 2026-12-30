@@ -114,7 +114,7 @@ export const CAPABILITIES = {
       description: (
         <>
           The <Link href='/integrations'>Microlink MCP</Link> server gives an
-          agent 22 tools in natural language (screenshot, PDF, Markdown,
+          agent 23 tools in natural language (screenshot, PDF, Markdown,
           extract, and more) that return results instead of browser state.
         </>
       )
@@ -325,7 +325,7 @@ export const COMPARISON = {
     {
       feature: 'MCP server',
       href: '/integrations',
-      microlink: '22 tools',
+      microlink: '23 tools',
       browserbase: '6 tools',
       note: 'Microlink tools each return a finished artifact. Browserbase tools drive a session: start, end, navigate, act, observe, extract.'
     },
@@ -520,7 +520,7 @@ export const FAQ_ITEMS = [
           still driving a browser, one step at a time.
         </div>
         <div>
-          <Link href='/integrations'>Microlink MCP</Link> exposes 22 tools that
+          <Link href='/integrations'>Microlink MCP</Link> exposes 23 tools that
           return a finished result: screenshot, PDF, Markdown, metadata, media,
           Lighthouse insights, and Google search. A free API key covers{' '}
           <Link href='/search'>Search</Link> and every other tool except the SEO

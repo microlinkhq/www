@@ -160,9 +160,8 @@ export const LIMITS = {
       title: 'It doesn’t crawl a site',
       description: (
         <>
-          It won’t follow links to find more pages. When a site publishes a
-          sitemap, the <Link href='/tools/sitemap'>sitemap tool</Link> lists its
-          URLs for you.
+          It won’t follow links to find more pages. To get the pages of a site,
+          use the <Link href='/tools/sitemap'>sitemap tool</Link>.
         </>
       )
     },

@@ -216,9 +216,9 @@ export const TOOLS = [
         preview: LinkedInPostInspectorPreview
       },
       {
-        title: 'Sitemap URLs',
+        title: 'Sitemap Extractor',
         description:
-          'Paste a site URL and list every page from the sitemap in robots.txt. Copy the list or download it as a text file.',
+          "Find and list all the pages in a website's sitemap, or the links of its home page when there is none. Filter by path, then copy or download the list.",
         href: '/tools/sitemap',
         icon: MapIcon,
         preview: SitemapPreview

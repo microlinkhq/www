@@ -50,7 +50,7 @@ const FORMS = [
   [PhoneExtractor, 'phone-number-extractor-url', 'Page link', 'Extract'],
   [Tweet, 'post-url', 'Post link', 'Capture'],
   [LinkedIn, 'inspect-url', 'URL', 'Inspect'],
-  [Sitemap, 'sitemap-url', 'Site URL', 'List URLs'],
+  [Sitemap, 'sitemap-url', 'Site URL', 'List pages'],
   [DesignMd, 'design-md-url', 'Domain', 'Generate'],
   [SharingDebugger, 'sharing-debugger-url', 'URL', 'Preview']
 ]

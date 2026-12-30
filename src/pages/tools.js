@@ -18,7 +18,7 @@ import { OFFER_CURRENCY } from 'helpers/schema-org'
 export const Head = () => (
   <Meta
     title='Free Online Tools for Developers'
-    description='A curated collection of free developer tools by Microlink. Screenshot generators, metadata debuggers, and more. No login required, except for the sitemap tool.'
+    description='A curated collection of free developer tools by Microlink. Screenshot generators, metadata debuggers, and more. No login required.'
     schemaType='SoftwareApplication'
     structured={[
       {
@@ -81,9 +81,8 @@ const ToolsPage = () => (
           })}
         >
           Every tool on this page is fully <b>functional</b>, completely{' '}
-          <b>free</b>, and all but the sitemap tool require <b>no account</b>.
-          Try them out and see firsthand how fast <b>Microlink</b> performs in
-          real-world scenarios.
+          <b>free</b>, and requires <b>no account</b>. Try them out and see
+          firsthand how fast <b>Microlink</b> performs in real-world scenarios.
         </Text>
       </Flex>
 

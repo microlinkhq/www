@@ -92,7 +92,7 @@ describe('toolbar grouped sections', () => {
       'Sharing Debugger',
       'Difftool',
       'Geolocation',
-      'Sitemap URLs',
+      'Sitemap Extractor',
       'DESIGN.md Generator'
     ])
     expect(

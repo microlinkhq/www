@@ -137,6 +137,10 @@ class FakeNode {
   }
 
   removeChild (child) {
+    const focused = this.ownerDocument.activeElement
+    if (focused && child.contains(focused)) {
+      this.ownerDocument.activeElement = this.ownerDocument.body
+    }
     this.childNodes = this.childNodes.filter(node => node !== child)
     child.parentNode = null
     return child
@@ -233,6 +237,7 @@ const createDocument = () => {
     return { nextNode: () => texts.shift() ?? null }
   }
   document.documentElement = new FakeNode('html', document)
+  document.body = new FakeNode('body', document)
   return document
 }
 

@@ -1,22 +1,25 @@
 import React from 'react'
 import { theme } from 'theme'
-import { FileText, Shield, Zap } from 'lucide-react'
+import { FileText, Funnel, Shield } from 'lucide-react'
 import prependHttp from 'prepend-http'
 import Box from 'components/elements/Box'
 import Heading from 'components/elements/Heading'
 import InputIcon from 'components/elements/Input/InputIcon'
+import { visuallyHiddenCss } from 'helpers/visually-hidden'
 import Caption from 'components/patterns/Caption/Caption'
-import { Results } from 'components/pages/sitemap/results'
+import { Results, announcementOf } from 'components/pages/sitemap/results'
 import { UrlForm } from 'components/patterns/Tools/UrlForm'
 import { ToolError } from 'components/patterns/ApiError/ToolError'
 import { ToolHighlights } from 'components/patterns/Tools/ToolHighlights'
 import { ToolExamples } from 'components/patterns/Tools/ToolExamples'
+import { Filters } from './filters'
+import { useMorePages } from './use-more-pages'
 import { useSitemapState } from './use-sitemap-state'
 
 const HIGHLIGHTS = [
-  { Icon: Zap, label: 'Respects robots.txt' },
-  { Icon: FileText, label: 'Finds all sitemap files' },
-  { Icon: Shield, label: 'Fast and free' }
+  { Icon: FileText, label: 'No sitemap file needed' },
+  { Icon: Funnel, label: 'Filters by path' },
+  { Icon: Shield, label: 'Free, no account' }
 ]
 
 const EXAMPLES = [
@@ -29,23 +32,33 @@ export const Hero = () => {
   const {
     inputUrl,
     inputError,
-    urls,
+    filters,
+    result,
     error,
     isLoading,
     handleChange,
     handleKeyDown,
     handleBlur,
+    handleFilter,
     handleSubmit,
     handleExample,
     retry
   } = useSitemapState()
+  const {
+    sitemap,
+    needsRepeat,
+    isLoadingMore,
+    moreError,
+    loadMore,
+    retryLoad
+  } = useMorePages(result)
 
   const trimmedInput = inputUrl.trim()
 
   return (
     <Box as='section' id='hero' css={theme({ width: '100%', minWidth: 0 })}>
       <Box id='input' css={theme({ width: '100%', minWidth: 0 })}>
-        <Heading>Sitemap URLs</Heading>
+        <Heading>Sitemap Extractor</Heading>
         <Caption
           forwardedAs='h2'
           css={theme({
@@ -53,8 +66,8 @@ export const Hero = () => {
             px: [4, 0]
           })}
         >
-          Paste a site URL. We’ll find its sitemap and list every URL without
-          duplicates.
+          Find and list all the pages of a website, with the date each one last
+          changed.
         </Caption>
 
         <ToolHighlights items={HIGHLIGHTS} />
@@ -68,7 +81,7 @@ export const Hero = () => {
               url={trimmedInput ? prependHttp(trimmedInput) : undefined}
             />
           }
-          buttonLabel='List URLs'
+          buttonLabel='List pages'
           isLoading={isLoading}
           error={inputError}
           onSubmit={handleSubmit}
@@ -76,6 +89,12 @@ export const Hero = () => {
           onBlur={handleBlur}
           onKeyDown={handleKeyDown}
           onChange={handleChange}
+        />
+
+        <Filters
+          filters={filters}
+          onChange={handleFilter}
+          onSubmit={handleSubmit}
         />
 
         <ToolExamples
@@ -90,12 +109,30 @@ export const Hero = () => {
           framed
           error={error}
           onRetry={retry}
-          fallback={error.message || "We couldn't read this site's sitemap."}
+          fallback={error.message || "We couldn't list the pages of this site."}
           source='sitemap'
         />
       )}
 
-      {urls && <Results urls={urls} />}
+      <Box role='status' aria-live='polite' css={visuallyHiddenCss}>
+        {sitemap &&
+          (isLoadingMore
+            ? 'Loading…'
+            : announcementOf(sitemap, result.filters))}
+      </Box>
+
+      {sitemap && (
+        <Results
+          site={new URL(result.site).host}
+          sitemap={sitemap}
+          filters={result.filters}
+          needsRepeat={needsRepeat}
+          isLoadingMore={isLoadingMore}
+          moreError={moreError}
+          onLoadMore={loadMore}
+          onRetryLoad={retryLoad}
+        />
+      )}
     </Box>
   )
 }
