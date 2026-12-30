@@ -64,7 +64,7 @@ export const WEBSITE_TO_MARKDOWN = [
     ],
     related: [
       'website-to-markdown/clean-content',
-      'website-to-markdown/with-metadata',
+      'website-to-markdown/documentation-site',
       'website-to-markdown/blocked-sites',
       'website-to-markdown/youtube-transcripts',
       'website-to-markdown/documents',
@@ -182,8 +182,31 @@ export const WEBSITE_TO_MARKDOWN = [
       'website-to-markdown/blocked-sites',
       'website-to-markdown/clean-content',
       'website-to-pdf/batch-generation',
-      'website-screenshot/traffic-spikes',
+      'website-to-markdown/documentation-site',
       'website-metadata/high-volume-link-previews'
+    ]
+  },
+  {
+    slug: 'website-to-markdown/documentation-site',
+    vertical,
+    category,
+    name: 'Documentation site to Markdown files',
+    cta: 'Convert a docs site',
+    blurb:
+      'List the pages of any docs, leave out the old versions, and save one clean Markdown file per page.',
+    keywords: [
+      'convert documentation site to markdown',
+      'docs to markdown',
+      'crawl documentation site',
+      'documentation for llm'
+    ],
+    related: [
+      'website-to-markdown/bulk-conversion',
+      'website-to-markdown/clean-content',
+      'website-to-markdown/llm-context',
+      'website-to-markdown/javascript-rendered-pages',
+      'website-to-markdown/with-metadata',
+      'search-api/rag-grounding'
     ]
   }
 ]
