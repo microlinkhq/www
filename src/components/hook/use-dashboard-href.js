@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react'
 import { useLocation } from '@gatsbyjs/reach-router'
 
-import { getAttribution, onAttributionChange } from 'helpers/attribution'
+import {
+  getAdClick,
+  getAttribution,
+  onAttributionChange
+} from 'helpers/attribution'
 import { SIGNUP_PATH, dashboardUrl, eventLocation } from 'helpers/dashboard-url'
 import { trackEvent } from 'helpers/gtag'
 
@@ -19,6 +23,7 @@ export const useDashboardHref = ({
     const readVisit = () =>
       setVisit({
         attribution: getAttribution(),
+        adClick: getAdClick(),
         search: window.location.search
       })
     readVisit()

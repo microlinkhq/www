@@ -1,16 +1,19 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import {
+  AD_CLICK_STORAGE_KEY,
   ATTRIBUTION_MAX_AGE_MS,
   ATTRIBUTION_STORAGE_KEY,
   ATTRIBUTION_VALUE_MAX_LENGTH,
   clearAttribution,
+  getAdClick,
   getAttribution,
   normalizePath,
   onAttributionChange,
   parseUtms,
   recordAttribution,
-  referrerHost
+  referrerHost,
+  truncate
 } from '../../../src/helpers/attribution.js'
 
 const NOW = Date.parse('2026-10-07T10:00:00.000Z')
@@ -47,11 +50,16 @@ const location = (pathname, search = '') => ({
   hostname: 'microlink.io'
 })
 
+const VISIT_ID = '0b7f3c1e-5d2a-4c8b-9e6f-1a2b3c4d5e6f'
+
+const storedAdClick = storage => JSON.parse(storage.data[AD_CLICK_STORAGE_KEY])
+
 const stored = storage => JSON.parse(storage.data[ATTRIBUTION_STORAGE_KEY])
 
 describe('attribution', () => {
   beforeEach(() => {
     vi.stubGlobal('window', { localStorage: createStorage() })
+    vi.stubGlobal('crypto', { randomUUID: () => VISIT_ID })
   })
 
   afterEach(() => vi.unstubAllGlobals())
@@ -67,6 +75,18 @@ describe('attribution', () => {
 
     it('caps the value at 200 characters', () => {
       expect(normalizePath(`/${'a'.repeat(400)}`)).toHaveLength(200)
+    })
+  })
+
+  describe('truncate', () => {
+    it('never leaves half an emoji at the cut', () => {
+      expect(truncate(`${'x'.repeat(199)}😀`)).toBe('x'.repeat(199))
+      expect(truncate(`${'x'.repeat(198)}😀`)).toBe(`${'x'.repeat(198)}😀`)
+    })
+
+    it('repairs a value stored with half an emoji', () => {
+      expect(truncate('a\ud83db')).toBe('ab')
+      expect(truncate('\ud83d')).toBeUndefined()
     })
   })
 
@@ -93,6 +113,7 @@ describe('attribution', () => {
         storage
       })
       expect(stored(storage)).toEqual({
+        vid: VISIT_ID,
         landing: '/screenshot',
         utm_source: 'google',
         utm_medium: 'cpc',
@@ -108,6 +129,7 @@ describe('attribution', () => {
       recordAttribution({ location: location('/pdf'), now: NOW, storage })
       vi.unstubAllGlobals()
       expect(stored(storage)).toEqual({
+        vid: VISIT_ID,
         landing: '/pdf',
         referrer_host: 'news.ycombinator.com',
         first_seen_at: '2026-10-07T10:00:00.000Z'
@@ -253,6 +275,335 @@ describe('attribution', () => {
     })
   })
 
+  describe('journey id', () => {
+    const legacy = {
+      landing: '/pdf',
+      utm_source: 'google',
+      first_seen_at: new Date(NOW).toISOString()
+    }
+
+    const visitWith = (entry, now = NOW + 1000) => {
+      const storage = createStorage({
+        [ATTRIBUTION_STORAGE_KEY]: JSON.stringify(entry)
+      })
+      recordAttribution({ location: location('/pricing'), now, storage })
+      return stored(storage)
+    }
+
+    it('is added to an entry stored without one, keeping its other fields', () => {
+      expect(visitWith(legacy)).toEqual({ ...legacy, vid: VISIT_ID })
+    })
+
+    it('stays the same on later visits', () => {
+      const vid = '11111111-2222-4333-8444-555555555555'
+      expect(visitWith({ ...legacy, vid }).vid).toBe(vid)
+    })
+
+    it('is replaced when the stored one is not a lowercase UUID v4', () => {
+      expect(visitWith({ ...legacy, vid: 'not-a-uuid' }).vid).toBe(VISIT_ID)
+    })
+
+    it('expires with its entry', () => {
+      const vid = '11111111-2222-4333-8444-555555555555'
+      expect(
+        visitWith({ ...legacy, vid }, NOW + ATTRIBUTION_MAX_AGE_MS + 1).vid
+      ).toBe(VISIT_ID)
+    })
+
+    it.each([
+      ['crypto', undefined],
+      ['randomUUID', {}]
+    ])('is skipped without %s', (_, crypto) => {
+      vi.stubGlobal('crypto', crypto)
+      expect(visitWith(legacy)).toEqual(legacy)
+    })
+  })
+
+  describe('last ad click', () => {
+    const land = (storage, pathname, search, now = NOW) =>
+      recordAttribution({ location: location(pathname, search), now, storage })
+
+    const landOnce = (search, pathname = '/markdown') => {
+      const storage = createStorage()
+      land(storage, pathname, search)
+      return getAdClick({ now: NOW, storage })
+    }
+
+    it('is stored from a click id and the campaign Google adds', () => {
+      expect(landOnce('?gclid=TeSter-123&gad_campaignid=246')).toEqual({
+        gclid: 'TeSter-123',
+        ad_campaign: '246',
+        ad_landing: '/markdown',
+        ad_at: '2026-10-07T10:00:00.000Z'
+      })
+    })
+
+    it('reads campaign, keyword and creative from the utms', () => {
+      expect(
+        landOnce(
+          '?utm_medium=cpc&utm_campaign=246&utm_term=url%20to%20markdown&utm_content=835',
+          '/markdown/'
+        )
+      ).toEqual({
+        ad_campaign: '246',
+        ad_term: 'url to markdown',
+        ad_content: '835',
+        ad_landing: '/markdown',
+        ad_at: '2026-10-07T10:00:00.000Z'
+      })
+    })
+
+    it('prefers gad_campaignid over utm_campaign', () => {
+      expect(
+        landOnce('?gclid=a&gad_campaignid=1&utm_campaign=2').ad_campaign
+      ).toBe('1')
+    })
+
+    it.each(['gclid', 'gbraid', 'wbraid'])('accepts %s', key => {
+      expect(landOnce(`?${key}=Ab_-9`)[key]).toBe('Ab_-9')
+    })
+
+    it.each(['cpc', 'PPC', 'Paid'])('accepts the %s medium', medium => {
+      expect(landOnce(`?utm_medium=${medium}`)).toBeDefined()
+    })
+
+    it.each([
+      ['', 'no params'],
+      ['?utm_source=google&utm_medium=email', 'another medium'],
+      ['?utm_medium=cpc-brand', 'a medium that only starts like a paid one'],
+      ['?gad_campaignid=246&gad_source=1', 'a campaign without a click id'],
+      ['?gclid=', 'an empty click id'],
+      ['?gclid=a%20b', 'a click id with a space'],
+      ['?gclid=a.b', 'a click id with a dot'],
+      [`?gclid=${'a'.repeat(301)}`, 'a click id over 300 characters']
+    ])('ignores %s (%s)', search => {
+      expect(landOnce(search)).toBeUndefined()
+    })
+
+    it('keeps a 300 character click id whole', () => {
+      expect(landOnce(`?gclid=${'aB'.repeat(150)}`).gclid).toBe(
+        'aB'.repeat(150)
+      )
+    })
+
+    it('drops only the invalid click id of a paid landing', () => {
+      const click = landOnce('?utm_medium=cpc&gclid=a.b&gbraid=ok')
+      expect(click).toMatchObject({ gbraid: 'ok' })
+      expect(click).not.toHaveProperty('gclid')
+    })
+
+    it('drops placeholders Google did not resolve', () => {
+      const click = landOnce(
+        '?gclid=a&gad_campaignid={campaignid}&utm_campaign=246&utm_term={keyword}&utm_content=%7Bcreative%7D'
+      )
+      expect(click.ad_campaign).toBe('246')
+      expect(click).not.toHaveProperty('ad_term')
+      expect(click).not.toHaveProperty('ad_content')
+    })
+
+    it('leaves the first touch of an earlier visit untouched', () => {
+      const storage = createStorage()
+      land(storage, '/', '?utm_source=chatgpt.com')
+      const firstTouch = stored(storage)
+      land(
+        storage,
+        '/markdown',
+        '?gclid=a&utm_source=google&utm_medium=cpc&utm_campaign=246',
+        NOW + 1000
+      )
+      expect(stored(storage)).toEqual(firstTouch)
+      expect(storedAdClick(storage)).toMatchObject({
+        gclid: 'a',
+        ad_campaign: '246'
+      })
+    })
+
+    it('is replaced whole by a newer one', () => {
+      const storage = createStorage()
+      land(
+        storage,
+        '/markdown',
+        '?gclid=a&gad_campaignid=1&utm_term=api&utm_content=835'
+      )
+      land(storage, '/pdf', '?wbraid=b', NOW + 1000)
+      expect(storedAdClick(storage)).toEqual({
+        wbraid: 'b',
+        ad_landing: '/pdf',
+        ad_at: '2026-10-07T10:00:01.000Z'
+      })
+    })
+
+    it('survives later visits that are not ad clicks', () => {
+      const storage = createStorage()
+      land(storage, '/markdown', '?gclid=a')
+      land(storage, '/pricing', '?utm_source=news', NOW + 1000)
+      expect(storedAdClick(storage)).toMatchObject({ gclid: 'a' })
+    })
+
+    it('keeps its time when the same landing loads again', () => {
+      const storage = createStorage()
+      land(storage, '/markdown', '?gclid=a')
+      land(storage, '/markdown', '?gclid=a', NOW + 60000)
+      expect(storedAdClick(storage).ad_at).toBe('2026-10-07T10:00:00.000Z')
+    })
+
+    describe.each(['reload', 'back_forward'])('on a %s', type => {
+      const repeat = (storage, search) => {
+        vi.stubGlobal('performance', { getEntriesByType: () => [{ type }] })
+        land(storage, '/markdown', search, NOW + 60000)
+      }
+
+      it('keeps the time of a paid landing without a click id', () => {
+        const storage = createStorage()
+        land(storage, '/markdown', '?utm_medium=cpc&utm_campaign=246')
+        repeat(storage, '?utm_medium=cpc&utm_campaign=246')
+        expect(storedAdClick(storage).ad_at).toBe('2026-10-07T10:00:00.000Z')
+      })
+
+      it('keeps the newer click of another tab', () => {
+        const storage = createStorage()
+        land(storage, '/markdown', '?gclid=a')
+        land(storage, '/pdf', '?gclid=b', NOW + 1000)
+        repeat(storage, '?gclid=a')
+        expect(storedAdClick(storage).gclid).toBe('b')
+      })
+
+      it('is stored when there is none', () => {
+        const storage = createStorage()
+        repeat(storage, '?gclid=a')
+        expect(storedAdClick(storage).gclid).toBe('a')
+      })
+
+      it.each(['?gclid=a', '?utm_medium=cpc'])(
+        'does not bring back the expired click of %s',
+        search => {
+          const storage = createStorage()
+          const expiredAt = NOW + ATTRIBUTION_MAX_AGE_MS + 1
+          land(storage, '/markdown', search)
+          expect(getAdClick({ now: expiredAt, storage })).toBeUndefined()
+          vi.stubGlobal('performance', { getEntriesByType: () => [{ type }] })
+          land(storage, '/markdown', search, expiredAt)
+          land(storage, '/markdown', search, expiredAt + 1000)
+          expect(getAdClick({ now: expiredAt + 1000, storage })).toBeUndefined()
+          expect(storage.data[AD_CLICK_STORAGE_KEY]).toBe('expired')
+        }
+      )
+    })
+
+    it('stays expired when its marker cannot be written', () => {
+      const storage = createStorage()
+      const now = NOW + ATTRIBUTION_MAX_AGE_MS + 1
+      land(storage, '/markdown', '?gclid=a')
+      const { setItem } = storage
+      storage.setItem = () => {
+        storage.setItem = setItem
+        throw new Error('QuotaExceededError')
+      }
+      recordAttribution({
+        location: location('/markdown', '?gclid=a'),
+        now,
+        storage,
+        replacesAdClick: false
+      })
+      expect(getAdClick({ now, storage })).toBeUndefined()
+      expect(storage.data[AD_CLICK_STORAGE_KEY]).toBe('expired')
+    })
+
+    it('is stored again when an ad is clicked after the last one expired', () => {
+      const storage = createStorage()
+      const now = NOW + ATTRIBUTION_MAX_AGE_MS + 1
+      land(storage, '/markdown', '?gclid=a')
+      expect(getAdClick({ now, storage })).toBeUndefined()
+      land(storage, '/pdf', '?gclid=b', now)
+      expect(storedAdClick(storage).gclid).toBe('b')
+    })
+
+    it('is new when the same paid landing without a click id is visited again', () => {
+      const storage = createStorage()
+      vi.stubGlobal('performance', {
+        getEntriesByType: () => [{ type: 'navigate' }]
+      })
+      land(storage, '/markdown', '?utm_medium=cpc')
+      land(storage, '/markdown', '?utm_medium=cpc', NOW + 1000)
+      expect(storedAdClick(storage).ad_at).toBe('2026-10-07T10:00:01.000Z')
+    })
+
+    it('stays when an older landing is recorded again', () => {
+      const storage = createStorage()
+      const resume = search =>
+        recordAttribution({
+          location: location('/markdown', search),
+          now: NOW + 1000,
+          storage,
+          replacesAdClick: false
+        })
+      resume('?gclid=a')
+      expect(storedAdClick(storage).gclid).toBe('a')
+      land(storage, '/pdf', '?gclid=b', NOW + 2000)
+      resume('?gclid=a')
+      expect(storedAdClick(storage).gclid).toBe('b')
+    })
+
+    it('is neither read nor kept once consent was denied elsewhere', () => {
+      const storage = createStorage()
+      land(storage, '/markdown', '?gclid=a')
+      vi.stubGlobal('window', {
+        localStorage: createStorage({ 'microlink-cookie-consent': 'denied' })
+      })
+      expect(getAdClick({ now: NOW, storage })).toBeUndefined()
+      expect(getAttribution({ now: NOW, storage })).toBeUndefined()
+      expect(storage.data).toEqual({})
+    })
+
+    it('expires on its own while the first touch lives', () => {
+      const storage = createStorage()
+      const lateVisit = NOW + ATTRIBUTION_MAX_AGE_MS - 1000
+      land(storage, '/markdown', '?gclid=a')
+      storage.data[ATTRIBUTION_STORAGE_KEY] = JSON.stringify({
+        landing: '/pdf',
+        first_seen_at: new Date(lateVisit).toISOString()
+      })
+      const now = NOW + ATTRIBUTION_MAX_AGE_MS + 1
+      expect(getAdClick({ now, storage })).toBeUndefined()
+      expect(getAttribution({ now, storage })).toMatchObject({
+        landing: '/pdf'
+      })
+    })
+
+    it('outlives an older first touch', () => {
+      const storage = createStorage()
+      land(storage, '/pdf', '')
+      land(storage, '/markdown', '?gclid=a', NOW + 1000)
+      const now = NOW + ATTRIBUTION_MAX_AGE_MS + 1
+      expect(getAttribution({ now, storage })).toBeUndefined()
+      expect(getAdClick({ now, storage })).toMatchObject({ gclid: 'a' })
+    })
+
+    it('ignores corrupted entries', () => {
+      const storage = createStorage({ [AD_CLICK_STORAGE_KEY]: '{not json' })
+      expect(getAdClick({ now: NOW, storage })).toBeUndefined()
+    })
+
+    it('tolerates storage that throws or is missing', () => {
+      const storage = throwingStorage()
+      expect(() => land(storage, '/markdown', '?gclid=a')).not.toThrow()
+      expect(getAdClick({ storage })).toBeUndefined()
+      vi.stubGlobal('window', undefined)
+      expect(getAdClick()).toBeUndefined()
+    })
+
+    it('is not stored, and both entries go, once consent was denied', () => {
+      const storage = createStorage()
+      land(storage, '/markdown', '?gclid=a')
+      expect(Object.keys(storage.data)).toHaveLength(2)
+      vi.stubGlobal('window', {
+        localStorage: createStorage({ 'microlink-cookie-consent': 'denied' })
+      })
+      land(storage, '/markdown', '?gclid=b', NOW + 1000)
+      expect(storage.data).toEqual({})
+    })
+  })
+
   describe('referrerHost', () => {
     it.each([
       ['https://chatgpt.com/c/123?q=secret', 'chatgpt.com'],
@@ -333,9 +684,14 @@ describe('attribution', () => {
   })
 
   describe('clearAttribution', () => {
-    it('removes the entry and tolerates storage errors', () => {
+    it('removes both entries and tolerates storage errors', () => {
       const storage = createStorage()
-      recordAttribution({ location: location('/markdown'), now: NOW, storage })
+      recordAttribution({
+        location: location('/markdown', '?gclid=a'),
+        now: NOW,
+        storage
+      })
+      expect(Object.keys(storage.data)).toHaveLength(2)
       clearAttribution({ storage })
       expect(storage.data).toEqual({})
       expect(() =>
@@ -385,21 +741,31 @@ describe('attribution', () => {
 
       visit(throwingStorage())
       visit({ ...throwingStorage(), getItem: () => null })
-      clearAttribution({ storage: throwingStorage() })
 
       expect(listener).not.toHaveBeenCalled()
       unsubscribe()
     })
 
-    it('fires for another tab only when the entry can have changed', () => {
+    it('fires on a clear even when storage refuses it', () => {
+      const { listener, unsubscribe } = subscribe()
+
+      clearAttribution({ storage: throwingStorage() })
+
+      expect(listener).toHaveBeenCalledTimes(1)
+      unsubscribe()
+    })
+
+    it('fires for another tab only when the visit can have changed', () => {
       const { listener, unsubscribe, fromAnotherTab } = subscribe()
 
-      fromAnotherTab('microlink-cookie-consent')
+      fromAnotherTab('microlink.other')
       expect(listener).not.toHaveBeenCalled()
 
       fromAnotherTab(ATTRIBUTION_STORAGE_KEY)
+      fromAnotherTab(AD_CLICK_STORAGE_KEY)
+      fromAnotherTab('microlink-cookie-consent')
       fromAnotherTab(null)
-      expect(listener).toHaveBeenCalledTimes(2)
+      expect(listener).toHaveBeenCalledTimes(4)
       unsubscribe()
     })
 

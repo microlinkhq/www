@@ -410,6 +410,66 @@ describe('dashboard-url', () => {
     })
   })
 
+  describe('last ad click', () => {
+    const VID = '0b7f3c1e-5d2a-4c8b-9e6f-1a2b3c4d5e6f'
+    const attribution = {
+      vid: VID,
+      landing: '/',
+      utm_source: 'chatgpt.com'
+    }
+    const adClick = {
+      gclid: 'TeSter-123',
+      ad_campaign: '246',
+      ad_term: 'url to markdown api',
+      ad_content: '835',
+      ad_landing: '/markdown',
+      ad_at: '2026-10-07T10:00:00.000Z'
+    }
+
+    it.each([
+      ['/signup', signupUrl],
+      ['/login', loginUrl]
+    ])('travels to %s next to the first touch', (_, urlOf) => {
+      const url = urlOf({ pathname: '/pricing', attribution, adClick })
+      expect(query(url)).toEqual({
+        from: '/',
+        vid: VID,
+        utm_source: 'chatgpt.com',
+        ...adClick
+      })
+    })
+
+    it('travels without a live first touch', () => {
+      expect(query(signupUrl({ pathname: '/pricing', adClick }))).toEqual({
+        from: '/pricing',
+        ...adClick
+      })
+    })
+
+    it('sends a click id over 200 characters whole', () => {
+      const gclid = 'aB'.repeat(150)
+      expect(query(signupUrl({ adClick: { gclid } })).gclid).toBe(gclid)
+    })
+
+    it('drops invalid ids instead of cutting them', () => {
+      const url = signupUrl({
+        attribution: { ...attribution, vid: 'x' },
+        adClick: { gclid: 'a'.repeat(301), gbraid: 'a.b' }
+      })
+      expect(Object.keys(query(url))).toEqual(['from', 'utm_source'])
+    })
+
+    it('survives a stored value that ends in half an emoji', () => {
+      const url = signupUrl({ adClick: { ad_campaign: 'spring\ud83d' } })
+      expect(query(url).ad_campaign).toBe('spring')
+    })
+
+    it('gives way to what the destination already names', () => {
+      const url = dashboardUrl('/signup?gclid=own', { adClick })
+      expect(new URL(url).searchParams.getAll('gclid')).toEqual(['own'])
+    })
+  })
+
   describe('dashboardUrl', () => {
     it('needs no options', () => {
       expect(dashboardUrl('/login')).toBe(`${LOGIN}?from=/`)
