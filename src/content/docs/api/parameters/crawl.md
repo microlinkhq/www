@@ -70,6 +70,8 @@ retry-after    : 30
 
 `Retry-After` is 30 seconds at first. It grows with the crawl, to a tenth of the time it has been running, up to 15 minutes. Read it from each answer instead of using a fixed wait.
 
+The JavaScript SDK returns `undefined` while the crawl runs. Send the same call again until it returns the pages.
+
 ## When it ends
 
 The answer is a `200`. This one shows 2 of its 50 pages:
@@ -87,7 +89,7 @@ The answer is a `200`. This one shows 2 of its 50 pages:
         {
           "url": "https://example.com/guides/install",
           "statusCode": 200,
-          "data": { "markdown": "# Install\n…" },
+          "data": { "title": "Install", "markdown": "# Install\n…" },
           "error": null
         },
         {
@@ -246,8 +248,6 @@ import time
 
 import requests
 
-SEND_AGAIN = {"ECRAWLQUEUE", "ECONCURRENCY"}
-
 headers = {"x-api-key": os.environ["MICROLINK_API_KEY"]}
 params = {
     "url": "https://microlink.io",
@@ -256,18 +256,22 @@ params = {
     "markdown": "true"
 }
 
+def is_busy(response):
+    if response.status_code == 429:
+        return response.json().get("code") == "ECONCURRENCY"
+    return response.status_code == 503
+
 def ask(params):
     while True:
         response = requests.get(
             "https://pro.microlink.io", params=params, headers=headers
         )
-        body = response.json()
-        is_running = response.status_code == 202
-        if not is_running and body.get("code") not in SEND_AGAIN:
+        if response.status_code == 202:
+            if response.json()["data"]["crawl"]["started"]:
+                params["crawl.start"] = "false"
+        elif not is_busy(response):
             response.raise_for_status()
-            return body["data"]["crawl"]
-        if is_running and body["data"]["crawl"]["started"]:
-            params["crawl.start"] = "false"
+            return response.json()["data"]["crawl"]
         time.sleep(int(response.headers.get("retry-after", 30)))
 
 pages = []
@@ -288,7 +292,7 @@ for page in pages:
 
 Once the crawl exists, the loop sends [start](#start) as `false`, so it can never start and pay for a second one.
 
-Two errors mean that you can send the request again after the seconds in `Retry-After`: [ECRAWLQUEUE](/docs/api/basics/error-codes#ecrawlqueue), when the crawl could not be started or read, and [ECONCURRENCY](/docs/api/basics/error-codes#econcurrency), when your plan is already running all the requests it can.
+The loop also waits when the API is briefly unavailable (any 503). Two errors mean that you can send the request again after the seconds in `Retry-After`: [ECRAWLQUEUE](/docs/api/basics/error-codes#ecrawlqueue), when the crawl could not be started or read, and [ECONCURRENCY](/docs/api/basics/error-codes#econcurrency), when your plan is already running all the requests it can.
 
 ## Webhook
 

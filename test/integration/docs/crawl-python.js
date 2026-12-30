@@ -22,6 +22,8 @@ class Response:
             raise SystemExit("raised " + str(self.status_code))
 
     def json(self):
+        if self.body is None:
+            raise ValueError("no JSON")
         return self.body
 
 def get(url, params, headers):
@@ -131,6 +133,14 @@ describe('the Python loop of the crawl parameter page', () => {
       ended({ pages: [page('a')] })
     ])
     expect(calls).toEqual([asked(), { slept: seconds }, asked()])
+  })
+
+  test('waits when a 503 has no JSON', () => {
+    const { calls } = run([
+      { status: 503, headers: {}, body: null },
+      ended({ pages: [page('a')] })
+    ])
+    expect(calls).toEqual([asked(), { slept: 30 }, asked()])
   })
 
   test('can still start the crawl while nothing started it', () => {
