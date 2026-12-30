@@ -13,6 +13,7 @@ const SETUP = path.join(REPO, 'test/utils/temp-root.js')
 const ROOT_NAME = `www-tests-${process.getuid()}`
 const RUN_TIMEOUT = 60_000
 const TEST_TIMEOUT = RUN_TIMEOUT * 3
+const ENDED_PID = '999999999'
 const KILL_RUN = "process.kill(process.ppid, 'SIGKILL')"
 const HARDCODED_TEMP = /[\s'"`=](\/private|\/var)?\/tmp\b/
 
@@ -105,7 +106,7 @@ describe('temp root', () => {
         name => path.join(root, name)
       )
       for (const dir of [...kept, outside]) {
-        fs.mkdirSync(dir, { recursive: true })
+        fs.mkdirSync(dir, { recursive: true, mode: 0o700 })
       }
       const run = await runVitest(
         tmp,
@@ -138,11 +139,49 @@ describe('temp root', () => {
   test('a run starts empty when it gets the process id of a killed one', () => {
     const tmp = sandbox()
     const own = path.join(tmp, ROOT_NAME, String(process.pid))
-    fs.mkdirSync(path.join(own, 'stale'), { recursive: true })
+    fs.mkdirSync(path.join(own, 'stale'), { recursive: true, mode: 0o700 })
     vi.stubEnv('TMPDIR', tmp)
     const teardown = setup()
     expect(fs.readdirSync(own)).toEqual([])
     teardown()
+  })
+
+  test('only the user can enter the folder of all runs', () => {
+    const tmp = sandbox()
+    vi.stubEnv('TMPDIR', tmp)
+    setup()()
+    const { mode } = fs.statSync(path.join(tmp, ROOT_NAME))
+    expect(mode & 0o777).toBe(0o700)
+  })
+
+  test.each([
+    [
+      'is a link',
+      (root, target) => {
+        fs.renameSync(root, target)
+        fs.symlinkSync(target, root)
+      }
+    ],
+    [
+      'belongs to another user',
+      () => {
+        const uid = process.getuid()
+        vi.spyOn(process, 'getuid').mockReturnValue(uid + 1)
+      }
+    ],
+    ['its group can write to', root => fs.chmodSync(root, 0o720)],
+    ['everyone can write to', root => fs.chmodSync(root, 0o702)]
+  ])('nothing is removed from a root that %s', (_, tamper) => {
+    const tmp = sandbox()
+    const root = path.join(tmp, ROOT_NAME)
+    const own = String(process.pid)
+    for (const name of [own, ENDED_PID]) {
+      fs.mkdirSync(path.join(root, name), { recursive: true, mode: 0o700 })
+    }
+    tamper(root, path.join(tmp, 'target'))
+    vi.stubEnv('TMPDIR', tmp)
+    expect(setup).toThrow(root)
+    expect(fs.readdirSync(root).sort()).toEqual([own, ENDED_PID].sort())
   })
 
   test.each([
