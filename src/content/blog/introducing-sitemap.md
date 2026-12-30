@@ -80,9 +80,9 @@ Four options narrow or widen the list:
 - **`subdomains`** adds the pages of the subdomains that the sitemaps name.
 - **`limit`** sets the most pages in one answer, from 1 to 50,000. The default is 10,000, and an answer also stops at about 8&nbsp;MB. In the SDK, it is the most pages in total, and there is no default.
 
-## The SDK follows the cursor for you
+## The SDK follows the cursor
 
-A large site takes several requests. With [microlink.io](https://www.npmjs.com/package/microlink.io) 1.21.0 or later, `microlink.sitemap` makes them for you. Install it with `npm install microlink.io`, and save this as `list.mjs`:
+A large site takes several requests. With [microlink.io](https://www.npmjs.com/package/microlink.io) 1.22.0 or later, `microlink.sitemap` makes them for you. Install it with `npm install microlink.io`, and save this as `list.mjs`:
 
 ```js
 import createClient from 'microlink.io'
