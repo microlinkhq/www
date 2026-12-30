@@ -49,7 +49,7 @@ Set it to <Type children='true'/> to use the default of every option. It works o
 }
 ```
 
-- `source`: [where the pages come from](#where-the-pages-come-from). It is `sitemap`, or `links` when no sitemap could be read and the pages are only the links of the page you sent. An answer cached before this field existed doesn't have it.
+- `source`: [where the pages come from](#where-the-pages-come-from). It is `links` when no sitemap could be read and the pages are only the links of the page you sent, and `sitemap` otherwise, even when `errors` says that a sitemap failed. An answer cached before this field existed doesn't have it.
 - `total`: how many pages match your filters, not only the ones in this answer. It can change between calls, because a live site can answer each one differently.
 - `pages`: the pages in this answer, sorted by URL.
   - `url`: the full URL of the page.
@@ -123,7 +123,7 @@ It stops at the first of these that gives a sitemap:
 1. The sitemaps named in `robots.txt`.
 2. `/sitemap.xml`, then `/sitemap-index.xml`.
 
-When there is none, or none of the files named in `robots.txt` can be read, it collects the links on the page you send as [url](/docs/api/parameters/url). Then `source` is `links`, and the site may have more pages, even when `errors` is empty.
+When there is none, or none of the files named in `robots.txt` can be read, it collects the links on the page you send as [url](/docs/api/parameters/url), if the request still has time. Then `source` is `links`, and the site may have more pages, even when `errors` is empty.
 
 The `url` also sets how much of the site is listed. `https://microlink.io` lists the whole site, and `https://microlink.io/docs` lists only that page and the ones under it. When the `url` is a sitemap file, ending in `.xml`, `.txt`, `.xml.gz` or `.txt.gz`, only that sitemap is read.
 

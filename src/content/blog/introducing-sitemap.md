@@ -47,6 +47,7 @@ The part to read is `data.sitemap`, with the pages and the `cursor` that gets th
   "data": {
     "url": "https://microlink.io/",
     "sitemap": {
+      "source": "sitemap",
       "total": 6,
       "pages": [
         {
