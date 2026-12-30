@@ -60,6 +60,11 @@ describe('the crawl parameter page', () => {
     expect(running.total).toBe(ended.total)
   })
 
+  test('how long an unread crawl is kept comes from one constant', () => {
+    expect(page).toContain('{UNREAD_CRAWL_DAYS} days')
+    expect(page).not.toMatch(/\b\d+ days\b/)
+  })
+
   test('every field of an answer is explained', () => {
     const { pages, ...ended } = crawlAnswer('success')
     const fields = { ...ended, ...crawlAnswer('pending'), pages, ...pages[0] }

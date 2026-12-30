@@ -5,7 +5,7 @@ description: 'Run the same request on every page of a website with one call. The
 
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
 import { Type, TypeContainer } from 'components/markdown/Type'
-import { DETACHED_RESULT_HOURS } from 'helpers/plan-timeouts'
+import { DETACHED_RESULT_HOURS, UNREAD_CRAWL_DAYS } from 'helpers/plan-timeouts'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
 Type: <Type children='<object>'/><br/>
@@ -327,13 +327,13 @@ A crawl that started without an API key can't be read with one, nor the other wa
 
 ### How long pages are kept
 
-- The pages are kept until {DETACHED_RESULT_HOURS} hours after you first read them, or 32 days from the end of the crawl if you never do.
+- The pages are kept until {DETACHED_RESULT_HOURS} hours after you first read them, or {UNREAD_CRAWL_DAYS} days from the end of the crawl if you never do.
 - A [webhook](#webhook) delivery that you answer with a `2xx` is a first read when it has every page, so its `cursor` is `null`. With a `cursor`, the first read is your first call for the pages.
 - When no page succeeded, the crawl is kept for {DETACHED_RESULT_HOURS} hours from its end, whether you read it or not.
 
 ### When you get an older crawl
 
-While a crawl is kept, the same request returns it instead of starting a new one. If nobody read it, its pages can be up to 32 days old.
+While a crawl is kept, the same request returns it instead of starting a new one. If nobody read it, its pages can be up to {UNREAD_CRAWL_DAYS} days old.
 
 You can tell from the first answer. A new crawl answers `202`, or `200` with a `total` of 0. A `200` with a `total` over 0 is a crawl that started before.
 
@@ -346,12 +346,12 @@ Once a crawl expires, the same request starts a new one. To start one sooner, se
 Each of these counts as 1 request:
 
 - the call that starts the crawl;
-- each page it requests, also when it fails;
+- each page it requests, also when it fails, except the ones served from the [cache](/docs/api/basics/cache) at the edge;
 - each call that reads the progress or the pages, one for each `cursor` included.
 
 With an API key, a call counts whatever it answers, errors included. On the free endpoint, a call that answers [EINVALQUERY](/docs/api/basics/error-codes#einvalquery) or [ECONCURRENCY](/docs/api/basics/error-codes#econcurrency) doesn't count.
 
-A page that is already in the [cache](/docs/api/basics/cache) at the edge is free, and so is a webhook delivery. Listing the pages has no cost of its own.
+A webhook delivery is free, and listing the pages has no cost of its own.
 
 For example, a crawl of 50 pages that you check 3 times takes about 54 requests. With a webhook, it takes about 51.
 
@@ -363,9 +363,11 @@ On the free plan, {FREE_PLAN_REQUESTS_PER_DAY} requests a day are enough for the
 
 The crawl stops, keeps the pages it has, and sets `stopped` to <Type children="'quota'"/>. The other pages are not in `pages`, so `completed` and `failed` add up to less than `total`.
 
-Reading the crawl takes a request too. Without any left, it answers [429](/docs/api/basics/rate-limit) until your quota resets. The body can have the [ERATE](/docs/api/basics/error-codes#erate) code or only a `message`, so check the status. A 429 with the [ECONCURRENCY](/docs/api/basics/error-codes#econcurrency) code is not about your quota. The pages wait for you: they are kept for up to 32 days if you have not read them.
+Reading the crawl takes a request too. Without any left, it answers [429](/docs/api/basics/rate-limit) until your quota resets. The body can have the [ERATE](/docs/api/basics/error-codes#erate) code or only a `message`, so check the status. A 429 with the [ECONCURRENCY](/docs/api/basics/error-codes#econcurrency) code is not about your quota.
 
-To read them sooner, set a `limit` that leaves some requests free, or use a [webhook](#webhook).
+The pages may not wait for that reset. A crawl you have not read is kept for {UNREAD_CRAWL_DAYS} days, and the requests of a paid plan reset at the start of the next month. When they run out early in a month, the crawl can expire first. The same request then starts it again, and every page counts again.
+
+To get the pages without a request, set a [webhook](#webhook) in the first call. The delivery has up to about 8 MB of them, so for a bigger crawl, also set a `limit` that leaves some requests free to read the rest.
 
 ## Limits
 
