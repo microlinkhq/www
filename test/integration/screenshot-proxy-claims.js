@@ -30,12 +30,10 @@ const SCREENSHOT_PAGE_PATHS = [
   'src/content/docs/guides/pdf/'
 ]
 
-const CAPTURE_DOCS = ['screenshot', 'pdf'].map(name => ({
-  reference: `src/content/docs/api/parameters/${name}/index.md`,
-  troubleshooting: `src/content/docs/guides/${name}/troubleshooting.md`
-}))
-
-const BOT_WALL_DOCS = CAPTURE_DOCS.flatMap(Object.values)
+const BOT_WALL_DOCS = ['screenshot', 'pdf'].flatMap(name => [
+  `src/content/docs/api/parameters/${name}/index.md`,
+  `src/content/docs/guides/${name}/troubleshooting.md`
+])
 
 const AUTOMATIC_PROXY_CLAIMS = [
   /\bbuilt[\s-]?in (?:rotating )?prox(?:y|ies|ying)\b/i,
