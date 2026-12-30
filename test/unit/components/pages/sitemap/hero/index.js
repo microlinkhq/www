@@ -879,6 +879,46 @@ describe('sitemap hero', () => {
     expect(page.text()).toContain('No pages found on this site.')
   })
 
+  describe('a site with no sitemap that can be read', () => {
+    const NO_SITEMAP = 'No sitemap could be read'
+
+    test('says that the list has only the links of the home page', async () => {
+      const note =
+        'No sitemap could be read, so this list has only the links on the home page of example.com. The site may have more pages.'
+      await list(answerOf([FOUND_URL], { source: 'links' }))
+      expect(page.text().split(note)).toHaveLength(3)
+      expect(status()).toBe(`1 page. ${note}`)
+      expect(requests).toHaveLength(1)
+    })
+
+    test('says where it looked when there is no page', async () => {
+      const note =
+        'No sitemap could be read, so only the links on the home page of example.com were checked. The site may have more pages.'
+      await list(answerOf([], { source: 'links' }))
+      expect(page.text().split(note)).toHaveLength(3)
+      expect(status()).toBe(`No pages found on this site. ${note}`)
+    })
+
+    test('keeps the dots of a pattern that matched no page', async () => {
+      await mount()
+      await page.type(pathField(), '/*.html')
+      await submit('example.com')
+      await settle(0, 'resolve', answerOf([], { source: 'links' }))
+      expect(status()).toBe(
+        'No page matches /*.html. Use * for any text, such as /blog/*. No sitemap could be read, so only the links on the home page of example.com were checked. The site may have more pages.'
+      )
+    })
+
+    test.each(['sitemap', undefined])(
+      'is not what a source of %s means',
+      async source => {
+        await list(answerOf([FOUND_URL], { source }))
+        expect(page.text()).not.toContain(NO_SITEMAP)
+        expect(status()).toBe('1 page')
+      }
+    )
+  })
+
   test('a site over the 500 sitemaps is not read again', async () => {
     const url = 'https://example.com/'
     const message = 'Only 500 sitemaps are read per request. Not read: 120'

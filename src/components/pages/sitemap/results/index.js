@@ -8,7 +8,8 @@ import { ToolError } from 'components/patterns/ApiError/ToolError'
 import { useClipboard } from 'components/hook/use-clipboard'
 import { formatNumber, pluralize } from 'helpers/format-number'
 import { saveBlob } from 'helpers/save-blob'
-import { isPartial } from 'helpers/sitemap'
+import { isPartial, isOnlyLinks } from 'helpers/sitemap'
+import { Note } from './note'
 import { UnreadSitemaps } from './unread-sitemaps'
 import { UrlList } from './url-list'
 
@@ -46,10 +47,24 @@ const emptyMessageFor = (sitemap, { include }) => {
     : 'No page of this site could be listed.'
 }
 
-export const announcementOf = (sitemap, filters) =>
+const linksNoteFor = ({ pages }, site) => {
+  const links = `the links on the home page of ${site}`
+  return pages.length > 0
+    ? `No sitemap could be read, so this list has only ${links}. The site may have more pages.`
+    : `No sitemap could be read, so only ${links} were checked. The site may have more pages.`
+}
+
+const outcomeOf = (sitemap, filters) =>
   sitemap.pages.length > 0
     ? countOf(sitemap)
     : emptyMessageFor(sitemap, filters)
+
+export const announcementOf = (sitemap, { site, filters }) => {
+  const outcome = outcomeOf(sitemap, filters)
+  if (!isOnlyLinks(sitemap)) return outcome
+  const end = outcome.endsWith('.') ? '' : '.'
+  return `${outcome}${end} ${linksNoteFor(sitemap, site)}`
+}
 
 const ActionButton = props => <Button type='button' {...props} />
 
@@ -85,19 +100,10 @@ const LoadMore = ({
 }) => (
   <>
     {needsRepeat && (
-      <Text
-        as='p'
-        css={theme({
-          m: 0,
-          pt: 3,
-          fontSize: 1,
-          color: 'black80',
-          textAlign: 'center'
-        })}
-      >
+      <Note>
         The site did not send everything. Reading it again can find more pages,
         and uses one more request.
-      </Text>
+      </Note>
     )}
     {error && (
       <ToolError
@@ -227,6 +233,7 @@ export const Results = ({
             {emptyMessageFor(sitemap, filters)}
           </Text>
           )}
+      {isOnlyLinks(sitemap) && <Note>{linksNoteFor(sitemap, site)}</Note>}
       {canLoadMore && (
         <LoadMore
           needsRepeat={needsRepeat}
@@ -237,19 +244,10 @@ export const Results = ({
         />
       )}
       {isCutShort(sitemap) && !canLoadMore && (
-        <Text
-          as='p'
-          css={theme({
-            m: 0,
-            pt: 3,
-            fontSize: 1,
-            color: 'black80',
-            textAlign: 'center'
-          })}
-        >
+        <Note>
           The site changed or stopped answering before the end of the list.
           Reload this page later to list it again.
-        </Text>
+        </Note>
       )}
       {errors.length > 0 && <UnreadSitemaps errors={errors} />}
     </Box>

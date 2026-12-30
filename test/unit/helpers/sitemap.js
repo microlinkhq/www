@@ -12,6 +12,7 @@ import {
 import {
   fetchSitemap,
   isPartial,
+  isOnlyLinks,
   joinAnswers,
   mostComplete,
   toPathPattern,
@@ -78,6 +79,18 @@ test('joined answers keep every page, the last cursor and each error once', () =
     cursor: null,
     errors: [old, slow]
   })
+})
+
+test.each([
+  ['links', 'links', true],
+  ['links', 'sitemap', false],
+  ['sitemap', 'links', false],
+  ['sitemap', 'sitemap', false],
+  [undefined, 'links', false],
+  ['links', undefined, false]
+])('answers from %s, then %s, are only links: %s', (first, next, expected) => {
+  const answer = source => ({ source, total: 1, pages: [], errors: [] })
+  expect(isOnlyLinks(joinAnswers(answer(first), answer(next)))).toBe(expected)
 })
 
 describe('joined answers of a site that changes between calls', () => {

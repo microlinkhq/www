@@ -38,6 +38,10 @@ export const fetchSitemap = async (
 
 export { isPartial }
 
+const LINKS = 'links'
+
+export const isOnlyLinks = ({ source }) => source === LINKS
+
 const isMoreComplete = (answer, other) =>
   answer.total > other.total ||
   (answer.total === other.total && answer.errors.length < other.errors.length)
@@ -59,6 +63,7 @@ const withoutRepeats = errors => [
 
 export const joinAnswers = (previous, next) => ({
   ...next,
+  source: isOnlyLinks(previous) ? next.source : previous.source,
   total: Math.max(previous.total, next.total),
   pages: [...previous.pages, ...next.pages],
   errors: withoutRepeats([...previous.errors, ...next.errors])
