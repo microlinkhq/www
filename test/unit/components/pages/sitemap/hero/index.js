@@ -899,6 +899,16 @@ describe('sitemap hero', () => {
       expect(status()).toBe(`No pages found on this site. ${note}`)
     })
 
+    test('keeps the dots of a pattern that matched no page', async () => {
+      await mount()
+      await page.type(pathField(), '/*.html')
+      await submit('example.com')
+      await settle(0, 'resolve', answerOf([], { source: 'links' }))
+      expect(status()).toBe(
+        'No page matches /*.html. Use * for any text, such as /blog/*. No sitemap could be read, so only the links on the home page of example.com were checked. The site may have more pages.'
+      )
+    })
+
     test.each(['sitemap', undefined])(
       'is not what a source of %s means',
       async source => {

@@ -62,7 +62,8 @@ const outcomeOf = (sitemap, filters) =>
 export const announcementOf = (sitemap, { site, filters }) => {
   const outcome = outcomeOf(sitemap, filters)
   if (!isOnlyLinks(sitemap)) return outcome
-  return `${outcome.replace(/\.$/, '')}. ${linksNoteFor(sitemap, site)}`
+  const end = outcome.endsWith('.') ? '' : '.'
+  return `${outcome}${end} ${linksNoteFor(sitemap, site)}`
 }
 
 const ActionButton = props => <Button type='button' {...props} />
