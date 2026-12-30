@@ -72,11 +72,12 @@ describe('/crawl', () => {
     })
   })
 
-  test('the webhook request starts the same crawl', () => {
+  test('the webhook request starts another crawl of the same pages', () => {
     const { crawl, url } = CRAWL_EXAMPLE.request
     expect(WEBHOOK_REQUEST).toContain(`url=${url}`)
     expect(WEBHOOK_REQUEST).toContain(`crawl.include=${crawl.include}`)
-    expect(WEBHOOK_REQUEST).toContain(`crawl.limit=${crawl.limit}`)
+    expect(WEBHOOK_REQUEST).toMatch(/crawl\.limit=\d+/)
+    expect(WEBHOOK_REQUEST).not.toContain(`crawl.limit=${crawl.limit} `)
     expect(WEBHOOK_REQUEST).toContain('detach.webhook=https://')
   })
 

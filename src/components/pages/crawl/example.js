@@ -35,7 +35,7 @@ export const WEBHOOK_REQUEST = `curl -G https://pro.microlink.io \\
   -H "x-api-key: $MICROLINK_API_KEY" \\
   -d url=https://microlink.io \\
   -d 'crawl.include=/docs/guides/pdf/*' \\
-  -d crawl.limit=2 \\
+  -d crawl.limit=4 \\
   -d markdown=true \\
   -d detach.webhook=https://example.com/microlink`
 

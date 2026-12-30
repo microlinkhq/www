@@ -105,7 +105,7 @@ export const PRICING_CAPTION = `The free plan has ${FREE_PLAN_REQUESTS_PER_DAY}\
 export const WEBHOOK = {
   title: 'Get the pages in a webhook.',
   caption:
-    'Add an address of yours to the call. When the crawl ends, Microlink sends the pages there, signed with your API key.',
+    'Add an address of yours to the call that starts the crawl. When the crawl ends, Microlink sends the pages there, signed with your API key.',
   note: (
     <>
       It needs an API key and a public https address. A delivery that your
@@ -210,7 +210,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What happens if I run out of requests?',
-    text: 'The crawl stops and keeps the pages it has. They wait for you up to 32 days, so you can read them when your quota is back. A webhook gets them without using a request.'
+    text: 'The crawl stops and keeps the pages it has. They wait for you up to 32 days, so you can read them when your quota is back. A crawl that started with a webhook sends them to it, without using a request.'
   },
   {
     question: 'Does it respect robots.txt?',
