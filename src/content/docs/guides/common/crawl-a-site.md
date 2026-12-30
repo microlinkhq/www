@@ -4,7 +4,7 @@ description: 'Crawl a site from start to end: choose the pages with sitemap, sta
 ---
 
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
-import { DETACHED_RESULT_HOURS } from 'helpers/plan-timeouts'
+import { DETACHED_RESULT_HOURS, UNREAD_CRAWL_DAYS } from 'helpers/plan-timeouts'
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
 
 A crawl runs the same request on many pages of a site. You send it once, the API requests each page in the background, and you collect all the results together. This guide goes through a whole crawl, from choosing the pages to receiving the result in a webhook.
@@ -190,10 +190,12 @@ An answer has as many pages as fit in about 8&nbsp;MB. `crawl.pageSize` makes th
 
 Reading a crawl takes requests too. When there are none left, the script ends with a `429`. What to do depends on what you had read:
 
-- Nothing yet: the crawl is kept for up to 32 days. Run the script again when your quota resets.
+- Nothing yet: the pages expire {UNREAD_CRAWL_DAYS} days after the crawl ended. If your quota resets before that, run the script again then. If it resets later, the script starts a new crawl and pays for every page again.
 - Some of its parts: the pages last {DETACHED_RESULT_HOURS} hours from the first one you read. After that, the script starts a new crawl and pays for every page again.
 
 To be sure that it only reads, add `'crawl.start': false` to `query` before you run it again.
+
+A crawl that started with a [webhook](#4-get-a-webhook-instead-of-asking) avoids the wait: when it ends, it sends up to about 8&nbsp;MB of pages, with no request.
 
 ### Look at each page
 
@@ -285,7 +287,7 @@ A crawl that went through every page has `stopped` set to `null`. These end it b
 
 | `stopped` | What happened | What to do |
 |-----------|---------------|------------|
-| `quota` | Your plan ran out of requests | The finished pages are kept. Read them when your quota resets. A crawl that started with a webhook sends them to it, with no request. |
+| `quota` | Your plan ran out of requests | Read the finished pages when your quota resets, if that is less than {UNREAD_CRAWL_DAYS} days after the crawl ended. A crawl that started with a webhook sends them to it, with no request. |
 | `time` | It ran for 24 hours | Split the site in smaller crawls with `include`. |
 | `error` | It could not go on | Send a normal request for each page that failed with `ECRAWLFAILED`, or start another crawl with a different `limit` or patterns. |
 
@@ -301,7 +303,7 @@ Three more things leave pages out without stopping it:
 
 A crawl of 5 pages takes about 6 requests with a webhook: the one that starts it and the 5 pages. With the script, it takes one more for each check and for each part it reads. When your plan is busy, a page can count twice.
 
-Pages that are already in the [cache](/docs/api/basics/cache) are free. See [the whole count](/docs/api/parameters/crawl#cost).
+Pages served from the [edge cache](/docs/api/basics/cache) are free. See [the whole count](/docs/api/parameters/crawl#cost).
 
 ## See also
 

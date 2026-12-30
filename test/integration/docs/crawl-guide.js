@@ -271,3 +271,8 @@ test('every crawl of the guide has a limit, and the webhook starts its own', () 
   crawls.forEach(code => expect(code).toMatch(/\blimit: \d+/))
   expect(crawlScript).toMatch(/'crawl\.limit': \d+/)
 })
+
+test('the days an unread crawl is kept come from the shared constant', () => {
+  expect(guide).toContain('{UNREAD_CRAWL_DAYS} days')
+  expect(guide).not.toMatch(/\b\d+ days\b/)
+})
