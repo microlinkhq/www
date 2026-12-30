@@ -83,7 +83,7 @@ Each of these tools takes a `url` and an `action`.
 - **microlink_x**: Read an X post, a profile, its latest posts or an article, or take a screenshot of a post. Reading a post, a profile or a list of posts needs a paid plan.
 - **microlink_instagram**: Get an Instagram post, its embed or screenshot, or a profile.
 - **microlink_youtube**: Get a YouTube video's transcript, metadata, video or audio file URL, or player.
-- **microlink_tiktok**: Get a TikTok video's metadata, embed or screenshot, or a profile.
+- **microlink_tiktok**: Get a TikTok video's metadata, sound, embed or screenshot, or a profile.
 - **microlink_facebook**: Get a public Facebook post, its player or screenshot, or a public page.
 - **microlink_amazon**: Get an Amazon product's title, price, rating and image, or a screenshot.
 - **microlink_linkedin**: Get a public LinkedIn profile, company page or post, or a screenshot of a post.
@@ -163,6 +163,8 @@ Each item of `stories` is an object with a `title` and an `href`. In this tool, 
 ## Update from version 3
 
 Version 4 of `@microlink/mcp` removes the `sitemap` action of `microlink_seo`. Call `microlink_sitemap` with the same `url` instead: it lists the pages of the site and the sitemaps that could not be read, and it doesn't need a paid plan.
+
+The answer is different too. The old action returned the sitemap files of the site and the URLs in them. `microlink_sitemap` returns one list of `pages`, each with its `url` and `lastmod`, and names a sitemap file only in `errors`, when it could not be read.
 
 ## Update from version 2
 
