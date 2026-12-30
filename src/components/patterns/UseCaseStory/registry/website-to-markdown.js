@@ -193,7 +193,7 @@ export const WEBSITE_TO_MARKDOWN = [
     name: 'Documentation site to Markdown files',
     cta: 'Convert a docs site',
     blurb:
-      'List the pages of any docs, leave out the old versions, and save one clean Markdown file per page.',
+      'List the pages of any docs, leave out the old versions, and save one Markdown file per page.',
     keywords: [
       'convert documentation site to markdown',
       'docs to markdown',

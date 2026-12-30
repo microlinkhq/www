@@ -11,6 +11,7 @@ import { DETACHED_RESULT_HOURS } from '../../../../helpers/plan-timeouts'
 const DOCS_URL = 'https://jestjs.io/docs'
 const OLD_VERSIONS = '/docs/*/*'
 const CONTENT_SELECTOR = '.theme-doc-markdown'
+
 const CURRENT_PAGES = 37
 const ALL_PAGES = 187
 
@@ -57,7 +58,7 @@ export const CONTENT = {
   head: {
     title: 'Convert a documentation site to Markdown files',
     description:
-      'Turn a whole documentation site into Markdown: list its pages, leave out old versions, and save one clean file per page for search, RAG or an agent.'
+      'Turn a whole documentation site into Markdown: list its pages, leave out old versions, and save one file per page for search, RAG or an agent.'
   },
   hero: {
     title: 'Convert a documentation site to Markdown, one file per page',
@@ -91,7 +92,7 @@ export const CONTENT = {
       {
         label: '2 · Save each page as a file',
         code: SAVE_SCRIPT,
-        note: `Save it as docs.mjs, run npm install microlink.io, set MICROLINK_API_KEY to your key, and start it with node docs.mjs. It prints “${CURRENT_PAGES} of ${CURRENT_PAGES} pages saved”, and the folder has the paths of the site: /docs/api is markdown/docs/api.md. A page that fails is listed at the end and doesn’t stop the others.`
+        note: `Save it as docs.mjs, run npm install microlink.io, set MICROLINK_API_KEY to your key, and start it with node docs.mjs. It prints “${CURRENT_PAGES} of ${CURRENT_PAGES} pages saved”, and the folder has the paths of the site: /docs/api is markdown/docs/api.md.  A page that fails is listed at the end and doesn’t stop the others.`
       },
       {
         label: '3 · Or do it with one crawl',
@@ -99,12 +100,15 @@ export const CONTENT = {
           url: DOCS_URL,
           params: {
             crawl: { exclude: OLD_VERSIONS, limit: 40 },
-            markdown: { selector: CONTENT_SELECTOR, toc: false },
+            markdown: {
+              selector: CONTENT_SELECTOR,
+              toc: false
+            },
             meta: false
           },
           pro: true
         },
-        note: 'The same list and the same selector, with nothing running on your side. The first answer says that the crawl started. Send the same request again after the seconds in its Retry-After header, and when the crawl ends you get the Markdown of each page in data.crawl.pages. The [crawl guide](/docs/guides/common/crawl-a-site) has the script that waits and reads them.'
+        note: 'The same list and the same selector, with nothing running on your side. The first answer says that the crawl is pending. Send the same request again after the seconds in its Retry-After header, and when the crawl ends you get the Markdown of each page in data.crawl.pages. The [crawl guide](/docs/guides/common/crawl-a-site) has the script that waits and reads them.'
       }
     ],
     params: [
@@ -162,7 +166,7 @@ export const CONTENT = {
       {
         kicker: 'Clean files',
         title: 'Headings, code blocks and tables stay.',
-        body: 'Each file keeps the structure of the page, so you can split it by heading. The script writes the address on the first line, so your search or your agent has a source to cite. The title of the page is not in the text when you choose an element.',
+        body: 'Each file keeps the structure of the page, so you can split it by heading. The script writes the address on the first line, so your search or your agent has a source to cite. Some things don’t carry over: the title of most pages, embedded videos, and the names on tabs such as npm and Yarn. The notes of Docusaurus leave a line such as -info above their text.',
         note: 'When not to: many docs already publish Markdown. Look for llms.txt at the root of the site, or add .md to the address of a page. If it answers, download that. For what to do with the files, see [context for an LLM](/use-cases/website-to-markdown/llm-context).'
       }
     ]
