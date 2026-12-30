@@ -142,7 +142,16 @@ describe('Firecrawl features that shipped on both sides', () => {
       microlink: true,
       firecrawl: true
     })
-    expect(noteOf('Site mapping')).toContain('50,000 pages per request')
+    const note = normalize(noteOf('Site mapping'))
+    expect(note).toContain('50,000 pages per request')
+    expect(note).toContain('up to 500 sitemap files')
+    expect(note).toContain('the links of one page when the site has none')
+    expect(note).toContain('Firecrawl lists up to 100,000 for 1 credit')
+  })
+
+  test('never counts listing the pages as a Firecrawl win', () => {
+    const limits = HONESTY.items.map(({ description }) => description)
+    expect([HONESTY.caption, ...limits].join(' ')).not.toMatch(/\bmaps\b/)
   })
 
   test('never says Microlink needs the URL list from you', () => {

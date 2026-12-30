@@ -74,6 +74,14 @@ describe('Context.dev pricing and plan claims', () => {
     expect(pricingFaq).not.toMatch(/Styleguide|Developer|Scale 2\.5M/)
   })
 
+  test('never says Microlink needs the URL list from you', () => {
+    const batch = HONESTY.items.find(({ title }) => title.includes('batch'))
+    expect(batch.description).toContain(
+      'lists the pages in the sitemap of a site, or the links of one page'
+    )
+    expect(batch.description).not.toMatch(/URL list/)
+  })
+
   test('compares Starter with the smallest Microlink plan that covers it', () => {
     expect(PRICE_COMPARISON.microlink.plan).toBe(PLAN)
     expect(PLAN).toBe(planForVolume(PRICE_COMPARISON.competitor.quota))
