@@ -824,7 +824,10 @@ describe('sitemap hero', () => {
     })
 
     test('leaves the focus alone when the list arrives whole', async () => {
-      await list(FOUND)
+      globalThis.__query.value = { url: 'example.com' }
+      await mount()
+      page.document.activeElement = page.document.body
+      await settle(0, 'resolve', FOUND)
       const [count] = page.all(node => node.attributes.tabindex === '-1')
       expect(count.focusRuns).toBeFalsy()
     })
