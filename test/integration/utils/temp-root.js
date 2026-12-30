@@ -154,6 +154,15 @@ describe('temp root', () => {
     expect(mode & 0o777).toBe(0o700)
   })
 
+  test('a root that others can only read is used', () => {
+    const tmp = sandbox()
+    const root = path.join(tmp, ROOT_NAME)
+    fs.mkdirSync(root)
+    fs.chmodSync(root, 0o755)
+    vi.stubEnv('TMPDIR', tmp)
+    expect(() => setup()()).not.toThrow()
+  })
+
   test.each([
     [
       'is a link',
