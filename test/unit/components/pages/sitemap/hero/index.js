@@ -728,6 +728,124 @@ describe('sitemap hero', () => {
     })
   })
 
+  describe('the page around a list', () => {
+    const status = () =>
+      page.all(node => node.attributes.role === 'status')[0].textContent
+    const press = name =>
+      page.run(() => {
+        page.props(buttonNamed(name)).onClick()
+      })
+    const list = async answer => {
+      await mount()
+      await submit('example.com')
+      await settle(0, 'resolve', answer)
+    }
+    const nodesNamed = name => page.all(node => node.nodeName === name)
+    const LATE = {
+      url: 'https://example.com/slow.xml',
+      code: 'ETIMEOUT',
+      message: 'The sitemap was not read in time'
+    }
+
+    test('ignores a path filter the query does not give as text', async () => {
+      globalThis.__query.value = { url: 'example.com', include: { a: '1' } }
+      await mount()
+      expect(page.props(pathField()).value).toBe('')
+      expect(requests[0].options).toEqual(NO_FILTERS)
+    })
+
+    test('shows the filter of the history entry when the list is the same', async () => {
+      await mount()
+      await page.type(pathField(), '/blog/*')
+      await submit('example.com')
+      await settle(0, 'resolve', FOUND)
+      await goBackTo('?url=example.com&include=blog/*')
+      expect(page.props(pathField()).value).toBe('blog/*')
+      expect(requests).toHaveLength(1)
+    })
+
+    test('keeps an invalid address out of the query', async () => {
+      await mount()
+      await submit('nope')
+      expect(globalThis.__query.value).toEqual({})
+    })
+
+    test('asks again when submitted while still loading', async () => {
+      await mount()
+      await submit('example.com')
+      await submit('example.com')
+      expect(requests).toHaveLength(2)
+    })
+
+    test('lists an example without the filters of the form', async () => {
+      await mount()
+      await page.type(pathField(), '/blog/*')
+      const [example] = page.all(
+        node =>
+          node.nodeName === 'A' &&
+          page.props(node).href.startsWith('/tools/sitemap?url=')
+      )
+      await page.run(() =>
+        page.props(example).onClick({
+          button: 0,
+          preventDefault () {
+            this.defaultPrevented = true
+          }
+        })
+      )
+      expect(page.props(pathField()).value).toBe('')
+      expect(requests[0].options).toEqual(NO_FILTERS)
+    })
+
+    test('still offers to read again when the repeat fails and has no cursor', async () => {
+      await list(answerOf([FOUND_URL], { errors: [LATE] }))
+      await press('Read again')
+      await settle(1, 'reject', { code: 'ETIMEOUT' })
+      expect(buttonNamed('Read again')).toBeDefined()
+    })
+
+    test('clears the failure while it tries again', async () => {
+      await list(answerOf([FOUND_URL], { total: 2, cursor: 'next' }))
+      await press('Load more')
+      await settle(1, 'reject', { code: 'ETIMEOUT' })
+      await press('Try again')
+      expect(page.text()).not.toContain('Request timed out')
+    })
+
+    test('does not ask to reload a list that can be read again', async () => {
+      await list(answerOf([FOUND_URL], { total: 3, errors: [LATE] }))
+      expect(page.text()).not.toContain('Reload this page later')
+    })
+
+    test('does not speak of a missing part before loading more', async () => {
+      await list(answerOf([FOUND_URL], { total: 2, cursor: 'next' }))
+      expect(page.text()).not.toContain('did not send everything')
+    })
+
+    test('announces that there is no page', async () => {
+      await list(answerOf([]))
+      expect(status()).toBe('No pages found on this site.')
+      expect(buttonNamed('Copy all')).toBeUndefined()
+    })
+
+    test('leaves the focus alone when the list arrives whole', async () => {
+      await list(FOUND)
+      const [count] = page.all(node => node.attributes.tabindex === '-1')
+      expect(count.focusRuns).toBeFalsy()
+    })
+
+    test('shows no date, and promises none, when the site gives none', async () => {
+      await list({ ...FOUND, pages: [{ url: FOUND_URL, lastmod: null }] })
+      expect(page.text()).toContain('On example.com.')
+      expect(nodesNamed('TIME')).toHaveLength(0)
+    })
+
+    test('shows a date it cannot read as the site wrote it', async () => {
+      await list({ ...FOUND, pages: [{ url: FOUND_URL, lastmod: 'last May' }] })
+      expect(nodesNamed('TIME')[0].textContent).toBe('last May')
+    })
+  })
+
   test('a list that could not be read does not claim the site has no pages', async () => {
     const error = {
       url: 'https://example.com/sitemap.xml',

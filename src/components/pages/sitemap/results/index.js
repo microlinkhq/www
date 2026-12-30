@@ -19,7 +19,7 @@ const downloadTxt = pages => {
   saveBlob(blob, 'sitemap-urls.txt')
 }
 
-const isCutShort = ({ total, pages, cursor }) => !cursor && pages.length < total
+const isCutShort = ({ total, pages }) => pages.length < total
 
 const isUnfinished = sitemap =>
   Boolean(sitemap.cursor) || isPartial(sitemap) || isCutShort(sitemap)
