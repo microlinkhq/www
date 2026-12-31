@@ -139,13 +139,23 @@ test.each([
   expect(wrongClaim(sentence)).toBeDefined()
 })
 
+const planChangeContradictions = prose =>
+  PATTERNS.filter(
+    ({ claim, pattern }) =>
+      PLAN_CHANGE_CLAIMS.includes(claim) && pattern.test(prose)
+  )
+
+test.each([
+  'You can cancel at any time by emailing us.',
+  'You keep access until the end of the period already paid.',
+  'Downgrades take effect at the start of the next billing cycle.'
+])('the terms check rejects "%s"', sentence => {
+  expect(planChangeContradictions(sentence)).not.toEqual([])
+})
+
 test('the terms describe plan changes the way the dashboard makes them', () => {
   const terms = toProse(read('src/content/terms.md'))
-  const contradictions = PATTERNS.filter(
-    ({ claim, pattern }) =>
-      PLAN_CHANGE_CLAIMS.includes(claim) && pattern.test(terms)
-  )
-  expect(contradictions).toEqual([])
+  expect(planChangeContradictions(terms)).toEqual([])
   expect(terms).toMatch(
     /upgrade or downgrade a self-serve paid plan from \[your dashboard\]/
   )
