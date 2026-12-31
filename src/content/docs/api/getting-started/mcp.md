@@ -316,7 +316,7 @@ A very large site can take 90 seconds. If your client stops waiting sooner, give
 It needs version 4.3.0 or later of `@microlink/mcp`. A crawl takes from seconds to 24 hours, so the agent repeats the same call:
 
 1. The first call starts the crawl. It answers `"status": "pending"` with the progress, and `hint` says when to call again. If the same crawl already ran and is still kept, it answers `"status": "ended"` with those pages instead, and `endedAt` says how old they are.
-2. With `"start": false`, the same call answers the progress again, or `"status": "ended"` with the first pages.
+2. With `"start": false`, the same call answers the progress again, or `"status": "ended"` with the first pages. When `hint` says that the crawl is not started yet, repeat the call without `start` instead: with `false`, it can answer `ECRAWLNOTFOUND`.
 3. When there are more pages, the answer has a `cursor`. The same call with it reads the next ones, 10 by default or your `pageSize`. An answer too long for a tool result is cut instead, and its `hint` says how to go on.
 
 - `limit` is required, because each page is a request, and so is each call. Set your API key before the first call: the free endpoint is enough only for a few pages.
