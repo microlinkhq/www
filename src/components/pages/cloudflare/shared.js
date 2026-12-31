@@ -340,16 +340,16 @@ const COMPARISON_DATA = [
     cloudflare: false
   },
   {
-    feature: 'Full browser sessions (Puppeteer / Playwright /\u00a0CDP)',
-    microlink: 'Partial',
-    cloudflare: true,
-    note: 'Microlink exposes Puppeteer through the function parameter; Cloudflare offers persistent\u00a0sessions.'
-  },
-  {
     feature: 'Multi\u2011page\u00a0crawling',
     href: '/crawl',
     microlink: true,
     cloudflare: true
+  },
+  {
+    feature: 'Full browser sessions (Puppeteer / Playwright /\u00a0CDP)',
+    microlink: 'Partial',
+    cloudflare: true,
+    note: 'Microlink exposes Puppeteer through the function parameter; Cloudflare offers persistent\u00a0sessions.'
   },
   {
     feature: 'AI\u2011prompt JSON\u00a0extraction',
@@ -506,7 +506,7 @@ export const COMPARISON = {
   caption: (
     <>
       Cloudflare facts come from the Browser Run docs and pricing page, and the
-      last four rows are where it does&nbsp;more.
+      last three rows are where it does&nbsp;more.
     </>
   ),
   columns: ['Microlink', 'Cloudflare'],

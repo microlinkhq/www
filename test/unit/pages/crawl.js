@@ -189,10 +189,11 @@ describe('/crawl', () => {
   })
 
   test('prices the India plan for the visitors who are offered it', () => {
-    const rowsIn = region =>
-      textOf(
+    const rowsIn = region => {
+      const currency = ['USD', region]
+      return textOf(
         renderMarkup(
-          <CurrencyContext.Provider value={['USD', region]}>
+          <CurrencyContext.Provider value={currency}>
             <table>
               <tbody>
                 <PlanRows />
@@ -201,10 +202,20 @@ describe('/crawl', () => {
           </CurrencyContext.Provider>
         )
       )
+    }
     const india = `${INDIA_PLAN.name}, $${INDIA_PLAN.monthlyPrice.USD}`
     expect(rowsIn(INDIA_REGION)).toContain(india)
     expect(rowsIn(INDIA_REGION)).toContain('$0.22')
     expect(rowsIn(undefined)).not.toContain(india)
+  })
+
+  test('labels every number of a plan, so a phone can show it without the header', () => {
+    const section = html.slice(html.indexOf('id="cost"'))
+    const costCells = section
+      .slice(0, section.indexOf('</table>'))
+      .match(/<td[^>]*>/g)
+    expect(costCells).toHaveLength(PLANS.length * 3)
+    costCells.forEach(cell => expect(cell).toContain('data-label="'))
   })
 
   test('renders every output, limit and comparison row', () => {

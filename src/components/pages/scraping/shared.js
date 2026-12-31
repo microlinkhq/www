@@ -260,7 +260,8 @@ export const FAQ_ITEMS = [
       <div>
         Yes. <Link href='/crawl'>Crawl</Link> takes the address of a site and
         runs your rules on each page of its sitemap. Each page counts as one
-        request.
+        request unless it comes from the cache, and so do the call that starts
+        the crawl and each one that reads it.
       </div>
     )
   },

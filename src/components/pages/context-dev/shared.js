@@ -578,7 +578,7 @@ export const COMPARISON = {
   caption: (
     <>
       Context.dev facts come from its public docs and pricing page, and the last
-      five rows are where it does&nbsp;more.
+      four rows are where it does&nbsp;more.
     </>
   ),
   columns: ['Microlink', 'Context.dev'],

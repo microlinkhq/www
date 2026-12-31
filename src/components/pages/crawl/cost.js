@@ -55,18 +55,18 @@ const PlanRow = ({ plan }) => {
   const [currency] = useCurrencyContext()
   const { symbol } = CURRENCIES[currency]
   const { price, perMonth } = crawlCostOf(plan, currency)
+  const cells = [plan.reqsPerMonth, `${symbol}${price}`, formatNumber(perMonth)]
   return (
     <tr>
       <th scope='row'>
         {plan.name}, {symbol}
         {plan.monthlyPrice[currency]}
       </th>
-      <NumberCell>{plan.reqsPerMonth}</NumberCell>
-      <NumberCell>
-        {symbol}
-        {price}
-      </NumberCell>
-      <NumberCell>{formatNumber(perMonth)}</NumberCell>
+      {NUMBER_COLUMNS.map((column, index) => (
+        <NumberCell key={column} data-label={column}>
+          {cells[index]}
+        </NumberCell>
+      ))}
     </tr>
   )
 }

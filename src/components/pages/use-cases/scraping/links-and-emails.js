@@ -84,7 +84,7 @@ export const CONTENT = {
       }
     ],
     outro:
-      'Both methods read one page per call. To read the links or emails of every page of a site, send the same rule in a [crawl](/crawl).'
+      'Both methods read one page per call. To read them across a site, send the same rule in a [crawl](/crawl), which runs it on the pages in the sitemap, up to 10,000. Queue any page the sitemap leaves out yourself.'
   },
   why: {
     title: 'Why dedicated link and email methods beat a regex over HTML',
