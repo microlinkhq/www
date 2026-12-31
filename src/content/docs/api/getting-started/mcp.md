@@ -315,14 +315,13 @@ A very large site can take 90 seconds. If your client stops waiting sooner, give
 
 It needs version 4.3.0 or later of `@microlink/mcp`. A crawl takes from seconds to 24 hours, so the agent repeats the same call:
 
-1. The first call starts the crawl. It answers `"status": "pending"` with the progress, and `hint` says when to call again.
+1. The first call starts the crawl. It answers `"status": "pending"` with the progress, and `hint` says when to call again. If the same crawl already ran and is still kept, it answers `"status": "ended"` with those pages instead, and `endedAt` says how old they are.
 2. With `"start": false`, the same call answers the progress again, or `"status": "ended"` with the first pages.
-3. When there are more pages, the answer has a `cursor`. The same call with it reads the next ones, 10 by default or your `pageSize`. When pages are too long to fit a tool result, `hint` says how to read them.
+3. When there are more pages, the answer has a `cursor`. The same call with it reads the next ones, 10 by default or your `pageSize`. An answer too long for a tool result is cut instead, and its `hint` says how to go on.
 
 - `limit` is required, because each page is a request, and so is each call. Set your API key before the first call: the free endpoint is enough only for a few pages.
 - Set `data` to get your own fields, with the rules of `microlink_extract`, and `"meta": false` to leave the metadata out.
 - Only `start`, `pageSize` and `cursor` can change between calls. Another argument that is different is another crawl, and starting it counts every page again.
-- A crawl is kept for a while after it ends, so the first call can answer `"status": "ended"` at once. `endedAt` says how old its pages are.
 - A page that failed has its reason in `error`. `stopped`, `truncated` and `errors` say when pages are missing.
 
 While the crawl runs, the tool waits up to 30 seconds before it answers. The [crawl parameter](/docs/api/parameters/crawl) explains how long the pages are kept and what each call costs.
