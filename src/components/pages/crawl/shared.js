@@ -223,8 +223,8 @@ export const FAQ_ITEMS = [
         Yes, if you read every page each time. {DETACHED_RESULT_HOURS} hours
         after you start to read them, the same call starts a new crawl. Pages
         that nobody read are kept up to {UNREAD_CRAWL_DAYS}&nbsp;days, and the
-        call returns those instead. Every answer has the date the crawl ended,
-        so you can tell.
+        call returns those instead. The answer with the pages says when the
+        crawl ended, so you can tell.
       </div>
     )
   },

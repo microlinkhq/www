@@ -28,12 +28,6 @@ export const COMPARISON = {
       note: 'Microlink refuses a crawl without a limit, and takes at most 10,000. Firecrawl’s docs name no maximum.'
     },
     {
-      feature: 'JSON from a prompt',
-      microlink: false,
-      firecrawl: true,
-      note: 'Microlink takes CSS selectors. Firecrawl takes a prompt or a schema.'
-    },
-    {
       feature: 'Screenshots of every page',
       microlink: true,
       firecrawl: true

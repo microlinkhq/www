@@ -477,7 +477,7 @@ const HONESTY_ITEMS = [
   {
     title: 'AI\u00a0extraction',
     description:
-      'A JSON endpoint extracts structured data from a natural\u2011language prompt. Microlink takes CSS selectors and has no\u00a0prompt.'
+      'A JSON endpoint extracts structured data from a natural\u2011language prompt. Microlink takes CSS\u00a0selectors.'
   },
   {
     title: 'Raw compute is\u00a0cheap',

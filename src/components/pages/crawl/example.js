@@ -46,7 +46,8 @@ const webhook = new Webhook(process.env.MICROLINK_API_KEY, {
 })
 
 export const readDelivery = (rawBody, headers) => {
-  const { data } = webhook.verify(rawBody, headers)
+  const { data, code } = webhook.verify(rawBody, headers)
+  if (!data?.crawl) return { error: code }
   const { pages, cursor } = data.crawl
   return { pages, cursor }
 }`

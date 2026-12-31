@@ -456,7 +456,7 @@ const HONESTY_ITEMS = [
   {
     title: 'Bulk\u00a0screenshots',
     description:
-      'ScreenshotOne captures a list of URLs in one bulk request. Microlink captures one URL per\u00a0request.'
+      'ScreenshotOne captures a list of URLs in one bulk request. Microlink captures one URL per request, or the pages of one site with a crawl. It takes no list of\u00a0URLs.'
   }
 ]
 

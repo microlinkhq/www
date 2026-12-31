@@ -11,7 +11,7 @@ export const CrawlFlowVisual = () => (
     id='crawl-flow'
     viewBox='0 0 960 280'
     title='How a crawl works'
-    description='You send one call. Microlink lists the pages of the site, sends your request to each one in the background, and gives you the results in one answer or in a webhook.'
+    description='You send one call. Microlink lists the pages of the site, sends your request to each one in the background, and gives you the results when you ask again, or sends them to a webhook.'
   >
     <Connector x1={196} y1={MIDDLE} x2={272} y2={MIDDLE} />
     <Connector x1={448} y1={MIDDLE} x2={524} y2={MIDDLE} />

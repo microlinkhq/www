@@ -1,4 +1,5 @@
 import React from 'react'
+import { Webhook } from 'standardwebhooks'
 import { describe, expect, test, vi } from 'vitest'
 
 import {
@@ -21,7 +22,9 @@ import {
   META,
   OUTPUTS
 } from '../../../src/components/pages/crawl/shared'
+import { HONESTY as CLOUDFLARE_HONESTY } from '../../../src/components/pages/cloudflare/shared'
 import { COMPARISON as FIRECRAWL_COMPARISON } from '../../../src/components/pages/firecrawl/shared'
+import { FREE_PLAN_REQUESTS_PER_DAY } from '../../../src/helpers/free-tier'
 import { UNREAD_CRAWL_DAYS } from '../../../src/helpers/plan-timeouts'
 import { PLANS } from '../../../src/helpers/pro-plans'
 import CrawlPage, { Head } from '../../../src/pages/crawl'
@@ -43,6 +46,32 @@ const plain = text => text.replaceAll('\u00a0', ' ')
 const html = renderMarkup(<CrawlPage />)
 const text = plain(textOf(html).replaceAll('&#x27;', "'"))
 const planCalled = name => PLANS.find(plan => plan.name === name)
+
+const API_KEY = 'MyApiKey'
+const AsyncFunction = Object.getPrototypeOf(async () => {}).constructor
+
+const deliver = async body => {
+  const readDelivery = await new AsyncFunction(
+    'Webhook',
+    'process',
+    WEBHOOK_CHECK.replace(/^import .*\n/, '').replace(
+      'export const readDelivery =',
+      'return'
+    )
+  )(Webhook, { env: { MICROLINK_API_KEY: API_KEY } })
+  const rawBody = JSON.stringify(body)
+  const id = 'msg_1'
+  const sentAt = new Date()
+  return readDelivery(rawBody, {
+    'webhook-id': id,
+    'webhook-timestamp': String(Math.floor(sentAt.getTime() / 1000)),
+    'webhook-signature': new Webhook(API_KEY, { format: 'raw' }).sign(
+      id,
+      sentAt,
+      rawBody
+    )
+  })
+}
 
 describe('/crawl', () => {
   test('is about crawling a website, in its title and its heading', () => {
@@ -85,6 +114,33 @@ describe('/crawl', () => {
   test('the webhook example keeps the cursor of the pages that did not fit', () => {
     expect(WEBHOOK_CHECK).toContain('cursor')
     expect(text).toContain('about 8 MB of pages')
+  })
+
+  test('the webhook example reads a signed delivery of the pages', async () => {
+    const { pages, cursor } = CRAWL_EXAMPLE.response.data.crawl
+    expect(await deliver(CRAWL_EXAMPLE.response)).toEqual({ pages, cursor })
+  })
+
+  test('the webhook example reports a delivery of a failed crawl', async () => {
+    const body = {
+      status: 'fail',
+      code: 'EFATAL',
+      data: { url: CRAWL_EXAMPLE.request.url }
+    }
+    expect(await deliver(body)).toEqual({ error: 'EFATAL' })
+  })
+
+  test('offers a free crawl that leaves a request to start and one to read', () => {
+    const pages = FREE_PLAN_REQUESTS_PER_DAY - 2
+    expect(text).toContain(`a crawl of ${pages} pages and read it once`)
+    expect(text).toContain(`A crawl of ${pages} pages a day`)
+  })
+
+  test('does not say that Microlink takes no prompt', () => {
+    const rows = JSON.stringify(COMPARISON.rows)
+    const cloudflare = JSON.stringify(CLOUDFLARE_HONESTY.items)
+    expect(rows).not.toContain('prompt')
+    expect(cloudflare).not.toMatch(/no(\\u00a0|\s)prompt/)
   })
 
   test('says how long unread pages are kept, and that they can expire before the quota is back', () => {

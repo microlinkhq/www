@@ -35,8 +35,9 @@ export const crawlCostOf = ({ reqsPerMonthTotal, monthlyPrice }, currency) => ({
   perMonth: Math.floor(reqsPerMonthTotal / EXAMPLE_REQUESTS)
 })
 
-const COLUMNS = [
-  'Plan',
+const PLAN_COLUMN = 'Plan'
+
+const NUMBER_COLUMNS = [
   'Requests a month',
   `One crawl of ${EXAMPLE_PAGES} pages`,
   'Crawls a month'
@@ -79,19 +80,12 @@ export const Cost = () => (
       <FeatureTable>
         <thead>
           <tr>
-            {COLUMNS.map((column, index) =>
-              index === 0
-                ? (
-                  <th key={column} scope='col'>
-                    {column}
-                  </th>
-                  )
-                : (
-                  <NumberCell key={column} as='th' scope='col'>
-                    {column}
-                  </NumberCell>
-                  )
-            )}
+            <th scope='col'>{PLAN_COLUMN}</th>
+            {NUMBER_COLUMNS.map(column => (
+              <NumberCell key={column} as='th' scope='col'>
+                {column}
+              </NumberCell>
+            ))}
           </tr>
         </thead>
         <tbody>

@@ -616,7 +616,7 @@ const HONESTY_ITEMS = [
   {
     title: 'Discovery and change\u00a0monitoring',
     description:
-      'Firecrawl bundles search\u2011and\u2011scrape in one call, follows links to pages that no sitemap lists, orders the pages of a site by a search text, and watches pages for changes with webhook, email, and Slack alerts. Microlink lists the pages in the sitemap of a site, or the links of one page when there is none, and leaves scheduling and diffing to\u00a0you.'
+      'Firecrawl bundles search\u2011and\u2011scrape in one call, follows links to pages that no sitemap lists, orders the pages of a site by a search text, and watches pages for changes with webhook, email, and Slack alerts. Microlink lists the pages in the sitemap of a site, or the links of one page when there is none, crawls them, and leaves scheduling and diffing to\u00a0you.'
   },
   {
     title: 'Natural\u2011language\u00a0extraction',
