@@ -35,13 +35,15 @@ export const schemaFromTypes = types => {
   return { oneOf: schemas }
 }
 
-export const typesFromParameterDoc = content => {
-  const body = content.split(/^---$/m).slice(2).join('---')
+const typesFromBody = body => {
   const typeLine = body.split('\n').find(line => line.startsWith('Type:'))
   if (!typeLine) return ['string']
   const matches = [...typeLine.matchAll(/Type children=['"]([^'"]+)['"]/g)]
   return matches.length > 0 ? matches.map(match => match[1]) : ['string']
 }
+
+export const typesFromParameterDoc = content =>
+  typesFromBody(content.split(/^---$/m).slice(2).join('---'))
 
 const unquote = value =>
   value
@@ -59,7 +61,7 @@ const frontmatterField = (content, field) => {
   return line ? unquote(line.slice(field.length + 1)) : ''
 }
 
-export const parameterFromDoc = (file, content) => {
+const parameterFromDoc = (file, content) => {
   const name = parameterNameFrom(file)
   const description = frontmatterField(content, 'description')
   const isPro = /isPro:\s*true/.test(content.split(/^---$/m)[1] || '')
@@ -79,6 +81,51 @@ export const parameterFromDoc = (file, content) => {
         .replace(/\/index$/, '')}`
     }
   }
+}
+
+const OPTIONS_HEADING = '\n## Options\n'
+
+const optionSectionsFrom = content => {
+  const [, options = ''] = content.split(OPTIONS_HEADING)
+  return options.split(/^## /m)[0].split(/^### /m).slice(1)
+}
+
+const toPlainText = markdown =>
+  markdown
+    .replace(/<Type children=(['"])(.*?)\1\s*\/>/g, (_, quote, value) => value)
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/:$/, '.')
+
+const firstProseOf = section =>
+  section
+    .split(/\n{2,}/)
+    .map(block => block.trim())
+    .find(block => !/^(?:Type|Default):/.test(block))
+
+const optionParameterFrom = (parent, section) => {
+  const [option] = section.split('\n')
+  const body = section.slice(option.length).trim()
+
+  return {
+    name: `${parent.name}.${option}`,
+    in: 'query',
+    required: false,
+    description: toPlainText(firstProseOf(body)),
+    schema: schemaFromTypes(typesFromBody(body)),
+    externalDocs: {
+      url: `${parent.externalDocs.url}#${option.toLowerCase()}`
+    }
+  }
+}
+
+export const parametersFromDoc = (file, content) => {
+  const parameter = parameterFromDoc(file, content)
+  return [
+    parameter,
+    ...optionSectionsFrom(content).map(section =>
+      optionParameterFrom(parameter, section)
+    )
+  ]
 }
 
 const errorResponse = (description, headers) => ({
@@ -151,7 +198,7 @@ export const buildOpenApi = ({ parameters, errorCodes }) => ({
           },
           202: {
             description:
-              'A `detach` request is queued or running. Send the same request again after the seconds in `Retry-After`.',
+              'A `detach` request is queued or running, or a `crawl` is running. Send the same request again after the seconds in `Retry-After`.',
             headers: {
               'Retry-After': {
                 description:
@@ -173,6 +220,9 @@ export const buildOpenApi = ({ parameters, errorCodes }) => ({
           ),
           403: errorResponse(
             'The request is not allowed. Typical codes: EFORBIDDENURL, EPRO, EINTEGRATION.'
+          ),
+          404: errorResponse(
+            'There is no crawl to read with `crawl.cursor` or `crawl.start=false`. Code: ECRAWLNOTFOUND.'
           ),
           408: errorResponse(
             'The request reached its timeout. Typical codes: ETIMEOUT, EBRWSRTIMEOUT.'
@@ -196,7 +246,7 @@ export const buildOpenApi = ({ parameters, errorCodes }) => ({
             'An unexpected error occurred. Typical codes: EBRWSRFAILED, EFATAL, EFATALCLIENT, EGOOGLELINK, EDETACHFAILED.'
           ),
           503: errorResponse(
-            'Google is holding the Google result link given as url before it redirects (EGOOGLELINK), or a `detach` request could not be queued (EDETACHQUEUE). The `Retry-After` header says when to try again.',
+            'Google is holding the Google result link given as url before it redirects (EGOOGLELINK), a `detach` request could not be queued (EDETACHQUEUE), or a `crawl` could not be started or read (ECRAWLQUEUE). The `Retry-After` header says when to try again.',
             {
               'Retry-After': {
                 description: 'Seconds to wait before requesting the url again.',
@@ -292,7 +342,22 @@ export const buildOpenApi = ({ parameters, errorCodes }) => ({
         type: 'object',
         required: ['status'],
         properties: {
-          status: { type: 'string', const: 'pending' }
+          status: { type: 'string', const: 'pending' },
+          data: {
+            type: 'object',
+            description: 'Only a `crawl` sends it: how far the crawl is.',
+            properties: {
+              crawl: {
+                type: 'object',
+                properties: {
+                  started: { type: 'boolean' },
+                  total: { type: ['integer', 'null'] },
+                  completed: { type: 'integer' },
+                  failed: { type: 'integer' }
+                }
+              }
+            }
+          }
         }
       },
       Error: {

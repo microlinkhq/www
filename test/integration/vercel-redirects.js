@@ -18,7 +18,25 @@ const RECIPE_REDIRECTS = [
   '/recipes/:path*/'
 ]
 
+const ERROR_CODES_PAGE = '/docs/api/basics/error-codes'
+
+const documentedCodes = Array.from(
+  fs
+    .readFileSync('src/content/docs/api/basics/error-codes.md', 'utf8')
+    .matchAll(/^## (E\w+)$/gm),
+  ([, code]) => code.toLowerCase()
+)
+
 describe('vercel redirects', () => {
+  test('every documented error code has its short link', () => {
+    expect(documentedCodes).not.toHaveLength(0)
+    const missing = documentedCodes.filter(
+      code =>
+        redirectFrom(`/${code}`)?.destination !== `${ERROR_CODES_PAGE}#${code}`
+    )
+    expect(missing).toEqual([])
+  })
+
   test('the retired logo pages redirect to brand, markdown to markdown', () => {
     const logoRedirects = redirects.filter(({ source }) =>
       /^\/logo(\W|$)/.test(source)

@@ -67,6 +67,10 @@ const ROUTES_SDK = [
         href: '/docs/sdk/methods/brand/'
       },
       {
+        name: '.crawl',
+        href: '/docs/sdk/methods/crawl/'
+      },
+      {
         name: '.emails',
         href: '/docs/sdk/methods/emails/'
       },
@@ -325,6 +329,10 @@ const ROUTES_API = [
       {
         name: 'colorScheme',
         href: '/docs/api/parameters/colorScheme'
+      },
+      {
+        name: 'crawl',
+        href: '/docs/api/parameters/crawl'
       },
       {
         name: 'data',

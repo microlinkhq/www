@@ -340,6 +340,14 @@ const methodsSendSameOptions = ({ insights, ...options }) =>
         takesAllOf(method, toOwnOptions(value)) && !takesAnyOf(method, options)
     )
 
+const readsWholeCrawl = ({ crawl }) => isOptionObject(crawl) && !crawl.cursor
+
+const toCrawlCall = ({ crawl, ...shared }) => ({
+  method: 'crawl',
+  binding: shared.detach?.webhook ? undefined : '{ pages }',
+  opts: { ...crawl, ...shared }
+})
+
 const translateToSdkCalls = ({ sdkMethod, ...options }) => {
   const { apiKey, meta, filter, embed, ...rest } = options
 
@@ -359,7 +367,9 @@ const translateToSdkCalls = ({ sdkMethod, ...options }) => {
     opts: sendsMeta ? { meta, ...rest } : rest
   }
 
-  if (sdkMethod === 'metadata' || !methodsSendSameOptions(rest)) {
+  if (readsWholeCrawl(rest)) return [toCrawlCall(metadataCall.opts)]
+
+  if (sdkMethod === 'metadata' || rest.crawl || !methodsSendSameOptions(rest)) {
     return [metadataCall]
   }
 
@@ -542,6 +552,7 @@ const renderSdkCall = (url, { method, binding, fn, input, opts }) => {
   const call = hasOpts
     ? `await microlink.${method}(${jsUrl}, ${formatJavaScriptObject(opts, 0)})`
     : `await microlink.${method}(${jsUrl})`
+  if (!binding) return call
   const inline = `const ${binding} = ${call}`
   if (!hasOpts && inline.length > 80) return `const ${binding} =\n  ${call}`
   return inline

@@ -94,4 +94,4 @@ export const firstLine = block => block.trim().split('\n')[0]
 export const optionKey = name => new RegExp(`(?:^|[{,])\\s*${name}:`)
 
 export const codeFences = text =>
-  [...text.matchAll(/```[a-z]*\n([\s\S]*?)```/g)].map(([, code]) => code)
+  [...text.matchAll(/```[^\n`]*\n([\s\S]*?)```/g)].map(([, code]) => code)

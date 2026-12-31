@@ -31,7 +31,7 @@ const ERROR_CODES_PATH = path.join(
 const OUTPUT_PATH = path.join(ROOT_DIR, 'static', 'openapi.json')
 
 const load = async () => {
-  const { buildOpenApi, errorCodesFrom, parameterFromDoc } = await import(
+  const { buildOpenApi, errorCodesFrom, parametersFromDoc } = await import(
     '../src/helpers/openapi.js'
   )
 
@@ -40,8 +40,8 @@ const load = async () => {
     .map(entry => entry.split(path.sep).join('/'))
     .sort()
 
-  const parameters = files.map(file =>
-    parameterFromDoc(
+  const parameters = files.flatMap(file =>
+    parametersFromDoc(
       file,
       readFileSync(path.join(PARAMETERS_DIR, file), 'utf8')
     )

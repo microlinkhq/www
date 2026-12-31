@@ -83,6 +83,13 @@ const STATIC_EXAMPLES = {
     'apiKey: process.env.MICROLINK_API_KEY\n})',
     'export default {'
   ],
+  'sdk/methods/crawl.md': [
+    'const timer = setInterval',
+    'for await (',
+    'start: false',
+    'signal: AbortSignal.timeout(',
+    "webhook: 'https://example.com/microlink'"
+  ],
   'sdk/methods/pdf.md': ['https://app.example.com/invoices/42'],
   'sdk/methods/search/index.md': [
     'await first.next()',

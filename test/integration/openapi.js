@@ -6,11 +6,12 @@ import {
   OPENAPI_PATH,
   buildOpenApi,
   errorCodesFrom,
-  parameterFromDoc,
   parameterNameFrom,
+  parametersFromDoc,
   schemaFromTypes,
   typesFromParameterDoc
 } from '../../src/helpers/openapi.js'
+import { crawlAnswer } from '../utils/crawl-docs'
 
 const ROOT = process.cwd()
 const PARAMETERS_DIR = path.join(ROOT, 'src/content/docs/api/parameters')
@@ -28,8 +29,8 @@ const parameterFiles = fs
   .map(entry => entry.split(path.sep).join('/'))
   .sort()
 
-const parameters = parameterFiles.map(file =>
-  parameterFromDoc(
+const parameters = parameterFiles.flatMap(file =>
+  parametersFromDoc(
     file,
     fs.readFileSync(path.join(PARAMETERS_DIR, file), 'utf8')
   )
@@ -110,6 +111,69 @@ describe('OpenAPI document', () => {
     })
     expect(spec.components.schemas.Pending.properties.status.const).toBe(
       'pending'
+    )
+  })
+
+  test.each([
+    ['crawl', ['limit', 'include', 'exclude', 'pageSize', 'cursor', 'start']],
+    ['sitemap', ['include', 'exclude', 'subdomains', 'limit', 'cursor']]
+  ])('names each option of %s with a dot', (parent, options) => {
+    const names = spec.paths['/'].get.parameters.map(({ name }) => name)
+    expect(names.filter(name => name.startsWith(`${parent}.`))).toEqual(
+      options.map(option => `${parent}.${option}`)
+    )
+  })
+
+  test('describes an option from its section, in plain text', () => {
+    const named = wanted =>
+      spec.paths['/'].get.parameters.find(({ name }) => name === wanted)
+    expect(named('crawl.limit').schema).toEqual({ type: 'number' })
+    expect(named('crawl.start').description).toMatch(/^Set it to false to/)
+    expect(named('crawl.pageSize').externalDocs.url).toBe(
+      'https://microlink.io/docs/api/parameters/crawl#pagesize'
+    )
+    for (const { name, description } of spec.paths['/'].get.parameters) {
+      if (!/^(crawl|sitemap)\./.test(name)) continue
+      expect(description, name).not.toMatch(/<Type|\]\(|:$/)
+    }
+  })
+
+  test('reads the options of the Options section only', () => {
+    const namesOf = body =>
+      parametersFromDoc('x.md', `---\ntitle: x\n---\n${body}`).map(
+        ({ name }) => name
+      )
+    expect(namesOf('\n### nope\n\nA code.\n')).toEqual(['x'])
+  })
+
+  test('takes the first prose of a section as its description', () => {
+    const [, option] = parametersFromDoc(
+      'x.md',
+      `---
+title: x
+---
+
+## Options
+
+### depth
+
+Type: <Type children='<number>'/>
+
+
+Default: <Type children='1'/>
+
+
+How deep it goes.
+`
+    )
+    expect(option.description).toBe('How deep it goes.')
+  })
+
+  test('describes a running crawl in the 202 answer', () => {
+    expect(spec.paths['/'].get.responses['202'].description).toContain('crawl')
+    const { crawl } = spec.components.schemas.Pending.properties.data.properties
+    expect(Object.keys(crawl.properties).toSorted()).toEqual(
+      Object.keys(crawlAnswer('pending')).toSorted()
     )
   })
 

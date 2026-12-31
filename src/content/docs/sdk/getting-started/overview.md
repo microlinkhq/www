@@ -72,6 +72,7 @@ Every product is a method on the client. URL-based methods take the URL first an
 - [audio](/docs/sdk/methods/audio): the primary audio track of a page as a direct, playable asset.
 - [links](/docs/sdk/methods/links): every link on a page, as an array of absolute URLs.
 - [sitemap](/docs/sdk/methods/sitemap): the pages of a site, with the date each one last changed when the site gives it.
+- [crawl](/docs/sdk/methods/crawl): the same request on every page of a site, run in the background.
 - [images](/docs/sdk/methods/images): every image on a page, as an array of absolute URLs.
 - [videos](/docs/sdk/methods/videos): every video source on a page, as an array of absolute URLs.
 - [audios](/docs/sdk/methods/audios): every audio source on a page, as an array of absolute URLs.
