@@ -35,8 +35,9 @@ describe.skipIf(!API_KEY)('the crawl examples on the live API', () => {
       expect(Object.keys(data.crawl).toSorted()).toEqual(fields.toSorted())
 
       const { total, completed, failed, stopped, pages, cursor } = data.crawl
-      expect({ total, failed, stopped, cursor }).toEqual({
+      expect({ total, completed, failed, stopped, cursor }).toEqual({
         total: example.crawl.limit,
+        completed: example.crawl.limit,
         failed: 0,
         stopped: null,
         cursor: null

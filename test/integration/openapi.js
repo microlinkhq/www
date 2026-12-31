@@ -6,8 +6,8 @@ import {
   OPENAPI_PATH,
   buildOpenApi,
   errorCodesFrom,
-  parameterFromDoc,
   parameterNameFrom,
+  parametersFromDoc,
   schemaFromTypes,
   typesFromParameterDoc
 } from '../../src/helpers/openapi.js'
@@ -29,8 +29,8 @@ const parameterFiles = fs
   .map(entry => entry.split(path.sep).join('/'))
   .sort()
 
-const parameters = parameterFiles.map(file =>
-  parameterFromDoc(
+const parameters = parameterFiles.flatMap(file =>
+  parametersFromDoc(
     file,
     fs.readFileSync(path.join(PARAMETERS_DIR, file), 'utf8')
   )
@@ -112,6 +112,30 @@ describe('OpenAPI document', () => {
     expect(spec.components.schemas.Pending.properties.status.const).toBe(
       'pending'
     )
+  })
+
+  test.each([
+    ['crawl', ['limit', 'include', 'exclude', 'pageSize', 'cursor', 'start']],
+    ['sitemap', ['include', 'exclude', 'subdomains', 'limit', 'cursor']]
+  ])('names each option of %s with a dot', (parent, options) => {
+    const names = spec.paths['/'].get.parameters.map(({ name }) => name)
+    expect(names.filter(name => name.startsWith(`${parent}.`))).toEqual(
+      options.map(option => `${parent}.${option}`)
+    )
+  })
+
+  test('describes an option from its section, in plain text', () => {
+    const named = wanted =>
+      spec.paths['/'].get.parameters.find(({ name }) => name === wanted)
+    expect(named('crawl.limit').schema).toEqual({ type: 'number' })
+    expect(named('crawl.start').description).toMatch(/^Set it to false to/)
+    expect(named('crawl.pageSize').externalDocs.url).toBe(
+      'https://microlink.io/docs/api/parameters/crawl#pagesize'
+    )
+    for (const { name, description } of spec.paths['/'].get.parameters) {
+      if (!/^(crawl|sitemap)\./.test(name)) continue
+      expect(description, name).not.toMatch(/<Type|\]\(|:$/)
+    }
   })
 
   test('describes a running crawl in the 202 answer', () => {

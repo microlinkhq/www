@@ -59,7 +59,7 @@ const frontmatterField = (content, field) => {
   return line ? unquote(line.slice(field.length + 1)) : ''
 }
 
-export const parameterFromDoc = (file, content) => {
+const parameterFromDoc = (file, content) => {
   const name = parameterNameFrom(file)
   const description = frontmatterField(content, 'description')
   const isPro = /isPro:\s*true/.test(content.split(/^---$/m)[1] || '')
@@ -79,6 +79,51 @@ export const parameterFromDoc = (file, content) => {
         .replace(/\/index$/, '')}`
     }
   }
+}
+
+const OPTIONS_HEADING = '\n## Options\n'
+
+const optionSectionsFrom = content => {
+  const [, options = ''] = content.split(OPTIONS_HEADING)
+  return options.split(/^## /m)[0].split(/^### /m).slice(1)
+}
+
+const toPlainText = markdown =>
+  markdown
+    .replace(/<Type children=(['"])(.*?)\1\s*\/>/g, (_, quote, value) => value)
+    .replace(/\[([^\]]*)\]\([^)]*\)/g, '$1')
+    .replace(/:$/, '.')
+
+const firstProseOf = section =>
+  section
+    .split('\n\n')
+    .map(block => block.trim())
+    .find(block => block && !/^(?:Type|Default):/.test(block))
+
+const optionParameterFrom = (parent, section) => {
+  const [option] = section.split('\n')
+  const body = section.slice(option.length).trim()
+
+  return {
+    name: `${parent.name}.${option}`,
+    in: 'query',
+    required: false,
+    description: toPlainText(firstProseOf(body)),
+    schema: schemaFromTypes(typesFromParameterDoc(`---\n---\n${body}`)),
+    externalDocs: {
+      url: `${parent.externalDocs.url}#${option.toLowerCase()}`
+    }
+  }
+}
+
+export const parametersFromDoc = (file, content) => {
+  const parameter = parameterFromDoc(file, content)
+  return [
+    parameter,
+    ...optionSectionsFrom(content).map(section =>
+      optionParameterFrom(parameter, section)
+    )
+  ]
 }
 
 const errorResponse = (description, headers) => ({

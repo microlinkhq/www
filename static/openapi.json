@@ -227,6 +227,98 @@
             }
           },
           {
+            "name": "crawl.limit",
+            "in": "query",
+            "required": false,
+            "description": "Required. The most pages the crawl requests, from 1 to 10,000. Pages are taken in the order of their URL, so use include to choose which ones.",
+            "schema": {
+              "type": "number"
+            },
+            "externalDocs": {
+              "url": "https://microlink.io/docs/api/parameters/crawl#limit"
+            }
+          },
+          {
+            "name": "crawl.include",
+            "in": "query",
+            "required": false,
+            "description": "Requests only the pages whose path matches. A pattern starts with `/`, and `*` matches any text. Without `*`, it matches that path only.",
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ]
+            },
+            "externalDocs": {
+              "url": "https://microlink.io/docs/api/parameters/crawl#include"
+            }
+          },
+          {
+            "name": "crawl.exclude",
+            "in": "query",
+            "required": false,
+            "description": "Leaves out the pages whose path matches, with the same patterns as include. A page that matches both is left out.",
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ]
+            },
+            "externalDocs": {
+              "url": "https://microlink.io/docs/api/parameters/crawl#exclude"
+            }
+          },
+          {
+            "name": "crawl.pageSize",
+            "in": "query",
+            "required": false,
+            "description": "The most pages in one answer, from 1 to 10,000. Without it, an answer has as many pages as fit in about 8 MB. It changes how you read the crawl, not which pages it requests, so it can be different in each call. A page is never split between two answers.",
+            "schema": {
+              "type": "number"
+            },
+            "externalDocs": {
+              "url": "https://microlink.io/docs/api/parameters/crawl#pagesize"
+            }
+          },
+          {
+            "name": "crawl.cursor",
+            "in": "query",
+            "required": false,
+            "description": "The `cursor` of the previous answer, exactly as you got it. The answer has the pages after the last one you received. A call with a `cursor` never starts a crawl.",
+            "schema": {
+              "type": "string"
+            },
+            "externalDocs": {
+              "url": "https://microlink.io/docs/api/parameters/crawl#cursor"
+            }
+          },
+          {
+            "name": "crawl.start",
+            "in": "query",
+            "required": false,
+            "description": "Set it to false to read a crawl without ever starting one. Send it with the same parameters that started the crawl, because they say which one to read. It is safe as soon as an answer has `started` set to `true`. When there is none to read, the call answers ECRAWLNOTFOUND.",
+            "schema": {
+              "type": "boolean"
+            },
+            "externalDocs": {
+              "url": "https://microlink.io/docs/api/parameters/crawl#start"
+            }
+          },
+          {
             "name": "data",
             "in": "query",
             "required": false,
@@ -1107,6 +1199,86 @@
             },
             "externalDocs": {
               "url": "https://microlink.io/docs/api/parameters/sitemap"
+            }
+          },
+          {
+            "name": "sitemap.include",
+            "in": "query",
+            "required": false,
+            "description": "Lists only the pages whose path matches. A pattern starts with `/`, and `*` matches any text. Without `*`, it matches that path only.",
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ]
+            },
+            "externalDocs": {
+              "url": "https://microlink.io/docs/api/parameters/sitemap#include"
+            }
+          },
+          {
+            "name": "sitemap.exclude",
+            "in": "query",
+            "required": false,
+            "description": "Leaves out the pages whose path matches, with the same patterns as include. A page that matches both is left out.",
+            "schema": {
+              "oneOf": [
+                {
+                  "type": "string"
+                },
+                {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
+              ]
+            },
+            "externalDocs": {
+              "url": "https://microlink.io/docs/api/parameters/sitemap#exclude"
+            }
+          },
+          {
+            "name": "sitemap.subdomains",
+            "in": "query",
+            "required": false,
+            "description": "Also lists the pages of the subdomains, such as `docs.example.com` for `example.com`, when the sitemaps name them.",
+            "schema": {
+              "type": "boolean"
+            },
+            "externalDocs": {
+              "url": "https://microlink.io/docs/api/parameters/sitemap#subdomains"
+            }
+          },
+          {
+            "name": "sitemap.limit",
+            "in": "query",
+            "required": false,
+            "description": "The most pages in one answer, from 1 to 50,000. `total` still counts every page that matches.",
+            "schema": {
+              "type": "number"
+            },
+            "externalDocs": {
+              "url": "https://microlink.io/docs/api/parameters/sitemap#limit"
+            }
+          },
+          {
+            "name": "sitemap.cursor",
+            "in": "query",
+            "required": false,
+            "description": "The `cursor` of the previous answer, exactly as you got it. The answer has the pages after the last one you received.",
+            "schema": {
+              "type": "string"
+            },
+            "externalDocs": {
+              "url": "https://microlink.io/docs/api/parameters/sitemap#cursor"
             }
           },
           {
