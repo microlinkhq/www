@@ -466,6 +466,7 @@ const Footer = ({ ...props }) => {
             })}
           >
             <Text
+              suppressHydrationWarning
               css={theme({
                 color: 'black50',
                 fontSize: 0,
