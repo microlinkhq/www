@@ -30,16 +30,17 @@ It takes a single request, unless the list has more than 10,000 pages. In `data.
 {
   "status": "success",
   "data": {
-    "url": "https://microlink.io",
+    "url": "https://microlink.io/",
     "sitemap": {
+      "source": "sitemap",
       "total": 6,
       "pages": [
         { "url": "https://microlink.io/docs/guides/pdf/caching-and-performance", "lastmod": "2026-12-03T00:00:00.000Z" },
         { "url": "https://microlink.io/docs/guides/pdf/embedding", "lastmod": "2026-12-03T00:00:00.000Z" },
         { "url": "https://microlink.io/docs/guides/pdf/page-preparation", "lastmod": "2026-12-03T00:00:00.000Z" },
-        { "url": "https://microlink.io/docs/guides/pdf/page-size-and-layout", "lastmod": "2026-12-07T00:00:00.000Z" },
-        { "url": "https://microlink.io/docs/guides/pdf/private-pages", "lastmod": "2026-12-27T00:00:00.000Z" },
-        { "url": "https://microlink.io/docs/guides/pdf/troubleshooting", "lastmod": "2026-04-13T00:00:00.000Z" }
+        { "url": "https://microlink.io/docs/guides/pdf/page-size-and-layout", "lastmod": "2026-12-30T00:00:00.000Z" },
+        { "url": "https://microlink.io/docs/guides/pdf/private-pages", "lastmod": "2026-12-30T00:00:00.000Z" },
+        { "url": "https://microlink.io/docs/guides/pdf/troubleshooting", "lastmod": "2026-12-30T00:00:00.000Z" }
       ],
       "cursor": null,
       "errors": []
@@ -88,6 +89,8 @@ The first answer is a `202`, and the crawl goes on by itself:
   }
 }
 ```
+
+The JavaScript SDK returns `undefined` instead of this answer, until the crawl ends.
 
 There is no job id to save. The request is the id: send the same one again, with the same API key, to know how the crawl is going, and later to get its pages. [Some changes](/docs/api/parameters/crawl#what-makes-a-crawl-the-same) make it another crawl, such as a different `limit`, and then every page is requested again.
 
@@ -168,11 +171,11 @@ It prints the progress, then one line for each page. If you ask for something ot
 
 ```text
 0 of 5 pages
-https://microlink.io/docs/guides/pdf/caching-and-performance 16175 characters
-https://microlink.io/docs/guides/pdf/embedding 29399 characters
-https://microlink.io/docs/guides/pdf/page-preparation 41504 characters
-https://microlink.io/docs/guides/pdf/page-size-and-layout 30713 characters
-https://microlink.io/docs/guides/pdf/private-pages 13027 characters
+https://microlink.io/docs/guides/pdf/caching-and-performance 16135 characters
+https://microlink.io/docs/guides/pdf/embedding 29299 characters
+https://microlink.io/docs/guides/pdf/page-preparation 41324 characters
+https://microlink.io/docs/guides/pdf/page-size-and-layout 34348 characters
+https://microlink.io/docs/guides/pdf/private-pages 13129 characters
 5 completed, 0 failed
 ```
 
@@ -249,7 +252,7 @@ const server = createServer(async (request, response) => {
 server.listen(3000)
 ```
 
-It listens on port 3000 of your computer, where the API can't reach it. Deploy it, or put a tunnel with a public `https` address in front of it, before you start the crawl.
+It listens on port 3000 of your computer, where the API can't reach it. Deploy it, or put a tunnel with a public `https` address in front of it, before you start the crawl. A new address can take a minute to work. Until it does, the request that starts the crawl answers `400` with the `EINVALQUERY` code, and no crawl starts: send it again.
 
 Three things make it work:
 
