@@ -12,6 +12,11 @@ const UNREVIEWED_RECORDS = [
 
 const SPACE = String.raw`(?:\s|&nbsp;|\\u00a0)+`
 
+const EMAIL_CHANGE = 'a plan is changed or cancelled by email'
+const PERIOD_END = 'a cancelled plan keeps working until the period ends'
+const NEXT_CYCLE = 'a downgrade waits for the next billing cycle'
+const PLAN_CHANGE_CLAIMS = [EMAIL_CHANGE, PERIOD_END, NEXT_CYCLE]
+
 const WRONG_CLAIMS = {
   'the free key includes every Pro feature': [
     String.raw`\bevery${SPACE}Pro${SPACE}(?:features?|capabilit(?:y|ies))\b`,
@@ -61,16 +66,15 @@ const WRONG_CLAIMS = {
   'x-api-header-* forwarding is paid only': [
     String.raw`\bx-api-header-\*[^.]{0,60}\bis a Pro capability\b`
   ],
-  'a plan is changed or cancelled by email': [
+  [EMAIL_CHANGE]: [
     String.raw`\bcancel by sending an email\b`,
+    String.raw`\bcancel[^.]{0,80}\bby emailing\b`,
     String.raw`\bemail[^.]{0,80}\bto cancel\b`,
     String.raw`\b(?:downgrades?|billing cycle)\b[^.]{0,60}\. Just email\b`,
     String.raw`\bupgrade your plan, just \[contact us\]`
   ],
-  'a cancelled plan keeps working until the period ends': [
-    String.raw`\bkeep access (?:through|until) the end\b`
-  ],
-  'a downgrade waits for the next billing cycle': [
+  [PERIOD_END]: [String.raw`\bkeep access (?:through|until) the end\b`],
+  [NEXT_CYCLE]: [
     String.raw`\bdowngrades (?:apply|take effect) at the start of the next billing cycle\b`
   ],
   'priority rendering exists': [String.raw`\bpriority rendering\b`],
@@ -122,6 +126,7 @@ test('no page repeats a plan or trust claim the product does not back', () => {
 
 test.each([
   'Cancel by sending an email to us.',
+  'You can cancel at any time by emailing us.',
   'Email the inbox from the address you signed up with to cancel a plan.',
   'Downgrades are manual. Just email us.',
   'It changes on your next billing cycle. Just email us.',
@@ -136,11 +141,19 @@ test.each([
 
 test('the terms describe plan changes the way the dashboard makes them', () => {
   const terms = toProse(read('src/content/terms.md'))
+  const contradictions = PATTERNS.filter(
+    ({ claim, pattern }) =>
+      PLAN_CHANGE_CLAIMS.includes(claim) && pattern.test(terms)
+  )
+  expect(contradictions).toEqual([])
+  expect(terms).toMatch(
+    /upgrade or downgrade a self-serve paid plan from \[your dashboard\]/
+  )
+  expect(terms).toMatch(
+    /cancel a self-serve paid plan at any time from \[your dashboard\]/
+  )
   expect(terms).toMatch(/Downgrades also take effect immediately/)
   expect(terms).toMatch(/cancellation takes effect immediately/)
-  expect(terms).not.toMatch(
-    /keep access until the end|start of the next billing cycle/i
-  )
 })
 
 describe('request volume comes from the analytics data', () => {

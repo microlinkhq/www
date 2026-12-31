@@ -24,7 +24,7 @@ The Services are provided by Microlink Labs, S.L. (“**Microlink**”, “**we*
 
 3.2 Paid plans are billed by card through Stripe. Business and Enterprise customers can also pay by invoice, under the terms of their signed agreement.
 
-3.3 Upgrades take effect immediately, and you are charged the pro-rated difference at that moment. Downgrades also take effect immediately, and the pro-rated credit goes to your next invoice. You can downgrade once your usage in the current cycle fits within the smaller plan.
+3.3 You can upgrade or downgrade a self-serve paid plan from [your dashboard](https://dashboard.microlink.io/subscriptions). If you cannot sign in, email [hello@microlink.io](mailto:hello@microlink.io) from the address you signed up with. Upgrades take effect immediately, and you are charged the pro-rated difference at that moment. Downgrades also take effect immediately, and the pro-rated credit goes to your next invoice. You can downgrade once your usage in the current cycle fits within the smaller plan.
 
 3.4 Responses served from cache do not count toward your quota. When you reach your quota, requests are paused until it resets or until you upgrade. The Free plan quota resets daily, and paid plan quotas reset at the start of the next month in UTC. We do not charge overage fees.
 
