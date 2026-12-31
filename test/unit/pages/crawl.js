@@ -98,8 +98,15 @@ describe('/crawl', () => {
     expect(answer).toContain('you pay for it again')
   })
 
-  test('says that Firecrawl costs less for plain pages', () => {
-    expect(text).toContain('Firecrawl costs less on every plan')
+  test('compares no prices with other products', () => {
+    const head = renderMarkup(<Head />)
+    const comparison = JSON.stringify(
+      COMPARISON.rows.map(({ feature, ...cells }) => [feature, cells])
+    )
+    const priceWords = /credit|cheap|costs? (less|more)|price|charge|free/i
+    expect(comparison).not.toMatch(priceWords)
+    expect(COMPARISON.caption).not.toMatch(priceWords)
+    expect(`${text} ${head}`).not.toMatch(/credits?\b(?! card)|cheap/i)
   })
 
   test('counts the start, the pages and the checks', () => {
