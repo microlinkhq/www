@@ -1,11 +1,9 @@
-import { createRequire } from 'node:module'
+import createClient from 'microlink.io'
 import { describe, expect, test, vi } from 'vitest'
 
 import { mqlCode } from '../../../src/helpers/mql-code'
 import { codeFences, read } from '../../utils/mql-examples'
 import { PARAMETER_PAGE, parameterExamples } from '../../utils/sitemap-docs'
-
-const createClient = createRequire(import.meta.url)('microlink.io')
 
 const AsyncFunction = (async () => {}).constructor
 
