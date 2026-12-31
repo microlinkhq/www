@@ -72,7 +72,7 @@ export const CONTENT = {
     paragraphs: [
       `Docs keep their old versions online. On December 30, 2026, the sitemap of the Jest docs listed ${ALL_PAGES} pages, and only ${CURRENT_PAGES} were of the current version. Convert them all and you pay for five copies of each guide. Then your search returns the answer for a version you don’t use.`,
       'Following the links of the menu doesn’t solve it. A script has to open every collapsed section, skip the version switcher, and remember where it has been. Copying the repository doesn’t either: the source files have components, imports and includes that only turn into text when the site is built.',
-      `A sitemap already has the whole list, and a path pattern cuts it to the version you need. Each page is then one request that returns [only the element you name](/use-cases/website-to-markdown/clean-content), without the sidebar and the footer. With ${ENTRY_CONCURRENCY} requests at a time, those ${CURRENT_PAGES} pages took less than half a minute to save. The second run took under a second, because they were in the [cache](/docs/api/basics/cache), and cached pages don’t count against your quota.`
+      `A sitemap already has the whole list, and a path pattern cuts it to the version you need. Each page is then one request that returns [only the element you name](/use-cases/website-to-markdown/clean-content), without the sidebar and the footer. With ${ENTRY_CONCURRENCY} requests at a time, those ${CURRENT_PAGES} pages took about half a minute to save. The second run took under a second, because they were in the [cache](/docs/api/basics/cache), and cached pages don’t count against your quota.`
     ]
   },
   how: {
@@ -92,7 +92,7 @@ export const CONTENT = {
       {
         label: '2 · Save each page as a file',
         code: SAVE_SCRIPT,
-        note: `Save it as docs.mjs, run npm install microlink.io, set MICROLINK_API_KEY to your key, and start it with node docs.mjs. It prints “${CURRENT_PAGES} of ${CURRENT_PAGES} pages saved”, and the folder has the paths of the site: /docs/api is markdown/docs/api.md.  A page that fails is listed at the end and doesn’t stop the others.`
+        note: `Save it as docs.mjs, run npm install microlink.io, set MICROLINK_API_KEY to your key, and start it with node docs.mjs. It prints “${CURRENT_PAGES} of ${CURRENT_PAGES} pages saved”, and the folder has the paths of the site: /docs/api is markdown/docs/api.md. A page that fails is listed at the end and doesn’t stop the others.`
       },
       {
         label: '3 · Or do it with one crawl',
@@ -144,7 +144,7 @@ export const CONTENT = {
       }
     ],
     outro:
-      'Try the selector on one page before you run it on all of them. If the menu, the breadcrumbs or an “Edit this page” link are in the Markdown, choose a smaller element. The article of the Jest docs has all but the menu, and that is why the example goes one element deeper.'
+      'Try the selector on one page before you run it on all of them. If the menu, the breadcrumbs or an “Edit this page” link are in the Markdown, choose a smaller element. In the Jest docs, the article element still has the breadcrumbs and that link, so the example selects .theme-doc-markdown, inside it.'
   },
   why: {
     title: 'Why start from the sitemap of the docs',
@@ -160,7 +160,7 @@ export const CONTENT = {
       {
         kicker: 'The crawl',
         title: 'One call, and the pages wait for you.',
-        body: `The API requests each page in the background and keeps the results for ${DETACHED_RESULT_HOURS} hours after you first read them. It leaves out the pages that robots.txt does not allow. Starting it counts as one request, each page as one, and each call that checks it or reads its pages as one.`,
+        body: `The API requests each page in the background and keeps the results for ${DETACHED_RESULT_HOURS} hours after you first read them. It leaves out the pages that robots.txt does not allow. Starting it counts as one request, each page that isn’t cached as one, and each call that checks it or reads its pages as one.`,
         note: 'A [webhook](/docs/api/parameters/detach/webhook) sends you the pages, so you don’t have to check.'
       },
       {
@@ -180,7 +180,7 @@ export const CONTENT = {
     {
       question:
         'How many requests does it take to convert a docs site to Markdown?',
-      answer: `One for the list and one for each page, so ${
+      answer: `With the script, one for the list and one for each page, so ${
         CURRENT_PAGES + 1
       } for the ${CURRENT_PAGES} pages of the example. Cached pages are free. The free plan has ${FREE_PLAN_REQUESTS_PER_DAY} requests a day, ${FREE_PLAN_CONCURRENT_REQUESTS} at a time: enough to list the pages and try the selector on a few. The rest needs a paid plan, and the ${ENTRY_CONCURRENCY} workers of the script fit all of them.`
     },

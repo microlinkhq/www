@@ -138,7 +138,7 @@ export const CONTENT = {
       question:
         'Can Microlink crawl a whole site and return Markdown for every page?',
       answer:
-        'Yes. [Crawl](/crawl) takes the address of a site and returns the Markdown of each page in its sitemap, up to 10,000 pages. It does not follow links from page to page: for pages that no sitemap lists, use links() to discover them and feed the list to the pool. [Convert a documentation site](/use-cases/website-to-markdown/documentation-site) shows both ways.'
+        'Yes. [Crawl](/crawl) takes the address of a site and returns the Markdown of each page in its sitemap, up to 10,000 pages. It does not follow links from page to page: for pages that no sitemap lists, use links() to discover them and feed the list to the pool. [Convert a documentation site](/use-cases/website-to-markdown/documentation-site) does it with your own loop or with one crawl.'
     },
     {
       question: 'What happens if my bulk Markdown job exceeds the plan quota?',
