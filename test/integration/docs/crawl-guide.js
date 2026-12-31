@@ -186,7 +186,7 @@ describe('the script that waits for the crawl', () => {
   })
 
   test.each([
-    [429, { code: 'ERATE' }, '429 ERATE'],
+    [429, { code: 'ERATE', message: 'Used up' }, '429 ERATE'],
     [429, { message: 'Limit Exceeded' }, '429 Limit Exceeded'],
     [400, { code: 'EINVALQUERY' }, '400 EINVALQUERY']
   ])('gives up on a %i %j', async (status, body, message) => {
