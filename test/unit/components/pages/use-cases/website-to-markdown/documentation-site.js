@@ -137,21 +137,19 @@ describe('the script that saves a documentation site', () => {
     expect(stdout).toBe('4 of 4 pages saved\n')
   })
 
-  test('keeps going after a page fails, and lists the failed ones', async () => {
+  test.each([
+    ['the request fails', 'rejects', 'the page timed out'],
+    ['nothing matches', 'unmatched', 'nothing matches the selector']
+  ])('keeps going when %s, and lists the page', async (_, kind, reason) => {
     const { files, stdout } = await runScript({
-      urls: [
-        'https://jestjs.io/docs/a',
-        'https://jestjs.io/docs/b',
-        'https://jestjs.io/docs/c'
-      ],
-      rejects: ['https://jestjs.io/docs/a'],
-      unmatched: ['https://jestjs.io/docs/b']
+      urls: ['https://jestjs.io/docs/a', 'https://jestjs.io/docs/b'],
+      [kind]: ['https://jestjs.io/docs/a']
     })
 
-    expect(files).toEqual(['docs/c.md'])
-    expect(stdout).toContain('1 of 3 pages saved')
-    expect(stdout).toContain('the page timed out')
-    expect(stdout).toContain('nothing matches the selector')
+    expect(files).toEqual(['docs/b.md'])
+    expect(stdout).toContain('1 of 2 pages saved')
+    expect(stdout).toContain('https://jestjs.io/docs/a')
+    expect(stdout).toContain(reason)
     expect(stdout).not.toContain('Not listed')
   })
 
