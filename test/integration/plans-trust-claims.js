@@ -61,6 +61,18 @@ const WRONG_CLAIMS = {
   'x-api-header-* forwarding is paid only': [
     String.raw`\bx-api-header-\*[^.]{0,60}\bis a Pro capability\b`
   ],
+  'a plan is changed or cancelled by email': [
+    String.raw`\bcancel by sending an email\b`,
+    String.raw`\bemail[^.]{0,80}\bto cancel\b`,
+    String.raw`\b(?:downgrades?|billing cycle)\b[^.]{0,60}\. Just email\b`,
+    String.raw`\bupgrade your plan, just \[contact us\]`
+  ],
+  'a cancelled plan keeps working until the period ends': [
+    String.raw`\bkeep access (?:through|until) the end\b`
+  ],
+  'a downgrade waits for the next billing cycle': [
+    String.raw`\bdowngrades (?:apply|take effect) at the start of the next billing cycle\b`
+  ],
   'priority rendering exists': [String.raw`\bpriority rendering\b`],
   'the testimonials are placeholders': [
     String.raw`\breplace with real customer quotes\b`
