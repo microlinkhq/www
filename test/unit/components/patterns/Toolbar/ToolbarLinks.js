@@ -35,6 +35,13 @@ describe('toolbar grouped sections', () => {
     })
   })
 
+  test('Extract lists crawl right after web scraping', () => {
+    expect(groupOf('Products', 'Extract').items[1]).toMatchObject({
+      label: 'Crawl',
+      href: '/crawl'
+    })
+  })
+
   test('tools are grouped by what you do with a URL, integrations last', () => {
     const { groups } = sectionOf('Tools')
     expect(labelsOf(groups)).toEqual([

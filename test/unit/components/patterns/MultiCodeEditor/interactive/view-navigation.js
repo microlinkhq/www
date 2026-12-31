@@ -1,10 +1,18 @@
 import React from 'react'
-import { expect, test } from 'vitest'
+import { expect, test, vi } from 'vitest'
 
 import ViewNavigation, {
   VIEWS
 } from '../../../../../../src/components/patterns/MultiCodeEditor/interactive/view-navigation'
 import { renderMarkup } from '../../../../../utils/render-markup'
+import { renderStyles, styleOf } from '../../../../../utils/render-styles'
+
+vi.mock('components/elements/Flex', async importOriginal => {
+  const { compileCssProp } = await import(
+    '../../../../../utils/compile-css-prop'
+  )
+  return compileCssProp(await importOriginal())
+})
 
 const tabsOf = html =>
   [
@@ -20,15 +28,16 @@ const tabsOf = html =>
     chevron: content.match(/lucide-chevron-(up|down)/)?.[1] ?? null
   }))
 
-const renderNavigation = ({ activeView = 'body', isExpanded = false } = {}) =>
-  renderMarkup(
-    <ViewNavigation
-      viewsId='editor'
-      activeView={activeView}
-      onViewClick={() => {}}
-      isExpanded={isExpanded}
-    />
-  )
+const navigation = ({ activeView = 'body', isExpanded = false } = {}) => (
+  <ViewNavigation
+    viewsId='editor'
+    activeView={activeView}
+    onViewClick={() => {}}
+    isExpanded={isExpanded}
+  />
+)
+
+const renderNavigation = options => renderMarkup(navigation(options))
 
 test('the response views are segmented tabs wired to the editor panels', () => {
   const html = renderNavigation()
@@ -52,4 +61,10 @@ test('the active view points its chevron at the next toggle', () => {
     )
   expect(chevrons(false)).toEqual([null, null, 'down'])
   expect(chevrons(true)).toEqual([null, null, 'up'])
+})
+
+test('the response views stay inside a column narrower than the editor', () => {
+  const { html, css } = renderStyles(navigation())
+  const [wrapper] = html.match(/<div[^>]*>/)
+  expect(styleOf(wrapper, css, 'max-width')).toBe('100%')
 })

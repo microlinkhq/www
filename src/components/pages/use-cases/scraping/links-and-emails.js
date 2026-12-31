@@ -84,7 +84,7 @@ export const CONTENT = {
       }
     ],
     outro:
-      'Both methods read one page per call; they do not crawl. The [sitemap tool](/tools/sitemap) lists the pages of a site, and you can run links() or emails() on each URL it returns.'
+      'Both methods read one page per call. To read them across a site, send the same rule in a [crawl](/crawl), which runs it on the pages in the sitemap, up to 10,000. Queue any page the sitemap leaves out yourself.'
   },
   why: {
     title: 'Why dedicated link and email methods beat a regex over HTML',
@@ -130,7 +130,7 @@ export const CONTENT = {
     {
       question: 'Does extracting links crawl the whole website?',
       answer:
-        'No. Each call reads one page. To cover a site, get its URL list from the sitemap, or feed the internal links you extracted back into your own queue, and call links() once per page.'
+        'No. Each call reads one page. To cover a site, send the rule in a [crawl](/crawl), which runs it on each page of the sitemap, or feed the internal links you extracted back into your own queue.'
     },
     {
       question: 'Can I get links and emails together with the page content?',

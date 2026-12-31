@@ -295,7 +295,7 @@ export const COMPARISON = {
       href: '/docs/api/parameters/detach',
       microlink: true,
       scraperapi: true,
-      note: 'ScraperAPI takes up to 50,000 URLs per batch job and retries for up to 24 hours, returning results from a status URL or a webhook. Microlink runs one URL per job and returns the result to a repeated request or a webhook.'
+      note: 'ScraperAPI takes up to 50,000 URLs per batch job and retries for up to 24 hours, returning results from a status URL or a webhook. Microlink runs one URL, or a crawl of one site, and returns the result to a repeated request or a webhook.'
     },
     {
       feature: 'Sticky sessions',
@@ -325,7 +325,7 @@ export const HONESTY = {
     {
       title: 'Batches of up to 50,000 URLs',
       description:
-        'The Async API takes up to 50,000 URLs in one batch, keeps retrying each page for up to 24 hours, and delivers results through a status URL or a webhook. Microlink runs one URL per background job and tries it up to 3 times, so the URL list and any longer retrying are yours to build.'
+        'The Async API takes up to 50,000 URLs in one batch, keeps retrying each page for up to 24 hours, and delivers results through a status URL or a webhook. In the background, Microlink runs one URL, tried up to 3 times, or a crawl of one site. It takes no list of URLs, so that list and any longer retrying are yours to build.'
     },
     {
       title: 'Parsers somebody else maintains',

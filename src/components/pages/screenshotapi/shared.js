@@ -496,7 +496,7 @@ const HONESTY_ITEMS = [
   {
     title: 'Bulk URL\u00a0processing',
     description:
-      'ScreenshotAPI accepts JSON payloads or CSV uploads for batch jobs, with pause, resume, and cancel controls, plus an email notification when the run finishes. Microlink does not have native bulk\u00a0processing.'
+      'ScreenshotAPI accepts JSON payloads or CSV uploads for batch jobs, with pause, resume, and cancel controls, plus an email notification when the run finishes. Microlink crawls the pages of one site, and takes no list of\u00a0URLs.'
   },
   {
     title: 'Page-scroll video\u00a0output',

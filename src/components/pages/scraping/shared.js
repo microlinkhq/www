@@ -153,15 +153,19 @@ export const LIMITS = {
   items: [
     {
       title: 'It reads one URL per request',
-      description:
-        'For a list of pages, send one request for each. They can run at the same time, up to the limit of your plan.'
-    },
-    {
-      title: 'It doesn’t crawl a site',
       description: (
         <>
-          It won’t follow links to find more pages. To get the pages of a site,
-          use the <Link href='/tools/sitemap'>sitemap tool</Link>.
+          For the pages of a site, <Link href='/crawl'>crawl</Link> runs the
+          same rules on each one. For any other list, send one request for each.
+        </>
+      )
+    },
+    {
+      title: 'It doesn’t follow links',
+      description: (
+        <>
+          It won’t open the links of a page to find more. To get the pages of a
+          site, use the <Link href='/tools/sitemap'>sitemap tool</Link>.
         </>
       )
     },
@@ -254,9 +258,10 @@ export const FAQ_ITEMS = [
     question: 'Can it scrape a whole website?',
     answer: (
       <div>
-        Not in one call. Each request reads one URL. Get the list of pages from
-        the <Link href='/tools/sitemap'>sitemap</Link>, then send one request
-        for each.
+        Yes. <Link href='/crawl'>Crawl</Link> takes the address of a site and
+        runs your rules on each page of its sitemap. Each page counts as one
+        request unless it comes from the cache, and so do the call that starts
+        the crawl and each one that reads it.
       </div>
     )
   },

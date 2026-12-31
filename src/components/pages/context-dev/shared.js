@@ -301,7 +301,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'Which Context.dev features does Microlink not cover?',
-    text: `The company-data layer: NAICS and SIC classification, ticker lookup, transaction and merchant-descriptor identification, email\u2011to\u2011company lookup, and people search and enrichment. Microlink extracts what a URL contains. It does not resolve corporate entities behind it. Multi-page crawling, page monitors, and ${MAX_BATCH_URLS_LABEL}-URL batch jobs are also Context.dev territory. If those are the core of your workload, it is a different\u00a0product.`
+    text: `The company-data layer: NAICS and SIC classification, ticker lookup, transaction and merchant-descriptor identification, email\u2011to\u2011company lookup, and people search and enrichment. Microlink extracts what a URL contains. It does not resolve corporate entities behind it. Page monitors and ${MAX_BATCH_URLS_LABEL}-URL batch jobs are also Context.dev territory. If those are the core of your workload, it is a different\u00a0product.`
   },
   {
     question: 'Do free credits expire on Context.dev and Microlink?',
@@ -425,7 +425,12 @@ const COMPARISON_DATA = [
     microlink: true,
     contextdev: false
   },
-  { feature: 'Multi\u2011page crawling', microlink: false, contextdev: true },
+  {
+    feature: 'Multi\u2011page crawling',
+    href: '/crawl',
+    microlink: true,
+    contextdev: true
+  },
   {
     feature: 'Monitors / change\u00a0detection',
     microlink: false,
@@ -529,8 +534,8 @@ const HONESTY_ITEMS = [
       'NAICS and SIC classification, ticker lookup, merchant\u2011descriptor identification, email\u2011to\u2011company lookup, and people enrichment, on brand entities resolved across sources. Microlink extracts what a URL declares. It does not resolve the company behind\u00a0it.'
   },
   {
-    title: 'Crawling, monitors, and batch\u00a0jobs',
-    description: `Multi\u2011page crawls, page and sitemap monitors with signed webhooks, and batch jobs up to ${MAX_BATCH_URLS_LABEL} URLs cover pipeline shapes Microlink does not. Microlink lists the pages in the sitemap of a site, or the links of one page when there is none, and runs one URL per call, in the background if you\u00a0ask.`
+    title: 'Monitors and batch\u00a0jobs',
+    description: `Page and sitemap monitors with signed webhooks, and batch jobs up to ${MAX_BATCH_URLS_LABEL} URLs cover pipeline shapes Microlink does not. Microlink lists the pages in the sitemap of a site, or the links of one page when there is none, and crawls them. It does not take a list of\u00a0URLs.`
   },
   {
     title: 'Cheaper per plain\u00a0page',
@@ -573,7 +578,7 @@ export const COMPARISON = {
   caption: (
     <>
       Context.dev facts come from its public docs and pricing page, and the last
-      five rows are where it does&nbsp;more.
+      four rows are where it does&nbsp;more.
     </>
   ),
   columns: ['Microlink', 'Context.dev'],
@@ -589,6 +594,6 @@ export const HONESTY = {
     </>
   ),
   caption:
-    'Company data, crawling and batch jobs, a lower per\u2011page price for plain scraping, and a bigger monthly free\u00a0grant.',
+    'Company data, monitors and batch jobs, a lower per\u2011page price for plain scraping, and a bigger monthly free\u00a0grant.',
   items: HONESTY_ITEMS
 }

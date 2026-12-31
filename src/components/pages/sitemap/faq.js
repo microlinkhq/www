@@ -132,10 +132,11 @@ export const TOP_FAQ_ITEMS = [
     question: 'What’s the difference between this and crawling a site?',
     answer: (
       <div>
-        A crawler opens every page and follows its links, which takes longer and
-        misses <b>orphan pages</b> that no link points to. This tool reads the
-        list the site already publishes, so it finds those pages too. It misses
-        the pages the site left out of its sitemap.
+        A crawler opens the pages, which takes longer. One that follows links
+        also misses <b>orphan pages</b> that no link points to. This tool only
+        reads the list the site already publishes, so it finds those pages too.
+        It misses the pages the site left out of its sitemap. To get the content
+        of the pages on the list, use <Link href='/crawl'>crawl</Link>.
       </div>
     )
   },

@@ -340,15 +340,16 @@ const COMPARISON_DATA = [
     cloudflare: false
   },
   {
+    feature: 'Multi\u2011page\u00a0crawling',
+    href: '/crawl',
+    microlink: true,
+    cloudflare: true
+  },
+  {
     feature: 'Full browser sessions (Puppeteer / Playwright /\u00a0CDP)',
     microlink: 'Partial',
     cloudflare: true,
     note: 'Microlink exposes Puppeteer through the function parameter; Cloudflare offers persistent\u00a0sessions.'
-  },
-  {
-    feature: 'Multi\u2011page\u00a0crawling',
-    microlink: false,
-    cloudflare: true
   },
   {
     feature: 'AI\u2011prompt JSON\u00a0extraction',
@@ -474,9 +475,9 @@ const HONESTY_ITEMS = [
       'Puppeteer, Playwright, and CDP sessions stay open across steps, for logins and multi\u2011step automation. Microlink runs Puppeteer per request through the function\u00a0parameter.'
   },
   {
-    title: 'Crawling and AI\u00a0extraction',
+    title: 'AI\u00a0extraction',
     description:
-      'A crawl endpoint runs multi\u2011page jobs, and a JSON endpoint extracts structured data from a natural\u2011language prompt. Microlink works one URL per request and has\u00a0neither.'
+      'A JSON endpoint extracts structured data from a natural\u2011language prompt. Microlink takes CSS\u00a0selectors.'
   },
   {
     title: 'Raw compute is\u00a0cheap',
@@ -505,7 +506,7 @@ export const COMPARISON = {
   caption: (
     <>
       Cloudflare facts come from the Browser Run docs and pricing page, and the
-      last four rows are where it does&nbsp;more.
+      last three rows are where it does&nbsp;more.
     </>
   ),
   columns: ['Microlink', 'Cloudflare'],
@@ -521,6 +522,6 @@ export const HONESTY = {
     </>
   ),
   caption:
-    'Cloudflare sells a browser you program: Workers bindings, persistent sessions, crawling, AI extraction, and cheap raw\u00a0compute.',
+    'Cloudflare sells a browser you program: Workers bindings, persistent sessions, AI extraction, and cheap raw\u00a0compute.',
   items: HONESTY_ITEMS
 }

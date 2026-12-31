@@ -52,7 +52,12 @@ const viewOptions = (activeView, isExpanded) =>
 const ViewNavigation = React.memo(
   ({ viewsId, activeView, onViewClick, isExpanded }) => (
     <Flex
-      css={theme({ width: TERMINAL_WIDTH, pt: 2, justifyContent: 'flex-end' })}
+      css={theme({
+        width: TERMINAL_WIDTH,
+        maxWidth: '100%',
+        pt: 2,
+        justifyContent: 'flex-end'
+      })}
     >
       <SegmentedTabs
         label='Response view options'

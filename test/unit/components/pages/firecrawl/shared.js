@@ -96,7 +96,7 @@ describe('Firecrawl long PDF job', () => {
 
   test('the opening answer names who should stay on Firecrawl', () => {
     expect(normalize(DIRECT_ANSWER)).toContain(
-      'the better pick for scanned PDFs, crawling whole sites, or plain pages at volume'
+      'the better pick for scanned PDFs, following links across a site, or plain pages at volume'
     )
   })
 
@@ -127,8 +127,8 @@ describe('Firecrawl comparison rows', () => {
   test('the caption counts the closing rows only Firecrawl has', () => {
     const firecrawlOnly = row => row.firecrawl === true && !row.microlink
     const lastShared = COMPARISON.rows.findLastIndex(row => !firecrawlOnly(row))
-    expect(COMPARISON.rows.slice(lastShared + 1)).toHaveLength(3)
-    expect(plainText(COMPARISON.caption)).toContain('last three rows')
+    expect(COMPARISON.rows.slice(lastShared + 1)).toHaveLength(2)
+    expect(plainText(COMPARISON.caption)).toContain('last two rows')
   })
 })
 
