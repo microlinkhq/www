@@ -150,8 +150,8 @@ export const FAQ_ITEMS = [
           a browser sandbox.
         </div>
         <div>
-          All twenty-three tools are available through natural language: no
-          code, no API calls, no configuration beyond the initial setup.
+          All twenty-four tools are available through natural language: no code,
+          no API calls, no configuration beyond the initial setup.
         </div>
       </>
     )
