@@ -285,7 +285,7 @@ When the request answers `200` instead of `202`, there is no delivery: nothing m
 
 A crawl that went through every page has `stopped` set to `null`. These end it before:
 
-| `stopped` | What happened | What to do |
+| Value | What happened | What to do |
 |-----------|---------------|------------|
 | `quota` | Your plan ran out of requests | Read the finished pages when your quota resets, if that is less than {UNREAD_CRAWL_DAYS} days after the crawl ended. A crawl that started with a webhook sends them to it, with no request. |
 | `time` | It ran for 24 hours | Split the site in smaller crawls with `include`. |
