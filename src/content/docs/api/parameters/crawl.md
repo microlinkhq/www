@@ -321,7 +321,7 @@ The same request reads the crawl that is running or kept. These make it another 
 - another value of a parameter or [header](/docs/api/parameters/headers) that changes the result of a page, such as [markdown](/docs/api/parameters/markdown), [filter](/docs/api/parameters/filter) or [cacheKey](/docs/api/parameters/cacheKey);
 - another API key or, on the free endpoint, another IP address.
 
-A change of `cursor`, `pageSize`, `start`, [timeout](/docs/api/parameters/timeout) or [ttl](/docs/api/parameters/ttl) reads the same crawl.
+A change of `cursor`, `pageSize`, `start`, [timeout](/docs/api/parameters/timeout), [retry](/docs/api/parameters/retry), [ttl](/docs/api/parameters/ttl) or [staleTtl](/docs/api/parameters/staleTtl) reads the same crawl.
 
 A crawl that started without an API key can't be read with one, nor the other way round. Set the [key](/docs/api/basics/authentication) before the first call.
 
