@@ -140,7 +140,7 @@ describe('/crawl', () => {
     const rows = JSON.stringify(COMPARISON.rows)
     const cloudflare = JSON.stringify(CLOUDFLARE_HONESTY.items)
     expect(rows).not.toContain('prompt')
-    expect(cloudflare).not.toMatch(/no(\\u00a0|\s)prompt/)
+    expect(cloudflare).not.toMatch(/no\s+prompt/)
   })
 
   test('says how long unread pages are kept, and that they can expire before the quota is back', () => {
