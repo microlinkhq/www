@@ -12,6 +12,7 @@ import { createRequire } from 'node:module'
 import { connect } from 'node:net'
 import { tmpdir } from 'node:os'
 import { dirname, join } from 'node:path'
+import { runInNewContext } from 'node:vm'
 import { afterAll, afterEach, beforeAll, describe, expect, test } from 'vitest'
 
 import { mqlObjects, read } from '../../utils/mql-examples'
@@ -358,6 +359,24 @@ test('every crawl of the guide has a limit, and the webhook starts its own', () 
   expect(crawls).toHaveLength(2)
   expect(new Set(crawls.map(limitOf)).size).toBe(crawls.length)
   expect(crawlScript).toMatch(/'crawl\.limit': \d+/)
+})
+
+const evaluate = code => runInNewContext(`(${code})`)
+
+test('the script starts the same crawl as the request of step 2', () => {
+  const [step] = mqlObjects(guide).filter(code => code.includes('crawl: {'))
+  const { url, crawl, ...params } = evaluate(
+    `{${step.replace(/^\s*\{|\}\s*$/g, '')}}`
+  )
+  const query = evaluate(crawlScript.match(/const query = (\{[\s\S]*?\n\})/)[1])
+  delete query['crawl.pageSize']
+  expect(query).toEqual({
+    url,
+    'crawl.include': [crawl.include],
+    'crawl.exclude': [crawl.exclude],
+    'crawl.limit': crawl.limit,
+    ...params
+  })
 })
 
 test('the days an unread crawl is kept come from the shared constant', () => {
