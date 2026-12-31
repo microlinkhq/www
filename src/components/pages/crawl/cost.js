@@ -13,9 +13,9 @@ import {
   CurrencyProvider,
   useCurrencyContext
 } from 'components/hook/use-currency'
+import { paidPlansFor } from 'components/patterns/Plans/Plans'
 import { CURRENCIES } from 'components/patterns/Plans/shared'
 import { formatNumber } from 'helpers/format-number'
-import { PLANS } from 'helpers/pro-plans'
 
 import { COST } from './shared'
 
@@ -71,6 +71,11 @@ const PlanRow = ({ plan }) => {
   )
 }
 
+export const PlanRows = () => {
+  const [, region] = useCurrencyContext()
+  return paidPlansFor(region).map(plan => <PlanRow key={plan.id} plan={plan} />)
+}
+
 export const Cost = () => (
   <Section id='cost'>
     <SectionHeader title={COST.title} caption={COST.caption} />
@@ -88,9 +93,7 @@ export const Cost = () => (
         </thead>
         <tbody>
           <CurrencyProvider>
-            {PLANS.map(plan => (
-              <PlanRow key={plan.id} plan={plan} />
-            ))}
+            <PlanRows />
           </CurrencyProvider>
         </tbody>
       </FeatureTable>

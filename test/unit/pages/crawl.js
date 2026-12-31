@@ -9,6 +9,7 @@ import {
 import {
   crawlCostOf,
   EXAMPLE_REQUESTS,
+  PlanRows,
   WEBHOOK_REQUESTS
 } from '../../../src/components/pages/crawl/cost'
 import {
@@ -22,11 +23,13 @@ import {
   META,
   OUTPUTS
 } from '../../../src/components/pages/crawl/shared'
+import { CurrencyContext } from '../../../src/components/hook/use-currency'
 import { HONESTY as CLOUDFLARE_HONESTY } from '../../../src/components/pages/cloudflare/shared'
 import { COMPARISON as FIRECRAWL_COMPARISON } from '../../../src/components/pages/firecrawl/shared'
 import { FREE_PLAN_REQUESTS_PER_DAY } from '../../../src/helpers/free-tier'
 import { UNREAD_CRAWL_DAYS } from '../../../src/helpers/plan-timeouts'
-import { PLANS } from '../../../src/helpers/pro-plans'
+import { INDIA_PLAN, PLANS } from '../../../src/helpers/pro-plans'
+import { INDIA_REGION } from '../../../src/helpers/region'
 import CrawlPage, { Head } from '../../../src/pages/crawl'
 import { renderMarkup, textOf } from '../../utils/render-markup'
 
@@ -183,6 +186,25 @@ describe('/crawl', () => {
       expect(text).toContain(`${plan.name}, $${plan.monthlyPrice.USD}`)
       expect(text).toContain(`$${crawlCostOf(plan, 'USD').price}`)
     })
+  })
+
+  test('prices the India plan for the visitors who are offered it', () => {
+    const rowsIn = region =>
+      textOf(
+        renderMarkup(
+          <CurrencyContext.Provider value={['USD', region]}>
+            <table>
+              <tbody>
+                <PlanRows />
+              </tbody>
+            </table>
+          </CurrencyContext.Provider>
+        )
+      )
+    const india = `${INDIA_PLAN.name}, $${INDIA_PLAN.monthlyPrice.USD}`
+    expect(rowsIn(INDIA_REGION)).toContain(india)
+    expect(rowsIn(INDIA_REGION)).toContain('$0.22')
+    expect(rowsIn(undefined)).not.toContain(india)
   })
 
   test('renders every output, limit and comparison row', () => {
