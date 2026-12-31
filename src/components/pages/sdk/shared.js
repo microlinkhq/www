@@ -9,6 +9,7 @@ import {
   Camera,
   Code,
   FileText,
+  Files,
   Film,
   Funnel,
   Headphones,
@@ -186,6 +187,11 @@ export const METHOD_GROUPS = [
         title: 'sitemap',
         icon: MapIcon,
         description: 'Pages of a site, with change dates when it has them.'
+      },
+      {
+        title: 'crawl',
+        icon: Files,
+        description: 'The same request on every page of a site.'
       },
       {
         title: 'images',

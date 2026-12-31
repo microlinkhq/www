@@ -70,7 +70,7 @@ retry-after    : 30
 
 `Retry-After` is 5 seconds for a crawl of up to 10 pages, during its first 30 seconds. For any other crawl it is a tenth of the time it has been running, from 30 seconds to 15 minutes. While `total` is `null`, it is 30 seconds. Read it from each answer instead of using a fixed wait.
 
-The JavaScript SDK returns `undefined` while the crawl runs. Send the same call again until it returns the pages.
+From JavaScript, the [crawl method](/docs/sdk/methods/crawl) of the SDK waits and asks for you.
 
 ## When it ends
 
@@ -240,7 +240,7 @@ Without it, a call that arrives after the pages expire starts a new crawl, and p
 
 An answer stops at about 8 MB, or at your [pageSize](#pagesize), and returns a `cursor`. Send the same request with it to read the next pages, until it is `null`.
 
-This waits for the crawl to end, then reads every page:
+From JavaScript, the [crawl method](/docs/sdk/methods/crawl) of the SDK does it for you. In Python, this waits for the crawl to end, then reads every page:
 
 ```python
 import os
