@@ -365,9 +365,7 @@ const evaluate = code => runInNewContext(`(${code})`)
 
 test('the script starts the same crawl as the request of step 2', () => {
   const [step] = mqlObjects(guide).filter(code => code.includes('crawl: {'))
-  const { url, crawl, ...params } = evaluate(
-    `{${step.replace(/^\s*\{|\}\s*$/g, '')}}`
-  )
+  const { url, crawl, ...params } = evaluate(`{${step}}`)
   const query = evaluate(crawlScript.match(/const query = (\{[\s\S]*?\n\})/)[1])
   delete query['crawl.pageSize']
   expect(query).toEqual({
