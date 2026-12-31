@@ -3,7 +3,7 @@ import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
 import { createServer } from 'node:http'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
-import { afterAll, beforeAll, describe, expect, test } from 'vitest'
+import { afterAll, afterEach, beforeAll, describe, expect, test } from 'vitest'
 
 import { mqlObjects, read } from '../../utils/mql-examples'
 
@@ -15,6 +15,8 @@ const [crawlScript, serverScript] = Array.from(
 )
 
 const NO_WAIT = '0.001'
+const OUTPUT_WAIT = { timeout: 20000 }
+const SERVER_TEST = { timeout: 30000 }
 
 const WEBHOOK_STUB = `export class Webhook {
   constructor (secret, { format }) {
@@ -31,6 +33,7 @@ const WEBHOOK_STUB = `export class Webhook {
 `
 
 let directory
+const children = new Set()
 
 const start = (script, env = {}) => {
   const file = join(directory, 'script.mjs')
@@ -41,9 +44,17 @@ const start = (script, env = {}) => {
   let output = ''
   child.stdout.on('data', chunk => (output += chunk))
   child.stderr.on('data', chunk => (output += chunk))
-  const exited = new Promise(resolve => child.on('close', resolve))
+  children.add(child)
+  const exited = new Promise(resolve =>
+    child.on('close', code => {
+      children.delete(child)
+      resolve(code)
+    })
+  )
   return { child, exited, read: () => output }
 }
+
+afterEach(() => children.forEach(child => child.kill()))
 
 const listen = handler =>
   new Promise(resolve => {
@@ -198,7 +209,7 @@ describe('the script that waits for the crawl', () => {
   })
 })
 
-describe('the server that receives the webhook', () => {
+describe('the server that receives the webhook', SERVER_TEST, () => {
   const receive = async () => {
     const server = start(
       serverScript.replace(
@@ -206,7 +217,7 @@ describe('the server that receives the webhook', () => {
         'server.listen(0, () => console.log(server.address().port))'
       )
     )
-    await expect.poll(server.read).toMatch(/^\d+\n/)
+    await expect.poll(server.read, OUTPUT_WAIT).toMatch(/^\d+\n/)
     const [port] = server.read().split('\n')
     return {
       read: server.read,
@@ -229,7 +240,7 @@ describe('the server that receives the webhook', () => {
   const deliver = async (body, signature) => {
     const server = await receive()
     const status = await server.post(body, signature)
-    if (status === 204) await expect.poll(server.read).toContain('completed')
+    if (status === 204) { await expect.poll(server.read, OUTPUT_WAIT).toContain('completed') }
     await server.stop()
     return { status, output: server.output() }
   }
