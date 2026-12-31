@@ -34,7 +34,7 @@ curl -G https://pro.microlink.io \
   -d markdown=true
 ```
 
-It uses an API key, so it goes to `pro.microlink.io`. Without one, use `api.microlink.io` and leave out the header.
+It uses an API key, so it goes to `pro.microlink.io`. Without one, use `api.microlink.io` and leave out the header. The free endpoint can crawl too, but its 5 requests a day cover only the start, three pages and one check.
 
 The first answer is a `202`. The `Retry-After` header says how many seconds to wait, and `total` is the number of pages the crawl will request:
 
@@ -157,7 +157,7 @@ The pages are kept for 24 hours after you first read them. If nobody reads them,
 
 The same request returns the kept crawl instead of starting a new one, so check `endedAt` when the age of the pages matters. After they expire, the same request starts a new crawl, and every page costs again. To read a crawl without ever starting one, set `crawl.start` to `false`. When there is no crawl to read, the API answers `ECRAWLNOTFOUND`.
 
-Or set `detach.webhook` in the first call, and the API posts the answer to your URL when the crawl ends. It needs an API key, which signs the delivery. A webhook delivery is free.
+Or set `detach.webhook` in the first call, and the API posts the answer to your URL when the crawl ends. The URL must be `https` and resolve to a public address. The request needs an API key, which signs each delivery: the `webhook-signature` header is an HMAC-SHA256 of the message id, the timestamp and the body, keyed with that key. A webhook delivery is free.
 
 ## A 606-page site finishes in under three minutes
 
