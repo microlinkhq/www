@@ -120,6 +120,20 @@ test('no page repeats a plan or trust claim the product does not back', () => {
   expect(found).toEqual([])
 })
 
+test.each([
+  'Cancel by sending an email to us.',
+  'Email the inbox from the address you signed up with to cancel a plan.',
+  'Downgrades are manual. Just email us.',
+  'It changes on your next billing cycle. Just email us.',
+  'If you want to upgrade your plan, just [contact us](mailto:x).',
+  'You keep access through the end of your paid period.',
+  'You keep access until the end of the period already paid.',
+  'Downgrades apply at the start of the next billing cycle.',
+  'Downgrades take effect at the start of the next billing cycle.'
+])('the guard rejects "%s"', sentence => {
+  expect(wrongClaim(sentence)).toBeDefined()
+})
+
 describe('request volume comes from the analytics data', () => {
   test.each([
     'src/components/patterns/Plans/PlansFooter.js',
