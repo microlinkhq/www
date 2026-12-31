@@ -169,6 +169,8 @@ await microlink.crawl('https://microlink.io', {
 })
 ```
 
+Use `await` here. A `for await` loop throws an error with the code `EDETACHED`, because there are no pages to loop over yet.
+
 When the same crawl already ended and is still kept, the call resolves with its pages instead, and nothing is posted.
 
 The delivery has up to about 8 MB of pages. When its `cursor` is not `null`, make the same call without `detach` to read all of them. See [webhook](/docs/api/parameters/crawl#webhook).
@@ -193,6 +195,7 @@ A lost connection, a busy plan or a server error is tried again, with a longer p
 | [ECRAWLNOTFOUND](/docs/api/basics/error-codes#ecrawlnotfound) | There is no crawl to read: it never started, or its pages expired |
 | [ERATE](/docs/api/basics/error-codes#erate) | Your requests ran out, and a check takes one too. When you have more, make the same call with `start: false` |
 | `EDETACHPENDING` | The crawl was still running after 25 hours of waiting. Make the same call later |
+| `EDETACHED` | A `for await` loop started a crawl with a [webhook](#get-the-pages-in-a-webhook), or found it running. Use `await` instead |
 | `ENOCRAWL` | The API answered without `crawl`, so there are no pages to read |
 
 Once the crawl has started, the method never starts another one by itself, even if the pages expire while it waits.

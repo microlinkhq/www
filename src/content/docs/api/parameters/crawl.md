@@ -30,7 +30,7 @@ To get only the addresses of the pages, use [sitemap](/docs/api/parameters/sitem
 
 ## How it works
 
-1. Send the request with `crawl`. The API lists the pages of the site, as [sitemap](/docs/api/parameters/sitemap#where-the-pages-come-from) does, and answers `202`.
+1. Send the request with `crawl`. The API lists the pages of the site, as [sitemap](/docs/api/parameters/sitemap#where-the-pages-come-from) does, and answers `202`. If the same crawl already ended and is still kept, the first call answers `200` with its pages, and [no new crawl starts](#when-you-get-an-older-crawl).
 2. It requests each page in the background, with your key and your parameters.
 3. Wait the seconds in the `Retry-After` header, then send the **same request** again. While the crawl runs, it answers `202` with the progress. Each of these calls [counts as a request](#cost), so asking sooner only costs more.
 4. When the crawl ends, the same request answers `200` with the pages. They are [kept for you to read](#how-long-pages-are-kept), and `expiresAt` says until when.
@@ -63,7 +63,7 @@ retry-after    : 30
 }
 ```
 
-- `started`: `true` when the crawl exists. It is `false` when another call is still starting it, and then you send the same request again.
+- `started`: `true` when the crawl exists. It is `false` when another call is still starting it. Then send the same request again, without [start](#start) set to `false`, which can answer that there is no crawl yet.
 - `total`: how many pages it is going to request, or `null` while it is still listing them.
 - `completed`: how many pages succeeded so far.
 - `failed`: how many pages ended with an error so far. `completed` and `failed` together are the finished pages.
