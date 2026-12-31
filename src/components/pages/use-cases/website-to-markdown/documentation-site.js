@@ -108,7 +108,7 @@ export const CONTENT = {
           },
           pro: true
         },
-        note: 'The same list and the same selector, with nothing running on your side. The first answer says that the crawl is pending, and the JavaScript SDK returns undefined for it. Send the same request again after the seconds in its Retry-After header, and when the crawl ends you get the Markdown of each page in data.crawl.pages. The [crawl guide](/docs/guides/common/crawl-a-site) has the script that waits and reads them.'
+        note: 'The same list and the same selector, with nothing running on your side. The [crawl method](/docs/sdk/methods/crawl) of the JavaScript SDK waits until the crawl ends and returns its pages, each with its Markdown in data.markdown. In other languages, the first answer says that the crawl is pending. Send the same request again after the seconds in its Retry-After header, and when the crawl ends the pages are in data.crawl.pages. The [crawl guide](/docs/guides/common/crawl-a-site) has the script that waits and reads them.'
       }
     ],
     params: [
