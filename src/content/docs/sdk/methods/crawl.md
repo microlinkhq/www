@@ -169,9 +169,9 @@ await microlink.crawl('https://microlink.io', {
 })
 ```
 
-Use `await` here. A `for await` loop throws an error with the code `EDETACHED`, because there are no pages to loop over yet.
-
 When the same crawl already ended and is still kept, the call resolves with its pages instead, and nothing is posted.
+
+Use `await` here. Until the crawl ends, a `for await` loop throws an error with the code `EDETACHED`, because there are no pages to loop over yet.
 
 The delivery has up to about 8 MB of pages. When its `cursor` is not `null`, make the same call without `detach` to read all of them. See [webhook](/docs/api/parameters/crawl#webhook).
 

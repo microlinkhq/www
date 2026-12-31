@@ -63,7 +63,7 @@ retry-after    : 30
 }
 ```
 
-- `started`: `true` when the crawl exists. It is `false` when another call is still starting it. Then send the same request again, without [start](#start) set to `false`, which can answer that there is no crawl yet.
+- `started`: `true` when the crawl exists. It is `false` when another call is still starting it. Then send the same request again, without [start](#start) set to `false`: until the crawl exists, such a call answers [ECRAWLNOTFOUND](/docs/api/basics/error-codes#ecrawlnotfound).
 - `total`: how many pages it is going to request, or `null` while it is still listing them.
 - `completed`: how many pages succeeded so far.
 - `failed`: how many pages ended with an error so far. `completed` and `failed` together are the finished pages.
