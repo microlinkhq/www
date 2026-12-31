@@ -210,7 +210,7 @@ A crawl that started with a [webhook](#4-get-a-webhook-instead-of-asking) avoids
 
 A page that fails does not stop the crawl. It comes with `data` set to `null` and an `error` that has a `code`, such as `ENOTFOUND` for a page that answered 404. It is [not tried again](/docs/api/parameters/crawl#failed-pages): send a normal request with its `url` when you want another try.
 
-The pages are kept for {DETACHED_RESULT_HOURS} hours after you first read them, so save what you need.
+Save what you need: the pages are [not kept for long](#if-it-runs-out-of-requests).
 
 ## 4. Get a webhook instead of asking
 
@@ -304,7 +304,7 @@ A crawl that went through every page has `stopped` set to `null`. These end it b
 
 | Value | What happened | What to do |
 |-----------|---------------|------------|
-| `quota` | Your plan ran out of requests | Read the finished pages when your quota resets, if that is less than {UNREAD_CRAWL_DAYS} days after the crawl ended. A crawl that started with a webhook sends them to it, with no request. |
+| `quota` | Your plan ran out of requests | Read the finished pages when your quota resets, [before they expire](#if-it-runs-out-of-requests). A crawl that started with a webhook sends them to it, with no request. |
 | `time` | It ran for 24 hours | Split the site in smaller crawls with `include`. |
 | `error` | It could not go on | Send a normal request for each page that failed with `ECRAWLFAILED`, or start another crawl with a different `limit` or patterns. |
 
