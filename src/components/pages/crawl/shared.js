@@ -39,7 +39,7 @@ export const HERO = {
   titleAccent: 'with one call',
   description:
     'Send the address of a site and what you want from each page. Microlink requests the pages in the background, and you read all the results with the same call.',
-  note: 'A real answer, shortened. The first call answers that the crawl started, and the same call returns the pages when it ends.',
+  note: 'A real answer, shortened. The first call answers that the crawl started (undefined in the JavaScript SDK), and the same call returns the pages when it ends.',
   cta: 'crawl:hero'
 }
 
