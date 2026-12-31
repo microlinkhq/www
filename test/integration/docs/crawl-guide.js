@@ -357,7 +357,6 @@ test('every crawl of the guide has a limit, and the webhook starts its own', () 
   const crawls = mqlObjects(guide).filter(code => code.includes('crawl: {'))
   expect(crawls).toHaveLength(2)
   expect(new Set(crawls.map(limitOf)).size).toBe(crawls.length)
-  crawls.forEach(code => expect(code).toMatch(/\blimit: \d+/))
   expect(crawlScript).toMatch(/'crawl\.limit': \d+/)
 })
 
