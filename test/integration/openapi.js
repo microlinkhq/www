@@ -143,7 +143,7 @@ describe('OpenAPI document', () => {
       parametersFromDoc('x.md', `---\ntitle: x\n---\n${body}`).map(
         ({ name }) => name
       )
-    expect(namesOf('\n## Codes\n\n### nope\n\nA code.\n')).toEqual(['x'])
+    expect(namesOf('\n### nope\n\nA code.\n')).toEqual(['x'])
   })
 
   test('takes the first prose of a section as its description', () => {

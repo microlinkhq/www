@@ -96,9 +96,9 @@ const toPlainText = markdown =>
 
 const firstProseOf = section =>
   section
-    .split('\n\n')
+    .split(/\n{2,}/)
     .map(block => block.trim())
-    .find(block => block && !/^(?:Type|Default):/.test(block))
+    .find(block => !/^(?:Type|Default):/.test(block))
 
 const optionParameterFrom = (parent, section) => {
   const [option] = section.split('\n')
