@@ -67,6 +67,10 @@ const ROUTES_SDK = [
         href: '/docs/sdk/methods/brand/'
       },
       {
+        name: '.crawl',
+        href: '/docs/sdk/methods/crawl/'
+      },
+      {
         name: '.emails',
         href: '/docs/sdk/methods/emails/'
       },

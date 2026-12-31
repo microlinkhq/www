@@ -163,4 +163,4 @@ const changed = pages.filter(({ lastmod }) => lastmod?.startsWith(month))
 
 </SdkExample>
 
-It lists what the sitemap says and never opens the pages, so a listed page may be gone. To read each one, pass its `url` to another method, such as [markdown](/docs/sdk/methods/markdown).
+It lists what the sitemap says and never opens the pages, so a listed page may be gone. To read each one, use [crawl](/docs/sdk/methods/crawl).

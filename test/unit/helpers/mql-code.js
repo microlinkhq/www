@@ -1,6 +1,6 @@
 import { runInNewContext } from 'node:vm'
 import { expect, test, describe } from 'vitest'
-import { mqlCode, sdkPreamble } from '../../../src/helpers/mql-code'
+import { mqlCode, sdkCall, sdkPreamble } from '../../../src/helpers/mql-code'
 
 describe('mql-code', () => {
   const testUrl = 'https://github.com'
@@ -1487,11 +1487,40 @@ const { value } = await microlink.function(
       { pdf: true },
       { data: { title: { selector: 'h1' } } },
       { insights: { technologies: true, lighthouse: false } }
-    ])('stays on one metadata call next to %j', options => {
+    ])('asks for every page in one crawl call next to %j', options => {
       const { JavaScript } = mqlCode(testUrl, { crawl, ...options })
-      expect(JavaScript).toContain('const data = await microlink.metadata(')
-      expect(JavaScript).toContain('crawl: {')
+      expect(JavaScript).toContain(
+        `const { pages } = await microlink.crawl('${testUrl}', {`
+      )
+      expect(JavaScript).not.toContain('crawl: {')
       expect(JavaScript.match(/await /g)).toHaveLength(1)
+    })
+
+    test('passes its options, then the ones of each page', () => {
+      expect(sdkCall(testUrl, { crawl, meta: false, markdown: true }))
+        .toBe(`const { pages } = await microlink.crawl('${testUrl}', {
+  include: "/docs/*",
+  limit: 2,
+  meta: false,
+  data: {
+    markdown: {
+      attr: "markdown"
+    }
+  }
+})`)
+    })
+
+    test('binds nothing with a webhook, which gets the pages', () => {
+      const detach = { webhook: 'https://example.com/microlink' }
+      expect(sdkCall(testUrl, { crawl, detach })).toMatch(
+        /^await microlink\.crawl\(/
+      )
+    })
+
+    test('a cursor stays on a metadata call, since the method pages by itself', () => {
+      const code = sdkCall(testUrl, { crawl: { ...crawl, cursor: 'abc' } })
+      expect(code).toContain('const data = await microlink.metadata(')
+      expect(code).toContain('cursor: "abc"')
     })
 
     test('needs an API key only with a webhook', () => {

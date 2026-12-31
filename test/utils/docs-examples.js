@@ -57,7 +57,14 @@ export const staticExamples = source => {
 
 const emptyReply = () =>
   new Response(
-    JSON.stringify({ status: 'success', data: { results: [], insights: {} } }),
+    JSON.stringify({
+      status: 'success',
+      data: {
+        results: [],
+        insights: {},
+        crawl: { total: 0, pages: [], errors: [], cursor: null }
+      }
+    }),
     {
       headers: { 'content-type': 'application/json' }
     }
