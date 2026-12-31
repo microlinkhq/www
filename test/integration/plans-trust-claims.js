@@ -124,6 +124,12 @@ test('no page repeats a plan or trust claim the product does not back', () => {
   expect(found).toEqual([])
 })
 
+const planChangeContradictions = prose =>
+  PATTERNS.filter(
+    ({ claim, pattern }) =>
+      PLAN_CHANGE_CLAIMS.includes(claim) && pattern.test(prose)
+  )
+
 test.each([
   'Cancel by sending an email to us.',
   'You can cancel at any time by emailing us.',
@@ -136,20 +142,6 @@ test.each([
   'Downgrades apply at the start of the next billing cycle.',
   'Downgrades take effect at the start of the next billing cycle.'
 ])('the guard rejects "%s"', sentence => {
-  expect(wrongClaim(sentence)).toBeDefined()
-})
-
-const planChangeContradictions = prose =>
-  PATTERNS.filter(
-    ({ claim, pattern }) =>
-      PLAN_CHANGE_CLAIMS.includes(claim) && pattern.test(prose)
-  )
-
-test.each([
-  'You can cancel at any time by emailing us.',
-  'You keep access until the end of the period already paid.',
-  'Downgrades take effect at the start of the next billing cycle.'
-])('the terms check rejects "%s"', sentence => {
   expect(planChangeContradictions(sentence)).not.toEqual([])
 })
 
