@@ -39,6 +39,7 @@ New to the API? Start with <Link href='/docs/guides/what-is-microlink' children=
 | Detect what tech a site uses or run a Lighthouse audit | <Link href='/docs/guides/insights' children='Insights' /> |
 | Query public search surfaces as structured data | <Link href='/docs/guides/search' children='Search' /> |
 | Bypass IP blocking, CAPTCHAs, or regional restrictions | <Link href='/docs/guides/common/proxy' children='Proxy' /> |
+| Run the same request on many pages of a site | <Link href='/docs/guides/common/crawl-a-site' children='Crawl a site' /> |
 
 Caching, private-page access, and general troubleshooting are shared across all workflows. See <Link href='/docs/guides/common/caching' children='common patterns' />.
 

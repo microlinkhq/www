@@ -65,7 +65,7 @@ When a site has no sitemap, the list is only the links of the page you send.
 Send the same address and patterns in [crawl](/docs/api/parameters/crawl), with two things more:
 
 - a `limit`, which is required: the most pages the crawl requests. Set it to the `total` you saw, or lower to try it first. Here `exclude` leaves out one of the 6 pages, so it is 5;
-- what you want from each page. Here it is [markdown](/docs/api/parameters/markdown). It can be [data](/docs/api/parameters/data), [screenshot](/docs/api/parameters/screenshot), [pdf](/docs/api/parameters/pdf) or several of them together.
+- what you want from each page. Here it is [markdown](/docs/api/parameters/markdown). It can be [data](/docs/api/parameters/data), [screenshot](/docs/api/parameters/screenshot), [pdf](/docs/api/parameters/pdf) or several of them together. [meta](/docs/api/parameters/meta) is `false`, which leaves out the metadata of each page, also from the top of its Markdown.
 
 The script of the next step starts this same crawl. If you are going to use it, don't send this request first: without your API key, or with another one, it is a different crawl, and you pay for its pages twice.
 
@@ -76,7 +76,8 @@ The script of the next step starts this same crawl. If you are going to use it, 
       exclude: '/docs/guides/pdf/troubleshooting',
       limit: 5
     },
-    markdown: true
+    markdown: true,
+    meta: false
   }} />
 
 The first answer is a `202`, and the crawl goes on by itself:
@@ -109,7 +110,8 @@ const query = {
   'crawl.exclude': ['/docs/guides/pdf/troubleshooting'],
   'crawl.limit': 5,
   'crawl.pageSize': 2,
-  markdown: true
+  markdown: true,
+  meta: false
 }
 
 const headers = { 'x-api-key': process.env.MICROLINK_API_KEY }
@@ -173,11 +175,11 @@ It prints the progress, then one line for each page. If you ask for something ot
 
 ```text
 0 of 5 pages
-https://microlink.io/docs/guides/pdf/caching-and-performance 16135 characters
-https://microlink.io/docs/guides/pdf/embedding 29299 characters
-https://microlink.io/docs/guides/pdf/page-preparation 41324 characters
-https://microlink.io/docs/guides/pdf/page-size-and-layout 34348 characters
-https://microlink.io/docs/guides/pdf/private-pages 13129 characters
+https://microlink.io/docs/guides/pdf/caching-and-performance 15376 characters
+https://microlink.io/docs/guides/pdf/embedding 28546 characters
+https://microlink.io/docs/guides/pdf/page-preparation 40557 characters
+https://microlink.io/docs/guides/pdf/page-size-and-layout 33548 characters
+https://microlink.io/docs/guides/pdf/private-pages 12450 characters
 5 completed, 0 failed
 ```
 
@@ -197,6 +199,8 @@ Reading a crawl takes requests too. When there are none left, the script ends wi
 
 - Nothing yet: the pages expire {UNREAD_CRAWL_DAYS} days after the crawl ended. If your quota resets before that, run the script again then. If it resets later, the script starts a new crawl and pays for every page again.
 - Some of its parts: the pages last {DETACHED_RESULT_HOURS} hours from the first one you read. After that, the script starts a new crawl and pays for every page again.
+
+When no page succeeded, the crawl lasts only {DETACHED_RESULT_HOURS} hours from its end, whether you read it or not.
 
 To be sure that it only reads, add `'crawl.start': false` to `query` before you run it again.
 
@@ -286,6 +290,7 @@ The crawl of the steps before is already running or kept, so adding a webhook to
       limit: 4
     },
     markdown: true,
+    meta: false,
     detach: { webhook: 'https://example.com/microlink' }
   }} />
 
