@@ -1523,6 +1523,24 @@ const { value } = await microlink.function(
       expect(code).toContain('cursor: "abc"')
     })
 
+    test('binds the pages when detach only says to wait', () => {
+      expect(sdkCall(testUrl, { crawl, detach: true })).toMatch(
+        /^const \{ pages \} = await microlink\.crawl\(/
+      )
+    })
+
+    test.each([
+      ['a crawl that is not an object', { crawl: true }],
+      [
+        'a cursor next to a screenshot',
+        { crawl: { ...crawl, cursor: 'abc' }, screenshot: true }
+      ]
+    ])('keeps %s on one metadata call', (_, options) => {
+      const code = sdkCall(testUrl, options)
+      expect(code).toContain('const data = await microlink.metadata(')
+      expect(code.match(/await /g)).toHaveLength(1)
+    })
+
     test('needs an API key only with a webhook', () => {
       const webhook = 'https://example.com/microlink'
       const keyIn = options =>

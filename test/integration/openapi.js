@@ -12,6 +12,8 @@ import {
   typesFromParameterDoc
 } from '../../src/helpers/openapi.js'
 
+import { crawlAnswer } from '../utils/crawl-docs'
+
 const ROOT = process.cwd()
 const PARAMETERS_DIR = path.join(ROOT, 'src/content/docs/api/parameters')
 const ERROR_CODES_PATH = path.join(
@@ -110,6 +112,14 @@ describe('OpenAPI document', () => {
     })
     expect(spec.components.schemas.Pending.properties.status.const).toBe(
       'pending'
+    )
+  })
+
+  test('describes a running crawl in the 202 answer', () => {
+    expect(spec.paths['/'].get.responses['202'].description).toContain('crawl')
+    const { crawl } = spec.components.schemas.Pending.properties.data.properties
+    expect(Object.keys(crawl.properties).toSorted()).toEqual(
+      Object.keys(crawlAnswer('pending')).toSorted()
     )
   })
 

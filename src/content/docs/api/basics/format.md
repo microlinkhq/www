@@ -30,7 +30,7 @@ The JSON follows the [JSend](https://github.com/omniti-labs/jsend) specification
 }
 ```
 
-A `pending` response is only `{ "status": "pending" }`.
+A `pending` response is `{ "status": "pending" }`. A [crawl](/docs/api/parameters/crawl#while-it-runs) adds how far it is in `data.crawl`.
 
 <H2>status</H2>
 
@@ -39,7 +39,7 @@ Type: <Type children='<string>'/>
 The status associated with the response. The value can be:
 
 - <Type children="'success'"/>: The request was resolved successfully. Associated with a <Type children='2xx'/> HTTP status code other than <Type children='202'/>.
-- <Type children="'pending'"/>: A [detach](/docs/api/parameters/detach) request is queued or running. Associated with the <Type children='202'/> HTTP status code. Send the same request again later.
+- <Type children="'pending'"/>: A [detach](/docs/api/parameters/detach) request is queued or running, or a [crawl](/docs/api/parameters/crawl) is running. Associated with the <Type children='202'/> HTTP status code. Send the same request again later.
 - <Type children="'fail'"/>: The request failed. Associated with a <Type children='4xx'/> or <Type children='5xx'/> HTTP status code: a <Type children='4xx'/> usually means a missing or wrong value for a parameter, and a <Type children='5xx'/> something that went wrong on our side. The [error code](/docs/api/basics/error-codes) says which.
 
 A simple rule here is, if the request was resolved successfully, then the <Type children="'success'"/> status will be associated. In other case it is <Type children="'fail'"/>, and the HTTP status code tells a client error from a server one.

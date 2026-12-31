@@ -14,6 +14,12 @@ const codesIn = pattern =>
   Array.from(page.matchAll(pattern), ([, code]) => code)
 
 describe('the crawl parameter page', () => {
+  test('the response format page says a crawl is pending too', () => {
+    const format = read('src/content/docs/api/basics/format.md')
+    expect(format).toContain('or a [crawl](/docs/api/parameters/crawl) is')
+    expect(format).toContain('how far it is in `data.crawl`')
+  })
+
   test('has a section for each option', () => {
     const sections = page
       .split('\n## Options\n')[1]

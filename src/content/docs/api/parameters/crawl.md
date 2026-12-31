@@ -68,7 +68,7 @@ retry-after    : 30
 - `completed`: how many pages succeeded so far.
 - `failed`: how many pages ended with an error so far. `completed` and `failed` together are the finished pages.
 
-`Retry-After` is 5 seconds for a crawl of up to 10 pages, during its first 30 seconds. For any other crawl it is a tenth of the time it has been running, from 30 seconds to 15 minutes. While `total` is `null`, it is 30 seconds. Read it from each answer instead of using a fixed wait.
+`Retry-After` is 5 seconds for a crawl of up to 10 pages, during its first 30 seconds. Otherwise it is a tenth of the time the crawl has been running, from 30 seconds to 15 minutes, also while `total` is `null`. Read it from each answer instead of using a fixed wait.
 
 From JavaScript, the [crawl method](/docs/sdk/methods/crawl) of the SDK waits and asks for you.
 
@@ -232,7 +232,7 @@ The `cursor` of the previous answer, exactly as you got it. The answer has the p
 Type: <Type children='<boolean>'/><br/>
 Default: <Type children='true'/>
 
-Set it to <Type children='false'/> to read a crawl without ever starting one. Send it with the same `limit`, `include` and `exclude` that started the crawl, because they say which one to read. It is safe as soon as an answer has `started` set to `true`. When there is none to read, the call answers [ECRAWLNOTFOUND](/docs/api/basics/error-codes#ecrawlnotfound).
+Set it to <Type children='false'/> to read a crawl without ever starting one. Send it with the same parameters that started the crawl, because they [say which one to read](#what-makes-a-crawl-the-same). It is safe as soon as an answer has `started` set to `true`. When there is none to read, the call answers [ECRAWLNOTFOUND](/docs/api/basics/error-codes#ecrawlnotfound).
 
 Without it, a call that arrives after the pages expire starts a new crawl, and pays for every page again.
 
@@ -386,6 +386,7 @@ These fail with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery), and not
 - A `cursor` that Microlink did not return.
 - `crawl` together with [force](/docs/api/parameters/force), [embed](/docs/api/parameters/embed), `stream` or [sitemap](/docs/api/parameters/sitemap).
 - `crawl` with [detach](/docs/api/parameters/detach) set to <Type children='false'/>.
+- A `url` on `microlink.google`, as [search](/docs/sdk/methods/search) uses: it is not a website.
 - A webhook without an API key, one that is not a public `https` URL, or another one while the crawl runs.
 
 A call with a `cursor`, or with `start` set to <Type children='false'/>, answers [ECRAWLNOTFOUND](/docs/api/basics/error-codes#ecrawlnotfound) when the crawl never started or its pages expired.

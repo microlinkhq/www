@@ -151,7 +151,7 @@ export const buildOpenApi = ({ parameters, errorCodes }) => ({
           },
           202: {
             description:
-              'A `detach` request is queued or running. Send the same request again after the seconds in `Retry-After`.',
+              'A `detach` request is queued or running, or a `crawl` is running. Send the same request again after the seconds in `Retry-After`.',
             headers: {
               'Retry-After': {
                 description:
@@ -295,7 +295,22 @@ export const buildOpenApi = ({ parameters, errorCodes }) => ({
         type: 'object',
         required: ['status'],
         properties: {
-          status: { type: 'string', const: 'pending' }
+          status: { type: 'string', const: 'pending' },
+          data: {
+            type: 'object',
+            description: 'Only a `crawl` sends it: how far the crawl is.',
+            properties: {
+              crawl: {
+                type: 'object',
+                properties: {
+                  started: { type: 'boolean' },
+                  total: { type: ['integer', 'null'] },
+                  completed: { type: 'integer' },
+                  failed: { type: 'integer' }
+                }
+              }
+            }
+          }
         }
       },
       Error: {

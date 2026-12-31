@@ -1314,7 +1314,7 @@
             }
           },
           "202": {
-            "description": "A `detach` request is queued or running. Send the same request again after the seconds in `Retry-After`.",
+            "description": "A `detach` request is queued or running, or a `crawl` is running. Send the same request again after the seconds in `Retry-After`.",
             "headers": {
               "Retry-After": {
                 "description": "Seconds to wait before sending the same request again.",
@@ -1643,6 +1643,32 @@
           "status": {
             "type": "string",
             "const": "pending"
+          },
+          "data": {
+            "type": "object",
+            "description": "Only a `crawl` sends it: how far the crawl is.",
+            "properties": {
+              "crawl": {
+                "type": "object",
+                "properties": {
+                  "started": {
+                    "type": "boolean"
+                  },
+                  "total": {
+                    "type": [
+                      "integer",
+                      "null"
+                    ]
+                  },
+                  "completed": {
+                    "type": "integer"
+                  },
+                  "failed": {
+                    "type": "integer"
+                  }
+                }
+              }
+            }
           }
         }
       },
