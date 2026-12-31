@@ -3,12 +3,14 @@ import React from 'react'
 import { Link } from 'components/elements/Link'
 import Faq from 'components/patterns/Faq/Faq'
 import faqStructured from 'components/patterns/Faq/faq-structured'
-import { SignupLink } from 'components/patterns/SignupLink'
+import { DashboardLink, SignupLink } from 'components/patterns/SignupLink'
 import {
   FREE_PLAN_CONCURRENT_REQUESTS,
   FREE_PLAN_REQUESTS_PER_DAY
 } from 'helpers/free-tier'
 import { theme, SECTION_VERTICAL_SPACING } from 'theme'
+
+const SUBSCRIPTIONS_PATH = '/subscriptions'
 
 const FAQ_ITEMS = [
   {
@@ -63,10 +65,19 @@ const FAQ_ITEMS = [
     answer: (
       <>
         <div>
-          Yes. Upgrades take effect immediately and are pro-rated; downgrades
-          apply at the start of the next billing cycle. Just email{' '}
-          <Link href='mailto:hello@microlink.io'>hello@microlink.io</Link> from
-          the address you signed up with.
+          Yes, on the self-serve paid plans. Upgrade or downgrade from{' '}
+          <DashboardLink
+            cta='pricing:faq-change-plan'
+            dashboardPath={SUBSCRIPTIONS_PATH}
+          >
+            your dashboard
+          </DashboardLink>
+          , and the new quota is active right away.
+        </div>
+        <div>
+          When you upgrade, you pay the pro-rated difference at that moment.
+          When you downgrade, the credit goes to your next invoice. You can
+          downgrade once your usage this cycle fits the smaller plan.
         </div>
       </>
     )
@@ -76,11 +87,20 @@ const FAQ_ITEMS = [
     answer: (
       <>
         <div>
-          On Free and the self-serve paid plans, yes. No contracts, no
-          commitments. Cancel by sending an email to{' '}
-          <Link href='mailto:hello@microlink.io'>hello@microlink.io</Link> and
-          we&apos;ll process it within 24 hours. You keep access through the end
-          of your paid period.
+          Yes, on the self-serve paid plans. No contracts, no commitments.
+          Cancel from{' '}
+          <DashboardLink
+            cta='pricing:faq-cancel'
+            dashboardPath={SUBSCRIPTIONS_PATH}
+          >
+            your dashboard
+          </DashboardLink>
+          , no email needed.
+        </div>
+        <div>
+          It takes effect immediately: the API key of that plan stops working
+          and you&apos;re not charged for it again. The free plan has nothing to
+          cancel.
         </div>
         <div>
           Business and Enterprise follow the terms of the contract you signed,

@@ -29,7 +29,7 @@ For invoices with net 30 terms, an NDA, a countersigned DPA, or a dedicated endp
 
 ## Billing and cancellation
 
-Email the inbox from the address you signed up with to cancel a Free or self-serve paid plan or change billing details. We process those cancellations within 24 hours, as the [terms of service](/terms) state. Business and Enterprise plans follow the cancellation terms of their signed agreement.
+Change or cancel a self-serve paid plan from [your dashboard](https://dashboard.microlink.io/subscriptions), and update your card or billing details from the [billing page](https://dashboard.microlink.io/billing). If you cannot sign in, email the inbox from the address you signed up with. Business and Enterprise plans follow the cancellation terms of their signed agreement.
 
 ## Security
 

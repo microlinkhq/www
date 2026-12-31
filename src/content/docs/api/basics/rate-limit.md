@@ -55,7 +55,7 @@ A [detached](/docs/api/parameters/detach) request counts twice: the first reques
 
 A [sitemap](/docs/api/parameters/sitemap) call counts as one request, whatever the number of pages it returns. Each call with a `cursor` is another request.
 
-If you are hitting the daily quota very often and you want to upgrade your plan, just [contact us](mailto:hello@microlink.io?subject=Increment%20API%20quota%20rate%20limit&body=Hello%2C%20I%20want%20to%20upgrade%20my%20plan.%20Can%20you%20suggest%20me%20the%20plan%20that%20fit%20better%20for%20my%20user%20case.Thanks%20for%20everything.).
+If you often reach the daily quota, upgrade from [your dashboard](https://dashboard.microlink.io/subscriptions).
 
 ## Time and cache limits
 
