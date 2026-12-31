@@ -1,8 +1,17 @@
 import { spawn } from 'node:child_process'
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs'
+import { createHmac } from 'node:crypto'
+import {
+  mkdirSync,
+  mkdtempSync,
+  rmSync,
+  symlinkSync,
+  writeFileSync
+} from 'node:fs'
 import { createServer } from 'node:http'
+import { createRequire } from 'node:module'
+import { connect } from 'node:net'
 import { tmpdir } from 'node:os'
-import { join } from 'node:path'
+import { dirname, join } from 'node:path'
 import { afterAll, afterEach, beforeAll, describe, expect, test } from 'vitest'
 
 import { mqlObjects, read } from '../../utils/mql-examples'
@@ -18,19 +27,22 @@ const NO_WAIT = '0.001'
 const OUTPUT_WAIT = { timeout: 20000 }
 const SERVER_TEST = { timeout: 30000 }
 
-const WEBHOOK_STUB = `export class Webhook {
-  constructor (secret, { format }) {
-    this.signature = secret + ' ' + format
-  }
+const API_KEY = 'MyApiKey0123456789'
 
-  verify (body, headers) {
-    if (headers['webhook-signature'] !== this.signature + ' ' + body) {
-      throw new Error('No matching signature found')
-    }
-    return JSON.parse(body)
+const require = createRequire(import.meta.url)
+
+const signed = (body, secret = API_KEY) => {
+  const id = 'msg_1'
+  const timestamp = Math.floor(Date.now() / 1000)
+  const signature = createHmac('sha256', secret)
+    .update(`${id}.${timestamp}.${body}`)
+    .digest('base64')
+  return {
+    'webhook-id': id,
+    'webhook-timestamp': String(timestamp),
+    'webhook-signature': `v1,${signature}`
   }
 }
-`
 
 let directory
 const children = new Set()
@@ -72,8 +84,8 @@ const crawl = async (answers, source = crawlScript) => {
       key: request.headers['x-api-key'],
       ...Object.fromEntries(searchParams)
     })
-    const { status, body } = answers.shift()
-    response.writeHead(status, { 'retry-after': NO_WAIT })
+    const { status, body, retryAfter = NO_WAIT } = answers.shift()
+    response.writeHead(status, retryAfter ? { 'retry-after': retryAfter } : {})
     response.end(typeof body === 'string' ? body : JSON.stringify(body))
   })
   const script = source.replace(
@@ -115,13 +127,13 @@ const ended = (crawl = {}) => ({
 
 beforeAll(() => {
   directory = mkdtempSync(join(tmpdir(), 'crawl-guide-'))
-  const stub = join(directory, 'node_modules/standardwebhooks')
-  mkdirSync(stub, { recursive: true })
-  writeFileSync(
-    join(stub, 'package.json'),
-    JSON.stringify({ type: 'module', exports: './index.js' })
+  const modules = join(directory, 'node_modules')
+  mkdirSync(modules)
+  symlinkSync(
+    dirname(dirname(require.resolve('standardwebhooks'))),
+    join(modules, 'standardwebhooks'),
+    'junction'
   )
-  writeFileSync(join(stub, 'index.js'), WEBHOOK_STUB)
 })
 
 afterAll(() => rmSync(directory, { recursive: true, force: true }))
@@ -193,6 +205,34 @@ describe('the script that waits for the crawl', () => {
     expect(output).toContain('a title, pdf\n')
   })
 
+  test('waits the seconds of the answer, or 30 without them', async () => {
+    const script = crawlScript.replace(
+      "import { setTimeout } from 'node:timers/promises'",
+      "const setTimeout = async ms => console.log('wait', ms)"
+    )
+    const { code, output } = await crawl(
+      [
+        { ...running(), retryAfter: '7' },
+        { status: 503, body: {}, retryAfter: null },
+        ended()
+      ],
+      script
+    )
+    expect(code).toBe(0)
+    expect(output.match(/^wait \d+$/gm)).toEqual(['wait 7000', 'wait 30000'])
+  })
+
+  test('counts the failed pages in the progress', async () => {
+    const { output } = await crawl([running({ failed: 1 }), ended()])
+    expect(output).toContain('2 of 3 pages')
+  })
+
+  test('counts the characters of an empty page', async () => {
+    const page = { url: 'a', data: { markdown: '' }, error: null }
+    const { output } = await crawl([ended({ pages: [page] })])
+    expect(output).toContain('a 0 characters')
+  })
+
   test('sends each pattern of a list on its own', async () => {
     const script = crawlScript.replace(
       "['/docs/guides/pdf/troubleshooting']",
@@ -215,17 +255,19 @@ describe('the server that receives the webhook', SERVER_TEST, () => {
       serverScript.replace(
         'server.listen(3000)',
         'server.listen(0, () => console.log(server.address().port))'
-      )
+      ),
+      { MICROLINK_API_KEY: API_KEY }
     )
     await expect.poll(server.read, OUTPUT_WAIT).toMatch(/^\d+\n/)
     const [port] = server.read().split('\n')
     return {
+      port,
       read: server.read,
       output: () => server.read().slice(port.length + 1),
-      post: async (body, signature) => {
+      post: async (body, headers) => {
         const { status } = await fetch(`http://localhost:${port}`, {
           method: 'POST',
-          headers: { 'webhook-signature': signature },
+          headers,
           body
         })
         return status
@@ -237,10 +279,24 @@ describe('the server that receives the webhook', SERVER_TEST, () => {
     }
   }
 
-  const deliver = async (body, signature) => {
+  const abortUpload = port =>
+    new Promise(resolve => {
+      const socket = connect(Number(port), 'localhost', () => {
+        socket.write(
+          'POST / HTTP/1.1\r\nHost: api\r\nContent-Length: 100\r\n\r\nabc',
+          () => socket.end()
+        )
+      })
+      socket.on('close', resolve)
+      socket.resume()
+    })
+
+  const deliver = async (body, headers) => {
     const server = await receive()
-    const status = await server.post(body, signature)
-    if (status === 204) { await expect.poll(server.read, OUTPUT_WAIT).toContain('completed') }
+    const status = await server.post(body, headers)
+    if (status === 204) {
+      await expect.poll(server.read, OUTPUT_WAIT).toContain('completed')
+    }
     await server.stop()
     return { status, output: server.output() }
   }
@@ -248,7 +304,7 @@ describe('the server that receives the webhook', SERVER_TEST, () => {
   test('takes a signed delivery, says why it stopped and what is left', async () => {
     const crawl = { stopped: 'quota', cursor: 'next' }
     const body = JSON.stringify(ended(crawl).body).replaceAll(',', ', ')
-    const { status, output } = await deliver(body, `key raw ${body}`)
+    const { status, output } = await deliver(body, signed(body))
     expect(status).toBe(204)
     expect(output.trim().split('\n')).toEqual([
       '2 completed, 1 failed',
@@ -261,15 +317,23 @@ describe('the server that receives the webhook', SERVER_TEST, () => {
   test('survives a signed delivery without a crawl', async () => {
     const body = JSON.stringify({ status: 'fail' })
     const server = await receive()
-    expect(await server.post(body, `key raw ${body}`)).toBe(204)
-    expect(await server.post('{}', 'other')).toBe(401)
+    expect(await server.post(body, signed(body))).toBe(204)
+    expect(await server.post('{}', signed('{}', 'other'))).toBe(401)
     await server.stop()
   })
 
   test('refuses a delivery that somebody changed', async () => {
-    const { status, output } = await deliver('{}', 'key raw {"a":1}')
+    const { status, output } = await deliver('{}', signed('{"a":1}'))
     expect(status).toBe(401)
     expect(output).toBe('')
+  })
+
+  test('stays up when an upload stops in the middle', async () => {
+    const server = await receive()
+    await abortUpload(server.port)
+    const body = JSON.stringify(ended().body)
+    expect(await server.post(body, signed(body))).toBe(204)
+    await server.stop()
   })
 })
 

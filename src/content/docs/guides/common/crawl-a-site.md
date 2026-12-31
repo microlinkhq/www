@@ -158,7 +158,9 @@ do {
 } while (crawl.cursor)
 
 const summary = ({ markdown, ...data }) =>
-  markdown ? `${markdown.length} characters` : Object.keys(data).join(', ')
+  typeof markdown === 'string'
+    ? `${markdown.length} characters`
+    : Object.keys(data).join(', ')
 
 for (const { url, data, error } of pages) {
   console.log(url, error ? error.code : summary(data))
@@ -226,16 +228,16 @@ const readBody = async request => {
   return Buffer.concat(chunks).toString()
 }
 
-const verify = (body, headers) => {
+const verify = async request => {
   try {
-    return webhook.verify(body, headers)
+    return webhook.verify(await readBody(request), request.headers)
   } catch {
     return null
   }
 }
 
 const server = createServer(async (request, response) => {
-  const payload = verify(await readBody(request), request.headers)
+  const payload = await verify(request)
   response.writeHead(payload ? 204 : 401).end()
   if (!payload) return
 

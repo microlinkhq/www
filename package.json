@@ -227,6 +227,7 @@
     "simple-git-hooks": "latest",
     "standard": "latest",
     "standard-version": "latest",
+    "standardwebhooks": "~1.4.2",
     "storybook": "latest",
     "storybook-addon-pseudo-states": "latest",
     "tinyspawn": "latest",

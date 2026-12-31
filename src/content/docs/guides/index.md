@@ -150,3 +150,4 @@ Caching, private-page access, and troubleshooting patterns that apply to every w
 - <Link href='/docs/guides/common/proxy' children='Proxy' />: bypass IP blocking, CAPTCHAs, antibot protection, and regional restrictions with automatic or custom proxy rotation.
 - <Link href='/docs/guides/common/troubleshooting' children='Troubleshooting' />: timeouts, blocked sites, auth/plan errors, and debug headers.
 - <Link href='/docs/guides/common/production-patterns' children='Production patterns' />: rate limits, endpoint selection, credential safety, retries, and monitoring.
+- <Link href='/docs/guides/common/crawl-a-site' children='Crawl a site' />: choose the pages, start the crawl, wait for it, read the results, and receive a webhook.
