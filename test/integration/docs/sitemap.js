@@ -1,8 +1,13 @@
-import { describe, expect, test } from 'vitest'
+import { createRequire } from 'node:module'
+import { describe, expect, test, vi } from 'vitest'
 
 import { mqlCode } from '../../../src/helpers/mql-code'
 import { codeFences, read } from '../../utils/mql-examples'
 import { PARAMETER_PAGE, parameterExamples } from '../../utils/sitemap-docs'
+
+const createClient = createRequire(import.meta.url)('microlink.io')
+
+const AsyncFunction = (async () => {}).constructor
 
 const LANGUAGES = Object.keys(
   mqlCode('https://microlink.io', { sitemap: true })
@@ -27,6 +32,36 @@ const answer = answerOf(parameterPage)
 
 const afterOf = cursor => JSON.parse(Buffer.from(cursor, 'base64url')).after
 
+const loopExample = codeFences(methodPage).find(code =>
+  code.includes('for await (')
+)
+
+const replyWith = sitemap =>
+  new Response(JSON.stringify({ status: 'success', data: { sitemap } }), {
+    headers: { 'content-type': 'application/json' }
+  })
+
+const warningsOfLoop = async sources => {
+  const parts = sources.map((source, index) => ({
+    source,
+    pages: [{ url: `https://microlink.io/${index}`, lastmod: null }],
+    total: sources.length,
+    errors: [],
+    ...(index < sources.length - 1 && { cursor: `${index}` })
+  }))
+  const warn = vi.fn()
+  vi.stubGlobal('fetch', async () => replyWith(parts.shift()))
+  try {
+    await new AsyncFunction('microlink', 'console', loopExample)(
+      createClient(),
+      { log: () => {}, warn }
+    )
+  } finally {
+    vi.unstubAllGlobals()
+  }
+  return warn.mock.calls.map(([message]) => message)
+}
+
 describe('the sitemap method page', () => {
   test('explains every field of the answer, except the cursor it follows', () => {
     const fields = Array.from(
@@ -39,6 +74,23 @@ describe('the sitemap method page', () => {
     const { cursor, ...result } = answer
     expect(fields.toSorted()).toEqual(Object.keys(result).toSorted())
   })
+
+  test.each([
+    { sources: ['links'], warns: true },
+    { sources: ['sitemap'], warns: false },
+    { sources: [undefined], warns: false },
+    { sources: ['sitemap', 'links'], warns: true },
+    { sources: ['links', 'sitemap'], warns: true }
+  ])(
+    'the loop warns of missing pages for answers from $sources: $warns',
+    async ({ sources, warns }) => {
+      expect(await warningsOfLoop(sources)).toEqual(
+        warns
+          ? ['A request read no sitemap, so the site may have more pages']
+          : []
+      )
+    }
+  )
 })
 
 describe('the sitemap parameter page', () => {

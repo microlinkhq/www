@@ -29,7 +29,7 @@ It works without an API key. The examples below use the same `microlink` client.
 
 ## The result
 
-- `source` `<string>`: where the pages come from. It is `'links'` when no sitemap could be read, and the pages are only the links of the page you sent, so the site may have more. Otherwise it is `'sitemap'`. An answer cached before this field existed doesn't have it.
+- `source` `<string>`: where the pages come from. It is `'links'` when a request could read no sitemap: the pages of that request are only the links of the page you sent, so the site may have more. Otherwise it is `'sitemap'`. An answer cached before this field existed doesn't have it.
 - `pages` `<object[]>`: the pages, sorted by URL.
   - `url` `<string>`: the full URL of the page.
   - `lastmod` `<string | null>`: when the page last changed, as the site wrote it, or `null` when the site gives no date.
@@ -77,7 +77,7 @@ if (count < list.total) {
 }
 
 if (list.source === 'links') {
-  console.warn('No sitemap could be read, so the site may have more pages')
+  console.warn('A request read no sitemap, so the site may have more pages')
 }
 ```
 
