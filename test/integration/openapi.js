@@ -11,7 +11,6 @@ import {
   schemaFromTypes,
   typesFromParameterDoc
 } from '../../src/helpers/openapi.js'
-
 import { crawlAnswer } from '../utils/crawl-docs'
 
 const ROOT = process.cwd()

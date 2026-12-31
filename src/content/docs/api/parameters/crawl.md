@@ -386,7 +386,7 @@ These fail with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery), and not
 - A `cursor` that Microlink did not return.
 - `crawl` together with [force](/docs/api/parameters/force), [embed](/docs/api/parameters/embed), `stream` or [sitemap](/docs/api/parameters/sitemap).
 - `crawl` with [detach](/docs/api/parameters/detach) set to <Type children='false'/>.
-- A `url` on `microlink.google`, as [search](/docs/sdk/methods/search) uses: it is not a website.
+- A `url` on `microlink.google`, as [search](/docs/sdk/methods/search) uses: it is not a website. Without an API key, the code is [EINTEGRATION](/docs/api/basics/error-codes#eintegration) instead.
 - A webhook without an API key, one that is not a public `https` URL, or another one while the crawl runs.
 
 A call with a `cursor`, or with `start` set to <Type children='false'/>, answers [ECRAWLNOTFOUND](/docs/api/basics/error-codes#ecrawlnotfound) when the crawl never started or its pages expired.
