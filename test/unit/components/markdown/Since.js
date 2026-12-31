@@ -1,10 +1,9 @@
 // @vitest-environment happy-dom
-import React, { act } from 'react'
-import { hydrateRoot } from 'react-dom/client'
-import { renderToString } from 'react-dom/server'
-import { afterEach, beforeEach, expect, test, vi } from 'vitest'
+import React from 'react'
+import { expect, test } from 'vitest'
 
 import { Since } from '../../../../src/components/markdown/Since'
+import { buildThenVisit } from '../../../utils/build-then-visit'
 
 const page = (
   <p>
@@ -12,44 +11,10 @@ const page = (
   </p>
 )
 
-const buildThenVisit = async ({ builtAt, visitedAt, visitorTimeZone }) => {
-  vi.stubEnv('TZ', 'UTC')
-  vi.setSystemTime(builtAt)
-  const container = document.createElement('div')
-  container.innerHTML = renderToString(page)
-  const served = container.textContent
-
-  vi.stubEnv('TZ', visitorTimeZone)
-  vi.setSystemTime(visitedAt)
-  const errors = []
-  let root
-  await act(async () => {
-    root = hydrateRoot(container, page, {
-      onRecoverableError: error => errors.push(error.message)
-    })
-  })
-  const shown = container.textContent
-  await act(async () => root.unmount())
-
-  return { served, shown, errors }
-}
-
-beforeEach(() => {
-  vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true)
-  vi.useFakeTimers({ toFake: ['Date'] })
-})
-
-afterEach(() => {
-  vi.useRealTimers()
-  vi.unstubAllGlobals()
-  vi.unstubAllEnvs()
-})
-
 test('a page built last year hydrates without an error and counts the new year', async () => {
-  const visit = await buildThenVisit({
+  const visit = await buildThenVisit(page, {
     builtAt: '2026-12-15T12:00:00Z',
-    visitedAt: '2027-01-15T12:00:00Z',
-    visitorTimeZone: 'UTC'
+    visitedAt: '2027-01-15T12:00:00Z'
   })
 
   expect(visit).toEqual({
@@ -60,7 +25,7 @@ test('a page built last year hydrates without an error and counts the new year',
 })
 
 test('a visitor west of UTC counts the same years as the served page', async () => {
-  const visit = await buildThenVisit({
+  const visit = await buildThenVisit(page, {
     builtAt: '2027-06-15T12:00:00Z',
     visitedAt: '2027-06-15T12:00:00Z',
     visitorTimeZone: 'America/New_York'
