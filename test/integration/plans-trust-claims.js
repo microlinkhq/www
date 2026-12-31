@@ -134,6 +134,15 @@ test.each([
   expect(wrongClaim(sentence)).toBeDefined()
 })
 
+test('the terms describe plan changes the way the dashboard makes them', () => {
+  const terms = toProse(read('src/content/terms.md'))
+  expect(terms).toMatch(/Downgrades also take effect immediately/)
+  expect(terms).toMatch(/cancellation takes effect immediately/)
+  expect(terms).not.toMatch(
+    /keep access until the end|start of the next billing cycle/i
+  )
+})
+
 describe('request volume comes from the analytics data', () => {
   test.each([
     'src/components/patterns/Plans/PlansFooter.js',
