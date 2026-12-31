@@ -39,6 +39,8 @@ The crawl always runs in the background, so you don't need [detach](/docs/api/pa
 
 To get the pages without asking for them, set a [webhook](#webhook).
 
+The [crawl guide](/docs/guides/common/crawl-a-site) goes through a whole crawl with two scripts to copy.
+
 ## While it runs
 
 The answer is a `202` with these headers:

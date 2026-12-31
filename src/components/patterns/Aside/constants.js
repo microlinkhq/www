@@ -1006,6 +1006,10 @@ const ROUTES_GUIDES = [
             href: '/docs/guides/common/background-requests'
           },
           {
+            name: 'Crawl a site',
+            href: '/docs/guides/common/crawl-a-site'
+          },
+          {
             name: 'Production patterns',
             href: '/docs/guides/common/production-patterns'
           }

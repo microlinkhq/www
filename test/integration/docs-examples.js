@@ -14,6 +14,10 @@ const STATIC_EXAMPLES = {
     "import mql from '@microlink/mql'",
     "import pMap from 'p-map'"
   ],
+  'guides/common/crawl-a-site.md': [
+    "import { setTimeout } from 'node:timers/promises'",
+    "import { createServer } from 'node:http'"
+  ],
   'guides/common/private-pages.md': [
     'createHmac',
     'https://example.com/dashboard'
