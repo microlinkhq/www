@@ -29,6 +29,7 @@ It works without an API key. The examples below use the same `microlink` client.
 
 ## The result
 
+- `source` `<string>`: where the pages come from. It is `'links'` when a request could read no sitemap: the pages of that request are only the links of the page you sent, so the site may have more. Otherwise it is `'sitemap'`. An answer cached before this field existed doesn't have it.
 - `pages` `<object[]>`: the pages, sorted by URL.
   - `url` `<string>`: the full URL of the page.
   - `lastmod` `<string | null>`: when the page last changed, as the site wrote it, or `null` when the site gives no date.
@@ -74,6 +75,10 @@ if (list.errors.length > 0) {
 if (count < list.total) {
   console.warn(`Only ${count} of ${list.total} pages, run it again later`)
 }
+
+if (list.source === 'links') {
+  console.warn('A request read no sitemap, so the site may have more pages')
+}
 ```
 
 The next request is made only when the pages of the last one run out, and leaving the loop stops it. If a later request fails, the loop throws after giving you the earlier pages.
@@ -82,6 +87,7 @@ The loop ends as usual when pages are missing, so check the list once after it:
 
 - `list.errors`: what could not be read so far. When it is not empty, pages can be missing.
 - `list.total`: the highest `total` of the requests so far, and 0 before the first answer. When you set no `limit` and got fewer pages, either the site changed between requests, by a few pages, or it stopped answering part way, even if `list.errors` is empty.
+- `list.source`: [where the pages come from](#the-result). It is `'links'` as soon as one answer of the list had no sitemap to read, and `undefined` before the first answer.
 
 ## How many requests it spends
 
