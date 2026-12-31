@@ -1,2 +1,7 @@
-export const Since = ({ from }) =>
-  new Date().getFullYear() - new Date(from).getFullYear()
+import React from 'react'
+
+export const Since = ({ from }) => (
+  <span suppressHydrationWarning>
+    {new Date().getFullYear() - new Date(from).getUTCFullYear()}
+  </span>
+)
