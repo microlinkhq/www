@@ -107,9 +107,8 @@ describe('the script that saves a documentation site', () => {
     expect(log.sitemap).toEqual([
       [listStep.request.url, listStep.request.params.sitemap]
     ])
-    expect(log.markdown).toEqual([
-      [url, { ...crawlStep.request.params.markdown, meta: false }]
-    ])
+    const { markdown, meta } = crawlStep.request.params
+    expect(log.markdown).toEqual([[url, { ...markdown, meta }]])
     expect(crawlStep.request.params.crawl.exclude).toBe(
       listStep.request.params.sitemap.exclude
     )
