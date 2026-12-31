@@ -35,13 +35,15 @@ export const schemaFromTypes = types => {
   return { oneOf: schemas }
 }
 
-export const typesFromParameterDoc = content => {
-  const body = content.split(/^---$/m).slice(2).join('---')
+const typesFromBody = body => {
   const typeLine = body.split('\n').find(line => line.startsWith('Type:'))
   if (!typeLine) return ['string']
   const matches = [...typeLine.matchAll(/Type children=['"]([^'"]+)['"]/g)]
   return matches.length > 0 ? matches.map(match => match[1]) : ['string']
 }
+
+export const typesFromParameterDoc = content =>
+  typesFromBody(content.split(/^---$/m).slice(2).join('---'))
 
 const unquote = value =>
   value
@@ -109,7 +111,7 @@ const optionParameterFrom = (parent, section) => {
     in: 'query',
     required: false,
     description: toPlainText(firstProseOf(body)),
-    schema: schemaFromTypes(typesFromParameterDoc(`---\n---\n${body}`)),
+    schema: schemaFromTypes(typesFromBody(body)),
     externalDocs: {
       url: `${parent.externalDocs.url}#${option.toLowerCase()}`
     }
