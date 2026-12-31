@@ -12,6 +12,8 @@ const OPTIONS = ['include', 'exclude', 'subdomains', 'limit', 'cursor']
 
 const parameterPage = read(PARAMETER_PAGE)
 
+const methodPage = read('src/content/docs/sdk/methods/sitemap.md')
+
 const firstSentence = parameterPage
   .split('\n')
   .find(line => line.startsWith('It lists'))
@@ -24,6 +26,20 @@ const answerOf = page =>
 const answer = answerOf(parameterPage)
 
 const afterOf = cursor => JSON.parse(Buffer.from(cursor, 'base64url')).after
+
+describe('the sitemap method page', () => {
+  test('explains every field of the answer, except the cursor it follows', () => {
+    const fields = Array.from(
+      methodPage
+        .split('\n## The result\n')[1]
+        .split('\n## ')[0]
+        .matchAll(/^- `(\w+)` /gm),
+      ([, name]) => name
+    )
+    const { cursor, ...result } = answer
+    expect(fields.toSorted()).toEqual(Object.keys(result).toSorted())
+  })
+})
 
 describe('the sitemap parameter page', () => {
   test('opens with sites that have no sitemap file, and says map once', () => {
