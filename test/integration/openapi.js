@@ -138,6 +138,37 @@ describe('OpenAPI document', () => {
     }
   })
 
+  test('reads the options of the Options section only', () => {
+    const namesOf = body =>
+      parametersFromDoc('x.md', `---\ntitle: x\n---\n${body}`).map(
+        ({ name }) => name
+      )
+    expect(namesOf('\n## Codes\n\n### nope\n\nA code.\n')).toEqual(['x'])
+  })
+
+  test('takes the first prose of a section as its description', () => {
+    const [, option] = parametersFromDoc(
+      'x.md',
+      `---
+title: x
+---
+
+## Options
+
+### depth
+
+Type: <Type children='<number>'/>
+
+
+Default: <Type children='1'/>
+
+
+How deep it goes.
+`
+    )
+    expect(option.description).toBe('How deep it goes.')
+  })
+
   test('describes a running crawl in the 202 answer', () => {
     expect(spec.paths['/'].get.responses['202'].description).toContain('crawl')
     const { crawl } = spec.components.schemas.Pending.properties.data.properties
