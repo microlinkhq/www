@@ -90,15 +90,15 @@ The first answer is a `202`, and the crawl goes on by itself:
 }
 ```
 
-The JavaScript SDK returns `undefined` instead of this answer, until the crawl ends.
-
 There is no job id to save. The request is the id: send the same one again, with the same API key, to know how the crawl is going, and later to get its pages. [Some changes](/docs/api/parameters/crawl#what-makes-a-crawl-the-same) make it another crawl, such as a different `limit`, and then every page is requested again.
 
 A crawl can't be cancelled, so check the `limit` before you send it.
 
 ## 3. Wait for it, then read the pages
 
-This script does the rest of the work. Save it as `crawl.mjs` and run it with `node crawl.mjs`. It has no dependencies:
+From JavaScript, the [crawl method](/docs/sdk/methods/crawl) of the SDK does this step for you: it waits and returns every page.
+
+This script does the same without the SDK, so you can follow each request or write it in another language. Save it as `crawl.mjs` and run it with `node crawl.mjs`. It has no dependencies:
 
 ```js
 import { setTimeout } from 'node:timers/promises'
