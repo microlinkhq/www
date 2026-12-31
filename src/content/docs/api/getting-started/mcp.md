@@ -62,6 +62,7 @@ Once you've added the MCP to your favorite LLM client, try asking it to take a s
 - **microlink_metadata**: Get a page's normalized metadata, such as its title, description, image, and author.
 - **microlink_brand**: Get a site's design: its logo variants, colors, typography, layout, and components. See the [brand method](/docs/sdk/methods/brand).
 - **microlink_sitemap**: List every page of a site from its sitemaps, with the last change date they give. It takes `include` and `exclude` to filter by path, and works without an API key. See [List the pages of a site](#list-the-pages-of-a-site).
+- **microlink_crawl**: Read many pages of a site in the background: the metadata of each one, its Markdown or your own fields. Each page is a request. See [Read many pages of a site](#read-many-pages-of-a-site).
 - **microlink_extract**: Get every field you need from a page in one request: emails, links, images, text, media, metadata, a screenshot and your own rules. See [Extract several fields in one request](#extract-several-fields-in-one-request).
 
 ### Capture pages
@@ -295,6 +296,35 @@ When a call fails, the server sets `isError` to `true` and returns the error in 
 - When a call could not read every sitemap, `hint` tells the agent how to repeat it. See [partial answers](/docs/api/parameters/sitemap#partial-answers).
 
 A very large site can take 90 seconds. If your client stops waiting sooner, give it a longer time limit.
+
+### Read many pages of a site
+
+*"Read the PDF guides of microlink.io and tell me how to speed up a PDF"*
+
+```json
+{
+  "tool": "microlink_crawl",
+  "arguments": {
+    "url": "https://microlink.io",
+    "include": "/docs/guides/pdf/*",
+    "limit": 5,
+    "markdown": true
+  }
+}
+```
+
+It needs version 4.3.0 or later of `@microlink/mcp`. A crawl takes from seconds to 24 hours, so the agent repeats the same call:
+
+1. The first call starts the crawl. It answers `"status": "pending"` with the progress, and `hint` says when to call again. If the same crawl already ran and is still kept, it answers `"status": "ended"` with those pages instead, and `endedAt` says how old they are.
+2. With `"start": false`, the same call answers the progress again, or `"status": "ended"` with the first pages. When `hint` says that the crawl is not started yet, repeat the call without `start` instead: with `false`, it can answer `ECRAWLNOTFOUND`.
+3. When there are more pages, the answer has a `cursor`. The same call with it reads the next ones, 10 by default or your `pageSize`. An answer too long for a tool result is cut instead, and its `hint` says how to go on.
+
+- `limit` is required, because each page is a request, and so is each call. Set your API key before the first call: the free endpoint is enough only for a few pages.
+- Set `data` to get your own fields, with the rules of `microlink_extract`, and `"meta": false` to leave the metadata out.
+- Only `start`, `pageSize` and `cursor` can change between calls. Another argument that is different is another crawl, and starting it counts every page again.
+- A page that failed has its reason in `error`. `stopped`, `truncated` and `errors` say when pages are missing.
+
+While the crawl runs, the tool waits up to 30 seconds before it answers. The [crawl parameter](/docs/api/parameters/crawl) explains how long the pages are kept and what each call costs.
 
 ### Search Google
 
