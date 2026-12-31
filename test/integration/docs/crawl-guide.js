@@ -328,6 +328,20 @@ describe('the server that receives the webhook', SERVER_TEST, () => {
     expect(output).toBe('')
   })
 
+  const bodyOf = bytes =>
+    JSON.stringify({ status: 'fail', padding: 'x'.repeat(bytes) })
+
+  test('takes a delivery as big as the API sends, and no huge one', async () => {
+    const server = await receive()
+    const full = bodyOf(8_000_000)
+    expect(await server.post(full, signed(full))).toBe(204)
+    const huge = bodyOf(16_000_000)
+    const status = await server.post(huge, signed(huge)).catch(() => 'closed')
+    expect(status).not.toBe(204)
+    expect(await server.post(full, signed(full))).toBe(204)
+    await server.stop()
+  })
+
   test('stays up when an upload stops in the middle', async () => {
     const server = await receive()
     await abortUpload(server.port)

@@ -222,9 +222,16 @@ import { Webhook } from 'standardwebhooks'
 
 const webhook = new Webhook(process.env.MICROLINK_API_KEY, { format: 'raw' })
 
+const MAX_BODY_BYTES = 16_000_000
+
 const readBody = async request => {
   const chunks = []
-  for await (const chunk of request) chunks.push(chunk)
+  let bytes = 0
+  for await (const chunk of request) {
+    bytes += chunk.length
+    if (bytes > MAX_BODY_BYTES) throw new Error('The body is too big')
+    chunks.push(chunk)
+  }
   return Buffer.concat(chunks).toString()
 }
 
