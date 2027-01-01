@@ -149,7 +149,7 @@ if (crawl.truncated) console.warn('The site may have more pages', crawl.errors)
 
 A page takes the same parameters as a normal request: `markdown`, `data`, `screenshot`, `pdf` or the metadata you get by default. A page that fails never fails the crawl. Its `error.code` says why: `ENOTFOUND` means the page answered 404 or 410, `ETOOLARGE` means its result is over 8 MB, and `ELOST` means the result was lost, so the page is not requested again.
 
-The call that starts the crawl is 1 request. Each call that checks it or reads its pages is 1 request. Each page is 1 request, also when it fails, except the pages the edge cache already has. A crawl of 50 pages that you check 3 times takes about 54 requests. A webhook needs no checks, so the same crawl takes about 51.
+The call that starts the crawl is 1 request. Each call that checks it or reads its pages is 1 request. Each page is 1 request, also when it fails, except the pages the edge cache already has. A crawl of 50 pages that you check 3 times takes about 54 requests. A webhook needs no checks, so when all the pages fit in one delivery, the same crawl takes about 51.
 
 ## The pages wait for you, or for a webhook
 
@@ -157,7 +157,7 @@ The pages are kept for 24 hours after you first read them. If nobody reads them,
 
 The same request returns the kept crawl instead of starting a new one, so check `endedAt` when the age of the pages matters. After they expire, the same request starts a new crawl, and every page costs again. To read a crawl without ever starting one, set `crawl.start` to `false`. When there is no crawl to read, the API answers `ECRAWLNOTFOUND`.
 
-Or set `detach.webhook` in the first call, and the API posts the answer to your URL when the crawl ends. If that first call answers `200` at once, nothing is posted: read the pages from that answer. The URL must be `https` and resolve to a public address. The request needs an API key, which signs each delivery: the `webhook-signature` header is an HMAC-SHA256 of the message id, the timestamp and the body, keyed with that key. A webhook delivery is free.
+Or set `detach.webhook` in the first call, and the API posts the answer to your URL when the crawl ends. If that first call answers `200` at once, nothing is posted: read the pages from that answer. A delivery also holds up to about 8 MB of pages, so when its `cursor` has a value, send the same request with it to read the rest. The URL must be `https` and resolve to a public address. The request needs an API key, which signs each delivery: the `webhook-signature` header is an HMAC-SHA256 of the message id, the timestamp and the body, keyed with that key. A webhook delivery is free.
 
 ## A 606-page site finishes in under three minutes
 
