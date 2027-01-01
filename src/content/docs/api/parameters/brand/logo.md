@@ -56,19 +56,19 @@ A variant the page does not have is `null`.
 
 The wordmark is the first of these that gives a wide image:
 
-1. The logo the page declares, a logo `<img>` in the header, or the inline `<svg>` of the header link to the home page.
+1. The logo the page declares, a logo `<img>` in the header, or the inline `<svg>` of the header link to the home page. A declared logo that shows only a symbol comes after the header's.
 2. A `data:` SVG `<img>` inside that link.
-3. A CSS `background-image` of that link, set inline or by one of the page's stylesheets.
+3. A CSS `background-image` of that link or an element inside it, set inline or by one of the page's stylesheets.
 4. The logo as a browser draws it. A request that reads only the logo opens the page for this step, unless [prerender](/docs/api/parameters/prerender) is `false`.
 5. A screenshot of that logo and the text beside it.
 
 The `url` is one of three kinds:
 
 - An `http` or `https` URL of the image.
-- A `data:image/svg+xml;base64,...` URL. The SVG is rebuilt from its shapes, gradients, text, clip paths and masks, so an `xlink:href` attribute appears as `href` and every `id` is renamed. An SVG with a `<style>`, a script, a link, an animation, an external reference, a stroke or a filter is never returned as SVG.
+- A `data:image/svg+xml;base64,...` URL. The SVG is rebuilt from its shapes, gradients, text, clip paths and masks, so an `xlink:href` attribute appears as `href` and every `id` is renamed. An inline or `data:` SVG with a `<style>`, a script, a link, an animation, an external reference, a stroke or a filter is never returned as a `data:` SVG. An SVG file behind an `http` or `https` URL is returned as that URL, with its content unchanged.
 - A `data:image/png;base64,...` URL, the screenshot of step 5.
 
-The `wordmark` is `null` when none of the steps gives a wide image, or when the browser cannot read the page.
+The `wordmark` is `null` when none of the steps gives a wide image. That includes a request for only the logo where steps 4 and 5 cannot run, because `prerender` is `false` or the page cannot be read in time.
 
 Combine it with [embed](/docs/api/parameters/embed) to get the logo image as the response body:
 

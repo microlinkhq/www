@@ -216,10 +216,10 @@ A brand request counts as one request, like a screenshot. Adding [screenshot](/d
 
 ## Errors
 
-The colors, typography, layout and components are read from the rendered page, with its stylesheets and fonts loaded. For that reason, a brand that reads any of them together with [prerender](/docs/api/parameters/prerender) set to `false` fails with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery). A brand that reads only the [logo](/docs/api/parameters/brand/logo) accepts `prerender: false` and then opens no browser page. Without it, a page is opened only when the [wordmark](/docs/api/parameters/brand/logo) is not found in the HTML or its stylesheets:
+The colors, typography, layout and components are read from the rendered page, with its stylesheets and fonts loaded. For that reason, a brand that reads any of them together with [prerender](/docs/api/parameters/prerender) set to `false` fails with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery). Without it, the [wordmark](/docs/api/parameters/brand/logo) can also be read from the rendered page, when the HTML and its stylesheets do not have it. A brand that reads only the [logo](/docs/api/parameters/brand/logo) accepts `prerender: false` and then opens no browser page:
 
 <MultiCodeEditorInteractive mqlCode={{ url: 'https://stripe.com', brand: { logo: true, colors: false, typography: false, layout: false, components: false }, prerender: false }} />
 
 A brand set to anything other than `true`, `false` or an object, a group set to anything other than `true` or `false`, or a group name that does not exist, also fails with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery).
 
-A url that is not an HTML page, such as a PDF, an image or a video, answers with a <Type children='200'/> status and `brand` set to `null`. A brand that reads only the logo opens no browser page, so it answers with its `logo` instead, with `null` for each variant it does not find.
+A url that is not an HTML page, such as a PDF, an image or a video, answers with a <Type children='200'/> status and `brand` set to `null`. A brand that reads only the logo answers with its `logo` instead, with `null` for each variant it does not find.
