@@ -119,3 +119,26 @@ describe('the crawl parameter page', () => {
     expect(codesIn(/^\| [`[](E\w+)[`\]]/gm)).toContain(failed.error.code)
   })
 })
+
+describe('the other pages that take a depth', () => {
+  const sdk = read('src/content/docs/sdk/methods/crawl.md')
+
+  test.each(['limit', 'depth', 'include', 'exclude', 'pageSize', 'start'])(
+    'the SDK page lists the `%s` option',
+    option => {
+      expect(sdk.split('\n## Options\n')[1]).toMatch(
+        new RegExp(`^- \`${option}\` `, 'm')
+      )
+    }
+  )
+
+  test.each([['SDK', sdk, '2.4.0']])(
+    'the %s page says the range, the version and what a site with no sitemap needs',
+    (name, content, version) => {
+      expect(content).toMatch(/from 1 to 5, (?:when|to follow)/)
+      expect(content).toContain(`needs version ${version} or later`)
+      expect(content).toMatch(/set (?:it to )?2 or more/)
+      expect(content).toContain('(/docs/api/parameters/crawl#depth)')
+    }
+  )
+})
