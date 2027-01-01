@@ -96,7 +96,7 @@ describe('Firecrawl long PDF job', () => {
 
   test('the opening answer names who should stay on Firecrawl', () => {
     expect(normalize(DIRECT_ANSWER)).toContain(
-      'the better pick for scanned PDFs, following links across a site, or plain pages at volume'
+      'the better pick for scanned PDFs or plain pages at volume'
     )
   })
 

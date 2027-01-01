@@ -115,7 +115,10 @@ describe('OpenAPI document', () => {
   })
 
   test.each([
-    ['crawl', ['limit', 'include', 'exclude', 'pageSize', 'cursor', 'start']],
+    [
+      'crawl',
+      ['limit', 'depth', 'include', 'exclude', 'pageSize', 'cursor', 'start']
+    ],
     ['sitemap', ['include', 'exclude', 'subdomains', 'limit', 'cursor']]
   ])('names each option of %s with a dot', (parent, options) => {
     const names = spec.paths['/'].get.parameters.map(({ name }) => name)
@@ -128,6 +131,8 @@ describe('OpenAPI document', () => {
     const named = wanted =>
       spec.paths['/'].get.parameters.find(({ name }) => name === wanted)
     expect(named('crawl.limit').schema).toEqual({ type: 'number' })
+    expect(named('crawl.depth').schema).toEqual({ type: 'number' })
+    expect(named('crawl.depth').description).toContain('from 1 to 5')
     expect(named('crawl.start').description).toMatch(/^Set it to false to/)
     expect(named('crawl.pageSize').externalDocs.url).toBe(
       'https://microlink.io/docs/api/parameters/crawl#pagesize'

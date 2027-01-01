@@ -49,9 +49,10 @@ export const HOW = {
     <>
       Microlink reads the{' '}
       <Link href='/docs/api/parameters/sitemap'>sitemap</Link> of the site,
-      follows its robots.txt, and sends your request to each page. Repeat the
-      same call to see the progress and get the pages, or receive them in a
-      webhook.
+      follows its robots.txt, and sends your request to each page. Add{' '}
+      <Link href='/docs/api/parameters/crawl#depth'>depth</Link> to follow links
+      too. Repeat the same call to see the progress and get the pages, or
+      receive them in a webhook.
     </>
   )
 }
@@ -123,9 +124,9 @@ export const LIMITS = {
   caption: 'Better to know now than after you build on it.',
   items: [
     {
-      title: 'It doesn’t follow links from page to page',
+      title: 'It doesn’t follow links unless you ask',
       description:
-        'It requests the pages in the sitemap. When a site has none, it requests only the pages linked from the address you send.'
+        'It requests the pages in the sitemap or, when a site has none, the pages linked from the address you send. Set depth to follow links from there, up to 5 away.'
     },
     {
       title: 'It takes up to 10,000 pages',
@@ -184,6 +185,17 @@ export const FAQ_ITEMS = [
         To see the list first, use the{' '}
         <Link href='/tools/sitemap'>sitemap tool</Link>: listing the pages is a
         single request, and the crawl takes the same patterns.
+      </div>
+    )
+  },
+  {
+    question: 'Can it reach pages that are not in the sitemap?',
+    answer: (
+      <div>
+        Yes, with <Link href='/docs/api/parameters/crawl#depth'>depth</Link>.
+        The crawl then follows links on the same site, from 1 to 5 away from
+        where it starts. It stops at your limit, and each page it finds is one
+        request.
       </div>
     )
   },

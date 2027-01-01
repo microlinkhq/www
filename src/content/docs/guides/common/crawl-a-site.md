@@ -60,6 +60,16 @@ A crawl takes the same two options and reads the same list, so the patterns that
 
 When a site has no sitemap, the list is only the links of the page you send.
 
+### When the list is not enough
+
+Some sites have no sitemap, and some leave pages out of it. If pages you need are not in the list, add [depth](/docs/api/parameters/crawl#depth) to the crawl of the next step. The crawl then follows the links of each page to find more, up to that number of links away:
+
+- Start with `crawl.depth` set to 1, or to 2 when the site has no sitemap: there, the pages 1 link away are the list you already have. Go up to 5 only if pages are still missing, because another `depth` is another crawl and requests its pages again.
+- You can't see the whole list before you start, so `limit` is what keeps the cost under control. Each page found is a request.
+- Use `include` and `exclude` to keep the crawl in the sections you want. They choose which links it follows too.
+
+When the list already has every page you need, leave `depth` out. The `total` you saw is then the most pages you pay for.
+
 ## 2. Start the crawl
 
 Send the same address and patterns in [crawl](/docs/api/parameters/crawl), with two things more:
@@ -312,7 +322,7 @@ A stopped crawl does not go on later.
 
 Three more things leave pages out without stopping it:
 
-- **Your `limit`.** `truncated` is `true` when the sitemap has, or may have, pages that were not listed. Pages are taken in the order of their address, so the ones at the end are missing. When no sitemap can be read, it is `true` too, because the site may have more pages.
+- **Your `limit`.** `truncated` is `true` when the sitemap has, or may have, pages that were not listed. Pages are taken in the order of their address, so the ones at the end are missing. When no sitemap can be read, it is `true` too, because the site may have more pages. With [depth](/docs/api/parameters/crawl#depth), it is `true` when a link was left out, and never because of the `depth` you chose.
 - **`robots.txt`.** `disallowed` counts the pages it does not allow.
 - **A part of the site that could not be read.** `errors` says which one, and why.
 

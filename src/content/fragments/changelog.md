@@ -1,5 +1,6 @@
 ### January 2027
 
+- **New** [Microlink API](/docs/api/parameters/crawl#depth): A [crawl](/docs/api/parameters/crawl) can follow links with `crawl.depth`, up to 5 links away, to reach pages that no sitemap lists.
 - **New** [Microlink Blog](/blog): Published [Introducing crawl](/blog/introducing-crawl).
 
 ### December 2026

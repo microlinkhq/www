@@ -6,7 +6,15 @@ import { codeFences, read } from '../../utils/mql-examples'
 
 const LANGUAGES = ['cURL', 'JavaScript', 'Python', 'Ruby', 'PHP', 'Golang']
 
-const OPTIONS = ['limit', 'include', 'exclude', 'pageSize', 'cursor', 'start']
+const OPTIONS = [
+  'limit',
+  'depth',
+  'include',
+  'exclude',
+  'pageSize',
+  'cursor',
+  'start'
+]
 
 const page = read(CRAWL_PAGE)
 
@@ -26,6 +34,12 @@ describe('the crawl parameter page', () => {
       .split('\n## ')[0]
       .matchAll(/^### (\w+)$/gm)
     expect(Array.from(sections, ([, name]) => name)).toEqual(OPTIONS)
+  })
+
+  test('follows links in one example, as deep as the API takes', () => {
+    const depths = crawlExamples().flatMap(({ crawl }) => crawl.depth ?? [])
+    expect(depths).toEqual([2])
+    expect(page).toContain('must be a whole number from 1 to 5')
   })
 
   test.each(LANGUAGES)('%s sends every option of each example', language => {

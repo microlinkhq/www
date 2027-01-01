@@ -741,7 +741,7 @@ exports[`alternative page structured data > firecrawl 1`] = `
         "name": "What about crawling, search, and monitoring?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Both crawl a site. Microlink’s crawl requests the pages in its sitemap, and Firecrawl also follows links. Monitoring is Firecrawl’s territory: Microlink does not watch pages for changes. Search is covered: Microlink Search returns normalized JSON for AI agents across 10 surfaces, where every result exposes a lazy .markdown() helper to expand top matches into LLM-ready content. You can limit web, news, video, and image results by date, and all but news by site too. Many dates are estimates, above all in news and videos, so results can fall outside yours."
+          "text": "Both crawl a site. Microlink’s crawl requests the pages in its sitemap, and follows links when you set a depth. Firecrawl follows links too. Monitoring is Firecrawl’s territory: Microlink does not watch pages for changes. Search is covered: Microlink Search returns normalized JSON for AI agents across 10 surfaces, where every result exposes a lazy .markdown() helper to expand top matches into LLM-ready content. You can limit web, news, video, and image results by date, and all but news by site too. Many dates are estimates, above all in news and videos, so results can fall outside yours."
         }
       },
       {

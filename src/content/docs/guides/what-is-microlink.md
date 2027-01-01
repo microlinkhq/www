@@ -134,7 +134,7 @@ Microlink is not the best fit for every scenario:
 
 | Scenario | Better alternative |
 |----------|--------------------|
-| You need to crawl thousands of pages following links | A dedicated crawler (Scrapy, Crawlee) |
+| You need more than 10,000 pages in one crawl, or to follow links more than 5 pages deep | A dedicated crawler (Scrapy, Crawlee) |
 | You need real-time, bidirectional browser interaction (debugging, live preview) | A local Puppeteer or Playwright instance |
 | You only need static HTML, no JavaScript rendering required | A simple HTTP client (`fetch`, `curl`) |
 | You need to store large volumes of scraped data | A scraping platform with built-in storage |

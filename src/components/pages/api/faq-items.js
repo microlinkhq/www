@@ -115,8 +115,8 @@ export const FAQ_ITEMS = [
     answer: (
       <>
         <div>
-          When you need to crawl thousands of pages by following links, drive a
-          live browser session interactively, or fetch static HTML that needs no
+          When you need more than 10,000 pages in one crawl, drive a live
+          browser session interactively, or fetch static HTML that needs no
           rendering.
         </div>
         <div>

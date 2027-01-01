@@ -11,15 +11,15 @@ const FIRECRAWL_DOCS = 'https://docs.firecrawl.dev'
 export const COMPARISON = {
   title: 'Microlink and Firecrawl, side by side.',
   caption:
-    'Both run a crawl in the background. They differ in how they find the pages and in how you get them back.',
+    'Both run a crawl in the background. They differ in what you control and in how you get the pages back.',
   columns: ['Microlink', 'Firecrawl'],
   competitorKey: 'firecrawl',
   rows: [
     {
       feature: 'How it finds the pages',
-      microlink: 'Sitemap',
+      microlink: 'Sitemap and links',
       firecrawl: 'Sitemap and links',
-      note: 'Firecrawl also follows links from page to page. When a site has no sitemap, Microlink requests only the pages linked from the address you send.'
+      note: 'Microlink follows links when you set a depth, up to 5 pages deep. Without it, Microlink requests the pages in the sitemap or, when a site has none, the pages linked from the address you send.'
     },
     {
       feature: 'Pages in a crawl',

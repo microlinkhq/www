@@ -31,7 +31,7 @@ To get only the addresses of the pages, use [sitemap](/docs/api/parameters/sitem
 ## How it works
 
 1. Send the request with `crawl`. The API lists the pages of the site, as [sitemap](/docs/api/parameters/sitemap#where-the-pages-come-from) does, and answers `202`. If the same crawl already ended and is still kept, the first call answers `200` with its pages, and [no new crawl starts](#when-you-get-an-older-crawl).
-2. It requests each page in the background, with your key and your parameters.
+2. It requests each page in the background, with your key and your parameters. With [depth](#depth), it also follows their links to find more pages.
 3. Wait the seconds in the `Retry-After` header, then send the **same request** again. While the crawl runs, it answers `202` with the progress. Each of these calls [counts as a request](#cost), so asking sooner only costs more.
 4. When the crawl ends, the same request answers `200` with the pages. They are [kept for you to read](#how-long-pages-are-kept), and `expiresAt` says until when.
 
@@ -66,7 +66,7 @@ retry-after    : 30
 ```
 
 - `started`: `true` when the crawl exists. It is `false` when another call is still starting it. Then send the same request again, without [start](#start) set to `false`: until the crawl exists, such a call answers [ECRAWLNOTFOUND](/docs/api/basics/error-codes#ecrawlnotfound).
-- `total`: how many pages it is going to request, or `null` while it is still listing them.
+- `total`: how many pages it is going to request, or `null` while it is still listing them. With [depth](#depth), it grows while the crawl runs.
 - `completed`: how many pages succeeded so far.
 - `failed`: how many pages ended with an error so far. `completed` and `failed` together are the finished pages.
 
@@ -114,14 +114,14 @@ The answer is a `200`. This one shows 2 of its 50 pages:
 
 - `total`, `completed` and `failed`: the same counts as before.
 - `stopped`: `null` when it went through every page, or [why it stopped](#when-a-crawl-stops) before.
-- `pages`: the pages, sorted by URL.
+- `pages`: the pages, sorted by URL. With [depth](#depth), they are sorted by round first.
   - `url`: the address of the page.
   - `statusCode`: the HTTP status the page answered, or `null` when there is none.
   - `data`: what the same request for that page alone returns in `data`, or `null` when it failed.
   - `error`: why the page failed, as a `code` and a `message`, or `null`.
 - `cursor`: the value to send to [get the next pages](#get-every-page), or `null` when there are no more.
 - `errors`: what could not be read while it [listed the pages](#when-pages-are-missing). It is empty when everything was read.
-- `truncated`: `true` when the site has, or may have, pages that the crawl did not list, because of your `limit`, because the listing stopped early, because `errors` has an entry, or because no sitemap could be read.
+- `truncated`: `true` when the site has, or may have, pages that the crawl did not list, because of your `limit`, because the listing stopped early, because `errors` has an entry, or because no sitemap could be read. With [depth](#depth), a site without a sitemap doesn't set it, and a link that was left out does.
 - `disallowed`: how many of the pages it found `robots.txt` does not allow. They are not in `total`.
 - `endedAt`: when the crawl ended.
 - `expiresAt`: when the pages are deleted.
@@ -178,7 +178,7 @@ The codes are the [ones of sitemap](/docs/api/parameters/sitemap#error-codes). T
 
 The crawl follows the rules of `robots.txt` for `Microlink`, or the ones for `*` when there are none. A `robots.txt` that answers a 4xx, such as 403, 404 or 429, allows every page.
 
-When no sitemap can be read, the crawl requests only the pages linked from the `url` you send. `truncated` is then `true`, because the site may have more pages.
+When no sitemap can be read, the crawl requests only the pages linked from the `url` you send. `truncated` is then `true`, because the site may have more pages. To go on from those pages to the ones they link to, set [depth](#depth).
 
 To know how many pages a site has, use [sitemap](/docs/api/parameters/sitemap).
 
@@ -190,9 +190,37 @@ In a raw URL, write each option with a dot, such as `crawl.limit=100`.
 
 Type: <Type children='<number>'/>
 
-Required. The most pages the crawl requests, from 1 to 10,000. Pages are taken in the order of their URL, so use [include](#include) to choose which ones.
+Required. The most pages the crawl requests, from 1 to 10,000. Pages are taken in the order of their URL, so use [include](#include) to choose which ones. With [depth](#depth), the listed pages come first, then the ones found in their links.
 
 It is not the same as in [sitemap](/docs/api/parameters/sitemap), where `limit` is for one answer and `total` counts every page that matches. Here `limit` is for the whole crawl, and `total` counts the pages it found up to that number. To get fewer pages in each answer, use [pageSize](#pagesize).
+
+### depth
+
+Type: <Type children='<number>'/>
+
+How many links away from the start the crawl goes, a whole number from 1 to 5. Without it, the crawl requests only the pages it lists, and it doesn't follow their links.
+
+Use it when a site has no sitemap, or when the sitemap leaves pages out. This site has none, and its list of books goes on for many pages. Each one links to the next, so with a `depth` of 2 the crawl gets to the third:
+
+<MultiCodeEditorInteractive mqlCode={{
+    url: 'https://books.toscrape.com',
+    crawl: {
+      include: '/catalogue/page-*',
+      limit: 50,
+      depth: 2
+    },
+    markdown: true
+  }} />
+
+It starts from the page at [url](/docs/api/parameters/url) and the pages that [sitemap](/docs/api/parameters/sitemap#where-the-pages-come-from) lists. Then it follows the links on the same site that `robots.txt` allows and that [include](#include) and [exclude](#exclude) want. The page at `url` is requested even when those patterns leave it out, because its links are the way in.
+
+It ends when it has `limit` pages, when it is `depth` links away from the start, or when no page adds a new link.
+
+- **The total grows.** While the crawl runs, `total` counts the pages found so far. It is final only in the `200`, which has `endedAt`.
+- **Pages left out.** `truncated` is `true` when your `limit`, or a limit of ours, left a link out, or when the links of a page were lost. It is never `true` because of `depth`: pages farther away are the ones you chose not to get.
+- **Order.** The crawl goes in rounds: first the start, then links found in the pages before. `pages` is sorted by round, then by how many links away each page is, then by URL. Another crawl of a site that didn't change has the same pages in the same order, except when your requests run out in the middle of a round.
+- **Price.** Each page is 1 request, and its links cost nothing more. A page that an ordinary request left in the [cache](/docs/api/basics/cache) is read again, so it counts.
+- **Endless addresses.** Some sites make new addresses without end. The crawl limits how many similar ones it takes, but when they look exactly like the sections of the site, they can still take most of `limit`. Leave them out with `exclude`.
 
 ### include
 
@@ -319,7 +347,7 @@ The body is the same as the [final answer](#when-it-ends), up to about 8 MB. Whe
 
 The same request reads the crawl that is running or kept. These make it another crawl, and its pages are requested again:
 
-- another `url`, `limit`, `include` or `exclude`. The order of the patterns doesn't matter;
+- another `url`, `limit`, `depth`, `include` or `exclude`. The order of the patterns doesn't matter;
 - another value of a parameter or [header](/docs/api/parameters/headers) that changes the result of a page, such as [markdown](/docs/api/parameters/markdown), [filter](/docs/api/parameters/filter) or [cacheKey](/docs/api/parameters/cacheKey);
 - another API key or, on the free endpoint, another IP address.
 
@@ -348,7 +376,7 @@ Once a crawl expires, the same request starts a new one. To start one sooner, se
 Each of these counts as 1 request:
 
 - the call that starts the crawl;
-- each page it requests, also when it fails, except the ones served from the [cache](/docs/api/basics/cache) at the edge;
+- each page it requests, also when it fails, except the ones served from the [cache](/docs/api/basics/cache) at the edge. With [depth](#depth), a page that an ordinary request left there counts too;
 - each call that reads the progress or the pages, one for each `cursor` included.
 
 With an API key, a call counts whatever it answers, errors included. On the free endpoint, a call that answers [EINVALQUERY](/docs/api/basics/error-codes#einvalquery) or [ECONCURRENCY](/docs/api/basics/error-codes#econcurrency) doesn't count.
@@ -376,7 +404,8 @@ To get the pages without a request, set a [webhook](#webhook) in the first call.
 - Up to 10 pages of a site are requested at once, shared by everyone who crawls that site. All your crawls together use at most half of the [concurrent requests](/docs/api/basics/rate-limit) of your plan, and the other half stays free.
 - Each page has the [timeout](/docs/api/parameters/timeout) of a normal request.
 - A crawl ends after 24 hours at most. Then `stopped` is <Type children="'time'"/>.
-- It reads only the pages that sitemap lists, so the [limits of sitemap](/docs/api/parameters/sitemap#limits) apply. It doesn't follow links from page to page, and it doesn't include subdomains.
+- It lists the pages as sitemap does, so the [limits of sitemap](/docs/api/parameters/sitemap#limits) apply.
+- It follows links only with [depth](#depth), up to 5 away from the start, and it doesn't include subdomains.
 
 ## Rejected requests
 
@@ -384,6 +413,7 @@ These fail with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery), and not
 
 - A `crawl` without `limit`, or with an option that does not exist.
 - A `limit` or a `pageSize` that is not a whole number from 1 to 10,000, or a `start` that is not `true` or `false`.
+- A `depth` that is not a whole number from 1 to 5. The message ends in `must be a whole number from 1 to 5`.
 - More than 20 patterns in `include` or `exclude`, or a pattern that does not start with `/`, has a `?` or `#`, or is over 2,048 characters.
 - A `cursor` that Microlink did not return.
 - `crawl` together with [force](/docs/api/parameters/force), [embed](/docs/api/parameters/embed), `stream` or [sitemap](/docs/api/parameters/sitemap).

@@ -63,7 +63,7 @@ const FREE_REQUESTS_PER_MONTH = formatNumber(
   FREE_PLAN_REQUESTS_PER_DAY * DAYS_PER_MONTH
 )
 
-export const DIRECT_ANSWER = `Microlink is a Firecrawl alternative for long PDFs and structured data: one request per URL, at one flat price, proxy included. Firecrawl adds 1 credit per PDF page and ${LLM_FORMAT_SURCHARGE} per page to extract JSON with AI, but it is the better pick for scanned PDFs, following links across a site, or plain pages at\u00a0volume.`
+export const DIRECT_ANSWER = `Microlink is a Firecrawl alternative for long PDFs and structured data: one request per URL, at one flat price, proxy included. Firecrawl adds 1 credit per PDF page and ${LLM_FORMAT_SURCHARGE} per page to extract JSON with AI, but it is the better pick for scanned PDFs or plain pages at\u00a0volume.`
 
 const PDF_JOB_MATH = `Converting ${formatNumber(
   PDF_JOB_REPORTS
@@ -256,9 +256,9 @@ export const FAQ_ITEMS = [
       <>
         <div>
           Both crawl a site. Microlink’s <Link href='/crawl'>crawl</Link>{' '}
-          requests the pages in its sitemap, and Firecrawl also follows links.
-          Monitoring is Firecrawl’s territory: Microlink does not watch pages
-          for&nbsp;changes.
+          requests the pages in its sitemap, and follows links when you set a
+          depth. Firecrawl follows links too. Monitoring is Firecrawl’s
+          territory: Microlink does not watch pages for&nbsp;changes.
         </div>
         <div>
           Search is covered: <Link href='/search'>Microlink&nbsp;Search</Link>{' '}
@@ -506,7 +506,7 @@ const COMPARISON_DATA = [
     href: '/crawl',
     microlink: true,
     firecrawl: true,
-    note: 'Microlink requests the pages in the sitemap. Firecrawl also follows links from page to\u00a0page.'
+    note: 'Both read the sitemap and follow links. Microlink follows them when you set a depth, up to 5 pages\u00a0deep.'
   },
   {
     feature: 'Change monitoring &\u00a0alerts',
@@ -616,7 +616,7 @@ const HONESTY_ITEMS = [
   {
     title: 'Discovery and change\u00a0monitoring',
     description:
-      'Firecrawl bundles search\u2011and\u2011scrape in one call, follows links to pages that no sitemap lists, orders the pages of a site by a search text, and watches pages for changes with webhook, email, and Slack alerts. Microlink lists the pages in the sitemap of a site, or the links of one page when there is none, crawls them, and leaves scheduling and diffing to\u00a0you.'
+      'Firecrawl bundles search\u2011and\u2011scrape in one call, orders the pages of a site by a search text, and watches pages for changes with webhook, email, and Slack alerts. Microlink lists the pages in the sitemap of a site, or the links of one page when there is none, crawls them, follows their links when you set a depth, and leaves scheduling and diffing to\u00a0you.'
   },
   {
     title: 'Natural\u2011language\u00a0extraction',
@@ -673,6 +673,6 @@ export const HONESTY = {
     </>
   ),
   caption:
-    'Firecrawl follows links across a site, monitors pages, reads scanned PDFs, and prices plain pages low. These are the jobs where that\u00a0wins.',
+    'Firecrawl monitors pages, reads scanned PDFs, and prices plain pages low. These are the jobs where that\u00a0wins.',
   items: HONESTY_ITEMS
 }
