@@ -36,7 +36,7 @@ curl -G https://pro.microlink.io \
 
 It uses an API key, so it goes to `pro.microlink.io`. Without one, use `api.microlink.io` and leave out the header. The free endpoint can crawl too, but its 5 requests a day cover only the start, three pages and one check.
 
-The first answer is a `202`. The `Retry-After` header says how many seconds to wait, and `total` is the number of pages the crawl will request. It is `null` while the API is still listing them:
+The first answer is a `202`. The `Retry-After` header says how many seconds to wait, and `total` is the number of pages the crawl will request, or `null` while the API is still listing them:
 
 ```json
 {
@@ -56,7 +56,7 @@ The first answer is a `202`. The `Retry-After` header says how many seconds to w
 
 Send the same request again after the wait. Each call counts as a request, so asking sooner only costs more.
 
-When the crawl ends, the same request answers `200` with the pages. This answer is cut short: each `data` shows only its `title` and `markdown`, and the Markdown is replaced by `…`.
+When the crawl ends, the same request answers `200` with the pages. This answer is cut short: the `data` of each page shows only its `title` and `markdown`, and the Markdown is replaced by `…`.
 
 ```json
 {
