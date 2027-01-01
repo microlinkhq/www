@@ -280,6 +280,21 @@ test('EIMAGESIZE documents the side and pixel limits of a capture', () => {
   )
 })
 
+test('EURITOOLONG scopes the URL limit to the Pro endpoint', () => {
+  const section = sectionOf(
+    'src/content/docs/api/basics/error-codes.md',
+    'EURITOOLONG'
+  )
+  expect(section).toContain('The URL is longer than 16,384 characters.')
+  expect(section).toContain('On `pro.microlink.io`')
+  expect(section).toContain('status `414`')
+  expect(openApiCodes).toContain('EURITOOLONG')
+  expect(getErrorMeta('EURITOOLONG')).toEqual({
+    title: 'URL too long',
+    showRetry: false
+  })
+})
+
 test('EUNREACHABLE covers both no response and an undisplayable error status', () => {
   const section = sectionOf(
     'src/content/docs/api/basics/error-codes.md',

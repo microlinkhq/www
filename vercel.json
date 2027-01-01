@@ -903,6 +903,10 @@
       "destination": "/docs/api/basics/error-codes#eunreachable"
     },
     {
+      "source": "/euritoolong",
+      "destination": "/docs/api/basics/error-codes#euritoolong"
+    },
+    {
       "source": "/ettl",
       "destination": "/docs/api/basics/error-codes#ettl"
     },
