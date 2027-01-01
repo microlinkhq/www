@@ -214,7 +214,7 @@ Use it when a site has no sitemap, or when the sitemap leaves pages out. This si
 
 The home page of that site has more than 50 links, so without `include` the crawl would reach its `limit` before it got to the third page.
 
-It starts from the page at [url](/docs/api/parameters/url) and the pages that [sitemap](/docs/api/parameters/sitemap#where-the-pages-come-from) lists. Then it follows the links on the same site that `robots.txt` allows and that [include](#include) and [exclude](#exclude) want. When `url` has a path, it follows only links to that page and the ones [under it](/docs/api/parameters/sitemap#where-the-pages-come-from). The page at `url` is requested even when those patterns leave it out, because its links are the way in.
+It starts from the page at [url](/docs/api/parameters/url) and the pages that [sitemap](/docs/api/parameters/sitemap#where-the-pages-come-from) lists. Then it follows the links on the same site that `robots.txt` allows and that [include](#include) and [exclude](#exclude) want. When `url` has a path, it follows only links to that page and the ones under it. The page at `url` is requested even when those patterns leave it out, because its links are the way in.
 
 It ends when it has `limit` pages, when it is `depth` links away from the start, or when no page adds a new link.
 

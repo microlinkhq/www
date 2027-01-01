@@ -43,7 +43,7 @@ describe('the crawl parameter page', () => {
   })
 
   test.each([
-    'it follows only links to that page and the ones [under it]',
+    'it follows only links to that page and the ones under it',
     'or when the crawl [stopped](#when-a-crawl-stops) before it followed them all',
     'The page at `url` comes first',
     "A missing sitemap then doesn't set `truncated`",
