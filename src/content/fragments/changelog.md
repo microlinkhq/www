@@ -1,5 +1,11 @@
+### January 2027
+
+- **New** [Microlink Blog](/blog): Published [Introducing crawl](/blog/introducing-crawl).
+
 ### December 2026
 
+- **New** [Microlink MCP](/docs/api/getting-started/mcp): Added `microlink_crawl` to read the pages of a site in the background.
+- **New** [Microlink API](/docs/api/parameters/crawl): Added the [crawl](/docs/api/parameters/crawl) parameter to run a request on every page of a site, also as a [method of the SDK](/docs/sdk/methods/crawl) and in the CLI.
 - **New** [Microlink Blog](/blog): Published [Introducing sitemap](/blog/introducing-sitemap).
 - **New** [Microlink MCP v4](/docs/api/getting-started/mcp#read-pages-and-find-data): Added `microlink_sitemap` to list the pages of a site. It replaces the `sitemap` action of `microlink_seo`, as [Update from version 3](/docs/api/getting-started/mcp#update-from-version-3) says.
 - **New** [Microlink API](/docs/api/parameters/sitemap): Added the [sitemap](/docs/api/parameters/sitemap) parameter to list the pages of a site, also as a [method of the SDK](/docs/sdk/methods/sitemap).
