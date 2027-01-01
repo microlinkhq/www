@@ -46,6 +46,7 @@ describe('the crawl parameter page', () => {
     'it follows only links to that page and the ones under it',
     'or when the crawl [stopped](#when-a-crawl-stops) before it followed them all',
     'The page at `url` comes first',
+    'a `depth` of 1 reaches only the links of the page at `url`',
     "A missing sitemap then doesn't set `truncated`",
     'without `include` the crawl would reach its `limit` before it got to the third page'
   ])('says about a depth that %s', sentence => {

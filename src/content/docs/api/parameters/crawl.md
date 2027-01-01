@@ -216,6 +216,8 @@ The home page of that site has more than 50 links, so without `include` the craw
 
 It starts from the page at [url](/docs/api/parameters/url) and the pages that [sitemap](/docs/api/parameters/sitemap#where-the-pages-come-from) lists. Then it follows the links on the same site that `robots.txt` allows and that [include](#include) and [exclude](#exclude) want. When `url` has a path, it follows only links to that page and the ones under it. The page at `url` is requested even when those patterns leave it out, because its links are the way in.
 
+On a site with no sitemap, a `depth` of 1 reaches only the links of the page at `url`. To go further, set it to 2 or more.
+
 It ends when it has `limit` pages, when it is `depth` links away from the start, or when no page adds a new link.
 
 - **The total grows.** While the crawl runs, `total` counts the pages found so far. It is final only in the `200`, which has `endedAt`.
