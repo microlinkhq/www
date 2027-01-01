@@ -26,7 +26,7 @@ Starting today, the Microlink API can run a request on every page of a website. 
 Add `crawl.limit` to a request, and the API starts the crawl. `limit` is required, and it sets the most pages to request, from 1 to 10,000. `crawl.include` keeps only the pages whose path matches. This request asks for the first two blog posts whose path starts with `/blog/introducing-`, and gets their Markdown:
 
 ```bash
-curl -G https://pro.microlink.io \
+curl -i -G https://pro.microlink.io \
   -H "x-api-key: $MICROLINK_API_KEY" \
   -d url=https://microlink.io \
   -d 'crawl.include=/blog/introducing-*' \
@@ -157,7 +157,7 @@ The pages are kept for 24 hours after you first read them. If nobody reads them,
 
 The same request returns the kept crawl instead of starting a new one, so check `endedAt` when the age of the pages matters. After they expire, the same request starts a new crawl, and every page costs again. To read a crawl without ever starting one, set `crawl.start` to `false`. When there is no crawl to read, the API answers `ECRAWLNOTFOUND`.
 
-Or set `detach.webhook` in the first call, and the API posts the answer to your URL when the crawl ends. If that first call answers `200` at once, nothing is posted. The URL must be `https` and resolve to a public address. The request needs an API key, which signs each delivery: the `webhook-signature` header is an HMAC-SHA256 of the message id, the timestamp and the body, keyed with that key. A webhook delivery is free.
+Or set `detach.webhook` in the first call, and the API posts the answer to your URL when the crawl ends. If that first call answers `200` at once, nothing is posted: read the pages from that answer. The URL must be `https` and resolve to a public address. The request needs an API key, which signs each delivery: the `webhook-signature` header is an HMAC-SHA256 of the message id, the timestamp and the body, keyed with that key. A webhook delivery is free.
 
 ## A 606-page site finishes in under three minutes
 
