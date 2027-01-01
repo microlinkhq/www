@@ -39,6 +39,7 @@ const ERROR_META = {
   ENETWORK: { title: 'Network needs an API key', showRetry: false },
   EPROMPT: { title: 'Prompt needs a paid plan', showRetry: false },
   EUNREACHABLE: { title: 'URL is unreachable', showRetry: false },
+  EURITOOLONG: { title: 'URL too long', showRetry: false },
   EMPTY_MARKDOWN: {
     title: 'This URL couldn\u2019t be analyzed',
     showRetry: true

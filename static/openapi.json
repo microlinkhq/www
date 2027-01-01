@@ -1554,6 +1554,16 @@
               }
             }
           },
+          "414": {
+            "description": "The request URL is longer than the Pro endpoint accepts, 16,384 characters. Code: EURITOOLONG.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
           "422": {
             "description": "The target url answered, but it cannot produce the requested result. Typical codes: EDOWNLOAD, EHTMLNESTED, EPAGERANGE, EPDFTOOLARGE.",
             "content": {
@@ -1911,6 +1921,7 @@
               "ERATE",
               "ETIMEOUT",
               "EUNREACHABLE",
+              "EURITOOLONG",
               "ETTL",
               "ESTTL"
             ],

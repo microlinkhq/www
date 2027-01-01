@@ -227,6 +227,9 @@ export const buildOpenApi = ({ parameters, errorCodes }) => ({
           408: errorResponse(
             'The request reached its timeout. Typical codes: ETIMEOUT, EBRWSRTIMEOUT.'
           ),
+          414: errorResponse(
+            'The request URL is longer than the Pro endpoint accepts, 16,384 characters. Code: EURITOOLONG.'
+          ),
           422: errorResponse(
             'The target url answered, but it cannot produce the requested result. Typical codes: EDOWNLOAD, EHTMLNESTED, EPAGERANGE, EPDFTOOLARGE.'
           ),
