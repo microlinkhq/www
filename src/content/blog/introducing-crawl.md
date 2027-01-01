@@ -36,7 +36,7 @@ curl -G https://pro.microlink.io \
 
 It uses an API key, so it goes to `pro.microlink.io`. Without one, use `api.microlink.io` and leave out the header. The free endpoint can crawl too, but its 5 requests a day cover only the start, three pages and one check.
 
-The first answer is a `202`. The `Retry-After` header says how many seconds to wait, and `total` is the number of pages the crawl will request:
+The first answer is a `202`. The `Retry-After` header says how many seconds to wait, and `total` is the number of pages the crawl will request. It is `null` while the API is still listing them:
 
 ```json
 {
@@ -56,7 +56,7 @@ The first answer is a `202`. The `Retry-After` header says how many seconds to w
 
 Send the same request again after the wait. Each call counts as a request, so asking sooner only costs more.
 
-When the crawl ends, the same request answers `200` with the pages. This answer is cut short: the Markdown of each page is shown as `…`.
+When the crawl ends, the same request answers `200` with the pages. This answer is cut short: each `data` shows only its `title` and `markdown`, and the Markdown is replaced by `…`.
 
 ```json
 {
@@ -98,7 +98,9 @@ When the crawl ends, the same request answers `200` with the pages. This answer 
 }
 ```
 
-`truncated` is `true` because the crawl stopped at your limit, and the site may have more pages. `cursor` is `null`, so there are no more pages to read.
+`truncated` is `true` because the crawl stopped at your limit, and the site may have more pages.
+
+One answer holds up to about 8 MB of pages. When there are more, `cursor` has a value: send the same request with it to read the next ones. Here it is `null`, so there are no more pages to read.
 
 ## The SDK waits for the crawl
 
@@ -145,19 +147,17 @@ if (crawl.truncated) console.warn('The site may have more pages', crawl.errors)
 
 ## Every page is a full request, and each one costs 1
 
-Each page is a full request.
-
 A page takes the same parameters as a normal request: `markdown`, `data`, `screenshot`, `pdf` or the metadata you get by default. A page that fails never fails the crawl. Its `error.code` says why: `ENOTFOUND` means the page answered 404 or 410, `ETOOLARGE` means its result is over 8 MB, and `ELOST` means the result was lost, so the page is not requested again.
 
 The call that starts the crawl is 1 request. Each call that checks it or reads its pages is 1 request. Each page is 1 request, also when it fails, except the pages the edge cache already has. A crawl of 50 pages that you check 3 times takes about 54 requests. A webhook needs no checks, so the same crawl takes about 51.
 
 ## The pages wait for you, or for a webhook
 
-The pages are kept for 24 hours after you first read them. If nobody reads them, they are kept for 28 days after the crawl ends.
+The pages are kept for 24 hours after you first read them. If nobody reads them, they are kept for 28 days after the crawl ends. A crawl where no page succeeded is kept for 24 hours after it ends, read or not.
 
 The same request returns the kept crawl instead of starting a new one, so check `endedAt` when the age of the pages matters. After they expire, the same request starts a new crawl, and every page costs again. To read a crawl without ever starting one, set `crawl.start` to `false`. When there is no crawl to read, the API answers `ECRAWLNOTFOUND`.
 
-Or set `detach.webhook` in the first call, and the API posts the answer to your URL when the crawl ends. The URL must be `https` and resolve to a public address. The request needs an API key, which signs each delivery: the `webhook-signature` header is an HMAC-SHA256 of the message id, the timestamp and the body, keyed with that key. A webhook delivery is free.
+Or set `detach.webhook` in the first call, and the API posts the answer to your URL when the crawl ends. If that first call answers `200` at once, nothing is posted. The URL must be `https` and resolve to a public address. The request needs an API key, which signs each delivery: the `webhook-signature` header is an HMAC-SHA256 of the message id, the timestamp and the body, keyed with that key. A webhook delivery is free.
 
 ## A 606-page site finishes in under three minutes
 
@@ -170,7 +170,7 @@ We crawled microlink.io on December 31, 2026, on production.
 
 ## The terminal and your AI agent can crawl too
 
-The CLI has a `crawl` command with the same options, and it prints the answer as JSON:
+The CLI has a `crawl` command with the same options, and it prints the same result as the SDK, as JSON:
 
 ```bash
 npx microlink.io crawl https://microlink.io --limit=3 --include='/blog/introducing-*' --meta=false --data='{"markdown":{"attr":"markdown"}}'
@@ -178,7 +178,7 @@ npx microlink.io crawl https://microlink.io --limit=3 --include='/blog/introduci
 
 Version 4.3.0 of the [Microlink MCP](/docs/api/getting-started/mcp) has a `microlink_crawl` tool. It reads the metadata, Markdown or your own fields of up to 10,000 pages of a site, in the background.
 
-Run the first example on this page with a small limit, then read:
+Run the first example on this page with your own `url` and `include`, then read:
 
 - The [crawl](/docs/api/parameters/crawl) parameter: every option, every error code, and a complete loop in Python.
 - The [crawl](/docs/sdk/methods/crawl) method: the result, and how to stop waiting and come back later.
