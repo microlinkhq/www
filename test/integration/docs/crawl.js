@@ -42,6 +42,15 @@ describe('the crawl parameter page', () => {
     expect(page).toContain('must be a whole number from 1 to 5')
   })
 
+  test.each([
+    'it follows only links to that page and the ones [under it]',
+    'or when the crawl [stopped](#when-a-crawl-stops) before it followed them all',
+    'The page at `url` comes first',
+    "A missing sitemap then doesn't set `truncated`"
+  ])('says about a depth that %s', sentence => {
+    expect(page).toContain(sentence)
+  })
+
   test.each(LANGUAGES)('%s sends every option of each example', language => {
     expect(crawlExamples()).not.toHaveLength(0)
     for (const { url, ...options } of crawlExamples()) {

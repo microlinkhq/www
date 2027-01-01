@@ -178,7 +178,7 @@ The codes are the [ones of sitemap](/docs/api/parameters/sitemap#error-codes). T
 
 The crawl follows the rules of `robots.txt` for `Microlink`, or the ones for `*` when there are none. A `robots.txt` that answers a 4xx, such as 403, 404 or 429, allows every page.
 
-When no sitemap can be read, the crawl requests only the pages linked from the `url` you send. `truncated` is then `true`, because the site may have more pages. To go on from those pages to the ones they link to, set [depth](#depth).
+When no sitemap can be read, the crawl requests only the pages linked from the `url` you send. `truncated` is then `true`, because the site may have more pages. To go on from those pages to the ones they link to, set [depth](#depth). A missing sitemap then doesn't set `truncated`.
 
 To know how many pages a site has, use [sitemap](/docs/api/parameters/sitemap).
 
@@ -212,13 +212,13 @@ Use it when a site has no sitemap, or when the sitemap leaves pages out. This si
     markdown: true
   }} />
 
-It starts from the page at [url](/docs/api/parameters/url) and the pages that [sitemap](/docs/api/parameters/sitemap#where-the-pages-come-from) lists. Then it follows the links on the same site that `robots.txt` allows and that [include](#include) and [exclude](#exclude) want. The page at `url` is requested even when those patterns leave it out, because its links are the way in.
+It starts from the page at [url](/docs/api/parameters/url) and the pages that [sitemap](/docs/api/parameters/sitemap#where-the-pages-come-from) lists. Then it follows the links on the same site that `robots.txt` allows and that [include](#include) and [exclude](#exclude) want. When `url` has a path, it follows only links to that page and the ones [under it](/docs/api/parameters/sitemap#where-the-pages-come-from). The page at `url` is requested even when those patterns leave it out, because its links are the way in.
 
 It ends when it has `limit` pages, when it is `depth` links away from the start, or when no page adds a new link.
 
 - **The total grows.** While the crawl runs, `total` counts the pages found so far. It is final only in the `200`, which has `endedAt`.
-- **Pages left out.** `truncated` is `true` when your `limit`, or a limit of ours, left a link out, or when the links of a page were lost. It is never `true` because of `depth`: pages farther away are the ones you chose not to get.
-- **Order.** The crawl goes in rounds: first the start, then links found in the pages before. `pages` is sorted by round, then by how many links away each page is, then by URL. Another crawl of a site that didn't change has the same pages in the same order, except when your requests run out in the middle of a round.
+- **Pages left out.** `truncated` is `true` when your `limit`, or a limit of ours, left a link out, when the links of a page were lost, or when the crawl [stopped](#when-a-crawl-stops) before it followed them all. It is never `true` because of `depth`: pages farther away are the ones you chose not to get.
+- **Order.** The crawl goes in rounds: first the start, then links found in the pages before. `pages` is sorted by round, then by how many links away each page is, then by URL. The page at `url` comes first. Another crawl of a site that didn't change has the same pages in the same order, except when your requests run out in the middle of a round.
 - **Price.** Each page is 1 request, and its links cost nothing more. A page that an ordinary request left in the [cache](/docs/api/basics/cache) is read again, so it counts.
 - **Endless addresses.** Some sites make new addresses without end. The crawl limits how many similar ones it takes, but when they look exactly like the sections of the site, they can still take most of `limit`. Leave them out with `exclude`.
 

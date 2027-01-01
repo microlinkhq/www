@@ -193,9 +193,9 @@ export const FAQ_ITEMS = [
     answer: (
       <div>
         Yes, with <Link href='/docs/api/parameters/crawl#depth'>depth</Link>.
-        The crawl then follows links on the same site, from 1 to 5 away from
-        where it starts. It stops at your limit, and each page it finds is one
-        request.
+        The crawl then follows links on the same site, under the address you
+        send, from 1 to 5 away from where it starts. It stops at your limit, and
+        each page it finds is one request.
       </div>
     )
   },

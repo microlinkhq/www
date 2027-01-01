@@ -236,6 +236,7 @@ describe('/crawl', () => {
     expect(microlink).toBe('Sitemap and links')
     expect(note).toContain('when you set a depth')
     expect(text).toContain('from 1 to 5 away')
+    expect(text).toContain('under the address you send')
     expect(html).toContain('/docs/api/parameters/crawl#depth')
   })
 

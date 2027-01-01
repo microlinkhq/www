@@ -164,8 +164,8 @@ export const LIMITS = {
       title: 'It doesn’t follow links',
       description: (
         <>
-          One request won’t open the links of a page to find more. To follow
-          them, use crawl with a{' '}
+          Reading a page won’t open its links to find more. To follow them, use
+          crawl with a{' '}
           <Link href='/docs/api/parameters/crawl#depth'>depth</Link>. To only
           list the pages of a site, use the{' '}
           <Link href='/tools/sitemap'>sitemap tool</Link>.
