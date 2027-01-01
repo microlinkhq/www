@@ -667,6 +667,16 @@ try {
 }
 ```
 
+## EURITOOLONG
+
+**Message**
+
+The URL is longer than 16,384 characters.
+
+**Solution**
+
+The whole request URL, the API address and every query parameter included, is longer than 16,384 characters, so the request is answered with status `414` before it reaches the API. The API only takes `GET` requests, so shorten the URL: minify long [function](/docs/api/parameters/function) code, send fewer [data](/docs/api/parameters/data) rules, or split the work into several requests.
+
 ## ETTL
 
 **Message**
