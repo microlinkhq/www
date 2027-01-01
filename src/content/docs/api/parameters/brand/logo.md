@@ -54,7 +54,21 @@ Each variant has:
 
 A variant the page does not have is `null`.
 
-The wordmark is taken from the logo the page declares, a logo `<img>` in the header, or the inline `<svg>` of the header link to the home page. An inline SVG comes back as a `data:image/svg+xml;base64,...` URL, rebuilt from its shapes, gradients, text, clip paths and masks, so an `xlink:href` attribute appears as `href` and every `id` is renamed. Only an SVG that rebuilds that way is returned: one with a `<style>`, a script, a link, an animation, an external reference, a stroke or a filter gives a `null` wordmark.
+The wordmark is the first of these that gives a wide image:
+
+1. The logo the page declares, a logo `<img>` in the header, or the inline `<svg>` of the header link to the home page.
+2. A `data:` SVG `<img>` inside that link.
+3. A CSS `background-image` of that link, set inline or by one of the page's stylesheets.
+4. The logo as a browser draws it. A request that reads only the logo opens the page for this step, unless [prerender](/docs/api/parameters/prerender) is `false`.
+5. A screenshot of that logo and the text beside it.
+
+The `url` is one of three kinds:
+
+- An `http` or `https` URL of the image.
+- A `data:image/svg+xml;base64,...` URL. The SVG is rebuilt from its shapes, gradients, text, clip paths and masks, so an `xlink:href` attribute appears as `href` and every `id` is renamed. An SVG with a `<style>`, a script, a link, an animation, an external reference, a stroke or a filter is never returned as SVG.
+- A `data:image/png;base64,...` URL, the screenshot of step 5.
+
+The `wordmark` is `null` when none of the steps gives a wide image, or when the browser cannot read the page.
 
 Combine it with [embed](/docs/api/parameters/embed) to get the logo image as the response body:
 

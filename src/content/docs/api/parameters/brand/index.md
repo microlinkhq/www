@@ -216,7 +216,7 @@ A brand request counts as one request, like a screenshot. Adding [screenshot](/d
 
 ## Errors
 
-The colors, typography, layout and components are read from the rendered page, with its stylesheets and fonts loaded. For that reason, a brand that reads any of them together with [prerender](/docs/api/parameters/prerender) set to `false` fails with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery). A brand that reads only the [logo](/docs/api/parameters/brand/logo) opens no browser page, so it accepts `prerender: false`:
+The colors, typography, layout and components are read from the rendered page, with its stylesheets and fonts loaded. For that reason, a brand that reads any of them together with [prerender](/docs/api/parameters/prerender) set to `false` fails with [EINVALQUERY](/docs/api/basics/error-codes#einvalquery). A brand that reads only the [logo](/docs/api/parameters/brand/logo) accepts `prerender: false` and then opens no browser page. Without it, a page is opened only when the [wordmark](/docs/api/parameters/brand/logo) is not found in the HTML or its stylesheets:
 
 <MultiCodeEditorInteractive mqlCode={{ url: 'https://stripe.com', brand: { logo: true, colors: false, typography: false, layout: false, components: false }, prerender: false }} />
 
