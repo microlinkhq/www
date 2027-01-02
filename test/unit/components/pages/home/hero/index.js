@@ -12,7 +12,9 @@ import microlink from '../../../../../../src/helpers/microlink'
 import { browserTab } from '../../../../../utils/browser-tabs'
 import { mountInFakeDom } from '../../../../../utils/fake-dom'
 
-vi.mock('helpers/gtag', () => ({ trackEvent: () => {} }))
+const { trackEvent } = vi.hoisted(() => ({ trackEvent: vi.fn() }))
+
+vi.mock('helpers/gtag', () => ({ trackEvent }))
 vi.mock('components/pages/home/overlay', () =>
   import('components/pages/home/overlay?css-prop')
 )
@@ -439,6 +441,26 @@ describe('writing a prompt', () => {
     live[0].succeed('live result')
     await until(() => page.text().includes('live result'))
     expect(page.document.activeElement).not.toBe(editor())
+  })
+
+  test('stepping back through history runs again without reporting a result', async () => {
+    await mountHero()
+    await typeAndRun(TYPED_PROMPT)
+    await page.run(() => live[0].succeed('live result'))
+    const results = () =>
+      trackEvent.mock.calls.filter(([name]) => name === 'hero run result')
+    expect(results()).toHaveLength(1)
+
+    trackEvent.mockClear()
+    await page.click(page.byLabel('Go back'), () => {}, {
+      stopPropagation () {}
+    })
+    await page.wait(1000)
+
+    expect(trackEvent).toHaveBeenCalledWith('hero navigate history', {
+      direction: expect.any(String)
+    })
+    expect(results()).toEqual([])
   })
 
   test('editing drops the running request and brings back the last result', async () => {

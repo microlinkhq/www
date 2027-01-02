@@ -265,8 +265,16 @@ const CYCLE = [
 
 const VERT_BORDER_ACTIVE = rgba(colors.grape7, 0.45)
 
+const sameQuery = (one, other) => one.toLowerCase() === other.toLowerCase()
+
+const ranExample = ({ action, url, query }, text) =>
+  action === 'search'
+    ? !sameQuery(query, searchDemoFor(text).example.query)
+    : !url
+
 const derive = (text, override) => {
-  const { action: v, url } = parse(text, { action: override })
+  const parsed = parse(text, { action: override })
+  const { action: v, url, matched } = parsed
   const fullUrl =
     v === 'search'
       ? searchDemoFor(text).url
@@ -278,6 +286,8 @@ const derive = (text, override) => {
     vertical: v,
     label: PRODUCTS[v].label,
     fullUrl,
+    actionMatched: matched || Boolean(override),
+    ranExample: ranExample(parsed, text),
     vertBorder: override ? VERT_BORDER_ACTIVE : colors.gray2
   }
 }

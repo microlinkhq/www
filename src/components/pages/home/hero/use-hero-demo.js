@@ -14,6 +14,7 @@ import {
 } from './constants'
 import { scrollCaretIntoView } from './composer'
 import { INITIAL_REQ, INITIAL_SNAPSHOT, loadingReq } from './requests'
+import { isVisitorRunResult, trackRun } from './run-event'
 import { readSharedState, writeSharedState } from './share-state'
 import { useSwapVeil } from './use-swap-veil'
 import { useAttractCycle } from './use-attract-cycle'
@@ -55,6 +56,7 @@ export const useHeroDemo = ({
   const [req, setReq] = useState(initial.req)
   const reqId = useRef(0)
   const trackReq = useCallback(update => {
+    if (isVisitorRunResult(update)) trackRun(update)
     setReq(current => trackRequestUpdate(current, update))
   }, [])
   const releaseLoading = () => trackReq(settleCancelledRequest)
@@ -175,7 +177,7 @@ export const useHeroDemo = ({
     closeMenu()
     writeSharedState(dText, dVert)
     runHistory.visit(dText, dVert)
-    runRequest(derive(dText, dVert))
+    runRequest({ ...derive(dText, dVert), source: 'input' })
   }
 
   const navigate = offset => {
@@ -278,7 +280,7 @@ export const useHeroDemo = ({
     if (chipRef.current) chipRef.current.focus()
     writeSharedState(text, vertical)
     runHistory.visit(text, vertical)
-    runRequest(derive(text, vertical))
+    runRequest({ ...derive(text, vertical), source: 'menu' })
   }
 
   const pickVertical = k => {

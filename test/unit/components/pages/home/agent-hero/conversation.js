@@ -55,10 +55,29 @@ vi.mock('components/pages/home/hero/result-contents', () => ({
   RateLimitedContent: () => <div data-rate-limited />
 }))
 
+const FOUND_DATA = {
+  screenshot: { screenshot: { url: '/shot.png' } },
+  animated: { screenshot: { animated: { url: '/shot.mp4' } } },
+  pdf: { pdf: { url: '/page.pdf' } },
+  brand: { brand: { logo: { icon: { url: '/icon.png' } } } },
+  markdown: { markdown: '# Title' },
+  html: { html: '<p>html</p>' },
+  text: { text: 'plain text' },
+  technologies: { insights: { technologies: [{ name: 'React' }] } },
+  function: { function: { value: 'returned' } },
+  video: { video: { url: '/clip.mp4' } },
+  audio: { audio: { url: '/song.mp3' } },
+  extract: { title: 'A product' },
+  sitemap: { urls: [{ loc: 'https://example.com/a' }] }
+}
+
 const ASKED = 'take screenshot of apple.com'
 const D = derive(ASKED)
 
-const render = (enabled, req = { status: 'success', D, body: {} }) =>
+const render = (
+  enabled,
+  req = { status: 'success', D, body: { data: FOUND_DATA.screenshot } }
+) =>
   renderToStaticMarkup(
     <Conversation asked={ASKED} req={req} enabled={enabled} onToggle={() => {}}>
       <input aria-label='composer' />
@@ -169,12 +188,13 @@ describe('Conversation', () => {
   test('names a real documented Microlink MCP tool and custom reply for every product', () => {
     for (const vertical of Object.keys(PRODUCTS)) {
       expect(DOCUMENTED_MCP_TOOLS.has(toolName(vertical)), vertical).toBe(true)
-      expect(
-        replyFor({
-          status: 'success',
-          D: { vertical, fullUrl: 'https://example.com' }
-        })
-      ).not.toBe('Here’s the result from example.com.')
+      const reply = replyFor({
+        status: 'success',
+        D: { vertical, fullUrl: 'https://example.com' },
+        body: { data: FOUND_DATA[vertical] }
+      })
+      expect(reply).toMatch(/^(Here|I ran)/)
+      expect(reply).not.toBe('Here’s the result from example.com.')
     }
     expect(
       replyFor({
@@ -185,6 +205,133 @@ describe('Conversation', () => {
     expect(toolName('animated')).toBe('microlink_screenshot')
     expect(toolName('pdf')).toBe('microlink_pdf')
     expect(toolName('text')).toBe('microlink_extract')
+  })
+
+  test('a page with no video file says so and offers to film the page', () => {
+    const D = derive('extract video of v0-kikofxcharts.vercel.app/charts')
+    expect(
+      replyFor({ status: 'success', D, body: { data: { video: null } } })
+    ).toBe(
+      'I couldn’t find a video file on v0-kikofxcharts.vercel.app. To film the page itself, ask for “record video of v0-kikofxcharts.vercel.app/charts”.'
+    )
+    expect(
+      derive('record video of v0-kikofxcharts.vercel.app/charts')
+    ).toMatchObject({
+      vertical: 'animated',
+      fullUrl: 'https://v0-kikofxcharts.vercel.app/charts'
+    })
+  })
+
+  test('a page with no audio file, or an empty result of any other product, is not announced as found', () => {
+    const fullUrl = 'https://example.com'
+    expect(
+      replyFor({
+        status: 'success',
+        D: { vertical: 'audio', fullUrl },
+        body: { data: {} }
+      })
+    ).toBe('I couldn’t find an audio file on example.com.')
+    expect(
+      replyFor({
+        status: 'success',
+        D: { vertical: 'markdown', fullUrl },
+        body: { data: {} }
+      })
+    ).toBe('I got nothing back from example.com.')
+  })
+
+  test('a prompt with no URL says an example page was used', () => {
+    const reply = replyFor({
+      status: 'success',
+      D: derive('Video de fxreplay'),
+      body: { data: { video: { url: 'https://cdn.example.com/clip.mp4' } } }
+    })
+    expect(reply).toBe(
+      'I couldn’t read a public URL in your message, so I used an example page. Add one, like example.com, to use yours. Here’s the video from youtube.com.'
+    )
+    expect(
+      replyFor({
+        status: 'success',
+        D: derive('take screenshot of localhost:3000'),
+        body: { data: FOUND_DATA.screenshot }
+      })
+    ).toContain('I couldn’t read a public URL in your message')
+    expect(
+      replyFor({ status: 'error', D: derive('Video de fxreplay') })
+    ).toContain('so I used an example page')
+    expect(
+      replyFor({
+        status: 'success',
+        D: derive('extract video of youtube.com/watch?v=dQw4w9WgXcQ'),
+        body: { data: { video: { url: 'https://cdn.example.com/clip.mp4' } } }
+      })
+    ).toBe('Here’s the video from youtube.com.')
+  })
+
+  test('a search for another query says which saved query it shows', () => {
+    const body = { data: { results: [] } }
+    expect(
+      replyFor({
+        status: 'success',
+        D: derive('search the web for fxreplay'),
+        body
+      })
+    ).toBe(
+      'This demo only searches saved queries, so these results are for “technical seo checklist”. Here are the results.'
+    )
+    expect(
+      replyFor({
+        status: 'success',
+        D: derive('search google maps for pizza in lisbon'),
+        body
+      })
+    ).toContain('“restaurants madrid”')
+    expect(
+      replyFor({
+        status: 'success',
+        D: derive(demoPick('search').prompt),
+        body
+      })
+    ).toBe('Here are the results.')
+  })
+
+  test('words that name no product say a screenshot was taken instead', () => {
+    expect(
+      replyFor({
+        status: 'success',
+        D: derive('summarize example.com for me'),
+        body: { data: FOUND_DATA.screenshot }
+      })
+    ).toBe(
+      'I wasn’t sure what you wanted, so I took a screenshot. Here’s the screenshot of example.com.'
+    )
+  })
+
+  test('a picked product is never reported as a guess', () => {
+    expect(
+      replyFor({
+        status: 'success',
+        D: derive('stripe.com pricing please', 'pdf'),
+        body: { data: FOUND_DATA.pdf }
+      })
+    ).toBe('Here’s stripe.com as a PDF.')
+  })
+
+  test('the film suggestion keeps the address as typed, www included', () => {
+    expect(
+      replyFor({
+        status: 'success',
+        D: derive('extract video of www.example.org/watch'),
+        body: { data: {} }
+      })
+    ).toContain('“record video of www.example.org/watch”')
+  })
+
+  test('without Microlink, an unrecorded prompt with no URL also says an example page was read', () => {
+    const prompt = 'extract text of fxreplay'
+    expect(aloneScript(derive(prompt), prompt).reply[0]).toMatch(
+      /^I couldn’t read a public URL in your message, so I used an example page\..* Here is what I could read from en\.wikipedia\.org\./
+    )
   })
 
   test('derives product demo availability from SNAPSHOT_DEMOS', () => {

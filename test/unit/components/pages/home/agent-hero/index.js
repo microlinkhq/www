@@ -256,6 +256,87 @@ describe('AgentHero interactions', () => {
     expect(thread.childNodes[0]).not.toBe(firstTurn)
   })
 
+  test('a typed prompt reports what came back, once, and the examples that play alone report nothing', async () => {
+    await mountAgentHero({ window: { matchMedia: () => ({ matches: true }) } })
+    await until(() => page.text().includes('saved screenshot'))
+    const resultEvents = () =>
+      trackEvent.mock.calls.filter(([name]) => name === 'hero run result')
+    expect(resultEvents()).toEqual([])
+
+    await typeInEditor('Video de fxreplay')
+    await page.press(editor(), 'Enter')
+    await until(() => page.text().includes('saved video'))
+
+    expect(page.text()).toContain('so I used an example page')
+    expect(resultEvents()).toEqual([
+      [
+        'hero run result',
+        expect.objectContaining({
+          product: 'video',
+          source: 'input',
+          outcome: 'empty',
+          ran_example: true,
+          host: 'youtube.com',
+          prompt: 'Video de fxreplay'
+        })
+      ]
+    ])
+
+    await typeInEditor('take screenshot of custom.example.com')
+    await page.press(editor(), 'Enter')
+    await page.run(() => {
+      const error = new Error('timed out')
+      error.code = 'ETIMEOUT'
+      live[0].reject(error)
+    })
+
+    expect(resultEvents()).toHaveLength(2)
+    expect(resultEvents()[1][1]).toMatchObject({
+      product: 'screenshot',
+      source: 'input',
+      outcome: 'error',
+      code: 'ETIMEOUT',
+      ran_example: false,
+      host: 'custom.example.com'
+    })
+  })
+
+  test('picking an example pill reports its result as a menu run', async () => {
+    await mountAgentHero({ window: { matchMedia: () => ({ matches: true }) } })
+    await until(() => page.text().includes('saved screenshot'))
+
+    await page.click(pill('PDF'))
+    await until(() => page.text().includes('saved pdf'))
+
+    expect(
+      trackEvent.mock.calls.filter(([name]) => name === 'hero run result')
+    ).toEqual([
+      [
+        'hero run result',
+        expect.objectContaining({
+          product: 'pdf',
+          source: 'menu',
+          ran_example: false,
+          host: 'raycast.com'
+        })
+      ]
+    ])
+  })
+
+  test('a run the visitor abandons by typing again reports nothing', async () => {
+    await mountAgentHero({ window: { matchMedia: () => ({ matches: true }) } })
+    await until(() => page.text().includes('saved screenshot'))
+
+    await typeInEditor('take screenshot of slow.example.com')
+    await page.press(editor(), 'Enter')
+    await typeInEditor('x')
+    await page.run(() => live[0].succeed('late'))
+
+    expect(
+      trackEvent.mock.calls.filter(([name]) => name === 'hero run result')
+    ).toEqual([])
+  })
+
   test('useSentInput keeps the composer open after autoTyping stops until the new run arrives', async () => {
     const run1 = { prompt: 'first' }
     const run2 = { prompt: 'second' }

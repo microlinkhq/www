@@ -1,4 +1,5 @@
 import recorded from './alone-replies.json'
+import { replyNotes } from './reply-notes'
 
 const BROWSER_TASKS = ['screenshot', 'animated', 'pdf', 'lighthouse']
 
@@ -16,18 +17,17 @@ export const hostOf = url => {
 export const replyKey = prompt =>
   prompt.trim().toLowerCase().replace(/\/+$/, '')
 
-const unrecorded = ({ vertical, fullUrl }) =>
-  BROWSER_TASKS.includes(vertical)
+const fetchedReply = host =>
+  `Here is what I could read from ${host}. My fetch tool returns the page as text, so anything that needs a real browser to load is missing.`
+
+const unrecorded = D =>
+  BROWSER_TASKS.includes(D.vertical)
     ? { steps: [], reply: [NO_BROWSER_REPLY] }
     : {
         steps: [
-          { tool: 'fetch', target: hostOf(fullUrl), status: null, count: 1 }
+          { tool: 'fetch', target: hostOf(D.fullUrl), status: null, count: 1 }
         ],
-        reply: [
-        `Here is what I could read from ${hostOf(
-          fullUrl
-        )}. My fetch tool returns the page as text, so anything that needs a real browser to load is missing.`
-        ]
+        reply: [[...replyNotes(D), fetchedReply(hostOf(D.fullUrl))].join(' ')]
       }
 
 export const RECORDING = { model: recorded.model, date: recorded.recorded }

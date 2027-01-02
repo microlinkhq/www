@@ -137,6 +137,14 @@ describe('home output', () => {
     expect(html).not.toContain('No data matched these rules.')
   })
 
+  test('extract with only media still shows it', () => {
+    const html = render('extract', {
+      cover: { type: 'png', url: 'https://a.example/cover.png' }
+    })
+    expect(html).toContain('https://a.example/cover.png')
+    expect(html).not.toContain('No data matched these rules.')
+  })
+
   test('a later image does not reuse the previous tile', () => {
     expect(mediaTileKey('image', 'https://a.example/1.png')).not.toBe(
       mediaTileKey('image', 'https://b.example/2.png')
