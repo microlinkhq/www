@@ -1,6 +1,6 @@
 ---
 title: 'crawl'
-description: 'Run the same request on every page of a website with one call. The API lists the pages, requests each one in the background, and keeps the results until you read them.'
+description: 'Run the same request on every page of a website with one call. The API lists the pages, requests each one in the background, and keeps the results for 24 hours, or for the ttl you start it with.'
 ---
 
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
