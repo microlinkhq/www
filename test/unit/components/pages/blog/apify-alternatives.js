@@ -9,6 +9,7 @@ import {
   MICROLINK_RATE,
   PROVIDERS
 } from '../../../../../src/components/pages/blog/apify-alternatives'
+import * as postModule from '../../../../../src/components/pages/blog/apify-alternatives'
 import { PROVIDERS as FIRECRAWL_POST_PROVIDERS } from '../../../../../src/components/pages/blog/firecrawl-alternatives'
 import { FAQ_ITEMS as ALTERNATIVES_FAQ } from '../../../../../src/components/pages/alternatives/shared'
 import { renderMarkup, textOf } from '../../../../utils/render-markup'
@@ -26,6 +27,13 @@ const numberedOptions = [...POST.matchAll(/^### \d\. (.+)$/gm)].map(
 )
 
 describe('Apify alternatives post', () => {
+  test('exports every name the post imports from its module', () => {
+    const [, names] = POST.match(
+      /^import \{ (.+) \} from 'components\/pages\/blog\/apify-alternatives'$/m
+    )
+    names.split(', ').forEach(name => expect(postModule[name]).toBeDefined())
+  })
+
   test('lists as many options as its title promises', () => {
     expect(POST).toMatch(/^metaTitle: '7 Best/m)
     expect(numberedOptions).toHaveLength(7)
