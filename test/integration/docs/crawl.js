@@ -122,6 +122,7 @@ describe('the crawl parameter page', () => {
 
 describe('the other pages that take a depth', () => {
   const sdk = read('src/content/docs/sdk/methods/crawl.md')
+  const mcp = read('src/content/docs/api/getting-started/mcp.md')
 
   test.each(['limit', 'depth', 'include', 'exclude', 'pageSize', 'start'])(
     'the SDK page lists the `%s` option',
@@ -132,7 +133,10 @@ describe('the other pages that take a depth', () => {
     }
   )
 
-  test.each([['SDK', sdk, '2.4.0']])(
+  test.each([
+    ['SDK', sdk, '2.4.0'],
+    ['MCP', mcp, '4.4.0']
+  ])(
     'the %s page says the range, the version and what a site with no sitemap needs',
     (name, content, version) => {
       expect(content).toMatch(/from 1 to 5, (?:when|to follow)/)
