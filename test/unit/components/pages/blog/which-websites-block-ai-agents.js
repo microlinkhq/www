@@ -1,10 +1,23 @@
 import fs from 'node:fs'
 import path from 'node:path'
+import React from 'react'
+import { renderToStaticMarkup } from 'react-dom/server'
+import { ThemeProvider } from 'styled-components'
 import { describe, expect, test } from 'vitest'
+
+import themeSpec from '../../../../../src/theme'
 
 import * as postModule from '../../../../../src/components/pages/blog/which-websites-block-ai-agents'
 
-const { BLOCKERS, DATASET_URL, ROBOTS, ROBOTS_BANS, STUDY } = postModule
+const {
+  BLOCKERS,
+  BlockersTable,
+  DATASET_URL,
+  ROBOTS,
+  ROBOTS_BANS,
+  RobotsTable,
+  STUDY
+} = postModule
 
 const ROOT = path.resolve(__dirname, '../../../../..')
 const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8')
@@ -31,6 +44,23 @@ const refused = SITES.filter(site => site.refused)
 const readable = SITES.filter(site => site.readable)
 const banAI = readable.filter(site => site.bans.length > 0)
 const site = domain => SITES.find(row => row.domain === domain)
+
+const percentage = (part, whole) => `${Math.round((part / whole) * 100)}%`
+
+const tableRows = Component => {
+  const markup = renderToStaticMarkup(
+    <ThemeProvider theme={themeSpec}>
+      <Component />
+    </ThemeProvider>
+  )
+  return [...markup.matchAll(/<tr[^>]*>(.*?)<\/tr>/g)]
+    .slice(1)
+    .map(([, row]) =>
+      [...row.matchAll(/<td[^>]*>(.*?)<\/td>/g)].map(([, cell]) =>
+        cell.replace(/<[^>]+>/g, '')
+      )
+    )
+}
 
 describe('Which websites block AI agents post', () => {
   test('exports every name the post imports from its module', () => {
@@ -73,7 +103,65 @@ describe('Which websites block AI agents post', () => {
     })
   })
 
-  test('quotes the shares its title and description promise', () => {
+  test('lists every AI bot the dataset bans', () => {
+    expect(new Set(ROBOTS_BANS.map(({ bot }) => bot))).toEqual(
+      new Set(readable.flatMap(({ bans }) => bans))
+    )
+  })
+
+  test('derives every share and remainder from the dataset', () => {
+    const cloudflare = refused.filter(
+      ({ blockedBy }) => blockedBy === 'cloudflare'
+    )
+    const refusedReadable = refused.filter(row => row.readable)
+    const opened = BLOCKERS.reduce((total, row) => total + row.opened, 0)
+
+    expect(STUDY).toMatchObject({
+      refusedShare: percentage(refused.length, SITES.length),
+      cloudflareShare: percentage(cloudflare.length, refused.length),
+      banAIShare: percentage(banAI.length, readable.length),
+      banAIButServedShare: percentage(
+        banAI.filter(row => !row.refused).length,
+        banAI.length
+      ),
+      refusedWithoutBanShare: percentage(
+        refusedReadable.filter(({ bans }) => !bans.length).length,
+        refusedReadable.length
+      ),
+      opened,
+      openedShare: percentage(opened, refused.length),
+      notOpened: refused.length - opened
+    })
+  })
+
+  test('never opens more sites of a blocker than it refused', () => {
+    BLOCKERS.forEach(({ refused, opened }) =>
+      expect(opened).toBeLessThanOrEqual(refused)
+    )
+  })
+
+  test('renders each blocker with its totals', () => {
+    expect(tableRows(BlockersTable)).toEqual([
+      ...BLOCKERS.map(({ name, refused, opened }) => [
+        name,
+        String(refused),
+        String(opened)
+      ]),
+      ['Total', String(refused.length), String(STUDY.opened)]
+    ])
+  })
+
+  test('renders each bot with its share of the readable sites', () => {
+    expect(tableRows(RobotsTable)).toEqual(
+      ROBOTS_BANS.map(({ bot, owner, sites }) => [
+        bot,
+        owner,
+        `${sites} (${percentage(sites, readable.length)})`
+      ])
+    )
+  })
+
+  test('quotes the shares its description promises', () => {
     expect(STUDY.refusedShare).toBe('19%')
     expect(STUDY.openedShare).toBe('91%')
     expect(POST).toMatch(/^description: .*1,000 .*19% refused/m)

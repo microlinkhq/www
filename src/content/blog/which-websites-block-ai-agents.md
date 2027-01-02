@@ -2,7 +2,7 @@
 title: 'Which websites block AI agents?'
 metaTitle: 'Which Websites Block AI Agents? We Tested 1,000'
 subtitle: 'We visited 1,000 of the most popular sites. About one in five said no.'
-description: 'We visited 1,000 popular websites as an AI agent and 19% refused. See who blocks, why robots.txt does not tell you, and how many pages still opened.'
+description: 'We visited 1,000 popular websites as an AI agent and 19% refused. See who blocks, why robots.txt is a poor guide, and how many pages still opened.'
 authors:
   - kiko
 date: '2027-01-02'
@@ -18,7 +18,7 @@ On January 2, 2027, we visited the homepage of 1,000 of the most popular website
 
 - **{STUDY.refused} of 1,000 sites ({STUDY.refusedShare}) refused the visit.** Cloudflare was behind {STUDY.cloudflareShare} of them.
 - **Saying "I am an AI agent" changed almost nothing.** {STUDY.refusedAsAgent} sites refused the agent, and {STUDY.refused} refused the same script with Chrome's name on it.
-- **robots.txt does not predict it.** {STUDY.refusedWithoutBanShare} of the sites that refused us, and whose robots.txt we could read, ban no AI bot in it.
+- **robots.txt is a poor guide to it.** {STUDY.refusedWithoutBanShare} of the sites that refused us, and whose robots.txt we could read, ban no AI bot in it.
 - **Most blocked pages can still be read.** {STUDY.opened} of the {STUDY.refused} ({STUDY.openedShare}) opened through Microlink on the first try.
 
 ## Who blocks AI agents
@@ -35,7 +35,7 @@ The most popular sites were the most open. Of the top 250, 34 refused us. Of the
 
 We visited every site twice. Once the script called itself an AI agent, and once it used the name of a normal Chrome browser. The results were nearly the same: {STUDY.refusedAsAgent} refusals against {STUDY.refused}.
 
-So these services are not reading the name and saying no to AI. They notice that the visitor is a script: it does not run JavaScript, and it does not connect the way a browser does. Changing the user agent does not fix that.
+So for a script like ours, the name is not what gets it refused. The likely reason is that the visitor is a script at all: it does not run JavaScript, and it does not connect the way a browser does. Changing the user agent did not fix that.
 
 ## robots.txt says one thing, the server does another
 
@@ -68,12 +68,12 @@ curl -G 'https://pro.microlink.io' \
   -d 'meta=false'
 ```
 
-The page is in `data.markdown`, ready for a model to read. You don't pick a proxy or set up a browser, and [the retry past a block](/docs/api/parameters/proxy) works with any API key, the free one too. When a page can't be opened, you get a clear [error code](/docs/api/basics/error-codes#eproxyneeded) instead of a CAPTCHA that looks like content.
+The page is in `data.markdown`, ready for a model to read. You don't pick a proxy or set up a browser, and [the retry past a block](/docs/api/parameters/proxy) works with any API key, the free one too. When Microlink can tell that a block stopped it, you get a clear [error code](/docs/api/basics/error-codes#eproxyneeded). It does not catch every one, so check the text before your agent trusts it.
 
 ## How we tested
 
 - **The sites.** We went down the [Tranco list](https://tranco-list.eu/list/WNVN9) of popular domains until we had 1,000 working websites, which took us to position 1,453. Many popular domains are not websites: they serve files or data for other sites. We left out the ones that showed no page to anyone.
-- **The visits.** One request per visit to the homepage, without running JavaScript, from a home internet connection in Europe.
+- **The visits.** One request per visit to the homepage, without running JavaScript, from a home internet connection in Europe. The tables, the counts and the CSV come from the visits under Chrome's name, which we call plain visits.
 - **What counts as refused.** A challenge or block page that [is-antibot](https://github.com/microlinkhq/is-antibot), our open-source library, could name, or an error such as 403 or 429 on a site that works in a browser.
 - **What we fixed by hand.** We read the unclear results. Five were not blocks, such as Yahoo Japan, which is closed to all of Europe. Seven pages that seemed to open had no real content, so we counted them as failures.
 - **Does it repeat?** We ran the plain visits again the same day and got {STUDY.refusedOnRepeat} refusals instead of {STUDY.refused}.
