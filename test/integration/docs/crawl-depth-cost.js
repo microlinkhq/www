@@ -52,6 +52,10 @@ test.each([
   expect(source.replace(SOURCE_SPACE, ' ')).toBe('edge cache')
 })
 
+test('a cost statement that starts a sentence is found', () => {
+  expect('Edge cache hits are free.').toMatch(CACHED_PAGE_PRICE)
+})
+
 test('every page that prices a cached page of a crawl is checked', () => {
   const pricing = sourceFiles.filter(file => {
     const text = readText(file)
