@@ -28,14 +28,13 @@ const {
 const ROOT = path.resolve(__dirname, '../../../../..')
 const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8')
 
-const POST = read('src/content/blog/which-websites-block-ai-agents.md')
+const POST_PATH = 'src/content/blog/which-websites-block-ai-agents.md'
+const POST = read(POST_PATH)
 
 const DATASET =
   'src/components/pages/blog/which-websites-block-ai-agents/dataset.csv'
 const PUBLIC_DATASET = `static${new URL(DATASET_URL).pathname}`
-const isDraft = draftPosts().includes(
-  path.join(ROOT, 'src/content/blog/which-websites-block-ai-agents.md')
-)
+const isDraft = draftPosts().includes(path.join(ROOT, POST_PATH))
 
 const SITES = read(isDraft ? DATASET : PUBLIC_DATASET)
   .trim()
