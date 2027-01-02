@@ -10,20 +10,68 @@ import {
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 import { SLA_STAT } from 'components/patterns/ProductStory/sla-stat'
 import { PROXY_LOCATION_COUNTRIES } from 'helpers/proxy-locations'
-import { PAID_CONCURRENCY } from 'helpers/pro-plans'
+import {
+  DEFAULT_PLAN,
+  PAID_CONCURRENCY,
+  planForVolume
+} from 'helpers/pro-plans'
 import { CACHE_TTL_RANGE } from 'helpers/plan-timeouts'
+import { formatNumber, pluralize } from 'helpers/format-number'
+import { humanList } from 'helpers/human-list'
+
+const ENTRY_PLAN = {
+  name: 'Hobby',
+  monthlyPrice: 19,
+  credits: 100000,
+  concurrency: 25
+}
+
+const CREDIT_COSTS = {
+  static: 1,
+  rendered: 5,
+  premium: 10,
+  premiumRendered: 25,
+  stealth: 75
+}
+
+const AI_EXTRACTION_CREDITS = 5
+
+const TOP_STANDARD_PLAN = { name: 'Business+', concurrency: 400 }
+
+const ENTERPRISE = {
+  concurrency: 900,
+  creditsInMillions: [14, 24, 41, 69, 120]
+}
+
+const TRIAL = { credits: 1000, days: 14 }
+
+const entryPages = cost => formatNumber(Math.floor(ENTRY_PLAN.credits / cost))
+
+const ENTRY_CREDITS = formatNumber(ENTRY_PLAN.credits)
+
+const CREDIT_SPREAD = CREDIT_COSTS.stealth / CREDIT_COSTS.static
+
+const MICROLINK_MATCHING_PLAN = planForVolume(ENTRY_PLAN.credits)
+
+const creditRow = (config, cost) => ({
+  config,
+  credits: pluralize(cost, 'credit'),
+  pages: `${entryPages(cost)} pages`
+})
 
 export const META = {
   title: 'ScrapingBee Alternative You Can Forecast',
-  description:
-    'A ScrapingBee alternative where one API call is one request, so plan size is page count. No 1-to-75 credit multipliers to model before you can budget.'
+  description: `A ScrapingBee alternative where one API call is one request, so plan size is page count. No ${CREDIT_COSTS.static}-to-${CREDIT_COSTS.stealth} credit multipliers to model before you can budget.`
 }
 
 export const HERO = {
   competitor: 'ScrapingBee',
   tagline: 'you can forecast',
-  description:
-    'On ScrapingBee, 250,000 credits buys 250,000 pages or 3,333, depending on the flags. Microlink counts one request per call, so the number on the plan is the page count.',
+  description: `On ScrapingBee, ${ENTRY_CREDITS} credits buys ${entryPages(
+    CREDIT_COSTS.static
+  )} pages or ${entryPages(
+    CREDIT_COSTS.stealth
+  )}, depending on the flags. Microlink counts one request per call, so the number on the plan is the page count.`,
   cta: 'alternative-scrapingbee:hero',
   ctaLabel: 'Get your free API key',
   secondaryHref: '/docs/guides',
@@ -75,8 +123,14 @@ export const COMPARISON = {
       feature: 'Billing unit',
       href: '/pricing',
       microlink: '1 request',
-      scrapingbee: '1–75 credits',
-      note: 'ScrapingBee: 1 credit static, 5 rendered, 10–25 premium proxy, 75 stealth. A Microlink request costs the same whatever it carries.'
+      scrapingbee: `${CREDIT_COSTS.static}–${CREDIT_COSTS.stealth} credits`,
+      note: `ScrapingBee: ${pluralize(CREDIT_COSTS.static, 'credit')} static, ${
+        CREDIT_COSTS.rendered
+      } rendered, ${CREDIT_COSTS.premium}–${
+        CREDIT_COSTS.premiumRendered
+      } premium proxy, ${
+        CREDIT_COSTS.stealth
+      } stealth, and AI extraction adds ${AI_EXTRACTION_CREDITS}. A Microlink request costs the same whatever it carries.`
     },
     {
       feature: 'Response caching',
@@ -97,7 +151,7 @@ export const COMPARISON = {
       href: '/metadata',
       microlink: true,
       scrapingbee: false,
-      note: 'Title, description, author, date, logo, image and publisher, normalized. ScrapingBee has no metadata product. Reach the meta tags with extract_rules.'
+      note: 'Title, description, author, date, logo, image and publisher, normalized. ScrapingBee has no page metadata product. Reach the meta tags with extract_rules.'
     },
     {
       feature: 'PDF of the page',
@@ -163,15 +217,17 @@ export const COMPARISON = {
       feature: 'Pick the exit country',
       href: '/docs/api/parameters/proxy/location',
       microlink: `${PROXY_LOCATION_COUNTRIES} countries`,
-      scrapingbee: 'From Startup',
-      note: `Microlink proxy.location takes any of ${PROXY_LOCATION_COUNTRIES} ISO country codes with any API key, the free one included. ScrapingBee country_code works from the Startup plan up.`
+      scrapingbee: 'All plans',
+      note: `Microlink proxy.location takes any of ${PROXY_LOCATION_COUNTRIES} ISO country codes with any API key, the free one included. ScrapingBee includes country_code on every plan, trial included.`
     },
     {
       feature: 'Free tier',
       href: '/pricing',
       microlink: `${FREE_PLAN_REQUESTS_PER_DAY}/day`,
-      scrapingbee: '1,000 once',
-      note: `The free Microlink API key renews ${FREE_PLAN_REQUESTS_PER_DAY} requests every day with no card and no expiry; ScrapingBee gives a one-time trial allowance.`
+      scrapingbee: `${formatNumber(TRIAL.credits)} once`,
+      note: `The free Microlink API key renews ${FREE_PLAN_REQUESTS_PER_DAY} requests every day with no card and no expiry; ScrapingBee gives a one-time trial of ${formatNumber(
+        TRIAL.credits
+      )} credits, valid for ${TRIAL.days} days.`
     },
     {
       feature: 'Sticky sessions',
@@ -183,53 +239,42 @@ export const COMPARISON = {
       feature: 'Dedicated retail scrapers',
       microlink: false,
       scrapingbee: true,
-      note: 'Dedicated scraping APIs from the ScrapingBee Business plan up.'
+      note: 'ScrapingBee includes its Amazon and Walmart APIs on every plan.'
     }
   ],
-  note: 'Last verified: August 2026. Check each product’s docs for the latest.'
+  note: 'Last verified: January 2027. Check each product’s docs for the latest.'
 }
 
 export const BILLING = {
   title: (
     <>
-      The same plan, a <GradientText>75× spread</GradientText>.
+      The same plan, a <GradientText>{CREDIT_SPREAD}× spread</GradientText>.
     </>
   ),
-  caption:
-    'ScrapingBee publishes a multiplier per option, so the entry Freelance plan is worth anywhere from 250,000 pages to 3,333 (decided by flags set per request, not by the plan you bought).',
-  columns: ['Configuration', 'Cost each', 'What 250,000 buys'],
+  caption: `ScrapingBee publishes a multiplier per option, so the entry ${
+    ENTRY_PLAN.name
+  } plan is worth anywhere from ${entryPages(
+    CREDIT_COSTS.static
+  )} pages to ${entryPages(
+    CREDIT_COSTS.stealth
+  )} (decided by flags set per request, not by the plan you bought).`,
+  columns: ['Configuration', 'Cost each', `What ${ENTRY_CREDITS} buys`],
   rows: [
-    {
-      config: 'Static page, no rendering',
-      credits: '1 credit',
-      pages: '250,000 pages'
-    },
-    { config: 'Rendered page', credits: '5 credits', pages: '50,000 pages' },
-    {
-      config: 'Premium proxy, no rendering',
-      credits: '10 credits',
-      pages: '25,000 pages'
-    },
-    {
-      config: 'Premium proxy, rendered',
-      credits: '25 credits',
-      pages: '10,000 pages'
-    },
-    {
-      config: 'Stealth proxy',
-      credits: '75 credits',
-      pages: '3,333 pages'
-    },
+    creditRow('Static page, no rendering', CREDIT_COSTS.static),
+    creditRow('Rendered page', CREDIT_COSTS.rendered),
+    creditRow('Premium proxy, no rendering', CREDIT_COSTS.premium),
+    creditRow('Premium proxy, rendered', CREDIT_COSTS.premiumRendered),
+    creditRow('Stealth proxy', CREDIT_COSTS.stealth),
     {
       config: 'Microlink (any of the above)',
       credits: '1 request',
-      pages: '250,000 pages'
+      pages: `${ENTRY_CREDITS} pages`
     }
   ],
   footnote: (
     <>
-      Multipliers and the 250,000-credit Freelance plan are ScrapingBee&#39;s
-      own, published in their{' '}
+      Multipliers and the {ENTRY_CREDITS}-credit {ENTRY_PLAN.name} plan are
+      ScrapingBee&#39;s own, published in their{' '}
       <Link href='https://www.scrapingbee.com/documentation/'>
         documentation
       </Link>{' '}
@@ -240,7 +285,11 @@ export const BILLING = {
       multiplier to narrow: a rendered page and a proxied page are each one
       request against the plan you pick on <Link href='/pricing'>pricing</Link>,
       proxy resolution is included with any API key, and a{' '}
-      <Link href='/features/ttl'>cache hit</Link> costs nothing at all.
+      <Link href='/features/ttl'>cache hit</Link> costs nothing at all. Price is
+      another matter: covering {ENTRY_CREDITS} requests on Microlink takes the{' '}
+      {MICROLINK_MATCHING_PLAN.name} plan at $
+      {MICROLINK_MATCHING_PLAN.monthlyPrice.USD} a month, against $
+      {ENTRY_PLAN.monthlyPrice} for ScrapingBee {ENTRY_PLAN.name}.
     </>
   )
 }
@@ -256,12 +305,12 @@ export const HONESTY = {
   items: [
     {
       title: 'More concurrency',
-      description: `ScrapingBee allows from 50 parallel requests on Freelance up to 400 on Business+, and more on Enterprise tiers. Microlink runs ${PAID_CONCURRENCY}. If you need hundreds of workers at once, ScrapingBee is the one.`
+      description: `ScrapingBee allows from ${ENTRY_PLAN.concurrency} parallel requests on ${ENTRY_PLAN.name} up to ${TOP_STANDARD_PLAN.concurrency} on ${TOP_STANDARD_PLAN.name}, and up to ${ENTERPRISE.concurrency} on Enterprise plans. Microlink runs ${PAID_CONCURRENCY}. If you need hundreds of workers at once, ScrapingBee is the one.`
     },
     {
       title: 'A mode that prices itself',
       description:
-        'Auto mode tries the cheapest configuration that works and only bills the attempt that succeeds, and max_cost caps what any single request may spend. It is a real answer to the credit spread above, and Microlink has no equivalent because it has no spread to manage.'
+        'Auto mode tries the cheapest configuration that works and only bills the attempt that succeeds, and max_cost caps what an auto mode request may spend. It is a real answer to the credit spread above, and Microlink has no equivalent because it has no spread to manage.'
     },
     {
       title: 'A dedicated stealth tier',
@@ -270,13 +319,13 @@ export const HONESTY = {
     },
     {
       title: 'Extraction described in prose',
-      description:
-        'ai_query and ai_extract_rules let you ask for a field in plain language. Microlink extraction is declarative CSS and regex rules: precise and repeatable, but you write the selector.'
+      description: `ai_query and ai_extract_rules let you ask for a field in plain language, for ${AI_EXTRACTION_CREDITS} extra credits. Microlink extraction is declarative CSS and regex rules: precise and repeatable, but you write the selector.`
     },
     {
       title: 'Very high scraping volume',
-      description:
-        'Published Enterprise tiers run to 14, 24 and 41 million credits a month. If crawling breadth is the whole job, and metadata, PDF and insights are not, that ceiling matters more than format breadth.'
+      description: `Published Enterprise plans come in ${humanList(
+        ENTERPRISE.creditsInMillions
+      )} million credits a month. If crawling breadth is the whole job, and metadata, PDF and insights are not, that ceiling matters more than format breadth.`
     }
   ]
 }
@@ -326,7 +375,28 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How do credits compare to requests?',
-    text: 'ScrapingBee charges 1 credit for a static fetch with rendering off, 5 for a rendered page, 10 or 25 for a premium proxy depending on whether the page renders, and 75 for a stealth proxy. Microlink charges one request per API call regardless of what the call does, so the number on your plan is the number of pages you can fetch. Compare plans by pages, not by the headline credit figure, and note that a ScrapingBee plan is cheaper per page than Microlink when your targets are static and rendering stays off.'
+    text: `ScrapingBee charges ${pluralize(
+      CREDIT_COSTS.static,
+      'credit'
+    )} for a static fetch with rendering off, ${
+      CREDIT_COSTS.rendered
+    } for a rendered page, ${CREDIT_COSTS.premium} or ${
+      CREDIT_COSTS.premiumRendered
+    } for a premium proxy depending on whether the page renders, and ${
+      CREDIT_COSTS.stealth
+    } for a stealth proxy. Microlink charges one request per API call regardless of what the call does, so the number on your plan is the number of pages you can fetch. Compare plans by pages, not by the headline credit figure. At $${
+      ENTRY_PLAN.monthlyPrice
+    } a month, ScrapingBee ${ENTRY_PLAN.name} buys ${entryPages(
+      CREDIT_COSTS.rendered
+    )} rendered pages, or ${entryPages(
+      CREDIT_COSTS.premiumRendered
+    )} rendered through a premium proxy, while Microlink ${
+      DEFAULT_PLAN.name
+    } at $${DEFAULT_PLAN.monthlyPrice.USD} a month covers ${
+      DEFAULT_PLAN.reqsPerMonth
+    } requests. Microlink buys more pages at that price only against the stealth proxy, where ScrapingBee gets ${entryPages(
+      CREDIT_COSTS.stealth
+    )}.`
   },
   {
     question: 'Does Microlink render JavaScript?',
@@ -383,15 +453,14 @@ export const FAQ_ITEMS = [
         takes any of {PROXY_LOCATION_COUNTRIES} ISO country codes with any API
         key, the free one included, so <code>country_code</code> maps to it one
         to one, and <Link href='/docs/api/parameters/proxy/url'>proxy.url</Link>{' '}
-        routes through a proxy server you supply instead. ScrapingBee lets you
-        pick an exit country with <code>country_code</code> from the Startup
-        plan up.
+        routes through a proxy server you supply instead. ScrapingBee includes{' '}
+        <code>country_code</code> on every plan.
       </div>
     )
   },
   {
     question: 'Is there a concurrency limit to plan around?',
-    text: `Both set concurrency by plan. ScrapingBee goes from 50 parallel requests on Freelance to 400 on Business+. Microlink runs ${PAID_CONCURRENCY}, with no per-minute rate limit.`
+    text: `Both set concurrency by plan. ScrapingBee goes from ${ENTRY_PLAN.concurrency} parallel requests on ${ENTRY_PLAN.name} to ${TOP_STANDARD_PLAN.concurrency} on ${TOP_STANDARD_PLAN.name}, and up to ${ENTERPRISE.concurrency} on Enterprise plans. Microlink runs ${PAID_CONCURRENCY}, with no per-minute rate limit.`
   }
 ]
 

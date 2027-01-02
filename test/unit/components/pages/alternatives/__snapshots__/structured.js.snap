@@ -1904,7 +1904,7 @@ exports[`alternative page structured data > scrapingbee 1`] = `
         "name": "How do credits compare to requests?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "ScrapingBee charges 1 credit for a static fetch with rendering off, 5 for a rendered page, 10 or 25 for a premium proxy depending on whether the page renders, and 75 for a stealth proxy. Microlink charges one request per API call regardless of what the call does, so the number on your plan is the number of pages you can fetch. Compare plans by pages, not by the headline credit figure, and note that a ScrapingBee plan is cheaper per page than Microlink when your targets are static and rendering stays off."
+          "text": "ScrapingBee charges 1 credit for a static fetch with rendering off, 5 for a rendered page, 10 or 25 for a premium proxy depending on whether the page renders, and 75 for a stealth proxy. Microlink charges one request per API call regardless of what the call does, so the number on your plan is the number of pages you can fetch. Compare plans by pages, not by the headline credit figure. At $19 a month, ScrapingBee Hobby buys 20,000 rendered pages, or 4,000 rendered through a premium proxy, while Microlink Hobby at $19 a month covers 2,000 requests. Microlink buys more pages at that price only against the stealth proxy, where ScrapingBee gets 1,333."
         }
       },
       {
@@ -1944,7 +1944,7 @@ exports[`alternative page structured data > scrapingbee 1`] = `
         "name": "Does Microlink support geotargeting like country_code?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Yes. proxy.location takes any of 181 ISO country codes with any API key, the free one included, so country_code maps to it one to one, and proxy.url routes through a proxy server you supply instead. ScrapingBee lets you pick an exit country with country_code from the Startup plan up."
+          "text": "Yes. proxy.location takes any of 181 ISO country codes with any API key, the free one included, so country_code maps to it one to one, and proxy.url routes through a proxy server you supply instead. ScrapingBee includes country_code on every plan."
         }
       },
       {
@@ -1952,7 +1952,7 @@ exports[`alternative page structured data > scrapingbee 1`] = `
         "name": "Is there a concurrency limit to plan around?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "Both set concurrency by plan. ScrapingBee goes from 50 parallel requests on Freelance to 400 on Business+. Microlink runs from 5 requests at a time on Hobby to 100 on Scale, with no per-minute rate limit."
+          "text": "Both set concurrency by plan. ScrapingBee goes from 25 parallel requests on Hobby to 400 on Business+, and up to 900 on Enterprise plans. Microlink runs from 5 requests at a time on Hobby to 100 on Scale, with no per-minute rate limit."
         }
       }
     ]
