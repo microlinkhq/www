@@ -62,7 +62,7 @@ describe('markdown page FAQ', () => {
       question.startsWith('How does Microlink compare')
     )
     expect(text).toContain('Each request converts one URL')
-    expect(text).toContain('can follow links to the ones it leaves out')
+    expect(text).toContain('can follow links to pages it leaves out')
     expect(text).not.toContain('Choose a crawler')
     expect(text).toContain('use Microlink Search')
     expect(text).toContain('Jina Reader')

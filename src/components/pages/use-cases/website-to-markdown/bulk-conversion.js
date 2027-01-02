@@ -114,7 +114,7 @@ export const CONTENT = {
         kicker: 'Scoped and small',
         title: 'Convert the content, not the chrome.',
         body: 'Scoping every conversion to main or article keeps documents small. Across thousands of URLs that adds up to fewer tokens to embed, less storage and chunks that are about the page instead of its menu.',
-        note: 'When not to: for the pages of one site, [crawl](/crawl) runs the list for you in the background. It reads the sitemap, and with [depth](/docs/api/parameters/crawl#depth) it follows links to the pages that no sitemap lists. [Clean Markdown without boilerplate](/use-cases/website-to-markdown/clean-content) covers the scoping side.'
+        note: 'When not to: for the pages of one site, [crawl](/crawl) runs the list for you in the background. It reads the sitemap, and with [depth](/docs/api/parameters/crawl#depth) it follows links to pages that no sitemap lists. [Clean Markdown without boilerplate](/use-cases/website-to-markdown/clean-content) covers the scoping side.'
       }
     ]
   },
