@@ -4,7 +4,7 @@ metaTitle: '7 Best Apify Alternatives in 2027, by Price and Job'
 subtitle: 'When one flat request beats picking a scraper, and when it does not'
 description: 'Seven Apify alternatives compared by how they bill and the job they fit: any web page, ready-made scrapers, hosting your own code, or scraping with no code.'
 authors:
-  - kiko
+  - joseba
 date: '2027-01-02'
 ---
 

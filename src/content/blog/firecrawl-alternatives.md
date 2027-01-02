@@ -4,7 +4,7 @@ metaTitle: '7 Best Firecrawl Alternatives in 2027, by Job and Price'
 subtitle: 'What each one bills, and the job it does better than Firecrawl'
 description: 'Seven Firecrawl alternatives compared by what they bill and the job they fit: long PDFs, web search, ready-made scrapers, or running the crawler yourself.'
 authors:
-  - kiko
+  - joseba
 date: '2027-01-02'
 ---
 
