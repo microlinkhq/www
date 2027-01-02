@@ -79,6 +79,7 @@ test.each([
   'pages are kept until reading it has ended',
   'they expire 24 hours after reading them',
   'Reading it starts the 24 hours',
+  'Reading them starts the 24 hours',
   'kept until you first&nbsp;read them',
   "the pages are kept after you{' '}\n read them",
   'kept until you **first** read them'
@@ -97,6 +98,7 @@ test.each([
   'It is not ready for days',
   'An unreadable page is kept out of the crawl',
   'When you want to read them again, they are kept',
+  'Keep your key at hand until you ready the crawl',
   'It does not even read the sitemap, and keeps following links',
   'Reading a sitemap starts the crawl, which is kept'
 ])('"%s" is not the old rule', sentence => {
