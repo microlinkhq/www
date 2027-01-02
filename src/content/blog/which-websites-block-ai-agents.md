@@ -81,7 +81,7 @@ The page is in `data.markdown`, ready for a model to read. You don't pick a prox
 
 What this does not tell you: we only tried homepages, and inner pages are often stricter. An agent running on a cloud server will probably be refused more often than a home connection. And we sell one of the tools in this test, so check it yourself.
 
-<Link href={DATASET_URL}>Download the results for all 1,000 sites</Link> as a CSV. Use them as you like, with a link to this page.
+<Link href={DATASET_URL} isInternal externalIcon={false}>Download the results for all 1,000 sites</Link> as a CSV. Use them as you like, with a link to this page.
 
 ## Try it on the page that blocked you
 

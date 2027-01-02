@@ -3,11 +3,16 @@ import path from 'node:path'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { ThemeProvider } from 'styled-components'
-import { describe, expect, test } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 
+import { Link } from '../../../../../src/components/elements/Link'
 import themeSpec from '../../../../../src/theme'
 
 import * as postModule from '../../../../../src/components/pages/blog/which-websites-block-ai-agents'
+
+vi.mock('@gatsbyjs/reach-router', () => ({
+  useLocation: () => ({ pathname: '/' })
+}))
 
 const {
   BLOCKERS,
@@ -76,7 +81,23 @@ describe('Which websites block AI agents post', () => {
   })
 
   test('links the dataset with the site link style', () => {
-    expect(POST).toContain('<Link href={DATASET_URL}>')
+    expect(POST).toContain(
+      '<Link href={DATASET_URL} isInternal externalIcon={false}>'
+    )
+  })
+
+  test('keeps the dataset link in the same tab with no external arrow', () => {
+    const markup = renderToStaticMarkup(
+      <ThemeProvider theme={themeSpec}>
+        <Link href={DATASET_URL} isInternal externalIcon={false}>
+          Download
+        </Link>
+      </ThemeProvider>
+    )
+
+    expect(markup).toContain(`href="${DATASET_URL}"`)
+    expect(markup).not.toContain('target=')
+    expect(markup).not.toContain('<svg')
   })
 
   test('serves the dataset from the site as a download', () => {
