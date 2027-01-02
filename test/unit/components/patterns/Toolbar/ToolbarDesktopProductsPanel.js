@@ -1,9 +1,25 @@
-import { describe, expect, test } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 import React from 'react'
 
 import { renderMarkup } from '../../../../utils/render-markup'
 import { NAVIGATION_SECTIONS } from '../../../../../src/components/patterns/Toolbar/ToolbarLinks'
 import ToolbarDesktopProductsPanel from '../../../../../src/components/patterns/Toolbar/ToolbarDesktopProductsPanel'
+
+const footer = vi.hoisted(() => ({ props: undefined }))
+
+vi.mock(
+  '../../../../../src/components/patterns/Toolbar/ToolbarDesktopPanelFooter',
+  async importOriginal => {
+    const actual = await importOriginal()
+    const { createElement } = await import('react')
+    return {
+      default: props => {
+        footer.props = props
+        return createElement(actual.default, props)
+      }
+    }
+  }
+)
 
 const products = () =>
   NAVIGATION_SECTIONS.find(({ label }) => label === 'Products')
@@ -27,6 +43,13 @@ describe('toolbar products panel', () => {
     expect(html).not.toContain('New')
     expect(html).toContain('Faster captures')
     expect(html).toContain('Changelog')
+    expect(footer.props.entry).toEqual({
+      tag: 'Fixed',
+      label: 'Microlink API:',
+      description: 'Faster captures',
+      href: '/changelog/screenshot',
+      eventName: 'Changelog: Microlink API'
+    })
   })
 
   test('starts an untagged banner label at the product name', () => {
