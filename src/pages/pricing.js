@@ -3,7 +3,7 @@ import React from 'react'
 import { DashedGridOverlay } from 'components/patterns/DashedGridOverlay'
 import Box from 'components/elements/Box'
 import Meta from 'components/elements/Meta/Meta'
-import { PLANS } from 'helpers/pro-plans'
+import { PLANS, STARTING_PRICE_USD } from 'helpers/pro-plans'
 import Layout from 'components/patterns/Layout'
 import { CurrencyProvider } from 'components/hook/use-currency'
 import BookCall from 'components/pages/pricing/book-call'
@@ -18,6 +18,10 @@ import BuildVsBuy from 'components/pages/pricing/build-vs-buy'
 import Testimonials from 'components/pages/pricing/testimonials'
 import Cta from 'components/pages/pricing/cta'
 import { OFFER_CURRENCY } from 'helpers/schema-org'
+
+const PAGE_TITLE = `API Pricing: Free, Then From ${STARTING_PRICE_USD} a Month`
+
+const PAGE_DESCRIPTION = `One request per URL, whatever comes back: Markdown, a screenshot, a PDF or data. Free key with ${FREE_PLAN_REQUESTS_PER_DAY} requests a day, paid plans from ${STARTING_PRICE_USD} a month.`
 
 export const Head = () => {
   const paidOffers = PLANS.map(plan => ({
@@ -46,8 +50,7 @@ export const Head = () => {
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: 'Microlink Pricing',
-    description:
-      'Simple, predictable pricing for the Microlink browser API. Start free, scale to millions of requests, with Business and Enterprise tiers when you need them.',
+    description: PAGE_DESCRIPTION,
     brand: { '@type': 'Brand', name: 'Microlink' },
     image: 'https://cdn.microlink.io/logo/logo.png',
     url: 'https://microlink.io/pricing',
@@ -67,8 +70,8 @@ export const Head = () => {
 
   return (
     <Meta
-      title='Pricing'
-      description='Simple, predictable pricing for the Microlink browser API. Start free, scale to millions of requests, with Business and Enterprise tiers when you need them.'
+      title={PAGE_TITLE}
+      description={PAGE_DESCRIPTION}
       structured={[productSchema, FAQ_SCHEMA]}
     />
   )
