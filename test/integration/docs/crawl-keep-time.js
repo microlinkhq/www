@@ -21,6 +21,7 @@ const sentencesOf = file => {
 
 test.each([
   'keeps the results until you read them',
+  'The pages are kept until you read them',
   'kept until 24 hours after you first read them',
   'A delivery that you answer is a first read when it has every page',
   'the first read sets it to 24 hours later',
