@@ -1,7 +1,7 @@
 {
   "src/content/about.md": "2026-12-03T00:00:00.000Z",
   "src/content/blog/antibot-at-scale.md": "2026-01-19T00:00:00.000Z",
-  "src/content/blog/antibot-detection-at-scale.md": "2026-11-30T00:00:00.000Z",
+  "src/content/blog/antibot-detection-at-scale.md": "2027-01-02T00:00:00.000Z",
   "src/content/blog/apify-alternatives.md": "2027-01-02T00:00:00.000Z",
   "src/content/blog/automate-open-graph-audit.md": "2026-12-26T00:00:00.000Z",
   "src/content/blog/automation-leaks-are-not-just-the-webdriver-flag.md": "2026-11-30T00:00:00.000Z",
@@ -59,6 +59,7 @@
   "src/content/blog/webgl-without-a-gpu.md": "2026-11-30T00:00:00.000Z",
   "src/content/blog/what-is-a-headless-browser-and-why-i-stopped-hating-them.md": "2026-01-15T00:00:00.000Z",
   "src/content/blog/what-is-a-headless-browser.md": "2026-12-28T00:00:00.000Z",
+  "src/content/blog/which-websites-block-ai-agents.md": "2027-01-02T00:00:00.000Z",
   "src/content/blog/why-we-still-run-chrome.md": "2026-11-30T00:00:00.000Z",
   "src/content/contact.md": "2026-12-31T00:00:00.000Z",
   "src/content/docs/api/basics/authentication.md": "2026-12-28T00:00:00.000Z",
