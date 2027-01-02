@@ -11,13 +11,8 @@ vi.mock(
   '../../../../../src/components/patterns/Toolbar/ToolbarDesktopPanelFooter',
   async importOriginal => {
     const actual = await importOriginal()
-    const { createElement } = await import('react')
-    return {
-      default: props => {
-        footer.props = props
-        return createElement(actual.default, props)
-      }
-    }
+    const { captureProps } = await import('../../../../utils/capture-props')
+    return { default: captureProps(actual.default, footer) }
   }
 )
 
