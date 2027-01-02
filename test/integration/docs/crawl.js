@@ -106,11 +106,11 @@ describe('the crawl parameter page', () => {
   })
 
   test('the example with a ttl is not a crawl that another example started', () => {
-    const [kept, ...others] = crawlExamples().toSorted(
-      (a, b) => Boolean(b.ttl) - Boolean(a.ttl)
-    )
+    const examples = crawlExamples()
+    const [kept, ...rest] = examples.filter(({ ttl }) => ttl)
+    const others = examples.filter(({ ttl }) => !ttl)
     expect(kept.ttl).toBe('2d')
-    expect(others.some(({ ttl }) => ttl)).toBe(false)
+    expect(rest).toEqual([])
     expect(others.map(({ crawl }) => crawl)).not.toContainEqual(kept.crawl)
   })
 
