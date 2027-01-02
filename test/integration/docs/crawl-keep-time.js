@@ -31,6 +31,6 @@ test.each(Object.entries(PAGES))(
   (file, sentences) => {
     const page = read(file)
     sentences.forEach(sentence => expect(page).toContain(sentence))
-    expect(page).not.toMatch(/first read|UNREAD_CRAWL/)
+    expect(page).not.toMatch(/first(?:\s|&nbsp;)+read|UNREAD_CRAWL/i)
   }
 )
