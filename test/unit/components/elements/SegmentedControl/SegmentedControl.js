@@ -20,9 +20,9 @@ import {
 import { renderMarkup } from '../../../../utils/render-markup'
 import { createHeadlessRoot } from '../../../../utils/headless-root'
 
-const track = vi.hoisted(() => vi.fn())
+const trackEvent = vi.hoisted(() => vi.fn())
 
-vi.mock('@vercel/analytics', () => ({ track }))
+vi.mock('helpers/gtag', () => ({ trackEvent }))
 
 describe('SegmentedLinks', () => {
   test('only the link of the open page gets the selected look', () => {
@@ -47,10 +47,10 @@ describe('SegmentedLinks', () => {
     })
     const [link] = strip.props.children
     link.type.render(link.props, null).props.onClick({})
-    expect(track).toHaveBeenCalledExactlyOnceWith(
-      '/tools/website-to-pdf/bulk',
-      { location: 'Tool Variants' }
-    )
+    expect(trackEvent).toHaveBeenCalledExactlyOnceWith('ui click', {
+      name: '/tools/website-to-pdf/bulk',
+      location: 'Tool Variants'
+    })
   })
 })
 

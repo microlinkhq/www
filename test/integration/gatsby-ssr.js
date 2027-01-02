@@ -47,6 +47,18 @@ const consentSentToGtag = localStorage => {
 
 afterEach(() => vi.unstubAllGlobals())
 
+test('the page loads no Vercel Analytics script', () => {
+  const body = []
+  loadGatsbySsr().onRenderBody({
+    setHeadComponents: () => {},
+    setPostBodyComponents: components => body.push(...components)
+  })
+  expect(body).toEqual([])
+  expect(
+    fs.readFileSync(path.join(process.cwd(), 'gatsby-ssr.js'), 'utf8')
+  ).not.toMatch(/vercel|insights/i)
+})
+
 describe('the page body', () => {
   test('reaches Gatsby without the bytes React leaves unwritten', async () => {
     const { createElement } = require('react')

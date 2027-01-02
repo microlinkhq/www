@@ -15,9 +15,9 @@ import {
 } from '../../../../src/components/patterns/Toolbar/ToolbarAccountItems'
 import { renderMarkup } from '../../../utils/render-markup'
 
-const track = vi.hoisted(() => vi.fn())
+const trackEvent = vi.hoisted(() => vi.fn())
 
-vi.mock('@vercel/analytics', () => ({ track }))
+vi.mock('helpers/gtag', () => ({ trackEvent }))
 
 const EVENT = {
   'data-event-name': 'Start for free',
@@ -34,7 +34,7 @@ const named = (Component, displayName) => {
   return Component
 }
 
-beforeEach(() => track.mockClear())
+beforeEach(() => trackEvent.mockClear())
 
 describe.each([
   ['a plain function', named(props => <button {...props} />, 'PlainButton')],
@@ -60,7 +60,8 @@ describe.each([
     const onClick = vi.fn()
     const click = {}
     innerProps(Wrapped, { ...EVENT, onClick }).onClick(click)
-    expect(track).toHaveBeenCalledExactlyOnceWith('Start for free', {
+    expect(trackEvent).toHaveBeenCalledExactlyOnceWith('ui click', {
+      name: 'Start for free',
       location: 'Toolbar'
     })
     expect(onClick).toHaveBeenCalledExactlyOnceWith(click)
@@ -77,7 +78,7 @@ describe.each([
     const onClick = vi.fn()
     const click = {}
     innerProps(Wrapped, { ...eventProps, onClick }).onClick(click)
-    expect(track).not.toHaveBeenCalled()
+    expect(trackEvent).not.toHaveBeenCalled()
     expect(onClick).toHaveBeenCalledExactlyOnceWith(click)
   })
 
@@ -115,7 +116,8 @@ test.each([
   ['UpgradeItemLink', UpgradeItemLink]
 ])('%s tracks its clicks', (_name, Component) => {
   innerProps(Component, EVENT).onClick({})
-  expect(track).toHaveBeenCalledExactlyOnceWith('Start for free', {
+  expect(trackEvent).toHaveBeenCalledExactlyOnceWith('ui click', {
+    name: 'Start for free',
     location: 'Toolbar'
   })
 })

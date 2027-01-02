@@ -1,4 +1,4 @@
-import { track } from '@vercel/analytics'
+import { trackClick } from 'helpers/track-click'
 import { createElement, forwardRef } from 'react'
 import { noop } from 'helpers/noop'
 
@@ -6,7 +6,7 @@ const createOnClick = ({ onClick = noop, name, location }) => {
   if (!(name && location)) return onClick
 
   return event => {
-    track(name, { location })
+    trackClick(name, location)
     onClick(event)
     return false
   }

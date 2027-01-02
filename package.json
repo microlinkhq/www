@@ -132,7 +132,6 @@
     "@monaco-editor/react": "~4.7.0",
     "@techstack/styled-system": "~1.0.501",
     "@tippyjs/react": "~4.2.6",
-    "@vercel/analytics": "~2.0.1",
     "@xterm/addon-fit": "~0.11.0",
     "@xterm/xterm": "~6.0.0",
     "babel-plugin-styled-components": "~2.4.0",

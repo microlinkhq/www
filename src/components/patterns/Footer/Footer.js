@@ -1,5 +1,5 @@
 import { layout, colors, theme, transition, fontWeights, fonts } from 'theme'
-import { track } from '@vercel/analytics'
+import { trackClick } from 'helpers/track-click'
 import { issueUrl } from 'helpers/issue-url'
 import { footerAlternativeLinks } from 'helpers/alternatives'
 import React, { useState, useCallback, useId } from 'react'
@@ -378,7 +378,7 @@ const GiantEmail = () => (
     as='a'
     href='mailto:hello@microlink.io'
     aria-label='hello@microlink.io'
-    onClick={() => track('Email', { location: 'Footer' })}
+    onClick={() => trackClick('Email', 'Footer')}
     css={theme({
       display: 'block',
       opacity: 0.08,
