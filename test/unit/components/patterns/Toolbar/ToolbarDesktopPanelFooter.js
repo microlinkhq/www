@@ -11,8 +11,9 @@ describe('toolbar panel footer', () => {
     const html = renderMarkup(
       <ToolbarDesktopPanelFooter
         entry={{
-          label: 'New:',
-          description: 'Difftool. Compare two URLs visually.',
+          tag: 'New',
+          label: 'Difftool:',
+          description: 'Compare two URLs visually.',
           href: 'https://difftool.microlink.io',
           eventName: 'New tool: Difftool'
         }}
@@ -21,8 +22,8 @@ describe('toolbar panel footer', () => {
       />
     )
 
-    expect(html).toContain('New:')
-    expect(html).toContain('Difftool. Compare two URLs visually.')
+    expect(html).toMatch(/<strong[^>]*>New<\/strong> Difftool:/)
+    expect(html).toContain('Compare two URLs visually.')
     expect(html).toContain('See all tools')
   })
 
@@ -31,7 +32,7 @@ describe('toolbar panel footer', () => {
       <ToolbarDesktopPanelFooter page={page} onItemClick={() => {}} />
     )
 
-    expect(html).not.toContain('New:')
+    expect(html).not.toContain('<strong')
     expect(html).toContain('See all tools')
   })
 })

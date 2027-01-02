@@ -3,11 +3,12 @@ import React from 'react'
 import ToolbarDesktopGroupedPanel from './ToolbarDesktopGroupedPanel'
 import ToolbarDesktopPanelFooter from './ToolbarDesktopPanelFooter'
 
-const LATEST_TOOL_LABEL = 'New:'
+const LATEST_TOOL_TAG = 'New'
 
 const toLatestToolEntry = ({ label, description, href, externalIcon }) => ({
-  label: LATEST_TOOL_LABEL,
-  description: `${label}. ${description}.`,
+  tag: LATEST_TOOL_TAG,
+  label: `${label}:`,
+  description: `${description}.`,
   href,
   externalIcon,
   eventName: `New tool: ${label}`

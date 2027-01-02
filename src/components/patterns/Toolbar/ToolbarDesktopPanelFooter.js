@@ -2,6 +2,7 @@ import Box from 'components/elements/Box'
 import Text from 'components/elements/Text'
 import Caps from 'components/elements/Caps'
 import LucideIcon from 'components/icons/Lucide'
+import { ChangelogTag } from 'components/patterns/ChangelogTag'
 import { ChevronRight } from 'lucide-react'
 import React from 'react'
 
@@ -59,6 +60,11 @@ const ToolbarDesktopPanelFooter = ({ entry, page, onItemClick }) => (
           className='menu-item-title'
           css={theme(ENTRY_LABEL_STYLES)}
         >
+          {entry.tag && (
+            <>
+              <ChangelogTag>{entry.tag}</ChangelogTag>{' '}
+            </>
+          )}
           {entry.label}
         </Text>
         <Text
