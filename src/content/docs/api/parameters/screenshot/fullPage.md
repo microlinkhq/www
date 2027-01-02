@@ -28,6 +28,7 @@ Some lazy content can still be missing:
 - **Slow images.** The wait in step 3 is short. The options in step 1 run before the scroll, so they can't wait for images that the scroll loads.
 - **Blank first screen.** With the default `waitUntil: 'auto'`, Microlink checks whether the first screen is all white. If it stays white, the image can miss content or show only that screen. If the page is still loading, use `waitForSelector` to wait for its content. If the first screen is meant to be white, set `waitUntil` to `'load'` to skip the check.
 - **Infinite scroll.** The scroll stops at the end of the content loaded so far, or when its time runs out. If the page keeps growing, the request can [time out](/docs/api/parameters/timeout).
+- **Very tall pages.** When the page cannot be scrolled and captured in the time left, the request fails with [ESCREENSHOTTOOLARGE](/docs/api/basics/error-codes#escreenshottoolarge).
 - **Scrolling areas.** If parts of the page scroll on their own, such as a sidebar, Microlink can scroll and expand the tallest one instead of scrolling the window. If images elsewhere are missing, use [styles](/docs/api/parameters/styles) to set `overflow: hidden !important` on each sidebar or panel that scrolls on its own. Don't set it on the area with the main content, because that can cut off the image.
 
 ## Combine it with other options

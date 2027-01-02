@@ -295,6 +295,23 @@ test('EURITOOLONG scopes the URL limit to the Pro endpoint', () => {
   })
 })
 
+test('ESCREENSHOTTOOLARGE offers a smaller capture or more time', () => {
+  const section = sectionOf(
+    'src/content/docs/api/basics/error-codes.md',
+    'ESCREENSHOTTOOLARGE'
+  )
+  expect(section).toContain('status `422`')
+  expect(section).toContain('drop `screenshot.fullPage`')
+  expect(section).toContain('/docs/api/parameters/screenshot/clip')
+  expect(section).toContain('/docs/api/parameters/screenshot/element')
+  expect(section).toContain('/docs/api/parameters/detach')
+  expect(openApiCodes).toContain('ESCREENSHOTTOOLARGE')
+  expect(getErrorMeta('ESCREENSHOTTOOLARGE')).toEqual({
+    title: 'Page too tall',
+    showRetry: false
+  })
+})
+
 test('EUNREACHABLE covers both no response and an undisplayable error status', () => {
   const section = sectionOf(
     'src/content/docs/api/basics/error-codes.md',

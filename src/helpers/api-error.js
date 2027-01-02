@@ -24,6 +24,7 @@ const ERROR_META = {
   },
   EPDFTOOLARGE: { title: 'Document too large', showRetry: false },
   EPAGERANGE: { title: 'Page range not found', showRetry: false },
+  ESCREENSHOTTOOLARGE: { title: 'Page too tall', showRetry: false },
   EDOWNLOAD: { title: 'URL is a download', showRetry: false },
   EIMAGESIZE: {
     title: 'Capture too large',

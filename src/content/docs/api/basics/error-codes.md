@@ -625,6 +625,18 @@ Your daily rate limit has been reached. You need to wait or extend your plan.
 
 You need to extend your [rate limit](/docs/api/basics/rate-limit/) quota or wait until you’re quota reset.
 
+## ESCREENSHOTTOOLARGE
+
+**Message**
+
+The target page is too tall to scroll and capture as a full-page screenshot within the time budget.
+
+**Solution**
+
+A [screenshot.fullPage](/docs/api/parameters/screenshot/fullPage) request scrolls the page before it captures it. When the scroll and the capture cannot finish before the request [timeout](/docs/api/parameters/timeout), the request is answered early with status `422`.
+
+Capture a smaller region: drop `screenshot.fullPage`, and use [screenshot.clip](/docs/api/parameters/screenshot/clip) for a rectangle of the page or [screenshot.element](/docs/api/parameters/screenshot/element) for one section. If you need the whole page, give the request more time: remove a shorter `timeout`, use a plan with a [longer one](/docs/api/parameters/timeout#plan-limits), or [detach](/docs/api/parameters/detach) the request.
+
 ## ETIMEOUT
 
 **Message**
