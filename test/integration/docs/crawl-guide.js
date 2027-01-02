@@ -384,7 +384,10 @@ test('a crawl with a depth gets a limit over the listed total, and loses the fou
   expect(guide).toContain('the listed pages come first and the ones found')
 })
 
-test('the days an unread crawl is kept come from the shared constant', () => {
-  expect(guide).toContain('{UNREAD_CRAWL_DAYS} days')
+test('a crawl expires a default ttl after its end, and a longer one is set before it starts', () => {
+  expect(guide).toContain(
+    'expire {DEFAULT_TTL_HOURS} hours after the crawl ends, whether you read them or not'
+  )
+  expect(guide).toContain("such as `ttl: '7d'`, to `query` before you start")
   expect(guide).not.toMatch(/\b\d+ days\b/)
 })

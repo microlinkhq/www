@@ -6,6 +6,7 @@ import { crawlAnswer, crawlExamples } from '../../utils/crawl-docs'
 import { API_KEY } from '../../utils/live-examples'
 
 const CRAWL_TIMEOUT = 180_000
+const TWO_DAYS = 2 * 24 * 60 * 60 * 1000
 
 const ask = options => {
   const url = new URL('https://pro.microlink.io')
@@ -74,6 +75,24 @@ describe.skipIf(!API_KEY)('the crawl examples on the live API', () => {
       })
       expect(endedAt).toEqual(expect.any(String))
       for (const { data } of pages) expect(data.markdown).toMatch(/\S/)
+    },
+    CRAWL_TIMEOUT
+  )
+
+  test(
+    'the one with a ttl is kept that long after its end, and a read does not move the date',
+    async () => {
+      const example = crawlExamples().find(({ ttl }) => ttl)
+      const response = await untilEnded(example)
+      const { data, message } = await response.json()
+      expect(response.status, message).toBe(200)
+
+      const { endedAt, expiresAt } = data.crawl
+      expect(example.ttl).toBe('2d')
+      expect(Date.parse(expiresAt) - Date.parse(endedAt)).toBe(TWO_DAYS)
+
+      const again = await (await ask(example)).json()
+      expect(again.data.crawl.expiresAt).toBe(expiresAt)
     },
     CRAWL_TIMEOUT
   )

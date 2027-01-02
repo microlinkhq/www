@@ -4,7 +4,7 @@ description: 'Run the same request on every page of a website with the Microlink
 ---
 
 import { SdkExample } from 'components/markdown/SdkExample'
-import { DETACHED_RESULT_HOURS, UNREAD_CRAWL_DAYS } from 'helpers/plan-timeouts'
+import { DEFAULT_TTL_HOURS } from 'helpers/plan-timeouts'
 
 Runs the same request on the pages of a site. The API does the work in the background, and the method waits for it and brings you the pages:
 
@@ -166,7 +166,7 @@ The loop ends as usual when pages are missing, so check `crawl` once after it. I
 
 The crawl runs in the API, not in your program. If your program stops, make the **same call** again: it joins the crawl, or reads its pages if it ended, and no page is requested twice.
 
-The pages are kept until {DETACHED_RESULT_HOURS} hours after you first read them, or {UNREAD_CRAWL_DAYS} days from the end of the crawl if you never do. When no page succeeded, they are kept {DETACHED_RESULT_HOURS} hours from the end. Until then, the same call gives the same pages, so look at `endedAt` when their age matters to you. After that, the same call starts a new crawl and pays for every page again.
+The pages are kept for {DEFAULT_TTL_HOURS} hours after the crawl ends, whether you read them or not. To read them later, send a longer [ttl](/docs/api/parameters/ttl), such as `ttl: '2d'`, in the call that starts the crawl. It needs an API key. Until `expiresAt`, the same call gives the same pages, so look at `endedAt` when their age matters to you. After that, the same call starts a new crawl and pays for every page again.
 
 To be sure that a call never starts a crawl, set `start` to `false`. It rejects with [ECRAWLNOTFOUND](/docs/api/basics/error-codes#ecrawlnotfound) when there is none to read:
 

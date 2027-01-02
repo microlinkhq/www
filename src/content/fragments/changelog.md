@@ -1,5 +1,6 @@
 ### January 2027
 
+- **Improved** [Microlink API](/docs/api/parameters/crawl#how-long-pages-are-kept): A [crawl](/docs/api/parameters/crawl) is kept for its [ttl](/docs/api/parameters/ttl), counted from when it ends, as any other response. Without one, that is 24 hours, whether you read it or not.
 - **New** [Microlink API](/docs/api/parameters/crawl#depth): A [crawl](/docs/api/parameters/crawl) can follow links with `crawl.depth`, up to 5 links away, to reach pages that no sitemap lists.
 - **New** [Microlink Blog](/blog): Published [Introducing crawl](/blog/introducing-crawl).
 

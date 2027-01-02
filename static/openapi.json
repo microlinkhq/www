@@ -310,7 +310,7 @@
             "name": "crawl.cursor",
             "in": "query",
             "required": false,
-            "description": "The `cursor` of the previous answer, exactly as you got it. The answer has the pages after the last one you received. A call with a `cursor` never starts a crawl.",
+            "description": "The `cursor` of the previous answer, exactly as you got it. The answer has the pages after the last one you received. A call with a `cursor` never starts a crawl. It reads only the crawl that returned it: once that crawl expires, it answers ECRAWLNOTFOUND, also when the same crawl ran again. Then read the new one from its first page.",
             "schema": {
               "type": "string"
             },

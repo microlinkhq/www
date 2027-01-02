@@ -4,7 +4,7 @@ description: 'Crawl a site from start to end: choose the pages with sitemap, sta
 ---
 
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
-import { DETACHED_RESULT_HOURS, UNREAD_CRAWL_DAYS } from 'helpers/plan-timeouts'
+import { DEFAULT_TTL_HOURS, DETACHED_RESULT_HOURS } from 'helpers/plan-timeouts'
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
 
 A crawl runs the same request on many pages of a site. You send it once, the API requests each page in the background, and you collect all the results together. This guide goes through a whole crawl, from choosing the pages to receiving the result in a webhook.
@@ -205,12 +205,12 @@ An answer has as many pages as fit in about 8&nbsp;MB. `crawl.pageSize` makes th
 
 ### If it runs out of requests
 
-Reading a crawl takes requests too. When there are none left, the script ends with a `429`. What to do depends on what you had read:
+Reading a crawl takes requests too. When there are none left, the script ends with a `429`. The pages expire {DEFAULT_TTL_HOURS} hours after the crawl ends, whether you read them or not:
 
-- Nothing yet: the pages expire {UNREAD_CRAWL_DAYS} days after the crawl ended. If your quota resets before that, run the script again then. If it resets later, the script starts a new crawl and pays for every page again.
-- Some of its parts: the pages last {DETACHED_RESULT_HOURS} hours from the first one you read. After that, the script starts a new crawl and pays for every page again.
+- If your quota resets before that, run the script again then.
+- If it resets later, the script starts a new crawl and pays for every page again.
 
-When no page succeeded, the crawl lasts only {DETACHED_RESULT_HOURS} hours from its end, whether you read it or not.
+To have more time, add a longer [ttl](/docs/api/parameters/ttl), such as `ttl: '7d'`, to `query` before you start the crawl. It doesn't change a crawl that already started.
 
 To be sure that it only reads, add `'crawl.start': false` to `query` before you run it again.
 

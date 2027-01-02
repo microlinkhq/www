@@ -18,7 +18,7 @@ Starting today, the Microlink API can run a request on every page of a website. 
 - One request starts a crawl. Each later call reads its progress, and the answer is a `200` when it ends.
 - Each page costs **1 request**, except pages the edge cache already has. The call that starts the crawl costs 1 too, and so does each call that reads it.
 - On microlink.io, **606 pages took 166 seconds**, with 0 failed and each page requested once, measured on December 31, 2026.
-- Pages are kept for **24 hours** after you first read them, and for 28 days when nobody reads them.
+- Pages are kept for **24 hours** after the crawl ends, or for the [ttl](/docs/api/parameters/ttl) you send.
 - The [SDK](/docs/sdk/methods/crawl) waits for the crawl for you, and the MCP server has a `microlink_crawl` tool.
 
 ## One request starts the crawl
@@ -153,7 +153,7 @@ The call that starts the crawl is 1 request. Each call that checks it or reads i
 
 ## The pages wait for you, or for a webhook
 
-The pages are kept for 24 hours after you first read them. If nobody reads them, they are kept for 28 days after the crawl ends. A crawl where no page succeeded is kept for 24 hours after it ends, read or not.
+The pages are kept for 24 hours after the crawl ends, whether you read them or not. To read them later, send a longer [ttl](/docs/api/parameters/ttl) in the call that starts the crawl.
 
 The same request returns the kept crawl instead of starting a new one, so check `endedAt` when the age of the pages matters. After they expire, the same request starts a new crawl, and every page costs again. To read a crawl without ever starting one, set `crawl.start` to `false`. When there is no crawl to read, the API answers `ECRAWLNOTFOUND`.
 
@@ -183,3 +183,5 @@ Run the first example on this page with your own `url` and `include`, then read:
 - The [crawl](/docs/api/parameters/crawl) parameter: every option, every error code, and a complete loop in Python.
 - The [crawl](/docs/sdk/methods/crawl) method: the result, and how to stop waiting and come back later.
 - [Crawl a site](/docs/guides/common/crawl-a-site): a whole crawl from start to end, with a webhook.
+
+**Updated on January 2, 2027.** A crawl now follows `ttl`, as any other request. When this post came out, the pages were kept for 24 hours after you first read them, or for 28 days when nobody did. A crawl that started before the change keeps that rule, and so does the `expiresAt` in the example above.

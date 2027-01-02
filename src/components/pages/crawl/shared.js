@@ -6,7 +6,7 @@ import {
   FREE_PLAN_CONCURRENT_REQUESTS,
   FREE_PLAN_REQUESTS_PER_DAY
 } from 'helpers/free-tier'
-import { DETACHED_RESULT_HOURS, UNREAD_CRAWL_DAYS } from 'helpers/plan-timeouts'
+import { DEFAULT_TTL_HOURS, DETACHED_RESULT_HOURS } from 'helpers/plan-timeouts'
 
 export const ACCENT = colors.violet7
 
@@ -222,7 +222,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What happens if I run out of requests?',
-    text: `The crawl stops and keeps the pages it has. If nobody reads them, they expire ${UNREAD_CRAWL_DAYS} days later. When your quota comes back after that, the same call starts a new crawl, and you pay for it again. A webhook avoids the wait: it gets up to about 8 MB of the pages without using a request.`
+    text: `The crawl stops and keeps the pages it has. They expire ${DEFAULT_TTL_HOURS} hours after it ends, or after the ttl you sent. When your quota comes back after that, the same call starts a new crawl, and you pay for it again. Send a longer ttl to have more time. A webhook avoids the wait: it gets up to about 8 MB of the pages without using a request.`
   },
   {
     question: 'Does it respect robots.txt?',
@@ -232,11 +232,11 @@ export const FAQ_ITEMS = [
     question: 'Can I crawl the same site every week?',
     answer: (
       <div>
-        Yes, if you read every page each time. {DETACHED_RESULT_HOURS} hours
-        after you start to read them, the same call starts a new crawl. Pages
-        that nobody read are kept up to {UNREAD_CRAWL_DAYS}&nbsp;days, and the
-        call returns those instead. The answer with the pages says when the
-        crawl ended, so you can tell.
+        Yes. {DEFAULT_TTL_HOURS} hours after a crawl ends, the same call starts
+        a new one. If you send a{' '}
+        <Link href='/docs/api/parameters/ttl'>ttl</Link>, make it shorter than
+        the time between crawls, or the call returns the old pages. The answer
+        with the pages says when the crawl ended, so you can tell.
       </div>
     )
   },

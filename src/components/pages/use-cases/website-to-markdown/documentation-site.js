@@ -6,7 +6,7 @@ import {
   FREE_PLAN_CONCURRENT_REQUESTS,
   FREE_PLAN_REQUESTS_PER_DAY
 } from '../../../../helpers/free-tier'
-import { DETACHED_RESULT_HOURS } from '../../../../helpers/plan-timeouts'
+import { DEFAULT_TTL_HOURS } from '../../../../helpers/plan-timeouts'
 
 const DOCS_URL = 'https://jestjs.io/docs'
 const OLD_VERSIONS = '/docs/*/*'
@@ -160,7 +160,7 @@ export const CONTENT = {
       {
         kicker: 'The crawl',
         title: 'One call, and the pages wait for you.',
-        body: `The API requests each page in the background and keeps the results for ${DETACHED_RESULT_HOURS} hours after you first read them. It leaves out the pages that robots.txt does not allow. Starting it counts as one request, each page that isn’t cached as one, and each call that checks it or reads its pages as one.`,
+        body: `The API requests each page in the background and keeps the results for ${DEFAULT_TTL_HOURS} hours after the crawl ends, or for the [ttl](/docs/api/parameters/ttl) you send. It leaves out the pages that robots.txt does not allow. Starting it counts as one request, each page that isn’t cached as one, and each call that checks it or reads its pages as one.`,
         note: 'A [webhook](/docs/api/parameters/detach/webhook) sends you the pages, so you don’t have to check.'
       },
       {
