@@ -385,7 +385,7 @@ A crawl is kept for its [ttl](/docs/api/parameters/ttl), as any other response, 
 
 ### When you get an older crawl
 
-While a crawl is kept, the same request returns it instead of starting a new one. Its pages can then be as old as its `ttl`.
+While a crawl is kept, the same request returns it instead of starting a new one. So a longer `ttl` also means older pages.
 
 You can tell from the first answer. A new crawl answers `202`, or `200` with a `total` of 0. A `200` with a `total` over 0 is a crawl that started before.
 

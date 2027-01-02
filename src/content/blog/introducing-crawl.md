@@ -153,7 +153,7 @@ The call that starts the crawl is 1 request. Each call that checks it or reads i
 
 ## The pages wait for you, or for a webhook
 
-The pages are kept for 24 hours after the crawl ends, whether you read them or not. To read them later, send a longer [ttl](/docs/api/parameters/ttl) in the call that starts the crawl.
+The pages are kept for 24 hours after the crawl ends, whether you read them or not. To read them later, send a longer [ttl](/docs/api/parameters/ttl) in the call that starts the crawl, with an API key.
 
 The same request returns the kept crawl instead of starting a new one, so check `endedAt` when the age of the pages matters. After they expire, the same request starts a new crawl, and every page costs again. To read a crawl without ever starting one, set `crawl.start` to `false`. When there is no crawl to read, the API answers `ECRAWLNOTFOUND`.
 

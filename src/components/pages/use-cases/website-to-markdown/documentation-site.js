@@ -160,7 +160,7 @@ export const CONTENT = {
       {
         kicker: 'The crawl',
         title: 'One call, and the pages wait for you.',
-        body: `The API requests each page in the background and keeps the results for ${DEFAULT_TTL_HOURS} hours after the crawl ends, or for the [ttl](/docs/api/parameters/ttl) you send. It leaves out the pages that robots.txt does not allow. Starting it counts as one request, each page that isn’t cached as one, and each call that checks it or reads its pages as one.`,
+        body: `The API requests each page in the background and keeps the results for ${DEFAULT_TTL_HOURS} hours after the crawl ends, or for the [ttl](/docs/api/parameters/ttl) you send with an API key. It leaves out the pages that robots.txt does not allow. Starting it counts as one request, each page that isn’t cached as one, and each call that checks it or reads its pages as one.`,
         note: 'A [webhook](/docs/api/parameters/detach/webhook) sends you the pages, so you don’t have to check.'
       },
       {

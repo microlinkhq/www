@@ -42,7 +42,7 @@ export const COMPARISON = {
       feature: 'How long the results are kept',
       microlink: `${DEFAULT_TTL_HOURS} hours, or your ttl`,
       firecrawl: '24 hours',
-      note: `Both count from the end of the crawl. With Microlink, set ttl to keep them longer, up to ${CACHE_TTL_MAX}. Firecrawl later shows them in its activity logs.`
+      note: `Both count from the end of the crawl. With Microlink, set ttl with an API key to keep them longer, up to ${CACHE_TTL_MAX}. Firecrawl later shows them in its activity logs.`
     },
     {
       feature: 'Follows robots.txt',
