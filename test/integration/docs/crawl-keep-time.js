@@ -1,4 +1,5 @@
-import { globSync, readFileSync } from 'node:fs'
+import { execFileSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
 import { expect, test } from 'vitest'
 
 const READS = /(?:\b|un)read(?:s|ing)?(?:\b|_)/i
@@ -6,6 +7,12 @@ const READS = /(?:\b|un)read(?:s|ing)?(?:\b|_)/i
 const KEEPS = /keep|kept|expir|hours|days|first/i
 
 const SENTENCE_END = /\n\s*\n|\n(?=\s*(?:[-|#]|import ))|(?<=[.?!:])\s+/
+
+const SOURCES = execFileSync('git', ['ls-files', '-z', '--', 'src'], {
+  encoding: 'utf8'
+})
+  .split('\0')
+  .filter(file => /\.(?:js|md)$/.test(file))
 
 const tiesReadingToKeeping = sentence =>
   READS.test(sentence) && KEEPS.test(sentence)
@@ -37,10 +44,9 @@ test.each([
 })
 
 test('every sentence that ties reading a crawl to keeping it was reviewed', () => {
-  const sentences = globSync('src/**/*.{js,md}').sort().flatMap(sentencesOf)
+  const sentences = SOURCES.flatMap(sentencesOf)
   expect(sentences).toMatchInlineSnapshot(`
     [
-      "src/components/pages/editor/monaco-dts.js: never\\n\\ntype UntypedFormat = 'markdown' | 'json'\\n\\n/** The API reads only the first name of a list to know the format.",
       "src/components/pages/use-cases/proxy/scrape-cloudflare-protected-sites.js: 3 absorbs intermittent challenges, and ttl keeps the result cached for an hour so repeat reads skip the escalation.' }, { label:",
       "src/components/pages/use-cases/scraping/json-endpoints.js: 'Add filter with a dot-notation path such as content.results so the response keeps only the part of the JSON your client reads.' } ] } }",
       "src/components/pages/use-cases/social-media/linkedin-jobs-scraper.js: Get your free API key and read your first posting today.', href:",
