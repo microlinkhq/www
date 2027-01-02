@@ -21,15 +21,15 @@ const UPDATE_NOTE = /\*\*Updated on January 2, 2027\.\*\*.*/
 
 const SENTENCE_END = /\n\s*\n|\n(?=\s*(?:[-|#]|import ))|(?<=[.?!:])\s+/
 
+const BOLD = /\*\*/g
+
+const SPACING = /(?:\s|&nbsp;|\{' '\})+/g
+
 const SOURCES = execFileSync('git', ['ls-files', '-z', '--', 'src'], {
   encoding: 'utf8'
 })
   .split('\0')
   .filter(Boolean)
-
-const BOLD = /\*\*/g
-
-const SPACING = /(?:\s|&nbsp;|\{' '\})+/g
 
 const onOneLine = text => text.replace(BOLD, '').replace(SPACING, ' ').trim()
 
