@@ -19,7 +19,14 @@ const labelsOf = items => items.map(({ label }) => label)
 const groupOf = (section, name) =>
   sectionOf(section).groups.find(({ label }) => label === name)
 
+const OWN_DOMAIN_TOOL_CREATION_DATES = {
+  'https://difftool.microlink.io': '2026-11-13T00:00:00.000Z',
+  'https://geolocation.microlink.io': '2026-03-06T00:00:00.000Z',
+  'https://nodebox.microlink.io': '2026-11-18T00:00:00.000Z'
+}
+
 const creationDateOf = ({ href }) =>
+  OWN_DOMAIN_TOOL_CREATION_DATES[href] ??
   pageCreationDates[`src/pages${href}.js`] ??
   pageCreationDates[`src/pages${href}/index.js`]
 
@@ -156,8 +163,9 @@ describe('toolbar grouped sections', () => {
   test('tools footer names the tool whose page is the newest in the menu', () => {
     const { footer, items } = sectionOf('Tools')
     const latest = items.find(({ label }) => label === footer.latest)
-    const dates = items.map(creationDateOf).filter(Boolean)
+    const dates = items.map(creationDateOf)
 
+    expect(dates).not.toContain(undefined)
     expect(creationDateOf(latest)).toBe(dates.sort().at(-1))
   })
 
