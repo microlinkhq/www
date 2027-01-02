@@ -74,7 +74,7 @@ When the list already has every page you need, leave `depth` out. The `total` yo
 
 Send the same address and patterns in [crawl](/docs/api/parameters/crawl), with two things more:
 
-- a `limit`, which is required: the most pages the crawl requests. Set it to the `total` you saw, or lower to try it first. Here `exclude` leaves out one of the 6 pages, so it is 5;
+- a `limit`, which is required: the most pages the crawl requests. Set it to the `total` you saw, or lower to try it first. With `depth`, set it higher than that `total`: the listed pages come first, so they would leave no room for the ones found in their links. Here `exclude` leaves out one of the 6 pages, so it is 5;
 - what you want from each page. Here it is [markdown](/docs/api/parameters/markdown). It can be [data](/docs/api/parameters/data), [screenshot](/docs/api/parameters/screenshot), [pdf](/docs/api/parameters/pdf) or several of them together. [meta](/docs/api/parameters/meta) is `false`, which leaves out the metadata of each page, also from the top of its Markdown.
 
 The script of the next step starts this same crawl. If you are going to use it, don't send this request first: without your API key, or with another one, it is a different crawl, and you pay for its pages twice.
@@ -322,7 +322,7 @@ A stopped crawl does not go on later.
 
 Three more things leave pages out without stopping it:
 
-- **Your `limit`.** `truncated` is `true` when the sitemap has, or may have, pages that were not listed. Pages are taken in the order of their address, so the ones at the end are missing. Without [depth](/docs/api/parameters/crawl#depth), it is `true` too when no sitemap can be read, because the site may have more pages. With it, it is `true` when a link was left out, and never because of the `depth` you chose.
+- **Your `limit`.** `truncated` is `true` when the sitemap has, or may have, pages that were not listed. Pages are taken in the order of their address, so the ones at the end are missing. With [depth](/docs/api/parameters/crawl#depth), the listed pages come first and the ones found in their links after, so those go missing first. Without it, `truncated` is `true` too when no sitemap can be read, because the site may have more pages. With it, it is `true` when a link was left out, and never because of the `depth` you chose.
 - **`robots.txt`.** `disallowed` counts the pages it does not allow.
 - **A part of the site that could not be read.** `errors` says which one, and why.
 

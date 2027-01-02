@@ -135,6 +135,13 @@ describe('the other pages that take a depth', () => {
     }
   )
 
+  test.each([
+    ['SDK', sdk],
+    ['parameter', read('src/content/docs/api/parameters/crawl.md')]
+  ])('the %s page says that its example needs an API key', (name, content) => {
+    expect(content).toContain('Use an API key for this one')
+  })
+
   test('the SDK page says that a sitemap file does not come first', () => {
     expect(sdk).toContain('unless it is a sitemap file')
   })

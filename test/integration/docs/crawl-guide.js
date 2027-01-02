@@ -377,6 +377,11 @@ test('the script starts the same crawl as the request of step 2', () => {
   })
 })
 
+test('a crawl with a depth gets a limit over the listed total, and loses the found pages first', () => {
+  expect(guide).toContain('With `depth`, set it higher than that `total`')
+  expect(guide).toContain('the listed pages come first and the ones found')
+})
+
 test('the days an unread crawl is kept come from the shared constant', () => {
   expect(guide).toContain('{UNREAD_CRAWL_DAYS} days')
   expect(guide).not.toMatch(/\b\d+ days\b/)

@@ -109,6 +109,8 @@ for (const { url } of pages) {
 
 </SdkExample>
 
+Use an API key for this one: its 4 pages and the calls that read them are more requests than the free endpoint gives in a day.
+
 This site has no sitemap, and each page of its list of books links to the next, so the crawl gets to the third. On a site like that, a `depth` of 1 reaches only the links of the page at the URL you send. To go further, set it to 2 or more.
 
 The page at that URL comes first, even when `include` or `exclude` leave it out, unless it is a sitemap file. The other pages are sorted by the round of links that found them, then by how many links away they are, then by URL.
