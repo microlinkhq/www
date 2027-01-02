@@ -3,8 +3,11 @@ import React from 'react'
 import { Link } from 'components/elements/Link'
 import { Table, Tbody, Td, Th, Thead, Tr } from 'components/markdown/Table'
 import {
+  COMPETITOR_CREDITS as FIRECRAWL_CREDITS,
   COMPETITOR_FREE_CREDITS as FIRECRAWL_FREE_CREDITS,
   COMPETITOR_PRICE as FIRECRAWL_PRICE,
+  LLM_FORMAT_CREDITS,
+  LLM_FORMAT_SURCHARGE,
   PDF_JOB_CREDITS,
   PDF_JOB_PAGES,
   PDF_JOB_PLAN,
@@ -19,10 +22,13 @@ export const PRICES_CHECKED = 'January 2027'
 
 export const SAMPLE_PDF = {
   pages: 152,
-  characters: 575402
+  minCharacters: '550,000'
 }
 
-export const SAMPLE_PDF_CHARACTERS = formatNumber(SAMPLE_PDF.characters)
+export const FIRECRAWL = {
+  standardCredits: formatNumber(FIRECRAWL_CREDITS),
+  aiSurcharge: LLM_FORMAT_SURCHARGE
+}
 
 export const PDF_JOB = {
   reports: formatNumber(PDF_JOB_REPORTS),
@@ -48,7 +54,7 @@ export const PROVIDERS = [
   {
     name: 'Firecrawl',
     href: '/alternative/firecrawl',
-    unit: '1 credit per page or PDF page, 5 with AI JSON',
+    unit: `1 credit per page or PDF page, ${LLM_FORMAT_CREDITS} with AI JSON`,
     free: `${formatNumber(FIRECRAWL_FREE_CREDITS)} credits a month`,
     plan: { price: 19, quota: 15000, unit: 'credits' }
   },

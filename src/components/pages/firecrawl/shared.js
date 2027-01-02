@@ -14,14 +14,14 @@ import { planForVolume, PAID_CONCURRENCY_SPAN } from 'helpers/pro-plans'
 import { CACHE_TTL_MAX } from 'helpers/plan-timeouts'
 
 export const COMPETITOR_PRICE = 99
-const COMPETITOR_CREDITS = 100000
+export const COMPETITOR_CREDITS = 100000
 const TOP_UP_PRICE = 5
 const TOP_UP_CREDITS = 3500
 const FREE_TOP_UP_CREDITS = 2500
 const COMPETITOR_CONCURRENCY = 25
 export const COMPETITOR_FREE_CREDITS = 1000
-const LLM_FORMAT_SURCHARGE = 4
-const LLM_FORMAT_CREDITS = 1 + LLM_FORMAT_SURCHARGE
+export const LLM_FORMAT_SURCHARGE = 4
+export const LLM_FORMAT_CREDITS = 1 + LLM_FORMAT_SURCHARGE
 const DAYS_PER_MONTH = 30
 const CHECKED_AT = '2026-12-30'
 

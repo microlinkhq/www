@@ -8,10 +8,10 @@ authors:
 date: '2027-01-02'
 ---
 
-import { BillingTable, PDF_JOB, PRICES_CHECKED, SAMPLE_PDF, SAMPLE_PDF_CHARACTERS } from 'components/pages/blog/firecrawl-alternatives'
+import { BillingTable, FIRECRAWL, PDF_JOB, PRICES_CHECKED, SAMPLE_PDF } from 'components/pages/blog/firecrawl-alternatives'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
-Firecrawl turns web pages into Markdown for AI agents, and it bills by the page. That works until your documents are long PDFs, because every PDF page costs a credit. A {PDF_JOB.pages}-page report costs at least {PDF_JOB.pages}.
+Firecrawl turns web pages into Markdown for AI agents, and it bills by the page. That works until your documents are long PDFs, because every PDF page costs a credit. A {PDF_JOB.pages}-page report costs at least {PDF_JOB.pages} credits.
 
 We make [Microlink](/markdown), the first option on this list, so read it as a vendor's comparison. Prices and features come from each provider's own website, checked in {PRICES_CHECKED}. We did not benchmark speed or success rates.
 
@@ -47,7 +47,7 @@ Say you convert {PDF_JOB.reports} reports of {PDF_JOB.pages} pages every month:
 
 That fills the {PDF_JOB.microlinkPlan} plan exactly, so leave room for retries.
 
-We tested it with the [Berkshire Hathaway 2023 annual report](https://www.berkshirehathaway.com/2023ar/2023ar.pdf). It has {SAMPLE_PDF.pages} pages. One Microlink request returned all of its text, {SAMPLE_PDF_CHARACTERS} characters, down to the address on the last page. You can run the same request. It answers in JSON, with the text in `data.markdown`:
+We tested it with the [Berkshire Hathaway 2023 annual report](https://www.berkshirehathaway.com/2023ar/2023ar.pdf). It has {SAMPLE_PDF.pages} pages. One Microlink request returned all of its text, more than {SAMPLE_PDF.minCharacters} characters, down to the address on the last page. You can run the same request. It answers in JSON, with the text in `data.markdown`:
 
 ```bash
 curl -G 'https://api.microlink.io' \
@@ -106,9 +106,9 @@ Web pages, PDFs, Word, Excel and PowerPoint files all take the same request. [Cr
 
 Firecrawl is still the better choice for some jobs:
 
-- **Plain web pages.** One credit per page, and {PDF_JOB.firecrawlPrice} covers 100,000 of them.
+- **Plain web pages.** One credit per page, and {PDF_JOB.firecrawlPrice} covers {FIRECRAWL.standardCredits} of them.
 - **Scanned PDFs.** It reads them with OCR.
-- **Data from a prompt.** Describe the fields in plain English and it fills them in, for 4 more credits per page.
+- **Data from a prompt.** Describe the fields in plain English and it fills them in, for {FIRECRAWL.aiSurcharge} more credits per page.
 - **Watching pages for changes.** It checks on a schedule and sends an alert.
 
 ## Try it on your own documents
