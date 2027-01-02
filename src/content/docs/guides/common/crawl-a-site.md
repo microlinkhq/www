@@ -74,7 +74,7 @@ When the list already has every page you need, leave `depth` out. The `total` yo
 
 Send the same address and patterns in [crawl](/docs/api/parameters/crawl), with two things more:
 
-- a `limit`, which is required: the most pages the crawl requests. Set it to the `total` you saw, or lower to try it first. Here `exclude` leaves out one of the 6 pages, so it is 5. With `depth`, set it higher than that `total`: the listed pages come first, so they would leave no room for the ones found in their links;
+- a `limit`, which is required: the most pages the crawl requests. Set it to the `total` you saw, or lower to try it first. Here `exclude` leaves out one of the 6 pages, so it is 5. With `depth`, leave room above that `total`: the page you send is requested too, even when your patterns leave it out, and the listed pages come before the ones found in links. When that takes more than 10,000, narrow the crawl with `include` or `exclude`;
 - what you want from each page. Here it is [markdown](/docs/api/parameters/markdown). It can be [data](/docs/api/parameters/data), [screenshot](/docs/api/parameters/screenshot), [pdf](/docs/api/parameters/pdf) or several of them together. [meta](/docs/api/parameters/meta) is `false`, which leaves out the metadata of each page, also from the top of its Markdown.
 
 The script of the next step starts this same crawl. If you are going to use it, don't send this request first: without your API key, or with another one, it is a different crawl, and you pay for its pages twice.

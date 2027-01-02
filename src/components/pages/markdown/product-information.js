@@ -211,9 +211,11 @@ export const getFaqQuestions = () => {
           <div>
             Choose Microlink when you have the URLs, or the address of a site.
             Each request converts one URL, <Link href='/crawl'>crawl</Link>{' '}
-            converts the pages of a sitemap and can follow links to pages it
-            leaves out, and the same API returns screenshots, PDFs, and
-            metadata. To find pages for a query and get their Markdown, use{' '}
+            converts the pages of a sitemap, and follows links to pages it
+            leaves out when you set a{' '}
+            <Link href='/docs/api/parameters/crawl#depth'>depth</Link>. The same
+            API returns screenshots, PDFs, and metadata. To find pages for a
+            query and get their Markdown, use{' '}
             <Link href='/search'>Microlink Search</Link>.
           </div>
           <div>
