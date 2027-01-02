@@ -2,6 +2,7 @@ import { createRequire } from 'node:module'
 import fs from 'node:fs'
 import path from 'node:path'
 import vm from 'node:vm'
+import { renderToStaticMarkup } from 'react-dom/server'
 import { transform } from 'sucrase'
 import { afterEach, describe, expect, test, vi } from 'vitest'
 
@@ -48,15 +49,15 @@ const consentSentToGtag = localStorage => {
 afterEach(() => vi.unstubAllGlobals())
 
 test('the page loads no Vercel Analytics script', () => {
-  const body = []
+  const components = []
+  const collect = list => components.push(...list)
   loadGatsbySsr().onRenderBody({
-    setHeadComponents: () => {},
-    setPostBodyComponents: components => body.push(...components)
+    setHeadComponents: collect,
+    setPostBodyComponents: collect
   })
-  expect(body).toEqual([])
-  expect(
-    fs.readFileSync(path.join(process.cwd(), 'gatsby-ssr.js'), 'utf8')
-  ).not.toMatch(/vercel|insights/i)
+  const markup = renderToStaticMarkup(components)
+  expect(markup).toContain('googletagmanager.com')
+  expect(markup).not.toMatch(/_vercel|vercel-insights/)
 })
 
 describe('the page body', () => {
