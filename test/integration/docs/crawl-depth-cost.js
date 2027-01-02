@@ -1,3 +1,5 @@
+import { readdirSync } from 'node:fs'
+import path from 'node:path'
 import { expect, test } from 'vitest'
 
 import { read } from '../../utils/mql-examples'
@@ -29,10 +31,31 @@ const SOURCE_SPACE = /(?:\s|&nbsp;|\\u00a0|\{' '\})+/g
 const FREE_WITHOUT_EXCEPTION =
   /except the ones served from the|edge cache\S* are free\.|at the edge is free\. (?!With )/
 
+const CACHED_PAGE_PRICE =
+  /(?:edge cache|at the edge)[^.]{0,30}\bfree\b|except[^.]{0,60}edge cache|isn’t cached/
+
+const POSTS_WITHOUT_DEPTH = ['src/content/blog/introducing-crawl.md']
+
+const readText = file => read(file).replace(SOURCE_SPACE, ' ')
+
+const sourceFiles = readdirSync('src', { recursive: true })
+  .filter(file => /\.(js|md)$/.test(file))
+  .map(file => path.posix.join('src', file.split(path.sep).join('/')))
+
+test('every page that prices a cached page of a crawl is checked', () => {
+  const pricing = sourceFiles.filter(file => {
+    const text = readText(file)
+    return /crawl/i.test(text) && CACHED_PAGE_PRICE.test(text)
+  })
+  expect(pricing.sort()).toEqual(
+    [...Object.keys(PAGES), ...POSTS_WITHOUT_DEPTH].sort()
+  )
+})
+
 test.each(Object.entries(PAGES))(
   '%s says that every page of a crawl with depth counts',
   (file, sentences) => {
-    const page = read(file).replace(SOURCE_SPACE, ' ')
+    const page = readText(file)
     sentences.forEach(sentence => expect(page).toContain(sentence))
     expect(page).not.toMatch(FREE_WITHOUT_EXCEPTION)
   }
