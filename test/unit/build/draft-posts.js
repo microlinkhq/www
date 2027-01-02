@@ -29,6 +29,7 @@ const PUBLISHED = {
   'empty.md': post('draft:'),
   'mentioned-in-body.md': `${post()}draft: true\n`,
   'no-frontmatter.md': 'draft: true\n',
+  'quoted-frontmatter.md': `Body\n${post('draft: true')}`,
   'empty-frontmatter.md': '---\n\n---\nBody\n',
   'notes.txt': post('draft: true'),
   'post.md.bak': post('draft: true')
