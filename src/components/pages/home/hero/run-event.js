@@ -15,12 +15,14 @@ export const runOutcome = req => {
   return hasOutput(req) ? 'success' : 'empty'
 }
 
-export const isRunResult = update =>
-  typeof update === 'object' && update.status !== 'loading'
+export const isVisitorRunResult = update =>
+  typeof update === 'object' &&
+  update.status !== 'loading' &&
+  Boolean(update.D.source)
 
-export const runEvent = (req, source) => ({
+export const runEvent = req => ({
   product: req.D.vertical,
-  source,
+  source: req.D.source,
   outcome: runOutcome(req),
   ...(req.errorCode && { code: req.errorCode }),
   action_matched: req.D.actionMatched,
@@ -30,5 +32,4 @@ export const runEvent = (req, source) => ({
   ...(req.elapsedMs !== undefined && { duration_ms: req.elapsedMs })
 })
 
-export const trackRun = (req, source) =>
-  trackEvent(RUN_RESULT_EVENT, runEvent(req, source))
+export const trackRun = req => trackEvent(RUN_RESULT_EVENT, runEvent(req))
