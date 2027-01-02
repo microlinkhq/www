@@ -90,6 +90,8 @@ describe('Apify alternatives post', () => {
     expect(text).toContain('$19, all of it usage')
     expect(text).toContain('$19 for 2,000 requests')
     expect(text).toContain('$20 for 100 browser hours')
+    expect(text).toContain('Octoparse')
+    expect(text).toContain('2,000 rows a month')
     expect(text).toContain('Pay as you go')
   })
 
