@@ -26,11 +26,15 @@ const PAGES = {
   ]
 }
 
+const SOURCE_SPACE = /(?:\s|&nbsp;|\\u00a0|\{' '\})+/g
+
 test.each(Object.entries(PAGES))(
   '%s says that a crawl is kept from its end, not from its first read',
   (file, sentences) => {
     const page = read(file)
     sentences.forEach(sentence => expect(page).toContain(sentence))
-    expect(page).not.toMatch(/first(?:\s|&nbsp;)+read|UNREAD_CRAWL/i)
+    expect(page.replace(SOURCE_SPACE, ' ')).not.toMatch(
+      /first read|UNREAD_CRAWL/i
+    )
   }
 )
