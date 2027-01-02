@@ -75,6 +75,19 @@ describe('Which websites block AI agents post', () => {
     expect(POST).not.toMatch(/^#+ .*\{/m)
   })
 
+  test('serves the dataset from the site as a download', () => {
+    const { origin, pathname } = new URL(DATASET_URL)
+    const headers = JSON.parse(read('vercel.json'))
+      .headers.filter(({ source }) => new RegExp(`^${source}$`).test(pathname))
+      .flatMap(rule => rule.headers)
+
+    expect(origin).toBe('https://microlink.io')
+    expect(headers).toContainEqual({
+      key: 'Content-Disposition',
+      value: 'attachment'
+    })
+  })
+
   test('encodes the target URL a reader pastes into the request', () => {
     expect(POST).toContain("--data-urlencode 'url=")
     expect(POST).not.toContain("-d 'url=")

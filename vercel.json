@@ -48,6 +48,15 @@
       ]
     },
     {
+      "source": "/datasets/(.*)",
+      "headers": [
+        {
+          "key": "Content-Disposition",
+          "value": "attachment"
+        }
+      ]
+    },
+    {
       "source": "/llms.txt",
       "headers": [
         {
