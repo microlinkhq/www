@@ -67,6 +67,8 @@ test.each([
   'A crawl you never read is kept',
   'A crawl you have not read is kept',
   'Pages nobody has read are kept',
+  'Kept until someone reads them',
+  '28 days if nobody reads them',
   'pages are kept until reading it has ended',
   'they expire 24 hours after reading them',
   'Reading it starts the 24 hours',
