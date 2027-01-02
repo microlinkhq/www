@@ -6,6 +6,7 @@ description: 'We visited 1,000 popular websites as an AI agent and 19% refused. 
 authors:
   - kiko
 date: '2027-01-02'
+draft: true
 ---
 
 import { Link } from 'components/elements/Link'

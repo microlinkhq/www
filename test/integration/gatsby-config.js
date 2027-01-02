@@ -5,6 +5,7 @@ import { createRequire } from 'node:module'
 import { describe, expect, test } from 'vitest'
 
 const require = createRequire(import.meta.url)
+const { draftPosts } = require('../../src/build/draft-posts')
 const ROOT = process.cwd()
 const DATA = path.join(ROOT, 'data')
 
@@ -91,6 +92,19 @@ describe('gatsby-config filesystem sources', () => {
     for (const file of ['authors.yaml', 'oss.json', 'healthcheck.json']) {
       expect(isSourced(path.join(DATA, file))).toBe(true)
     }
+  })
+
+  test('a draft post is left out of the build and every other post stays', () => {
+    const blog = path.join(ROOT, 'src/content/blog')
+    const posts = fs.readdirSync(blog).filter(file => file.endsWith('.md'))
+    const drafts = posts.filter(file =>
+      /^draft: true$/m.test(fs.readFileSync(path.join(blog, file), 'utf8'))
+    )
+
+    expect(draftPosts()).toEqual(drafts)
+    expect(posts.filter(file => !isSourced(path.join(blog, file)))).toEqual(
+      drafts
+    )
   })
 
   test('every file has one filesystem source, so File node ids never collide', () => {

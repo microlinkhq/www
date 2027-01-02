@@ -29,7 +29,12 @@ const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8')
 
 const POST = read('src/content/blog/which-websites-block-ai-agents.md')
 
-const SITES = read(`static${new URL(DATASET_URL).pathname}`)
+const DATASET =
+  'src/components/pages/blog/which-websites-block-ai-agents/dataset.csv'
+const PUBLIC_DATASET = `static${new URL(DATASET_URL).pathname}`
+const isDraft = /^draft: true$/m.test(POST)
+
+const SITES = read(isDraft ? DATASET : PUBLIC_DATASET)
   .trim()
   .split('\n')
   .slice(1)
@@ -111,6 +116,10 @@ describe('Which websites block AI agents post', () => {
       key: 'Content-Disposition',
       value: 'attachment'
     })
+  })
+
+  test('publishes the dataset only together with the post', () => {
+    expect(fs.existsSync(path.join(ROOT, PUBLIC_DATASET))).toBe(!isDraft)
   })
 
   test('encodes the target URL a reader pastes into the request', () => {

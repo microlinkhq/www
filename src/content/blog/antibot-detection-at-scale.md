@@ -31,7 +31,7 @@ For users of the <Link href="/docs/api/getting-started/overview">Microlink API</
 
 ## Blocks come from named providers
 
-A scraper can send valid headers and a valid TLS handshake and still get a `403 Forbidden`, a `429 Too Many Requests`, or a *“Please prove you’re human”* challenge. These blocks are rarely random. Most come from a dedicated antibot provider: when we [visited 1,000 popular websites](/blog/which-websites-block-ai-agents), about one in five refused, and Cloudflare was behind half of them. Each provider blocks in its own way:
+A scraper can send valid headers and a valid TLS handshake and still get a `403 Forbidden`, a `429 Too Many Requests`, or a *“Please prove you’re human”* challenge. These blocks are rarely random. Most come from a dedicated antibot provider, and each one blocks in its own way:
 
 | Provider | How it blocks |
 | --- | --- |
