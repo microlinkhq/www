@@ -152,7 +152,7 @@ describe('/crawl', () => {
   test('says how long pages are kept, and that they can expire before the quota is back', () => {
     expect(text).toContain(`${DEFAULT_TTL_HOURS} hours, or your ttl`)
     expect(text).toContain(
-      `set ttl with an API key to keep them longer, up to ${CACHE_TTL_MAX}`
+      `set ttl with an API key in the first call to keep them longer, up to ${CACHE_TTL_MAX}`
     )
     expect(text).toContain(`${DEFAULT_TTL_HOURS} hours after a crawl ends`)
     const { text: answer } = FAQ_ITEMS.find(({ question }) =>
