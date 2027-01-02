@@ -25,10 +25,14 @@ const OWN_DOMAIN_TOOL_CREATION_DATES = {
   'https://nodebox.microlink.io': '2026-11-18T00:00:00.000Z'
 }
 
+const firstPageDateOf = href =>
+  [
+    pageCreationDates[`src/pages${href}.js`],
+    pageCreationDates[`src/pages${href}/index.js`]
+  ].sort()[0]
+
 const creationDateOf = ({ href }) =>
-  OWN_DOMAIN_TOOL_CREATION_DATES[href] ??
-  pageCreationDates[`src/pages${href}.js`] ??
-  pageCreationDates[`src/pages${href}/index.js`]
+  OWN_DOMAIN_TOOL_CREATION_DATES[href] ?? firstPageDateOf(href)
 
 describe('toolbar grouped sections', () => {
   test('products are grouped into four columns', () => {
@@ -167,6 +171,12 @@ describe('toolbar grouped sections', () => {
 
     expect(dates).not.toContain(undefined)
     expect(creationDateOf(latest)).toBe(dates.sort().at(-1))
+  })
+
+  test('dates a moved page from its first file, so a move is not a launch', () => {
+    expect(firstPageDateOf('/integrations/builder')).toBe(
+      '2026-06-09T00:00:00.000Z'
+    )
   })
 
   test.each(['Products', 'Tools', 'Resources'])(
