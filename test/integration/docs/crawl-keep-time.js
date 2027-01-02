@@ -17,7 +17,7 @@ const STARTS_AT_READ = new RegExp(
 
 const KEEPS = /keep|kept|expir|hours|days|deliver/i
 
-const UPDATE_NOTE = /^\*\*Updated on January 2, 2027\.\*\*.*$/m
+const UPDATE_NOTE = /\*\*Updated on January 2, 2027\.\*\*.*/
 
 const SENTENCE_END = /\n\s*\n|\n(?=\s*(?:[-|#]|import ))|(?<=[.?!:])\s+/
 
