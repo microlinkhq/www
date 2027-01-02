@@ -2,7 +2,8 @@ import React from 'react'
 
 import { Table, Tbody, Td, Th, Thead, Tr } from 'components/markdown/Table'
 
-export const DATASET_URL = '/datasets/websites-blocking-ai-agents-2027-01.csv'
+export const DATASET_URL =
+  'https://microlink.io/datasets/websites-blocking-ai-agents-2027-01.csv'
 
 export const BLOCKERS = [
   { name: 'Cloudflare', keys: ['cloudflare'], refused: 104, opened: 98 },

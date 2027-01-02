@@ -3,11 +3,16 @@ import path from 'node:path'
 import React from 'react'
 import { renderToStaticMarkup } from 'react-dom/server'
 import { ThemeProvider } from 'styled-components'
-import { describe, expect, test } from 'vitest'
+import { describe, expect, test, vi } from 'vitest'
 
+import { Link } from '../../../../../src/components/elements/Link'
 import themeSpec from '../../../../../src/theme'
 
 import * as postModule from '../../../../../src/components/pages/blog/which-websites-block-ai-agents'
+
+vi.mock('@gatsbyjs/reach-router', () => ({
+  useLocation: () => ({ pathname: '/' })
+}))
 
 const {
   BLOCKERS,
@@ -24,7 +29,7 @@ const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8')
 
 const POST = read('src/content/blog/which-websites-block-ai-agents.md')
 
-const SITES = read(`static${DATASET_URL}`)
+const SITES = read(`static${new URL(DATASET_URL).pathname}`)
   .trim()
   .split('\n')
   .slice(1)
@@ -65,12 +70,47 @@ const tableRows = Component => {
 
 describe('Which websites block AI agents post', () => {
   test('exports every name the post imports from its module', () => {
-    const [, names] = POST.match(/^import \{ (.+) \} from '.+'$/m)
+    const [, names] = POST.match(
+      /^import \{ (.+) \} from 'components\/pages\/blog\/which-websites-block-ai-agents'$/m
+    )
     names.split(', ').forEach(name => expect(postModule[name]).toBeDefined())
   })
 
   test('keeps its headings static so their anchors stay readable', () => {
     expect(POST).not.toMatch(/^#+ .*\{/m)
+  })
+
+  test('links the dataset with the site link style', () => {
+    expect(POST).toContain(
+      '<Link href={DATASET_URL} isInternal externalIcon={false}>'
+    )
+  })
+
+  test('keeps the dataset link in the same tab with no external arrow', () => {
+    const markup = renderToStaticMarkup(
+      <ThemeProvider theme={themeSpec}>
+        <Link href={DATASET_URL} isInternal externalIcon={false}>
+          Download
+        </Link>
+      </ThemeProvider>
+    )
+
+    expect(markup).toContain(`href="${DATASET_URL}"`)
+    expect(markup).not.toContain('target=')
+    expect(markup).not.toContain('<svg')
+  })
+
+  test('serves the dataset from the site as a download', () => {
+    const { origin, pathname } = new URL(DATASET_URL)
+    const headers = JSON.parse(read('vercel.json'))
+      .headers.filter(({ source }) => new RegExp(`^${source}$`).test(pathname))
+      .flatMap(rule => rule.headers)
+
+    expect(origin).toBe('https://microlink.io')
+    expect(headers).toContainEqual({
+      key: 'Content-Disposition',
+      value: 'attachment'
+    })
   })
 
   test('encodes the target URL a reader pastes into the request', () => {
