@@ -68,6 +68,10 @@ describe('Which websites block AI agents post', () => {
     names.split(', ').forEach(name => expect(postModule[name]).toBeDefined())
   })
 
+  test('keeps its headings static so their anchors stay readable', () => {
+    expect(POST).not.toMatch(/^#+ .*\{/m)
+  })
+
   test('publishes the 1,000 sites it talks about', () => {
     expect(SITES).toHaveLength(1000)
     expect(new Set(SITES.map(({ domain }) => domain)).size).toBe(1000)

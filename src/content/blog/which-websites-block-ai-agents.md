@@ -52,9 +52,9 @@ But the file and the server often disagree, in both directions:
 
 Read robots.txt to learn what a site wants, and respect it. Don't use it to guess whether your request will work.
 
-## {STUDY.opened} of {STUDY.refused} blocked pages still opened
+## Most blocked pages still opened
 
-We sent each refused page through Microlink once, on a paid key, with the same request for all of them. It notices the block, then tries again with a real browser or a different network. {STUDY.opened} came back as the real page.
+We sent each refused page through Microlink once, on a paid key, with the same request for all of them. It notices the block, then tries again with a real browser or a different network. {STUDY.opened} of {STUDY.refused} came back as the real page.
 
 The other {STUDY.notOpened} did not. Some returned an error, and some returned a CAPTCHA or a page with no text, which we counted as a failure. No tool opens everything, and ours does not either.
 
