@@ -7,10 +7,10 @@ const STARTS_AT_READ = new RegExp(
     String.raw`first (?:time you )?reads?\b`,
     'first one you read',
     String.raw`unread(?:\b|_)`,
-    String.raw`\b(?:nobody|no one|never|not) (?:\w+ )?reads?\b`,
-    String.raw`(?:until|after|once|when) (?:you|someone|(?:it|they) (?:is|are)) (?:\w+ ){0,3}reads?\b`,
+    String.raw`\b(?:nobody|no one|never|not) (?:(?:has|been|yet) )?reads?\b`,
+    String.raw`(?:until|after|once|when) (?:you(?:['’]ve)?|someone|(?:it|they|the pages) (?:is|are|has been|have been)) (?:(?:start|to|have|has) )*reads?\b`,
     String.raw`(?:until|after) reading (?:it|them)`,
-    String.raw`reading \w+ starts`
+    String.raw`reading (?:it|them) starts`
   ].join('|'),
   'i'
 )
@@ -55,7 +55,14 @@ test.each([
   'when you read it, 24 hours are left',
   'kept until it is read',
   'kept until they are read',
-  'kept until you get around to read them',
+  'kept until you have read them',
+  'kept until someone has read them',
+  "kept until you've read them",
+  'kept until you’ve read them',
+  'kept until it has been read',
+  'kept until the pages have been read',
+  'A crawl that has not been read is kept',
+  'A crawl not yet read is kept',
   'A delivery that you answer is a first read when it has every page',
   'the first time you read them sets the 24 hours',
   '24 hours start as it first reads them',
@@ -88,7 +95,10 @@ test.each([
   'When you are ready, upgrade to keep crawls longer',
   'The first ready page is delivered right away',
   'It is not ready for days',
-  'An unreadable page is kept out of the crawl'
+  'An unreadable page is kept out of the crawl',
+  'When you want to read them again, they are kept',
+  'It does not even read the sitemap, and keeps following links',
+  'Reading a sitemap starts the crawl, which is kept'
 ])('"%s" is not the old rule', sentence => {
   expect(saysOldRule(sentence)).toBe(false)
 })
