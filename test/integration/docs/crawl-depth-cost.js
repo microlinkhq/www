@@ -1,5 +1,4 @@
 import { readdirSync } from 'node:fs'
-import path from 'node:path'
 import { expect, test } from 'vitest'
 
 import { read } from '../../utils/mql-examples'
@@ -40,7 +39,7 @@ const readText = file => read(file).replace(SOURCE_SPACE, ' ')
 
 const sourceFiles = readdirSync('src', { recursive: true })
   .filter(file => /\.(js|md)$/.test(file))
-  .map(file => path.posix.join('src', file.split(path.sep).join('/')))
+  .map(file => `src/${file}`)
 
 test.each([
   'edge cache',
