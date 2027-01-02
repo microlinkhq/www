@@ -7,10 +7,6 @@ const { withPageDates } = require('./src/components/elements/Meta/page-dates')
 
 const isDevelopment = (process.env.NODE_ENV || 'development') === 'development'
 
-const VA_SCRIPT = isDevelopment
-  ? 'https://cdn.vercel-insights.com/v1/script.debug.js'
-  : '/_vercel/insights/script.js'
-
 const GA_TRACKING_ID = 'G-4MN95ELTLZ'
 const GOOGLE_ADS_ID = 'AW-995309533'
 
@@ -19,7 +15,7 @@ exports.wrapRootElement = withPageDates
 exports.replaceRenderer = async ({ bodyComponent, replaceBodyHTMLString }) =>
   replaceBodyHTMLString(await renderBody(bodyComponent))
 
-exports.onRenderBody = ({ setHeadComponents, setPostBodyComponents }) => {
+exports.onRenderBody = ({ setHeadComponents }) => {
   if (!isDevelopment) {
     setHeadComponents([
       <script
@@ -41,20 +37,4 @@ gtag('config','${GOOGLE_ADS_ID}');`
       />
     ])
   }
-
-  setPostBodyComponents([
-    <script
-      key='va'
-      dangerouslySetInnerHTML={{
-        __html: `
-        window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments) };
-        d = document;
-        s = d.createElement("script")
-        s.src = '${VA_SCRIPT}';
-        s.defer = true;
-        s.setAttribute('data-debug', ${JSON.stringify(isDevelopment)});
-        d.getElementsByTagName("head")[0].appendChild(s);`
-      }}
-    />
-  ])
 }
