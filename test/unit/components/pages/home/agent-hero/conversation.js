@@ -188,20 +188,13 @@ describe('Conversation', () => {
   test('names a real documented Microlink MCP tool and custom reply for every product', () => {
     for (const vertical of Object.keys(PRODUCTS)) {
       expect(DOCUMENTED_MCP_TOOLS.has(toolName(vertical)), vertical).toBe(true)
-      expect(
-        replyFor({
-          status: 'success',
-          D: { vertical, fullUrl: 'https://example.com' },
-          body: { data: FOUND_DATA[vertical] }
-        })
-      ).toMatch(/^(Here|I ran)/)
-      expect(
-        replyFor({
-          status: 'success',
-          D: { vertical, fullUrl: 'https://example.com' },
-          body: { data: FOUND_DATA[vertical] }
-        })
-      ).not.toBe('Here’s the result from example.com.')
+      const reply = replyFor({
+        status: 'success',
+        D: { vertical, fullUrl: 'https://example.com' },
+        body: { data: FOUND_DATA[vertical] }
+      })
+      expect(reply).toMatch(/^(Here|I ran)/)
+      expect(reply).not.toBe('Here’s the result from example.com.')
     }
     expect(
       replyFor({
@@ -284,7 +277,7 @@ describe('Conversation', () => {
         body
       })
     ).toBe(
-      'This demo searches a saved query, “technical seo checklist”, not the one you typed. Here are the results.'
+      'This demo only searches saved queries, so these results are for “technical seo checklist”. Here are the results.'
     )
     expect(
       replyFor({
@@ -312,6 +305,16 @@ describe('Conversation', () => {
     ).toBe(
       'I wasn’t sure what you wanted, so I took a screenshot. Here’s the screenshot of example.com.'
     )
+  })
+
+  test('a picked product is never reported as a guess', () => {
+    expect(
+      replyFor({
+        status: 'success',
+        D: derive('stripe.com pricing please', 'pdf'),
+        body: { data: FOUND_DATA.pdf }
+      })
+    ).toBe('Here’s stripe.com as a PDF.')
   })
 
   test('the film suggestion keeps the address as typed, www included', () => {

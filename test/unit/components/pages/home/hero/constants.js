@@ -262,6 +262,7 @@ describe('the URL a prompt runs', () => {
   test('a prompt says whether its words named a product', () => {
     expect(derive('hello there').actionMatched).toBe(false)
     expect(derive('generate PDF of stripe.com').actionMatched).toBe(true)
+    expect(derive('hello there', 'pdf').actionMatched).toBe(true)
   })
 
   test('an accent a phone keyboard adds does not change the product', () => {

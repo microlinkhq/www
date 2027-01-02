@@ -265,8 +265,7 @@ const CYCLE = [
 
 const VERT_BORDER_ACTIVE = rgba(colors.grape7, 0.45)
 
-const sameQuery = (one, other) =>
-  one.trim().toLowerCase() === other.trim().toLowerCase()
+const sameQuery = (one, other) => one.toLowerCase() === other.toLowerCase()
 
 const ranExample = ({ action, url, query }, text) =>
   action === 'search'
@@ -287,7 +286,7 @@ const derive = (text, override) => {
     vertical: v,
     label: PRODUCTS[v].label,
     fullUrl,
-    actionMatched: matched,
+    actionMatched: matched || Boolean(override),
     ranExample: ranExample(parsed, text),
     vertBorder: override ? VERT_BORDER_ACTIVE : colors.gray2
   }
