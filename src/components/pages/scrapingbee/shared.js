@@ -19,14 +19,14 @@ import { CACHE_TTL_RANGE } from 'helpers/plan-timeouts'
 import { formatNumber, pluralize } from 'helpers/format-number'
 import { humanList } from 'helpers/human-list'
 
-export const ENTRY_PLAN = {
+const ENTRY_PLAN = {
   name: 'Hobby',
   monthlyPrice: 19,
   credits: 100000,
   concurrency: 25
 }
 
-export const CREDIT_COSTS = {
+const CREDIT_COSTS = {
   static: 1,
   rendered: 5,
   premium: 10,
