@@ -74,7 +74,7 @@ Web pages, PDFs, Word, Excel and PowerPoint files all take the same request. [Cr
 
 ### 3. Exa
 
-**Pick it to search by meaning, or to find companies and people.** It runs its own index, and a search can return the text of each page at no extra cost. A separate endpoint reads the pages and PDFs you already have the address of. You pay for what you use, with no monthly plan to choose.
+**Pick it to search by meaning, or to find companies and people.** It runs its own index, and a search can return the text of up to 10 results at no extra cost. A separate endpoint reads the pages and PDFs you already have the address of. You pay for what you use, with no monthly plan to choose.
 
 **Where it falls short:** an AI summary of each result costs extra. The next step after pay as you go is a $1,000 monthly plan.
 
