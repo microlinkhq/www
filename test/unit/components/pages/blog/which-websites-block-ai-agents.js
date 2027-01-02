@@ -75,6 +75,10 @@ describe('Which websites block AI agents post', () => {
     expect(POST).not.toMatch(/^#+ .*\{/m)
   })
 
+  test('links the dataset with the site link style', () => {
+    expect(POST).toContain('<Link href={DATASET_URL}>')
+  })
+
   test('serves the dataset from the site as a download', () => {
     const { origin, pathname } = new URL(DATASET_URL)
     const headers = JSON.parse(read('vercel.json'))
