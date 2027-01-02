@@ -18,7 +18,7 @@ const files = globSync('src/**/*.{js,md}').filter(file =>
 test.each([
   'kept until 24 hours after you first read them',
   'the first read sets it to 24 hours later',
-  '24 hours\n        after you start to read them',
+  '24 hours after you start to\n        read them',
   'the pages last 24 hours from the first one you read',
   'If nobody read it, its pages can be up to 28 days old',
   'A crawl you have not read is kept for 28 days',
