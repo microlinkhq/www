@@ -183,6 +183,6 @@ describe('the FAQ about a docs site with no sitemap', () => {
     expect(answer).toContain(
       '/docs/api/parameters/crawl#depth) set to 2 or more'
     )
-    expect(answer).toContain('up to 5 links away')
+    expect(answer).toContain('up to a depth of 5')
   })
 })
