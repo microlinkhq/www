@@ -306,6 +306,11 @@ test('ESCREENSHOTTOOLARGE offers a smaller capture or more time', () => {
   expect(section).toContain('/docs/api/parameters/screenshot/element')
   expect(section).toContain('/docs/api/parameters/detach')
   expect(openApiCodes).toContain('ESCREENSHOTTOOLARGE')
+  expect(
+    read('src/content/docs/api/parameters/screenshot/fullPage.md')
+      .split('\n')
+      .find(line => line.startsWith('- **Infinite scroll.**'))
+  ).toContain('/docs/api/basics/error-codes#escreenshottoolarge')
   expect(getErrorMeta('ESCREENSHOTTOOLARGE')).toEqual({
     title: 'Page too tall',
     showRetry: false
