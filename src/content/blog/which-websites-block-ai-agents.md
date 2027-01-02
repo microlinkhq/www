@@ -8,6 +8,7 @@ authors:
 date: '2027-01-02'
 ---
 
+import { Link } from 'components/elements/Link'
 import { BlockersTable, DATASET_URL, ROBOTS, RobotsTable, STUDY } from 'components/pages/blog/which-websites-block-ai-agents'
 
 Your agent asks for a page and gets "Just a moment…" instead. How often does that happen on the sites people really use? And can you see it coming?
@@ -80,7 +81,7 @@ The page is in `data.markdown`, ready for a model to read. You don't pick a prox
 
 What this does not tell you: we only tried homepages, and inner pages are often stricter. An agent running on a cloud server will probably be refused more often than a home connection. And we sell one of the tools in this test, so check it yourself.
 
-<a href={DATASET_URL} download>Download the results for all 1,000 sites</a> as a CSV. Use them as you like, with a link to this page.
+<Link href={DATASET_URL}>Download the results for all 1,000 sites</Link> as a CSV. Use them as you like, with a link to this page.
 
 ## Try it on the page that blocked you
 

@@ -24,7 +24,7 @@ const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8')
 
 const POST = read('src/content/blog/which-websites-block-ai-agents.md')
 
-const SITES = read(`static${DATASET_URL}`)
+const SITES = read(`static${new URL(DATASET_URL).pathname}`)
   .trim()
   .split('\n')
   .slice(1)
@@ -65,7 +65,9 @@ const tableRows = Component => {
 
 describe('Which websites block AI agents post', () => {
   test('exports every name the post imports from its module', () => {
-    const [, names] = POST.match(/^import \{ (.+) \} from '.+'$/m)
+    const [, names] = POST.match(
+      /^import \{ (.+) \} from 'components\/pages\/blog\/which-websites-block-ai-agents'$/m
+    )
     names.split(', ').forEach(name => expect(postModule[name]).toBeDefined())
   })
 
