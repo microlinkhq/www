@@ -43,6 +43,7 @@ const SITES = read(`static${DATASET_URL}`)
 const refused = SITES.filter(site => site.refused)
 const readable = SITES.filter(site => site.readable)
 const banAI = readable.filter(site => site.bans.length > 0)
+const refusedReadable = refused.filter(site => site.readable)
 const site = domain => SITES.find(row => row.domain === domain)
 
 const percentage = (part, whole) => `${Math.round((part / whole) * 100)}%`
@@ -96,7 +97,6 @@ describe('Which websites block AI agents post', () => {
         sites
       )
     )
-    const refusedReadable = refused.filter(row => row.readable)
     expect(ROBOTS).toEqual({
       readable: readable.length,
       banAI: banAI.length,
@@ -117,7 +117,6 @@ describe('Which websites block AI agents post', () => {
     const cloudflare = refused.filter(
       ({ blockedBy }) => blockedBy === 'cloudflare'
     )
-    const refusedReadable = refused.filter(row => row.readable)
     const opened = BLOCKERS.reduce((total, row) => total + row.opened, 0)
 
     expect(STUDY).toMatchObject({
