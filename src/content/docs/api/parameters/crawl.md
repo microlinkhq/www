@@ -1,11 +1,15 @@
 ---
 title: 'crawl'
-description: 'Run the same request on every page of a website with one call. The API lists the pages, requests each one in the background, and keeps the results until you read them.'
+description: 'Run the same request on every page of a website with one call. The API lists the pages, requests each one in the background, and keeps the results for 24 hours, or for the ttl you start it with.'
 ---
 
 import { MultiCodeEditorInteractive } from 'components/markdown/MultiCodeEditorInteractive'
 import { Type, TypeContainer } from 'components/markdown/Type'
-import { DETACHED_RESULT_HOURS, UNREAD_CRAWL_DAYS } from 'helpers/plan-timeouts'
+import {
+  CACHE_TTL_MAX,
+  DEFAULT_TTL_HOURS,
+  LONGEST_KEPT_CRAWL
+} from 'helpers/plan-timeouts'
 import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
 
 Type: <Type children='<object>'/><br/>
@@ -70,7 +74,7 @@ retry-after    : 30
 - `completed`: how many pages succeeded so far.
 - `failed`: how many pages ended with an error so far. `completed` and `failed` together are the finished pages.
 
-`Retry-After` is 5 seconds for a crawl of up to 10 pages, during its first 30 seconds. Otherwise it is a tenth of the time the crawl has been running, from 30 seconds to 15 minutes, also while `total` is `null`. Read it from each answer instead of using a fixed wait.
+`Retry-After` is 5 seconds for a crawl of up to 10 pages, during its first 30 seconds. Otherwise it is a tenth of the time the crawl has been running, from 30 seconds to 15 minutes, also while `total` is `null`. It is never more than half of the [ttl](/docs/api/parameters/ttl) the crawl started with. Read it from each answer instead of using a fixed wait.
 
 From JavaScript, the [crawl method](/docs/sdk/methods/crawl) of the SDK waits and asks for you.
 
@@ -106,7 +110,7 @@ The answer is a `200`. This one shows 2 of its 50 pages:
       "truncated": false,
       "disallowed": 0,
       "endedAt": "2027-01-14T10:20:00.000Z",
-      "expiresAt": "2027-01-15T10:24:00.000Z"
+      "expiresAt": "2027-01-15T10:20:00.000Z"
     }
   }
 }
@@ -124,7 +128,7 @@ The answer is a `200`. This one shows 2 of its 50 pages:
 - `truncated`: `true` when the site has, or may have, pages that the crawl did not list, because of your `limit`, because the listing stopped early, because `errors` has an entry, or because no sitemap could be read. With [depth](#depth), a site without a sitemap doesn't set it, and a link that was left out does.
 - `disallowed`: how many of the pages it found `robots.txt` does not allow. They are not in `total`.
 - `endedAt`: when the crawl ended.
-- `expiresAt`: when the pages are deleted.
+- `expiresAt`: [when the pages are deleted](#how-long-pages-are-kept).
 
 When the first call finds that there is no page to request, it answers this `200` at once, with a `total` of 0, and `endedAt` and `expiresAt` are `null`. If `disallowed` is over 0, `robots.txt` is the reason.
 
@@ -261,7 +265,7 @@ The most pages in one answer, from 1 to 10,000. Without it, an answer has as man
 
 Type: <Type children='<string>'/>
 
-The `cursor` of the previous answer, exactly as you got it. The answer has the pages after the last one you received. A call with a `cursor` never starts a crawl.
+The `cursor` of the previous answer, exactly as you got it. The answer has the pages after the last one you received. A call with a `cursor` never starts a crawl. It reads only the crawl that returned it: once that crawl expires, it answers [ECRAWLNOTFOUND](/docs/api/basics/error-codes#ecrawlnotfound), also when the same crawl ran again. Then read the new one from its first page.
 
 ### start
 
@@ -343,7 +347,7 @@ Set [detach.webhook](/docs/api/parameters/detach/webhook), and the API posts the
     detach: { webhook: 'https://example.com/microlink' }
   }} />
 
-The body is the same as the [final answer](#when-it-ends), up to about 8 MB. When its `cursor` is not `null`, send the request with it to read the rest. If you repeat the same crawl, for example each week, and never read the rest, the next call can [return the old pages](#when-you-get-an-older-crawl). Check the signature and answer the delivery [as with detach](/docs/api/parameters/detach#webhook).
+The body is the same as the [final answer](#when-it-ends), up to about 8 MB. When its `cursor` is not `null`, send the request with it to read the rest. Read it before the crawl [expires](#how-long-pages-are-kept): the delivery doesn't move that date. Check the signature and answer the delivery [as with detach](/docs/api/parameters/detach#webhook).
 
 - It needs an [API key](/docs/api/basics/authentication), which signs the delivery.
 - Send it in the first call. While the crawl runs, a call with a webhook it did not start with is rejected. Once it ends, a new webhook is ignored.
@@ -357,23 +361,35 @@ The same request reads the crawl that is running or kept. These make it another 
 - another value of a parameter or [header](/docs/api/parameters/headers) that changes the result of a page, such as [markdown](/docs/api/parameters/markdown), [filter](/docs/api/parameters/filter) or [cacheKey](/docs/api/parameters/cacheKey);
 - another API key or, on the free endpoint, another IP address.
 
-A change of `cursor`, `pageSize`, `start`, [timeout](/docs/api/parameters/timeout), [retry](/docs/api/parameters/retry), [ttl](/docs/api/parameters/ttl) or [staleTtl](/docs/api/parameters/staleTtl) reads the same crawl.
+A change of `cursor`, `pageSize`, `start`, [timeout](/docs/api/parameters/timeout), [retry](/docs/api/parameters/retry), [ttl](/docs/api/parameters/ttl) or [staleTtl](/docs/api/parameters/staleTtl) reads the same crawl. The `ttl` that counts is the one of the call that started it.
 
 A crawl that started without an API key can't be read with one, nor the other way round. Set the [key](/docs/api/basics/authentication) before the first call.
 
 ### How long pages are kept
 
-- The pages are kept until {DETACHED_RESULT_HOURS} hours after you first read them, or {UNREAD_CRAWL_DAYS} days from the end of the crawl if you never do.
-- A [webhook](#webhook) delivery that you answer with a `2xx` is a first read when it has every page, so its `cursor` is `null`. With a `cursor`, the first read is your first call for the pages.
-- When no page succeeded, the crawl is kept for {DETACHED_RESULT_HOURS} hours from its end, whether you read it or not.
+A crawl is kept for its [ttl](/docs/api/parameters/ttl), as any other response, counted from when it ends. Without one, that is {DEFAULT_TTL_HOURS} hours. For a crawl you read later, send a longer `ttl` in the call that starts it. This one is kept for 2 days:
+
+<MultiCodeEditorInteractive mqlCode={{
+    url: 'https://microlink.io',
+    crawl: {
+      include: '/docs/guides/pdf/*',
+      limit: 3
+    },
+    markdown: true,
+    ttl: '2d'
+  }} />
+
+- `expiresAt` is the date. Reading the pages, or getting them by [webhook](#webhook), doesn't move it. It is the same when no page succeeded.
+- `ttl` needs an [API key](/docs/api/basics/authentication), the free one included. It can be up to the [maximum of your plan](/docs/api/parameters/ttl#plan-limits): {CACHE_TTL_MAX}. A longer one is rejected with [EINVALTTL](/docs/api/basics/error-codes#einvalttl).
+- `expiresAt` is never later than {LONGEST_KEPT_CRAWL} after the crawl started. Only a custom plan can have a `ttl` that reaches it.
 
 ### When you get an older crawl
 
-While a crawl is kept, the same request returns it instead of starting a new one. If nobody read it, its pages can be up to {UNREAD_CRAWL_DAYS} days old.
+While a crawl is kept, the same request returns it instead of starting a new one. So a longer `ttl` also means older pages.
 
 You can tell from the first answer. A new crawl answers `202`, or `200` with a `total` of 0. A `200` with a `total` over 0 is a crawl that started before.
 
-`endedAt` says when that crawl ended, so check it when the age of the pages matters to you. `expiresAt` doesn't tell the age, because the first read sets it to {DETACHED_RESULT_HOURS} hours later.
+`endedAt` says when that crawl ended, so check it when the age of the pages matters to you. Another `ttl` in this call doesn't change the crawl or its `expiresAt`.
 
 Once a crawl expires, the same request starts a new one. To start one sooner, send a new [cacheKey](/docs/api/parameters/cacheKey), which needs a paid plan.
 
@@ -401,7 +417,7 @@ The crawl stops, keeps the pages it has, and sets `stopped` to <Type children="'
 
 Reading the crawl takes a request too. Without any left, it answers [429](/docs/api/basics/rate-limit) until your quota resets. The body can have the [ERATE](/docs/api/basics/error-codes#erate) code or only a `message`, so check the status. A 429 with the [ECONCURRENCY](/docs/api/basics/error-codes#econcurrency) code is not about your quota.
 
-The pages may not wait for that reset. A crawl you have not read is kept for {UNREAD_CRAWL_DAYS} days, and the requests of a paid plan reset at the start of the next month. When they run out early in a month, the crawl can expire first. The same request then starts it again, and every page counts again.
+The pages may not wait for that reset. The crawl is kept for its [ttl](#how-long-pages-are-kept), {DEFAULT_TTL_HOURS} hours without one, and the requests of a paid plan reset at the start of the next month. When the crawl expires first, the same request starts it again, and every page counts again. A longer `ttl` in the first call gives you more time.
 
 To get the pages without a request, set a [webhook](#webhook) in the first call. The delivery has up to about 8 MB of them, so for a bigger crawl, also set a `limit` that leaves some requests free to read the rest.
 

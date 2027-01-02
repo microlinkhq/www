@@ -119,7 +119,7 @@ There is no crawl to read: it never started or is not kept anymore. Send the req
 
 **Solution**
 
-A [crawl](/docs/api/parameters/crawl) call with a [cursor](/docs/api/parameters/crawl#cursor), or with [start](/docs/api/parameters/crawl#start) set to `false`, only reads a crawl that exists. Check that the other parameters are the ones that started it, or start it again without those two. A new crawl requests every page again.
+A [crawl](/docs/api/parameters/crawl) call with a [cursor](/docs/api/parameters/crawl#cursor), or with [start](/docs/api/parameters/crawl#start) set to `false`, only reads a crawl that exists. A cursor of a crawl that expired gets this error too, even when the same crawl ran again. Check that the other parameters are the ones that started it, or start it again without those two. A new crawl requests every page again.
 
 ## ECRAWLQUEUE
 

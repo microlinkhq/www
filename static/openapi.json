@@ -217,7 +217,7 @@
             "name": "crawl",
             "in": "query",
             "required": false,
-            "description": "Run the same request on every page of a website with one call. The API lists the pages, requests each one in the background, and keeps the results until you read them.",
+            "description": "Run the same request on every page of a website with one call. The API lists the pages, requests each one in the background, and keeps the results for 24 hours, or for the ttl you start it with.",
             "schema": {
               "type": "object",
               "additionalProperties": true
@@ -310,7 +310,7 @@
             "name": "crawl.cursor",
             "in": "query",
             "required": false,
-            "description": "The `cursor` of the previous answer, exactly as you got it. The answer has the pages after the last one you received. A call with a `cursor` never starts a crawl.",
+            "description": "The `cursor` of the previous answer, exactly as you got it. The answer has the pages after the last one you received. A call with a `cursor` never starts a crawl. It reads only the crawl that returned it: once that crawl expires, it answers ECRAWLNOTFOUND, also when the same crawl ran again. Then read the new one from its first page.",
             "schema": {
               "type": "string"
             },

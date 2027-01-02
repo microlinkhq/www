@@ -58,6 +58,8 @@ export const DETACHED_RETRY_AFTER_SECONDS = 5
 
 export const DETACHED_RESULT_HOURS = 24
 
-export const UNREAD_CRAWL_DAYS = 28
+export const DEFAULT_TTL_HOURS = 24
+
+export const LONGEST_KEPT_CRAWL = '30 days and 1 hour'
 
 export const DETACHED_PENDING_EDGE_MINUTES = 5

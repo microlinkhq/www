@@ -27,7 +27,10 @@ import { CurrencyContext } from '../../../src/components/hook/use-currency'
 import { HONESTY as CLOUDFLARE_HONESTY } from '../../../src/components/pages/cloudflare/shared'
 import { COMPARISON as FIRECRAWL_COMPARISON } from '../../../src/components/pages/firecrawl/shared'
 import { FREE_PLAN_REQUESTS_PER_DAY } from '../../../src/helpers/free-tier'
-import { UNREAD_CRAWL_DAYS } from '../../../src/helpers/plan-timeouts'
+import {
+  CACHE_TTL_MAX,
+  DEFAULT_TTL_HOURS
+} from '../../../src/helpers/plan-timeouts'
 import { INDIA_PLAN, PLANS } from '../../../src/helpers/pro-plans'
 import { INDIA_REGION } from '../../../src/helpers/region'
 import CrawlPage, { Head } from '../../../src/pages/crawl'
@@ -146,14 +149,16 @@ describe('/crawl', () => {
     expect(cloudflare).not.toMatch(/no\s+prompt/)
   })
 
-  test('says how long unread pages are kept, and that they can expire before the quota is back', () => {
-    expect(text).toContain(`Up to ${UNREAD_CRAWL_DAYS} days`)
-    expect(text).toContain(`${UNREAD_CRAWL_DAYS} days after the crawl ends`)
-    expect(text).toContain(`kept up to ${UNREAD_CRAWL_DAYS} days`)
+  test('says how long pages are kept, and that they can expire before the quota is back', () => {
+    expect(text).toContain(`${DEFAULT_TTL_HOURS} hours, or your ttl`)
+    expect(text).toContain(
+      `set ttl with an API key in the first call to keep them longer, up to ${CACHE_TTL_MAX}`
+    )
+    expect(text).toContain(`${DEFAULT_TTL_HOURS} hours after a crawl ends`)
     const { text: answer } = FAQ_ITEMS.find(({ question }) =>
       question.includes('run out of requests')
     )
-    expect(answer).toContain(`expire ${UNREAD_CRAWL_DAYS} days later`)
+    expect(answer).toContain(`expire ${DEFAULT_TTL_HOURS} hours after it ends`)
     expect(answer).toContain('you pay for it again')
   })
 

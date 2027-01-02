@@ -1,6 +1,7 @@
 import { describe, expect, test } from 'vitest'
 
 import { flattenObject, mqlCode } from '../../../src/helpers/mql-code'
+import { DEFAULT_TTL_HOURS } from '../../../src/helpers/plan-timeouts'
 import { CRAWL_PAGE, crawlAnswer, crawlExamples } from '../../utils/crawl-docs'
 import { codeFences, read } from '../../utils/mql-examples'
 
@@ -15,6 +16,8 @@ const OPTIONS = [
   'cursor',
   'start'
 ]
+
+const HOUR = 60 * 60 * 1000
 
 const page = read(CRAWL_PAGE)
 
@@ -93,10 +96,45 @@ describe('the crawl parameter page', () => {
     expect(running.total).toBe(ended.total)
   })
 
-  test('how long an unread crawl is kept comes from one constant', () => {
-    expect(page).toContain('{UNREAD_CRAWL_DAYS} days')
-    expect(page).not.toMatch(/\b\d+ days\b/)
+  test('a crawl is kept for its ttl, with the limits that come from constants', () => {
+    const kept = page.split('### How long pages are kept')[1].split('\n### ')[0]
+    expect(kept).toContain('{DEFAULT_TTL_HOURS} hours')
+    expect(kept).toContain('{CACHE_TTL_MAX}')
+    expect(kept).toContain('{LONGEST_KEPT_CRAWL} after the crawl started')
+    expect(kept).toContain('(/docs/api/basics/error-codes#einvalttl)')
+    expect(kept.match(/\b\d+ days\b/g)).toEqual(['2 days'])
   })
+
+  test('the example with a ttl is not a crawl that another example started', () => {
+    const examples = crawlExamples()
+    const [kept, ...rest] = examples.filter(({ ttl }) => ttl)
+    const others = examples.filter(({ ttl }) => !ttl)
+    expect(kept.ttl).toBe('2d')
+    expect(rest).toEqual([])
+    expect(others.map(({ crawl }) => crawl)).not.toContainEqual(kept.crawl)
+  })
+
+  test('the final answer expires a default ttl after its end', () => {
+    const { endedAt, expiresAt } = crawlAnswer('success')
+    expect(Date.parse(expiresAt) - Date.parse(endedAt)).toBe(
+      DEFAULT_TTL_HOURS * HOUR
+    )
+  })
+
+  test.each([
+    ['parameter', page.split('### cursor')[1].split('\n### ')[0]],
+    [
+      'error codes',
+      read('src/content/docs/api/basics/error-codes.md')
+        .split('## ECRAWLNOTFOUND')[1]
+        .split('\n## ')[0]
+    ]
+  ])(
+    'the %s page says that a cursor reads only its own crawl',
+    (name, text) => {
+      expect(text).toMatch(/same crawl ran again/)
+    }
+  )
 
   test('every field of an answer is explained', () => {
     const { pages, ...ended } = crawlAnswer('success')

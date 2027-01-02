@@ -1,10 +1,10 @@
 import React from 'react'
 
 import { Link } from 'components/elements/Link'
-import { DETACHED_RESULT_HOURS, UNREAD_CRAWL_DAYS } from 'helpers/plan-timeouts'
+import { CACHE_TTL_MAX, DEFAULT_TTL_HOURS } from 'helpers/plan-timeouts'
 import { formatCheckedAt } from 'components/patterns/ProductStory/price-comparison'
 
-export const CHECKED_AT = '2026-12-30'
+export const CHECKED_AT = '2027-01-02'
 
 const FIRECRAWL_DOCS = 'https://docs.firecrawl.dev'
 
@@ -40,9 +40,9 @@ export const COMPARISON = {
     },
     {
       feature: 'How long the results are kept',
-      microlink: `Up to ${UNREAD_CRAWL_DAYS} days`,
+      microlink: `${DEFAULT_TTL_HOURS} hours, or your ttl`,
       firecrawl: '24 hours',
-      note: `Microlink keeps them until ${DETACHED_RESULT_HOURS} hours after you first read them, or ${UNREAD_CRAWL_DAYS} days after the crawl ends if you don’t. Firecrawl counts from the end of the crawl, and later shows them in its activity logs.`
+      note: `Both count from the end of the crawl. With Microlink, set ttl with an API key in the first call to keep them longer, up to ${CACHE_TTL_MAX}. Firecrawl later shows them in its activity logs.`
     },
     {
       feature: 'Follows robots.txt',

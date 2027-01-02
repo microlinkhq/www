@@ -2,10 +2,7 @@ import { readFileSync } from 'node:fs'
 import { describe, expect, test, vi } from 'vitest'
 
 import { FREE_PLAN_REQUESTS_PER_DAY } from '../../../../src/helpers/free-tier'
-import {
-  DETACHED_RESULT_HOURS,
-  UNREAD_CRAWL_DAYS
-} from '../../../../src/helpers/plan-timeouts'
+import { DEFAULT_TTL_HOURS } from '../../../../src/helpers/plan-timeouts'
 
 const post = readFileSync(
   new URL('../../../../src/content/blog/introducing-crawl.md', import.meta.url),
@@ -56,18 +53,17 @@ describe('introducing crawl', () => {
   })
 
   test('states how long the pages are kept', () => {
-    const hours = [...post.matchAll(/(\d+) hours/g)]
-    const days = [...post.matchAll(/(\d+) days/g)]
+    const [body, note] = post.split('**Updated on January 2, 2027.**')
 
-    expect(hours.map(([, value]) => Number(value))).toEqual([
-      DETACHED_RESULT_HOURS,
-      DETACHED_RESULT_HOURS,
-      DETACHED_RESULT_HOURS
-    ])
-    expect(days.map(([, value]) => Number(value))).toEqual([
-      UNREAD_CRAWL_DAYS,
-      UNREAD_CRAWL_DAYS
-    ])
+    expect(body).toContain(
+      `**${DEFAULT_TTL_HOURS} hours** after the crawl ends`
+    )
+    expect(body).toContain(
+      `${DEFAULT_TTL_HOURS} hours after the crawl ends, whether you read them or not`
+    )
+    expect(body).not.toMatch(/first read|28 days/)
+    expect(note).toContain('A crawl now follows `ttl`')
+    expect(note).toContain('before the change keeps that rule')
   })
 
   test('the await example prints a failed page by its error code', async () => {
