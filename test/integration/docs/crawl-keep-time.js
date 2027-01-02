@@ -4,7 +4,7 @@ import { expect, test } from 'vitest'
 import { CRAWL_PAGE } from '../../utils/crawl-docs'
 
 const OLD_RULE =
-  /\b(?:first|start to) read\b|first one you read|(?:nobody|not) read[^.]{0,60}\bdays\b|UNREAD_CRAWL/i
+  /\b(?:first|start to) read\b|first one you read|\b28(?: |&nbsp;)days\b|UNREAD_CRAWL/i
 
 const UPDATE_NOTE = /\*\*Updated on January 2, 2027\.\*\*.*/
 
@@ -21,7 +21,7 @@ test.each([
   '24 hours after you start to\n        read them',
   'the pages last 24 hours from the first one you read',
   'If nobody read it, its pages can be up to 28 days old',
-  'A crawl you have not read is kept for 28 days',
+  'kept for 28&nbsp;days unread',
   'expire {UNREAD_CRAWL_DAYS} days later'
 ])('the old rule is found in "%s"', sentence => {
   expect(saysOldRule(sentence)).toBe(true)

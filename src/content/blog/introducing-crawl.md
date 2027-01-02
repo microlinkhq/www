@@ -18,7 +18,7 @@ Starting today, the Microlink API can run a request on every page of a website. 
 - One request starts a crawl. Each later call reads its progress, and the answer is a `200` when it ends.
 - Each page costs **1 request**, except pages the edge cache already has. The call that starts the crawl costs 1 too, and so does each call that reads it.
 - On microlink.io, **606 pages took 166 seconds**, with 0 failed and each page requested once, measured on December 31, 2026.
-- Pages are kept for **24 hours** after the crawl ends, or for the [ttl](/docs/api/parameters/ttl) you send.
+- Pages are kept for **24 hours** after the crawl ends, or for the [ttl](/docs/api/parameters/ttl) you send with an API key.
 - The [SDK](/docs/sdk/methods/crawl) waits for the crawl for you, and the MCP server has a `microlink_crawl` tool.
 
 ## One request starts the crawl

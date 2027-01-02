@@ -222,7 +222,7 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'What happens if I run out of requests?',
-    text: `The crawl stops and keeps the pages it has. They expire ${DEFAULT_TTL_HOURS} hours after it ends, or after the ttl you sent. When your quota comes back after that, the same call starts a new crawl, and you pay for it again. To have more time, send a longer ttl, which needs an API key, the free one included. A webhook avoids the wait: it gets up to about 8 MB of the pages without using a request.`
+    text: `The crawl stops and keeps the pages it has. They expire ${DEFAULT_TTL_HOURS} hours after it ends, or after the ttl you sent. When your quota comes back after that, the same call starts a new crawl, and you pay for it again. To have more time, send a longer ttl in the first call. It needs an API key, the free one included. A webhook avoids the wait: it gets up to about 8 MB of the pages without using a request.`
   },
   {
     question: 'Does it respect robots.txt?',
