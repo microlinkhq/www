@@ -1,0 +1,1001 @@
+rank,domain,refused,blocked_by,robots_txt_bans_ai_bots
+1,google.com,no,,none
+2,cloudflare.com,no,,none
+3,amazonaws.com,no,,none
+9,youtube.com,no,,none
+10,apple.com,no,,none
+12,instagram.com,no,,unreadable
+13,microsoft.com,no,,none
+14,hicloudcam.com,no,,none
+17,linkedin.com,no,,GPTBot ChatGPT-User ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+19,azure.com,no,,Bytespider
+20,twitter.com,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+21,triplinkintl.com,no,,none
+22,appsflyersdk.com,yes,cloudfront,unreadable
+29,amazon.com,yes,aws-waf,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+30,mail.ru,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+31,github.com,no,,Bytespider
+34,wikipedia.org,no,,none
+35,netflix.com,no,,CCBot Bytespider Meta-ExternalAgent
+36,dzen.ru,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+37,sharepoint.com,no,,none
+38,fastly.net,no,,none
+43,cloud.microsoft,no,,none
+45,x.com,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+46,office.com,no,,none
+48,live.com,no,,unreadable
+49,bing.com,no,,none
+51,youtu.be,no,,none
+53,googlesyndication.com,no,,none
+54,pinterest.com,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+57,doubleclick.net,no,,none
+58,cloudflare.net,yes,cloudflare,none
+60,myfritz.net,no,,Meta-ExternalAgent
+63,icloud.com,no,,none
+64,zoom.us,no,,none
+65,tiktok.com,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+67,wordpress.org,no,,none
+68,adobe.com,no,,none
+69,googledomains.com,no,,none
+72,yahoo.com,no,,GPTBot ChatGPT-User ClaudeBot PerplexityBot Google-Extended CCBot Bytespider
+74,gandi.net,no,,none
+76,amazonvideo.com,no,,PerplexityBot CCBot Bytespider Meta-ExternalAgent
+77,opera.com,no,,none
+78,spotify.com,no,,GPTBot ClaudeBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+79,b-cdn.net,no,,none
+80,pushy.io,no,,unreadable
+81,roblox.com,no,,none
+84,baidu.com,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+85,vimeo.com,no,,CCBot Bytespider
+90,qq.com,no,,none
+92,ntp.org,no,,none
+94,epicgames.com,yes,cloudflare,unreadable
+95,nginx.org,no,,none
+96,mozilla.org,no,,none
+97,f5.com,no,,none
+99,blogspot.com,no,,none
+100,t.me,no,,unreadable
+101,chatgpt.com,no,,PerplexityBot Google-Extended CCBot Bytespider
+103,intuit.com,no,,none
+105,europa.eu,no,,none
+107,wordpress.com,no,,none
+109,skype.com,no,,none
+111,nginx.com,no,,none
+112,netcraze.io,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+113,sentry.io,no,,none
+115,ui.com,no,,none
+116,digicert.com,no,,none
+117,reddit.com,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+119,manulife-sinochem.com,no,,unreadable
+121,bit.ly,no,,none
+122,openai.com,no,,none
+124,yandex.ru,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+126,samsung.com,no,,none
+127,lencr.org,no,,none
+129,msn.com,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+131,android.com,no,,none
+132,github.io,no,,none
+134,webex.com,no,,none
+135,t-online.de,no,,GPTBot ClaudeBot PerplexityBot CCBot Bytespider Meta-ExternalAgent
+137,nih.gov,no,,none
+138,duckdns.org,no,,unreadable
+139,yandex.net,no,,none
+141,dropbox.com,no,,none
+143,registrar-servers.com,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+144,skyhigh.cloud,yes,kinsta,none
+145,adobe.io,no,,none
+146,apache.org,no,,none
+148,shopify.com,no,,none
+150,archive.org,no,,none
+151,cloudflare-dns.com,no,,none
+153,outlook.com,no,,unreadable
+154,telekom.net,no,,none
+156,nic.ru,no,,unreadable
+157,workers.dev,no,,none
+159,tumblr.com,yes,automattic,unreadable
+160,telegram.org,no,,unreadable
+161,cnn.com,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot CCBot Bytespider
+166,crashlytics.com,no,,none
+167,creativecommons.org,no,,none
+168,ubuntu.com,no,,none
+169,vk.com,no,,none
+173,nytimes.com,yes,datadome,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+174,max.com,no,,unreadable
+175,meraki.com,no,,none
+177,ipify.org,no,,none
+178,discord.gg,no,,none
+179,hcaptcha.com,no,,none
+180,forter.com,no,,CCBot Bytespider Meta-ExternalAgent
+181,reg.ru,no,,unreadable
+183,samsungcloud.com,no,,none
+184,w3.org,yes,cloudflare,unreadable
+185,doi.org,yes,cloudflare,unreadable
+186,example.com,no,,unreadable
+187,pki.goog,no,,none
+188,discord.com,no,,none
+189,paypal.com,no,,none
+190,gravatar.com,no,,GPTBot Google-Extended CCBot Bytespider
+191,pages.dev,no,,none
+193,flickr.com,no,,GPTBot ClaudeBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+195,mts.ru,no,,none
+196,macromedia.com,no,,none
+202,wikimedia.org,no,,unreadable
+203,theguardian.com,yes,not named,unreadable
+208,mobile.de,yes,akamai,none
+209,soundcloud.com,no,,none
+210,publicnode.com,no,,none
+212,ebay.com,yes,akamai,GPTBot ClaudeBot PerplexityBot CCBot Bytespider Meta-ExternalAgent
+213,anthropic.com,no,,none
+214,medium.com,yes,cloudflare,GPTBot ClaudeBot Bytespider Meta-ExternalAgent
+217,roku.com,no,,none
+218,unity3d.com,no,,Bytespider
+221,kaspersky.com,no,,none
+222,vk.ru,no,,none
+225,google-analytics.com,no,,none
+226,nist.gov,no,,none
+227,hichina.com,no,,unreadable
+228,godaddy.com,yes,akamai,none
+229,oracle.com,yes,akamai,none
+230,sciencedirect.com,yes,cloudflare,unreadable
+231,weather.com,no,,CCBot Bytespider
+235,stripe.com,no,,none
+236,comcast.net,no,,none
+238,bbc.com,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+239,mit.edu,no,,none
+240,applovin.com,no,,none
+243,xiaomi.com,no,,none
+244,mtgglobals.com,no,,unreadable
+245,scorecardresearch.com,no,,unreadable
+247,forbes.com,yes,datadome,GPTBot ClaudeBot PerplexityBot CCBot Bytespider Meta-ExternalAgent
+248,cisco.com,no,,none
+249,twitch.tv,no,,none
+250,criteo.com,no,,none
+251,amplitude.com,no,,Bytespider
+252,bbc.co.uk,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+256,sourceforge.net,yes,cloudflare,none
+257,googleblog.com,yes,recaptcha,none
+258,researchgate.net,yes,cloudflare,none
+260,namecheap.com,yes,cloudflare,none
+261,adtrafficquality.google,no,,none
+262,visa.cn,no,,none
+266,who.int,no,,CCBot
+268,t.co,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+269,cpanel.net,no,,none
+270,brave.com,no,,none
+272,dnsmadeeasy.com,no,,unreadable
+274,wps.com,no,,none
+275,alidns.com,no,,none
+278,imdb.com,yes,aws-waf,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+279,linktr.ee,no,,Bytespider Meta-ExternalAgent
+280,wixsite.com,no,,none
+281,salesforce.com,no,,none
+282,datadoghq.com,no,,none
+288,claude.ai,yes,cloudflare,GPTBot ChatGPT-User OAI-SearchBot Google-Extended
+289,zendesk.com,no,,none
+290,www.gov.uk,no,,none
+291,onelink.me,no,,none
+293,ibm.com,no,,none
+295,steampowered.com,no,,none
+296,slack.com,no,,none
+298,hp.com,yes,cloudfront,unreadable
+300,quickconnect.to,no,,none
+301,canva.com,no,,GPTBot ClaudeBot CCBot Bytespider Meta-ExternalAgent
+302,reuters.com,yes,datadome,GPTBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+304,yandex.com,no,,none
+305,avast.com,no,,none
+306,springer.com,yes,fastly,unreadable
+309,wsj.com,yes,datadome,ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+314,demdex.net,no,,none
+317,telegram.me,no,,unreadable
+322,weibo.com,yes,weibo,unreadable
+325,appsflyer.com,no,,none
+327,hubspot.com,no,,none
+328,wiley.com,no,,none
+330,paloaltonetworks.com,no,,none
+332,php.net,no,,none
+333,nvidia.com,no,,none
+334,tinyurl.com,no,,none
+336,tp-link.com,no,,none
+337,debian.org,no,,unreadable
+340,okta.com,no,,none
+341,espn.com,no,,GPTBot ChatGPT-User Google-Extended CCBot Bytespider
+343,amazon.co.uk,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+344,cdc.gov,no,,none
+345,launchdarkly.com,no,,none
+346,dynatrace.com,no,,none
+348,ok.ru,no,,none
+349,harvard.edu,no,,none
+350,trustpilot.com,yes,aws-waf,Bytespider
+351,grammarly.com,no,,none
+353,autodesk.com,no,,none
+356,chatgpt.site,no,,PerplexityBot Google-Extended CCBot Bytespider
+357,rubiconproject.com,no,,none
+359,bilibili.com,no,,none
+360,gnu.org,no,,none
+361,netease.com,no,,unreadable
+362,ea.com,no,,Bytespider Meta-ExternalAgent
+363,launchpad.net,yes,not named,unreadable
+364,naver.com,no,,none
+366,branch.io,no,,none
+367,tradingview.com,no,,none
+368,mi.com,no,,none
+370,etsy.com,yes,datadome,none
+374,checkpoint.com,no,,none
+375,aliyun.com,no,,none
+376,teamviewer.com,no,,none
+377,weebly.com,no,,none
+378,cnbc.com,yes,akamai,unreadable
+379,dotomi.com,yes,cloudfront,unreadable
+380,nasa.gov,no,,none
+382,miit.gov.cn,no,,unreadable
+383,browserleaks.org,no,,none
+384,cookiedatabase.org,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+386,openstreetmap.org,no,,none
+387,un.org,no,,none
+388,afternic.com,no,,none
+389,globo.com,no,,GPTBot Google-Extended CCBot
+391,google.cn,no,,unreadable
+393,bsky.app,no,,none
+395,amazon.de,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+396,sina.com.cn,no,,none
+398,dns.google,no,,unreadable
+400,live-video.net,no,,unreadable
+401,stanford.edu,no,,none
+402,dell.com,no,,none
+409,amazontrust.com,no,,unreadable
+410,plesk.com,no,,none
+411,ip-api.com,no,,none
+413,gitlab.com,no,,none
+416,arxiv.org,no,,none
+417,userapi.com,no,,none
+418,bloomberg.com,yes,perimeterx,GPTBot ClaudeBot PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+422,163.com,no,,none
+423,indeed.com,yes,cloudflare,none
+428,line.me,no,,unreadable
+431,alibaba.com,no,,GPTBot Google-Extended
+432,name.com,no,,Meta-ExternalAgent
+433,substack.com,no,,none
+434,steamcommunity.com,no,,none
+435,unsplash.com,yes,anubis,ClaudeBot Bytespider
+436,duolingo.com,no,,none
+437,washingtonpost.com,no,,ClaudeBot PerplexityBot CCBot Bytespider Meta-ExternalAgent
+439,issuu.com,no,,none
+440,inmobi.com,no,,none
+442,playstation.com,no,,none
+444,expireddomains.com,yes,cloudflare,none
+446,temu.com,no,,unreadable
+450,calendly.com,no,,CCBot
+451,supercell.com,no,,none
+452,dyndns.org,no,,unreadable
+455,kwai-pro.com,no,,unreadable
+457,go.com,no,,GPTBot Google-Extended
+458,mcafee.com,no,,none
+460,eye4.cn,no,,unreadable
+461,intel.com,no,,none
+463,withgoogle.com,no,,none
+465,drom.ru,no,,none
+467,trendmicro.com,no,,none
+468,selectel.ru,no,,none
+470,braze.com,no,,none
+471,taobao.com,no,,none
+476,dailymotion.com,no,,Bytespider
+480,tplinkcloud.com,no,,unreadable
+481,speedtest.net,no,,none
+482,opendns.com,no,,none
+483,walmart.com,no,,none
+484,huawei.com,no,,none
+485,cbsnews.com,no,,GPTBot
+487,pixabay.com,yes,cloudflare,GPTBot ClaudeBot Google-Extended CCBot Bytespider
+489,ietf.org,no,,none
+490,aol.com,no,,GPTBot ClaudeBot Google-Extended CCBot Bytespider
+491,duckduckgo.com,no,,none
+493,oraclecloud.com,yes,akamai,none
+494,share.google,no,,unreadable
+495,docker.com,no,,none
+496,businessinsider.com,no,,GPTBot ClaudeBot CCBot Bytespider Meta-ExternalAgent
+498,aliexpress.com,no,,Bytespider
+499,markmonitor.com,no,,none
+500,amazon.co.za,yes,aws-waf,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+501,npr.org,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+502,hugedomains.com,yes,cloudflare,unreadable
+503,goodreads.com,no,,GPTBot CCBot
+504,scribd.com,no,,unreadable
+505,foxnews.com,no,,GPTBot ClaudeBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+508,taboola.com,no,,none
+509,klaviyo.com,no,,none
+510,mogujie.com,no,,none
+511,quora.com,yes,cloudflare,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Bytespider
+512,cornell.edu,no,,none
+514,amazon.co.jp,yes,aws-waf,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+516,google.de,no,,none
+517,indiatimes.com,no,,Meta-ExternalAgent
+519,apnews.com,yes,cloudflare,GPTBot ClaudeBot Claude-User PerplexityBot CCBot
+520,crpt.ru,no,,unreadable
+521,shop.app,no,,none
+522,atlassian.net,no,,none
+523,mega.co.nz,no,,none
+525,bluehost.com,yes,cloudflare,unreadable
+528,threads.com,no,,unreadable
+530,capcut.com,no,,none
+531,hostgator.com,yes,cloudflare,unreadable
+532,wp.com,no,,none
+533,statista.com,no,,none
+535,conviva.com,no,,none
+538,netangels.ru,no,,none
+539,ca.gov,no,,none
+540,sophos.com,no,,none
+542,eventbrite.com,no,,none
+543,addtoany.com,no,,none
+544,firefox.com,no,,none
+547,atlassian.com,no,,none
+548,eset.com,no,,none
+550,visualstudio.com,no,,none
+552,icloud-content.com,no,,none
+553,vercel.app,no,,none
+555,mozilla.com,no,,none
+556,blogger.com,no,,none
+557,mysql.com,no,,none
+558,timeweb.ru,no,,none
+559,sohu.com,no,,none
+561,oup.com,no,,none
+562,aboutads.info,yes,siteground,unreadable
+563,netflix.net,no,,CCBot Bytespider Meta-ExternalAgent
+564,ezvizlife.com,no,,none
+567,mediatek.com,no,,none
+568,fandom.com,yes,cloudflare,unreadable
+569,nbcnews.com,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+571,tandfonline.com,yes,cloudflare,GPTBot
+572,dailymail.com,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+574,dropcatch.com,yes,cloudflare,unreadable
+576,rakuten.co.jp,no,,none
+578,amzn.to,yes,aws-waf,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+582,mzstatic.com,no,,none
+583,supabase.co,no,,none
+584,dreamhost.com,no,,none
+585,wired.com,no,,ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+588,iso.org,yes,cloudflare,unreadable
+589,uol.com.br,no,,ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+590,shopee.com.br,no,,none
+591,bitrix24.ru,no,,none
+596,unesco.org,no,,GPTBot ClaudeBot CCBot Bytespider Meta-ExternalAgent
+597,noaa.gov,no,,none
+598,maricopa.gov,yes,cloudflare,unreadable
+599,techcrunch.com,no,,GPTBot ClaudeBot CCBot Bytespider Meta-ExternalAgent
+601,deviantart.com,no,,none
+602,pubmatic.com,no,,none
+603,media.net,no,,none
+604,ft.com,yes,cloudflare,ClaudeBot PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+606,ieee.org,yes,aws-waf,unreadable
+608,mdpi.com,no,,none
+609,stackoverflow.com,yes,cloudflare,unreadable
+610,shein.com,no,,none
+611,rfc-editor.org,no,,none
+612,360yield.com,no,,none
+618,behance.net,yes,not named,GPTBot ClaudeBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+619,ring.com,no,,none
+621,adsrvr.org,no,,unreadable
+622,onetrust.com,no,,none
+623,slideshare.net,yes,fastly,unreadable
+624,sagepub.com,yes,cloudflare,unreadable
+625,service.gov.uk,no,,none
+626,nintendo.com,no,,GPTBot ClaudeBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+627,target.com,no,,none
+628,fda.gov,no,,none
+629,time.com,no,,none
+630,google.com.hk,no,,none
+631,digitalocean.com,no,,none
+633,intercom.io,no,,none
+636,tripadvisor.com,no,,GPTBot ClaudeBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+637,avito.ru,yes,hcaptcha,none
+638,box.com,no,,none
+639,python.org,no,,none
+640,ups.com,no,,none
+642,ikea.com,no,,none
+643,amazon.fr,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+644,tencent.com,no,,unreadable
+645,wix.com,no,,none
+646,auvik.com,no,,none
+647,cursor.sh,no,,none
+648,accuweather.com,no,,none
+649,loc.gov,no,,none
+650,cloudns.net,no,,none
+653,hicloud.com,no,,unreadable
+655,verisign.com,no,,none
+656,amazon.ca,yes,aws-waf,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+658,rustore.ru,no,,none
+659,berkeley.edu,no,,none
+660,merriam-webster.com,yes,cloudflare,none
+661,telegraph.co.uk,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot CCBot Bytespider Meta-ExternalAgent
+662,stackadapt.com,no,,none
+667,rutube.ru,no,,none
+669,free.fr,no,,none
+671,hihonorcloud.com,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+675,nike.com,no,,none
+678,cambridge.org,yes,cloudflare,ChatGPT-User
+680,uber.com,no,,none
+681,fast.com,no,,none
+682,doubleverify.com,no,,none
+684,comcast.com,no,,none
+685,jquery.com,no,,none
+686,auth0.com,no,,none
+687,primevideo.com,no,,PerplexityBot CCBot Bytespider Meta-ExternalAgent
+688,elpais.com,yes,datadome,ClaudeBot Claude-User PerplexityBot CCBot Bytespider
+689,life360.com,yes,cloudflare,unreadable
+691,xhamster.com,no,,none
+692,fontawesome.com,no,,none
+693,chess.com,yes,cloudflare,none
+694,redhat.com,no,,none
+695,deepseek.com,no,,none
+697,deepl.com,no,,none
+698,optimizely.com,no,,none
+699,squarespace.com,no,,none
+700,app-ads-services.com,no,,none
+702,sedo.com,no,,none
+704,spiegel.de,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User CCBot Bytespider Meta-ExternalAgent
+705,gosuslugi.ru,no,,none
+706,itch.io,no,,none
+707,jotform.com,no,,none
+708,kick.com,no,,GPTBot ClaudeBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+710,stripchat.com,yes,cloudflare,unreadable
+712,lemonde.fr,no,,ClaudeBot Claude-User Google-Extended CCBot Bytespider
+713,amazon.in,yes,aws-waf,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+714,britannica.com,yes,cloudflare,none
+715,wpguardian.com,no,,none
+716,2gis.com,no,,unreadable
+717,wpguardian.io,no,,none
+718,adriver.ru,no,,unreadable
+721,asus.com,no,,none
+722,bandcamp.com,yes,fastly,GPTBot ClaudeBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+723,palmplaystore.com,no,,unreadable
+724,clerk.com,no,,none
+728,lenovo.com,no,,none
+729,viber.com,yes,aws-waf,unreadable
+730,anydesk.com,yes,cloudflare,unreadable
+731,surveymonkey.com,no,,none
+733,zoho.com,no,,none
+734,netlify.app,no,,none
+735,hotjar.com,no,,none
+736,amazon.es,yes,aws-waf,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+737,flurry.com,no,,none
+738,agora.io,no,,none
+739,gumgum.com,no,,none
+740,ya.ru,no,,none
+741,outbrain.com,no,,none
+743,cloudinary.com,no,,none
+744,craigslist.org,no,,none
+745,bugsnag.com,no,,none
+746,dbankcloud.com,no,,unreadable
+748,ovh.net,no,,none
+749,shopee.co.id,no,,none
+750,amazon.it,yes,aws-waf,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+752,airbnb.com,no,,GPTBot ClaudeBot
+753,pinimg.com,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+755,mediafire.com,no,,none
+757,newrelic.com,no,,none
+758,bild.de,no,,PerplexityBot CCBot Bytespider
+759,beget.ru,no,,none
+760,360.cn,no,,none
+761,samsungosp.com,no,,unreadable
+762,prnewswire.com,no,,none
+764,homedepot.com,yes,akamai,unreadable
+765,linode.com,no,,none
+767,ivi.ru,no,,none
+769,welt.de,no,,PerplexityBot CCBot Bytespider
+771,lijit.com,no,,unreadable
+773,nikkei.com,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+776,shalltry.com,yes,cloudfront,unreadable
+777,starlink.com,no,,none
+779,jamfcloud.com,no,,unreadable
+780,yelp.com,yes,datadome,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+782,frontiersin.org,no,,none
+783,erome.com,no,,none
+784,ssa.gov,no,,none
+786,zillow.com,yes,perimeterx,Meta-ExternalAgent
+787,vivo.com.cn,no,,none
+788,kleinanzeigen.de,no,,none
+790,cookielaw.org,no,,none
+791,www.gov.br,no,,none
+793,readthedocs.io,no,,none
+794,independent.co.uk,no,,none
+795,mckinsey.com,yes,akamai,none
+796,binance.com,yes,aws-waf,none
+798,cpmstar.com,no,,none
+799,digitaloceanspaces.com,no,,none
+800,marriott.com,yes,akamai,none
+802,threema.ch,no,,none
+804,bestbuy.com,no,,none
+805,arcgis.com,no,,none
+806,wattpad.com,no,,GPTBot
+807,moloco.com,no,,Bytespider
+808,allegro.pl,yes,datadome,none
+810,focus.de,no,,GPTBot ClaudeBot CCBot Bytespider Meta-ExternalAgent
+811,rakuten.com,no,,none
+812,wp.pl,no,,GPTBot CCBot
+813,onlyfans.com,yes,cloudflare,none
+814,epa.gov,no,,none
+815,google.co.uk,no,,none
+817,worldbank.org,no,,none
+818,disneyplus.com,no,,none
+819,usda.gov,no,,none
+820,mailchimp.com,no,,none
+821,discordapp.com,no,,none
+822,usps.com,no,,none
+823,pexels.com,yes,cloudflare,GPTBot ClaudeBot CCBot Bytespider
+825,lego.com,yes,cloudflare,none
+828,xvideos.com,no,,none
+829,dailymail.co.uk,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+830,adjust.com,yes,vercel,unreadable
+832,cnet.com,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot CCBot Bytespider Meta-ExternalAgent
+833,fiverr.com,yes,perimeterx,none
+835,bund.de,no,,none
+838,ameblo.jp,no,,none
+840,huggingface.co,no,,none
+842,hilton.com,yes,akamai,none
+844,seznam.cz,no,,none
+847,imgur.com,no,,none
+848,appspot.com,no,,none
+850,ebay.de,yes,akamai,GPTBot ClaudeBot PerplexityBot CCBot Bytespider Meta-ExternalAgent
+851,poki.com,no,,none
+853,figma.com,no,,GPTBot ClaudeBot Google-Extended CCBot Bytespider
+854,discogs.com,yes,cloudflare,unreadable
+857,teads.tv,no,,unreadable
+858,mixpanel.com,no,,none
+859,wyzecam.com,no,,none
+861,33across.com,yes,cloudflare,unreadable
+862,agoda.com,no,,none
+863,amazonalexa.com,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+866,google.com.br,no,,none
+870,he.net,no,,none
+871,statuspage.io,no,,none
+872,bankofamerica.com,no,,none
+873,appcenter.ms,no,,unreadable
+876,ovhcloud.com,no,,none
+877,theverge.com,no,,ChatGPT-User ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+878,sentinelone.net,no,,unreadable
+879,amazon.com.br,yes,aws-waf,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+880,ebay.co.uk,yes,akamai,GPTBot ClaudeBot PerplexityBot CCBot Bytespider Meta-ExternalAgent
+882,academia.edu,yes,cloudflare,GPTBot ClaudeBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+883,deloitte.com,no,,none
+885,me.com,no,,none
+886,perplexity.ai,no,,none
+888,smilewanted.com,no,,none
+889,flipkart.com,no,,none
+890,networkadvertising.org,no,,none
+891,biblegateway.com,no,,none
+892,unpkg.com,no,,none
+893,health.mil,no,,none
+894,no-ip.com,no,,none
+896,xbox.com,no,,none
+898,vivoglobal.com,no,,none
+899,pornhub.com,no,,none
+901,note.com,no,,none
+902,onetag-sys.com,no,,unreadable
+903,odoo.com,no,,none
+904,g.co,no,,unreadable
+905,ndtv.com,no,,none
+907,instructure.com,no,,none
+910,flightradar24.com,yes,cloudflare,GPTBot CCBot
+911,porkbun.com,no,,none
+912,jetbrains.com,no,,none
+913,alphonso.tv,no,,none
+914,paramountplus.com,no,,none
+915,docker.io,no,,none
+916,tailscale.com,no,,none
+917,nexusmods.com,yes,cloudflare,unreadable
+918,otto.de,no,,none
+919,corriere.it,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+920,mercadolivre.com.br,no,,GPTBot ChatGPT-User ClaudeBot Claude-User PerplexityBot
+921,ted.com,no,,GPTBot ClaudeBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+922,arubanetworks.com,no,,none
+926,character.ai,yes,cloudflare,none
+927,princeton.edu,yes,cloudflare,none
+928,repubblica.it,no,,GPTBot PerplexityBot Google-Extended CCBot Bytespider
+929,max.ru,no,,none
+931,state.gov,no,,none
+932,coupang.com,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+933,uniqlo.com,no,,none
+934,tiktokw.us,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+936,thenai.org,no,,none
+937,latimes.com,no,,GPTBot ClaudeBot Bytespider
+938,onet.pl,no,,Bytespider Meta-ExternalAgent
+939,pikabu.ru,no,,none
+940,fwmrm.net,no,,none
+942,seedtag.com,no,,none
+943,mercadolibre.com.ar,no,,GPTBot ChatGPT-User ClaudeBot Claude-User PerplexityBot
+944,genius.com,yes,cloudflare,unreadable
+945,leiniao.com,no,,unreadable
+946,patreon.com,no,,PerplexityBot
+947,qualtrics.com,no,,none
+948,xhamster46.desi,no,,none
+949,allaboutcookies.org,yes,datadome,unreadable
+951,curseforge.com,yes,cloudflare,unreadable
+952,chaturbate.com,no,,none
+953,posthog.com,no,,none
+955,pbs.org,no,,GPTBot PerplexityBot CCBot Bytespider
+956,safety.google,no,,none
+957,t-mobile.com,no,,none
+958,disqus.com,no,,none
+959,jd.com,no,,unreadable
+963,hbr.org,no,,GPTBot ClaudeBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+964,yandex.com.tr,no,,none
+965,mayoclinic.org,no,,none
+966,revenuecat.com,no,,none
+967,xnxx.com,no,,none
+969,youku.com,no,,unreadable
+970,amazon.com.au,yes,aws-waf,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+973,faphouse.com,no,,none
+974,hm.com,yes,akamai,none
+975,sensic.net,no,,unreadable
+977,washington.edu,no,,none
+978,n-tv.de,no,,GPTBot ClaudeBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+981,pendo.io,no,,none
+982,classlink.com,no,,none
+983,lowes.com,no,,none
+984,change.org,no,,none
+985,elmundo.es,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+986,oecd.org,yes,cloudflare,none
+987,warnerbros.com,no,,none
+989,zoom.com,no,,none
+990,costco.com,no,,none
+992,redd.it,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+994,heytapmobi.com,no,,unreadable
+996,ancestry.com,yes,cloudflare,unreadable
+997,amemv.com,no,,none
+998,canada.ca,no,,none
+1000,blackberry.com,no,,none
+1001,alipay.com,no,,unreadable
+1002,spamhaus.org,no,,none
+1003,kahoot.it,no,,none
+1004,fidelity.com,no,,none
+1005,mercadolibre.com,no,,GPTBot ChatGPT-User ClaudeBot Claude-User PerplexityBot
+1006,myspace.com,no,,none
+1007,huffpost.com,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot CCBot Bytespider Meta-ExternalAgent
+1008,uk.com,no,,none
+1010,ouest-france.fr,no,,GPTBot ClaudeBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+1011,gotinder.com,no,,none
+1012,pixiv.net,yes,cloudflare,unreadable
+1013,sofascore.com,yes,not named,unreadable
+1014,clever.com,no,,none
+1015,nextcloud.com,no,,none
+1016,columbia.edu,yes,cloudflare,unreadable
+1018,ox.ac.uk,yes,cloudflare,unreadable
+1019,archiveofourown.org,no,,GPTBot ChatGPT-User CCBot
+1020,datadome.co,yes,datadome,unreadable
+1021,office365.us,no,,unreadable
+1022,richaudience.com,no,,none
+1024,infobae.com,yes,akamai,unreadable
+1025,claude.com,no,,none
+1026,crazygames.com,no,,none
+1027,quizlet.com,yes,cloudflare,unreadable
+1030,umich.edu,yes,cloudflare,none
+1031,onrender.com,no,,none
+1033,trendyol.com,yes,not named,none
+1034,kwai.com,no,,Bytespider
+1035,bol.com,yes,not named,none
+1036,garmin.com,no,,PerplexityBot
+1037,pimpbunny.com,yes,not named,unreadable
+1038,ddnss.de,no,,GPTBot ClaudeBot Google-Extended CCBot
+1039,playrix.com,no,,unreadable
+1042,tnaflix.com,no,,none
+1043,whitehouse.gov,no,,none
+1045,kohls.com,yes,akamai,none
+1046,ecosia.org,yes,cloudflare,none
+1047,bidmachine.io,no,,GPTBot
+1048,admin.ch,no,,none
+1049,bfmtv.com,no,,GPTBot ClaudeBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+1050,youronlinechoices.com,no,,none
+1051,eporner.com,no,,none
+1052,abc.es,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot CCBot Bytespider Meta-ExternalAgent
+1053,azure.net,no,,Bytespider
+1054,intercom.com,no,,none
+1055,mailchi.mp,no,,none
+1056,xing.com,no,,none
+1057,snowflake.com,yes,cloudflare,none
+1058,twilio.com,no,,none
+1059,netgear.com,no,,none
+1060,onesignal.com,no,,none
+1061,letterboxd.com,yes,cloudflare,GPTBot ClaudeBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+1062,nationalgeographic.com,no,,none
+1063,ico.org.uk,yes,cloudflare,unreadable
+1064,weforum.org,no,,none
+1065,epicgames.dev,no,,none
+1066,douyin.com,no,,none
+1068,amazon.com.mx,yes,aws-waf,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+1070,wise.com,no,,none
+1071,att.net,no,,none
+1072,kargo.com,no,,none
+1076,postgresql.org,no,,none
+1077,xiaohongshu.com,no,,GPTBot ChatGPT-User ClaudeBot Claude-User Google-Extended CCBot Bytespider Meta-ExternalAgent
+1080,kueezrtb.com,no,,none
+1081,moneycontrol.com,no,,unreadable
+1082,ipinfo.io,no,,none
+1083,idealo.de,no,,none
+1084,statcounter.com,no,,unreadable
+1086,as.com,no,,ClaudeBot Claude-User PerplexityBot CCBot Bytespider
+1087,ovh.com,no,,none
+1088,marca.com,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+1097,amd.com,no,,none
+1098,olx.pl,no,,none
+1099,ilovepdf.com,no,,none
+1100,bitdefender.net,no,,none
+1101,att.com,no,,none
+1103,apkpure.com,yes,cloudflare,unreadable
+1104,kernel.org,no,,unreadable
+1105,letsencrypt.org,no,,none
+1107,ftc.gov,no,,none
+1109,adblockplus.org,no,,none
+1110,tabelog.com,yes,cloudflare,GPTBot Google-Extended
+1112,elespanol.com,no,,none
+1113,kicker.de,yes,datadome,GPTBot ChatGPT-User ClaudeBot PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+1114,iana.org,no,,none
+1115,hostgator.com.br,no,,unreadable
+1116,hltv.org,yes,cloudflare,unreadable
+1117,finn.no,no,,none
+1118,lichess.org,yes,cloudflare,none
+1119,consultant.ru,no,,none
+1120,theatlantic.com,yes,cloudflare,ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider
+1121,yale.edu,no,,none
+1122,amap.com,no,,GPTBot ClaudeBot Claude-User Google-Extended CCBot Bytespider Meta-ExternalAgent
+1123,lge.com,no,,none
+1124,bet365.com,yes,cloudflare,unreadable
+1125,gofundme.com,no,,none
+1126,meethue.com,no,,none
+1129,usercentrics.eu,no,,none
+1130,gsmarena.com,no,,none
+1131,xhamster.desi,no,,none
+1132,globalsign.com,no,,GPTBot ClaudeBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+1133,fox.com,no,,none
+1137,plos.org,yes,kinsta,unreadable
+1138,idnes.cz,no,,GPTBot ClaudeBot PerplexityBot Google-Extended Bytespider
+1139,cbc.ca,no,,GPTBot ChatGPT-User OAI-SearchBot PerplexityBot CCBot
+1141,lanacion.com.ar,no,,none
+1144,skroutz.gr,yes,cloudflare,CCBot Bytespider
+1145,leboncoin.fr,yes,datadome,Bytespider
+1148,healthline.com,no,,GPTBot ClaudeBot CCBot Bytespider Meta-ExternalAgent
+1149,claudeusercontent.com,no,,none
+1150,tesla.com,yes,akamai,none
+1151,mercadolibre.com.mx,no,,GPTBot ChatGPT-User ClaudeBot Claude-User PerplexityBot
+1152,apa.org,yes,imperva,none
+1153,vivo.com,no,,none
+1154,ultimate-guitar.com,no,,CCBot Bytespider Meta-ExternalAgent
+1155,mikrotik.com,no,,none
+1156,magnific.com,no,,none
+1158,jimdo.com,no,,none
+1159,siemens.com,no,,none
+1160,cloud.com,no,,none
+1161,jw.org,no,,none
+1162,clarin.com,no,,none
+1164,flashscore.com,no,,Bytespider
+1165,typeform.com,no,,none
+1166,xhaccess.com,no,,none
+1168,hotpepper.jp,no,,none
+1170,one.one,no,,none
+1171,pandora.com,no,,GPTBot ClaudeBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+1172,nypost.com,no,,ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+1176,parklogic.com,no,,none
+1178,aftonbladet.se,no,,ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+1179,dmm.co.jp,no,,Google-Extended
+1180,nu.nl,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+1181,fortune.com,no,,CCBot
+1182,cookpad.com,no,,GPTBot ChatGPT-User ClaudeBot PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+1184,elconfidencial.com,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot PerplexityBot CCBot Bytespider Meta-ExternalAgent
+1186,freepik.com,no,,none
+1187,webmd.com,no,,GPTBot ClaudeBot CCBot
+1188,ubi.com,no,,none
+1190,xhamster2.com,no,,none
+1191,dafont.com,no,,none
+1193,namu.wiki,yes,cloudflare,none
+1194,myntra.com,no,,none
+1195,cricinfo.com,no,,GPTBot Google-Extended
+1196,ad.nl,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+1197,kwaipros.com,no,,unreadable
+1198,vnexpress.net,no,,none
+1200,rule34.xxx,yes,cloudflare,none
+1202,luugy.com,no,,none
+1203,pornpics.com,no,,none
+1204,xerox.com,no,,none
+1205,kickstarter.com,yes,cloudflare,unreadable
+1206,tremorhub.com,yes,cloudfront,unreadable
+1207,fc2.com,no,,none
+1209,lequipe.fr,yes,akamai,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+1210,lavanguardia.com,no,,GPTBot ClaudeBot CCBot Bytespider Meta-ExternalAgent
+1211,macys.com,yes,akamai,none
+1212,fanfiction.net,yes,cloudflare,GPTBot ClaudeBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+1213,vg.no,no,,ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+1214,gismeteo.ru,no,,none
+1215,prom.ua,no,,none
+1216,marktplaats.nl,no,,none
+1217,pluto.tv,no,,none
+1218,dcinside.com,no,,GPTBot ClaudeBot PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+1219,dlsite.com,no,,none
+1220,indiamart.com,no,,ClaudeBot Bytespider
+1221,olx.com.br,yes,cloudflare,unreadable
+1222,fetlife.com,yes,cloudflare,none
+1223,kakao.com,no,,none
+1226,janitorai.com,yes,cloudflare,unreadable
+1228,inven.co.kr,no,,none
+1230,uchi.ru,no,,none
+1231,spankbang.com,yes,cloudflare,GPTBot ClaudeBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+1232,idealista.com,yes,cloudflare,none
+1233,acesso.gov.br,no,,unreadable
+1234,meesho.com,yes,akamai,unreadable
+1235,gazzetta.it,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+1236,wordwall.net,yes,cloudflare,none
+1237,vinted.fr,no,,GPTBot ClaudeBot Google-Extended CCBot
+1238,psu.edu,no,,none
+1240,railway.app,no,,none
+1241,sslip.io,no,,unreadable
+1242,ultradns.com,no,,none
+1244,ruliweb.com,no,,none
+1245,rightmove.co.uk,no,,GPTBot CCBot
+1246,bmj.com,yes,cloudflare,unreadable
+1247,trellix.com,no,,none
+1248,upenn.edu,yes,not named,unreadable
+1249,futbin.com,yes,cloudflare,unreadable
+1250,emag.ro,no,,none
+1254,eleconomista.es,no,,none
+1255,jstor.org,yes,fastly,GPTBot ClaudeBot Google-Extended CCBot
+1256,zalando.de,no,,none
+1257,irs.gov,no,,none
+1258,cnnbrasil.com.br,no,,none
+1259,poste.it,no,,none
+1260,tradplusad.com,no,,unreadable
+1263,divar.ir,no,,none
+1264,furaffinity.net,yes,cloudflare,unreadable
+1265,hln.be,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+1267,xhspot.com,no,,none
+1268,boyfriendtv.com,yes,cloudflare,none
+1269,theconversation.com,no,,GPTBot ClaudeBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+1270,stackexchange.com,no,,unreadable
+1271,notion.com,no,,Meta-ExternalAgent
+1272,wayground.com,no,,ClaudeBot
+1273,investing.com,yes,cloudflare,unreadable
+1274,xhamster19.com,no,,none
+1275,sahibinden.com,yes,cloudflare,unreadable
+1276,nsone.net,no,,unreadable
+1277,asos.com,no,,none
+1278,abc.net.au,no,,GPTBot ChatGPT-User ClaudeBot PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+1280,aljazeera.com,no,,GPTBot ChatGPT-User ClaudeBot PerplexityBot Bytespider
+1281,argos.co.uk,no,,none
+1282,ueiwsp.com,yes,cloudflare,unreadable
+1285,rayjump.com,no,,unreadable
+1286,beboo.ru,no,,none
+1287,savefrom.net,no,,none
+1288,larazon.es,no,,GPTBot ClaudeBot CCBot Bytespider Meta-ExternalAgent
+1289,xhamster1.desi,no,,none
+1292,wiktionary.org,no,,none
+1293,xhstream.com,no,,none
+1294,cricbuzz.com,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+1295,mparticle.com,no,,none
+1296,rambler.ru,no,,none
+1297,arca.live,yes,cloudflare,none
+1298,xhsocial.com,no,,none
+1299,livescore.com,no,,Bytespider
+1300,blizzard.com,no,,none
+1301,lookmovie2.to,no,,none
+1302,blooket.com,yes,cloudflare,unreadable
+1305,screenconnect.com,no,,none
+1306,giphy.com,no,,none
+1307,actu.fr,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+1308,ilfattoquotidiano.it,no,,none
+1310,singular.net,no,,none
+1311,youporn.com,no,,none
+1312,kslawin.com,no,,Bytespider
+1313,ebay.it,yes,akamai,GPTBot ClaudeBot PerplexityBot CCBot Bytespider Meta-ExternalAgent
+1314,cdiscount.com,yes,cloudflare,none
+1315,fapello.com,yes,cloudflare,none
+1316,polybuzz.ai,no,,unreadable
+1317,xham.live,no,,none
+1318,zhihu.com,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+1319,site.com,no,,none
+1320,uci.edu,no,,unreadable
+1321,ixl.com,no,,GPTBot CCBot Meta-ExternalAgent
+1322,suumo.jp,no,,none
+1323,bilibili.tv,no,,unreadable
+1324,oxylabs.io,no,,none
+1325,umn.edu,yes,cloudflare,unreadable
+1326,mundodeportivo.com,no,,GPTBot ClaudeBot CCBot Bytespider
+1328,amazon.nl,yes,aws-waf,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+1329,subito.it,no,,none
+1330,google.co.jp,no,,none
+1331,ilmessaggero.it,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider
+1332,ampproject.org,no,,unreadable
+1333,sotwe.com,yes,cloudflare,unreadable
+1334,jusbrasil.com.br,yes,cloudflare,CCBot Bytespider
+1335,litnet.com,no,,GPTBot ClaudeBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+1336,funpay.com,no,,none
+1337,haberler.com,no,,none
+1338,redtube.com,no,,none
+1339,businesswire.com,yes,akamai,unreadable
+1340,f95zone.to,no,,GPTBot OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+1343,groww.in,no,,none
+1345,riotgames.com,no,,none
+1346,naukri.com,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot CCBot Bytespider Meta-ExternalAgent
+1347,coursera.org,no,,Meta-ExternalAgent
+1348,wisc.edu,no,,none
+1349,jalan.net,no,,none
+1351,nikkansports.com,no,,GPTBot ChatGPT-User Google-Extended CCBot
+1352,id.me,yes,cloudflare,unreadable
+1353,ilmeteo.it,no,,GPTBot ClaudeBot CCBot Bytespider
+1354,netkeiba.com,no,,unreadable
+1355,tabor.ru,no,,none
+1359,pornone.com,no,,none
+1360,tgju.org,no,,none
+1361,cardgames.io,no,,none
+1363,thisvid.com,yes,not named,unreadable
+1364,noodlemagazine.com,no,,none
+1365,dw.com,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+1366,youjizz.com,no,,none
+1367,gst.gov.in,yes,f5,unreadable
+1368,wowhead.com,yes,cloudfront,GPTBot ClaudeBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+1369,e621.net,no,,GPTBot ClaudeBot PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+1370,aznude.com,no,,none
+1371,asurascans.com,no,,none
+1372,hai8g.com,no,,GPTBot ClaudeBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+1373,mediaexpert.pl,yes,cloudflare,none
+1374,www.nhs.uk,no,,none
+1375,faphouse2.com,no,,none
+1376,dagbladet.no,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+1377,weathernews.jp,no,,none
+1379,calculator.net,no,,none
+1381,gartner.com,yes,cloudflare,GPTBot ChatGPT-User OAI-SearchBot Google-Extended CCBot
+1382,pornhub.org,no,,none
+1383,jagran.com,no,,none
+1384,cam.ac.uk,no,,none
+1385,bookmyshow.com,yes,cloudflare,none
+1386,fao.org,no,,none
+1387,imagefap.com,no,,none
+1388,protothema.gr,no,,none
+1389,iltalehti.fi,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+1390,aternos.org,yes,cloudflare,none
+1391,e-hentai.org,no,,none
+1392,fdown.net,yes,cloudflare,none
+1395,grok.com,yes,cloudflare,unreadable
+1396,index.hr,no,,none
+1400,ficbook.net,yes,cloudflare,none
+1401,xxxbule.com,no,,none
+1402,xnxxvideos.me,no,,none
+1403,amocrm.ru,no,,none
+1404,google.fr,no,,none
+1405,tenki.jp,no,,none
+1406,turkiye.gov.tr,no,,none
+1407,missav.ws,yes,cloudflare,unreadable
+1408,okdiario.com,no,,none
+1409,login.gov,no,,none
+1410,mangabuff.ru,yes,ddos-guard,unreadable
+1411,toyhou.se,yes,cloudflare,GPTBot ClaudeBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+1412,rule34video.com,no,,none
+1413,amazon.com.tr,yes,aws-waf,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+1414,action.com,yes,cloudflare,none
+1415,sportybet.com,no,,none
+1418,justdial.com,no,,GPTBot ClaudeBot
+1419,navitime.co.jp,yes,cloudfront,unreadable
+1420,fedoraproject.org,no,,none
+1421,xnxx.tv,no,,none
+1422,sondakika.com,no,,none
+1423,inps.it,no,,none
+1424,property24.com,no,,none
+1425,beeg.porn,no,,none
+1427,mangago.me,yes,cloudflare,none
+1429,economist.com,yes,cloudflare,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+1430,leroymerlin.fr,yes,datadome,none
+1431,one.com,no,,none
+1432,tabletki.ua,yes,cloudflare,unreadable
+1433,videoxx.com,no,,none
+1434,eff.org,no,,none
+1436,filmweb.pl,no,,none
+1437,meb.gov.tr,no,,GPTBot ChatGPT-User ClaudeBot PerplexityBot Google-Extended CCBot Bytespider
+1438,adroll.com,no,,none
+1439,syosetu.com,no,,Meta-ExternalAgent
+1440,luxuretv.com,yes,cloudflare,unreadable
+1441,bbb.org,yes,cloudflare,unreadable
+1442,zozo.jp,yes,akamai,none
+1444,eenadu.net,no,,GPTBot ChatGPT-User OAI-SearchBot ClaudeBot Claude-User PerplexityBot Google-Extended CCBot Bytespider Meta-ExternalAgent
+1446,hollywoodbets.net,yes,cloudflare,unreadable
+1447,jutarnji.hr,no,,none
+1448,eltiempo.es,no,,none
+1449,otomoto.pl,no,,none
+1450,gamewith.jp,yes,cloudfront,none
+1451,ucla.edu,no,,none
+1452,carsensor.net,no,,none
+1453,sozcu.com.tr,no,,none
