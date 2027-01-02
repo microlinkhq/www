@@ -19,7 +19,7 @@ export const COMPARISON = {
       feature: 'How it finds the pages',
       microlink: 'Sitemap and links',
       firecrawl: 'Sitemap and links',
-      note: 'Microlink follows links when you set a depth, up to 5 pages deep. Without it, Microlink requests the pages in the sitemap or, when a site has none, the pages linked from the address you send.'
+      note: 'Microlink follows links when you set a depth, from 1 to 5. Without it, Microlink requests the pages in the sitemap or, when a site has none, the pages linked from the address you send.'
     },
     {
       feature: 'Pages in a crawl',

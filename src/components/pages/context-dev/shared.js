@@ -535,7 +535,7 @@ const HONESTY_ITEMS = [
   },
   {
     title: 'Monitors and batch\u00a0jobs',
-    description: `Page and sitemap monitors with signed webhooks, and batch jobs up to ${MAX_BATCH_URLS_LABEL} URLs cover pipeline shapes Microlink does not. Microlink lists the pages in the sitemap of a site, or the links of one page when there is none, crawls them, and follows their links when you set a depth. It does not take a list of\u00a0URLs.`
+    description: `Page and sitemap monitors with signed webhooks, and batch jobs up to ${MAX_BATCH_URLS_LABEL} URLs cover pipeline shapes Microlink does not. Microlink lists the pages in the sitemap of a site, or the links of one page when there is none, crawls them, and follows links when you set a depth. It does not take a list of\u00a0URLs.`
   },
   {
     title: 'Cheaper per plain\u00a0page',

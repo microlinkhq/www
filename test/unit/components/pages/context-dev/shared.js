@@ -79,9 +79,7 @@ describe('Context.dev pricing and plan claims', () => {
     expect(batch.description).toContain(
       'lists the pages in the sitemap of a site, or the links of one page'
     )
-    expect(batch.description).toContain(
-      'follows their links when you set a depth'
-    )
+    expect(batch.description).toContain('follows links when you set a depth')
     expect(batch.description).not.toMatch(/URL list/)
   })
 

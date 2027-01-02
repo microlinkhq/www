@@ -161,7 +161,7 @@ export const LIMITS = {
       )
     },
     {
-      title: 'It doesn’t follow links unless you crawl',
+      title: 'It doesn’t follow links unless you ask',
       description: (
         <>
           Reading a page won’t open its links to find more. To follow them, use

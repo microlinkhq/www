@@ -506,7 +506,7 @@ const COMPARISON_DATA = [
     href: '/crawl',
     microlink: true,
     firecrawl: true,
-    note: 'Both read the sitemap and follow links. Microlink follows them when you set a depth, up to 5 pages\u00a0deep.'
+    note: 'Both read the sitemap and follow links. Microlink follows them when you set a depth, from\u00a01\u00a0to\u00a05.'
   },
   {
     feature: 'Change monitoring &\u00a0alerts',
@@ -616,7 +616,7 @@ const HONESTY_ITEMS = [
   {
     title: 'Discovery and change\u00a0monitoring',
     description:
-      'Firecrawl bundles search\u2011and\u2011scrape in one call, orders the pages of a site by a search text, and watches pages for changes with webhook, email, and Slack alerts. Microlink lists the pages in the sitemap of a site, or the links of one page when there is none, crawls them, follows their links when you set a depth, and leaves scheduling and diffing to\u00a0you.'
+      'Firecrawl bundles search\u2011and\u2011scrape in one call, orders the pages of a site by a search text, and watches pages for changes with webhook, email, and Slack alerts. Microlink lists the pages in the sitemap of a site, or the links of one page when there is none, crawls them, follows links when you set a depth, and leaves scheduling and diffing to\u00a0you.'
   },
   {
     title: 'Natural\u2011language\u00a0extraction',

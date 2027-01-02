@@ -130,7 +130,7 @@ export const CONTENT = {
     {
       question: 'Does extracting links crawl the whole website?',
       answer:
-        'No. Each call reads one page. To cover a site, send the rule in a [crawl](/crawl), which runs it on each page of the sitemap, or feed the internal links you extracted back into your own queue.'
+        'No. Each call reads one page. To cover a site, send the rule in a [crawl](/crawl), which runs it on each page of the sitemap. With [depth](/docs/api/parameters/crawl#depth), it follows links to pages the sitemap leaves out too.'
     },
     {
       question: 'Can I get links and emails together with the page content?',
