@@ -33,7 +33,7 @@ You pay for a plan, and the whole price becomes usage to spend. Each Actor then 
 | Actor | What it bills |
 |---|---|
 | [Instagram Scraper](https://apify.com/apify/instagram-scraper) | $2.30 per 1,000 results on the Starter plan |
-| [E-commerce Scraping Tool](https://apify.com/apify/e-commerce-scraping-tool) | On the free plan, $6 per 1,000 products, $2 per 1,000 reviews and $0.50 per 1,000 listing pages |
+| [E-commerce Scraping Tool](https://apify.com/apify/e-commerce-scraping-tool) | On the free plan, $6 per 1,000 products, $2 per 1,000 reviews and $0.50 per 1,000 listing pages, plus surcharges on some sites |
 | [Website Content Crawler](https://apify.com/apify/website-content-crawler) | The compute, storage and proxy traffic it uses. Apify estimates $0.50 to $5 per 1,000 pages in a browser |
 
 Other developers set their own prices, and can raise them with 14 days' notice. Apify lets you cap what a run can spend, so a bad estimate does not have to become a bad bill.
@@ -115,7 +115,7 @@ Apify is the better choice for two big jobs:
 - **Data from one specific site.** If a maintained Actor covers Instagram, Google Maps or your target store, use it. Someone else fixes it when the site changes, and you write no selectors.
 - **Hosting your own scrapers.** Apify runs your code, schedules it, stores the results and gives you proxies, all in one place. Microlink does not do that.
 
-Plain pages in large numbers can also cost less there, with an Actor that bills only compute.
+Plain pages in large numbers can also cost less there, with an Actor that charges only for the platform usage.
 
 ## Try it on your own list
 

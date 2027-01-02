@@ -26,7 +26,7 @@ export const FIRECRAWL_AI_CREDITS = LLM_FORMAT_CREDITS
 
 export const PROVIDERS = [
   APIFY_BILLING,
-  MICROLINK_BILLING,
+  { ...MICROLINK_BILLING, href: '/scraping' },
   {
     name: 'Bright Data',
     href: 'https://brightdata.com/pricing',

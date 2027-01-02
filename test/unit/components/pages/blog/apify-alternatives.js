@@ -66,9 +66,15 @@ describe('Apify alternatives post', () => {
       'Firecrawl',
       'Microlink'
     ])
-    shared.forEach(provider =>
-      expect(FIRECRAWL_POST_PROVIDERS).toContainEqual(provider)
+    shared.forEach(({ href, ...billing }) =>
+      expect(FIRECRAWL_POST_PROVIDERS).toContainEqual(
+        expect.objectContaining(billing)
+      )
     )
+  })
+
+  test('links the Microlink row to the scraping page', () => {
+    expect(renderMarkup(<BillingTable />)).toContain('href="/scraping"')
   })
 
   test('renders what each provider bills', () => {
