@@ -11,12 +11,17 @@ import {
   variantsOf
 } from '../../../../../src/helpers/tool-variants'
 import { AGENT_CLIENTS } from '../../../../../src/helpers/agent-clients'
+import pageCreationDates from '../../../../../data/git-timestamps-created.json'
 
 const sectionOf = name =>
   NAVIGATION_SECTIONS.find(({ label }) => label === name)
 const labelsOf = items => items.map(({ label }) => label)
 const groupOf = (section, name) =>
   sectionOf(section).groups.find(({ label }) => label === name)
+
+const creationDateOf = ({ href }) =>
+  pageCreationDates[`src/pages${href}.js`] ??
+  pageCreationDates[`src/pages${href}/index.js`]
 
 describe('toolbar grouped sections', () => {
   test('products are grouped into four columns', () => {
@@ -148,10 +153,12 @@ describe('toolbar grouped sections', () => {
     })
   })
 
-  test('tools footer names the latest tool, which exists in the menu', () => {
+  test('tools footer names the tool whose page is the newest in the menu', () => {
     const { footer, items } = sectionOf('Tools')
-    expect(footer.latest).toBe('Nodebox')
-    expect(labelsOf(items)).toContain(footer.latest)
+    const latest = items.find(({ label }) => label === footer.latest)
+    const dates = items.map(creationDateOf).filter(Boolean)
+
+    expect(creationDateOf(latest)).toBe(dates.sort().at(-1))
   })
 
   test.each(['Products', 'Tools', 'Resources'])(

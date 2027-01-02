@@ -13,8 +13,10 @@ describe('toolbar tools panel', () => {
       <ToolbarDesktopToolsPanel section={tools()} onItemClick={() => {}} />
     )
 
-    expect(html).toContain('New:')
-    expect(html).toContain('Nodebox. Embed a Node.js sandbox.')
+    expect(html).toMatch(
+      /<strong[^>]*>New<\/strong> Email &amp; Phone Extractor:/
+    )
+    expect(html).toContain('Contacts from a page or text.')
     expect(html).toContain('See all tools')
   })
 
@@ -30,7 +32,7 @@ describe('toolbar tools panel', () => {
       />
     )
 
-    expect(html).not.toContain('New:')
+    expect(html).not.toContain('<strong')
     expect(html).toContain('See all tools')
   })
 })

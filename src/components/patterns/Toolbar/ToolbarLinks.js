@@ -323,7 +323,11 @@ export const NAVIGATION_SECTIONS = [
   {
     label: 'Tools',
     description: 'Browse and use tools built on top of the Microlink API.',
-    footer: { label: 'See all tools', href: '/tools', latest: 'Nodebox' },
+    footer: {
+      label: 'See all tools',
+      href: '/tools',
+      latest: 'Email & Phone Extractor'
+    },
     groups: [
       {
         label: 'Capture',
