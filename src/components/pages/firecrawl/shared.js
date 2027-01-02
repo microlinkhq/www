@@ -13,22 +13,22 @@ import { formatNumber } from 'helpers/format-number'
 import { planForVolume, PAID_CONCURRENCY_SPAN } from 'helpers/pro-plans'
 import { CACHE_TTL_MAX } from 'helpers/plan-timeouts'
 
-const COMPETITOR_PRICE = 99
-const COMPETITOR_CREDITS = 100000
+export const COMPETITOR_PRICE = 99
+export const COMPETITOR_CREDITS = 100000
 const TOP_UP_PRICE = 5
 const TOP_UP_CREDITS = 3500
 const FREE_TOP_UP_CREDITS = 2500
 const COMPETITOR_CONCURRENCY = 25
-const COMPETITOR_FREE_CREDITS = 1000
-const LLM_FORMAT_SURCHARGE = 4
-const LLM_FORMAT_CREDITS = 1 + LLM_FORMAT_SURCHARGE
+export const COMPETITOR_FREE_CREDITS = 1000
+export const LLM_FORMAT_SURCHARGE = 4
+export const LLM_FORMAT_CREDITS = 1 + LLM_FORMAT_SURCHARGE
 const DAYS_PER_MONTH = 30
 const CHECKED_AT = '2026-12-30'
 
-const PDF_JOB_REPORTS = 2000
-const PDF_JOB_PAGES = 40
-const PDF_JOB_CREDITS = PDF_JOB_REPORTS * PDF_JOB_PAGES
-const PDF_JOB_PLAN = planForVolume(PDF_JOB_REPORTS)
+export const PDF_JOB_REPORTS = 2000
+export const PDF_JOB_PAGES = 40
+export const PDF_JOB_CREDITS = PDF_JOB_REPORTS * PDF_JOB_PAGES
+export const PDF_JOB_PLAN = planForVolume(PDF_JOB_REPORTS)
 
 export const MICROLINK_CARD_FACTS = [
   'Markdown, metadata, logo, and screenshot from the same\u00a0call',
@@ -297,6 +297,20 @@ export const FAQ_ITEMS = [
           and adapt one request at a&nbsp;time.
         </div>
       </>
+    )
+  },
+  {
+    question: 'What other Firecrawl alternatives are there?',
+    answer: (
+      <div>
+        Tavily and Exa for search, Apify for ready&#8209;made scrapers, Crawl4AI
+        to run it yourself, and Jina&nbsp;Reader and ScrapingBee for single
+        pages. Our{' '}
+        <Link href='/blog/firecrawl-alternatives'>
+          list of Firecrawl alternatives
+        </Link>{' '}
+        says what each one bills and when to pick&nbsp;it.
+      </div>
     )
   },
   {

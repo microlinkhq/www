@@ -762,6 +762,14 @@ exports[`alternative page structured data > firecrawl 1`] = `
       },
       {
         "@type": "Question",
+        "name": "What other Firecrawl alternatives are there?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Tavily and Exa for search, Apify for ready-made scrapers, Crawl4AI to run it yourself, and Jina Reader and ScrapingBee for single pages. Our list of Firecrawl alternatives says what each one bills and when to pick it."
+        }
+      },
+      {
+        "@type": "Question",
         "name": "How do the free tiers compare?",
         "acceptedAnswer": {
           "@type": "Answer",
