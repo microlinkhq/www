@@ -119,7 +119,10 @@ describe('gatsby-config filesystem sources', () => {
 
   test('the posts left out of the build are the drafts', () => {
     const blog = path.join(ROOT, 'src/content/blog')
-    const posts = fs.readdirSync(blog).map(file => path.join(blog, file))
+    const posts = fs
+      .readdirSync(blog, { recursive: true })
+      .filter(file => /\.mdx?$/.test(file))
+      .map(file => path.join(blog, file))
 
     expect(posts.filter(file => !isSourced(file))).toEqual(draftPosts())
   })

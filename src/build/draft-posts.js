@@ -2,17 +2,13 @@
 
 const { readdirSync, readFileSync } = require('node:fs')
 const path = require('node:path')
-const { parse } = require('yaml')
+const matter = require('gray-matter')
 
 const BLOG_DIR = path.join(__dirname, '../content/blog')
 const MARKDOWN = /\.mdx?$/
-const FRONTMATTER = /^\uFEFF?---[^\S\n]*\n([\s\S]*?)\r?\n---/
 
-const isDraft = file => {
-  const [, frontmatter = ''] =
-    readFileSync(file, 'utf8').match(FRONTMATTER) ?? []
-  return String(parse(frontmatter)?.draft) === 'true'
-}
+const isDraft = file =>
+  String(matter(readFileSync(file, 'utf8')).data.draft) === 'true'
 
 const draftPosts = (blogDir = BLOG_DIR) =>
   readdirSync(blogDir, { recursive: true })

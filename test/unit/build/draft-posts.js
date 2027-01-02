@@ -19,6 +19,7 @@ const DRAFTS = {
   'trailing-comment.md': post('draft: true # measuring again'),
   'windows-lines.md': post('draft: true').replaceAll('\n', '\r\n'),
   'byte-order-mark.md': `\uFEFF${post('draft: true')}`,
+  'language-label.md': post('draft: true').replace('---', '---yaml'),
   'component.mdx': post('draft: true'),
   'folder/index.md': post('draft: true')
 }
