@@ -68,7 +68,7 @@ export const PROVIDERS = [
   {
     name: 'Exa',
     href: 'https://exa.ai/pricing',
-    unit: '$4 to $12 per 1,000 searches of up to 10 results, with page text. $1 per 1,000 extra results or pages read by URL',
+    unit: 'From $4 per 1,000 searches of up to 10 results, with page text. $1 per 1,000 pages read by URL',
     free: '$10 of usage a month',
     planNote: 'Pay as you go'
   },
