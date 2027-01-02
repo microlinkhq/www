@@ -178,7 +178,7 @@ The codes are the [ones of sitemap](/docs/api/parameters/sitemap#error-codes). T
 
 The crawl follows the rules of `robots.txt` for `Microlink`, or the ones for `*` when there are none. A `robots.txt` that answers a 4xx, such as 403, 404 or 429, allows every page.
 
-When no sitemap can be read, the crawl requests only the pages linked from the `url` you send. `truncated` is then `true`, because the site may have more pages. To go on from those pages to the ones they link to, set [depth](#depth). A missing sitemap then doesn't set `truncated`.
+When no sitemap can be read, the crawl requests only the pages linked from the `url` you send. `truncated` is then `true`, because the site may have more pages. To go on from those pages to the ones they link to, set [depth](#depth) to 2 or more. A missing sitemap then doesn't set `truncated`.
 
 To know how many pages a site has, use [sitemap](/docs/api/parameters/sitemap).
 
@@ -214,7 +214,7 @@ Use it when a site has no sitemap, or when the sitemap leaves pages out. This si
 
 The home page of that site has more than 50 links, so without `include` the crawl would reach its `limit` before it got to the third page.
 
-It starts from the page at [url](/docs/api/parameters/url) and the pages that [sitemap](/docs/api/parameters/sitemap#where-the-pages-come-from) lists. Then it follows the links on the same site that `robots.txt` allows and that [include](#include) and [exclude](#exclude) want. When `url` has a path, it follows only links to that page and the ones under it. The page at `url` is requested even when those patterns leave it out, because its links are the way in.
+It starts from the page at [url](/docs/api/parameters/url) and the pages that [sitemap](/docs/api/parameters/sitemap#where-the-pages-come-from) lists. Then it follows the links on the same site that `robots.txt` allows and that [include](#include) and [exclude](#exclude) want. When `url` has a path, it follows only links to that page and the ones under it. The page at `url` is requested even when those patterns leave it out, because its links are the way in. A sitemap file as the `url` is not a page: the crawl reads no links from it, and doesn't limit the links to a path.
 
 On a site with no sitemap, a `depth` of 1 reaches only the links of the page at `url`. To go further, set it to 2 or more.
 

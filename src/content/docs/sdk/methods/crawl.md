@@ -111,7 +111,7 @@ for (const { url } of pages) {
 
 This site has no sitemap, and each page of its list of books links to the next, so the crawl gets to the third. On a site like that, a `depth` of 1 reaches only the links of the page at the URL you send. To go further, set it to 2 or more.
 
-The page at that URL comes first, even when `include` or `exclude` leave it out. The other pages are sorted by the round of links that found them, then by how many links away they are, then by URL.
+The page at that URL comes first, even when `include` or `exclude` leave it out, unless it is a sitemap file. The other pages are sorted by the round of links that found them, then by how many links away they are, then by URL.
 
 You can't know how many pages it will find, so `limit` is what keeps the cost under control. It needs version 2.4.0 or later of `microlink.io`. See [depth](/docs/api/parameters/crawl#depth) for which links it follows and when `truncated` is `true`.
 

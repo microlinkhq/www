@@ -46,6 +46,8 @@ describe('the crawl parameter page', () => {
     'it follows only links to that page and the ones under it',
     'or when the crawl [stopped](#when-a-crawl-stops) before it followed them all',
     'The page at `url` comes first',
+    'A sitemap file as the `url` is not a page',
+    'set [depth](#depth) to 2 or more',
     'a `depth` of 1 reaches only the links of the page at `url`',
     "A missing sitemap then doesn't set `truncated`",
     'without `include` the crawl would reach its `limit` before it got to the third page'
@@ -132,6 +134,10 @@ describe('the other pages that take a depth', () => {
       )
     }
   )
+
+  test('the SDK page says that a sitemap file does not come first', () => {
+    expect(sdk).toContain('unless it is a sitemap file')
+  })
 
   test.each([
     ['SDK', sdk, '2.4.0'],

@@ -126,7 +126,7 @@ export const LIMITS = {
     {
       title: 'It doesn’t follow links unless you ask',
       description:
-        'It requests the pages in the sitemap or, when a site has none, the pages linked from the address you send. Set depth to follow links from there, up to 5 away.'
+        'It requests the pages in the sitemap or, when a site has none, the pages linked from the address you send. Set depth to follow links too, up to 5 away from where it starts.'
     },
     {
       title: 'It takes up to 10,000 pages',
