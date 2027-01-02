@@ -21,11 +21,10 @@ test('a click on the large email address is reported from the footer', async () 
     'IntersectionObserver',
     class {
       observe () {}
-      unobserve () {}
       disconnect () {}
     }
   )
-  window.gtag = gtag
+  vi.stubGlobal('gtag', gtag)
   const root = createRoot(
     document.body.appendChild(document.createElement('div'))
   )
@@ -39,14 +38,12 @@ test('a click on the large email address is reported from the footer', async () 
     )
   )
 
-  const email = document.querySelector('a[aria-label="hello@microlink.io"]')
-  email.addEventListener('click', event => event.preventDefault())
-  await act(async () => email.click())
+  await act(async () =>
+    document.querySelector('a[aria-label="hello@microlink.io"]').click()
+  )
 
   expect(gtag).toHaveBeenCalledExactlyOnceWith('event', 'ui_click', {
     name: 'Email',
     location: 'Footer'
   })
-  await act(async () => root.unmount())
-  delete window.gtag
 })
