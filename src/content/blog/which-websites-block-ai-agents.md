@@ -63,7 +63,7 @@ This is the whole request:
 ```bash
 curl -G 'https://pro.microlink.io' \
   -H 'x-api-key: YOUR_API_KEY' \
-  -d 'url=https://www.w3.org' \
+  --data-urlencode 'url=https://www.w3.org' \
   -d 'markdown=true' \
   -d 'meta=false'
 ```

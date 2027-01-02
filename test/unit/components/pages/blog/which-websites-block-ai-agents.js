@@ -73,6 +73,11 @@ describe('Which websites block AI agents post', () => {
     expect(POST).not.toMatch(/^#+ .*\{/m)
   })
 
+  test('encodes the target URL a reader pastes into the request', () => {
+    expect(POST).toContain("--data-urlencode 'url=")
+    expect(POST).not.toContain("-d 'url=")
+  })
+
   test('publishes the 1,000 sites it talks about', () => {
     expect(SITES).toHaveLength(1000)
     expect(new Set(SITES.map(({ domain }) => domain)).size).toBe(1000)
