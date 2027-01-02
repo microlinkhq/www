@@ -158,7 +158,7 @@ const knownRoutes = new Set([
     toRoute(PAGES_DIR, file, SCRIPT_EXTENSION)
   ),
   ...listFiles(CONTENT_DIR, MARKDOWN_EXTENSION)
-    .filter(file => !drafts.has(path.basename(file)))
+    .filter(file => !drafts.has(file))
     .map(file => toRoute(CONTENT_DIR, file, MARKDOWN_EXTENSION)),
   ...listFiles(SKILLS_DIR, MARKDOWN_EXTENSION).map(
     file => `/skills/${path.basename(file).replace(MARKDOWN_EXTENSION, '')}`
@@ -214,6 +214,14 @@ const internalLinks = [
     JSX_LINK
   )
 ]
+
+test('a draft post is not a route a link can point to', () => {
+  for (const draft of drafts) {
+    expect(
+      knownRoutes.has(toRoute(CONTENT_DIR, draft, MARKDOWN_EXTENSION))
+    ).toBe(false)
+  }
+})
 
 test('scans internal links from markdown content and JSX pages', () => {
   const sources = new Set(internalLinks.map(({ file }) => file.split('/')[1]))

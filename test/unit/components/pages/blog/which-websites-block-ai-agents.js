@@ -7,6 +7,7 @@ import { describe, expect, test, vi } from 'vitest'
 
 import { Link } from '../../../../../src/components/elements/Link'
 import themeSpec from '../../../../../src/theme'
+import { draftPosts } from '../../../../../src/build/draft-posts'
 
 import * as postModule from '../../../../../src/components/pages/blog/which-websites-block-ai-agents'
 
@@ -32,7 +33,9 @@ const POST = read('src/content/blog/which-websites-block-ai-agents.md')
 const DATASET =
   'src/components/pages/blog/which-websites-block-ai-agents/dataset.csv'
 const PUBLIC_DATASET = `static${new URL(DATASET_URL).pathname}`
-const isDraft = /^draft: true$/m.test(POST)
+const isDraft = draftPosts().includes(
+  path.join(ROOT, 'src/content/blog/which-websites-block-ai-agents.md')
+)
 
 const SITES = read(isDraft ? DATASET : PUBLIC_DATASET)
   .trim()

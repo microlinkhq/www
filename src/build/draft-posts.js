@@ -2,19 +2,22 @@
 
 const { readdirSync, readFileSync } = require('node:fs')
 const path = require('node:path')
-
-const { parseFrontmatter } = require('../../scripts/frontmatter')
+const { parse } = require('yaml')
 
 const BLOG_DIR = path.join(__dirname, '../content/blog')
+const MARKDOWN = /\.mdx?$/
+const FRONTMATTER = /^\uFEFF?---[^\S\n]*\n([\s\S]*?)\r?\n---/
 
-const isDraft = filename => {
-  const source = readFileSync(path.join(BLOG_DIR, filename), 'utf8')
-  return parseFrontmatter(source).data.draft === 'true'
+const isDraft = file => {
+  const [, frontmatter = ''] =
+    readFileSync(file, 'utf8').match(FRONTMATTER) ?? []
+  return String(parse(frontmatter)?.draft).toLowerCase() === 'true'
 }
 
-const draftPosts = () =>
-  readdirSync(BLOG_DIR).filter(
-    filename => filename.endsWith('.md') && isDraft(filename)
-  )
+const draftPosts = (blogDir = BLOG_DIR) =>
+  readdirSync(blogDir, { recursive: true })
+    .filter(filename => MARKDOWN.test(filename))
+    .map(filename => path.join(blogDir, filename))
+    .filter(isDraft)
 
 module.exports = { draftPosts }

@@ -2,7 +2,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 import { compileFunction } from 'node:vm'
 import { createRequire } from 'node:module'
-import { describe, expect, test } from 'vitest'
+import { afterEach, describe, expect, test, vi } from 'vitest'
 
 const require = createRequire(import.meta.url)
 const { draftPosts } = require('../../src/build/draft-posts')
@@ -22,13 +22,18 @@ const { ANYMATCH_OPTS } = require(resolveFrom(
 
 const CONFIG = path.join(ROOT, 'gatsby-config.js')
 
-const filesystemSourcesAt = root => {
+const filesystemSourcesAt = (root, { drafts } = {}) => {
   const module = { exports: {} }
+  const requireFromConfig = createRequire(CONFIG)
+  const requireWithDrafts = id =>
+    drafts && id === './src/build/draft-posts'
+      ? { draftPosts: () => drafts }
+      : requireFromConfig(id)
   compileFunction(fs.readFileSync(CONFIG, 'utf8'), [
     'require',
     'module',
     '__dirname'
-  ])(createRequire(CONFIG), module, root)
+  ])(requireWithDrafts, module, root)
   return module.exports.plugins.filter(
     plugin => plugin && plugin.resolve === 'gatsby-source-filesystem'
   )
@@ -94,17 +99,29 @@ describe('gatsby-config filesystem sources', () => {
     }
   })
 
-  test('a draft post is left out of the build and every other post stays', () => {
-    const blog = path.join(ROOT, 'src/content/blog')
-    const posts = fs.readdirSync(blog).filter(file => file.endsWith('.md'))
-    const drafts = posts.filter(file =>
-      /^draft: true$/m.test(fs.readFileSync(path.join(blog, file), 'utf8'))
-    )
+  afterEach(() => {
+    vi.unstubAllEnvs()
+  })
 
-    expect(draftPosts()).toEqual(drafts)
-    expect(posts.filter(file => !isSourced(path.join(blog, file)))).toEqual(
-      drafts
-    )
+  test.each([
+    ['production', 'leaves out', false],
+    ['development', 'renders', true]
+  ])('%s %s a draft post', (env, _, sourced) => {
+    vi.stubEnv('NODE_ENV', env)
+    const draft = path.join(ROOT, 'src/content/blog/held.md')
+    const sources = filesystemSourcesAt(ROOT, { drafts: [draft] })
+
+    expect(isSourced(draft, sources)).toBe(sourced)
+    expect(
+      isSourced(path.join(ROOT, 'src/content/blog/other.md'), sources)
+    ).toBe(true)
+  })
+
+  test('the posts left out of the build are the drafts', () => {
+    const blog = path.join(ROOT, 'src/content/blog')
+    const posts = fs.readdirSync(blog).map(file => path.join(blog, file))
+
+    expect(posts.filter(file => !isSourced(file))).toEqual(draftPosts())
   })
 
   test('every file has one filesystem source, so File node ids never collide', () => {

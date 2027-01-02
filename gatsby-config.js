@@ -81,7 +81,7 @@ module.exports = {
       options: {
         path: path.join(__dirname, 'src/content'),
         name: 'content',
-        ignore: isDev ? [] : draftPosts().map(post => `**/content/blog/${post}`)
+        ignore: isDev ? [] : draftPosts()
       }
     },
     {
