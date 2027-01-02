@@ -9,6 +9,7 @@ import {
   PDF_JOB,
   PROVIDERS
 } from '../../../../../src/components/pages/blog/firecrawl-alternatives'
+import * as postModule from '../../../../../src/components/pages/blog/firecrawl-alternatives'
 import { FAQ_ITEMS as ALTERNATIVES_FAQ } from '../../../../../src/components/pages/alternatives/shared'
 import {
   FAQ_ITEMS as FIRECRAWL_FAQ,
@@ -30,6 +31,13 @@ const numberedOptions = [...POST.matchAll(/^### \d\. (.+)$/gm)].map(
 )
 
 describe('Firecrawl alternatives post', () => {
+  test('exports every name the post imports from its module', () => {
+    const [, names] = POST.match(
+      /^import \{ (.+) \} from 'components\/pages\/blog\/firecrawl-alternatives'$/m
+    )
+    names.split(', ').forEach(name => expect(postModule[name]).toBeDefined())
+  })
+
   test('lists as many options as its title promises', () => {
     expect(POST).toMatch(/^metaTitle: '7 Best/m)
     expect(numberedOptions).toHaveLength(7)

@@ -1,12 +1,15 @@
 import React from 'react'
 
-import { Link } from 'components/elements/Link'
-import { Table, Tbody, Td, Th, Thead, Tr } from 'components/markdown/Table'
+import {
+  APIFY_BILLING,
+  FIRECRAWL_BILLING,
+  MICROLINK_BILLING,
+  PRICES_CHECKED,
+  ProviderBillingTable
+} from 'components/pages/blog/provider-billing'
 import {
   COMPETITOR_CREDITS as FIRECRAWL_CREDITS,
-  COMPETITOR_FREE_CREDITS as FIRECRAWL_FREE_CREDITS,
   COMPETITOR_PRICE as FIRECRAWL_PRICE,
-  LLM_FORMAT_CREDITS,
   LLM_FORMAT_SURCHARGE,
   PDF_JOB_CREDITS,
   PDF_JOB_PAGES,
@@ -15,10 +18,8 @@ import {
 } from 'components/pages/firecrawl/shared'
 import { formatPrice } from 'components/patterns/ProductStory/price-comparison'
 import { formatNumber } from 'helpers/format-number'
-import { FREE_PLAN_REQUESTS_PER_DAY } from 'helpers/free-tier'
-import { DEFAULT_PLAN } from 'helpers/pro-plans'
 
-export const PRICES_CHECKED = 'January 2027'
+export { PRICES_CHECKED }
 
 export const SAMPLE_PDF = {
   pages: 152,
@@ -40,24 +41,8 @@ export const PDF_JOB = {
 }
 
 export const PROVIDERS = [
-  {
-    name: 'Microlink',
-    href: '/markdown',
-    unit: '1 request per URL, whatever it returns',
-    free: `${FREE_PLAN_REQUESTS_PER_DAY} requests a day`,
-    plan: {
-      price: DEFAULT_PLAN.monthlyPrice.USD,
-      quota: DEFAULT_PLAN.reqsPerMonthTotal,
-      unit: 'requests'
-    }
-  },
-  {
-    name: 'Firecrawl',
-    href: '/alternative/firecrawl',
-    unit: `1 credit per page or PDF page, ${LLM_FORMAT_CREDITS} with AI JSON`,
-    free: `${formatNumber(FIRECRAWL_FREE_CREDITS)} credits a month`,
-    plan: { price: 19, quota: 15000, unit: 'credits' }
-  },
+  MICROLINK_BILLING,
+  FIRECRAWL_BILLING,
   {
     name: 'Tavily',
     href: 'https://docs.tavily.com/documentation/api-credits',
@@ -72,13 +57,7 @@ export const PROVIDERS = [
     free: '$10 of usage a month',
     planNote: 'Pay as you go'
   },
-  {
-    name: 'Apify',
-    href: 'https://apify.com/pricing',
-    unit: 'Results or compute, set by each scraper',
-    free: '$5 of usage a month',
-    planNote: '$19, all of it usage'
-  },
+  APIFY_BILLING,
   {
     name: 'Crawl4AI Cloud',
     href: 'https://crawl4ai.com/docs/credits',
@@ -102,32 +81,4 @@ export const PROVIDERS = [
   }
 ]
 
-const planLabel = ({ plan, planNote }) =>
-  plan
-    ? `${formatPrice(plan.price)} for ${formatNumber(plan.quota)} ${plan.unit}`
-    : planNote
-
-export const BillingTable = () => (
-  <Table>
-    <Thead>
-      <Tr>
-        <Th>Provider</Th>
-        <Th>What it bills</Th>
-        <Th>Free</Th>
-        <Th>First paid plan, per month</Th>
-      </Tr>
-    </Thead>
-    <Tbody>
-      {PROVIDERS.map(provider => (
-        <Tr key={provider.name}>
-          <Td>
-            <Link href={provider.href}>{provider.name}</Link>
-          </Td>
-          <Td>{provider.unit}</Td>
-          <Td>{provider.free}</Td>
-          <Td>{planLabel(provider)}</Td>
-        </Tr>
-      ))}
-    </Tbody>
-  </Table>
-)
+export const BillingTable = () => <ProviderBillingTable providers={PROVIDERS} />

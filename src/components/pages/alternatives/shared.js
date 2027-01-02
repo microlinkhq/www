@@ -114,6 +114,18 @@ export const FAQ_ITEMS = [
     )
   },
   {
+    question: 'Which Apify alternative should I pick?',
+    answer: (
+      <div>
+        It depends on whether you run ready&#8209;made scrapers or your own
+        code.{' '}
+        <Link href='/blog/apify-alternatives'>Apify alternatives in 2027</Link>{' '}
+        lists seven by how they bill, and says which one fits any web page,
+        hosted code or scraping with no&nbsp;code.
+      </div>
+    )
+  },
+  {
     question: 'Can I test it against my own URLs before paying?',
     text: `Yes. A free API key gives ${FREE_PLAN_REQUESTS_PER_DAY} requests a day with proxy, headers and ttl, no credit card, and the same ${KEYLESS_REQUESTS_PER_DAY} requests a day work with no key at all.`
   },

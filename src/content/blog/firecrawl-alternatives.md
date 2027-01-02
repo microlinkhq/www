@@ -82,7 +82,7 @@ Web pages, PDFs, Word, Excel and PowerPoint files all take the same request. [Cr
 
 **Pick it when someone has already built the scraper you need.** Its store has ready-made scrapers, called Actors, for sites such as Instagram and Google Trends. You can also write and host your own.
 
-**Where it falls short:** every Actor sets its own price. Some bill per result, some bill compute, storage and proxy traffic, and some bill both. Usage you don't spend in a month expires.
+**Where it falls short:** every Actor sets its own price. Some bill per result, some bill compute, storage and proxy traffic, and some bill both. Usage you don't spend in a month expires. See our list of [Apify alternatives](/blog/apify-alternatives).
 
 ### 5. Crawl4AI
 
