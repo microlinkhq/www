@@ -126,7 +126,7 @@ describe('the other pages that take a depth', () => {
   const sdk = read('src/content/docs/sdk/methods/crawl.md')
   const mcp = read('src/content/docs/api/getting-started/mcp.md')
 
-  test.each(['limit', 'depth', 'include', 'exclude', 'pageSize', 'start'])(
+  test.each(OPTIONS.filter(option => option !== 'cursor'))(
     'the SDK page lists the `%s` option',
     option => {
       expect(sdk.split('\n## Options\n')[1]).toMatch(
@@ -137,7 +137,7 @@ describe('the other pages that take a depth', () => {
 
   test.each([
     ['SDK', sdk],
-    ['parameter', read('src/content/docs/api/parameters/crawl.md')]
+    ['parameter', page]
   ])('the %s page says that its example needs an API key', (name, content) => {
     expect(content).toContain('Use an API key for this one')
   })
