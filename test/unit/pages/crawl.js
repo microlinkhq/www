@@ -224,6 +224,23 @@ describe('/crawl', () => {
     titles.concat(features).forEach(name => expect(text).toContain(name))
   })
 
+  test('says that following links is a choice, wherever it says how pages are found', () => {
+    const { title, description } = LIMITS.items.find(({ title }) =>
+      title.includes('follow links')
+    )
+    const { microlink, note } = COMPARISON.rows.find(({ feature }) =>
+      feature.includes('finds the pages')
+    )
+    expect(title).toContain('unless you ask')
+    expect(description).toContain('Set depth to follow links too')
+    expect(description).toContain('from where it starts')
+    expect(microlink).toBe('Sitemap and links')
+    expect(note).toContain('when you set a depth')
+    expect(text).toContain('from 1 to 5 away')
+    expect(text).toContain('under the page you send')
+    expect(html).toContain('/docs/api/parameters/crawl#depth')
+  })
+
   test('dates the comparison and says where the other side does more', () => {
     expect(CHECKED_AT).toMatch(/^\d{4}-\d{2}-\d{2}$/)
     const wins = COMPARISON.rows.filter(

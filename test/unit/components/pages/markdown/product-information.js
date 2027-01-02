@@ -57,12 +57,15 @@ describe('markdown page FAQ', () => {
     expect(structuredFaq).toEqual(visibleFaq)
   })
 
-  test('the comparison says when to choose Microlink or a crawler', () => {
+  test('the comparison says that a crawl reaches pages outside the sitemap', () => {
     const { text } = visibleFaq.find(({ question }) =>
       question.startsWith('How does Microlink compare')
     )
     expect(text).toContain('Each request converts one URL')
-    expect(text).toContain('Choose a crawler such as Firecrawl')
+    expect(text).toContain(
+      'follows links to pages it leaves out when you set a depth'
+    )
+    expect(text).not.toContain('Choose a crawler')
     expect(text).toContain('use Microlink Search')
     expect(text).toContain('Jina Reader')
   })

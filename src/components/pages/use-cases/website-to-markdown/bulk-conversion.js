@@ -114,7 +114,7 @@ export const CONTENT = {
         kicker: 'Scoped and small',
         title: 'Convert the content, not the chrome.',
         body: 'Scoping every conversion to main or article keeps documents small. Across thousands of URLs that adds up to fewer tokens to embed, less storage and chunks that are about the page instead of its menu.',
-        note: 'When not to: for the pages of one site, [crawl](/crawl) runs the list for you in the background. It reads the sitemap and does not follow links, so for pages that no sitemap lists, pair a crawler for discovery with the API for the conversion step. [Clean Markdown without boilerplate](/use-cases/website-to-markdown/clean-content) covers the scoping side.'
+        note: 'When not to: for the pages of one site, [crawl](/crawl) runs the list for you in the background. It reads the sitemap, and with [depth](/docs/api/parameters/crawl#depth) it follows links to pages that no sitemap lists. [Clean Markdown without boilerplate](/use-cases/website-to-markdown/clean-content) covers the scoping side.'
       }
     ]
   },
@@ -138,7 +138,7 @@ export const CONTENT = {
       question:
         'Can Microlink crawl a whole site and return Markdown for every page?',
       answer:
-        'Yes. [Crawl](/crawl) takes the address of a site and returns the Markdown of each page in its sitemap, up to 10,000 pages. It does not follow links from page to page: for pages that no sitemap lists, use links() to discover them and feed the list to the pool. [Convert a documentation site](/use-cases/website-to-markdown/documentation-site) does it with your own loop or with one crawl.'
+        'Yes. [Crawl](/crawl) takes the address of a site and returns the Markdown of each page in its sitemap, up to 10,000 pages. For pages that no sitemap lists, add [depth](/docs/api/parameters/crawl#depth) and it follows links, up to 5 away. [Convert a documentation site](/use-cases/website-to-markdown/documentation-site) does it with your own loop or with one crawl.'
     },
     {
       question: 'What happens if my bulk Markdown job exceeds the plan quota?',

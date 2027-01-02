@@ -6,7 +6,15 @@ import { codeFences, read } from '../../utils/mql-examples'
 
 const LANGUAGES = ['cURL', 'JavaScript', 'Python', 'Ruby', 'PHP', 'Golang']
 
-const OPTIONS = ['limit', 'include', 'exclude', 'pageSize', 'cursor', 'start']
+const OPTIONS = [
+  'limit',
+  'depth',
+  'include',
+  'exclude',
+  'pageSize',
+  'cursor',
+  'start'
+]
 
 const page = read(CRAWL_PAGE)
 
@@ -26,6 +34,25 @@ describe('the crawl parameter page', () => {
       .split('\n## ')[0]
       .matchAll(/^### (\w+)$/gm)
     expect(Array.from(sections, ([, name]) => name)).toEqual(OPTIONS)
+  })
+
+  test('follows links in one example, as deep as the API takes', () => {
+    const depths = crawlExamples().flatMap(({ crawl }) => crawl.depth ?? [])
+    expect(depths).toEqual([2])
+    expect(page).toContain('must be a whole number from 1 to 5')
+  })
+
+  test.each([
+    'it follows only links to that page and the ones under it',
+    'or when the crawl [stopped](#when-a-crawl-stops) before it followed them all',
+    'The page at `url` comes first',
+    'A sitemap file as the `url` is not a page',
+    'set [depth](#depth) to 2 or more',
+    'a `depth` of 1 reaches only the links of the page at `url`',
+    "A missing sitemap then doesn't set `truncated`",
+    'without `include` the crawl would reach its `limit` before it got to the third page'
+  ])('says about a depth that %s', sentence => {
+    expect(page).toContain(sentence)
   })
 
   test.each(LANGUAGES)('%s sends every option of each example', language => {
@@ -93,4 +120,42 @@ describe('the crawl parameter page', () => {
     const [failed] = crawlAnswer('success').pages.filter(({ error }) => error)
     expect(codesIn(/^\| [`[](E\w+)[`\]]/gm)).toContain(failed.error.code)
   })
+})
+
+describe('the other pages that take a depth', () => {
+  const sdk = read('src/content/docs/sdk/methods/crawl.md')
+  const mcp = read('src/content/docs/api/getting-started/mcp.md')
+
+  test.each(OPTIONS.filter(option => option !== 'cursor'))(
+    'the SDK page lists the `%s` option',
+    option => {
+      expect(sdk.split('\n## Options\n')[1]).toMatch(
+        new RegExp(`^- \`${option}\` `, 'm')
+      )
+    }
+  )
+
+  test.each([
+    ['SDK', sdk],
+    ['parameter', page]
+  ])('the %s page says that its example needs an API key', (name, content) => {
+    expect(content).toContain('Use an API key for this one')
+  })
+
+  test('the SDK page says that a sitemap file does not come first', () => {
+    expect(sdk).toContain('unless it is a sitemap file')
+  })
+
+  test.each([
+    ['SDK', sdk, '2.4.0'],
+    ['MCP', mcp, '4.4.0']
+  ])(
+    'the %s page says the range, the version and what a site with no sitemap needs',
+    (name, content, version) => {
+      expect(content).toMatch(/from 1 to 5, (?:when|to follow)/)
+      expect(content).toContain(`needs version ${version} or later`)
+      expect(content).toMatch(/set (?:it to )?2 or more/)
+      expect(content).toContain('(/docs/api/parameters/crawl#depth)')
+    }
+  )
 })

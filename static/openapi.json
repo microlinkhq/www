@@ -230,12 +230,24 @@
             "name": "crawl.limit",
             "in": "query",
             "required": false,
-            "description": "Required. The most pages the crawl requests, from 1 to 10,000. Pages are taken in the order of their URL, so use include to choose which ones.",
+            "description": "Required. The most pages the crawl requests, from 1 to 10,000. Pages are taken in the order of their URL, so use include to choose which ones. With depth, the listed pages come first, then the ones found in their links.",
             "schema": {
               "type": "number"
             },
             "externalDocs": {
               "url": "https://microlink.io/docs/api/parameters/crawl#limit"
+            }
+          },
+          {
+            "name": "crawl.depth",
+            "in": "query",
+            "required": false,
+            "description": "How many links away from the start the crawl goes, a whole number from 1 to 5. Without it, the crawl requests only the pages it lists, and it doesn't follow their links.",
+            "schema": {
+              "type": "number"
+            },
+            "externalDocs": {
+              "url": "https://microlink.io/docs/api/parameters/crawl#depth"
             }
           },
           {

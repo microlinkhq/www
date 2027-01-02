@@ -174,3 +174,15 @@ describe('the script that saves a documentation site', () => {
     expect(files).toHaveLength(urls.length)
   })
 })
+
+describe('the FAQ about a docs site with no sitemap', () => {
+  test('says that following links takes a depth of 2 or more', () => {
+    const { answer } = CONTENT.faq.find(({ question }) =>
+      question.includes('has no sitemap')
+    )
+    expect(answer).toContain(
+      '/docs/api/parameters/crawl#depth) set to 2 or more'
+    )
+    expect(answer).toContain('up to a depth of 5')
+  })
+})

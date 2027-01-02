@@ -321,6 +321,7 @@ It needs version 4.3.0 or later of `@microlink/mcp`. A crawl takes from seconds 
 
 - `limit` is required, because each page is a request, and so is each call. Set your API key before the first call: the free endpoint is enough only for a few pages.
 - Set `data` to get your own fields, with the rules of `microlink_extract`, and `"meta": false` to leave the metadata out.
+- Set `depth`, from 1 to 5, to follow the links of the pages too, when the site has no sitemap or its sitemap leaves pages out. Without a sitemap, set 2 or more: 1 reaches only the links of the page at `url`. The `total` then grows until `status` is `"ended"`. `depth` needs version 4.4.0 or later. See [depth](/docs/api/parameters/crawl#depth).
 - Only `start`, `pageSize` and `cursor` can change between calls. Another argument that is different is another crawl, and starting it counts every page again.
 - A page that failed has its reason in `error`. `stopped`, `truncated` and `errors` say when pages are missing.
 

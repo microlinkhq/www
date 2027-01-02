@@ -192,7 +192,7 @@ export const CONTENT = {
     {
       question: 'What if the documentation site has no sitemap?',
       answer:
-        'You still get a list, but only with the links of the page you send. Send the page that links to the most others, usually the index of the docs, and check the total. The list keeps only the addresses under the one you send. To reach pages that nothing on that page links to, call [links](/docs/sdk/methods/links) on each section and join the results.'
+        'You still get a list, but only with the links of the page you send. Send the page that links to the most others, usually the index of the docs, and check the total. The list keeps only the addresses under the one you send. To reach pages that nothing on that page links to, send a crawl with [depth](/docs/api/parameters/crawl#depth) set to 2 or more: it follows the links of each page, up to a depth of 5.'
     },
     {
       question:

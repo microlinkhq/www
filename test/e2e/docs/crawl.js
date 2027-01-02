@@ -53,6 +53,42 @@ describe.skipIf(!API_KEY)('the crawl examples on the live API', () => {
     CRAWL_TIMEOUT
   )
 
+  test(
+    'the one with a depth reaches a page that only a listed page links to',
+    async () => {
+      const example = crawlExamples().find(({ crawl }) => crawl.depth)
+      const response = await untilEnded(example)
+      const { data, message } = await response.json()
+      expect(response.status, message).toBe(200)
+
+      const { pages, total, stopped, truncated, endedAt } = data.crawl
+      const paths = pages.map(({ url }) => new URL(url).pathname)
+      expect(paths[0]).toBe('/')
+      expect(paths).toContain('/catalogue/page-2.html')
+      expect(paths).toContain('/catalogue/page-3.html')
+      expect(paths).not.toContain('/catalogue/page-4.html')
+      expect(pages).toHaveLength(total)
+      expect({ stopped, truncated }).toEqual({
+        stopped: null,
+        truncated: false
+      })
+      expect(endedAt).toEqual(expect.any(String))
+      for (const { data } of pages) expect(data.markdown).toMatch(/\S/)
+    },
+    CRAWL_TIMEOUT
+  )
+
+  test('a depth over 5 is rejected', async () => {
+    const response = await ask({
+      url: 'https://books.toscrape.com',
+      crawl: { limit: 1, depth: 6 }
+    })
+    const body = await response.json()
+    expect(response.status).toBe(400)
+    expect(body.code).toBe('EINVALQUERY')
+    expect(JSON.stringify(body)).toContain('must be a whole number from 1 to 5')
+  })
+
   test('a crawl without a limit is rejected', async () => {
     const response = await ask({
       url: 'https://microlink.io',

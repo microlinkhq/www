@@ -107,6 +107,8 @@ describe('/scraping', () => {
 
   test('says what it does not do, and that a call is one request', () => {
     LIMITS.items.forEach(({ title }) => expect(text).toContain(title))
+    expect(html).toContain('/docs/api/parameters/crawl#depth')
+    expect(text).toContain('follow links unless you ask')
     expect(text).toContain('Each call is one request, whatever it returns')
   })
 
