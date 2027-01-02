@@ -13,6 +13,7 @@ import { visit } from 'unist-util-visit'
 import { expect, test } from 'vitest'
 
 import { dists } from '../../scripts/fetch-data/clean'
+import { draftPosts } from '../../src/build/draft-posts'
 import { SKILL_CATEGORY } from '../../src/components/pages/skills/taxonomy'
 import mdxOptions from '../../src/plugins/mdx-options'
 import { FRONTMATTER, loadGatsbyMdxCompiler } from '../utils/gatsby-mdx'
@@ -150,13 +151,15 @@ const generatedStaticFiles = new Set(
     .map(rel => `/${rel.split(path.sep).join('/')}`)
 )
 
+const drafts = new Set(draftPosts())
+
 const knownRoutes = new Set([
   ...listFiles(PAGES_DIR, SCRIPT_EXTENSION).map(file =>
     toRoute(PAGES_DIR, file, SCRIPT_EXTENSION)
   ),
-  ...listFiles(CONTENT_DIR, MARKDOWN_EXTENSION).map(file =>
-    toRoute(CONTENT_DIR, file, MARKDOWN_EXTENSION)
-  ),
+  ...listFiles(CONTENT_DIR, MARKDOWN_EXTENSION)
+    .filter(file => !drafts.has(file))
+    .map(file => toRoute(CONTENT_DIR, file, MARKDOWN_EXTENSION)),
   ...listFiles(SKILLS_DIR, MARKDOWN_EXTENSION).map(
     file => `/skills/${path.basename(file).replace(MARKDOWN_EXTENSION, '')}`
   ),
@@ -211,6 +214,14 @@ const internalLinks = [
     JSX_LINK
   )
 ]
+
+test('a draft post is not a route a link can point to', () => {
+  for (const draft of drafts) {
+    expect(
+      knownRoutes.has(toRoute(CONTENT_DIR, draft, MARKDOWN_EXTENSION))
+    ).toBe(false)
+  }
+})
 
 test('scans internal links from markdown content and JSX pages', () => {
   const sources = new Set(internalLinks.map(({ file }) => file.split('/')[1]))

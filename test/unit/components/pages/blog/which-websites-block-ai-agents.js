@@ -7,6 +7,7 @@ import { describe, expect, test, vi } from 'vitest'
 
 import { Link } from '../../../../../src/components/elements/Link'
 import themeSpec from '../../../../../src/theme'
+import { draftPosts } from '../../../../../src/build/draft-posts'
 
 import * as postModule from '../../../../../src/components/pages/blog/which-websites-block-ai-agents'
 
@@ -27,9 +28,14 @@ const {
 const ROOT = path.resolve(__dirname, '../../../../..')
 const read = file => fs.readFileSync(path.join(ROOT, file), 'utf8')
 
-const POST = read('src/content/blog/which-websites-block-ai-agents.md')
+const POST_PATH = 'src/content/blog/which-websites-block-ai-agents.md'
+const POST = read(POST_PATH)
 
-const SITES = read(`static${new URL(DATASET_URL).pathname}`)
+const DATASET = new URL(DATASET_URL).pathname.slice(1)
+const PUBLIC_DATASET = `static/${DATASET}`
+const isDraft = draftPosts().includes(path.join(ROOT, POST_PATH))
+
+const SITES = read(isDraft ? DATASET : PUBLIC_DATASET)
   .trim()
   .split('\n')
   .slice(1)
@@ -111,6 +117,10 @@ describe('Which websites block AI agents post', () => {
       key: 'Content-Disposition',
       value: 'attachment'
     })
+  })
+
+  test('publishes the dataset only together with the post', () => {
+    expect(fs.existsSync(path.join(ROOT, PUBLIC_DATASET))).toBe(!isDraft)
   })
 
   test('encodes the target URL a reader pastes into the request', () => {

@@ -154,6 +154,7 @@
     "gatsby-transformer-json": "~5.16.0",
     "gatsby-transformer-yaml": "~5.16.0",
     "github-slugger": "~2.0.0",
+    "gray-matter": "~4.0.3",
     "hast-util-from-html": "~2.1.0",
     "hast-util-select": "~6.0.5",
     "hast-util-to-mdast": "~10.1.4",

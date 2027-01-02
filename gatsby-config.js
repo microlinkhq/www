@@ -5,6 +5,7 @@ const path = require('path')
 
 const { serializeBlogFeed } = require('./src/helpers/feed')
 const { sitemapPages } = require('./src/helpers/sitemap-pages')
+const { draftPosts } = require('./src/build/draft-posts')
 
 const isDev = (process.env.NODE_ENV || 'development') === 'development'
 
@@ -79,7 +80,8 @@ module.exports = {
       resolve: 'gatsby-source-filesystem',
       options: {
         path: path.join(__dirname, 'src/content'),
-        name: 'content'
+        name: 'content',
+        ignore: isDev ? [] : draftPosts()
       }
     },
     {
