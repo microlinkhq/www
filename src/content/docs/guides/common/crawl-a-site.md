@@ -330,7 +330,7 @@ Three more things leave pages out without stopping it:
 
 A crawl of 5 pages takes about 6 requests with a webhook: the one that starts it and the 5 pages. With the script, it takes one more for each check and for each part it reads. When your plan is busy, a page can count twice.
 
-Pages served from the [edge cache](/docs/api/basics/cache) are free. See [the whole count](/docs/api/parameters/crawl#cost).
+Pages served from the [edge cache](/docs/api/basics/cache) are free, except with [depth](/docs/api/parameters/crawl#depth), where every page counts. See [the whole count](/docs/api/parameters/crawl#cost).
 
 ## See also
 

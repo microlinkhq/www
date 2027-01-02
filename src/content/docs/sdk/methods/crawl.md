@@ -213,7 +213,7 @@ Use `await` here. Until the crawl ends, a `for await` loop throws an error with 
 ## How many requests it spends
 
 - The call that starts the crawl is 1 request.
-- Each page is 1 request, also when it fails, except the ones served from the [cache](/docs/api/basics/cache) at the edge.
+- Each page is 1 request, also when it fails. Without `depth`, a page served from the [cache](/docs/api/basics/cache) at the edge is free. With [depth](#follow-the-links-of-the-pages), every page counts.
 - Each check while it waits is 1 request, and so is each answer with pages, which has about 8 MB of them or your `pageSize`.
 
 The method checks only when the API says so: every 5 seconds at the start of a crawl of up to 10 pages, and after a tenth of the time it has been running, from 30 seconds to 15 minutes, for any other. A webhook needs no checks.

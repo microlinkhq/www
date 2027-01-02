@@ -229,7 +229,7 @@ It ends when it has `limit` pages, when it is `depth` links away from the start,
 - **The total grows.** While the crawl runs, `total` counts the pages found so far. It is final only in the `200`, which has `endedAt`.
 - **Pages left out.** `truncated` is `true` when your `limit`, or a limit of ours, left a link out, when the links of a page were lost, or when the crawl [stopped](#when-a-crawl-stops) before it followed them all. It is never `true` because of `depth`: pages farther away are the ones you chose not to get.
 - **Order.** The crawl goes in rounds: first the start, then links found in the pages before. `pages` is sorted by round, then by how many links away each page is, then by URL. The page at `url` comes first. Another crawl of a site that didn't change has the same pages in the same order, except when your requests run out in the middle of a round.
-- **Price.** Each page is 1 request, and its links cost nothing more. A page that an ordinary request left in the [cache](/docs/api/basics/cache) is read again, so it counts.
+- **Price.** Each page is 1 request, and its links cost nothing more. With `depth`, every page counts, also one that is already in the [cache](/docs/api/basics/cache).
 - **Endless addresses.** Some sites make new addresses without end. The crawl limits how many similar ones it takes, but when they look exactly like the sections of the site, they can still take most of `limit`. Leave them out with `exclude`.
 
 ### include
@@ -398,7 +398,7 @@ Once a crawl expires, the same request starts a new one. To start one sooner, se
 Each of these counts as 1 request:
 
 - the call that starts the crawl;
-- each page it requests, also when it fails, except the ones served from the [cache](/docs/api/basics/cache) at the edge. With [depth](#depth), a page that an ordinary request left there counts too;
+- each page it requests, also when it fails. Without [depth](#depth), a page served from the [cache](/docs/api/basics/cache) at the edge is free. With it, every page counts;
 - each call that reads the progress or the pages, one for each `cursor` included.
 
 With an API key, a call counts whatever it answers, errors included. On the free endpoint, a call that answers [EINVALQUERY](/docs/api/basics/error-codes#einvalquery) or [ECONCURRENCY](/docs/api/basics/error-codes#econcurrency) doesn't count.
