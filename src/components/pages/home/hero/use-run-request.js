@@ -134,14 +134,16 @@ export const useRunRequest = ({ reqId, setReq }) =>
           setReq({ status: 'rate-limited', D: snapshot, apiUrl })
           return
         }
+        const { code, message } = normalizeApiError.fromMql(
+          err,
+          'The request could not be completed.'
+        )
         setReq({
           status: 'error',
           D: snapshot,
           apiUrl,
-          error: normalizeApiError.fromMql(
-            err,
-            'The request could not be completed.'
-          ).message,
+          error: message,
+          errorCode: code,
           elapsedMs: Math.round(window.performance.now() - t0)
         })
       }

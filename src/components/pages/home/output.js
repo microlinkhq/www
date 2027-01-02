@@ -157,22 +157,24 @@ const fieldText = value => (typeof value === 'boolean' ? String(value) : value)
 
 const fieldRank = ([label]) => (label === 'title' ? 0 : label === 'url' ? 2 : 1)
 
-const DataOutput = ({ data }) => {
+const dataParts = data => {
   const entries = Object.entries(data).filter(hasValue)
-  const fields = entries
-    .filter(([, value]) => isScalar(value))
-    .sort((a, b) => fieldRank(a) - fieldRank(b))
-  const media = entries
-    .filter(([, value]) => value?.type && mediaUrl(value))
-    .map(([label, value]) => [label, mediaUrl(value)])
-  return fields.length || media.length
-    ? (
-      <FieldsOutput fields={fields} media={media} />
-      )
-    : (
-      <Empty>No data matched these rules.</Empty>
-      )
+  return {
+    fields: entries
+      .filter(([, value]) => isScalar(value))
+      .sort((a, b) => fieldRank(a) - fieldRank(b)),
+    media: entries
+      .filter(([, value]) => value?.type && mediaUrl(value))
+      .map(([label, value]) => [label, mediaUrl(value)])
+  }
 }
+
+const hasDataParts = data => {
+  const { fields, media } = dataParts(data)
+  return fields.length > 0 || media.length > 0
+}
+
+const DataOutput = ({ data }) => <FieldsOutput {...dataParts(data)} />
 
 const hostOf = url => {
   try {
@@ -335,77 +337,75 @@ const TechCard = styled(Flex)`
   })};
 `
 
-const TechnologiesOutput = ({ technologies }) => {
-  if (!Array.isArray(technologies) || technologies.length === 0) {
-    return <Empty>No technologies detected on this page.</Empty>
-  }
-  return (
-    <PanelContent
-      css={theme({ p: 3, maxHeight: PANEL_HEIGHT, overflow: 'auto' })}
+const hasTechnologies = technologies =>
+  Array.isArray(technologies) && technologies.length > 0
+
+const TechnologiesOutput = ({ technologies }) => (
+  <PanelContent
+    css={theme({ p: 3, maxHeight: PANEL_HEIGHT, overflow: 'auto' })}
+  >
+    <Box
+      css={theme({
+        display: 'grid',
+        gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
+        gap: 3,
+        width: '100%',
+        my: 'auto'
+      })}
     >
-      <Box
-        css={theme({
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))',
-          gap: 3,
-          width: '100%',
-          my: 'auto'
-        })}
-      >
-        {technologies.map(tech => (
-          <TechCard key={tech.name} css={theme({ p: 3 })}>
-            {tech.logo && (
+      {technologies.map(tech => (
+        <TechCard key={tech.name} css={theme({ p: 3 })}>
+          {tech.logo && (
+            <Box
+              as='img'
+              src={tech.logo}
+              alt=''
+              loading='lazy'
+              css={theme({
+                width: '40px',
+                height: '40px',
+                objectFit: 'contain',
+                flexShrink: 0
+              })}
+            />
+          )}
+          <Box css={theme({ flex: 1, minWidth: 0, overflow: 'hidden' })}>
+            <Box
+              as={tech.url ? 'a' : 'span'}
+              href={tech.url}
+              target='_blank'
+              rel='noopener noreferrer'
+              css={theme({
+                display: 'block',
+                fontSize: 1,
+                fontWeight: 'bold',
+                color: 'black',
+                textDecoration: 'none'
+              })}
+            >
+              {tech.name}
+            </Box>
+            {Array.isArray(tech.categories) && (
               <Box
-                as='img'
-                src={tech.logo}
-                alt=''
-                loading='lazy'
-                css={theme({
-                  width: '40px',
-                  height: '40px',
-                  objectFit: 'contain',
-                  flexShrink: 0
-                })}
-              />
-            )}
-            <Box css={theme({ flex: 1, minWidth: 0, overflow: 'hidden' })}>
-              <Box
-                as={tech.url ? 'a' : 'span'}
-                href={tech.url}
-                target='_blank'
-                rel='noopener noreferrer'
+                as='span'
                 css={theme({
                   display: 'block',
-                  fontSize: 1,
-                  fontWeight: 'bold',
-                  color: 'black',
-                  textDecoration: 'none'
+                  fontSize: 0,
+                  color: 'gray7',
+                  overflow: 'hidden',
+                  textOverflow: 'ellipsis',
+                  whiteSpace: 'nowrap'
                 })}
               >
-                {tech.name}
+                {tech.categories.join(', ')}
               </Box>
-              {Array.isArray(tech.categories) && (
-                <Box
-                  as='span'
-                  css={theme({
-                    display: 'block',
-                    fontSize: 0,
-                    color: 'gray7',
-                    overflow: 'hidden',
-                    textOverflow: 'ellipsis',
-                    whiteSpace: 'nowrap'
-                  })}
-                >
-                  {tech.categories.join(', ')}
-                </Box>
-              )}
-            </Box>
-          </TechCard>
-        ))}
-      </Box>
-    </PanelContent>
-  )
-}
+            )}
+          </Box>
+        </TechCard>
+      ))}
+    </Box>
+  </PanelContent>
+)
 
 const MonoTextOutput = ({ text }) => (
   <RawText
@@ -1200,131 +1200,94 @@ const Empty = ({ children }) => (
   </PanelContent>
 )
 
+const FOUND = {
+  screenshot: data => data.screenshot?.url,
+  animated: data => data.screenshot?.animated?.url,
+  pdf: data => data.pdf?.url,
+  brand: data => hasBrand(data.brand),
+  markdown: data => data.markdown,
+  html: data => data.html,
+  text: data => data.text,
+  technologies: data => hasTechnologies(data.insights?.technologies),
+  function: data => data.function,
+  video: data => mediaUrl(data.video),
+  audio: data => mediaUrl(data.audio),
+  extract: hasDataParts,
+  sitemap: hasSitemapEntries
+}
+
+const EMPTY_MESSAGE = {
+  screenshot: 'No screenshot in this response.',
+  animated: 'No animated screenshot in this response.',
+  pdf: 'No PDF in this response.',
+  brand: 'No brand in this response.',
+  markdown: 'No markdown in this response.',
+  html: 'No HTML in this response.',
+  text: 'No text in this response.',
+  technologies: 'No technologies detected on this page.',
+  function: 'The function returned no value.',
+  video: 'No video found on this page.',
+  audio: 'No audio found on this page.',
+  extract: 'No data matched these rules.',
+  sitemap: 'No URLs in this sitemap.'
+}
+
 const OUTPUT_RENDERERS = {
-  screenshot: data =>
-    data.screenshot?.url
-      ? (
-        <ImageOutput
-          url={data.screenshot.url}
-          alt='screenshot'
-          width={data.screenshot.width}
-          height={data.screenshot.height}
-        />
-        )
-      : (
-        <Empty>No screenshot in this response.</Empty>
-        ),
+  screenshot: data => (
+    <ImageOutput
+      url={data.screenshot.url}
+      alt='screenshot'
+      width={data.screenshot.width}
+      height={data.screenshot.height}
+    />
+  ),
 
-  animated: data =>
-    data.screenshot?.animated?.url
-      ? (
-        <AnimatedOutput
-          url={data.screenshot.animated.url}
-          width={data.screenshot.animated.width}
-          height={data.screenshot.animated.height}
-        />
-        )
-      : (
-        <Empty>No animated screenshot in this response.</Empty>
-        ),
+  animated: data => (
+    <AnimatedOutput
+      url={data.screenshot.animated.url}
+      width={data.screenshot.animated.width}
+      height={data.screenshot.animated.height}
+    />
+  ),
 
-  pdf: data =>
-    data.pdf?.url
-      ? (
-        <PdfOutput url={data.pdf.url} />
-        )
-      : (
-        <Empty>No PDF in this response.</Empty>
-        ),
+  pdf: data => <PdfOutput url={data.pdf.url} />,
 
-  brand: (data, fullUrl) =>
-    hasBrand(data.brand)
-      ? (
-        <BrandOutput brand={data.brand} url={fullUrl} maxHeight={PANEL_HEIGHT} />
-        )
-      : (
-        <Empty>No brand in this response.</Empty>
-        ),
+  brand: (data, fullUrl) => (
+    <BrandOutput brand={data.brand} url={fullUrl} maxHeight={PANEL_HEIGHT} />
+  ),
 
-  markdown: data =>
-    data.markdown
-      ? (
-        <MonoTextOutput text={formatTranscript(data.markdown)} />
-        )
-      : (
-        <Empty>No markdown in this response.</Empty>
-        ),
+  markdown: data => <MonoTextOutput text={formatTranscript(data.markdown)} />,
 
-  html: data =>
-    data.html
-      ? (
-        <MonoTextOutput text={data.html} />
-        )
-      : (
-        <Empty>No HTML in this response.</Empty>
-        ),
+  html: data => <MonoTextOutput text={data.html} />,
 
-  text: data =>
-    data.text
-      ? (
-        <TextOutput text={data.text} />
-        )
-      : (
-        <Empty>No text in this response.</Empty>
-        ),
+  text: data => <TextOutput text={data.text} />,
 
   lighthouse: (data, fullUrl) => <LighthouseOutput url={fullUrl} />,
 
   technologies: data => (
-    <TechnologiesOutput technologies={data.insights?.technologies} />
+    <TechnologiesOutput technologies={data.insights.technologies} />
   ),
 
-  function: data =>
-    data.function
-      ? (
-        <FunctionOutput result={data.function} />
-        )
-      : (
-        <Empty>The function returned no value.</Empty>
-        ),
+  function: data => <FunctionOutput result={data.function} />,
 
   video: data =>
-    mediaUrl(data.video)
+    isServerBoundMedia(mediaUrl(data.video))
       ? (
-          isServerBoundMedia(mediaUrl(data.video))
-            ? (
-              <SignedVideoOutput data={data} />
-              )
-            : (
-              <VideoOutput data={data} />
-              )
+        <SignedVideoOutput data={data} />
         )
       : (
-        <Empty>No video found on this page.</Empty>
+        <VideoOutput data={data} />
         ),
 
-  audio: data =>
-    mediaUrl(data.audio)
-      ? (
-        <AudioOutput data={data} />
-        )
-      : (
-        <Empty>No audio found on this page.</Empty>
-        ),
+  audio: data => <AudioOutput data={data} />,
 
   embed: (data, fullUrl) => <EmbedOutput url={fullUrl} data={data} />,
 
   metadata: data => <MetadataOutput data={data} />,
 
   extract: data => <DataOutput data={data} />,
-  sitemap: data =>
-    hasSitemapEntries(data)
-      ? (
-        <SitemapOutput data={data} maxHeight={PANEL_HEIGHT} />
-        )
-      : (
-        <Empty>No URLs in this sitemap.</Empty>
-        ),
+
+  sitemap: data => <SitemapOutput data={data} maxHeight={PANEL_HEIGHT} />,
 
   search: data =>
     data.type === 'maps'
@@ -1338,9 +1301,17 @@ const OUTPUT_RENDERERS = {
 
 const renderCard = (data, fullUrl) => <Card data={data} fallbackUrl={fullUrl} />
 
+const dataOf = req => req.body?.data || {}
+
+export const hasOutput = req => {
+  const found = FOUND[req.D.vertical]
+  return !found || Boolean(found(dataOf(req)))
+}
+
 const Output = ({ req }) => {
+  if (!hasOutput(req)) return <Empty>{EMPTY_MESSAGE[req.D.vertical]}</Empty>
   const renderOutput = OUTPUT_RENDERERS[req.D.vertical] ?? renderCard
-  return renderOutput(req.body?.data || {}, req.D.fullUrl)
+  return renderOutput(dataOf(req), req.D.fullUrl)
 }
 
 export default Output

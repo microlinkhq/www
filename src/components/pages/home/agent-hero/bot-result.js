@@ -1,4 +1,5 @@
-import Output from 'components/pages/home/output'
+import { PROMPTS } from 'components/pages/home/hero/constants'
+import Output, { hasOutput } from 'components/pages/home/output'
 import {
   ErrorContent,
   RateLimitedContent
@@ -11,8 +12,10 @@ import React from 'react'
 import styled, { keyframes } from 'styled-components'
 
 import { hostOf } from './alone-script'
+import { replyNotes } from './reply-notes'
 
 const ICON_SIZE = 14
+const PROTOCOL = /^https?:\/\//
 const ENTER_MS = 360
 
 const TOOL_BY_VERTICAL = {
@@ -141,11 +144,35 @@ const FAILURE_REPLY = {
   'rate-limited': 'The free daily limit for this demo is used up.'
 }
 
+const NOTHING_FOUND_REPLY = {
+  video: ({ host, page }) =>
+    `I couldn’t find a video file on ${host}. To film the page itself, ask for “${PROMPTS.animated} of ${page}”.`,
+  audio: ({ host }) => `I couldn’t find an audio file on ${host}.`
+}
+
 const resultFrom = host => `Here’s the result from ${host}.`
 
-export const replyFor = ({ status, D }) =>
-  FAILURE_REPLY[status] ||
-  (SUCCESS_REPLY[D.vertical] || resultFrom)(hostOf(D.fullUrl))
+const nothingFound = ({ host }) => `I got nothing back from ${host}.`
+
+const foundReply = (vertical, host) =>
+  (SUCCESS_REPLY[vertical] || resultFrom)(host)
+
+const nothingFoundReply = ({ vertical, fullUrl }, host) => {
+  const reply = NOTHING_FOUND_REPLY[vertical] || nothingFound
+  return reply({ host, page: fullUrl.replace(PROTOCOL, '') })
+}
+
+const resultReply = ({ status, D, body }) => {
+  if (FAILURE_REPLY[status]) return FAILURE_REPLY[status]
+  const host = hostOf(D.fullUrl)
+  const arrivedEmpty = Boolean(body) && !hasOutput({ D, body })
+  return arrivedEmpty
+    ? nothingFoundReply(D, host)
+    : foundReply(D.vertical, host)
+}
+
+export const replyFor = req =>
+  [...replyNotes(req.D), resultReply(req)].join(' ')
 
 const ATTACHMENT = {
   success: req => <Output req={req} />,
@@ -174,7 +201,7 @@ export const BotResult = ({ req, replied = true }) => {
         </span>
         {FAILURE[status] && <Failed>{FAILURE[status]}</Failed>}
       </ToolCall>
-      {settled && <Reply>{replyFor({ status, D: req.D })}</Reply>}
+      {settled && <Reply>{replyFor({ ...req, status })}</Reply>}
       {attachment && (status !== 'success' || req.body) && (
         <Attachment>{attachment(req)}</Attachment>
       )}

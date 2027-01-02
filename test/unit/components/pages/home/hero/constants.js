@@ -227,4 +227,52 @@ describe('the URL a prompt runs', () => {
     expect(derive('generate PDF').fullUrl).toBe(DEMO_URLS.pdf)
     expect(derive('generate PDF', 'brand').fullUrl).toBe(DEMO_URLS.brand)
   })
+
+  test('a prompt says whether it ran an example in place of what was typed', () => {
+    expect(derive('Video de fxreplay')).toMatchObject({
+      vertical: 'video',
+      fullUrl: DEMO_URLS.video,
+      ranExample: true
+    })
+    expect(derive('extract video of fxreplay.com').ranExample).toBe(false)
+    expect(derive('take screenshot of localhost:3000').ranExample).toBe(true)
+  })
+
+  test('a search for anything but the saved query ran an example', () => {
+    expect(derive('search the web for fxreplay').ranExample).toBe(true)
+    expect(derive('search google maps for pizza in lisbon').ranExample).toBe(
+      true
+    )
+    expect(
+      derive(`Search the web for ${SEARCH_EXAMPLE.query.toUpperCase()}`)
+        .ranExample
+    ).toBe(false)
+  })
+
+  test('no example the page offers is reported as a stand-in or as not understood', () => {
+    for (const prompt of CYCLE) {
+      expect({ prompt, ...derive(prompt) }).toMatchObject({
+        prompt,
+        ranExample: false,
+        actionMatched: true
+      })
+    }
+  })
+
+  test('a prompt says whether its words named a product', () => {
+    expect(derive('hello there').actionMatched).toBe(false)
+    expect(derive('generate PDF of stripe.com').actionMatched).toBe(true)
+  })
+
+  test('an accent a phone keyboard adds does not change the product', () => {
+    expect(
+      derive(
+        'Récord a video of the charts in movement in http://v0-kikofxcharts.vercel.app'
+      )
+    ).toMatchObject({
+      vertical: 'animated',
+      fullUrl: 'http://v0-kikofxcharts.vercel.app',
+      ranExample: false
+    })
+  })
 })
