@@ -16,7 +16,7 @@ import {
   planForVolume
 } from 'helpers/pro-plans'
 import { CACHE_TTL_RANGE } from 'helpers/plan-timeouts'
-import { formatNumber } from 'helpers/format-number'
+import { formatNumber, pluralize } from 'helpers/format-number'
 import { humanList } from 'helpers/human-list'
 
 export const ENTRY_PLAN = {
@@ -53,18 +53,15 @@ const CREDIT_SPREAD = CREDIT_COSTS.stealth / CREDIT_COSTS.static
 
 const MICROLINK_MATCHING_PLAN = planForVolume(ENTRY_PLAN.credits)
 
-const creditLabel = cost => `${cost} ${cost === 1 ? 'credit' : 'credits'}`
-
 const creditRow = (config, cost) => ({
   config,
-  credits: creditLabel(cost),
+  credits: pluralize(cost, 'credit'),
   pages: `${entryPages(cost)} pages`
 })
 
 export const META = {
   title: 'ScrapingBee Alternative You Can Forecast',
-  description:
-    'A ScrapingBee alternative where one API call is one request, so plan size is page count. No 1-to-75 credit multipliers to model before you can budget.'
+  description: `A ScrapingBee alternative where one API call is one request, so plan size is page count. No ${CREDIT_COSTS.static}-to-${CREDIT_COSTS.stealth} credit multipliers to model before you can budget.`
 }
 
 export const HERO = {
@@ -127,7 +124,7 @@ export const COMPARISON = {
       href: '/pricing',
       microlink: '1 request',
       scrapingbee: `${CREDIT_COSTS.static}–${CREDIT_COSTS.stealth} credits`,
-      note: `ScrapingBee: ${creditLabel(CREDIT_COSTS.static)} static, ${
+      note: `ScrapingBee: ${pluralize(CREDIT_COSTS.static, 'credit')} static, ${
         CREDIT_COSTS.rendered
       } rendered, ${CREDIT_COSTS.premium}–${
         CREDIT_COSTS.premiumRendered
@@ -378,8 +375,9 @@ export const FAQ_ITEMS = [
   },
   {
     question: 'How do credits compare to requests?',
-    text: `ScrapingBee charges ${creditLabel(
-      CREDIT_COSTS.static
+    text: `ScrapingBee charges ${pluralize(
+      CREDIT_COSTS.static,
+      'credit'
     )} for a static fetch with rendering off, ${
       CREDIT_COSTS.rendered
     } for a rendered page, ${CREDIT_COSTS.premium} or ${
@@ -392,9 +390,9 @@ export const FAQ_ITEMS = [
       CREDIT_COSTS.rendered
     )} rendered pages, or ${entryPages(
       CREDIT_COSTS.premiumRendered
-    )} through a premium proxy, while Microlink ${DEFAULT_PLAN.name} at $${
-      DEFAULT_PLAN.monthlyPrice.USD
-    } a month covers ${
+    )} rendered through a premium proxy, while Microlink ${
+      DEFAULT_PLAN.name
+    } at $${DEFAULT_PLAN.monthlyPrice.USD} a month covers ${
       DEFAULT_PLAN.reqsPerMonth
     } requests. Microlink buys more pages at that price only against the stealth proxy, where ScrapingBee gets ${entryPages(
       CREDIT_COSTS.stealth

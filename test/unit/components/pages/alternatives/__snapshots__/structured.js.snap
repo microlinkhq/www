@@ -1896,7 +1896,7 @@ exports[`alternative page structured data > scrapingbee 1`] = `
         "name": "How do credits compare to requests?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "ScrapingBee charges 1 credit for a static fetch with rendering off, 5 for a rendered page, 10 or 25 for a premium proxy depending on whether the page renders, and 75 for a stealth proxy. Microlink charges one request per API call regardless of what the call does, so the number on your plan is the number of pages you can fetch. Compare plans by pages, not by the headline credit figure. At $19 a month, ScrapingBee Hobby buys 20,000 rendered pages, or 4,000 through a premium proxy, while Microlink Hobby at $19 a month covers 2,000 requests. Microlink buys more pages at that price only against the stealth proxy, where ScrapingBee gets 1,333."
+          "text": "ScrapingBee charges 1 credit for a static fetch with rendering off, 5 for a rendered page, 10 or 25 for a premium proxy depending on whether the page renders, and 75 for a stealth proxy. Microlink charges one request per API call regardless of what the call does, so the number on your plan is the number of pages you can fetch. Compare plans by pages, not by the headline credit figure. At $19 a month, ScrapingBee Hobby buys 20,000 rendered pages, or 4,000 rendered through a premium proxy, while Microlink Hobby at $19 a month covers 2,000 requests. Microlink buys more pages at that price only against the stealth proxy, where ScrapingBee gets 1,333."
         }
       },
       {

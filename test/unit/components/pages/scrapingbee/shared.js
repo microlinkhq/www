@@ -105,6 +105,13 @@ describe('scrapingbee comparison facts', () => {
     ).toContain('ScrapingBee includes country_code on every plan.')
   })
 
+  test('prices AI extraction on top of the request', () => {
+    expect(row('Billing unit').note).toContain('AI extraction adds 5.')
+    expect(strength('Extraction described in prose')).toContain(
+      'for 5 extra credits'
+    )
+  })
+
   test('describes the trial and the Enterprise volumes', () => {
     expect(row('Free tier').scrapingbee).toBe('1,000 once')
     expect(row('Free tier').note).toContain('valid for 14 days')
